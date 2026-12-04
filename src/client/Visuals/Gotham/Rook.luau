@@ -27,7 +27,9 @@ local Rook = { Ids = { "Rook" } }
 
 local R = Config.Characters.Gotham.Rook
 local FPS = Config.FPS
-local GOLD = Vec.color(Config.Arena.Gold)
+local RC = Config.Rook
+local GOLD = Vec.color(RC.Color)
+local THROWN_MATERIAL = (Enum.Material :: any)[RC.ThrownMaterial] or Enum.Material.Foil
 local HEAL = Color3.fromRGB(90, 255, 120)
 local PROJECTILE_SCALE = 1.2
 local HAND_SCALE = 0.45
@@ -98,10 +100,38 @@ function Rook.onCancel(ctx: any)
 	end
 end
 
+-- Shiny gold finish for the thrown rook (and anything else that should match it).
+local function polish(m: Model)
+	for _, p in m:GetDescendants() do
+		if p:IsA("BasePart") then
+			p.Reflectance = RC.ThrownReflectance
+		end
+	end
+end
+
 -- Projectile view.
 ProjectileViews.registerVisual("Rook", {
 	build = function(_e)
-		local m = Pieces.rook(PROJECTILE_SCALE, GOLD, Enum.Material.Metal, 0)
+		local m = Pieces.rook(PROJECTILE_SCALE, GOLD, THROWN_MATERIAL, 0)
+		polish(m)
+		-- A soft gold glow + light so it reads against the dark arena.
+		local hl = Instance.new("Highlight")
+		hl.Adornee = m
+		hl.FillColor = Vec.color(RC.HighlightColor)
+		hl.FillTransparency = RC.HighlightFillTransparency
+		hl.OutlineColor = Vec.color(RC.OutlineColor)
+		hl.OutlineTransparency = RC.OutlineTransparency
+		hl.DepthMode = Enum.HighlightDepthMode.Occluded
+		hl.Parent = m
+		local body = m:FindFirstChild("Body" .. math.ceil(RC.Shape.Body.Slices / 2))
+		if body then
+			local light = Instance.new("PointLight")
+			light.Color = Vec.color(RC.LightColor)
+			light.Brightness = RC.LightBrightness
+			light.Range = RC.LightRange
+			light.Shadows = false
+			light.Parent = body
+		end
 		local trail = Instance.new("Trail")
 		local a0 = Instance.new("Attachment")
 		a0.Position = Vector3.new(0, 0.3, 0)
@@ -121,7 +151,8 @@ ProjectileViews.registerVisual("Rook", {
 	end,
 	orient = function(cf: CFrame, v: any)
 		-- Tumble end over end around its centre.
-		return cf * CFrame.new(0, 1.8, 0) * CFrame.Angles(v.spin, 0, 0) * CFrame.new(0, -1.8, 0)
+		local mid = Pieces.rookHeight() * PROJECTILE_SCALE / 2
+		return cf * CFrame.new(0, mid, 0) * CFrame.Angles(v.spin, 0, 0) * CFrame.new(0, -mid, 0)
 	end,
 	onEnd = function(_v, e)
 		if e.Reason == "Hit" or e.Reason == "Blocked" then
@@ -139,7 +170,8 @@ local function shatter(position: Vector3)
 		shard.CFrame = CFrame.new(ground + Vector3.new(math.random() - 0.5, math.random(), math.random() - 0.5))
 			* CFrame.Angles(math.random() * 6, math.random() * 6, math.random() * 6)
 		shard.Color = GOLD
-		shard.Material = Enum.Material.Metal
+		shard.Material = THROWN_MATERIAL
+		shard.Reflectance = RC.ThrownReflectance
 		shard.CanCollide = true
 		shard.CanQuery = false
 		shard.CanTouch = false

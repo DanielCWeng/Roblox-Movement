@@ -464,6 +464,34 @@ Config.Arena = {
 }
 
 --------------------------------------------------------------------------------------------------
+-- THE ROOK MODEL (a Staunton-style rook used by THE ROOOOK!, its shards and the Guess the Elo finisher)
+--------------------------------------------------------------------------------------------------
+Config.Rook = {
+	Color = { 240, 190, 70 }, -- brighter, warmer gold than the arena trim
+	ThrownMaterial = "Foil", -- material of the thrown rook, its shards and the finisher rook
+	ThrownReflectance = 0.2,
+	-- Soft gold glow so the thrown rook reads against the dark arena.
+	HighlightColor = { 255, 214, 110 },
+	HighlightFillTransparency = 0.85, -- 1 = no fill glow, 0 = solid
+	OutlineColor = { 255, 226, 150 },
+	OutlineTransparency = 0, -- solid outline
+	LightColor = { 255, 205, 110 },
+	LightBrightness = 2,
+	LightRange = 12, -- studs
+	RecessShade = 0.55, -- the hollow in the crown's top is the gold darkened to this fraction
+	-- Silhouette, bottom to top, in studs before scale (diameter D, height H).
+	Shape = {
+		BasePlate = { D = 2.8, H = 0.3 },
+		Flare = { DBottom = 2.6, DTop = 2.0, H = 0.4, Slices = 8 }, -- tapered ring built from stacked slices
+		Collar = { D = 2.1, H = 0.14 },
+		Body = { DBottom = 1.6, DTop = 1.9, H = 1.9, Slices = 10 }, -- narrower at the bottom
+		Neck = { D = 2.2, H = 0.14 },
+		Crown = { D = 2.5, H = 0.55, RecessDepth = 0.15, RimThickness = 0.3, RimSegments = 16 },
+		Merlons = { Count = 6, H = 0.42, Width = 0.66, Depth = 0.36 },
+	},
+}
+
+--------------------------------------------------------------------------------------------------
 -- SOUNDS. Every slot is a placeholder you can swap for an uploaded asset id ("rbxassetid://123").
 -- Voice lines are EMPTY on purpose: never use a real person's voice. Record a sound-alike, upload it, paste its id.
 -- While a voice slot is empty, its line is shown as an on-screen subtitle so you can still see it fire.

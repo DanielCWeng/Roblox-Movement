@@ -1,7 +1,10 @@
 --[[
-	Pieces: simple chess-piece models built from parts (rook, pawn, knight) for projectiles, ghosts and trails.
+	Pieces: chess-piece models built from parts (rook, pawn, knight) for projectiles, ghosts and trails.
 	All pieces are anchored, non-colliding, and stand upright with their base at the model's pivot.
 ]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Config = require(ReplicatedStorage:WaitForChild("Shared").Config)
 
 local Pieces = {}
 
@@ -47,17 +50,85 @@ local function finish(model: Model, base: BasePart): Model
 	return model
 end
 
+-- Total height of the rook at scale 1 (base plate to merlon tops).
+function Pieces.rookHeight(): number
+	local S = Config.Rook.Shape
+	return S.BasePlate.H + S.Flare.H + S.Collar.H + S.Body.H + S.Neck.H + S.Crown.H + S.Merlons.H
+end
+
+-- A Staunton-style rook (Config.Rook.Shape), base at the model's pivot. Bottom to top: base plate, tapered flare,
+-- collar ring, tapered body (narrower at the bottom), neck ring, crown with a shallow hollow, six merlons.
+-- Tapers are stacked thin slices, too fine to see as steps from the gameplay camera.
 function Pieces.rook(scale: number, color: Color3, material: Enum.Material?, transparency: number?): Model
+	local S = Config.Rook.Shape
 	local m = Instance.new("Model")
 	m.Name = "Rook"
 	local mat = material or Enum.Material.Metal
 	local tr = transparency or 0
-	local base = cyl(m, "Base", 0.6 * scale, 2.6 * scale, 0, color, mat, tr)
-	cyl(m, "Body", 2.2 * scale, 1.8 * scale, 0.6 * scale, color, mat, tr)
-	cyl(m, "Crown", 0.5 * scale, 2.4 * scale, 2.8 * scale, color, mat, tr)
-	for i = 0, 3 do
-		local a = i / 4 * math.pi * 2
-		box(m, "Battlement", Vector3.one * 0.6 * scale, CFrame.new(math.cos(a) * 0.85 * scale, 3.6 * scale, math.sin(a) * 0.85 * scale), color, mat, tr)
+	local y = 0
+
+	local base = cyl(m, "BasePlate", S.BasePlate.H * scale, S.BasePlate.D * scale, y, color, mat, tr)
+	y += S.BasePlate.H * scale
+
+	local function taper(name: string, spec: any)
+		local h = spec.H * scale / spec.Slices
+		for i = 1, spec.Slices do
+			local alpha = (i - 0.5) / spec.Slices
+			local d = (spec.DBottom + (spec.DTop - spec.DBottom) * alpha) * scale
+			cyl(m, name .. i, h, d, y, color, mat, tr)
+			y += h
+		end
+	end
+
+	taper("Flare", S.Flare)
+	cyl(m, "Collar", S.Collar.H * scale, S.Collar.D * scale, y, color, mat, tr)
+	y += S.Collar.H * scale
+	taper("Body", S.Body)
+	cyl(m, "Neck", S.Neck.H * scale, S.Neck.D * scale, y, color, mat, tr)
+	y += S.Neck.H * scale
+
+	-- Crown: a solid drum, then a rim ring around a shallow hollow (its floor is shaded darker so it reads as a recess).
+	local C = S.Crown
+	local floorH = (C.H - C.RecessDepth) * scale
+	cyl(m, "Crown", floorH, C.D * scale, y, color, mat, tr)
+	y += floorH
+	local outerR = C.D / 2 * scale
+	local rimDepth = C.RimThickness * scale
+	local innerD = (C.D - 2 * C.RimThickness) * scale
+	local shade = Config.Rook.RecessShade
+	local dark = Color3.new(color.R * shade, color.G * shade, color.B * shade)
+	cyl(m, "Recess", 0.02 * scale, innerD, y, dark, mat, tr)
+	local rimH = C.RecessDepth * scale
+	local segW = 2 * outerR * math.tan(math.pi / C.RimSegments) + 0.02 * scale
+	for i = 0, C.RimSegments - 1 do
+		local a = i / C.RimSegments * math.pi * 2
+		local r = outerR - rimDepth / 2
+		box(
+			m,
+			"Rim",
+			Vector3.new(segW, rimH, rimDepth),
+			CFrame.new(0, y + rimH / 2, 0) * CFrame.Angles(0, -a, 0) * CFrame.new(0, 0, -r),
+			color,
+			mat,
+			tr
+		)
+	end
+	y += rimH
+
+	-- Battlements: merlons evenly spaced around the rim, with clear gaps between them.
+	local M = S.Merlons
+	for i = 0, M.Count - 1 do
+		local a = (i + 0.5) / M.Count * math.pi * 2
+		local r = outerR - M.Depth * scale / 2
+		box(
+			m,
+			"Merlon",
+			Vector3.new(M.Width * scale, M.H * scale, M.Depth * scale),
+			CFrame.new(0, y + M.H * scale / 2, 0) * CFrame.Angles(0, -a, 0) * CFrame.new(0, 0, -r),
+			color,
+			mat,
+			tr
+		)
 	end
 	return finish(m, base)
 end

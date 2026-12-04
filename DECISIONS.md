@@ -149,6 +149,16 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
   En Passant that runs its whole course without capturing anything, unless it perfect-dodged something
   during it ("!!" already covers that). An En Passant interrupted by a hit shows nothing.
 
+## The rook model (polish pass)
+- `Pieces.rook` keeps its signature, scale behaviour and pivot (base at the pivot); every caller is unchanged.
+  Its silhouette lives in `Config.Rook.Shape`. Tapers (flare 8 slices, body 10) are stacked cylinders with a
+  radial step under 0.05 studs, invisible at gameplay distance. ~45 parts; fine for a short-lived client model.
+- The crown's "hollow": a drum, then a 16-segment rim ring around a thin disc shaded darker
+  (`RecessShade`), since Roblox parts can't be hollowed without CSG (which can't run on the client at runtime).
+- Thrown rook: Foil + a little Reflectance, a soft Highlight (fill 0.85, solid outline, Occluded so it doesn't
+  show through walls) and a PointLight in the body. The shards and the Guess the Elo finisher rook use the same
+  gold and material. The hand-forming rook stays Neon and fades in. Trail and sparks use the new gold.
+
 ## Guess the Elo (domain)
 - **Who is rated:** every fighter (players and dummies) within 60 studs of Gotham when the 1.5 s cast ends.
   They're held inside by an invisible ring wall (dummies are also nudged back if knocked out of it). Gotham is

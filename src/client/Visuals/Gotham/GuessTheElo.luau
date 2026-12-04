@@ -751,7 +751,12 @@ local function dropRook(ctx: any)
 		return
 	end
 	local ground = enemy.Position - Vector3.new(0, 3, 0)
-	local rook = Pieces.rook(D.FinisherRookScale, Color3.fromRGB(245, 205, 90), Enum.Material.Metal, 0)
+	local rook = Pieces.rook(
+		D.FinisherRookScale,
+		Vec.color(Config.Rook.Color),
+		(Enum.Material :: any)[Config.Rook.ThrownMaterial] or Enum.Material.Foil,
+		0
+	)
 	rook:PivotTo(CFrame.new(ground + Vector3.new(0, D.FinisherRookDropStuds, 0)))
 	rook.Parent = Impact.folder()
 	finisherRook = rook

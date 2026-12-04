@@ -1,13 +1,13 @@
-# Prompt: polish the annotation badges and the rook
+# Prompt: polish the badges and the rook, and add a sparring dummy
 
-Follow-up to `build-gotham.md`. Paste the box below into Claude Code from the repo root as **one message**. Effort: **medium** is enough (visual polish, two or three files).
+Follow-up to `build-gotham.md`. Paste the box below into Claude Code from the repo root as **one message**. Effort: **high**. The badges and rook are simple visual work, but the sparring dummy needs real AI behaviour.
 
 ---
 
 ````
-Polish two visuals in the Gotham MVP: the chess-annotation badges and the rook model. This is visual work only. Don't change combat timing, damage, hitboxes or any rule in src/shared/Core.
+Three jobs in the Gotham MVP: polish the chess-annotation badges, rebuild the rook model, and split the training area into two dummies (an idle one and a sparring one that fights back). Don't change Gotham's combat timing, damage, hitboxes or any existing rule in src/shared/Core.
 
-Read first: CLAUDE.md, docs/mvp.md (section 4, "UI language"), src/client/Effects/Annotations.luau, src/client/Visuals/Gotham/Pieces.luau, src/client/Visuals/Gotham/Rook.luau, and the Annotations and Arena sections of src/shared/Config.luau.
+Read first: CLAUDE.md, docs/mvp.md (section 4, "UI language"), src/client/Effects/Annotations.luau, src/client/Visuals/Gotham/Pieces.luau, src/client/Visuals/Gotham/Rook.luau, the Annotations, Arena and Dummy sections of src/shared/Config.luau, and src/server/Dummy/ (DummyService, Brain).
 
 ## 1. Annotation badges
 
@@ -59,13 +59,39 @@ Materials and colour:
 
 Keep the existing Trail, but match its colour to the new gold.
 
+## 3. Two training dummies
+
+Replace the current dummy setup with two dummies side by side in the arena, each with its own name plate.
+
+### Dummy 1: "Training dummy" (idle)
+- Stands still and takes hits. Idle is its default.
+- The existing dummy menu (M) and all six behaviour modes (Idle, Block, Counter, DashSpam, Repeat, Projectile) now control this dummy only, so the testing tools keep working.
+- Keeps the HP bar, damage numbers, combo counter, DPS and auto-heal.
+
+### Dummy 2: "Sparring dummy" (fights back)
+- **Off by default:** it stands still with a dim, neutral look.
+- **Hold E to activate:** a ProximityPrompt on it reading "Hold E: start sparring" (HoldDuration about 1 second, range about 12 studs). This works with keyboard, gamepad and touch.
+- **When active:** its eyes and outline glow red, its name plate reads "Sparring dummy (active)", and it fights the player who activated it.
+- **Hold E again** ("Hold E: stop sparring") to turn it off. It also turns off by itself if that player dies, resets, leaves, or moves more than about 60 studs away. When it turns off, it walks back to its spot and refills its HP.
+
+How it fights. It goes through the same server combat system as a player (Combat.handle and the same move data), so every rule applies to it: hitstop, i-frames, block, parry and guard break.
+- **Kit:** the 4-hit M1 combo, side/back/front dash and block. No skills or domain.
+- **Spacing:** walks into range, swings, and backs off. It doesn't stand glued to the player.
+- **Reactions are human, not perfect:** there's a reaction delay (start around 0.25s, with random jitter) before it responds to anything the player does. It never reacts on the first frame.
+- **Defence by chance:** when the player attacks, it sometimes blocks (around 30%), sometimes side-dashes (around 15%), and rarely parries (around 5%). Otherwise it takes the hit.
+- **Fair offence:** it never attacks during its own stun, hitstop or ragdoll, it respects the player's wake-up i-frames, and it pauses briefly (around 0.6s) after finishing a combo so the player can fight back.
+- **Difficulty presets** in Config (Easy, Normal, Hard) that scale the reaction delay, block, dash and parry chances, and aggression. Default to Normal. Add a difficulty picker to the dummy menu.
+
+Put the sparring brain's decisions (reaction timing, choosing block, dash or parry, when to attack, when to pause, when to turn itself off) in a pure Luau module under src/shared/Core, so it can be tested with Lune. The Roblox side (movement, the ProximityPrompt, visuals) stays thin.
+
 ## Checks you can run
 - All Lune tests still pass, luau-lsp is clean, and the Rojo build succeeds.
 - Add a test that every annotation key used anywhere in src exists in Config.Annotations.
+- Add Lune tests for the sparring brain: it never acts before its reaction delay, never attacks while stunned or during the player's wake-up i-frames, pauses after a combo, its block/dash/parry choices roughly match the configured chances over many runs, and it turns off in each stop condition.
 
 ## Done means
-- Every badge and the rook render as described.
+- Every badge and the rook render as described, and both dummies work as described.
 - The checks pass.
 - DECISIONS.md logs the Chess.com-style choice as temporary.
-- Your summary ends with "What I need from you": Studio steps to see each of the ten badges (which dummy mode and which action triggers each one) and the rook from the gameplay camera, plus the Config values to tune if the gold or any badge colour looks off.
+- Your summary ends with "What I need from you": Studio steps to see each of the ten badges (which dummy mode and which action triggers each one) and the rook from the gameplay camera, how to start and stop the sparring dummy and what it should feel like on each difficulty, plus the Config values to tune if the gold, a badge colour or the sparring difficulty feels off.
 ````

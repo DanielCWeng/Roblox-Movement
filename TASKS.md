@@ -59,7 +59,7 @@ Build of docs/mvp.md milestones 1-3 (GothamChess + training dummy + practice are
       Clock increments / Eval fill in HitService, Zugzwang from Knight Fork, non-lethal finisher, K.O. verdicts,
       "en passant is forced" watcher, dev tools (Fill Eval, Empty Clock, Double K.O.)
 - [x] Sparring brain: Clock-gated ragdoll escape at difficulty-scaled chances; no blocking in Zugzwang
-- [ ] Client: keys, HUD (Clock, Eval bar, slots 1-4/R/G), time scramble sound/music, visuals (dash attack,
+- [x] Client: keys, HUD (Clock, Eval bar, slots 1-4/R/G), time scramble sound/music, visuals (dash attack,
       air M1s, counter, takeback, awakening aura, Zugzwang tag, king topple / stalemate, en passant is forced,
       touch-move hint, escape), dummy plates + debug overlay with Clock and Eval, dev buttons
-- [ ] Docs: README controls + Studio steps, DECISIONS.md, open questions; final checks, push, COMBATV2_DONE.md
+- [x] Docs: README controls + Studio steps, DECISIONS.md, open questions; final checks, push, COMBATV2_DONE.md

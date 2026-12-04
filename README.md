@@ -29,10 +29,15 @@ Every move needs **lore**, not trivia. A move should tell the story of a real mo
 
 ## Kit structure (every character)
 
+Combat systems v2 ([docs/combat-systems.md](docs/combat-systems.md)) sets the layout:
+
 - 1 passive (some characters have 2)
-- 3 skills
-- 1 domain (Fischer's ultimate replaces this)
-- 1 awakening where defined
+- Skills on **1-4** (one of them can be a counter)
+- A special on **R** (Gotham: Takeback)
+- An awakening on **G**, unlocked when your Eval bar reaches "M1"; the domain lives inside the awakening
+  (press G again while awakened). Fischer's ultimate replaces the domain.
+- Shared by everyone: M1 string (with air versions), block/parry, dashes (forward dash ends in an attack),
+  ragdoll escape paid with your chess clock, one HP scale (100 HP, skills 8-20 damage)
 
 ## Open questions
 
@@ -40,7 +45,7 @@ See [docs/open-questions.md](docs/open-questions.md).
 
 ## How to run it in Studio
 
-The first playable slice (GothamChess, two practice dummies, a practice arena) is ready to open.
+The playable slice (GothamChess with combat systems v2, two practice dummies, a practice arena) is ready to open.
 
 **Quick way (no tools needed)**
 1. Get the latest `ChessShenanigans.rbxl` from this repo (on GitHub: click the file, then "Download raw file").
@@ -57,13 +62,16 @@ The first playable slice (GothamChess, two practice dummies, a practice arena) i
 **Controls**
 | Key | Action |
 |---|---|
-| Left click | M1 combo (hold to keep chaining, 4 hits) |
+| Left click | M1 combo (hold to keep chaining, 4 hits). In the air: rising = uppercut, falling = downslam |
 | F | Block (hold). Tap it just before a hit lands to parry |
-| Q | Dash. Q alone or Q+W = front dash, Q+A / Q+D = side dash, Q+S = back dash |
+| Q | Dash. Q alone or Q+W = front dash (ends in a strike; if it's blocked you're open), Q+A / Q+D = side dash, Q+S = back dash |
+| Q+A / Q+D while knocked down | Ragdoll escape: costs 6 s of your chess clock (refused below 6 s, or on an "unescapable" knockdown) |
 | 1 | THE ROOOOK! (aim with the camera) |
 | 2 | En Passant (A/D picks the side) |
-| 3 | Knight Fork (A/D picks the side of the L) |
-| G | Domain: Guess the Elo |
+| 3 | Knight Fork (A/D picks the side of the L); puts whoever it hits in Zugzwang (no blocking for 2 s) |
+| 4 | Counter-Gambit: a 0.6 s counter stance. A melee hit in that window is countered and Gotham hits back |
+| R | Takeback: cancel your current M1 or skill during its wind-up; the skill stays off cooldown |
+| G | Awaken when your Eval bar shows "M1" (fill it by dealing damage). While awakened, G again opens Guess the Elo |
 | M | Dummy menu (training dummy modes, sparring difficulty, reset, developer tools) |
 | E (hold) | Start / stop the sparring dummy (gamepad: X, touch: tap and hold the prompt) |
 | P | Frame-data bar on/off |
@@ -78,4 +86,6 @@ See [docs/guardrails.md](docs/guardrails.md). Read this before adding any new ch
 
 ## Next step
 
-The playable MVP (**Gotham only, one arena, a training dummy and a sparring dummy**) is built; see "How to run it in Studio" above. Full spec (i-frames, cutscenes, effects, dummy tools, milestones) in [docs/mvp.md](docs/mvp.md). Build prompt for Claude Code: [docs/prompts/build-gotham.md](docs/prompts/build-gotham.md).
+The playable MVP (**Gotham only, one arena, a training dummy and a sparring dummy**) is built, with combat
+systems v2 on top (chess clock, Eval bar + awakening, counters, Takeback, Zugzwang, checkmate finishers); see
+"How to run it in Studio" above. Full spec (i-frames, cutscenes, effects, dummy tools, milestones) in [docs/mvp.md](docs/mvp.md). Build prompt for Claude Code: [docs/prompts/build-gotham.md](docs/prompts/build-gotham.md).

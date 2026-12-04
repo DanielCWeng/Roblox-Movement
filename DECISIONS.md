@@ -232,3 +232,69 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
 - In-game name comes from `Config.Characters.Gotham.DisplayName` ("GothamChess" for this private test build).
   Switch it to a parody name before any public release (docs/guardrails.md section 1).
 - Voice lines are empty placeholder slots that show subtitles; no real voice is used.
+
+## Combat systems v2 (docs/combat-systems.md)
+docs/combat-systems.md overrides docs/mvp.md where they conflict. Where this section disagrees with an older
+section above (for example "Guess the Elo (domain)": 1.5 s locking cast, 40 damage / instant-kill finisher,
+120 s cooldown), this section wins.
+
+**Kit and keys**
+- Gotham's kit: 1 Rook, 2 En Passant, 3 Knight Fork, 4 Counter-Gambit, R Takeback, G awaken (G again: domain).
+  Keybinds live in `Config.Keybinds` (Skill4 = Four, Special = R, Awakening = G).
+- **Counter-Gambit** is a new skill 4 so Gotham has the counter the doc asks for. The name and its lore
+  (offering a gambit to punish the greedy capture) are a placeholder call: see docs/open-questions.md.
+  Window 36f (0.6 s) after a 2f startup, 16f whiff recovery, 8 s cooldown, reset when it lands. Melee only
+  (projectiles are En Passant's job), any direction. The strike plays in a 0.35 s locked "CounterStrike"
+  cutscene with no camera move: 12 damage, unescapable knockdown. Rook and the En Passant capture can't be
+  countered (`Counterable = false`), nor can the dummy's throw.
+
+**Clock (ragdoll escape)**
+- Start/max 10 s; an escape costs 6 s; every landed hit (or guard break) adds 0.5 s; it refills 0.25 s per second
+  on its own. So one escape per full clock, and a losing player isn't locked out forever.
+- Low time (time scramble) = below 6 s, the same as the escape cost: the ticking means "no escape left". Music
+  plays 1.25x faster during it. The music slot (`Config.Sounds.Music`) is empty until a track id is pasted in.
+- Input: Q + A/D while ragdolled (plain Q while down = side dash to the camera's right). It ignores the dash
+  cooldown but starts it. Earliest 8f after the knockdown, so the knockdown always reads.
+- Unescapable knockdowns are marked in the move data (`Unescapable = true`): Rook, Counter-Gambit strike, the
+  domain finisher. M1 knockdowns (hit 4, uppercut, downslam) are escapable: that's the point of the Clock.
+
+**Eval bar and awakening**
+- Fills 1.25 per damage dealt (max 100, so ~80 damage dealt to fill), drains 0.25 per damage taken. Shown as a
+  pawn score (0.0 to 9.9); full shows "M1".
+- Awakening: 25 s, cooldowns x0.6. Awakening spends the whole bar (back to 0.0) and it doesn't refill while
+  awakened. Title "AWAKEN":
+  Gotham's real awakening ("Vs. The World") stays parked as an open question.
+- One domain per awakening. The 1.25 s wind-up doesn't lock anyone and has no i-frames; the camera move only
+  plays for Gotham. If he's hit during it the domain is cancelled ("Mistake" + "DOMAIN INTERRUPTED") and he can
+  retry after 3 s while still awakened. The studio set appears when the domain actually opens.
+- Finisher: 25 damage, never lethal (leaves 1 HP), unescapable. No lethal domains.
+
+**Takeback and touch-move**
+- R during the wind-up (startup) of an M1 or skill: the move is cancelled with no end lag, the skill's cooldown is
+  cleared, and an M1 string steps back one hit. Cooldown 4 s; costs 5 Eval (usable at 0 Eval: it just pays
+  nothing). Rook's HP cost is refunded. Not for dashes, En Passant, the counter stance or the domain.
+- Touch-move is server-side: once a move's wind-up starts, other inputs are refused ("Touch-move!" toast) unless
+  it's Takeback. Buffered inputs still work as before.
+
+**Forward dash attack**
+- Travel 10f (no recovery on the dash itself), then a 4f strike (5 damage) and 12f recovery. If it's blocked the
+  dasher gets 28f extra stun on top of the blocked hitstop: the blocker has a 19f window to punish (unit-tested).
+
+**Zugzwang and finishers**
+- Zugzwang is the only status effect: 2 s of no blocking, applied by Knight Fork hits. Purple tag over the head.
+- K.O. verdict waits 0.5 s (`StalemateWindowSeconds`): one K.O. = a king topples beside them ("CHECKMATE") with a
+  short slow-mo; two K.O.s inside the window = two kings standing ("STALEMATE ½-½").
+- "En passant is forced": if En Passant was ready and an enemy dashed (or a projectile passed) next to Gotham and
+  he didn't use it, a "?" Mistake badge and the text pop. Projectiles count; 3 s cooldown so it can't spam.
+
+**HP scale and dummies**
+- Fighters 100 HP; skills 8-20 (Rook 18, Knight Fork 9, En Passant capture 14, Counter 12); M1 4/4/4/6, air 6.
+  Both dummies have 100 HP; their counter and throw do 8.
+- Sparring dummy escapes ragdolls when its Clock allows it, with a difficulty chance (Easy 25 %, Normal 50 %,
+  Hard 80 %), and never tries to block while in Zugzwang.
+- Developer tools (dummy menu, debug-allowed only): Fill my Eval bar, Empty my clock, Double K.O. test.
+
+**Not done on purpose** (doc's "Don't copy"): no domain clashes, no other status effects, no wall jumps, no
+low-HP mobility loss, no throwables, cooldowns kept short. Kept: parry window, frame data, Brilliant perfect
+dodge. Sound effects are Roblox stock placeholders; voice slots are empty with subtitles (no real voices).
+selene is still unavailable on this aarch64 server (see "Tooling"); luau-lsp analysis is clean.

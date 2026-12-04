@@ -4,6 +4,8 @@
 	Frame bar colours (Config.Debug.FrameBarColors): startup green, active red, recovery dark blue,
 	i-frames light blue (strip under the bar), hitstop white, passive tell (extra startup) yellow.
 	A white cursor sweeps across as the move plays (slow-mo it with the dummy menu to read it frame by frame).
+	Above the bars, one line per fighter with the combat systems v2 state: Clock, Eval, whether a ragdoll escape is
+	allowed right now, Zugzwang and awakening time left.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -15,6 +17,7 @@ local Config = require(Shared.Config)
 local CombatClock = require(Shared.CombatClock)
 local Characters = require(Shared.Characters)
 local MoveTimeline = require(Shared.Core.MoveTimeline)
+local ChessClock = require(Shared.Core.ChessClock)
 local Vec = require(Shared.Util.Vec)
 
 local Client = script.Parent.Parent
@@ -35,6 +38,7 @@ local container: Frame
 local rows: { [Model]: any } = {}
 local rowOrder = 0
 local hurtboxes: { [Model]: BoxHandleAdornment } = {}
+local stateLabel: TextLabel
 
 local function color(name: string): Color3
 	return Vec.color(D.FrameBarColors[name])
@@ -191,6 +195,29 @@ local function step()
 		return
 	end
 	local now = CombatClock.now()
+	local lines = {}
+	for _, m in Fighters.all() do
+		local name = if Fighters.isMe(m) then "You" else tostring(m:GetAttribute("DummyTitle") or m.Name)
+		local parts = {
+			string.format("%-16s Clock %s%s", name, ChessClock.format(m:GetAttribute("Clock") or 0), if m:GetAttribute("ClockLow") then " LOW" else ""),
+			"Eval " .. tostring(m:GetAttribute("EvalText") or "?"),
+		}
+		local stunned = m:GetAttribute("Stunned") or ""
+		if stunned == "Ragdoll" then
+			table.insert(parts, if m:GetAttribute("Unescapable") then "Down (unescapable)" elseif m:GetAttribute("CanEscape") then "Down (can escape)" else "Down (no escape)")
+		end
+		local z = (m:GetAttribute("ZugzwangUntil") or 0) - now
+		if z > 0 then
+			table.insert(parts, string.format("Zugzwang %.1fs", z))
+		end
+		local a = (m:GetAttribute("AwakenedUntil") or 0) - now
+		if a > 0 then
+			table.insert(parts, string.format("Awakened %.0fs, domains left %d", a, m:GetAttribute("DomainsLeft") or 0))
+		end
+		table.insert(lines, table.concat(parts, "  |  "))
+	end
+	stateLabel.Text = table.concat(lines, "\n")
+	stateLabel.Size = UDim2.new(1, 0, 0, 14 * math.max(1, #lines))
 	for m, r in rows do
 		if m.Parent == nil then
 			r.frame:Destroy()
@@ -212,7 +239,7 @@ function DebugOverlay.init(visible: boolean)
 	container = Theme.make("Frame", {
 		AnchorPoint = Vector2.new(0.5, 1),
 		Position = UDim2.new(0.5, 0, 1, -110),
-		Size = UDim2.fromOffset(620, 160),
+		Size = UDim2.fromOffset(620, 210),
 		BackgroundColor3 = Theme.Panel,
 		BackgroundTransparency = 0.25,
 		Parent = gui,
@@ -234,6 +261,18 @@ function DebugOverlay.init(visible: boolean)
 		Theme.label({ Text = if name == "IFrames" then "i-frames" else string.lower(name), Size = UDim2.fromOffset(70, 14), Position = UDim2.fromOffset(lx + 13, 0), TextXAlignment = Enum.TextXAlignment.Left, Parent = legend })
 		lx += 90
 	end
+	stateLabel = Theme.label({
+		Text = "",
+		Size = UDim2.new(1, 0, 0, 14),
+		LayoutOrder = -2,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		TextYAlignment = Enum.TextYAlignment.Top,
+		Font = Enum.Font.Code,
+		TextScaled = false,
+		TextSize = 13,
+		TextColor3 = Color3.fromRGB(230, 230, 230),
+		Parent = container,
+	})
 	if allowed then
 		gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	end

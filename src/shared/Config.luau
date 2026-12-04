@@ -1,0 +1,670 @@
+--!strict
+--[[
+	CONFIG: every tunable number in the game lives here.
+
+	How to tune (no programming needed):
+	  1. Open this file (ReplicatedStorage > Shared > Config in Studio, or src/shared/Config.luau in the repo).
+	  2. Change a number. Each value has a comment saying what it does and which unit it uses.
+	  3. Stop and press Play again.
+
+	Units used in this file:
+	  - "f"  = frames at 60 fps (1 frame = 16.7 ms). 6f = 0.1 seconds.
+	  - "s"  = seconds.
+	  - "studs" = Roblox distance units (a default character is about 5 studs tall).
+	  - Colours are {R, G, B} from 0 to 255.
+	  - Vectors are {X, Y, Z}. In hitbox offsets, negative Z means "in front of the character".
+
+	This module is pure data: it must never use Roblox APIs, so the Lune unit tests can load it.
+]]
+
+local Config = {}
+
+-- Everything is measured in frames at this rate. Do not change this unless you also rescale every frame value.
+Config.FPS = 60
+
+--------------------------------------------------------------------------------------------------
+-- FIGHTERS (shared by every character unless a character overrides it)
+--------------------------------------------------------------------------------------------------
+Config.Fighter = {
+	MaxHealth = 100,
+	WalkSpeed = 18, -- normal running speed (studs per second)
+	JumpPower = 50,
+	BlockWalkSpeed = 7, -- speed while holding block
+	StunWalkSpeed = 3, -- speed while in hitstun
+	AttackWalkSpeed = 6, -- speed during an attack's startup/active/recovery
+	HurtboxHalfSize = { 1.6, 2.6, 1.2 }, -- half-size of the box around a character that attacks must touch
+	-- Players do not physically bump into each other (lets dashes pass through, like most battlegrounds games).
+	FightersCollideWithEachOther = false,
+}
+
+--------------------------------------------------------------------------------------------------
+-- M1 COMBO (left click). Spec: docs/mvp.md section 2.
+--------------------------------------------------------------------------------------------------
+Config.M1 = {
+	-- The next M1 must be pressed within this many frames of the last hit's active frames ending, or the combo resets.
+	ChainWindowFrames = 20,
+	-- If you click this many frames (or fewer) before your current swing ends, the click is remembered and fires
+	-- the moment the swing ends. Makes mashing feel responsive instead of eating inputs.
+	InputBufferFrames = 8,
+	-- After hit 4 you cannot start a new string for this long (stops infinite loops).
+	StringEndCooldownFrames = 30,
+	-- Holding left click keeps chaining.
+	HoldToChain = true,
+	-- Landing all 4 hits of one string on the same target shows "!" (Good).
+	CleanComboAnnotation = true,
+
+	Hits = {
+		{
+			Name = "Jab",
+			Startup = 5,
+			Active = 3,
+			Recovery = 8,
+			Hitstun = 14,
+			Damage = 4,
+			HitstopFrames = 3,
+			Shake = "Light",
+			KnockbackSpeed = 8, -- studs per second push on the target
+			KnockbackFrames = 6,
+			LungeSpeed = 10, -- small forward step for the attacker during startup (studs per second)
+			GuardDamage = 18, -- how much a blocked hit fills the target's guard meter
+			EloDrop = 50, -- rating drop inside Guess the Elo
+			Hitbox = { Size = { 5, 5, 5 }, Offset = { 0, 0, -3 } },
+		},
+		{
+			Name = "Cross",
+			Startup = 5,
+			Active = 3,
+			Recovery = 8,
+			Hitstun = 14,
+			Damage = 4,
+			HitstopFrames = 3,
+			Shake = "Light",
+			KnockbackSpeed = 8,
+			KnockbackFrames = 6,
+			LungeSpeed = 10,
+			GuardDamage = 18,
+			EloDrop = 50,
+			Hitbox = { Size = { 5, 5, 5 }, Offset = { 0, 0, -3 } },
+		},
+		{
+			Name = "Hook",
+			Startup = 6,
+			Active = 3,
+			Recovery = 10,
+			Hitstun = 16,
+			Damage = 4,
+			HitstopFrames = 3,
+			Shake = "Light",
+			KnockbackSpeed = 10,
+			KnockbackFrames = 6,
+			LungeSpeed = 10,
+			GuardDamage = 18,
+			EloDrop = 60,
+			Hitbox = { Size = { 6, 5, 5 }, Offset = { 0, 0, -3 } },
+		},
+		{
+			Name = "Launcher",
+			Startup = 8,
+			Active = 4,
+			Recovery = 18,
+			Hitstun = 0, -- hit 4 ragdolls instead of hitstun
+			Damage = 6,
+			HitstopFrames = 6,
+			Shake = "Light",
+			KnockbackSpeed = 55, -- launch away
+			KnockupSpeed = 28, -- launch upward
+			KnockbackFrames = 10,
+			LungeSpeed = 14,
+			Ragdoll = true,
+			RagdollFrames = 40, -- the "short ragdoll" after the launcher
+			BreaksGuard = true, -- hit 4 breaks block
+			GuardDamage = 0,
+			EloDrop = 100,
+			Hitbox = { Size = { 6, 6, 6 }, Offset = { 0, 0, -3.5 } },
+		},
+	},
+}
+
+--------------------------------------------------------------------------------------------------
+-- HITSTOP (both fighters freeze on impact). The most important feel lever.
+--------------------------------------------------------------------------------------------------
+Config.Hitstop = {
+	-- Hitstop for M1s lives on each M1 hit above. These are the other tiers from the spec.
+	SkillFrames = 10, -- default for skills that don't set their own (spec: 8-12f)
+	FinisherFrames = 20,
+	BlockedMultiplier = 0.5, -- blocked hits freeze for half as long
+	ParryFrames = 8, -- freeze when a parry lands
+	-- If true, the attacker's move timeline pauses during hitstop (recovery is pushed back by the freeze).
+	PausesAttackerTimeline = true,
+}
+
+--------------------------------------------------------------------------------------------------
+-- BLOCK, PARRY, GUARD BREAK
+--------------------------------------------------------------------------------------------------
+Config.Block = {
+	DamageReduction = 0.8, -- block cuts damage by 80%
+	FrontArcDegrees = 200, -- block only works against attacks from inside this arc in front of you
+	GuardMeterMax = 100,
+	GuardRegenDelaySeconds = 1.0, -- after you stop blocking, the meter waits this long before draining
+	GuardRegenPerSecond = 35, -- how fast the guard meter empties again
+	GuardBreakStunFrames = 60, -- stun when your guard breaks (spec: 60f)
+}
+
+Config.Parry = {
+	WindowFrames = 6, -- the first 6 frames of a block press are a parry (spec)
+	AttackerStunFrames = 30, -- a successful parry stuns the attacker for 30f (spec)
+	-- Anti-mash: if you press block again within this many frames of releasing it, that press gets no parry window.
+	RepressLockoutFrames = 20,
+}
+
+--------------------------------------------------------------------------------------------------
+-- KNOCKBACK, RAGDOLL, GET-UP
+--------------------------------------------------------------------------------------------------
+Config.Ragdoll = {
+	DefaultFrames = 40, -- ragdoll length when a move doesn't set its own
+	GetUpFrames = 18, -- the get-up animation (invulnerable, cannot act)
+	WakeUpIFrames = 30, -- invulnerable for 30f after getting up (spec), cancelled if you attack
+	-- Hits on a ragdolled fighter still deal damage but never extend the ragdoll (anti-juggle).
+	HitsExtendRagdoll = false,
+}
+
+--------------------------------------------------------------------------------------------------
+-- DASHES (Q + direction). Spec: docs/mvp.md section 3.
+-- I-frame windows count frames from the start of the dash: frame 1 is the first frame.
+--------------------------------------------------------------------------------------------------
+Config.Dash = {
+	Side = {
+		TotalFrames = 16,
+		RecoveryFrames = 4, -- last frames of the dash; never invulnerable
+		IFrames = { From = 3, To = 12 },
+		CooldownSeconds = 2.0,
+		Distance = 16, -- studs travelled
+	},
+	Back = {
+		TotalFrames = 14,
+		RecoveryFrames = 5,
+		IFrames = { From = 2, To = 9 },
+		CooldownSeconds = 2.5,
+		Distance = 14,
+	},
+	Front = {
+		TotalFrames = 14,
+		RecoveryFrames = 4,
+		IFrames = nil, -- front dash has NO i-frames: a risky gap-closer
+		CooldownSeconds = 1.5,
+		Distance = 20,
+	},
+	-- Anti-abuse: two side/back dashes "in a row" (the second starts within this many seconds of the first)
+	-- put BOTH side and back dash on a shared cooldown.
+	ConsecutiveWindowSeconds = 1.0,
+	SharedCooldownSeconds = 3.0,
+	-- Movement input needs to point this much forward/back to count as a front/back dash, otherwise it's a side dash.
+	DirectionThreshold = 0.5,
+}
+
+--------------------------------------------------------------------------------------------------
+-- PERFECT DODGE ("Brilliant dodge")
+--------------------------------------------------------------------------------------------------
+Config.PerfectDodge = {
+	-- A dodge counts as perfect if it started at most this many frames before the hit would have landed.
+	-- Raise to 6-8 if it feels impossible; lower to 3 to make it elite-only.
+	WindowFrames = 4,
+	SlowMoScale = 0.3, -- game speed during the slow-mo (0.3 = 30% speed)
+	SlowMoSeconds = 0.3, -- real-time length of the slow-mo
+	CooldownRefundSeconds = 0.5, -- refund on the dodge's cooldown
+}
+
+--------------------------------------------------------------------------------------------------
+-- NETWORKING / LAG COMPENSATION
+--------------------------------------------------------------------------------------------------
+Config.LagComp = {
+	MaxRewindSeconds = 0.1, -- hits are checked against where the target was up to 100 ms ago
+	HistorySeconds = 0.5, -- how much position history the server keeps per fighter
+	-- Also test the target's current position (attacker-favoured "either counts").
+	AlsoCheckCurrentPosition = true,
+}
+
+--------------------------------------------------------------------------------------------------
+-- SCREEN SHAKE TIERS
+--------------------------------------------------------------------------------------------------
+Config.Shake = {
+	Light = { Amplitude = 0.25, Frequency = 28, Seconds = 0.12 },
+	Medium = { Amplitude = 0.6, Frequency = 22, Seconds = 0.25 },
+	Heavy = { Amplitude = 1.3, Frequency = 16, Seconds = 0.5 },
+	-- Shake is scaled down for hits you only watch (not involved in).
+	BystanderScale = 0.4,
+}
+
+--------------------------------------------------------------------------------------------------
+-- I-FRAME VISUAL TELL (afterimage + desaturation)
+--------------------------------------------------------------------------------------------------
+Config.Afterimage = {
+	SpawnIntervalSeconds = 0.025, -- how often a ghost copy is left behind
+	FadeSeconds = 0.22,
+	StartTransparency = 0.45,
+	Color = { 180, 200, 255 }, -- pale blue ghost
+	DesaturateColor = { 150, 150, 160 }, -- silhouette tint while invulnerable
+	DesaturateFillTransparency = 0.55,
+}
+
+--------------------------------------------------------------------------------------------------
+-- CHESS ANNOTATION POP-UPS
+--------------------------------------------------------------------------------------------------
+Config.Annotations = {
+	Brilliant = { Text = "!!", Color = { 28, 196, 190 } }, -- teal
+	Good = { Text = "!", Color = { 92, 200, 80 } }, -- green
+	Dubious = { Text = "?!", Color = { 240, 210, 40 } }, -- yellow
+	Mistake = { Text = "?", Color = { 245, 140, 40 } }, -- orange
+	Blunder = { Text = "??", Color = { 225, 50, 50 } }, -- red
+	PopSeconds = 1.1,
+	RiseStuds = 3,
+	SizeStuds = 4,
+}
+
+--------------------------------------------------------------------------------------------------
+-- CUTSCENES (shared camera/lock system)
+--------------------------------------------------------------------------------------------------
+Config.Cutscene = {
+	MaxSeconds = 4.0, -- combat cutscenes must be shorter than this (spec). Enforced in code.
+	LetterboxHeightScale = 0.11, -- black bars as a fraction of screen height
+	LetterboxTweenSeconds = 0.12,
+}
+
+--------------------------------------------------------------------------------------------------
+-- SLOW MOTION
+--------------------------------------------------------------------------------------------------
+Config.SlowMo = {
+	DebugScale = 0.25, -- the debug overlay's slow-motion toggle
+	ColorSaturation = -0.35, -- screen desaturation during gameplay slow-mo
+}
+
+--------------------------------------------------------------------------------------------------
+-- UI
+--------------------------------------------------------------------------------------------------
+Config.UI = {
+	SubtitleSeconds = 1.4, -- how long a voice-line subtitle stays on screen
+	DamageNumberSeconds = 0.8,
+}
+
+--------------------------------------------------------------------------------------------------
+-- CAMERA
+--------------------------------------------------------------------------------------------------
+Config.Camera = {
+	DefaultFOV = 70,
+	FovPunchDegrees = 8, -- quick zoom on big impacts
+	FovPunchSeconds = 0.18,
+}
+
+--------------------------------------------------------------------------------------------------
+-- INPUT (key names are Roblox KeyCode names)
+--------------------------------------------------------------------------------------------------
+Config.Keybinds = {
+	M1 = "MouseButton1",
+	Block = "F",
+	Dash = "Q",
+	Skill1 = "One",
+	Skill2 = "Two",
+	Skill3 = "Three",
+	Domain = "G",
+	ToggleDummyMenu = "M",
+	ToggleDebug = "P",
+}
+
+--------------------------------------------------------------------------------------------------
+-- COMBO COUNTER / DPS (dummy display)
+--------------------------------------------------------------------------------------------------
+Config.ComboMeter = {
+	ResetAfterSeconds = 1.2, -- combo counter resets if the target isn't hit for this long
+	DpsWindowSeconds = 3.0, -- damage per second is averaged over this window
+}
+
+--------------------------------------------------------------------------------------------------
+-- TRAINING DUMMY
+--------------------------------------------------------------------------------------------------
+Config.Dummy = {
+	MaxHealth = 300,
+	AutoHealAfterSeconds = 5, -- dummy refills HP if it hasn't been hit for this long (0 = never)
+	RespawnAfterKOSeconds = 2,
+	WalkSpeed = 14,
+	SpawnOffset = { 0, 0, -20 }, -- relative to the arena centre
+	SecondDummyOffset = { 10, 0, -26 },
+	ApproachDistance = 6, -- attacking modes walk to this range before swinging
+	RangeToleranceStuds = 1.5, -- "close enough" slack when walking to a range
+	Block = {
+		-- Block mode: the dummy drops and re-raises its guard on this cycle so its parry window is visible.
+		RepressIntervalSeconds = 2.5,
+		ReleaseSeconds = 0.25,
+	},
+	Counter = {
+		-- "Counter on hit 3": after taking hit 3 of a string, the dummy bursts out and swings back.
+		StartupFrames = 16,
+		ActiveFrames = 4,
+		RecoveryFrames = 18,
+		Damage = 7,
+		Hitstun = 18,
+	},
+	DashSpam = {
+		IntervalSeconds = 1.4, -- time between dashes
+		Distance = 26, -- long dashes that pass through you
+		TotalFrames = 18,
+		PreferredRange = 14,
+		MaxStartRangeMultiplier = 1.6, -- farther than PreferredRange x this: walk closer before dashing
+	},
+	Repeat = {
+		IntervalSeconds = 1.6, -- time between repeated swings
+		MoveId = "Strike", -- which dummy move it repeats
+	},
+	Projectile = {
+		IntervalSeconds = 2.0,
+		PreferredRange = 40,
+		RangeToleranceStuds = 6,
+	},
+	-- Dummy-only moves (the dummy is built as a character too).
+	Strike = {
+		Startup = 12,
+		Active = 4,
+		Recovery = 16,
+		Damage = 8,
+		Hitstun = 18,
+		HitstopFrames = 4,
+		GuardDamage = 25,
+		EloDrop = 75,
+		KnockbackSpeed = 14,
+		KnockbackFrames = 8,
+		Hitbox = { Size = { 6, 6, 6 }, Offset = { 0, 0, -3.5 } },
+		CooldownSeconds = 0,
+	},
+	Throw = {
+		Startup = 14,
+		Active = 1,
+		Recovery = 16,
+		Damage = 6,
+		Hitstun = 16,
+		HitstopFrames = 4,
+		GuardDamage = 20,
+		EloDrop = 75,
+		SpeedStudsPerSecond = 70,
+		RangeStuds = 90,
+		RadiusStuds = 1.5,
+		KnockbackSpeed = 12,
+		KnockbackFrames = 8,
+		CooldownSeconds = 0,
+	},
+}
+
+--------------------------------------------------------------------------------------------------
+-- DEBUG OVERLAY (developer only)
+--------------------------------------------------------------------------------------------------
+Config.Debug = {
+	-- Outside Studio, only the place owner sees the debug tools unless this is true.
+	AllowInLiveGame = false,
+	ShowOverlayOnStart = true,
+	ShowHitboxesOnStart = false,
+	HitboxShowSeconds = 0.25, -- how long an attack hitbox stays drawn
+	FrameBarPixelsPerFrame = 6,
+	FrameBarColors = {
+		Startup = { 80, 200, 90 }, -- green
+		Active = { 230, 60, 60 }, -- red
+		Recovery = { 70, 110, 220 }, -- dark blue
+		IFrames = { 90, 200, 255 }, -- light blue highlight strip
+		Hitstop = { 240, 240, 240 },
+		Tell = { 240, 210, 40 }, -- extra startup added by Gotham's passive
+	},
+	HitboxColor = { 255, 40, 40 },
+	HurtboxColor = { 60, 160, 255 },
+}
+
+--------------------------------------------------------------------------------------------------
+-- ARENA ("the Studio")
+--------------------------------------------------------------------------------------------------
+Config.Arena = {
+	Size = 160, -- square arena, studs per side
+	SquaresPerSide = 8, -- the floor is a chessboard
+	WallHeight = 30,
+	LightColor = { 255, 240, 210 },
+	Gold = { 212, 175, 55 },
+	Black = { 28, 28, 30 },
+	White = { 232, 228, 218 },
+}
+
+--------------------------------------------------------------------------------------------------
+-- SOUNDS. Every slot is a placeholder you can swap for an uploaded asset id ("rbxassetid://123").
+-- Voice lines are EMPTY on purpose: never use a real person's voice. Record a sound-alike, upload it, paste its id.
+-- While a voice slot is empty, its line is shown as an on-screen subtitle so you can still see it fire.
+--------------------------------------------------------------------------------------------------
+Config.Sounds = {
+	M1Swing = { Id = "rbxasset://sounds/swordslash.wav", Volume = 0.35, Pitch = 1.6 },
+	M1Hit = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 0.9, Pitch = 1.3 }, -- "thock" placeholder
+	M1HitHeavy = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 1.0, Pitch = 0.9 },
+	Block = { Id = "rbxasset://sounds/button.wav", Volume = 0.6, Pitch = 0.7 },
+	Parry = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.8, Pitch = 1.4 },
+	GuardBreak = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.5, Pitch = 1.8 },
+	DashWhoosh = { Id = "rbxasset://sounds/swordlunge.wav", Volume = 0.5, Pitch = 1.2 },
+	PerfectDodge = { Id = "rbxasset://sounds/swordlunge.wav", Volume = 0.8, Pitch = 0.7 },
+	ClockClick = { Id = "rbxasset://sounds/clickfast.wav", Volume = 0.9, Pitch = 1.0 },
+	ChatPing = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.35, Pitch = 2.0 },
+	RookCast = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.6, Pitch = 0.6 },
+	RookImpact = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.8, Pitch = 1.1 },
+	RookShatter = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.6, Pitch = 2.2 },
+	KnightLand = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 1.0, Pitch = 0.7 },
+	Lightning = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.6, Pitch = 0.5 },
+	Glitch = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.5, Pitch = 3.0 },
+	GlassShatter = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 1.0, Pitch = 1.6 },
+	TellChime = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.5, Pitch = 1.0 },
+
+	-- Voice line placeholder slots (empty = subtitle only).
+	VO_TheRook = { Id = "", Volume = 1, Pitch = 1, Subtitle = "THE ROOOOOK!" },
+	VO_RookMiss = { Id = "", Volume = 1, Pitch = 1, Subtitle = "...oh no." },
+	VO_HolyHell = { Id = "", Volume = 1, Pitch = 1, Subtitle = "HOLY HELL" },
+	VO_KnightFork = { Id = "", Volume = 1, Pitch = 1, Subtitle = "Fork!" },
+	VO_DomainCast = { Id = "", Volume = 1, Pitch = 1, Subtitle = "Welcome back to Guess the Elo." },
+	VO_ThreeHundred = { Id = "", Volume = 1, Pitch = 1, Subtitle = "IT'S THREE HUNDRED?!" },
+}
+
+--------------------------------------------------------------------------------------------------
+-- ANIMATION OVERRIDES
+-- Every move animation is generated by code from the frame data. To use a hand-made animation instead,
+-- upload it in Studio and paste its id here, e.g. M1_1 = "rbxassetid://1234567". Leave "" to keep the generated one.
+-- The uploaded animation is automatically sped up/slowed down to match the frame data.
+--------------------------------------------------------------------------------------------------
+Config.AnimationOverrides = {
+	Idle = "",
+	M1_1 = "",
+	M1_2 = "",
+	M1_3 = "",
+	M1_4 = "",
+	DashSideLeft = "",
+	DashSideRight = "",
+	DashBack = "",
+	DashFront = "",
+	Block = "",
+	Parry = "",
+	GuardBroken = "",
+	Hitstun = "",
+	GetUp = "",
+	RookThrow = "",
+	RookFacepalm = "",
+	EnPassantLeft = "",
+	EnPassantRight = "",
+	KnightFork = "",
+	DomainCast = "",
+	FinisherReaction = "",
+	DummyStrike = "",
+	DummyCounter = "",
+	DummyThrow = "",
+}
+
+Config.Animation = {
+	FadeInSeconds = 0.05,
+	FadeOutSeconds = 0.08,
+}
+
+--------------------------------------------------------------------------------------------------
+-- CHARACTERS
+--------------------------------------------------------------------------------------------------
+Config.Characters = {}
+
+-- GothamChess. Design: characters/gotham.md. Spec numbers: docs/mvp.md section 4.
+Config.Characters.Gotham = {
+	-- Shown in the HUD. See docs/guardrails.md: switch to a parody name before any public release.
+	DisplayName = "GothamChess",
+
+	-- Passive: Internet's Chess Teacher.
+	Passive = {
+		TriggerOnUse = 3, -- the 3rd use of the same move in a row is telegraphed
+		TellLeadSeconds = 0.4, -- the yellow outline + "?!" shows this long before the move fires
+		ForgetAfterSeconds = 6, -- uses further apart than this don't count as "in a row"
+		TrackRangeStuds = 60, -- only moves used near Gotham count as "used on him"
+		KeepTellingWhileRepeating = true, -- the 4th, 5th... repeat are telegraphed too
+		OutlineColor = { 240, 210, 40 },
+	},
+
+	-- Move 1: THE ROOOOK! (key 1)
+	Rook = {
+		StartupFrames = 18, -- deliberately slow and punishable (spec)
+		ActiveFrames = 1, -- the release frame
+		RecoveryFrames = 22,
+		CooldownSeconds = 10,
+		HpCostFraction = 0.10, -- costs 10% of CURRENT HP on cast (spec)
+		MinHealthAfterCost = 1, -- the cost can never kill you
+		Damage = 18,
+		HitstopFrames = 12, -- spec
+		Shake = "Medium",
+		KnockbackSpeed = 45,
+		KnockupSpeed = 22,
+		KnockbackFrames = 10,
+		RagdollFrames = 60, -- knockdown
+		GuardDamage = 45,
+		EloDrop = 150,
+		SpeedStudsPerSecond = 85, -- "medium speed"
+		RangeStuds = 110,
+		RadiusStuds = 2.5,
+		SpawnOffset = { 1.5, 1.5, -2.5 }, -- where the rook leaves Gotham's hand
+		CameraTrackFrames = 6, -- the caster's camera follows the rook for 6 frames (spec)
+		HealStreamSeconds = 0.7,
+		FacepalmFrames = 45, -- miss reaction length
+	},
+
+	-- Move 2: En Passant (key 2). A/D picks the diagonal; no input = forward-right.
+	EnPassant = {
+		TotalFrames = 20,
+		RecoveryFrames = 6,
+		IFrames = { From = 2, To = 14 }, -- spec
+		CooldownSeconds = 7,
+		DistanceStuds = 12, -- diagonal step length
+		CaptureRadiusStuds = 8, -- an enemy dash/projectile this close during the i-frames gets captured
+		CaptureCounterMaxRange = 120, -- the ghost pawn will chase a projectile's thrower up to this far
+		CaptureDamage = 14, -- bonus damage on capture
+		CaptureHitstopFrames = 10, -- spec
+		CaptureSlowMoScale = 0.3,
+		CaptureSlowMoSeconds = 0.2, -- spec
+		CaptureStunFrames = 40,
+		CaptureKnockbackSpeed = 30,
+		CaptureKnockupSpeed = 12,
+		CaptureGuardDamage = 50,
+		CaptureEloDrop = 125,
+		Shake = "Medium",
+	},
+
+	-- Move 3: Knight Fork (key 3). A/D picks the side of the L; no input = right.
+	KnightFork = {
+		RiseFrames = 14, -- up-and-forward part of the L
+		CutFrames = 8, -- sharp sideways cut
+		ActiveFrames = 3, -- landing AoE
+		RecoveryFrames = 16,
+		CooldownSeconds = 9,
+		ForwardStuds = 16,
+		SideStuds = 8,
+		RiseHeightStuds = 8,
+		RadiusStuds = 11, -- landing AoE radius
+		MaxTargets = 2, -- spec
+		StunFrames = 45, -- spec
+		Damage = 9,
+		HitstopFrames = 9,
+		Shake = "Medium",
+		KnockbackSpeed = 6,
+		KnockbackFrames = 6,
+		GuardDamage = 30,
+		EloDrop = 100,
+		LightningSeconds = 0.5,
+	},
+
+	-- Domain: Guess the Elo (key G).
+	Domain = {
+		CastFrames = 90, -- 1.5s cast cutscene, invulnerable throughout (spec)
+		DurationSeconds = 20, -- spec
+		CooldownSeconds = 120, -- "one per fight". The dummy menu's Reset clears it.
+		RadiusStuds = 60, -- enemies inside this radius when the cast ends are trapped and rated
+		TrapEnemies = true, -- an invisible wall keeps rated enemies inside
+		StartRating = 2000, -- spec
+		WhiffDrop = 75, -- each attack the enemy whiffs (spec)
+		MaxDropPerSecond = 250, -- cap (spec)
+		CapWindowSeconds = 1.0,
+		FinisherAt = 300, -- spec
+		-- Damage multiplier tiers (Gotham vs the rated enemy). Spec: 2000-1500 x1.0, 1499-1000 x1.15,
+		-- 999-500 x1.3, under 500 x1.5. A tier applies when rating >= Min.
+		Tiers = {
+			{ Min = 1500, Multiplier = 1.0 },
+			{ Min = 1000, Multiplier = 1.15 },
+			{ Min = 500, Multiplier = 1.3 },
+			{ Min = -math.huge, Multiplier = 1.5 },
+		},
+		FinisherDamage = 40, -- heavy damage, not an instant kill (spec balance note)
+		FinisherInstantKill = false, -- set true to make the 300 finisher a kill
+		FinisherHitstopFrames = 20, -- spec
+		FinisherSlowMoScale = 0.3,
+		FinisherSlowMoSeconds = 0.4,
+		EndAfterFinisher = true,
+		ChatIntervalSeconds = 1.1, -- how often the fake chat posts a message
+		BigHitDrop = 100, -- rating drops this big make chat react
+		HeadsetColor = { 30, 30, 34 },
+	},
+}
+
+--------------------------------------------------------------------------------------------------
+-- CUTSCENE SHOT LISTS (seconds). Every cutscene goes through the shared system and must stay under
+-- Config.Cutscene.MaxSeconds. LockParticipants: everyone involved is frozen and invulnerable throughout.
+--------------------------------------------------------------------------------------------------
+Config.Cutscenes = {
+	-- THE ROOOOK!: camera-only beat for the thrower (the throw happens before we know if it hits).
+	RookTrack = {
+		Letterbox = false,
+		LockParticipants = false,
+		Shots = { { Name = "TrackRook", Seconds = 6 / 60 } },
+	},
+	-- En Passant capture (~0.8s, spec).
+	EnPassantCapture = {
+		Letterbox = false,
+		LockParticipants = true,
+		Shots = {
+			{ Name = "SnapSide", Seconds = 0.2 }, -- 0.2s slow-mo, camera snaps to the side
+			{ Name = "GhostStrike", Seconds = 0.35 }, -- ghost pawn strikes from behind
+			{ Name = "HolyHell", Seconds = 0.25 }, -- text pop + voice line
+		},
+	},
+	-- Guess the Elo cast (~1.5s, spec).
+	DomainCast = {
+		Letterbox = true,
+		LockParticipants = true,
+		Shots = {
+			{ Name = "Headset", Seconds = 0.55 }, -- Gotham puts on a headset
+			{ Name = "Glitch", Seconds = 0.5 }, -- glitch ripple, arena dissolves into the stream layout
+			{ Name = "Rating", Seconds = 0.45 }, -- "2000" appears over the enemy with a clock click
+		},
+	},
+	-- The 300 finisher (~4s in the spec; kept under the 4s rule).
+	Finisher = {
+		Letterbox = true,
+		LockParticipants = true,
+		Shots = {
+			{ Name = "Freeze", Seconds = 0.3 }, -- everything freezes
+			{ Name = "Webcam", Seconds = 1.1 }, -- snap to the webcam: "IT'S THREE HUNDRED?!"
+			{ Name = "SkyWhip", Seconds = 0.5 }, -- camera whips up to the sky
+			{ Name = "RookFall", Seconds = 0.6 }, -- a giant rook falls
+			{ Name = "Impact", Seconds = 0.8 }, -- hitstop, white flash, glass shatter
+			{ Name = "Return", Seconds = 0.4 }, -- back to the arena
+		},
+	},
+}
+
+return Config

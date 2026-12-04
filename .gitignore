@@ -1,0 +1,5 @@
+sourcemap.json
+/build/
+*.rbxl.lock
+*.rbxlx.lock
+roblox.d.luau

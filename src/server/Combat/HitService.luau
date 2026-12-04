@@ -1,0 +1,258 @@
+--[[
+	HitService: applies a hit from an attacker to a target.
+
+	Decides the outcome with the pure HitResolver, then applies every consequence: damage, hitstun, guard break,
+	parry stun, ragdoll, knockback, hitstop on both fighters, screen shake tier, annotations, combo meter,
+	perfect-dodge slow-mo, and fires hooks so passives and the domain can react.
+]]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared.Config)
+local FighterState = require(Shared.Core.FighterState)
+local Guard = require(Shared.Core.Guard)
+local DashRules = require(Shared.Core.DashRules)
+local HitResolver = require(Shared.Core.HitResolver)
+local ComboChain = require(Shared.Core.ComboChain)
+local ComboMeter = require(Shared.Core.ComboMeter)
+local Cooldowns = require(Shared.Core.Cooldowns)
+local MoveTimeline = require(Shared.Core.MoveTimeline)
+local CombatClock = require(Shared.CombatClock)
+local Vec = require(Shared.Util.Vec)
+
+local Services = require(script.Parent.Parent.Services)
+local Hooks = require(script.Parent.Hooks)
+local Broadcast = require(script.Parent.Broadcast)
+local Physics = require(script.Parent.Physics)
+
+local HitService = {}
+
+local FPS = Config.FPS
+local DEPS = { FighterState = FighterState, Guard = Guard, DashRules = DashRules }
+
+local function frames(n: number): number
+	return n / FPS
+end
+
+-- Freeze both fighters for the hitstop. The attacker's move timeline pauses so its recovery is pushed back.
+function HitService.hitstop(attacker: any?, target: any?, seconds: number, now: number)
+	if seconds <= 0 then
+		return
+	end
+	for _, f in { attacker, target } do
+		if f then
+			FighterState.setHitstop(f.state, now, seconds)
+			if f.current and Config.Hitstop.PausesAttackerTimeline then
+				MoveTimeline.addPause(f.current.timeline, now, seconds)
+			end
+			Physics.freeze(f, seconds)
+		end
+	end
+end
+
+-- Reward a perfect dodge: slow-mo for everyone, "!!" above the dodger, refund on the dodge's cooldown.
+function HitService.perfectDodge(dodger: any, attacker: any?, source: string?)
+	local PD = Config.PerfectDodge
+	CombatClock.slowMo("PerfectDodge", PD.SlowMoScale, PD.SlowMoSeconds)
+	Broadcast.annotate(dodger.model, "Brilliant")
+	Broadcast.all({
+		Type = "PerfectDodge",
+		Model = dodger.model,
+		Attacker = attacker and attacker.model,
+		Seconds = PD.SlowMoSeconds,
+	})
+	if source == "SideDash" then
+		DashRules.refund(dodger.dash, "Side", PD.CooldownRefundSeconds)
+	elseif source == "BackDash" then
+		DashRules.refund(dodger.dash, "Back", PD.CooldownRefundSeconds)
+	elseif source then
+		Cooldowns.refund(dodger.cooldowns, source, PD.CooldownRefundSeconds)
+	end
+	if Services.MoveRunner then
+		Services.MoveRunner.sendCooldowns(dodger)
+	end
+end
+
+-- Options:
+--   direction   Vector3   knockback direction (defaults to attacker facing)
+--   origin      Vector3   where the attack comes from (for block direction; defaults to attacker position)
+--   inst        table     the attacker's move instance (for M1 combo bookkeeping, perfect-dodge dedupe)
+--   damage      number    override damage
+--   noCancel    boolean   don't cancel the target's current move
+--   extraEvent  table     merged into the Hit event (for move-specific visuals)
+-- Returns the resolver result, or nil if the target could not be hit at all.
+function HitService.apply(attacker: any, target: any, move: any, hit: any, opts: { [string]: any }?): any?
+	local o = opts or {}
+	if not target:alive() then
+		return nil
+	end
+	local now = CombatClock.now()
+	local origin: Vector3 = o.origin or attacker.root.Position
+	local toAttacker = origin - target.root.Position
+	local angle = Vec.angleBetweenFlat(target:look(), toAttacker)
+
+	local attack = {
+		Damage = o.damage or hit.Damage,
+		GuardDamage = hit.GuardDamage,
+		Parryable = hit.Parryable,
+		Blockable = hit.Blockable,
+		BreaksGuard = hit.BreaksGuard,
+	}
+	local ctx = {
+		now = now,
+		angleFromFacing = angle,
+		fps = FPS,
+		perfectDodgeFrames = Config.PerfectDodge.WindowFrames,
+	}
+	local result = HitResolver.resolve(DEPS, target.state, target.guard, attack, ctx, Config.Block, Config.Parry)
+	local inst = o.inst
+	local outcome = result.outcome
+	local shake = hit.Shake or "Light"
+	local hitstop = frames(hit.HitstopFrames or 0)
+	local direction = Vec.flat(o.direction or attacker:look())
+
+	local event = {
+		Type = "Hit",
+		Attacker = attacker.model,
+		Target = target.model,
+		MoveId = move.Id,
+		Outcome = outcome,
+		Damage = 0,
+		Hitstop = 0,
+		Shake = shake,
+		Position = target.root.Position,
+		Combo = 0,
+	}
+
+	if outcome == "Dodged" then
+		if result.perfectDodge then
+			local key = "perfect_" .. target.id
+			if not (inst and inst.data[key]) then
+				if inst then
+					inst.data[key] = true
+				end
+				HitService.perfectDodge(target, attacker, result.dodgeSource)
+			end
+		end
+		event.Perfect = result.perfectDodge
+		Hooks.fire("Dodged", attacker, target, move, result, now)
+		Broadcast.all(event)
+		return result
+	end
+
+	if outcome == "Parried" then
+		local stun = frames(Config.Parry.AttackerStunFrames)
+		local hs = frames(Config.Hitstop.ParryFrames)
+		HitService.hitstop(attacker, target, hs, now)
+		if Services.MoveRunner then
+			Services.MoveRunner.cancel(attacker, "Parried")
+		end
+		FighterState.applyStun(attacker.state, now, hs + stun, "Parried")
+		Broadcast.annotate(target.model, "Good")
+		Broadcast.annotate(attacker.model, "Mistake")
+		event.Hitstop = hs
+		event.Shake = "Light"
+		event.StunSeconds = stun
+		attacker:sync(now)
+		target:sync(now)
+		Hooks.fire("HitApplied", attacker, target, move, result, now)
+		Broadcast.all(event)
+		return result
+	end
+
+	-- Damage (domain multiplier etc. through hooks).
+	local damage = result.damage
+	for _, mult in Hooks.fire("ModifyDamage", attacker, target, damage, move) do
+		damage *= mult
+	end
+	local dealt, died = FighterState.takeDamage(target.state, damage)
+	event.Damage = dealt
+	if dealt > 0 then
+		event.Combo = ComboMeter.record(target.meter, now, dealt, Config.ComboMeter.ResetAfterSeconds)
+	end
+
+	if outcome == "Blocked" then
+		hitstop *= Config.Hitstop.BlockedMultiplier
+		HitService.hitstop(attacker, target, hitstop, now)
+		FighterState.applyStun(target.state, now, hitstop + frames(hit.Hitstun) * 0.5, "Stun")
+		event.Hitstop = hitstop
+		event.Shake = "Light"
+	elseif outcome == "GuardBreak" then
+		HitService.hitstop(attacker, target, hitstop, now)
+		if not o.noCancel and Services.MoveRunner then
+			Services.MoveRunner.cancel(target, "GuardBreak")
+		end
+		FighterState.applyStun(target.state, now, hitstop + frames(Config.Block.GuardBreakStunFrames), "GuardBreak")
+		Broadcast.sound("GuardBreak", target.model)
+		event.Hitstop = hitstop
+		event.StunSeconds = frames(Config.Block.GuardBreakStunFrames)
+	else -- "Hit"
+		HitService.hitstop(attacker, target, hitstop, now)
+		if not o.noCancel and Services.MoveRunner then
+			Services.MoveRunner.cancel(target, "Hit")
+		end
+		-- Being hit drops your block and any wake-up protection.
+		Guard.endBlock(target.guard, now, Config.Block)
+		event.Hitstop = hitstop
+		if hit.Ragdoll then
+			local R = Config.Ragdoll
+			local ragdollFrames = if hit.RagdollFrames > 0 then hit.RagdollFrames else R.DefaultFrames
+			local started = FighterState.startRagdoll(
+				target.state,
+				now + hitstop,
+				frames(ragdollFrames),
+				frames(R.GetUpFrames),
+				frames(R.WakeUpIFrames),
+				R.HitsExtendRagdoll
+			)
+			if started then
+				event.Ragdoll = true
+				event.RagdollSeconds = frames(ragdollFrames)
+				event.WakeUp = { From = target.state.getUpUntil, To = target.state.getUpUntil + frames(R.WakeUpIFrames) }
+				if Services.Combat then
+					Services.Combat.scheduleRagdoll(target, hitstop, frames(ragdollFrames))
+				end
+			end
+		elseif hit.Hitstun > 0 then
+			FighterState.applyStun(target.state, now, hitstop + frames(hit.Hitstun), "Hitstun")
+			event.StunSeconds = frames(hit.Hitstun)
+		end
+		-- Knockback after the freeze.
+		local kb = direction * hit.KnockbackSpeed + Vector3.new(0, hit.KnockupSpeed or 0, 0)
+		if kb.Magnitude > 0 then
+			CombatClock.delay(hitstop, function()
+				if target:alive() then
+					Physics.knockback(target, kb, frames(math.max(hit.KnockbackFrames, 1)))
+				end
+			end)
+		end
+		-- M1 clean-combo "!".
+		if inst and move.Params and move.Params.ComboIndex then
+			local clean = ComboChain.onHitLanded(attacker.combo, move.Params.ComboIndex, target, Config.M1)
+			if clean and Config.M1.CleanComboAnnotation then
+				Broadcast.annotate(attacker.model, "Good")
+			end
+		end
+	end
+
+	if inst then
+		inst.hitCount += 1
+	end
+	if o.extraEvent then
+		for k, v in o.extraEvent do
+			event[k] = v
+		end
+	end
+	event.HP = target.state.hp
+	attacker:sync(now)
+	target:sync(now)
+	Hooks.fire("HitApplied", attacker, target, move, result, now)
+	Broadcast.all(event)
+	if died and Services.Combat then
+		Services.Combat.onKO(target, attacker)
+	end
+	return result
+end
+
+return HitService

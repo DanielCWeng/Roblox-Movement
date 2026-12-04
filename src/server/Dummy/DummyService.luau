@@ -1,8 +1,10 @@
 --[[
-	DummyService: spawns the training dummies, owns the dummy menu and the debug tools (slow motion, hitboxes,
+	DummyService: spawns the two practice dummies, owns the dummy menu and the debug tools (slow motion, hitboxes,
 	reset), and runs each dummy's brain.
 
-	Behaviour modes (docs/mvp.md section 5): Idle, Block, Counter, DashSpam, Repeat, Projectile.
+	  Training dummy (left)  stands still and takes hits. The dummy menu's behaviour modes drive it
+	                         (docs/mvp.md section 5): Idle, Block, Counter, DashSpam, Repeat, Projectile.
+	  Sparring dummy (right) off by default; hold E on it to make it fight you (Sparring.luau + SparringBrain).
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -23,13 +25,17 @@ local Hooks = require(CombatFolder.Hooks)
 local Broadcast = require(CombatFolder.Broadcast)
 local Hitbox = require(CombatFolder.Hitbox)
 local Brain = require(script.Parent.Brain)
+local Sparring = require(script.Parent.Sparring)
 
 local DummyService = {}
 
 DummyService.MODES = { "Idle", "Block", "Counter", "DashSpam", "Repeat", "Projectile" }
 DummyService.mode = "Idle"
+DummyService.difficulty = Config.Sparring.DefaultDifficulty
 
 local dummies: { any } = {}
+local training: any = nil
+local sparring: any = nil -- the Sparring controller
 local slowMoOn = false
 local arenaCenter = Vector3.zero
 
@@ -37,17 +43,14 @@ local function debugAllowed(player: Player): boolean
 	return RunService:IsStudio() or Config.Debug.AllowInLiveGame or player.UserId == game.CreatorId
 end
 
-local function buildModel(name: string): Model
+local function buildModel(name: string, body: Color3, limbs: Color3): Model
 	local desc = Instance.new("HumanoidDescription")
-	-- Straw-and-wood practice dummy colours.
-	local wood = Color3.fromRGB(176, 132, 82)
-	local straw = Color3.fromRGB(214, 190, 120)
-	desc.HeadColor = straw
-	desc.TorsoColor = wood
-	desc.LeftArmColor = straw
-	desc.RightArmColor = straw
-	desc.LeftLegColor = wood
-	desc.RightLegColor = wood
+	desc.HeadColor = limbs
+	desc.TorsoColor = body
+	desc.LeftArmColor = limbs
+	desc.RightArmColor = limbs
+	desc.LeftLegColor = body
+	desc.RightLegColor = body
 	local model = Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
 	model.Name = name
 	-- The client animates the dummy's joints itself; remove the default animation script.
@@ -66,43 +69,58 @@ local function buildModel(name: string): Model
 	return model
 end
 
-local function spawnPoint(index: number): CFrame
-	local offset = if index == 1 then Config.Dummy.SpawnOffset else Config.Dummy.SecondDummyOffset
+local function spawnPoint(role: string): CFrame
+	local offset = if role == "Training" then Config.Dummy.TrainingSpawnOffset else Config.Dummy.SparringSpawnOffset
 	local pos = arenaCenter + Vec.v3(offset) + Vector3.new(0, 3, 0)
 	-- Face the player spawn.
 	return CFrame.lookAt(pos, Vector3.new(arenaCenter.X, pos.Y, arenaCenter.Z + 40))
 end
 
 local function placeDummy(f: any)
-	local cf = spawnPoint(f.extra.dummyIndex)
-	f.model:PivotTo(cf)
+	f.model:PivotTo(spawnPoint(f.extra.role))
 	f.root.AssemblyLinearVelocity = Vector3.zero
+	f.humanoid:MoveTo(f.root.Position)
 end
 
-local function spawnDummy(index: number): any
-	local model = buildModel(if index == 1 then "TrainingDummy" else "TrainingDummy2")
-	model:PivotTo(spawnPoint(index))
+local function spawnDummy(role: string): any
+	local model
+	if role == "Training" then
+		-- Straw-and-wood practice dummy colours.
+		model = buildModel("TrainingDummy", Color3.fromRGB(176, 132, 82), Color3.fromRGB(214, 190, 120))
+	else
+		local S = Config.Sparring
+		model = buildModel("SparringDummy", Vec.color(S.BodyColor), Vec.color(S.LimbColor))
+	end
+	model:PivotTo(spawnPoint(role))
 	model.Parent = workspace
 	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart
 	pcall(function()
 		root:SetNetworkOwner(nil)
 	end)
 	local f = Registry.add(model, "TrainingDummy", nil)
-	f.extra.dummyIndex = index
+	f.extra.role = role
 	f.extra.lastHit = -math.huge
-	f.extra.brain = Brain.new(f)
-	model:SetAttribute("DummyMode", DummyService.mode)
+	model:SetAttribute("DummyRole", role)
+	if role == "Training" then
+		f.extra.brain = Brain.new(f)
+		model:SetAttribute("DummyTitle", "Training dummy")
+		model:SetAttribute("DummyMode", DummyService.mode)
+		training = f
+	else
+		sparring = Sparring.new(f, spawnPoint(role), DummyService.difficulty)
+	end
 	table.insert(dummies, f)
 	return f
 end
 
-local function removeDummy(index: number)
-	for i = #dummies, 1, -1 do
-		local f = dummies[i]
-		if f.extra.dummyIndex == index then
-			table.remove(dummies, i)
-			f.model:Destroy()
-		end
+-- Puts a dummy back on its spot and restarts its brain (Reset button, KO respawn).
+local function restartDummy(f: any)
+	placeDummy(f)
+	f.extra.lastHit = -math.huge
+	if f.extra.role == "Training" then
+		Brain.reset(f.extra.brain)
+	elseif sparring then
+		Sparring.restart(sparring)
 	end
 end
 
@@ -110,12 +128,22 @@ function DummyService.all(): { any }
 	return dummies
 end
 
+function DummyService.training(): any?
+	return training
+end
+
+function DummyService.sparring(): any?
+	return sparring
+end
+
+-- Behaviour modes only drive the training dummy.
 function DummyService.setMode(mode: string)
 	if not table.find(DummyService.MODES, mode) then
 		return
 	end
 	DummyService.mode = mode
-	for _, f in dummies do
+	local f = training
+	if f then
 		f.model:SetAttribute("DummyMode", mode)
 		Brain.reset(f.extra.brain)
 		if mode ~= "Block" then
@@ -126,14 +154,23 @@ function DummyService.setMode(mode: string)
 	workspace:SetAttribute("DummyMode", mode)
 end
 
+function DummyService.setDifficulty(name: string)
+	if not Config.Sparring.Difficulties[name] then
+		return
+	end
+	DummyService.difficulty = name
+	if sparring then
+		Sparring.setDifficulty(sparring, name)
+	end
+	workspace:SetAttribute("SparringDifficulty", name)
+end
+
 function DummyService.resetAll()
 	Services.Projectiles.clear()
 	for _, f in Registry.all() do
 		Services.Combat.resetFighter(f)
 		if f.isDummy then
-			placeDummy(f)
-			Brain.reset(f.extra.brain)
-			f.extra.lastHit = -math.huge
+			restartDummy(f)
 		end
 	end
 	Hooks.fire("Reset")
@@ -145,8 +182,7 @@ function DummyService.onKO(f: any)
 	task.delay(Config.Dummy.RespawnAfterKOSeconds, function()
 		if f.model.Parent then
 			Services.Combat.resetFighter(f)
-			placeDummy(f)
-			Brain.reset(f.extra.brain)
+			restartDummy(f)
 			Broadcast.all({ Type = "DummyRespawn", Model = f.model })
 		end
 	end)
@@ -166,13 +202,8 @@ local function onDummyRemote(player: Player, cmd: any, value: any)
 		DummyService.setMode(value)
 	elseif cmd == "Reset" then
 		DummyService.resetAll()
-	elseif cmd == "SecondDummy" then
-		if value == true and #dummies < 2 then
-			spawnDummy(2)
-		elseif value == false then
-			removeDummy(2)
-		end
-		workspace:SetAttribute("SecondDummy", #dummies >= 2)
+	elseif cmd == "SetDifficulty" and type(value) == "string" then
+		DummyService.setDifficulty(value)
 	elseif debugAllowed(player) then
 		if cmd == "SlowMo" then
 			setSlowMo(value == true)
@@ -197,16 +228,22 @@ local function nearestPlayerFighter(from: Vector3): any?
 end
 
 local function tick(now: number, dt: number)
+	local heal = Config.Dummy.AutoHealAfterSeconds
 	for _, f in dummies do
 		if f:alive() then
-			-- Auto-heal when left alone.
-			local heal = Config.Dummy.AutoHealAfterSeconds
-			if heal > 0 and now - f.extra.lastHit > heal and f.state.hp < f.state.maxHp then
+			-- Auto-heal when left alone (not while sparring: its HP is the fight's score).
+			local fighting = f.extra.role == "Sparring" and sparring and Sparring.isActive(sparring)
+			if heal > 0 and not fighting and now - f.extra.lastHit > heal and f.state.hp < f.state.maxHp then
 				FighterState.heal(f.state, f.state.maxHp)
 				f:sync(now)
 			end
-			Brain.step(f.extra.brain, DummyService.mode, nearestPlayerFighter(f.root.Position), now, dt)
 		end
+	end
+	if training and training:alive() then
+		Brain.step(training.extra.brain, DummyService.mode, nearestPlayerFighter(training.root.Position), now, dt)
+	end
+	if sparring then
+		Sparring.step(sparring, now)
 	end
 end
 
@@ -223,7 +260,7 @@ function DummyService.init(center: Vector3)
 	workspace:SetAttribute("DummyMode", DummyService.mode)
 	workspace:SetAttribute("DebugHitboxes", Hitbox.debugEnabled)
 	workspace:SetAttribute("DebugSlowMo", slowMoOn)
-	workspace:SetAttribute("SecondDummy", false)
+	workspace:SetAttribute("SparringDifficulty", DummyService.difficulty)
 
 	Hooks.on("HitApplied", function(_attacker, target, _move, _result, now)
 		if target.isDummy then
@@ -232,7 +269,8 @@ function DummyService.init(center: Vector3)
 	end)
 	Hooks.on("Tick", tick)
 	Brain.init()
-	spawnDummy(1)
+	spawnDummy("Training")
+	spawnDummy("Sparring")
 end
 
 return DummyService

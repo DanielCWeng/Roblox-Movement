@@ -1,6 +1,6 @@
 --[[
-	DummyDisplay: the billboard over each training dummy (name, behaviour mode, HP bar, guard meter, Elo rating
-	when rated) and floating damage numbers for every fighter.
+	DummyDisplay: the name plate over each dummy (name, behaviour mode or sparring status, HP bar, guard meter, Elo
+	rating when rated) and floating damage numbers for every fighter.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -18,6 +18,8 @@ local Theme = require(script.Parent.Theme)
 local DummyDisplay = {}
 
 local boards: { [Model]: any } = {}
+local Vec = require(Shared.Util.Vec)
+local SPARRING_RED = Vec.color(Config.Sparring.OutlineColor)
 
 local MODE_NAMES = {
 	Idle = "Idle",
@@ -43,7 +45,7 @@ local function build(model: Model)
 		MaxDistance = 150,
 		Parent = head,
 	}) :: BillboardGui
-	local title = Theme.label({ Text = "Training Dummy", Size = UDim2.new(1, 0, 0, 20), Font = Theme.FontHeavy, TextColor3 = Theme.Gold, Parent = bb })
+	local title = Theme.label({ Text = model:GetAttribute("DummyTitle") or "Training dummy", Size = UDim2.new(1, 0, 0, 20), Font = Theme.FontHeavy, TextColor3 = Theme.Gold, Parent = bb })
 	local mode = Theme.label({ Text = "", Size = UDim2.new(1, 0, 0, 14), Position = UDim2.fromOffset(0, 20), Parent = bb })
 	local _, hpFill = Theme.bar(bb, UDim2.fromOffset(10, 38), UDim2.new(1, -20, 0, 14), Color3.fromRGB(220, 70, 60))
 	local hpText = Theme.label({ Text = "", Size = UDim2.new(1, -20, 0, 14), Position = UDim2.fromOffset(10, 38), ZIndex = 3, Parent = bb })
@@ -68,9 +70,24 @@ local function update()
 		b.hpFill.Size = UDim2.fromScale(math.clamp(hp / maxHp, 0, 1), 1)
 		b.hpText.Text = string.format("%d / %d", math.floor(hp + 0.5), maxHp)
 		b.guardFill.Size = UDim2.fromScale(math.clamp(model:GetAttribute("Guard") or 0, 0, 1), 1)
-		local m = model:GetAttribute("DummyMode")
 		local stunned = model:GetAttribute("Stunned") or ""
-		b.mode.Text = "Mode: " .. (MODE_NAMES[m] or tostring(m)) .. (if stunned ~= "" then "  [" .. stunned .. "]" else "")
+		local suffix = if stunned ~= "" then "  [" .. stunned .. "]" else ""
+		if not b.ko then
+			b.title.Text = model:GetAttribute("DummyTitle") or "Training dummy"
+		end
+		if model:GetAttribute("DummyRole") == "Sparring" then
+			local difficulty = model:GetAttribute("SparringDifficulty") or ""
+			if model:GetAttribute("SparringActive") then
+				b.title.TextColor3 = SPARRING_RED
+				b.mode.Text = string.format("%s  vs %s%s", difficulty, model:GetAttribute("SparringPartner") or "?", suffix)
+			else
+				b.title.TextColor3 = Theme.Gold
+				b.mode.Text = string.format("Hold E to spar  (%s)%s", difficulty, suffix)
+			end
+		else
+			local m = model:GetAttribute("DummyMode")
+			b.mode.Text = "Mode: " .. (MODE_NAMES[m] or tostring(m)) .. suffix
+		end
 	end
 end
 
@@ -129,9 +146,10 @@ function DummyDisplay.init()
 	ClientBus.on("KO", function(e)
 		local b = e.Model and boards[e.Model]
 		if b then
+			b.ko = true
 			b.title.Text = "K.O."
 			task.delay(Config.Dummy.RespawnAfterKOSeconds, function()
-				b.title.Text = "Training Dummy"
+				b.ko = false
 			end)
 		end
 	end)

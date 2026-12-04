@@ -1,6 +1,6 @@
 --[[
-	DummyMenu: the training panel (press M to show/hide). Behaviour mode buttons, a second dummy for testing
-	Knight Fork, and the developer tools: slow motion (0.25x), hitbox view, frame-data bar, reset.
+	DummyMenu: the training panel (press M to show/hide). Behaviour mode buttons for the training dummy, the
+	sparring dummy's difficulty, reset, and the developer tools: slow motion (0.25x), hitbox view, frame-data bar.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -16,9 +16,12 @@ local DummyMenu = {}
 
 local gui: ScreenGui
 local modeButtons: { [string]: TextButton } = {}
+local difficultyButtons: { [string]: TextButton } = {}
 local toggleButtons: { [string]: { button: TextButton, get: () -> boolean } } = {}
 DummyMenu.onDebugToggle = nil :: ((boolean) -> ())?
 DummyMenu.debugVisible = Config.Debug.ShowOverlayOnStart
+
+local PANEL_WIDTH = 240
 
 local MODES = {
 	{ "Idle", "Idle", "Combos, damage" },
@@ -52,6 +55,10 @@ local function refresh()
 	for id, b in modeButtons do
 		b.BackgroundColor3 = if id == mode then Theme.Gold else Color3.fromRGB(36, 36, 42)
 	end
+	local difficulty = workspace:GetAttribute("SparringDifficulty")
+	for id, b in difficultyButtons do
+		b.BackgroundColor3 = if id == difficulty then Theme.Gold else Color3.fromRGB(36, 36, 42)
+	end
 	for _, t in toggleButtons do
 		t.button.BackgroundColor3 = if t.get() then Color3.fromRGB(60, 140, 80) else Color3.fromRGB(36, 36, 42)
 	end
@@ -74,14 +81,14 @@ function DummyMenu.init()
 	gui = Theme.make("ScreenGui", { Name = "DummyMenu", ResetOnSpawn = false }) :: ScreenGui
 	local panel = Theme.make("Frame", {
 		Position = UDim2.new(0, 16, 0.5, -250),
-		Size = UDim2.fromOffset(240, 520),
+		Size = UDim2.fromOffset(PANEL_WIDTH, 520),
 		BackgroundColor3 = Theme.Panel,
 		BackgroundTransparency = 0.1,
 		Parent = gui,
 	}) :: Frame
 	Theme.corner(panel, 8)
 	Theme.stroke(panel)
-	Theme.label({ Text = "TRAINING DUMMY  (M)", Size = UDim2.new(1, -16, 0, 24), Position = UDim2.fromOffset(8, 6), Font = Theme.FontHeavy, TextColor3 = Theme.Gold, Parent = panel })
+	Theme.label({ Text = "TRAINING DUMMY  (M)  left", Size = UDim2.new(1, -16, 0, 24), Position = UDim2.fromOffset(8, 6), Font = Theme.FontHeavy, TextColor3 = Theme.Gold, Parent = panel })
 	local remote = Net.get("Dummy")
 	local y = 36
 	for _, m in MODES do
@@ -91,14 +98,29 @@ function DummyMenu.init()
 		y += 44
 	end
 	y += 6
-	toggleButtons.Second = {
-		button = button(panel, y, "Second dummy (Knight Fork)", nil, function()
-			remote:FireServer("SecondDummy", not workspace:GetAttribute("SecondDummy"))
-		end),
-		get = function()
-			return workspace:GetAttribute("SecondDummy") == true
-		end,
-	}
+	Theme.label({ Text = "SPARRING DUMMY  right, hold E", Size = UDim2.new(1, -16, 0, 18), Position = UDim2.fromOffset(8, y), TextColor3 = Theme.Gold, Parent = panel })
+	y += 22
+	local order = Config.Sparring.DifficultyOrder
+	local gap = 6
+	local w = (PANEL_WIDTH - 16 - gap * (#order - 1)) / #order
+	for i, name in order do
+		local b = Theme.make("TextButton", {
+			Size = UDim2.fromOffset(w, 28),
+			Position = UDim2.fromOffset(8 + (i - 1) * (w + gap), y),
+			BackgroundColor3 = Color3.fromRGB(36, 36, 42),
+			AutoButtonColor = true,
+			Text = name,
+			Font = Theme.FontHeavy,
+			TextColor3 = Color3.new(1, 1, 1),
+			TextSize = 14,
+			Parent = panel,
+		}) :: TextButton
+		Theme.corner(b, 6)
+		b.Activated:Connect(function()
+			remote:FireServer("SetDifficulty", name)
+		end)
+		difficultyButtons[name] = b
+	end
 	y += 34
 	button(panel, y, "Reset HP + cooldowns", nil, function()
 		remote:FireServer("Reset")
@@ -135,9 +157,9 @@ function DummyMenu.init()
 		}
 		y += 34
 	end
-	panel.Size = UDim2.fromOffset(240, y + 8)
+	panel.Size = UDim2.fromOffset(PANEL_WIDTH, y + 8)
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
-	for _, attr in { "DummyMode", "DebugSlowMo", "DebugHitboxes", "SecondDummy" } do
+	for _, attr in { "DummyMode", "DebugSlowMo", "DebugHitboxes", "SparringDifficulty" } do
 		workspace:GetAttributeChangedSignal(attr):Connect(refresh)
 	end
 	refresh()

@@ -40,12 +40,14 @@ See [docs/open-questions.md](docs/open-questions.md).
 
 ## How to run it in Studio
 
-The first playable slice (GothamChess, a training dummy, a practice arena) is ready to open.
+The first playable slice (GothamChess, two practice dummies, a practice arena) is ready to open.
 
 **Quick way (no tools needed)**
 1. Get the latest `ChessShenanigans.rbxl` from this repo (on GitHub: click the file, then "Download raw file").
 2. Double-click it, or in Roblox Studio use File > Open from File and pick it.
-3. Press **Play** (F5). You spawn as GothamChess on a chessboard arena with a training dummy in front of you.
+3. Press **Play** (F5). You spawn as GothamChess on a chessboard arena with two dummies in front of you: the
+   **Training dummy** (left, takes hits; the M menu changes what it does) and the **Sparring dummy** (right; walk
+   up and hold **E** to make it fight back, hold E again to stop).
 
 **Live-sync way (for when Claude keeps changing the code)**
 1. Install the Rojo plugin in Studio (Plugins tab > search "Rojo" in the Creator Store).
@@ -62,7 +64,8 @@ The first playable slice (GothamChess, a training dummy, a practice arena) is re
 | 2 | En Passant (A/D picks the side) |
 | 3 | Knight Fork (A/D picks the side of the L) |
 | G | Domain: Guess the Elo |
-| M | Training dummy menu (behaviour modes, second dummy, reset, developer tools) |
+| M | Dummy menu (training dummy modes, sparring difficulty, reset, developer tools) |
+| E (hold) | Start / stop the sparring dummy (gamepad: X, touch: tap and hold the prompt) |
 | P | Frame-data bar on/off |
 
 Every number (damage, frames, cooldowns, ratings) lives in one file: `src/shared/Config.luau`
@@ -75,4 +78,4 @@ See [docs/guardrails.md](docs/guardrails.md). Read this before adding any new ch
 
 ## Next step
 
-The playable MVP (**Gotham only, one arena, a training dummy**) is built; see "How to run it in Studio" above. Full spec (i-frames, cutscenes, effects, dummy tools, milestones) in [docs/mvp.md](docs/mvp.md). Build prompt for Claude Code: [docs/prompts/build-gotham.md](docs/prompts/build-gotham.md).
+The playable MVP (**Gotham only, one arena, a training dummy and a sparring dummy**) is built; see "How to run it in Studio" above. Full spec (i-frames, cutscenes, effects, dummy tools, milestones) in [docs/mvp.md](docs/mvp.md). Build prompt for Claude Code: [docs/prompts/build-gotham.md](docs/prompts/build-gotham.md).

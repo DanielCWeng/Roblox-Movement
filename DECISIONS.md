@@ -96,9 +96,53 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
   16f-startup strike, giving you just enough time to side-dash it (and a chance at a perfect dodge).
 - **Dash spam:** long 26-stud dashes straight through you every 1.4 s. **Repeat:** walks up and uses the same
   strike every 1.6 s. **Projectile:** keeps ~40 studs away and throws every 2 s.
-- A **second dummy** can be toggled in the menu so Knight Fork's two-target fork can be tested.
+- (Superseded) The old "second dummy" toggle was replaced by the sparring dummy standing next to the training
+  dummy (see "Two practice dummies").
 - The dummy menu is available to everyone; the developer tools in it (slow-mo, hitboxes, frame bar) only
   appear in Studio or for the place owner (`Config.Debug.AllowInLiveGame` overrides).
+
+## Two practice dummies (polish pass)
+- **Layout:** Training dummy at (-6, 0, -20), Sparring dummy at (+6, 0, -20) from the arena centre, 12 studs
+  apart, so a Knight Fork landed between them hits both (radius 11). That replaces the old "Second dummy" menu
+  toggle: the idle sparring dummy is the fork's second target.
+- The menu's six behaviour modes drive the training dummy only; the Counter-on-hit-3 hook is gated to it too.
+  Reset puts both dummies back on their spots; a sparring session survives Reset and dummy K.O. (it respawns and
+  starts a fresh round), since those are "again!" buttons, not "stop" buttons.
+- Auto-heal is off for the sparring dummy while it's active (its HP bar is the score); it refills on stop.
+- **Prompt text:** the ProximityPrompt reads "Sparring dummy / Start sparring" (then "Stop sparring") with
+  Roblox's built-in key badge and hold ring, instead of the literal "Hold E: start sparring". The built-in
+  badge already shows E on keyboard, X on gamepad and a tap target on touch; spelling "E" in the text would be
+  wrong on gamepad and touch. HoldDuration 1 s, range 12 studs, no line-of-sight requirement.
+- Anyone can hold E. The current partner stops it; anyone else takes over the session (it then fights them).
+- Look: the sparring dummy is grey wood (dim, neutral) instead of straw; two small eye parts welded to its head
+  are dark grey when off and red Neon when on; a red outline Highlight (Occluded) is on only while active.
+- **Stop rules** (pure, tested): partner left the server, partner's character changed (reset/respawn), partner
+  dead, or farther than 60 studs. Checked every tick in that order. Then it lets go of block, refills HP and
+  walks home with AutoRotate back on; if that takes over 6 s it snaps home.
+
+## Sparring brain (polish pass)
+- Every decision is in `src/shared/Core/SparringBrain.luau` (pure, Lune-tested). `src/server/Dummy/Sparring.luau`
+  only builds the per-tick View (its own stun/hitstop/busy state, the player's attack starts, wake-up state,
+  dash readiness) and turns Commands into `Combat.handle` inputs, the same inputs a player's client sends.
+- **Reactions:** each reaction is ReactionSeconds x (1 +/- 30% jitter), floored at 0.1 s. Things it reacts to:
+  the player starting an attack, the player stepping into its attack range, the player getting up (it waits a
+  reaction after their wake-up i-frames END). Its own planned actions (walking, finishing its string) don't wait.
+- **Defence:** one roll per player attack *string* (attacks less than 0.6 s apart are one string), so a 4-hit
+  string isn't rolled four times. Block = hold F (it goes up the moment it's free, like a held F; keeps it up
+  0.6 s after the last attack it saw). Dash = side dash, random side, once it's free and the dash is ready.
+  Parry = a fresh F press timed 0.05 s before the player's next active frame, inside the 6f window. A dash or
+  parry it can't do within 0.5 s is dropped. Because it only notices a 5f jab 0.25 s later, the first hit of a
+  string almost always lands: that's the human-reaction rule doing its job. Parries mostly happen against slow
+  moves (Knight Fork) or the later hits of a string.
+- **Offence:** Neutral (circle at 10 studs, wait 0.8-2 s / Aggression) -> Approach (walk in; maybe front-dash
+  from 16+ studs) -> Attack (M1 until 4 swings started, or the player escapes/gets knocked down) -> Pause
+  (0.6 s backing off, no attacks) -> Neutral. Getting hit during Attack drops it back to Neutral.
+- Fair offence is enforced twice: the brain never emits M1/dash unless the View says it can act, and
+  Combat.handle rejects inputs during stun/hitstop/ragdoll anyway. It never attacks a player who is ragdolled,
+  getting up or in wake-up i-frames.
+- Difficulties (`Config.Sparring.Difficulties`), explicit values rather than multipliers so each preset reads
+  on its own: Easy 0.38 s / 15% block / 7% dash / 2% parry / aggression 0.6; Normal 0.25 / 30 / 15 / 5 / 1.0;
+  Hard 0.17 / 40 / 20 / 10 / 1.5. Default Normal; the dummy menu has an Easy / Normal / Hard picker.
 
 ## Gotham's kit
 - **Passive:** only moves an enemy starts within 60 studs of Gotham count as "used on him". Uses more than 6 s

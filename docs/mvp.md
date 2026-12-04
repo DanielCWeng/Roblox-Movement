@@ -193,14 +193,18 @@ must be replaced before any public release (see DECISIONS.md). Colours live in `
 
 ## 5. Training dummy
 
-The dummy is a **tuning tool**, not just a punching bag.
+The dummy is a **tuning tool**, not just a punching bag. Two stand side by side:
+- **Training dummy** (left): idle by default; the menu's behaviour modes below drive it.
+- **Sparring dummy** (right): off by default. Hold E on it to make it fight you with the M1 combo, dashes and
+  block, through the same combat rules as a player, with human reaction times and Easy / Normal / Hard presets
+  (`Config.Sparring`). Hold E again, die, reset, leave or walk 60+ studs away to stop it.
 
 ### Display
 - HP bar with floating damage numbers
 - Combo counter and damage per second
 - Elo rating (shown in domain tests)
 
-### Behaviour modes (toggle in a menu)
+### Behaviour modes (toggle in a menu; training dummy only)
 | Mode | What it tests |
 |---|---|
 | Idle | Combos, damage |

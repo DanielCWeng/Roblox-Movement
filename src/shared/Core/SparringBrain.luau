@@ -1,0 +1,392 @@
+--!strict
+--[[
+	SparringBrain: every decision the sparring dummy makes. The Roblox side (src/server/Dummy/Sparring.luau)
+	describes the situation each tick in a View, calls `update`, and carries out the Commands it gets back by
+	pressing the dummy's buttons through Combat.handle, exactly like a player.
+
+	How it fights (Config.Sparring):
+	  - Human reactions: anything the player does (starting an attack, stepping into range, getting up) is only
+	    acted on after a reaction delay (the difficulty's ReactionSeconds +/- jitter, never under a floor). It
+	    never reacts on the first frame.
+	  - Defence by chance: one roll per player attack string: block, side-dash, parry, or take the hit.
+	  - Spacing: circles at SpacingStuds, walks in, swings the 4-hit string, then backs off.
+	  - Fair offence: never presses an attack while it can't act (stun, hitstop, ragdoll), never attacks a downed
+	    player (ragdoll, get-up, wake-up i-frames), and pauses after each combo so the player gets a turn.
+	  - Turns itself off (stopReason) if its player leaves, resets, dies or walks too far away.
+
+	Pure module: no Roblox APIs (tested with Lune). Randomness comes from an injectable `rng() -> [0, 1)`.
+]]
+
+local SparringBrain = {}
+
+export type Difficulty = {
+	ReactionSeconds: number,
+	BlockChance: number,
+	DashChance: number,
+	ParryChance: number,
+	Aggression: number,
+}
+
+export type Defence = "Block" | "Dash" | "Parry" | "None"
+export type Pending = { choice: Defence, at: number, expires: number }
+export type Phase = "Off" | "Neutral" | "Approach" | "Attack" | "Pause"
+
+-- What the Roblox side tells the brain every tick.
+export type View = {
+	now: number,
+	distance: number, -- flat distance to the player
+	selfCanAct: boolean, -- not stunned, in hitstop, ragdolled, getting up, cutscene-locked or dead
+	selfStunned: boolean, -- stunned / ragdolled / getting up (got hit), as opposed to its own hitstop
+	selfBusy: boolean, -- in the middle of a move
+	selfBlocking: boolean,
+	selfSwingSerial: number, -- +1 every time one of its M1 swings starts
+	targetDown: boolean, -- player ragdolled, getting up, or in wake-up i-frames
+	targetAttackSerial: number, -- +1 every time the player starts an attack
+	targetActiveAt: number?, -- when the player's current attack's active frames start (nil: not attacking)
+	sideDashReady: boolean,
+	frontDashReady: boolean,
+}
+
+-- What the brain asks the Roblox side to do.
+--   { Type = "Walk", Mode = "Range", Range = n }   walk to n studs from the player (in or out)
+--   { Type = "Walk", Mode = "Strafe", Side = +-1, Range = n }   circle the player at n studs
+--   { Type = "Walk", Mode = "Hold" }               stand still
+--   { Type = "M1" }
+--   { Type = "Block", Down = boolean }
+--   { Type = "Dash", Kind = "Side" | "Front", Side = +-1 }
+export type Command = { [string]: any }
+
+export type Brain = {
+	cfg: any,
+	diff: Difficulty,
+	rng: () -> number,
+	phase: Phase,
+	phaseSince: number,
+	engageAt: number,
+	pauseUntil: number,
+	approachDashRolled: boolean,
+	swingsAtStart: number,
+	inRangeSince: number?,
+	rangeReactAt: number,
+	targetWasDown: boolean,
+	wakeReactAt: number,
+	lastAttackSerial: number,
+	lastTargetAttackAt: number,
+	lastDelay: number,
+	pending: Pending?,
+	blocking: boolean,
+	blockUntil: number,
+	parryReleaseAt: number?,
+	strafeSide: number,
+	strafeSwitchAt: number,
+	lastSwingSerial: number,
+}
+
+local function lerp(a: number, b: number, t: number): number
+	return a + (b - a) * t
+end
+
+function SparringBrain.new(cfg: any, difficulty: string?, rng: (() -> number)?): Brain
+	return {
+		cfg = cfg,
+		diff = cfg.Difficulties[difficulty or cfg.DefaultDifficulty],
+		rng = rng or math.random,
+		phase = "Off",
+		phaseSince = 0,
+		engageAt = 0,
+		pauseUntil = 0,
+		approachDashRolled = false,
+		swingsAtStart = 0,
+		inRangeSince = nil,
+		rangeReactAt = math.huge,
+		targetWasDown = false,
+		wakeReactAt = -math.huge,
+		lastAttackSerial = 0,
+		lastTargetAttackAt = -math.huge,
+		lastDelay = 0,
+		pending = nil,
+		blocking = false,
+		blockUntil = 0,
+		parryReleaseAt = nil,
+		strafeSide = 1,
+		strafeSwitchAt = 0,
+		lastSwingSerial = 0,
+	}
+end
+
+function SparringBrain.setDifficulty(b: Brain, name: string)
+	local d = b.cfg.Difficulties[name]
+	if d then
+		b.diff = d
+	end
+end
+
+------------------------------------------------------------------------------------------------
+-- Building blocks (exported so they can be tested on their own)
+------------------------------------------------------------------------------------------------
+
+-- One reaction delay: ReactionSeconds +/- jitter, never under MinReactionSeconds. `r` is a roll in [0, 1).
+function SparringBrain.reactionDelay(cfg: any, diff: Difficulty, r: number): number
+	local d = diff.ReactionSeconds * (1 + cfg.ReactionJitter * (2 * r - 1))
+	return math.max(cfg.MinReactionSeconds, d)
+end
+
+-- The defence for one player attack string. `r` is a roll in [0, 1).
+function SparringBrain.chooseDefence(diff: Difficulty, r: number): Defence
+	local t = diff.BlockChance
+	if r < t then
+		return "Block"
+	end
+	t += diff.DashChance
+	if r < t then
+		return "Dash"
+	end
+	t += diff.ParryChance
+	if r < t then
+		return "Parry"
+	end
+	return "None"
+end
+
+-- Why sparring should stop, or nil to keep going.
+--   ctx.partnerInGame       the player is still in the server
+--   ctx.sameCharacter       the player still has the character they started sparring with (no reset/respawn)
+--   ctx.partnerAlive        that character is alive
+--   ctx.distance            flat distance between them
+function SparringBrain.stopReason(cfg: any, ctx: { [string]: any }): string?
+	if not ctx.partnerInGame then
+		return "Left"
+	elseif not ctx.sameCharacter then
+		return "Reset"
+	elseif not ctx.partnerAlive then
+		return "Died"
+	elseif ctx.distance > cfg.StopDistanceStuds then
+		return "TooFar"
+	end
+	return nil
+end
+
+local function delay(b: Brain): number
+	local d = SparringBrain.reactionDelay(b.cfg, b.diff, b.rng())
+	b.lastDelay = d
+	return d
+end
+
+local function neutralWait(b: Brain): number
+	local range = b.cfg.NeutralSeconds
+	return lerp(range[1], range[2], b.rng()) / math.max(b.diff.Aggression, 0.05)
+end
+
+local function setPhase(b: Brain, phase: Phase, now: number)
+	b.phase = phase
+	b.phaseSince = now
+end
+
+local function toNeutral(b: Brain, now: number, wait: number?)
+	setPhase(b, "Neutral", now)
+	b.engageAt = now + (wait or neutralWait(b))
+end
+
+------------------------------------------------------------------------------------------------
+-- On / off
+------------------------------------------------------------------------------------------------
+
+function SparringBrain.activate(b: Brain, now: number)
+	b.pending = nil
+	b.blocking = false
+	b.parryReleaseAt = nil
+	b.inRangeSince = nil
+	b.rangeReactAt = math.huge
+	b.targetWasDown = false
+	b.wakeReactAt = -math.huge
+	b.lastTargetAttackAt = -math.huge
+	b.strafeSwitchAt = now
+	-- It notices it's been switched on like anything else: after a reaction delay, then a short look at you.
+	toNeutral(b, now, delay(b) + neutralWait(b) * 0.5)
+end
+
+-- Returns the commands that put the dummy back in a neutral state (lets go of block).
+function SparringBrain.deactivate(b: Brain): { Command }
+	b.phase = "Off"
+	b.pending = nil
+	b.parryReleaseAt = nil
+	b.blocking = false
+	return { { Type = "Block", Down = false } }
+end
+
+function SparringBrain.isActive(b: Brain): boolean
+	return b.phase ~= "Off"
+end
+
+------------------------------------------------------------------------------------------------
+-- The tick
+------------------------------------------------------------------------------------------------
+
+function SparringBrain.update(b: Brain, view: View): { Command }
+	local out: { Command } = {}
+	if b.phase == "Off" then
+		return out
+	end
+	local cfg = b.cfg
+	local now = view.now
+
+	-- Perception: everything the player does is acted on only after a reaction delay.
+	-- Getting up: the player is open again a reaction after their wake-up protection ends.
+	if view.targetDown then
+		b.targetWasDown = true
+		b.wakeReactAt = math.huge
+	elseif b.targetWasDown then
+		b.targetWasDown = false
+		b.wakeReactAt = now + delay(b)
+	end
+	local targetOpen = not view.targetDown and now >= b.wakeReactAt
+
+	-- Stepping into range.
+	if view.distance <= cfg.AttackRangeStuds then
+		if not b.inRangeSince then
+			b.inRangeSince = now
+			b.rangeReactAt = now + delay(b)
+		end
+	else
+		b.inRangeSince = nil
+		b.rangeReactAt = math.huge
+	end
+
+	-- A new player attack: one defence roll per string.
+	if view.targetAttackSerial ~= b.lastAttackSerial then
+		b.lastAttackSerial = view.targetAttackSerial
+		local newString = now - b.lastTargetAttackAt > cfg.NewExchangeAfterSeconds
+		b.lastTargetAttackAt = now
+		if newString then
+			local choice: Defence = SparringBrain.chooseDefence(b.diff, b.rng())
+			if choice ~= "None" then
+				local at: number = now + delay(b)
+				local pending: Pending = { choice = choice, at = at, expires = at + cfg.DefenceGiveUpSeconds }
+				b.pending = pending
+			end
+		elseif b.blocking then
+			-- Still guarding: each attack it sees (a reaction later) keeps the guard up a little longer.
+			b.blockUntil = math.max(b.blockUntil, now + delay(b) + cfg.BlockHoldSeconds)
+		end
+	end
+
+	-- Carry out a pending defence once its reaction delay has passed.
+	local p = b.pending
+	if p and now >= p.at then
+		if now > p.expires then
+			b.pending = nil
+		elseif p.choice == "Block" then
+			-- Holding block works even mid-stun: the guard goes up the moment it can.
+			table.insert(out, { Type = "Block", Down = true })
+			b.blocking = true
+			b.blockUntil = now + cfg.BlockHoldSeconds
+			b.pending = nil
+			if b.phase == "Attack" or b.phase == "Approach" then
+				toNeutral(b, now)
+			end
+		elseif p.choice == "Dash" then
+			if view.selfCanAct and not view.selfBusy and view.sideDashReady then
+				table.insert(out, { Type = "Dash", Kind = "Side", Side = if b.rng() < 0.5 then -1 else 1 })
+				b.pending = nil
+				toNeutral(b, now)
+			end
+		elseif p.choice == "Parry" then
+			local due = view.targetActiveAt
+			if
+				view.selfCanAct
+				and not view.selfBusy
+				and not view.selfBlocking
+				and due
+				and due - now <= cfg.ParryLeadSeconds
+				and due >= now - 1 / 60
+			then
+				table.insert(out, { Type = "Block", Down = true })
+				b.parryReleaseAt = now + cfg.ParryReleaseSeconds
+				b.pending = nil
+			end
+		end
+	end
+
+	-- Let go of block / parry.
+	if b.blocking and now >= b.blockUntil then
+		table.insert(out, { Type = "Block", Down = false })
+		b.blocking = false
+		toNeutral(b, now, delay(b))
+	end
+	if b.parryReleaseAt and now >= b.parryReleaseAt then
+		table.insert(out, { Type = "Block", Down = false })
+		b.parryReleaseAt = nil
+		toNeutral(b, now, delay(b))
+	end
+	local guarding = b.blocking or b.parryReleaseAt ~= nil
+
+	-- Circling direction.
+	if now >= b.strafeSwitchAt then
+		b.strafeSide = if b.rng() < 0.5 then -1 else 1
+		local r = cfg.StrafeSwitchSeconds
+		b.strafeSwitchAt = now + lerp(r[1], r[2], b.rng())
+	end
+
+	local function keepSpacing()
+		local band = cfg.SpacingToleranceStuds
+		if math.abs(view.distance - cfg.SpacingStuds) > band then
+			table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.SpacingStuds })
+		else
+			table.insert(out, { Type = "Walk", Mode = "Strafe", Side = b.strafeSide, Range = cfg.SpacingStuds })
+		end
+	end
+
+	-- Offence.
+	if b.phase == "Neutral" then
+		keepSpacing()
+		if now >= b.engageAt and targetOpen and not guarding then
+			setPhase(b, "Approach", now)
+			b.approachDashRolled = false
+		end
+	elseif b.phase == "Approach" then
+		table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.AttackRangeStuds * 0.8 })
+		if not targetOpen or guarding or now - b.phaseSince > cfg.ApproachGiveUpSeconds then
+			toNeutral(b, now)
+		else
+			if view.distance > cfg.FrontDashMinStuds and not b.approachDashRolled then
+				b.approachDashRolled = true
+				local chance = math.min(1, cfg.FrontDashChance * b.diff.Aggression)
+				if b.rng() < chance and view.selfCanAct and not view.selfBusy and view.frontDashReady then
+					table.insert(out, { Type = "Dash", Kind = "Front", Side = 0 })
+				end
+			end
+			if b.inRangeSince and now >= b.rangeReactAt then
+				setPhase(b, "Attack", now)
+				b.swingsAtStart = view.selfSwingSerial
+			end
+		end
+	elseif b.phase == "Attack" then
+		local swings = view.selfSwingSerial - b.swingsAtStart
+		if view.distance > cfg.AttackRangeStuds then
+			table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.AttackRangeStuds * 0.8 })
+		else
+			table.insert(out, { Type = "Walk", Mode = "Hold" })
+		end
+		if view.selfStunned then
+			toNeutral(b, now) -- got hit out of it: back off and reset
+		elseif not view.selfBusy and swings >= cfg.ComboHits then
+			setPhase(b, "Pause", now)
+			b.pauseUntil = now + cfg.PostComboPauseSeconds
+		elseif not view.selfBusy and (not targetOpen or view.distance > cfg.AttackRangeStuds + cfg.ChaseSlackStuds) then
+			-- Knocked them down, or they got away: stop the string and give them a moment.
+			setPhase(b, "Pause", now)
+			b.pauseUntil = now + cfg.PostComboPauseSeconds
+		elseif view.selfCanAct and not view.selfBusy and not guarding and targetOpen then
+			table.insert(out, { Type = "M1" })
+		end
+	elseif b.phase == "Pause" then
+		table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.SpacingStuds })
+		if now >= b.pauseUntil then
+			toNeutral(b, now)
+		end
+	end
+	b.lastSwingSerial = view.selfSwingSerial
+	return out
+end
+
+return SparringBrain

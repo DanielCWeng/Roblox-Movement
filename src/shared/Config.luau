@@ -355,15 +355,18 @@ Config.ComboMeter = {
 }
 
 --------------------------------------------------------------------------------------------------
--- TRAINING DUMMY
+-- TRAINING DUMMIES. Two stand side by side: the "Training dummy" (idle; the dummy menu's behaviour modes drive
+-- it) and the "Sparring dummy" (hold E to make it fight back; see Config.Sparring below).
 --------------------------------------------------------------------------------------------------
 Config.Dummy = {
 	MaxHealth = 300,
 	AutoHealAfterSeconds = 5, -- dummy refills HP if it hasn't been hit for this long (0 = never)
 	RespawnAfterKOSeconds = 2,
 	WalkSpeed = 14,
-	SpawnOffset = { 0, 0, -20 }, -- relative to the arena centre
-	SecondDummyOffset = { 10, 0, -26 },
+	-- Where each dummy stands, relative to the arena centre. 12 studs apart, so a Knight Fork landed between them
+	-- hits both (its landing radius is 11).
+	TrainingSpawnOffset = { -6, 0, -20 },
+	SparringSpawnOffset = { 6, 0, -20 },
 	ApproachDistance = 6, -- attacking modes walk to this range before swinging
 	RangeToleranceStuds = 1.5, -- "close enough" slack when walking to a range
 	Block = {
@@ -426,6 +429,64 @@ Config.Dummy = {
 		KnockbackFrames = 8,
 		CooldownSeconds = 0,
 	},
+}
+
+--------------------------------------------------------------------------------------------------
+-- SPARRING DUMMY (fights back). Hold E on it to start, hold E again to stop.
+-- It presses the same buttons a player does (M1 combo, side/front dash, block), so every combat rule applies.
+--------------------------------------------------------------------------------------------------
+Config.Sparring = {
+	DefaultDifficulty = "Normal", -- "Easy", "Normal" or "Hard" (the dummy menu can change it)
+	-- How each difficulty plays.
+	--   ReactionSeconds  delay before it responds to anything you do (random jitter is added on top)
+	--   BlockChance / DashChance / ParryChance   when you attack: chance it blocks / side-dashes / parries.
+	--                    Whatever is left over is the chance it just takes the hit.
+	--   Aggression       how eagerly it attacks (2 = twice as eager: half the waiting between attacks)
+	Difficulties = {
+		Easy = { ReactionSeconds = 0.38, BlockChance = 0.15, DashChance = 0.07, ParryChance = 0.02, Aggression = 0.6 },
+		Normal = { ReactionSeconds = 0.25, BlockChance = 0.30, DashChance = 0.15, ParryChance = 0.05, Aggression = 1.0 },
+		Hard = { ReactionSeconds = 0.17, BlockChance = 0.40, DashChance = 0.20, ParryChance = 0.10, Aggression = 1.5 },
+	},
+	DifficultyOrder = { "Easy", "Normal", "Hard" }, -- order of the buttons in the dummy menu
+
+	-- Reactions.
+	ReactionJitter = 0.3, -- each reaction is the difficulty's ReactionSeconds +/- up to 30%
+	MinReactionSeconds = 0.1, -- it never reacts faster than this, whatever the jitter
+	-- Your attacks closer together than this count as one string: it makes one defence choice per string.
+	NewExchangeAfterSeconds = 0.6,
+	BlockHoldSeconds = 0.6, -- keeps its guard up this long after the last attack it saw
+	ParryLeadSeconds = 0.05, -- a parry presses block this long before your hit is due (inside the 6f window)
+	ParryReleaseSeconds = 0.2, -- ...and lets go after this long
+	DefenceGiveUpSeconds = 0.5, -- a dash or parry it couldn't do within this long is dropped
+
+	-- Spacing and offence.
+	WalkSpeed = 16,
+	AttackRangeStuds = 4.5, -- walks this close before swinging
+	ChaseSlackStuds = 3, -- mid-combo, if you get this much farther than AttackRange it stops the string
+	SpacingStuds = 10, -- between attacks it hangs around at this distance...
+	SpacingToleranceStuds = 2, -- ...give or take this much, circling you
+	StrafeStepStuds = 5, -- how far each circling step goes
+	StrafeSwitchSeconds = { 0.8, 1.8 }, -- changes circling direction every so often (random in this range)
+	NeutralSeconds = { 0.8, 2.0 }, -- waits this long (random, divided by Aggression) before going in again
+	ApproachGiveUpSeconds = 3, -- stops chasing if it can't get in range in this long
+	FrontDashMinStuds = 16, -- if you're farther than this when it goes in, it may front-dash to close the gap...
+	FrontDashChance = 0.35, -- ...with this chance (multiplied by Aggression)
+	ComboHits = 4, -- the full M1 string
+	PostComboPauseSeconds = 0.6, -- after a combo it backs off and won't attack for this long (your turn)
+
+	-- Turning it on and off.
+	PromptHoldSeconds = 1.0, -- hold E this long
+	PromptRangeStuds = 12,
+	StopDistanceStuds = 60, -- turns itself off if you get farther than this
+	HomeToleranceStuds = 1.5, -- "back at its spot"
+	ReturnTimeoutSeconds = 6, -- if walking back takes longer than this, it snaps to its spot
+
+	-- Look.
+	BodyColor = { 128, 122, 116 }, -- dim, neutral grey wood
+	LimbColor = { 160, 154, 146 },
+	EyeOffColor = { 70, 70, 74 },
+	EyeOnColor = { 255, 40, 40 },
+	OutlineColor = { 255, 45, 45 }, -- red outline while active
 }
 
 --------------------------------------------------------------------------------------------------

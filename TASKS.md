@@ -39,3 +39,12 @@ Build of docs/mvp.md milestones 1-3 (GothamChess + training dummy + practice are
 ## Wrap-up
 - [x] README "How to run it in Studio"
 - [x] Final checks, final push, GOTHAM_DONE.md
+
+## Polish pass: badges, rook, two dummies (docs/prompts/polish-icons-rook.md)
+- [x] Ten Chess.com-style badges in Config.Annotations (logged as temporary), drawn icons, rings, padding,
+      camera-relative position, 40 px minimum size, stacking; renamed call sites; Book / Good / Miss / Blunder wired
+- [x] Test: every annotation key used in src exists in Config.Annotations; icon, stacking and Book tests
+- [x] Staunton-style rook in Pieces.rook, Config.Rook gold, Foil + glow on the thrown rook, matching shards/trail
+- [x] Two dummies side by side: Training (menu modes) and Sparring (hold E, red glow, name plate, stop rules)
+- [x] Pure SparringBrain in src/shared/Core with Lune tests; difficulty presets + menu picker
+- [x] Commit + push after each job; POLISH_DONE.md

@@ -1,5 +1,6 @@
 --[[
-	Brain: what the training dummy does in each behaviour mode. It "presses buttons" through Combat.handle,
+	Brain: what the training dummy (dummy 1) does in each behaviour mode. The sparring dummy has its own brain
+	(src/shared/Core/SparringBrain.luau). It "presses buttons" through Combat.handle,
 	exactly like a player, so every rule (cooldowns, stun, i-frames, passive tells) applies to it too.
 
 	  Idle       stands still, faces you.
@@ -155,7 +156,7 @@ end
 function Brain.init()
 	-- Counter mode: taking M1 #3 triggers a burst counter after the hitstop.
 	Hooks.on("HitApplied", function(attacker, target, move, result, _now)
-		if not target.isDummy or not Services.Dummy or Services.Dummy.mode ~= "Counter" then
+		if target.extra.role ~= "Training" or not Services.Dummy or Services.Dummy.mode ~= "Counter" then
 			return
 		end
 		if result.outcome ~= "Hit" or not (move.Params and move.Params.ComboIndex == 3) then

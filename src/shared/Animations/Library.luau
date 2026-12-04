@@ -51,6 +51,10 @@ function Library.build(Config: any, Sampler: any, P: any): { [string]: any }
 		local poses = m1Poses[math.min(i, #m1Poses)]
 		strike("M1_" .. i, h.Startup, h.Active, h.Recovery, poses[1], poses[2])
 	end
+	-- Hit 4 in the air.
+	local air = Config.M1.Air
+	strike("M1_Uppercut", air.Uppercut.Startup, air.Uppercut.Active, air.Uppercut.Recovery, P.UppercutWind, P.UppercutHit)
+	strike("M1_Downslam", air.Downslam.Startup, air.Downslam.Active, air.Downslam.Recovery, P.DownslamWind, P.DownslamHit)
 
 	-- Dashes.
 	local function dash(name: string, row: any, pose: any)
@@ -66,6 +70,20 @@ function Library.build(Config: any, Sampler: any, P: any): { [string]: any }
 	anims.DashSideRight = Sampler.mirror(anims.DashSideLeft, "DashSideRight")
 	dash("DashBack", Config.Dash.Back, P.DashBack)
 	dash("DashFront", Config.Dash.Front, P.DashFront)
+	-- The forward dash ends in a strike: dash pose for the travel, the strike lands on the first active frame.
+	do
+		local travel = Config.Dash.Front.TotalFrames - Config.Dash.Front.RecoveryFrames
+		local A = Config.DashAttack
+		local total = travel + A.ActiveFrames + A.RecoveryFrames
+		add("DashAttack", f(total), false, {
+			{ T = 0, Pose = P.Stance },
+			{ T = f(2), Pose = P.DashFront, Ease = "Out" },
+			{ T = f(travel) * 0.8, Pose = P.CrossWind, Ease = "InOut" },
+			{ T = f(travel), Pose = P.CrossHit, Ease = "In" },
+			{ T = f(travel + A.ActiveFrames), Pose = P.CrossHit },
+			{ T = f(total), Pose = P.Stance, Ease = "InOut" },
+		})
+	end
 
 	-- Defence.
 	add("Block", 1, true, { { T = 0, Pose = P.Block } })
@@ -132,7 +150,27 @@ function Library.build(Config: any, Sampler: any, P: any): { [string]: any }
 		{ T = f(land + kf.ActiveFrames + kf.RecoveryFrames), Pose = P.Stance, Ease = "InOut" },
 	})
 
-	local cast = G.Domain.CastFrames
+	-- Counter-Gambit: the open guard held through the window, then back to stance (the whiff recovery).
+	local C = G.Counter
+	local cTotal = C.StartupFrames + C.WindowFrames + C.WhiffRecoveryFrames
+	add("CounterStance", f(cTotal), false, {
+		{ T = 0, Pose = P.Stance },
+		{ T = f(math.max(1, C.StartupFrames)), Pose = P.CounterStance, Ease = "Out" },
+		{ T = f(C.StartupFrames + C.WindowFrames), Pose = P.CounterStance },
+		{ T = f(cTotal), Pose = P.Stance, Ease = "InOut" },
+	})
+	-- The counter-strike (plays during the short locked cutscene; the hit lands at its "Strike" shot).
+	local strikeAt = Config.Cutscenes.CounterStrike.Shots[1].Seconds
+	local strikeLen = strikeAt + Config.Cutscenes.CounterStrike.Shots[2].Seconds
+	add("CounterStrike", strikeLen + 0.15, false, {
+		{ T = 0, Pose = P.CounterStance },
+		{ T = strikeAt * 0.6, Pose = P.HookWind, Ease = "Out" },
+		{ T = strikeAt, Pose = P.HookHit, Ease = "In" },
+		{ T = strikeLen, Pose = P.HookHit },
+		{ T = strikeLen + 0.15, Pose = P.Stance, Ease = "InOut" },
+	})
+
+	local cast = G.Domain.WindUpFrames
 	add("DomainCast", f(cast), false, {
 		{ T = 0, Pose = P.Stance },
 		{ T = f(cast) * 0.28, Pose = P.HeadsetOn, Ease = "Out" },

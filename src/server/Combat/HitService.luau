@@ -19,6 +19,9 @@ local ComboMeter = require(Shared.Core.ComboMeter)
 local Cooldowns = require(Shared.Core.Cooldowns)
 local OpeningTracker = require(Shared.Core.OpeningTracker)
 local MoveTimeline = require(Shared.Core.MoveTimeline)
+local ChessClock = require(Shared.Core.ChessClock)
+local EvalBar = require(Shared.Core.EvalBar)
+local CounterRules = require(Shared.Core.CounterRules)
 local CombatClock = require(Shared.CombatClock)
 local Vec = require(Shared.Util.Vec)
 
@@ -86,6 +89,7 @@ end
 --   extraEvent  table     merged into the Hit event (for move-specific visuals)
 --   force       boolean   scripted cutscene hit: skips dodge/block/parry (the target is cutscene-locked)
 --   knockbackDelay number extra combat seconds before knockback (e.g. until a cutscene ends)
+--   projectile  boolean   the hit comes from a projectile (can't be countered)
 -- Returns the resolver result, or nil if the target could not be hit at all.
 function HitService.apply(attacker: any, target: any, move: any, hit: any, opts: { [string]: any }?): any?
 	local o = opts or {}
@@ -103,12 +107,20 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 		Parryable = hit.Parryable,
 		Blockable = hit.Blockable,
 		BreaksGuard = hit.BreaksGuard,
+		Counterable = hit.Counterable ~= false and not o.projectile,
 	}
+	-- Is the target in a counter stance with its window open?
+	local counterArmed = false
+	local tinst = target.current
+	if tinst and tinst.move.Kind == "Counter" and not tinst.data.countered then
+		counterArmed = CounterRules.isArmed(MoveTimeline.phase(tinst.timeline, now))
+	end
 	local ctx = {
 		now = now,
 		angleFromFacing = angle,
 		fps = FPS,
 		perfectDodgeFrames = Config.PerfectDodge.WindowFrames,
+		counterArmed = counterArmed,
 	}
 	local result
 	if o.force then
@@ -157,6 +169,14 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 		return result
 	end
 
+	if outcome == "Countered" then
+		-- The counter-move takes it from here (Characters/Gotham/Counter.luau): it hits back.
+		event.Shake = "Light"
+		Broadcast.all(event)
+		Hooks.fire("Countered", attacker, target, move, now)
+		return result
+	end
+
 	if outcome == "Parried" then
 		local stun = frames(Config.Parry.AttackerStunFrames)
 		local hs = frames(Config.Hitstop.ParryFrames)
@@ -182,10 +202,22 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 	for _, mult in Hooks.fire("ModifyDamage", attacker, target, damage, move) do
 		damage *= mult
 	end
-	local dealt, died = FighterState.takeDamage(target.state, damage)
+	local dealt, died
+	if hit.NonLethal then
+		dealt, died = FighterState.takeNonLethalDamage(target.state, damage), false
+	else
+		dealt, died = FighterState.takeDamage(target.state, damage)
+	end
 	event.Damage = dealt
 	if dealt > 0 then
 		event.Combo = ComboMeter.record(target.meter, now, dealt, Config.ComboMeter.ResetAfterSeconds)
+		-- Eval bar: damage dealt fills the attacker's, damage taken dips the target's.
+		EvalBar.onDamageDealt(attacker.eval, dealt, Config.Eval, now)
+		EvalBar.onDamageTaken(target.eval, dealt, Config.Eval)
+	end
+	-- Clock: a landed hit adds the increment.
+	if outcome == "Hit" or outcome == "GuardBreak" then
+		ChessClock.increment(attacker.clock, Config.Clock, now)
 	end
 
 	if outcome == "Blocked" then
@@ -222,10 +254,12 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 				frames(ragdollFrames),
 				frames(R.GetUpFrames),
 				frames(R.WakeUpIFrames),
-				R.HitsExtendRagdoll
+				R.HitsExtendRagdoll,
+				hit.Unescapable
 			)
 			if started then
 				event.Ragdoll = true
+				event.Unescapable = hit.Unescapable
 				event.RagdollSeconds = frames(ragdollFrames)
 				event.WakeUp = { From = target.state.getUpUntil, To = target.state.getUpUntil + frames(R.WakeUpIFrames) }
 				if Services.Combat then
@@ -235,6 +269,13 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 		elseif hit.Hitstun > 0 then
 			FighterState.applyStun(target.state, now, hitstop + frames(hit.Hitstun), "Hitstun")
 			event.StunSeconds = frames(hit.Hitstun)
+		end
+		-- Zugzwang: the one status effect. The target can't block for a while.
+		if hit.Zugzwang then
+			local Z = Config.Zugzwang
+			FighterState.applyZugzwang(target.state, now, Z.Seconds)
+			event.Zugzwang = Z.Seconds
+			Broadcast.sound("Zugzwang", target.model)
 		end
 		-- Knockback after the freeze.
 		local kb = direction * hit.KnockbackSpeed + Vector3.new(0, hit.KnockupSpeed or 0, 0)

@@ -1,5 +1,6 @@
 --[[
-	Melee: a hitbox in front of the attacker during the active frames (M1s, dummy strike/counter).
+	Melee: a hitbox in front of the attacker during the active frames (M1s incl. hit 4's air versions, dummy
+	strike/counter).
 	Every target is hit at most once per swing.
 ]]
 
@@ -23,6 +24,11 @@ function Melee.onStart(inst: any, _now: number)
 	if lunge > 0 and inst.move.Startup > 0 then
 		local seconds = inst.move.Startup / FPS
 		Physics.dash(f, f:look(), lunge * seconds, seconds)
+	end
+	-- The uppercut lifts its user (players lift themselves on their client).
+	local lift = inst.move.Params and inst.move.Params.LiftSpeed or 0
+	if lift > 0 then
+		Physics.lift(f, f:look() * lunge + Vector3.new(0, lift, 0), (inst.move.Startup + inst.move.Active) / FPS)
 	end
 end
 

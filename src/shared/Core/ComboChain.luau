@@ -89,6 +89,16 @@ function ComboChain.onHitLanded(c: Chain, index: number, target: any, cfg: M1Con
 	return index == #cfg.Hits and c.hitsLanded == #cfg.Hits
 end
 
+-- Takeback undid swing `index` during its wind-up: the string steps back so the next press is that hit again,
+-- and a cancelled hit 4 no longer locks the string.
+function ComboChain.takeBack(c: Chain, index: number, now: number, cfg: M1Config, fps: number)
+	c.lastIndex = math.max(0, index - 1)
+	c.chainDeadline = if c.lastIndex > 0 then now + cfg.ChainWindowFrames / fps else -math.huge
+	if index >= #cfg.Hits then
+		c.stringLockedUntil = -math.huge
+	end
+end
+
 -- Should a press that arrives while a swing is still running be buffered?
 function ComboChain.shouldBuffer(remainingSeconds: number, cfg: M1Config, fps: number): boolean
 	return remainingSeconds <= cfg.InputBufferFrames / fps

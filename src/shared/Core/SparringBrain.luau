@@ -9,6 +9,9 @@
 	    acted on after a reaction delay (the difficulty's ReactionSeconds +/- jitter, never under a floor). It
 	    never reacts on the first frame.
 	  - Defence by chance: one roll per player attack string: block, side-dash, parry, or take the hit.
+	    In Zugzwang it can't block or parry, so those rolls become "take the hit".
+	  - Ragdoll escape (combat systems v2): one roll per knockdown (the difficulty's EscapeChance); if it wins, a
+	    reaction later it side-dashes out, but only when the knockdown is escapable and its Clock allows it.
 	  - Spacing: circles at SpacingStuds, walks in, swings the 4-hit string, then backs off.
 	  - Fair offence: never presses an attack while it can't act (stun, hitstop, ragdoll), never attacks a downed
 	    player (ragdoll, get-up, wake-up i-frames), and pauses after each combo so the player gets a turn.
@@ -25,6 +28,7 @@ export type Difficulty = {
 	DashChance: number,
 	ParryChance: number,
 	Aggression: number,
+	EscapeChance: number?,
 }
 
 export type Defence = "Block" | "Dash" | "Parry" | "None"
@@ -45,6 +49,9 @@ export type View = {
 	targetActiveAt: number?, -- when the player's current attack's active frames start (nil: not attacking)
 	sideDashReady: boolean,
 	frontDashReady: boolean,
+	selfRagdolled: boolean?, -- knocked down
+	selfCanEscape: boolean?, -- a ragdoll escape would be accepted right now (escapable knockdown + Clock time)
+	selfCanBlock: boolean?, -- false while in Zugzwang (nil = true)
 }
 
 -- What the brain asks the Roblox side to do.
@@ -53,7 +60,7 @@ export type View = {
 --   { Type = "Walk", Mode = "Hold" }               stand still
 --   { Type = "M1" }
 --   { Type = "Block", Down = boolean }
---   { Type = "Dash", Kind = "Side" | "Front", Side = +-1 }
+--   { Type = "Dash", Kind = "Side" | "Front", Side = +-1, Escape = true? }   (Escape: a ragdoll escape)
 export type Command = { [string]: any }
 
 export type Brain = {
@@ -80,6 +87,8 @@ export type Brain = {
 	strafeSide: number,
 	strafeSwitchAt: number,
 	lastSwingSerial: number,
+	wasDown: boolean,
+	escapeAt: number?,
 }
 
 local function lerp(a: number, b: number, t: number): number
@@ -111,6 +120,8 @@ function SparringBrain.new(cfg: any, difficulty: string?, rng: (() -> number)?):
 		strafeSide = 1,
 		strafeSwitchAt = 0,
 		lastSwingSerial = 0,
+		wasDown = false,
+		escapeAt = nil,
 	}
 end
 
@@ -200,6 +211,8 @@ function SparringBrain.activate(b: Brain, now: number)
 	b.targetWasDown = false
 	b.wakeReactAt = -math.huge
 	b.lastTargetAttackAt = -math.huge
+	b.wasDown = false
+	b.escapeAt = nil
 	b.strafeSwitchAt = now
 	-- It notices it's been switched on like anything else: after a reaction delay, then a short look at you.
 	toNeutral(b, now, delay(b) + neutralWait(b) * 0.5)
@@ -230,6 +243,21 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 	local cfg = b.cfg
 	local now = view.now
 
+	-- Knocked down: maybe ragdoll-escape (one roll per knockdown, acted on a reaction later, Clock permitting).
+	if view.selfRagdolled then
+		if not b.wasDown then
+			b.wasDown = true
+			b.escapeAt = if b.rng() < (b.diff.EscapeChance or 0) then now + delay(b) else nil
+		end
+		if b.escapeAt and now >= b.escapeAt and view.selfCanEscape then
+			table.insert(out, { Type = "Dash", Kind = "Side", Side = if b.rng() < 0.5 then -1 else 1, Escape = true })
+			b.escapeAt = nil
+		end
+	else
+		b.wasDown = false
+		b.escapeAt = nil
+	end
+
 	-- Perception: everything the player does is acted on only after a reaction delay.
 	-- Getting up: the player is open again a reaction after their wake-up protection ends.
 	if view.targetDown then
@@ -259,6 +287,9 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		b.lastTargetAttackAt = now
 		if newString then
 			local choice: Defence = SparringBrain.chooseDefence(b.diff, b.rng())
+			if view.selfCanBlock == false and (choice == "Block" or choice == "Parry") then
+				choice = "None" -- Zugzwang: no guard to put up
+			end
 			if choice ~= "None" then
 				local at: number = now + delay(b)
 				local pending: Pending = { choice = choice, at = at, expires = at + cfg.DefenceGiveUpSeconds }

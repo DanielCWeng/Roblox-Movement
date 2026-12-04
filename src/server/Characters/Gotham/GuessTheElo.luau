@@ -1,12 +1,15 @@
 --[[
-	Domain: Guess the Elo (Gotham, key G).
-	  Cast (1.5s cutscene, invulnerable, uninterruptible): headset, glitch, the arena becomes his stream studio.
+	Domain: Guess the Elo (Gotham). Combat systems v2: it lives inside the awakening. When the Eval bar reads "M1",
+	G awakens Gotham; while awakened, G opens the domain (once per awakening).
+	  Wind-up (1.25 s, NOT invulnerable): headset, the glitch builds, only Gotham's camera moves. If Gotham is hit
+	  during it, the domain is cancelled ("?" Mistake) and he can try again after Config.Awakening.DomainRetrySeconds.
+	  Then the arena becomes his stream studio.
 	  For 20s every enemy trapped inside has an Elo rating over their head, starting at 2000.
 	    - each hit they take drops it by the move's EloDrop; each attack they whiff drops it by 75;
 	    - at most 250 per second (EloRating's cap);
 	    - Gotham's damage on them scales with the rating tier (x1.0 / x1.15 / x1.3 / x1.5).
 	  At 300: the finisher cutscene (~3.7s, both locked): "IT'S THREE HUNDRED?!", the rook drops from the sky,
-	  heavy damage (not an instant kill unless Config says so). The domain then ends.
+	  heavy damage that never kills (no lethal domains) and can't be ragdoll-escaped. The domain then ends.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -15,6 +18,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local CombatClock = require(Shared.CombatClock)
 local EloRating = require(Shared.Core.EloRating)
+local EvalBar = require(Shared.Core.EvalBar)
 local MoveDefs = require(Shared.Characters.MoveDefs)
 
 local Combat = script.Parent.Parent.Parent.Combat
@@ -46,6 +50,9 @@ local FINISHER_MOVE = {
 		KnockbackFrames = D.FinisherKnockbackFrames,
 		Ragdoll = true,
 		RagdollFrames = D.FinisherRagdollFrames,
+		Unescapable = true,
+		NonLethal = true, -- no lethal domains
+		Counterable = false,
 		EloDrop = 0,
 	}),
 }
@@ -151,7 +158,7 @@ local function runFinisher(caster: any, target: any)
 		if domains[caster] ~= d or not target:alive() then -- reset or ended meanwhile
 			return
 		end
-		local damage = if D.FinisherInstantKill then target.state.hp else D.FinisherDamage
+		local damage = D.FinisherDamage
 		CombatClock.slowMo("Finisher", D.FinisherSlowMoScale, D.FinisherSlowMoSeconds)
 		HitService.apply(caster, target, FINISHER_MOVE, FINISHER_MOVE.Hit, {
 			force = true,
@@ -189,15 +196,14 @@ function GuessTheElo.onStart(inst: any, now: number)
 	local g = inst.fighter
 	local center = g.root.Position
 	inst.data.center = center
-	local participants = { g }
 	local enemies = {}
 	for _, f in Registry.all() do
 		if f ~= g and f:alive() and (f.root.Position - center).Magnitude <= D.RadiusStuds then
-			table.insert(participants, f)
 			table.insert(enemies, f.model)
 		end
 	end
-	CutsceneService.play("DomainCast", participants, {
+	-- The wind-up locks nobody: only Gotham's camera plays the shots, and anyone can hit him to cancel it.
+	CutsceneService.play("DomainCast", { g }, {
 		keep = g,
 		data = { Caster = g.model, Enemies = enemies, Center = center, Radius = D.RadiusStuds },
 	})
@@ -222,6 +228,8 @@ function GuessTheElo.onActiveStart(inst: any, now: number)
 			table.insert(models, f.model)
 		end
 	end
+	EvalBar.domainOpened(g.eval)
+	g:sync(now)
 	domains[g] = {
 		caster = g,
 		center = center,
@@ -242,9 +250,21 @@ function GuessTheElo.onActiveStart(inst: any, now: number)
 	})
 end
 
-function GuessTheElo.onCancel(inst: any, _now: number, _reason: string)
-	-- Cancelled before the rating went up (only possible via Reset): nothing to clean.
-	_ = inst
+-- Cancelled during the wind-up: hit (or guard-broken, parried...) -> the domain doesn't open. Reset: silent.
+function GuessTheElo.onCancel(inst: any, now: number, reason: string)
+	if inst.activeStarted then
+		return -- the domain already opened on its last frame
+	end
+	local g = inst.fighter
+	CutsceneService.stop("DomainCast")
+	Broadcast.all({ Type = "DomainCancelled", Caster = g.model, Reason = reason })
+	if reason == "Reset" then
+		return
+	end
+	EvalBar.domainCancelled(g.eval, now, Config.Awakening)
+	Broadcast.annotate(g.model, "Mistake")
+	Broadcast.sound("DomainCancel", g.model)
+	g:sync(now)
 end
 
 ------------------------------------------------------------------------------------------------

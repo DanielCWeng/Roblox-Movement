@@ -108,13 +108,13 @@ return function(T)
 				T.truthy(ok, why)
 			end)
 		end
-		T.it("the domain cast cutscene matches the 90f cast", function()
-			local total = CutsceneRules.duration({ Id = "c", Shots = Config.Cutscenes.DomainCast.Shots, Letterbox = true, LockParticipants = true })
-			T.near(total, Config.Characters.Gotham.Domain.CastFrames / Config.FPS, 1e-9)
+		T.it("the domain wind-up cutscene matches the 75f (1.25s) wind-up", function()
+			local total = CutsceneRules.duration({ Id = "c", Shots = Config.Cutscenes.DomainCast.Shots, Letterbox = false, LockParticipants = false })
+			T.near(total, Config.Characters.Gotham.Domain.WindUpFrames / Config.FPS, 1e-9)
 		end)
-		T.it("letterbox only on the domain and finisher cutscenes", function()
+		T.it("letterbox only on the finisher cutscene (the v2 domain wind-up keeps the view open)", function()
 			for id, raw in Config.Cutscenes do
-				T.eq(raw.Letterbox, id == "DomainCast" or id == "Finisher", id)
+				T.eq(raw.Letterbox, id == "Finisher", id)
 			end
 		end)
 		T.it("the finisher stays under 4s even with its impact slow-mo in real time", function()

@@ -17,6 +17,7 @@ local MoveTimeline = require(Shared.Core.MoveTimeline)
 local Cooldowns = require(Shared.Core.Cooldowns)
 local ComboChain = require(Shared.Core.ComboChain)
 local Frames = require(Shared.Core.Frames)
+local EvalBar = require(Shared.Core.EvalBar)
 local CombatClock = require(Shared.CombatClock)
 
 local Services = require(script.Parent.Parent.Services)
@@ -125,9 +126,10 @@ function MoveRunner.start(fighter: any, move: any, args: { [string]: any }?, sta
 		FighterState.clearIFrames(fighter.state, "WakeUp")
 	end
 
-	-- Cooldown.
+	-- Cooldown (shorter while awakened).
 	if move.CooldownKey and move.CooldownSeconds > 0 then
-		Cooldowns.start(fighter.cooldowns, move.CooldownKey, start, move.CooldownSeconds)
+		local scale = EvalBar.cooldownScale(fighter.eval, start, Config.Awakening)
+		Cooldowns.start(fighter.cooldowns, move.CooldownKey, start, move.CooldownSeconds * scale)
 	end
 
 	-- I-frames from the move data (shifted by any extra startup).

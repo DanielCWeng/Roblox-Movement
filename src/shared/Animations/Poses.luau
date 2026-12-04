@@ -409,4 +409,74 @@ P.DummyStrikeHit = {
 	RightHip = { -20, 0, 0 },
 }
 
+-- Combat systems v2: hit 4 in the air, the counter stance.
+-- Uppercut (hit 4 while jumping): legs tucked under, rising fist.
+P.UppercutWind = {
+	Root = { -10, -20, 0, 0, -0.4, 0 },
+	Waist = { -20, -20, 0 },
+	Neck = { 10, 0, 0 },
+	LeftShoulder = { 60, 0, -20 },
+	LeftElbow = { 100, 0, 0 },
+	RightShoulder = { 10, 0, 20 },
+	RightElbow = { 100, 0, 0 },
+	LeftHip = { 70, 0, 0 },
+	LeftKnee = { -90, 0, 0 },
+	RightHip = { 50, 0, 0 },
+	RightKnee = { -80, 0, 0 },
+}
+P.UppercutHit = {
+	Root = { 8, 25, 0, 0, 0.2, -0.2 },
+	Waist = { 16, 30, 0 },
+	Neck = { -16, 0, 0 },
+	LeftShoulder = { 30, 0, -30 },
+	LeftElbow = { 60, 0, 0 },
+	RightShoulder = { 175, 0, -6 },
+	RightElbow = { 10, 0, 0 },
+	LeftHip = { 40, 0, 0 },
+	LeftKnee = { -70, 0, 0 },
+	RightHip = { 10, 0, 0 },
+	RightKnee = { -30, 0, 0 },
+}
+-- Downslam (hit 4 while falling): both fists overhead, then hammered down.
+P.DownslamWind = {
+	Root = { -12, 0, 0, 0, 0, 0 },
+	Waist = { -16, 0, 0 },
+	Neck = { 8, 0, 0 },
+	LeftShoulder = { 165, 0, 10 },
+	LeftElbow = { 40, 0, 0 },
+	RightShoulder = { 165, 0, -10 },
+	RightElbow = { 40, 0, 0 },
+	LeftHip = { 30, 0, 0 },
+	LeftKnee = { -50, 0, 0 },
+	RightHip = { 30, 0, 0 },
+	RightKnee = { -50, 0, 0 },
+}
+P.DownslamHit = {
+	Root = { 24, 0, 0, 0, -0.5, -0.4 },
+	Waist = { 30, 0, 0 },
+	Neck = { -10, 0, 0 },
+	LeftShoulder = { 70, 0, 16 },
+	LeftElbow = { 10, 0, 0 },
+	RightShoulder = { 70, 0, -16 },
+	RightElbow = { 10, 0, 0 },
+	LeftHip = { 40, 0, 0 },
+	LeftKnee = { -60, 0, 0 },
+	RightHip = { 20, 0, 0 },
+	RightKnee = { -40, 0, 0 },
+}
+-- Counter-Gambit: a low, open guard that invites the hit.
+P.CounterStance = {
+	Root = { 0, -25, 0, 0, -0.6, 0.2 },
+	Waist = { -6, -15, 0 },
+	Neck = { 6, 20, 0 },
+	LeftShoulder = { 70, 0, -40 },
+	LeftElbow = { 60, 0, 0 },
+	RightShoulder = { 30, 0, 30 },
+	RightElbow = { 120, 0, 0 },
+	LeftHip = { 25, 0, 0 },
+	LeftKnee = { -35, 0, 0 },
+	RightHip = { -10, 0, 0 },
+	RightKnee = { -30, 0, 0 },
+}
+
 return P

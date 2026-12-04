@@ -70,15 +70,28 @@ function CutsceneService.play(id: string, participants: { any }, opts: { [string
 		Duration = duration,
 		Letterbox = def.Letterbox,
 		Locks = def.LockParticipants,
+		Camera = def.Camera ~= false, -- false: participants keep their own camera
 		Shots = def.Shots,
 		Data = o.data,
 	})
 	return true, now, duration
 end
 
+-- Stop a cutscene that's playing on clients (camera back to normal). Only for cutscenes that don't lock anyone
+-- (e.g. the domain wind-up when a hit cancels it); locked cutscenes always play to the end.
+function CutsceneService.stop(id: string)
+	Broadcast.all({ Type = "CutsceneStop", Id = id })
+end
+
 function CutsceneService.init()
 	for id, raw in Config.Cutscenes do
-		local def = { Id = id, Shots = raw.Shots, Letterbox = raw.Letterbox, LockParticipants = raw.LockParticipants }
+		local def = {
+			Id = id,
+			Shots = raw.Shots,
+			Letterbox = raw.Letterbox,
+			LockParticipants = raw.LockParticipants,
+			Camera = raw.Camera,
+		}
 		local ok, why = CutsceneRules.validate(def, Config.Cutscene.MaxSeconds)
 		if ok then
 			defs[id] = def

@@ -29,6 +29,9 @@ export type State = {
 	lockedUntil: number, -- cutscene lock
 	hitstopUntil: number,
 	iframes: { IFrameWindow },
+	ragdollStart: number, -- when the current/last knockdown started
+	ragdollUnescapable: boolean, -- that knockdown can't be ragdoll-escaped (move data)
+	zugzwangUntil: number, -- Zugzwang: can't block until then (the one status effect)
 }
 
 function FighterState.new(maxHp: number): State
@@ -43,6 +46,9 @@ function FighterState.new(maxHp: number): State
 		lockedUntil = -math.huge,
 		hitstopUntil = -math.huge,
 		iframes = {},
+		ragdollStart = -math.huge,
+		ragdollUnescapable = false,
+		zugzwangUntil = -math.huge,
 	}
 end
 
@@ -56,6 +62,9 @@ function FighterState.reset(s: State)
 	s.lockedUntil = -math.huge
 	s.hitstopUntil = -math.huge
 	table.clear(s.iframes)
+	s.ragdollStart = -math.huge
+	s.ragdollUnescapable = false
+	s.zugzwangUntil = -math.huge
 end
 
 ------------------------------------------------------------------------------------------------
@@ -84,6 +93,16 @@ function FighterState.heal(s: State, amount: number): number
 	local healed = math.min(amount, s.maxHp - s.hp)
 	s.hp += healed
 	return healed
+end
+
+-- Damage that can never kill (the domain finisher: no lethal domains). Leaves at least 1 HP.
+function FighterState.takeNonLethalDamage(s: State, amount: number): number
+	if s.dead or amount <= 0 then
+		return 0
+	end
+	local dealt = math.max(0, math.min(amount, s.hp - 1))
+	s.hp -= dealt
+	return dealt
 end
 
 -- Self-inflicted HP cost (e.g. THE ROOOOK!). Never kills: leaves at least `minRemaining`.
@@ -189,11 +208,14 @@ function FighterState.startRagdoll(
 	ragdollSeconds: number,
 	getUpSeconds: number,
 	wakeUpSeconds: number,
-	extend: boolean
+	extend: boolean,
+	unescapable: boolean?
 ): boolean
 	if FighterState.isRagdolled(s, now) and not extend then
 		return false
 	end
+	s.ragdollStart = now
+	s.ragdollUnescapable = unescapable == true
 	s.ragdollUntil = now + ragdollSeconds
 	s.getUpUntil = s.ragdollUntil + getUpSeconds
 	FighterState.clearIFrames(s, "WakeUp")
@@ -204,6 +226,33 @@ end
 
 function FighterState.isGettingUp(s: State, now: number): boolean
 	return now >= s.ragdollUntil and now < s.getUpUntil
+end
+
+-- Ragdoll escape: the knockdown ends right now with no get-up and no wake-up i-frames (the escape's side dash
+-- brings its own i-frames).
+function FighterState.escapeRagdoll(s: State, now: number)
+	s.ragdollUntil = now
+	s.getUpUntil = now
+	if s.stunKind == "Ragdoll" then
+		FighterState.clearStun(s)
+	end
+	FighterState.clearIFrames(s, "WakeUp")
+end
+
+------------------------------------------------------------------------------------------------
+-- Zugzwang (the one status effect): can't block, so you have to act
+------------------------------------------------------------------------------------------------
+
+function FighterState.applyZugzwang(s: State, now: number, seconds: number)
+	s.zugzwangUntil = math.max(s.zugzwangUntil, now + seconds)
+end
+
+function FighterState.inZugzwang(s: State, now: number): boolean
+	return now < s.zugzwangUntil
+end
+
+function FighterState.canBlock(s: State, now: number): boolean
+	return not FighterState.inZugzwang(s, now)
 end
 
 function FighterState.lock(s: State, now: number, duration: number)

@@ -16,6 +16,9 @@ local ComboChain = require(Shared.Core.ComboChain)
 local Cooldowns = require(Shared.Core.Cooldowns)
 local ComboMeter = require(Shared.Core.ComboMeter)
 local LagComp = require(Shared.Core.LagComp)
+local ChessClock = require(Shared.Core.ChessClock)
+local EvalBar = require(Shared.Core.EvalBar)
+local CombatClock = require(Shared.CombatClock)
 
 local Fighter = {}
 Fighter.__index = Fighter
@@ -38,6 +41,8 @@ export type Fighter = typeof(setmetatable(
 		cooldowns: any,
 		meter: any,
 		history: any,
+		clock: any,
+		eval: any,
 		current: any?,
 		buffered: any?,
 		blockHeld: boolean,
@@ -68,6 +73,8 @@ function Fighter.new(model: Model, characterId: string, player: Player?): Fighte
 		cooldowns = Cooldowns.new(),
 		meter = ComboMeter.new(),
 		history = LagComp.newHistory(Config.LagComp.HistorySeconds),
+		clock = ChessClock.new(Config.Clock, CombatClock.now()),
+		eval = EvalBar.new(),
 		current = nil,
 		buffered = nil,
 		blockHeld = false,
@@ -134,6 +141,32 @@ function Fighter.sync(self: Fighter, now: number?)
 		end
 		m:SetAttribute("Stunned", stunned)
 		m:SetAttribute("Locked", FighterState.isLocked(s, now))
+		-- Combat systems v2: the Clock, the Eval bar / awakening, Zugzwang, knockdown escapability.
+		local C = Config.Clock
+		local left = ChessClock.remaining(self.clock, C, now)
+		m:SetAttribute("Clock", math.floor(left * 10 + 1e-6) / 10)
+		m:SetAttribute("ClockLow", ChessClock.isLow(self.clock, C, now))
+		local ragdolled = FighterState.isRagdolled(s, now)
+		m:SetAttribute("Unescapable", ragdolled and s.ragdollUnescapable)
+		m:SetAttribute(
+			"CanEscape",
+			(ChessClock.canEscape(
+				self.clock,
+				C,
+				now,
+				{ ragdolled = ragdolled, unescapable = s.ragdollUnescapable, since = s.ragdollStart },
+				Config.FPS
+			))
+		)
+		local e = self.eval
+		m:SetAttribute("Eval", math.floor(e.value * 10 + 1e-6) / 10)
+		m:SetAttribute("EvalText", EvalBar.display(e, Config.Eval))
+		m:SetAttribute("EvalMate", EvalBar.isMate(e, Config.Eval))
+		m:SetAttribute("AwakenedUntil", if e.awakenedUntil > -math.huge then e.awakenedUntil else 0)
+		local domainLeft = Config.Awakening.DomainsPerAwakening - e.domainsOpened
+		m:SetAttribute("DomainsLeft", if self.def.Awakening and self.def.Awakening.Domain then domainLeft else 0)
+		m:SetAttribute("DomainRetryAt", if e.domainRetryAt > -math.huge then e.domainRetryAt else 0)
+		m:SetAttribute("ZugzwangUntil", if s.zugzwangUntil > -math.huge then s.zugzwangUntil else 0)
 	end
 	m:SetAttribute("Action", if self.current then self.current.move.Id else "")
 	-- Player characters show HP on the default humanoid health bar too.

@@ -4,7 +4,8 @@
 	  - owns the "Hold E" ProximityPrompt (keyboard, gamepad and touch) that switches it on and off;
 	  - shows the on/off look: dim grey eyes when off, red glowing eyes + red outline + "(active)" name plate when on;
 	  - describes the fight to the brain every tick and carries out its commands through Combat.handle, exactly
-	    like a player pressing buttons (so hitstop, i-frames, block, parry and guard break all apply);
+	    like a player pressing buttons (so hitstop, i-frames, block, parry, guard break, the Clock-gated ragdoll
+	    escape, Zugzwang and touch-move all apply);
 	  - turns itself off when the brain's stop rules say so, then walks back to its spot with full HP.
 ]]
 
@@ -19,6 +20,7 @@ local FighterState = require(Shared.Core.FighterState)
 local DashRules = require(Shared.Core.DashRules)
 local MoveTimeline = require(Shared.Core.MoveTimeline)
 local SparringBrain = require(Shared.Core.SparringBrain)
+local ChessClock = require(Shared.Core.ChessClock)
 
 local Services = require(script.Parent.Parent.Services)
 local Registry = require(script.Parent.Parent.Combat.Registry)
@@ -122,6 +124,12 @@ local function execute(ctrl: any, cmds: { any }, target: any?)
 		elseif c.Type == "M1" then
 			face(f, target.root.Position)
 			Combat.handle(f, { Type = "M1" })
+		elseif c.Type == "Dash" and c.Escape then
+			-- Ragdoll escape: side-dash out sideways relative to the player (no turning a ragdoll).
+			local to = target.root.Position - f.root.Position
+			local flat = Vector3.new(to.X, 0, to.Z)
+			local dir = if flat.Magnitude > 1e-3 then flat.Unit:Cross(Vector3.yAxis) * (c.Side or 1) else nil
+			Combat.handle(f, { Type = "Dash", Forward = 0, Right = c.Side or 1, Dir = dir })
 		elseif c.Type == "Dash" then
 			face(f, target.root.Position)
 			if c.Kind == "Front" then
@@ -235,6 +243,8 @@ local function buildView(ctrl: any, pf: any, now: number): any
 		end
 	end
 	local ps = pf.state
+	local ragdolled = FighterState.isRagdolled(s, now)
+	local knock = { ragdolled = ragdolled, unescapable = s.ragdollUnescapable, since = s.ragdollStart }
 	return {
 		now = now,
 		distance = flatDistance(f.root.Position, pf.root.Position),
@@ -248,6 +258,9 @@ local function buildView(ctrl: any, pf: any, now: number): any
 		targetActiveAt = activeAt,
 		sideDashReady = (DashRules.canDash(f.dash, "Side", now)),
 		frontDashReady = (DashRules.canDash(f.dash, "Front", now)),
+		selfRagdolled = ragdolled,
+		selfCanEscape = ragdolled and (ChessClock.canEscape(f.clock, Config.Clock, now, knock, Config.FPS)),
+		selfCanBlock = FighterState.canBlock(s, now),
 	}
 end
 

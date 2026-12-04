@@ -5,6 +5,8 @@
 	  camera snaps to the side, a ghost pawn strikes the enemy from behind for bonus damage (10f hitstop),
 	  "HOLY HELL". The capture runs through the shared cutscene system (both fighters locked, ~0.8s).
 	  Captures are counted on Gotham's HUD.
+	Easter egg (combat systems v2), "en passant is forced": an enemy dash or projectile that came within capture
+	range while En Passant was ready and Gotham was free, and that he let go by, pops a "?" (Mistake) over him.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -14,6 +16,9 @@ local Config = require(Shared.Config)
 local CombatClock = require(Shared.CombatClock)
 local Vec = require(Shared.Util.Vec)
 local Frames = require(Shared.Core.Frames)
+local FighterState = require(Shared.Core.FighterState)
+local Cooldowns = require(Shared.Core.Cooldowns)
+local EnPassantForced = require(Shared.Core.EnPassantForced)
 
 local Combat = script.Parent.Parent.Parent.Combat
 local Broadcast = require(Combat.Broadcast)
@@ -22,6 +27,7 @@ local HitService = require(Combat.HitService)
 local CutsceneService = require(Combat.CutsceneService)
 local Registry = require(Combat.Registry)
 local Hooks = require(Combat.Hooks)
+local Projectiles = require(Combat.Projectiles)
 
 local EnPassant = { Kind = "EnPassant" }
 
@@ -119,7 +125,73 @@ function EnPassant.onEnd(inst: any, _now: number)
 	Broadcast.annotate(inst.fighter.model, "Miss")
 end
 
+-- "En passant is forced": watch every enemy dash / projectile near each fighter who has En Passant.
+local forced: { [any]: any } = {}
+
+local function watchForced(now: number)
+	local F = E.Forced
+	if not F.Enabled then
+		return
+	end
+	for _, g in Registry.all() do
+		local ep = g.def.Moves.EnPassant
+		if not ep or not g:alive() then
+			forced[g] = nil
+			continue
+		end
+		local t = forced[g]
+		if not t then
+			t = EnPassantForced.new()
+			forced[g] = t
+		end
+		local radius = ep.Params.CaptureRadius
+		local using = g.current ~= nil and g.current.move.Kind == "EnPassant"
+		local free = g.current == nil and (FighterState.canAct(g.state, now))
+		local ready = Cooldowns.isReady(g.cooldowns, ep.CooldownKey, now)
+		local seen = {}
+		local function look(key: string, position: Vector3)
+			seen[key] = true
+			EnPassantForced.observe(t, key, {
+				inRange = (position - g.root.Position).Magnitude <= radius,
+				enPassantReady = ready,
+				free = free,
+				usingEnPassant = using,
+			})
+		end
+		for _, enemy in Registry.all() do
+			local inst = enemy.current
+			if enemy ~= g and enemy:alive() and inst and inst.move.IsDash then
+				look("dash" .. inst.id, enemy.root.Position)
+			end
+		end
+		for _, proj in Projectiles.all() do
+			if proj.owner ~= g and not proj.ended then
+				look("proj" .. proj.id, proj.position)
+			end
+		end
+		for _, key in EnPassantForced.openKeys(t) do
+			if not seen[key] and EnPassantForced.close(t, key, now, F.CooldownSeconds) then
+				Broadcast.annotate(g.model, "Mistake")
+				Broadcast.all({ Type = "EnPassantForced", Model = g.model, Text = F.Text })
+			end
+		end
+	end
+	for g in forced do
+		if g.model.Parent == nil then
+			forced[g] = nil
+		end
+	end
+end
+
 function EnPassant.init(_Services: any)
+	Hooks.on("Tick", function(now, _dt)
+		watchForced(now)
+	end)
+	Hooks.on("Reset", function()
+		for _, t in forced do
+			EnPassantForced.reset(t)
+		end
+	end)
 	-- Projectiles flying past Gotham during En Passant's i-frames are captured too.
 	Hooks.on("ProjectileTick", function(proj, now)
 		for _, g in Registry.all() do

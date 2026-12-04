@@ -21,6 +21,7 @@ local CutsceneService = require(Combat.CutsceneService)
 
 local Rook = { Kind = "Rook" }
 
+
 local R = Config.Characters.Gotham.Rook
 
 function Rook.onStart(inst: any, now: number)
@@ -30,6 +31,16 @@ function Rook.onStart(inst: any, now: number)
 	f:sync(now)
 	Broadcast.sound("VO_TheRook", f.model)
 	Broadcast.sound("RookCast", f.model)
+end
+
+-- Takeback during the wind-up: the sacrifice is taken back too (HP refunded). Hit out of it: the HP is gone.
+function Rook.onCancel(inst: any, now: number, reason: string)
+	if reason == "Takeback" and not inst.activeStarted and (inst.data.paid or 0) > 0 then
+		local f = inst.fighter
+		FighterState.heal(f.state, inst.data.paid)
+		inst.data.paid = 0
+		f:sync(now)
+	end
 end
 
 function Rook.startArgs(inst: any): any

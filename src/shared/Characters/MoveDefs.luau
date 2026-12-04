@@ -27,6 +27,10 @@ export type HitSpec = {
 	EloDrop: number,
 	Parryable: boolean,
 	Blockable: boolean,
+	Unescapable: boolean, -- its knockdown can't be ragdoll-escaped
+	Zugzwang: boolean, -- puts the target in Zugzwang (can't block for Config.Zugzwang.Seconds)
+	NonLethal: boolean, -- never takes the last HP (the domain finisher)
+	Counterable: boolean, -- counters can catch it (false for projectiles and scripted hits)
 	Hitbox: { Size: { number }, Offset: { number } }?,
 }
 
@@ -34,6 +38,7 @@ export type Move = {
 	Id: string,
 	Kind: string,
 	Category: string, -- "Attack" | "Evasive" | "Domain"
+	Predict: boolean?, -- false: the client doesn't predict it (starts on the server's word)
 	Startup: number,
 	Active: number,
 	Recovery: number,
@@ -77,6 +82,10 @@ function MoveDefs.hit(row: { [string]: any }, defaults: { [string]: any }?): Hit
 		EloDrop = pick("EloDrop", 0),
 		Parryable = pick("Parryable", true),
 		Blockable = pick("Blockable", true),
+		Unescapable = pick("Unescapable", false),
+		Zugzwang = pick("Zugzwang", false),
+		NonLethal = pick("NonLethal", false),
+		Counterable = pick("Counterable", true),
 		Hitbox = pick("Hitbox", nil),
 	}
 end
@@ -124,6 +133,83 @@ function MoveDefs.dash(dashType: string, row: any): Move
 		Hit = nil,
 		Params = { DashType = dashType, Distance = row.Distance, TotalFrames = row.TotalFrames },
 	}
+end
+
+-- Hit 4's air versions (Config.M1.Air): "Uppercut" while jumping, "Downslam" while falling.
+function MoveDefs.m1Air(Config: any, name: string): Move
+	local row = Config.M1.Air[name]
+	local count = #Config.M1.Hits
+	return {
+		Id = "M1_" .. name,
+		Kind = "Melee",
+		Category = "Attack",
+		Startup = row.Startup,
+		Active = row.Active,
+		Recovery = row.Recovery,
+		IFrames = nil,
+		AllowStartupIFrames = false,
+		IsDodge = false,
+		IsDash = false,
+		CooldownKey = nil,
+		CooldownSeconds = 0,
+		Trackable = true,
+		Animation = "M1_" .. name,
+		Hit = MoveDefs.hit(row),
+		Params = {
+			ComboIndex = count,
+			LungeSpeed = row.LungeSpeed or 0,
+			LiftSpeed = row.LiftSpeed or 0,
+			Name = row.Name,
+			AirVariant = name,
+		},
+	}
+end
+
+-- The forward dash: travels (Config.Dash.Front), then ends in a strike (Config.DashAttack).
+-- Startup = the travel, Active = the strike, Recovery = after it. No i-frames. Still a dash (En Passant can
+-- capture it, it uses the dash cooldown).
+function MoveDefs.dashAttack(Config: any): Move
+	local row = Config.Dash.Front
+	local A = Config.DashAttack
+	local travel = row.TotalFrames - row.RecoveryFrames
+	return {
+		Id = "Dash_Front",
+		Kind = "DashAttack",
+		Category = "Attack",
+		Startup = travel,
+		Active = A.ActiveFrames,
+		Recovery = A.RecoveryFrames,
+		IFrames = nil,
+		AllowStartupIFrames = false,
+		IsDodge = false,
+		IsDash = true,
+		CooldownKey = nil, -- dashes use DashRules' own cooldowns
+		CooldownSeconds = row.CooldownSeconds,
+		Trackable = false,
+		Animation = "DashAttack",
+		Hit = MoveDefs.hit(A),
+		Params = { DashType = "Front", Distance = row.Distance, TotalFrames = travel, BlockedStunFrames = A.BlockedStunFrames },
+	}
+end
+
+-- Moves every fighter has: the M1 string (with hit 4's air versions) and the three dashes.
+function MoveDefs.basics(Config: any): { [string]: Move }
+	local moves: { [string]: Move } = {}
+	for i = 1, #Config.M1.Hits do
+		local m = MoveDefs.m1(Config, i)
+		moves[m.Id] = m
+	end
+	for _, name in { "Uppercut", "Downslam" } do
+		local m = MoveDefs.m1Air(Config, name)
+		moves[m.Id] = m
+	end
+	for _, dashType in { "Side", "Back" } do
+		local m = MoveDefs.dash(dashType, Config.Dash[dashType])
+		moves[m.Id] = m
+	end
+	local front = MoveDefs.dashAttack(Config)
+	moves[front.Id] = front
+	return moves
 end
 
 function MoveDefs.totalFrames(m: Move): number

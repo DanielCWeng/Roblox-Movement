@@ -11,15 +11,8 @@
 local Gotham = {}
 
 function Gotham.build(Config: any, MoveDefs: any): any
-	local moves: { [string]: any } = {}
-	for i = 1, #Config.M1.Hits do
-		local m = MoveDefs.m1(Config, i)
-		moves[m.Id] = m
-	end
-	for _, dashType in { "Side", "Back", "Front" } do
-		local m = MoveDefs.dash(dashType, Config.Dash[dashType])
-		moves[m.Id] = m
-	end
+	-- M1 string (hit 4 has air versions) and the dashes (the forward dash ends in a strike).
+	local moves: { [string]: any } = MoveDefs.basics(Config)
 
 	local G = Config.Characters.Gotham
 
@@ -49,9 +42,11 @@ function Gotham.build(Config: any, MoveDefs: any): any
 			KnockbackFrames = R.KnockbackFrames,
 			Ragdoll = true,
 			RagdollFrames = R.RagdollFrames,
+			Unescapable = R.Unescapable,
 			GuardDamage = R.GuardDamage,
 			EloDrop = R.EloDrop,
 			Parryable = false,
+			Counterable = false, -- a projectile
 		}),
 		Params = {
 			Title = "THE ROOOOK!",
@@ -89,6 +84,7 @@ function Gotham.build(Config: any, MoveDefs: any): any
 			KnockbackFrames = E.CaptureKnockbackFrames,
 			GuardDamage = E.CaptureGuardDamage,
 			EloDrop = E.CaptureEloDrop,
+			Counterable = false, -- a scripted cutscene hit
 		}),
 		Params = { Title = "EN PASSANT", Distance = E.DistanceStuds, CaptureRadius = E.CaptureRadiusStuds },
 	}
@@ -119,6 +115,7 @@ function Gotham.build(Config: any, MoveDefs: any): any
 			KnockbackFrames = K.KnockbackFrames,
 			GuardDamage = K.GuardDamage,
 			EloDrop = K.EloDrop,
+			Zugzwang = K.Zugzwang,
 		}),
 		Params = {
 			Title = "KNIGHT FORK",
@@ -132,26 +129,61 @@ function Gotham.build(Config: any, MoveDefs: any): any
 		},
 	}
 
-	-- Domain: Guess the Elo. The cast is invulnerable from frame 1 (the one exception to "no i-frames on startup").
+	-- Move 4: Counter-Gambit (counter slot). Startup = guard coming up, Active = the counter window,
+	-- Recovery = the whiff recovery. Its Hit is the counter-strike that lands when a melee attack is countered.
+	local C = G.Counter
+	moves.Counter = {
+		Id = "Counter",
+		Kind = "Counter",
+		Category = "Attack",
+		Startup = C.StartupFrames,
+		Active = C.WindowFrames,
+		Recovery = C.WhiffRecoveryFrames,
+		IFrames = nil, -- no i-frames: the window catches hits instead (the strike itself runs in a locked cutscene)
+		AllowStartupIFrames = false,
+		IsDodge = false,
+		IsDash = false,
+		CooldownKey = "Counter",
+		CooldownSeconds = C.CooldownSeconds,
+		Trackable = true,
+		Animation = "CounterStance",
+		Hit = MoveDefs.hit({
+			Damage = C.Damage,
+			HitstopFrames = C.HitstopFrames,
+			Shake = C.Shake,
+			KnockbackSpeed = C.KnockbackSpeed,
+			KnockupSpeed = C.KnockupSpeed,
+			KnockbackFrames = C.KnockbackFrames,
+			Ragdoll = true,
+			RagdollFrames = C.RagdollFrames,
+			Unescapable = C.Unescapable,
+			GuardDamage = C.GuardDamage,
+			EloDrop = C.EloDrop,
+			Counterable = false,
+		}),
+		Params = { Title = "COUNTER-GAMBIT" },
+	}
+
+	-- Domain: Guess the Elo, opened with G while awakened. A 1.25 s wind-up with NO i-frames: a hit cancels it.
 	local D = G.Domain
 	moves.GuessTheElo = {
 		Id = "GuessTheElo",
 		Kind = "Domain",
 		Category = "Domain",
-		Startup = D.CastFrames,
+		Startup = D.WindUpFrames,
 		Active = 1,
 		Recovery = 0,
-		IFrames = { From = 1, To = D.CastFrames },
-		AllowStartupIFrames = true,
+		IFrames = nil,
+		AllowStartupIFrames = false,
 		IsDodge = false,
 		IsDash = false,
-		CooldownKey = "Domain",
-		CooldownSeconds = D.CooldownSeconds,
+		CooldownKey = nil, -- gated by the awakening instead (one domain per awakening)
+		CooldownSeconds = 0,
 		Trackable = false,
 		Animation = "DomainCast",
 		Hit = nil,
 		Params = { Title = "GUESS THE ELO", Radius = D.RadiusStuds },
-		Predict = false, -- the cast starts a server cutscene; don't predict it locally
+		Predict = false, -- the wind-up starts a server cutscene; don't predict it locally
 	}
 
 	return {
@@ -161,8 +193,10 @@ function Gotham.build(Config: any, MoveDefs: any): any
 		WalkSpeed = Config.Fighter.WalkSpeed,
 		M1Count = #Config.M1.Hits,
 		Moves = moves,
-		-- Input slot -> move id.
-		Slots = { Skill1 = "Rook", Skill2 = "EnPassant", Skill3 = "KnightFork", Domain = "GuessTheElo" },
+		-- Input slot -> move id (keys 1-4).
+		Slots = { Skill1 = "Rook", Skill2 = "EnPassant", Skill3 = "KnightFork", Skill4 = "Counter" },
+		Special = "Takeback", -- key R (Config.Characters.Gotham.Takeback)
+		Awakening = { Title = "AWAKEN", Domain = "GuessTheElo" }, -- key G; the domain lives inside it (design parked)
 		Passive = "InternetsChessTeacher",
 	}
 end

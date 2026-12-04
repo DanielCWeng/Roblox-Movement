@@ -2,6 +2,7 @@
 	Knight Fork (Gotham move 3, mobility slot). An L-shaped leap: up and forward, then a sharp sideways cut.
 	On landing an AoE hits up to 2 targets and stuns each for 45f. Forked lightning links the targets; "Excellent" if
 	it forks two, "Miss" if it hits no one. No armour: getting hit during the leap cancels it.
+	Every target it hits is put in Zugzwang (combat systems v2): no blocking for Config.Zugzwang.Seconds.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -67,11 +68,11 @@ function KnightFork.onActiveStart(inst: any, now: number)
 			origin = center,
 			direction = Vec.flat(t.root.Position - center, f:look()),
 		})
-		if result and result.outcome ~= "Dodged" and result.outcome ~= "Parried" then
+		if result and result.outcome ~= "Dodged" and result.outcome ~= "Parried" and result.outcome ~= "Countered" then
 			table.insert(landed, t.model)
 		end
 		if f.current ~= inst then
-			break -- parried
+			break -- parried or countered
 		end
 	end
 	Broadcast.sound("KnightLand", f.model)
@@ -80,7 +81,7 @@ function KnightFork.onActiveStart(inst: any, now: number)
 		Broadcast.annotate(f.model, "Excellent")
 		Broadcast.sound("VO_KnightFork", f.model)
 	elseif #landed == 0 and f.current == inst then
-		Broadcast.annotate(f.model, "Miss") -- hit no one (a parried fork already shows "?")
+		Broadcast.annotate(f.model, "Miss") -- hit no one (a parried/countered fork already shows "?")
 	end
 end
 

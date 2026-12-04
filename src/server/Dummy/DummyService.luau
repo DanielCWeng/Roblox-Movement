@@ -17,6 +17,7 @@ local Net = require(Shared.Net)
 local CombatClock = require(Shared.CombatClock)
 local Vec = require(Shared.Util.Vec)
 local FighterState = require(Shared.Core.FighterState)
+local ChessClock = require(Shared.Core.ChessClock)
 
 local Services = require(script.Parent.Parent.Services)
 local CombatFolder = script.Parent.Parent.Combat
@@ -210,8 +211,39 @@ local function onDummyRemote(player: Player, cmd: any, value: any)
 		elseif cmd == "Hitboxes" then
 			Hitbox.debugEnabled = value == true
 			workspace:SetAttribute("DebugHitboxes", Hitbox.debugEnabled)
+		elseif cmd == "FillEval" or cmd == "EmptyClock" or cmd == "DoubleKO" then
+			DummyService.devTool(player, cmd)
 		end
 	end
+end
+
+-- Developer shortcuts for testing combat systems v2 without playing a whole fight first.
+--   FillEval    your Eval bar to "M1" (then press G to awaken)
+--   EmptyClock  your Clock to 0:00 (time scramble; ragdoll escapes are refused until it refills)
+--   DoubleKO    you and the training dummy K.O. each other at once (shows "Stalemate")
+function DummyService.devTool(player: Player, cmd: string)
+	local pf = Registry.fromPlayer(player)
+	if not pf or not pf:alive() then
+		return
+	end
+	local now = CombatClock.now()
+	if cmd == "FillEval" then
+		pf.eval.value = Config.Eval.Max
+	elseif cmd == "EmptyClock" then
+		ChessClock.spend(pf.clock, Config.Clock, now, ChessClock.remaining(pf.clock, Config.Clock, now))
+	elseif cmd == "DoubleKO" then
+		local d = training
+		if not d or not d:alive() then
+			return
+		end
+		FighterState.takeDamage(d.state, d.state.hp)
+		FighterState.takeDamage(pf.state, pf.state.hp)
+		d:sync(now)
+		pf:sync(now)
+		Services.Combat.onKO(d, pf)
+		Services.Combat.onKO(pf, d)
+	end
+	pf:sync(now)
 end
 
 local function nearestPlayerFighter(from: Vector3): any?

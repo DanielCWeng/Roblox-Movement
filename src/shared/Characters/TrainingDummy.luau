@@ -9,16 +9,7 @@ local TrainingDummy = {}
 
 function TrainingDummy.build(Config: any, MoveDefs: any): any
 	local D = Config.Dummy
-	local moves: { [string]: any } = {}
-
-	for i = 1, #Config.M1.Hits do
-		local m = MoveDefs.m1(Config, i)
-		moves[m.Id] = m
-	end
-	for _, dashType in { "Side", "Back", "Front" } do
-		local m = MoveDefs.dash(dashType, Config.Dash[dashType])
-		moves[m.Id] = m
-	end
+	local moves: { [string]: any } = MoveDefs.basics(Config)
 
 	-- Long dash used by "Dash spam" mode (no i-frames, passes through the player).
 	moves.Dash_Spam = {
@@ -102,7 +93,7 @@ function TrainingDummy.build(Config: any, MoveDefs: any): any
 		CooldownSeconds = D.Throw.CooldownSeconds,
 		Trackable = true,
 		Animation = "DummyThrow",
-		Hit = MoveDefs.hit(D.Throw, { Parryable = false, Shake = "Light" }),
+		Hit = MoveDefs.hit(D.Throw, { Parryable = false, Counterable = false, Shake = "Light" }),
 		Params = {
 			Speed = D.Throw.SpeedStudsPerSecond,
 			Range = D.Throw.RangeStuds,
@@ -119,6 +110,8 @@ function TrainingDummy.build(Config: any, MoveDefs: any): any
 		M1Count = #Config.M1.Hits,
 		Moves = moves,
 		Slots = {},
+		Special = nil,
+		Awakening = nil,
 		Passive = nil,
 	}
 end

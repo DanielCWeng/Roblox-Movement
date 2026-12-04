@@ -391,4 +391,67 @@ return function(T)
 			end
 		end)
 	end)
+	T.describe("Sparring brain: ragdoll escape and Zugzwang (combat systems v2)", function()
+		local function isEscape(c: any): boolean
+			return c.Type == "Dash" and c.Escape == true
+		end
+		-- Knock it down at t=1 and run 1.5 s; returns when (if ever) it escaped.
+		local function knockdown(difficulty: string, seed: number, canEscape: boolean): number?
+			local b = SparringBrain.new(S, difficulty, lcg(seed))
+			SparringBrain.activate(b, 0)
+			for i = 0, 59 do
+				SparringBrain.update(b, view(i * DT))
+			end
+			for i = 60, 150 do
+				local t = i * DT
+				local cmds = SparringBrain.update(b, view(t, { selfRagdolled = true, selfCanEscape = canEscape, selfCanAct = false, selfStunned = true }))
+				if has(cmds, isEscape) then
+					return t
+				end
+			end
+			return nil
+		end
+		T.it("never escapes when its Clock (or the knockdown) doesn't allow it", function()
+			for seed = 1, 60 do
+				T.eq(knockdown("Hard", seed, false), nil, "escaped without Clock time, seed " .. seed)
+			end
+		end)
+		T.it("escapes a reaction after the knockdown, never on the first frame", function()
+			local escaped = 0
+			for seed = 1, 60 do
+				local t = knockdown("Hard", seed, true)
+				if t then
+					escaped += 1
+					T.truthy(t - 1 >= S.MinReactionSeconds - 1e-9, "escaped too fast: " .. (t - 1))
+				end
+			end
+			T.truthy(escaped > 0)
+		end)
+		T.it("escape rate scales with difficulty (Easy < Normal < Hard), close to EscapeChance", function()
+			local rates = {}
+			for _, name in { "Easy", "Normal", "Hard" } do
+				local n = 0
+				for seed = 1, 400 do
+					if knockdown(name, seed * 7 + 1, true) then
+						n += 1
+					end
+				end
+				rates[name] = n / 400
+				T.near(rates[name], S.Difficulties[name].EscapeChance, 0.08, name .. " escape rate")
+			end
+			T.truthy(rates.Easy < rates.Normal and rates.Normal < rates.Hard)
+		end)
+		T.it("in Zugzwang it never tries to block or parry", function()
+			for seed = 1, 40 do
+				local b = SparringBrain.new(S, "Hard", lcg(seed))
+				SparringBrain.activate(b, 0)
+				for i = 0, 240 do
+					local cmds = SparringBrain.update(b, view(i * DT, { distance = 3, targetAttackSerial = math.floor(i / 60), selfCanBlock = false }))
+					T.falsy(has(cmds, function(c)
+						return c.Type == "Block" and c.Down == true
+					end), "blocked in Zugzwang")
+				end
+			end
+		end)
+	end)
 end

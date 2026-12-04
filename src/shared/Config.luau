@@ -123,6 +123,78 @@ Config.M1 = {
 			Hitbox = { Size = { 6, 6, 6 }, Offset = { 0, 0, -3.5 } },
 		},
 	},
+
+	-- Hit 4 changes with what you're doing when you press it (combat systems v2):
+	--   on the ground  -> the Launcher above (ground knockdown)
+	--   while jumping  -> Uppercut (launches them up; you rise with it)
+	--   while falling  -> Downslam (slams them into the floor)
+	-- Same frame data as the Launcher; only the hit changes. Hits 1-3 are the same in the air.
+	Air = {
+		RisingMinSpeed = 1, -- going up faster than this (studs/s) while off the ground counts as "jumping"
+		GroundProbeStuds = 1.0, -- floor this close under your feet still counts as "on the ground"
+		Uppercut = {
+			Name = "Uppercut",
+			Startup = 8,
+			Active = 4,
+			Recovery = 18,
+			Hitstun = 0,
+			Damage = 6,
+			HitstopFrames = 6,
+			Shake = "Light",
+			KnockbackSpeed = 6, -- barely pushes them away...
+			KnockupSpeed = 55, -- ...but launches them high
+			KnockbackFrames = 10,
+			LungeSpeed = 6,
+			LiftSpeed = 34, -- you rise with them (studs per second, during the swing's startup + active frames)
+			Ragdoll = true,
+			RagdollFrames = 40,
+			BreaksGuard = true,
+			GuardDamage = 0,
+			EloDrop = 100,
+			Hitbox = { Size = { 6, 8, 6 }, Offset = { 0, 1, -3 } },
+		},
+		Downslam = {
+			Name = "Downslam",
+			Startup = 8,
+			Active = 4,
+			Recovery = 18,
+			Hitstun = 0,
+			Damage = 6,
+			HitstopFrames = 7,
+			Shake = "Medium",
+			KnockbackSpeed = 4,
+			KnockupSpeed = -70, -- negative = straight down into the floor
+			KnockbackFrames = 8,
+			LungeSpeed = 6,
+			Ragdoll = true,
+			RagdollFrames = 50,
+			BreaksGuard = true,
+			GuardDamage = 0,
+			EloDrop = 100,
+			Hitbox = { Size = { 6, 9, 6 }, Offset = { 0, -2, -3 } },
+		},
+	},
+}
+
+--------------------------------------------------------------------------------------------------
+-- FORWARD DASH ATTACK. The forward dash (Q or Q+W) travels (Config.Dash.Front) and ends in this strike.
+-- If the strike is blocked, the dasher is stuck long enough to be punished.
+--------------------------------------------------------------------------------------------------
+Config.DashAttack = {
+	ActiveFrames = 4, -- the strike, right after the dash's travel
+	RecoveryFrames = 12,
+	Damage = 5,
+	Hitstun = 18,
+	HitstopFrames = 5,
+	Shake = "Light",
+	KnockbackSpeed = 16,
+	KnockbackFrames = 8,
+	GuardDamage = 25,
+	EloDrop = 60,
+	Hitbox = { Size = { 6, 6, 6 }, Offset = { 0, 0, -3 } },
+	-- Blocked: the dasher is stunned this long (after the block's hitstop). The blocker recovers much sooner, so
+	-- they get a free punish. A unit test checks the punish window is longer than the fastest M1's startup.
+	BlockedStunFrames = 28,
 }
 
 --------------------------------------------------------------------------------------------------
@@ -188,8 +260,9 @@ Config.Dash = {
 		Distance = 14,
 	},
 	Front = {
-		TotalFrames = 14,
-		RecoveryFrames = 4,
+		-- Only the travel. The forward dash then ends in a strike (Config.DashAttack above).
+		TotalFrames = 10,
+		RecoveryFrames = 0,
 		IFrames = nil, -- front dash has NO i-frames: a risky gap-closer
 		CooldownSeconds = 1.5,
 		Distance = 20,
@@ -212,6 +285,77 @@ Config.PerfectDodge = {
 	SlowMoScale = 0.3, -- game speed during the slow-mo (0.3 = 30% speed)
 	SlowMoSeconds = 0.3, -- real-time length of the slow-mo
 	CooldownRefundSeconds = 0.5, -- refund on the dodge's cooldown
+}
+
+--------------------------------------------------------------------------------------------------
+-- RAGDOLL ESCAPE + THE CLOCK (combat systems v2). Every fighter has a chess clock instead of an "evasive bar".
+--   Knocked down (ragdolled)? Press Q (side dash: Q+A or Q+D; plain Q goes right) to escape: you spring up into a
+--   side dash with its i-frames. An escape costs EscapeCostSeconds of your clock, so you need that much time left.
+--   Landing a hit adds IncrementSeconds back (like a chess increment), and the clock slowly refills on its own.
+--   Below LowTimeSeconds you're in a "time scramble": a ticking sound and faster music (Config.Sounds slots).
+-- Some knockdowns can't be escaped: they are marked `Unescapable = true` on the move (THE ROOK, Counter-Gambit,
+-- the Guess the Elo finisher). The plate over a knocked-down fighter says so.
+--------------------------------------------------------------------------------------------------
+Config.Clock = {
+	StartSeconds = 10, -- everyone starts with a full clock
+	MaxSeconds = 10, -- increments and refilling never go above this
+	EscapeCostSeconds = 6, -- one ragdoll escape costs this much time
+	IncrementSeconds = 0.5, -- added for every hit you land (blocked hits don't count)
+	RefillPerSecond = 0.25, -- the clock also refills this fast on its own (0 = only increments refill it)
+	LowTimeSeconds = 6, -- below this: time scramble (ticking + faster music). Same as the escape cost by default,
+	-- so the ticking means "no escape left".
+	EscapeEarliestFrames = 8, -- you can't escape in the first frames of a knockdown (after its hitstop)
+	TickIntervalSeconds = 0.5, -- time-scramble tick rate
+	ScrambleMusicSpeed = 1.25, -- music plays this much faster in a time scramble
+	MusicFadeSeconds = 0.4,
+}
+
+--------------------------------------------------------------------------------------------------
+-- EVAL BAR = the awakening meter (combat systems v2). It fills from damage you deal and dips a little when you
+-- take damage. Full = "M1" (mate in one): press G to awaken. While awakened, G opens your domain.
+--------------------------------------------------------------------------------------------------
+Config.Eval = {
+	Max = 100, -- a full bar
+	PerDamageDealt = 1.25, -- bar gained per point of damage you deal (80 damage fills it)
+	PerDamageTaken = 0.25, -- bar lost per point of damage you take (the bar "swings with the fight")
+	DisplayMaxPawns = 9.9, -- the shown evaluation runs +0.0 ... +9.9, then "M1" when full
+	MateText = "M1",
+}
+
+Config.Awakening = {
+	DurationSeconds = 25, -- how long an awakening lasts
+	CooldownMultiplier = 0.6, -- skill cooldowns started while awakened are this much shorter
+	DomainsPerAwakening = 1, -- how many domains you can open in one awakening
+	DomainRetrySeconds = 3, -- if your domain wind-up gets hit (cancelled), try again after this long
+	AuraColor = { 255, 214, 110 },
+}
+
+--------------------------------------------------------------------------------------------------
+-- ZUGZWANG: the only status effect. The target can't block for a while, so they have to act.
+-- Knight Fork applies it (Characters.Gotham.KnightFork.Zugzwang).
+--------------------------------------------------------------------------------------------------
+Config.Zugzwang = {
+	Seconds = 2.0,
+	Color = { 200, 120, 255 },
+	Text = "ZUGZWANG",
+}
+
+--------------------------------------------------------------------------------------------------
+-- CHECKMATE FINISHERS: a K.O. plays a short king-topple. Two fighters who K.O. each other at (almost) the same
+-- time get a "Stalemate" instead. No instant kills: this is only the presentation of a K.O.
+--------------------------------------------------------------------------------------------------
+Config.Checkmate = {
+	StalemateWindowSeconds = 0.5, -- K.O.s this close together, by each other, are a double K.O. ("Stalemate")
+	ToppleSeconds = 0.8, -- the king tips over this fast
+	ShowSeconds = 2.2, -- how long the king and the text stay
+	KingScale = 1.4,
+	KingOffsetStuds = 4, -- the king appears this far beside the fallen fighter
+	WhiteColor = { 236, 230, 214 },
+	BlackColor = { 34, 32, 30 },
+	SlowMoScale = 0.45,
+	SlowMoSeconds = 0.35,
+	CheckmateText = "CHECKMATE",
+	StalemateText = "STALEMATE  ½-½",
 }
 
 --------------------------------------------------------------------------------------------------
@@ -341,7 +485,9 @@ Config.Keybinds = {
 	Skill1 = "One",
 	Skill2 = "Two",
 	Skill3 = "Three",
-	Domain = "G",
+	Skill4 = "Four",
+	Special = "R", -- the character's special (Gotham: Takeback)
+	Awakening = "G", -- awaken when the Eval bar says "M1"; while awakened, G opens the domain
 	ToggleDummyMenu = "M",
 	ToggleDebug = "P",
 }
@@ -359,7 +505,7 @@ Config.ComboMeter = {
 -- it) and the "Sparring dummy" (hold E to make it fight back; see Config.Sparring below).
 --------------------------------------------------------------------------------------------------
 Config.Dummy = {
-	MaxHealth = 300,
+	MaxHealth = 100, -- same HP scale as a character (combat systems v2)
 	AutoHealAfterSeconds = 5, -- dummy refills HP if it hasn't been hit for this long (0 = never)
 	RespawnAfterKOSeconds = 2,
 	WalkSpeed = 14,
@@ -379,7 +525,7 @@ Config.Dummy = {
 		StartupFrames = 16,
 		ActiveFrames = 4,
 		RecoveryFrames = 18,
-		Damage = 7,
+		Damage = 8,
 		Hitstun = 18,
 	},
 	DashSpam = {
@@ -417,7 +563,7 @@ Config.Dummy = {
 		Startup = 14,
 		Active = 1,
 		Recovery = 16,
-		Damage = 6,
+		Damage = 8,
 		Hitstun = 16,
 		HitstopFrames = 4,
 		GuardDamage = 20,
@@ -442,10 +588,11 @@ Config.Sparring = {
 	--   BlockChance / DashChance / ParryChance   when you attack: chance it blocks / side-dashes / parries.
 	--                    Whatever is left over is the chance it just takes the hit.
 	--   Aggression       how eagerly it attacks (2 = twice as eager: half the waiting between attacks)
+	--   EscapeChance     when knocked down and its Clock allows it: chance it ragdoll-escapes (a reaction later)
 	Difficulties = {
-		Easy = { ReactionSeconds = 0.38, BlockChance = 0.15, DashChance = 0.07, ParryChance = 0.02, Aggression = 0.6 },
-		Normal = { ReactionSeconds = 0.25, BlockChance = 0.30, DashChance = 0.15, ParryChance = 0.05, Aggression = 1.0 },
-		Hard = { ReactionSeconds = 0.17, BlockChance = 0.40, DashChance = 0.20, ParryChance = 0.10, Aggression = 1.5 },
+		Easy = { ReactionSeconds = 0.38, BlockChance = 0.15, DashChance = 0.07, ParryChance = 0.02, Aggression = 0.6, EscapeChance = 0.25 },
+		Normal = { ReactionSeconds = 0.25, BlockChance = 0.30, DashChance = 0.15, ParryChance = 0.05, Aggression = 1.0, EscapeChance = 0.5 },
+		Hard = { ReactionSeconds = 0.17, BlockChance = 0.40, DashChance = 0.20, ParryChance = 0.10, Aggression = 1.5, EscapeChance = 0.8 },
 	},
 	DifficultyOrder = { "Easy", "Normal", "Hard" }, -- order of the buttons in the dummy menu
 
@@ -576,6 +723,19 @@ Config.Sounds = {
 	Glitch = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.5, Pitch = 3.0 },
 	GlassShatter = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 1.0, Pitch = 1.6 },
 	TellChime = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.5, Pitch = 1.0 },
+	-- Combat systems v2.
+	ClockTick = { Id = "rbxasset://sounds/clickfast.wav", Volume = 0.55, Pitch = 1.5 }, -- time-scramble tick
+	RagdollEscape = { Id = "rbxasset://sounds/swordlunge.wav", Volume = 0.7, Pitch = 0.9 },
+	Takeback = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.5, Pitch = 0.45 },
+	CounterReady = { Id = "rbxasset://sounds/button.wav", Volume = 0.5, Pitch = 1.3 },
+	CounterHit = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.7, Pitch = 1.4 },
+	Awaken = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.9, Pitch = 0.35 },
+	Zugzwang = { Id = "rbxasset://sounds/electronicpingshort.wav", Volume = 0.5, Pitch = 0.8 },
+	KingTopple = { Id = "rbxasset://sounds/action_jump_land.mp3", Volume = 1.0, Pitch = 0.6 },
+	DomainCancel = { Id = "rbxasset://sounds/impact_explosion_03.mp3", Volume = 0.5, Pitch = 2.6 },
+	-- Background music: an EMPTY placeholder slot. Upload a track and paste its id; it loops quietly and plays
+	-- faster (Config.Clock.ScrambleMusicSpeed) while you're in a time scramble.
+	Music = { Id = "", Volume = 0.25, Pitch = 1 },
 
 	-- Voice line placeholder slots (empty = subtitle only).
 	VO_TheRook = { Id = "", Volume = 1, Pitch = 1, Subtitle = "THE ROOOOOK!" },
@@ -584,6 +744,7 @@ Config.Sounds = {
 	VO_KnightFork = { Id = "", Volume = 1, Pitch = 1, Subtitle = "Fork!" },
 	VO_DomainCast = { Id = "", Volume = 1, Pitch = 1, Subtitle = "Welcome back to Guess the Elo." },
 	VO_ThreeHundred = { Id = "", Volume = 1, Pitch = 1, Subtitle = "IT'S THREE HUNDRED?!" },
+	VO_Awaken = { Id = "", Volume = 1, Pitch = 1, Subtitle = "Mate in one. Let's go." },
 }
 
 --------------------------------------------------------------------------------------------------
@@ -598,6 +759,11 @@ Config.AnimationOverrides = {
 	M1_2 = "",
 	M1_3 = "",
 	M1_4 = "",
+	M1_Uppercut = "",
+	M1_Downslam = "",
+	DashAttack = "",
+	CounterStance = "",
+	CounterStrike = "",
 	DashSideLeft = "",
 	DashSideRight = "",
 	DashBack = "",
@@ -659,6 +825,7 @@ Config.Characters.Gotham = {
 		KnockupSpeed = 22,
 		KnockbackFrames = 10,
 		RagdollFrames = 60, -- knockdown
+		Unescapable = true, -- the sacrifice paid off: this knockdown can't be ragdoll-escaped
 		GuardDamage = 45,
 		EloDrop = 150,
 		SpeedStudsPerSecond = 85, -- "medium speed"
@@ -690,6 +857,13 @@ Config.Characters.Gotham = {
 		CaptureGuardDamage = 50,
 		CaptureEloDrop = 125,
 		Shake = "Medium",
+		-- Easter egg "En passant is forced": if an enemy dash or projectile came within CaptureRadiusStuds while
+		-- En Passant was ready and you were free to use it, and you didn't, a "?" (Mistake) pops up over you.
+		Forced = {
+			Enabled = true,
+			CooldownSeconds = 3, -- at most one "?" this often
+			Text = "En passant is forced",
+		},
 	},
 
 	-- Move 3: Knight Fork (key 3). A/D picks the side of the L; no input = right.
@@ -713,13 +887,41 @@ Config.Characters.Gotham = {
 		GuardDamage = 30,
 		EloDrop = 100,
 		LightningSeconds = 0.5,
+		Zugzwang = true, -- each target hit is put in Zugzwang (can't block for Config.Zugzwang.Seconds)
 	},
 
-	-- Domain: Guess the Elo (key G).
+	-- Move 4: Counter-Gambit (key 4). A counter stance: if a melee attack hits you during the window, you
+	-- take nothing and hit back. Landing the counter resets its cooldown. Projectiles aren't countered.
+	Counter = {
+		StartupFrames = 2, -- guard comes up
+		WindowFrames = 36, -- the counter window (36f = 0.6 s)
+		WhiffRecoveryFrames = 16, -- nothing came: this recovery is your punishable mistake
+		CooldownSeconds = 8, -- reset to 0 when a counter lands
+		TriggerHitstopFrames = 8, -- both freeze for this long when the counter triggers
+		Damage = 12,
+		HitstopFrames = 12,
+		Shake = "Medium",
+		KnockbackSpeed = 40,
+		KnockupSpeed = 18,
+		KnockbackFrames = 10,
+		RagdollFrames = 50,
+		Unescapable = true, -- a read this good can't be ragdoll-escaped
+		GuardDamage = 0,
+		EloDrop = 120,
+	},
+
+	-- Special (key R): Takeback. During the wind-up of an M1 or a skill, R cancels it on the spot with no end lag
+	-- and that skill is NOT put on cooldown (THE ROOK also refunds its HP cost). Without Takeback, a skill is
+	-- committed once its wind-up starts (the touch-move rule).
+	Takeback = {
+		CooldownSeconds = 4,
+		EvalCost = 5, -- Eval bar points it costs (out of Config.Eval.Max); usable at 0, it just can't go lower
+	},
+
+	-- Domain: Guess the Elo. Opened with G while awakened (Config.Awakening), once per awakening.
 	Domain = {
-		CastFrames = 90, -- 1.5s cast cutscene, invulnerable throughout (spec)
+		WindUpFrames = 75, -- 1.25 s wind-up. NOT invulnerable: getting hit during it cancels the domain.
 		DurationSeconds = 20, -- spec
-		CooldownSeconds = 120, -- "one per fight". The dummy menu's Reset clears it.
 		RadiusStuds = 60, -- enemies inside this radius when the cast ends are trapped and rated
 		TrapEnemies = true, -- an invisible wall keeps rated enemies inside
 		WallSegments = 32, -- pieces in the invisible ring wall
@@ -740,13 +942,12 @@ Config.Characters.Gotham = {
 			{ Min = 500, Multiplier = 1.3, Color = { 255, 150, 60 } },
 			{ Min = -math.huge, Multiplier = 1.5, Color = { 255, 70, 70 } },
 		},
-		FinisherDamage = 40, -- heavy damage, not an instant kill (spec balance note)
-		FinisherInstantKill = false, -- set true to make the 300 finisher a kill
+		FinisherDamage = 25, -- heavy damage; never lethal (it always leaves at least 1 HP: no lethal domains)
 		FinisherHitstopFrames = 20, -- spec
 		FinisherKnockbackSpeed = 30,
 		FinisherKnockupSpeed = 30,
 		FinisherKnockbackFrames = 10,
-		FinisherRagdollFrames = 90, -- long enough to still be down when the cutscene's knockback lands
+		FinisherRagdollFrames = 90, -- long enough to still be down when the cutscene's knockback lands (unescapable)
 		FinisherSlowMoScale = 0.3,
 		FinisherSlowMoSeconds = 0.4,
 		EndAfterFinisher = true,
@@ -784,14 +985,25 @@ Config.Cutscenes = {
 			{ Name = "HolyHell", Seconds = 0.25 }, -- text pop + voice line
 		},
 	},
-	-- Guess the Elo cast (~1.5s, spec).
+	-- Guess the Elo wind-up (1.25 s, combat systems v2). Nobody is locked or invulnerable: a hit on Gotham cancels
+	-- it. Only Gotham's camera moves. Must add up to Characters.Gotham.Domain.WindUpFrames.
 	DomainCast = {
-		Letterbox = true,
-		LockParticipants = true,
+		Letterbox = false,
+		LockParticipants = false,
 		Shots = {
-			{ Name = "Headset", Seconds = 0.55 }, -- Gotham puts on a headset
-			{ Name = "Glitch", Seconds = 0.5 }, -- glitch ripple, arena dissolves into the stream layout
-			{ Name = "Rating", Seconds = 0.45 }, -- "2000" appears over the enemy with a clock click
+			{ Name = "Headset", Seconds = 0.45 }, -- Gotham puts on a headset
+			{ Name = "Glitch", Seconds = 0.45 }, -- the glitch builds
+			{ Name = "Rating", Seconds = 0.35 }, -- over the shoulder at the enemy, just before the studio opens
+		},
+	},
+	-- Counter-Gambit landing (~0.35 s): both fighters locked and invulnerable while Gotham hits back. No camera move.
+	CounterStrike = {
+		Letterbox = false,
+		LockParticipants = true,
+		Camera = false,
+		Shots = {
+			{ Name = "Read", Seconds = 0.12 }, -- the counter triggers
+			{ Name = "Strike", Seconds = 0.23 }, -- the strike lands at the start of this shot
 		},
 	},
 	-- The 300 finisher (~4s in the spec; kept under the 4s rule).

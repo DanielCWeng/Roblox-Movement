@@ -21,7 +21,7 @@ return function(T)
 						T.truthy(m.IFrames.From >= 1, label .. " i-frames start before frame 1")
 					end
 				end)
-				T.it(label .. ": no i-frames on an attack's startup (except the domain cast)", function()
+				T.it(label .. ": no i-frames on an attack's startup", function()
 					if m.IFrames and m.Category == "Attack" and not m.AllowStartupIFrames then
 						T.truthy(m.IFrames.From > m.Startup, label .. " has i-frames during startup")
 					end
@@ -64,25 +64,23 @@ return function(T)
 		end)
 		T.it("every Gotham input slot points at a real move", function()
 			local g = characters.Gotham
-			for _, slotName in { "Skill1", "Skill2", "Skill3", "Domain" } do
+			for _, slotName in { "Skill1", "Skill2", "Skill3", "Skill4" } do
 				local id = g.Slots[slotName]
 				T.truthy(id ~= nil and g.Moves[id] ~= nil, slotName .. " has no move")
 			end
 		end)
-		T.it("Guess the Elo: invulnerable for the whole 1.5s cast, matching its cutscene", function()
+		T.it("Guess the Elo (v2): a 1.25s wind-up with no i-frames, matching its cutscene", function()
 			local m = characters.Gotham.Moves.GuessTheElo
 			local D = Config.Characters.Gotham.Domain
 			T.eq(m.Category, "Domain")
-			T.eq(m.Startup, D.CastFrames)
-			T.eq(m.IFrames.From, 1)
-			T.eq(m.IFrames.To, D.CastFrames)
-			T.truthy(m.AllowStartupIFrames)
-			T.eq(m.CooldownKey, "Domain")
+			T.eq(m.Startup, D.WindUpFrames)
+			T.eq(m.IFrames, nil)
+			T.falsy(m.AllowStartupIFrames)
 			local total = 0
 			for _, shot in Config.Cutscenes.DomainCast.Shots do
 				total += shot.Seconds
 			end
-			T.near(total, D.CastFrames / Config.FPS, 1e-6)
+			T.near(total, D.WindUpFrames / Config.FPS, 1e-6)
 		end)
 		T.it("stream chat and subtitles stay inside the content guardrails", function()
 			local banned = { "cheat", "engine", "bead", "niemann", "hans", "buzz", "vibrat", "sus" }

@@ -48,3 +48,18 @@ Build of docs/mvp.md milestones 1-3 (GothamChess + training dummy + practice are
 - [x] Two dummies side by side: Training (menu modes) and Sparring (hold E, red glow, name plate, stop rules)
 - [x] Pure SparringBrain in src/shared/Core with Lune tests; difficulty presets + menu picker
 - [x] Commit + push after each job; POLISH_DONE.md
+
+## Combat systems v2 (docs/combat-systems.md)
+- [x] Config: Clock, Eval, Awakening, Zugzwang, Checkmate, air M1s, dash attack, Counter-Gambit, Takeback,
+      kit keys (1-4, R, G), HP scale (dummies 100 HP, skills 8-20), sound/animation slots
+- [x] Pure rules + Lune tests: ChessClock, EvalBar, M1Variant, DashAttack, CounterRules, Takeback/touch-move,
+      KOVerdict, EnPassantForced; FighterState (Zugzwang, knockdown escapability, escape), HitResolver (counter)
+- [x] Server: ragdoll escape, Takeback, touch-move refusal, awakening + domain inside it (1.25 s wind-up,
+      cancelled on hit), air M1 selection, DashAttack kind (blocked = punishable), Counter-Gambit kind,
+      Clock increments / Eval fill in HitService, Zugzwang from Knight Fork, non-lethal finisher, K.O. verdicts,
+      "en passant is forced" watcher, dev tools (Fill Eval, Empty Clock, Double K.O.)
+- [x] Sparring brain: Clock-gated ragdoll escape at difficulty-scaled chances; no blocking in Zugzwang
+- [ ] Client: keys, HUD (Clock, Eval bar, slots 1-4/R/G), time scramble sound/music, visuals (dash attack,
+      air M1s, counter, takeback, awakening aura, Zugzwang tag, king topple / stalemate, en passant is forced,
+      touch-move hint, escape), dummy plates + debug overlay with Clock and Eval, dev buttons
+- [ ] Docs: README controls + Studio steps, DECISIONS.md, open questions; final checks, push, COMBATV2_DONE.md

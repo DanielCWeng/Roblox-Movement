@@ -135,6 +135,14 @@ function Physics.ragdoll(fighter: any, on: boolean)
 end
 
 -- Dummy-only motion helpers (players move themselves).
+-- Carry a server-owned fighter along `velocity` (studs/s, may point up) for `seconds` of combat time.
+function Physics.lift(fighter: any, velocity: Vector3, seconds: number)
+	if fighter.player or velocity.Magnitude < 1e-3 or seconds <= 0 then
+		return
+	end
+	Motion.push(fighter.root, velocity * CombatClock.scale(), CombatClock.toReal(seconds))
+end
+
 function Physics.dash(fighter: any, direction: Vector3, distance: number, seconds: number)
 	if fighter.player then
 		return

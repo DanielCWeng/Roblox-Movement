@@ -127,6 +127,7 @@ function Projectiles.tick()
 						origin = proj.position,
 						direction = proj.direction,
 						inst = proj.inst,
+						projectile = true,
 					})
 					if result == nil or result.outcome == "Dodged" then
 						proj.ignore[target] = true

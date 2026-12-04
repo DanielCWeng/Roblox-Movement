@@ -1,7 +1,8 @@
 --[[
 	Input: keyboard/mouse bindings from Config.Keybinds, battlegrounds-style:
-	  Left click = M1 (hold to keep chaining)   F = block (hold; tap for parry)   Q = dash (+ W/A/S/D for direction)
-	  1 / 2 / 3 = skills   G = domain   M = dummy menu   P = debug overlay
+	  Left click = M1 (hold to keep chaining)   F = block (hold; tap for parry)   Q = dash (+ W/A/S/D for direction;
+	  while knocked down: ragdoll escape)   1 / 2 / 3 / 4 = skills   R = special (Takeback)
+	  G = awakening (at "M1"; while awakened: the domain)   M = dummy menu   P = debug overlay
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -50,8 +51,12 @@ function Input.init()
 			ActionController.skill("Skill2")
 		elseif matches(input, K.Skill3) then
 			ActionController.skill("Skill3")
-		elseif matches(input, K.Domain) then
-			ActionController.skill("Domain")
+		elseif matches(input, K.Skill4) then
+			ActionController.skill("Skill4")
+		elseif matches(input, K.Special) then
+			ActionController.special()
+		elseif matches(input, K.Awakening) then
+			ActionController.awaken()
 		elseif matches(input, K.ToggleDummyMenu) and toggles.DummyMenu then
 			toggles.DummyMenu()
 		elseif matches(input, K.ToggleDebug) and toggles.Debug then

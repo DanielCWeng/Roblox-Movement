@@ -1,8 +1,10 @@
 --[[
 	Guess the Elo visuals (Gotham's domain).
 
-	Cast (cutscene "DomainCast", 1.5s): close-up as Gotham puts on a headset -> a glitch ripples across the screen
-	and the arena dissolves into his stream studio -> "2000" appears over each enemy with a clock click.
+	Wind-up (cutscene "DomainCast", 1.25 s, combat systems v2; only Gotham's camera moves, nobody is locked):
+	close-up as Gotham puts on a headset -> the glitch builds -> over his shoulder at the enemy. A hit on Gotham
+	cancels it (DomainCancelled). When it completes, DomainStart dissolves the arena into his stream studio and
+	"2000" appears over each enemy with a clock click.
 
 	While it's up: a stream overlay for the caster and the trapped enemies (webcam of Gotham's face in the top-left
 	corner, a fake chat column, a LIVE badge with the time left), a glowing ring marking the domain, and a rating
@@ -522,6 +524,9 @@ local function endDomain()
 end
 
 local function onDomainStart(e: any)
+	for _, m in e.Targets or {} do
+		Sound.play("ClockClick", m)
+	end
 	state = {
 		caster = e.Caster,
 		center = e.Center,
@@ -628,18 +633,14 @@ local castHooks = {
 		if shot == "Headset" then
 			putOnHeadset(ctx.Data.Caster)
 		elseif shot == "Glitch" then
+			-- The glitch builds; the studio itself only appears if the wind-up completes (DomainStart).
 			Sound.play("Glitch")
 			if ctx.ownsCamera then
-				glitchScreen(CombatClock.toReal(0.5))
+				glitchScreen(CombatClock.toReal(0.45))
 			end
 			Impact.boardShockwave(ctx.Data.Center or Vector3.zero, ctx.Data.Radius, 0.6)
-			buildStudio(ctx.Data.Center or Vector3.zero, ctx.Data.Radius or D.RadiusStuds)
-			if involvesMe(ctx.Data.Caster, ctx.Data.Enemies) then
-				showOverlay(ctx.Data.Caster)
-			end
 		elseif shot == "Rating" then
 			for _, m in ctx.Data.Enemies or {} do
-				setRating(m, D.StartRating)
 				Sound.play("ClockClick", m)
 			end
 		end
@@ -883,6 +884,12 @@ function GuessTheElo.init()
 	CutscenePlayer.register("Finisher", finisherShots, finisherHooks)
 	ClientBus.on("DomainStart", onDomainStart)
 	ClientBus.on("DomainEnd", endDomain)
+	-- The wind-up was hit: take the headset off again.
+	ClientBus.on("DomainCancelled", function(_e)
+		if not state then
+			removeHeadsets()
+		end
+	end)
 	ClientBus.on("EloDrop", onEloDrop)
 	ClientBus.on("EloCapped", onEloCapped)
 	RunService.RenderStepped:Connect(function()

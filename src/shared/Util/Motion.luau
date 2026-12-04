@@ -22,8 +22,9 @@ local function attachment(root: BasePart): Attachment
 	return a :: Attachment
 end
 
--- Stop any running motion on this root.
+-- Stop any running motion on this root (also drops a leap's pending second phase).
 function Motion.stop(root: BasePart)
+	root:SetAttribute("MotionToken", ((root:GetAttribute("MotionToken") or 0) :: number) + 1)
 	for _, child in root:GetChildren() do
 		if child.Name == VEL_NAME then
 			child:Destroy()
@@ -87,8 +88,10 @@ function Motion.knightLeap(
 	-- Phase 1: forward + up (peak at the end of the rise, then the cut drops back down).
 	local up = riseStuds / math.max(riseSeconds, 1e-3)
 	Motion.push(root, f * (forwardStuds / math.max(riseSeconds, 1e-3)) + Vector3.new(0, up, 0), riseSeconds, false)
+	local token = root:GetAttribute("MotionToken")
 	task.delay(riseSeconds, function()
-		if root.Parent then
+		-- Skipped if the leap was stopped meanwhile (hit, Takeback).
+		if root.Parent and root:GetAttribute("MotionToken") == token then
 			local down = -riseStuds / math.max(cutSeconds, 1e-3)
 			Motion.push(root, s * (sideStuds / math.max(cutSeconds, 1e-3)) + Vector3.new(0, down, 0), cutSeconds, false)
 		end

@@ -18,6 +18,7 @@ local Sound = require(Client.Effects.Sound)
 local Afterimage = require(Client.Effects.Afterimage)
 local Impact = require(Client.Effects.Impact)
 local SlowMoFx = require(Client.Effects.SlowMoFx)
+local MatchEffects = require(Client.Effects.MatchEffects)
 local MoveVisuals = require(Client.Visuals.MoveVisuals)
 local Movement = require(Client.Controller.Movement)
 local ActionController = require(Client.Controller.ActionController)
@@ -56,6 +57,8 @@ HUD.init()
 DummyDisplay.init()
 DummyMenu.init()
 DebugOverlay.init(Config.Debug.ShowOverlayOnStart)
+MatchEffects.init()
+ActionController.onToast = MatchEffects.toast
 
 DummyMenu.onDebugToggle = DebugOverlay.setVisible
 Input.onToggle("DummyMenu", DummyMenu.toggle)

@@ -22,7 +22,7 @@ local Afterimage = require(Client.Effects.Afterimage)
 local SlowMoFx = require(Client.Effects.SlowMoFx)
 local MoveVisuals = require(script.Parent.MoveVisuals)
 
-local Core = { Kinds = { "Melee", "Dash", "Projectile" } }
+local Core = { Kinds = { "Melee", "Dash", "Projectile", "DashAttack" } }
 
 local FPS = Config.FPS
 
@@ -37,12 +37,48 @@ function Core.onStart(ctx: any)
 			end
 		end)
 		local lunge = move.Params and move.Params.LungeSpeed or 0
-		if ctx.IsOwn and lunge > 0 and move.Startup > 0 then
+		local lift = move.Params and move.Params.LiftSpeed or 0
+		if ctx.IsOwn and lift > 0 then
+			-- Uppercut: you rise with it.
+			local root = Fighters.root(model)
+			if root then
+				local look = root.CFrame.LookVector
+				local seconds = CombatClock.toReal((move.Startup + move.Active) / FPS)
+				local v = Vector3.new(look.X, 0, look.Z).Unit * lunge + Vector3.new(0, lift, 0)
+				Motion.push(root, v * CombatClock.scale(), seconds, false)
+			end
+		elseif ctx.IsOwn and lunge > 0 and move.Startup > 0 then
 			local root = Fighters.root(model)
 			if root then
 				local look = root.CFrame.LookVector
 				local seconds = CombatClock.toReal(move.Startup / FPS)
 				Motion.push(root, Vector3.new(look.X, 0, look.Z).Unit * lunge * CombatClock.scale(), seconds, true)
+			end
+		end
+	elseif move.Kind == "DashAttack" then
+		-- Forward dash: travel during the startup, then the strike (swing sound on the first active frame).
+		Sound.play("DashWhoosh", model)
+		CombatClock.delay(move.Startup / FPS, function()
+			if MoveVisuals.current(model) == ctx then
+				Sound.play("M1Swing", model)
+			end
+		end)
+		if ctx.IsOwn then
+			local root = Fighters.root(model)
+			local hum = Fighters.humanoid(model)
+			local dir: Vector3? = ctx.Args and ctx.Args.Dir
+			if root and hum and dir then
+				local flat = Vector3.new(dir.X, 0, dir.Z)
+				if flat.Magnitude > 1e-3 then
+					root.CFrame = CFrame.lookAt(root.Position, root.Position + flat.Unit)
+				end
+				hum.AutoRotate = false
+				Motion.dash(root, dir, move.Params.Distance, CombatClock.toReal(move.Startup / FPS))
+				CombatClock.delay(MoveVisuals.totalSeconds(move), function()
+					if hum.Parent then
+						hum.AutoRotate = true
+					end
+				end)
 			end
 		end
 	elseif move.Kind == "Dash" then
@@ -136,6 +172,10 @@ local function onHit(e: any)
 				Length = (e.StunSeconds or Config.Block.GuardBreakStunFrames / FPS) + hs,
 			})
 		end
+	elseif e.Outcome == "Countered" then
+		-- The counter-strike cutscene follows (Visuals/Gotham/Counter).
+		Shake.add("Light", shakeScale)
+		Impact.sparks(pos, true, Color3.fromRGB(255, 214, 110))
 	elseif e.Outcome == "Parried" then
 		Shake.add("Light", shakeScale)
 		Impact.sparks(pos, true, Color3.fromRGB(120, 255, 140))

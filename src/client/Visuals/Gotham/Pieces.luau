@@ -1,5 +1,6 @@
 --[[
-	Pieces: chess-piece models built from parts (rook, pawn, knight) for projectiles, ghosts and trails.
+	Pieces: chess-piece models built from parts (rook, pawn, knight, king) for projectiles, ghosts, trails and the
+	checkmate topple.
 	All pieces are anchored, non-colliding, and stand upright with their base at the model's pivot.
 ]]
 
@@ -166,6 +167,31 @@ function Pieces.knight(scale: number, color: Color3, material: Enum.Material?, t
 	box(m, "Neck", Vector3.new(1.0, 2.0, 1.2) * scale, CFrame.new(0, 1.5 * scale, 0.2 * scale) * CFrame.Angles(math.rad(-15), 0, 0), color, mat, tr)
 	box(m, "Head", Vector3.new(0.9, 0.9, 1.8) * scale, CFrame.new(0, 2.5 * scale, -0.5 * scale) * CFrame.Angles(math.rad(-25), 0, 0), color, mat, tr)
 	box(m, "Ear", Vector3.new(0.4, 0.6, 0.4) * scale, CFrame.new(0, 3.1 * scale, 0.1 * scale), color, mat, tr)
+	return finish(m, base)
+end
+
+-- A king (the checkmate topple): base, tapered body, collar, crown and a cross on top.
+function Pieces.king(scale: number, color: Color3, material: Enum.Material?, transparency: number?): Model
+	local m = Instance.new("Model")
+	m.Name = "King"
+	local mat = material or Enum.Material.SmoothPlastic
+	local tr = transparency or 0
+	local base = cyl(m, "Base", 0.45 * scale, 2.4 * scale, 0, color, mat, tr)
+	cyl(m, "Flare", 0.3 * scale, 2.0 * scale, 0.45 * scale, color, mat, tr)
+	local y = 0.75 * scale
+	local slices = 8
+	for i = 0, slices - 1 do
+		local t = i / (slices - 1)
+		local d = (1.6 - 0.6 * t) * scale
+		cyl(m, "Body" .. i, 0.36 * scale, d, y, color, mat, tr)
+		y += 0.36 * scale
+	end
+	cyl(m, "Collar", 0.18 * scale, 1.5 * scale, y, color, mat, tr)
+	y += 0.18 * scale
+	cyl(m, "Crown", 0.55 * scale, 1.25 * scale, y, color, mat, tr)
+	y += 0.55 * scale
+	box(m, "CrossV", Vector3.new(0.28, 0.9, 0.28) * scale, CFrame.new(0, y + 0.45 * scale, 0), color, mat, tr)
+	box(m, "CrossH", Vector3.new(0.75, 0.26, 0.28) * scale, CFrame.new(0, y + 0.55 * scale, 0), color, mat, tr)
 	return finish(m, base)
 end
 

@@ -1,6 +1,7 @@
 --[[
 	DummyMenu: the training panel (press M to show/hide). Behaviour mode buttons for the training dummy, the
-	sparring dummy's difficulty, reset, and the developer tools: slow motion (0.25x), hitbox view, frame-data bar.
+	sparring dummy's difficulty, reset, and the developer tools: slow motion (0.25x), hitbox view, frame-data bar,
+	and the combat systems v2 shortcuts (fill your Eval bar, empty your clock, a double K.O. to see the stalemate).
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -156,6 +157,16 @@ function DummyMenu.init()
 			end,
 		}
 		y += 34
+		for _, tool in {
+			{ "FillEval", "Fill my Eval bar (M1)" },
+			{ "EmptyClock", "Empty my clock" },
+			{ "DoubleKO", "Double K.O. test (stalemate)" },
+		} do
+			button(panel, y, tool[2], nil, function()
+				remote:FireServer(tool[1])
+			end)
+			y += 34
+		end
 	end
 	panel.Size = UDim2.fromOffset(PANEL_WIDTH, y + 8)
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")

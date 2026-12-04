@@ -14,6 +14,9 @@ local CombatClock = require(Shared.CombatClock)
 local Characters = require(Shared.Characters)
 local ComboChain = require(Shared.Core.ComboChain)
 local DashRules = require(Shared.Core.DashRules)
+local M1Variant = require(Shared.Core.M1Variant)
+local MoveTimeline = require(Shared.Core.MoveTimeline)
+local Takeback = require(Shared.Core.Takeback)
 
 local Client = script.Parent.Parent
 local ClientBus = require(Client.ClientBus)
@@ -31,8 +34,17 @@ local dash = DashRules.new()
 local readyAt: { [string]: number } = {} -- server cooldown snapshot
 local busyUntil = -math.huge
 local predicted: { moveId: string, at: number, confirmed: boolean }? = nil
+local current: { move: any, timeline: any }? = nil -- your own move in progress (predicted or confirmed)
 
 ActionController.readyAt = readyAt
+-- Called with short feedback text ("Touch-move!", "Can't escape: ..."). Set by the client's effects module.
+ActionController.onToast = nil :: ((string) -> ())?
+
+local function toast(text: string)
+	if ActionController.onToast then
+		ActionController.onToast(text)
+	end
+end
 
 local function me(): Model?
 	return Fighters.me()
@@ -97,12 +109,30 @@ function ActionController.moveInput(): (number, number, Vector3)
 	return f, r, dir.Unit
 end
 
+-- Your own air state, the same rule the server uses (Core/M1Variant).
+local function airState(): M1Variant.AirState
+	local m = me()
+	local root = Fighters.root(m)
+	local hum = Fighters.humanoid(m)
+	if not m or not root or not hum then
+		return "Ground"
+	end
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = { m }
+	local toFeet = root.Size.Y / 2 + hum.HipHeight
+	local result = workspace:Raycast(root.Position, Vector3.new(0, -(toFeet + 60), 0), params)
+	local floorDistance = if result then math.max(0, (root.Position.Y - toFeet) - result.Position.Y) else math.huge
+	return M1Variant.airState(floorDistance, root.AssemblyLinearVelocity.Y, Config.M1.Air)
+end
+
 local function predictStart(move: any, args: any, now: number)
 	local m = me()
 	if not m then
 		return
 	end
 	predicted = { moveId = move.Id, at = now, confirmed = false }
+	current = { move = move, timeline = MoveTimeline.new(now, move.Startup, move.Active, move.Recovery, FPS) }
 	busyUntil = now + MoveVisuals.totalSeconds(move)
 	MoveVisuals.start({
 		Model = m,
@@ -128,7 +158,7 @@ function ActionController.m1()
 		return
 	end
 	local index = ComboChain.nextIndex(combo, now, Config.M1)
-	local move = def.Moves["M1_" .. index]
+	local move = def.Moves[M1Variant.moveId(index, #Config.M1.Hits, airState())] or def.Moves["M1_" .. index]
 	if not move then
 		return
 	end
@@ -191,6 +221,48 @@ function ActionController.skill(slot: string)
 	predictStart(move, { Side = if r < 0 then -1 else 1, Right = r, Forward = f, Dir = dir }, now)
 end
 
+-- R: the special (Gotham: Takeback). Predicted when the local mirror says it'll work, so it feels instant.
+function ActionController.special()
+	local def = characterDef()
+	local m = me()
+	if not def or not m then
+		return
+	end
+	local now = CombatClock.now()
+	send({ Type = "Special" })
+	if def.Special ~= "Takeback" or not current or now >= busyUntil then
+		return
+	end
+	local mv = current.move
+	local info = {
+		Category = mv.Category,
+		Startup = mv.Startup,
+		IsDash = mv.IsDash == true,
+		CooldownKey = mv.CooldownKey,
+		ComboIndex = mv.Params and mv.Params.ComboIndex,
+	}
+	local ok = Takeback.check({
+		move = info,
+		phase = MoveTimeline.phase(current.timeline, now),
+		takebackReady = cooldownReady("Takeback", now),
+	})
+	if ok then
+		if info.ComboIndex then
+			ComboChain.takeBack(combo, info.ComboIndex, now, Config.M1, FPS)
+		end
+		busyUntil = -math.huge
+		predicted = nil
+		current = nil
+		MoveVisuals.cancel(m)
+	end
+end
+
+-- G: awaken at "M1"; while awakened, open the domain. The server decides (no prediction).
+function ActionController.awaken()
+	local _, _, dir = ActionController.moveInput()
+	send({ Type = "Awakening", Dir = dir })
+end
+
 function ActionController.isBusy(): boolean
 	return not free(CombatClock.now())
 end
@@ -208,6 +280,10 @@ local function onMoveStart(e: any)
 	if Fighters.isMe(model) then
 		local now = CombatClock.now()
 		busyUntil = e.Start + MoveVisuals.totalSeconds(move, e.ExtraStartup)
+		current = {
+			move = move,
+			timeline = MoveTimeline.new(e.Start, move.Startup, move.Active, move.Recovery, FPS, e.ExtraStartup or 0),
+		}
 		if predicted and not predicted.confirmed and predicted.moveId == e.MoveId and now - predicted.at < PREDICTION_MATCH_SECONDS then
 			predicted.confirmed = true
 			-- Use the server's args (e.g. targets) for anything the prediction didn't know.
@@ -241,6 +317,11 @@ function ActionController.init()
 		if not m then
 			return
 		end
+		if e.Reason == "TouchMove" and (e.Action == "Skill" or e.Action == "Dash" or e.Action == "Awakening") then
+			toast("Touch-move: that move is committed (R = Takeback)")
+		elseif e.Reason == "Zugzwang" then
+			toast("Zugzwang: you can't block. Act!")
+		end
 		if e.Action == "Block" then
 			AnimPlayer.stop(m, "Block")
 			return
@@ -271,6 +352,18 @@ function ActionController.init()
 		if Fighters.isMe(e.Model) then
 			busyUntil = -math.huge
 			predicted = nil
+			current = nil
+		end
+	end)
+	ClientBus.on("EscapeRefused", function(e)
+		local why = {
+			Unescapable = "Can't escape: this knockdown is unescapable",
+			NoTime = "Can't escape: not enough time on your clock",
+			TooEarly = "Too early to escape",
+		}
+		local text = why[e.Reason]
+		if text then
+			toast(text)
 		end
 	end)
 	ClientBus.on("Reset", function()
@@ -279,6 +372,7 @@ function ActionController.init()
 		table.clear(readyAt)
 		busyUntil = -math.huge
 		predicted = nil
+		current = nil
 	end)
 end
 

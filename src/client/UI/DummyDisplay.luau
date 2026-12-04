@@ -1,6 +1,6 @@
 --[[
-	DummyDisplay: the name plate over each dummy (name, behaviour mode or sparring status, HP bar, guard meter, Elo
-	rating when rated) and floating damage numbers for every fighter.
+	DummyDisplay: the name plate over each dummy (name, behaviour mode or sparring status, HP bar, guard meter, its
+	chess clock and Eval, Elo rating when rated) and floating damage numbers for every fighter.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -9,6 +9,8 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
+local CombatClock = require(Shared.CombatClock)
+local ChessClock = require(Shared.Core.ChessClock)
 
 local Client = script.Parent.Parent
 local ClientBus = require(Client.ClientBus)
@@ -38,7 +40,7 @@ local function build(model: Model)
 	local bb = Theme.make("BillboardGui", {
 		Name = "DummyBoard",
 		Adornee = head,
-		Size = UDim2.fromOffset(220, 96),
+		Size = UDim2.fromOffset(220, 112),
 		StudsOffsetWorldSpace = Vector3.new(0, 3.4, 0),
 		AlwaysOnTop = true,
 		LightInfluence = 0,
@@ -50,8 +52,9 @@ local function build(model: Model)
 	local _, hpFill = Theme.bar(bb, UDim2.fromOffset(10, 38), UDim2.new(1, -20, 0, 14), Color3.fromRGB(220, 70, 60))
 	local hpText = Theme.label({ Text = "", Size = UDim2.new(1, -20, 0, 14), Position = UDim2.fromOffset(10, 38), ZIndex = 3, Parent = bb })
 	local _, guardFill = Theme.bar(bb, UDim2.fromOffset(10, 55), UDim2.new(1, -20, 0, 6), Color3.fromRGB(110, 170, 255))
-	local elo = Theme.label({ Text = "", Size = UDim2.new(1, 0, 0, 30), Position = UDim2.fromOffset(0, 64), Font = Theme.FontHeavy, TextColor3 = Color3.fromRGB(255, 255, 255), TextStrokeTransparency = 0, Parent = bb })
-	boards[model] = { bb = bb, title = title, mode = mode, hpFill = hpFill, hpText = hpText, guardFill = guardFill, elo = elo }
+	local chess = Theme.label({ Text = "", Size = UDim2.new(1, 0, 0, 14), Position = UDim2.fromOffset(0, 63), TextColor3 = Color3.fromRGB(220, 220, 220), Parent = bb })
+	local elo = Theme.label({ Text = "", Size = UDim2.new(1, 0, 0, 30), Position = UDim2.fromOffset(0, 80), Font = Theme.FontHeavy, TextColor3 = Color3.fromRGB(255, 255, 255), TextStrokeTransparency = 0, Parent = bb })
+	boards[model] = { bb = bb, title = title, mode = mode, hpFill = hpFill, hpText = hpText, guardFill = guardFill, elo = elo, chess = chess }
 end
 
 local function update()
@@ -71,7 +74,18 @@ local function update()
 		b.hpText.Text = string.format("%d / %d", math.floor(hp + 0.5), maxHp)
 		b.guardFill.Size = UDim2.fromScale(math.clamp(model:GetAttribute("Guard") or 0, 0, 1), 1)
 		local stunned = model:GetAttribute("Stunned") or ""
+		if stunned == "Ragdoll" and model:GetAttribute("Unescapable") then
+			stunned = "Ragdoll, unescapable"
+		end
+		local now = CombatClock.now()
+		if now < (model:GetAttribute("ZugzwangUntil") or 0) then
+			stunned = if stunned ~= "" then stunned .. ", " .. Config.Zugzwang.Text else Config.Zugzwang.Text
+		end
 		local suffix = if stunned ~= "" then "  [" .. stunned .. "]" else ""
+		local clockLeft = model:GetAttribute("Clock") or Config.Clock.StartSeconds
+		local evalText = if now < (model:GetAttribute("AwakenedUntil") or 0) then "AWAKENED" else tostring(model:GetAttribute("EvalText") or "0.0")
+		b.chess.Text = string.format("Clock %s   Eval %s", ChessClock.format(clockLeft), evalText)
+		b.chess.TextColor3 = if model:GetAttribute("ClockLow") then Color3.fromRGB(255, 110, 100) else Color3.fromRGB(220, 220, 220)
 		if not b.ko then
 			b.title.Text = model:GetAttribute("DummyTitle") or "Training dummy"
 		end

@@ -160,7 +160,7 @@ local function onCutscene(e: any)
 		Letterbox = e.Letterbox and isParticipant,
 		Data = e.Data or {},
 		Event = e,
-		ownsCamera = isParticipant,
+		ownsCamera = isParticipant and e.Camera ~= false,
 		shot = nil,
 	}
 	current = ctx
@@ -194,6 +194,12 @@ function CutscenePlayer.init()
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	ClientBus.on("Cutscene", onCutscene)
+	-- A non-locking cutscene the server cut short (the domain wind-up when Gotham is hit).
+	ClientBus.on("CutsceneStop", function(e)
+		if current and current.Id == e.Id then
+			finish()
+		end
+	end)
 	-- The dummy menu's Reset ends any cutscene on the spot (the server unlocks everyone).
 	ClientBus.on("Reset", function()
 		finish()

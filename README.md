@@ -1,54 +1,47 @@
-# 🚀 Movement Archetypes System
+# Chess Shenanigans (working title)
 
-Yo team! This is the movement system for our game. It's built to be modular, fast, and easy to expand. No more spaghetti code for every new ability.
+A Roblox battlegrounds game in the style of *Jujutsu Shenanigans*, but the roster is chess personalities. Each character's moveset is mapped onto a Jujutsu Kaisen archetype, so anime players can pick up the controls without learning anything new. Every move is named after something the person is actually known for.
 
-## 🛠 How it Works
-The system is **data-driven**. Every class is just a table in a `ModuleScript`. 
+## Core design rule
 
-- **`MovementService` (Server)**: The brain. It handles the actual physics and cooldowns so people can't cheat.
-- **`MovementController` (Client)**: Listens for Q/E inputs and tells the server to fire an ability.
-- **`MovementUtil` (Shared)**: A bunch of math and physics helpers (Knockback, Raycasting, etc).
+**Copy the control feel, change the flavour.** Anime players learn a character by archetype (brawler, summoner, zoner, assassin) and by where the inputs sit. Each character keeps the input layout and the feel of each move from its anime counterpart. Only the names, visuals and voice lines change. If the controls drift away from the archetype, the game stops feeling intuitive.
 
-## 🃏 Classes & Rarities
-We have 21 classes across 4 tiers: **Common, Rare, Legendary, and Mythic**.
-Each class script in `src/Shared/Classes` follows this structure:
-- **Passives**: Stat buffs (Speed/Jump) or mechanic flags.
-- **Active 1 (Q)**: Your primary mobility/utility move.
-- **Active 2 (E)**: Usually your secondary utility or offensive move.
+Every move needs **lore**, not trivia. A move should tell the story of a real moment, not just reference a fact.
 
-## ➕ Adding a New Class
-1. Create a new `ModuleScript` in `src/Shared/Classes`.
-2. Copy the template from `QuickStep.lua`.
-3. Give it a name, tier, and define the `Active1`/`Active2` logic.
-4. The `MovementService` will automatically pick it up—no need to edit the service script!
+## Launch roster
 
-## ⚠️ Things to Know (Dev Notes)
-- **Physics**: We use `LinearVelocity` for smooth dashes and `Explosion` blasts (set to 0 damage) for area-of-effect knockback.
-- **Cooldowns**: CDs are enforced on the **Server**. If the client tries to fire early, nothing happens.
-- **Wall Kicks**: Some classes (like Accelerator) check for walls. If you find them being wonky, check the `RaycastParams` in `MovementUtil`.
-- **Scaling**: For Gear 5 or other size-changing moves, use `character:ScaleTo()`. The system handles mass adjustment, but watch out for clipping!
+| Character | Anime base | Role | File |
+|---|---|---|---|
+| GothamChess (Levy Rozman) | Yuji Itadori | Beginner-friendly brawler | [gotham.md](characters/gotham.md) |
+| Witty Alien (Volen Dyulgerov) | Megumi Fushiguro | Summoner, comeback character | [witty-alien.md](characters/witty-alien.md) |
+| Magnus Carlsen | Ryomen Sukuna | Final boss, attrition | [magnus.md](characters/magnus.md) |
+| Hikaru Nakamura | Satoru Gojo | Speed, highest skill ceiling | [hikaru.md](characters/hikaru.md) |
+| Bobby Fischer | Toji Fushiguro | Rule-breaking assassin, anti-domain | [fischer.md](characters/fischer.md) |
+| Hans Niemann | Kinji Hakari | Villain, RNG/jackpot | [niemann.md](characters/niemann.md) |
 
-## 🔌 How to Load into Roblox Studio
+## Roster lore links
 
-You have two ways to get this code into your game:
+- **Gotham vs Magnus/Hikaru:** the underdog teacher (Yuji) looking up at the real monsters.
+- **Witty summons "BIG MAGNUS":** Megumi's Mahoraga summon is a giant Magnus. Megumi's body hosting Sukuna in the anime mirrors this.
+- **Hikaru vs Magnus:** Gojo vs Sukuna, the anime's biggest fight, matches the biggest rivalry in chess.
+- **Fischer is Megumi's dad's archetype:** Toji sits in the same lore as Witty.
+- **Double Bongcloud:** Magnus and Hikaru both have Bongcloud. If both use it at the same moment, a special clash cutscene triggers (based on the real 2021 game).
 
-### Option A: Using Rojo (Recommended)
-This is the "pro" way. It keeps your code on your computer and syncs it automatically to Studio.
-1. Install the **Rojo** plugin in Roblox Studio and the **Rojo** extension in VS Code.
-2. In VS Code, press `F1` and run `Rojo: Serve`.
-3. In Roblox Studio, open the Rojo plugin and click **Connect**.
-4. The system will automatically build itself in `ReplicatedStorage`, `ServerScriptService`, and `StarterPlayerScripts`.
+## Kit structure (every character)
 
-### Option B: Manual (The Old Fashioned way)
-If you don't want to use Rojo, just copy-paste:
-1. **Shared**: Create a Folder in `ReplicatedStorage` named `MovementSystem`. Copy everything from `src/Shared` into it as `ModuleScripts`.
-2. **Server**: Create a Folder in `ServerScriptService` named `MovementSystem`. Copy `src/Server/MovementService.lua` into it as a `Script`.
-3. **Client**: Create a Folder in `StarterPlayer/StarterPlayerScripts` named `MovementSystem`. Copy `src/Client/MovementController.lua` into it as a `LocalScript`.
+- 1 passive (some characters have 2)
+- 3 skills
+- 1 domain (Fischer's ultimate replaces this)
+- 1 awakening where defined
 
-## 🔗 GitHub
-Since we're using Git, remember to pull before you start working so you don't get merge conflicts on the class files.
+## Open questions
 
-**Username**: @solopringles
-**Repo**: Roblox-Movement
+See [docs/open-questions.md](docs/open-questions.md).
 
-Let's cook! 🍳
+## Content guardrails
+
+See [docs/guardrails.md](docs/guardrails.md). Read this before adding any new character or move.
+
+## Next step
+
+Build a playable MVP: **Gotham only, one arena, 1v1 against a training dummy.** If combat doesn't feel good with one character, six won't fix it. See [docs/mvp.md](docs/mvp.md).

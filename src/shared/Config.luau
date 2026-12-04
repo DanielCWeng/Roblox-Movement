@@ -50,7 +50,7 @@ Config.M1 = {
 	StringEndCooldownFrames = 30,
 	-- Holding left click keeps chaining.
 	HoldToChain = true,
-	-- Landing all 4 hits of one string on the same target shows "!" (Good).
+	-- Landing all 4 hits of one string on the same target shows the "Best" badge (star).
 	CleanComboAnnotation = true,
 
 	Hits = {
@@ -251,14 +251,50 @@ Config.Afterimage = {
 -- CHESS ANNOTATION POP-UPS
 --------------------------------------------------------------------------------------------------
 Config.Annotations = {
-	Brilliant = { Text = "!!", Color = { 28, 196, 190 } }, -- teal
-	Good = { Text = "!", Color = { 92, 200, 80 } }, -- green
-	Dubious = { Text = "?!", Color = { 240, 210, 40 } }, -- yellow
-	Mistake = { Text = "?", Color = { 245, 140, 40 } }, -- orange
-	Blunder = { Text = "??", Color = { 225, 50, 50 } }, -- red
-	PopSeconds = 1.1,
-	RiseStuds = 3,
-	SizeStuds = 4,
+	-- Ten badges in the style of Chess.com's Game Review icons (a filled circle with a white symbol).
+	-- TEMPORARY look for the testing build: replace before any public release (see DECISIONS.md).
+	-- Each badge shows either Text (drawn with the font) or Icon (drawn from code: Star, ThumbsUp, Tick, Book,
+	-- Cross). Color is the circle; SymbolColor (optional) overrides the white symbol.
+	Brilliant = { Text = "!!", Color = { 28, 196, 190 } }, -- teal: perfect dodge, THE ROOK lands
+	Great = { Text = "!", Color = { 92, 140, 220 } }, -- blue: successful parry
+	Best = { Icon = "Star", Color = { 128, 182, 76 } }, -- green: full 4-hit M1 combo lands clean
+	Excellent = { Icon = "ThumbsUp", Color = { 118, 170, 70 } }, -- green: Knight Fork hits two targets
+	Good = { Icon = "Tick", Color = { 150, 175, 120 } }, -- soft green: a hit fully blocked
+	Book = { Icon = "Book", Color = { 168, 136, 101 } }, -- tan: first hit landed in a fight
+	Inaccuracy = { Text = "?!", Color = { 240, 200, 60 }, SymbolColor = { 65, 36, 2 } }, -- yellow: passive tell
+	Mistake = { Text = "?", Color = { 240, 150, 50 } }, -- orange: the attacker who got parried, Rook blocked
+	Miss = { Icon = "Cross", Color = { 235, 100, 70 } }, -- reddish orange: a skill whiffs
+	Blunder = { Text = "??", Color = { 225, 60, 60 } }, -- red: THE ROOK misses, getting guard-broken
+
+	-- Look of every badge.
+	SymbolColor = { 255, 255, 255 }, -- default symbol colour
+	InnerRingColor = { 255, 255, 255 }, -- white ring around the circle
+	InnerRingPixels = 2,
+	OuterRingColor = { 22, 21, 18 }, -- dark outline outside the white ring (reads against bright effects)
+	OuterRingPixels = 3,
+	SymbolPadding = 0.15, -- gap between the symbol and the circle's edge (fraction of the circle)
+	IconRows = 32, -- drawn icons are built from this many strips (more = smoother edges)
+	IconInset = 0.05, -- drawn icons sit this much further in than text symbols
+
+	-- Size and motion.
+	SizeStuds = 2.4, -- badge diameter up close
+	MinPixels = 40, -- never smaller than this on screen, however far away
+	PopSeconds = 1.1, -- total time a badge is on screen
+	PopInSeconds = 0.16, -- the bouncy pop-in at the start
+	FadeFraction = 0.25, -- the last 25% of PopSeconds fades out
+	RiseStuds = 1.6, -- how far it floats up while showing
+	-- Where the badge sits, in camera space (always up and to the right of the head on screen).
+	OffsetStuds = { 1.2, 1.9, 0 },
+	-- Shift by the badge's own size so its lower-left corner sits on that point. If badges ever appear BELOW
+	-- the head instead of above, flip the second number to -0.5.
+	AnchorSizeOffset = { 0.5, 0.5 },
+	-- Badges fired on the same character within this many seconds stack instead of overlapping.
+	StackWindowSeconds = 0.3,
+	StackStep = 1.1, -- each stacked badge sits this many badge-heights above the previous one
+
+	-- "Book" fires on the first hit that lands in a fight. Two fighters who leave each other alone for this long
+	-- start a new fight with their next exchange.
+	BookNewFightAfterSeconds = 6,
 }
 
 --------------------------------------------------------------------------------------------------

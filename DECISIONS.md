@@ -120,8 +120,34 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
 - **Knight Fork:** forward = camera direction, A/D picks the side of the L (default right). Two forward squares
   (16 studs) up and over, then one square (8 studs) sideways, landing on frame 23 with an 11-stud AoE.
   Cooldown 9 s. "!" when it forks two targets; use the dummy menu's second dummy to test that.
-- Annotation map: "!!" perfect dodge, Rook hit, En Passant capture; "!" parry, clean 4-hit string, two-target
-  fork; "?!" passive tell; "?" getting parried, Rook blocked; "??" Rook miss.
+- Annotation map: superseded by the ten-badge set below ("Annotation badges").
+
+## Annotation badges (polish pass)
+- **The Chess.com Game Review look is TEMPORARY: replace before public release.** Daniel chose it deliberately
+  for the testing build (filled circle, white symbol, Chess.com's colour per category). It imitates another
+  product's UI, so swap in our own icon set before anything ships publicly.
+- Ten badges in `Config.Annotations`: Brilliant !!, Great !, Best (star), Excellent (thumbs-up), Good (tick),
+  Book (book), Inaccuracy ?!, Mistake ?, Miss (cross), Blunder ??. Renamed: parry "Good" -> Great, clean combo
+  "Good" -> Best, two-target fork "Good" -> Excellent, passive "Dubious" -> Inaccuracy.
+- **Icons are drawn from plain Frames.** The star, thumbs-up, tick, book and cross are polygons
+  (`src/shared/Util/Badges.luau`) rasterised into 32 horizontal strips, each an axis-aligned Frame. No emoji, no
+  uploaded images, no rotated frames or gradient tricks, so they render the same on every device. Gaps (the
+  book's spine and lines, the lines between fingers) are painted in the badge colour on top.
+- Rings are concentric circles (dark 3 px, white 2 px) instead of UIStroke, so both rings are exact pixels.
+- Size: the badge is `SizeStuds` across, recomputed every frame from the camera, but never under `MinPixels`
+  (40). Pop-in is a UIScale bounce; rise and fade run on the same per-frame loop.
+- Position: camera-space `StudsOffset` puts the anchor up-right of the head on screen; `SizeOffset` (0.5, 0.5)
+  shifts the badge by half its own size so its lower-left corner sits on that anchor. **Stacking** uses
+  SizeOffset too (one badge-height per slot), so stacked badges never overlap even when clamped to 40 px far away.
+  If a Studio test shows badges below the head, flip `AnchorSizeOffset` Y to -0.5 (Roblox's SizeOffset axis).
+- Stacking rule: a new badge takes the lowest slot not used by a badge that fired on the same character within
+  0.3 s; otherwise slot 0.
+- **Book** = first LANDED hit (Hit or GuardBreak) between two fighters in a fight. Any contact (hit, block,
+  parry, dodge) keeps a fight going; 6 s without contact (`BookNewFightAfterSeconds`) ends it. Reset clears it.
+- **Good** (tick) pops over the defender on every fully blocked hit; a guard break shows **Blunder** instead.
+- **Miss**: Knight Fork that lands on no one (not shown if it was parried, which already shows "?" Mistake);
+  En Passant that runs its whole course without capturing anything, unless it perfect-dodged something
+  during it ("!!" already covers that). An En Passant interrupted by a hit shows nothing.
 
 ## Guess the Elo (domain)
 - **Who is rated:** every fighter (players and dummies) within 60 studs of Gotham when the 1.5 s cast ends.

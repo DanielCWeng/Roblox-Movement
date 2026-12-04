@@ -1,7 +1,7 @@
 --[[
 	Knight Fork (Gotham move 3, mobility slot). An L-shaped leap: up and forward, then a sharp sideways cut.
-	On landing an AoE hits up to 2 targets and stuns each for 45f. Forked lightning links the targets; "!" if it
-	forks two. No armour: getting hit during the leap cancels it.
+	On landing an AoE hits up to 2 targets and stuns each for 45f. Forked lightning links the targets; "Excellent" if
+	it forks two, "Miss" if it hits no one. No armour: getting hit during the leap cancels it.
 ]]
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -77,8 +77,10 @@ function KnightFork.onActiveStart(inst: any, now: number)
 	Broadcast.sound("KnightLand", f.model)
 	Broadcast.all({ Type = "KnightFork", Caster = f.model, Targets = landed, Position = center })
 	if #landed >= 2 then
-		Broadcast.annotate(f.model, "Good")
+		Broadcast.annotate(f.model, "Excellent")
 		Broadcast.sound("VO_KnightFork", f.model)
+	elseif #landed == 0 and f.current == inst then
+		Broadcast.annotate(f.model, "Miss") -- hit no one (a parried fork already shows "?")
 	end
 end
 

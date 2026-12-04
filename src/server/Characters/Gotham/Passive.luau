@@ -39,7 +39,7 @@ function Passive.init(Services: any)
 					if telegraph then
 						local e = PassiveTracker.extraStartup(move.Startup / FPS, P)
 						extra = math.max(extra or 0, e)
-						Broadcast.annotate(fighter.model, "Dubious")
+						Broadcast.annotate(fighter.model, "Inaccuracy")
 						Broadcast.all({
 							Type = "PassiveTell",
 							Model = fighter.model,

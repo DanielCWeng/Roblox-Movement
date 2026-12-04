@@ -21,7 +21,7 @@ function Broadcast.to(player: Player?, event: { [string]: any })
 	end
 end
 
--- Annotation pop-up ("!!", "!", "?!", "?", "??") above a model.
+-- Annotation badge above a model. `kind` is a key of Config.Annotations (Brilliant, Great, Best, ... Blunder).
 function Broadcast.annotate(model: Model, kind: string)
 	Broadcast.all({ Type = "Annotation", Model = model, Kind = kind })
 end

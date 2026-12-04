@@ -17,6 +17,7 @@ local HitResolver = require(Shared.Core.HitResolver)
 local ComboChain = require(Shared.Core.ComboChain)
 local ComboMeter = require(Shared.Core.ComboMeter)
 local Cooldowns = require(Shared.Core.Cooldowns)
+local OpeningTracker = require(Shared.Core.OpeningTracker)
 local MoveTimeline = require(Shared.Core.MoveTimeline)
 local CombatClock = require(Shared.CombatClock)
 local Vec = require(Shared.Util.Vec)
@@ -29,6 +30,7 @@ local Physics = require(script.Parent.Physics)
 local HitService = {}
 
 local FPS = Config.FPS
+local openings = OpeningTracker.new()
 local DEPS = { FighterState = FighterState, Guard = Guard, DashRules = DashRules }
 
 local function frames(n: number): number
@@ -54,6 +56,7 @@ end
 -- Reward a perfect dodge: slow-mo for everyone, "!!" above the dodger, refund on the dodge's cooldown.
 function HitService.perfectDodge(dodger: any, attacker: any?, source: string?)
 	local PD = Config.PerfectDodge
+	dodger.extra.lastPerfectDodgeAt = CombatClock.now()
 	CombatClock.slowMo("PerfectDodge", PD.SlowMoScale, PD.SlowMoSeconds)
 	Broadcast.annotate(dodger.model, "Brilliant")
 	Broadcast.all({
@@ -119,6 +122,12 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 	local hitstop = frames(hit.HitstopFrames or 0)
 	local direction = Vec.flat(o.direction or attacker:look())
 
+	-- "Book": the first hit that lands in a fight between these two.
+	local landed = outcome == "Hit" or outcome == "GuardBreak"
+	if OpeningTracker.record(openings, attacker.id, target.id, now, landed, Config.Annotations.BookNewFightAfterSeconds) then
+		Broadcast.annotate(attacker.model, "Book")
+	end
+
 	local event = {
 		Type = "Hit",
 		Attacker = attacker.model,
@@ -156,7 +165,7 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 			Services.MoveRunner.cancel(attacker, "Parried")
 		end
 		FighterState.applyStun(attacker.state, now, hs + stun, "Parried")
-		Broadcast.annotate(target.model, "Good")
+		Broadcast.annotate(target.model, "Great")
 		Broadcast.annotate(attacker.model, "Mistake")
 		event.Hitstop = hs
 		event.Shake = "Light"
@@ -185,6 +194,7 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 		FighterState.applyStun(target.state, now, hitstop + frames(hit.Hitstun) * 0.5, "Stun")
 		event.Hitstop = hitstop
 		event.Shake = "Light"
+		Broadcast.annotate(target.model, "Good") -- a hit fully blocked
 	elseif outcome == "GuardBreak" then
 		HitService.hitstop(attacker, target, hitstop, now)
 		if not o.noCancel and Services.MoveRunner then
@@ -192,6 +202,7 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 		end
 		FighterState.applyStun(target.state, now, hitstop + frames(Config.Block.GuardBreakStunFrames), "GuardBreak")
 		Broadcast.sound("GuardBreak", target.model)
+		Broadcast.annotate(target.model, "Blunder") -- getting guard-broken
 		event.Hitstop = hitstop
 		event.StunSeconds = frames(Config.Block.GuardBreakStunFrames)
 	else -- "Hit"
@@ -234,11 +245,11 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 				end
 			end)
 		end
-		-- M1 clean-combo "!".
+		-- M1 clean combo: "Best" (star).
 		if inst and move.Params and move.Params.ComboIndex then
 			local clean = ComboChain.onHitLanded(attacker.combo, move.Params.ComboIndex, target, Config.M1)
 			if clean and Config.M1.CleanComboAnnotation then
-				Broadcast.annotate(attacker.model, "Good")
+				Broadcast.annotate(attacker.model, "Best")
 			end
 		end
 	end
@@ -261,5 +272,9 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 	end
 	return result
 end
+
+Hooks.on("Reset", function()
+	OpeningTracker.reset(openings)
+end)
 
 return HitService

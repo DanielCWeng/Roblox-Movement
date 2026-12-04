@@ -46,7 +46,7 @@ Both attacker and target freeze briefly on impact. This is what makes hits feel 
 ### Block and parry
 - **Block** (hold): cuts damage by 80%. Fills a guard meter.
 - **Guard break**: M1 hit 4 or a full guard meter, 60f stun.
-- **Parry**: the first **6f** of a block press. A successful parry stuns the attacker for 30f and shows "!" Good.
+- **Parry**: the first **6f** of a block press. A successful parry stuns the attacker for 30f and shows "!" Great.
 
 ### Knockback, ragdoll, get-up
 - Ragdoll on launcher and big skill hits.
@@ -94,14 +94,21 @@ This is the signature feel moment. It rewards precise timing and makes great def
 ## 4. Gotham's kit: build spec
 
 ### UI language: chess annotation symbols
-Feedback across the kit uses chess notation, so it reads as "chess" instantly:
-| Symbol | Meaning | Colour |
-|---|---|---|
-| !! | Brilliant (perfect dodge, Rook hit) | Teal |
-| ! | Good (parry, clean combo) | Green |
-| ?! | Dubious (passive tell) | Yellow |
-| ? | Mistake | Orange |
-| ?? | Blunder (Rook miss) | Red |
+Feedback across the kit uses chess annotation badges, so it reads as "chess" instantly. The testing build styles
+them after Chess.com's Game Review icons (a filled circle with a white symbol); that look is **temporary** and
+must be replaced before any public release (see DECISIONS.md). Colours live in `Config.Annotations`.
+| Badge | Symbol | Colour | Fires when |
+|---|---|---|---|
+| Brilliant | !! | Teal | perfect dodge; THE ROOK lands; En Passant capture |
+| Great | ! | Blue | successful parry |
+| Best | star | Green | full 4-hit M1 combo lands clean |
+| Excellent | thumbs-up | Green | Knight Fork hits two targets |
+| Good | tick | Soft green | a hit fully blocked |
+| Book | book | Tan | first hit landed in a fight |
+| Inaccuracy | ?! | Yellow | Gotham's passive tell |
+| Mistake | ? | Orange | the attacker who got parried; THE ROOK blocked |
+| Miss | cross | Reddish orange | a skill whiffs (Knight Fork hits no one, En Passant with no capture) |
+| Blunder | ?? | Red | THE ROOK misses; getting guard-broken |
 
 ### Passive: Internet's Chess Teacher
 - Track the last moves the enemy used against Gotham.
@@ -146,7 +153,7 @@ Feedback across the kit uses chess notation, so it reads as "chess" instantly:
 | Landing | AoE that hits up to 2 targets |
 | Effect | 45f stun on each target |
 
-**Effects:** a knight-shaped motion trail during the leap. On landing, forked lightning links the two targets, with a "!" Good if it hits two.
+**Effects:** a knight-shaped motion trail during the leap. On landing, forked lightning links the two targets, with an "Excellent" (thumbs-up) badge if it hits two.
 
 ### Domain: Guess the Elo
 | Field | Value |

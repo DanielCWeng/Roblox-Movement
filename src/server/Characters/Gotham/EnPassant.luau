@@ -107,6 +107,18 @@ function EnPassant.onActiveTick(inst: any, now: number)
 	end
 end
 
+-- Ran its whole course without capturing anything: "Miss" (unless it perfect-dodged something, which is "!!").
+function EnPassant.onEnd(inst: any, _now: number)
+	if inst.data.captured then
+		return
+	end
+	local dodgedAt = inst.fighter.extra.lastPerfectDodgeAt
+	if dodgedAt and dodgedAt >= inst.start then
+		return
+	end
+	Broadcast.annotate(inst.fighter.model, "Miss")
+end
+
 function EnPassant.init(_Services: any)
 	-- Projectiles flying past Gotham during En Passant's i-frames are captured too.
 	Hooks.on("ProjectileTick", function(proj, now)

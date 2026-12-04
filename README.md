@@ -44,4 +44,4 @@ See [docs/guardrails.md](docs/guardrails.md). Read this before adding any new ch
 
 ## Next step
 
-Build a playable MVP: **Gotham only, one arena, 1v1 against a training dummy.** If combat doesn't feel good with one character, six won't fix it. See [docs/mvp.md](docs/mvp.md).
+Build a playable MVP: **Gotham only, one arena, a training dummy.** Full spec (i-frames, cutscenes, effects, dummy tools, milestones) in [docs/mvp.md](docs/mvp.md).

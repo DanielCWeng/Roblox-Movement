@@ -68,6 +68,24 @@ local function setupCharacter(player: Player, character: Model)
 	if not humanoid or not root then
 		return
 	end
+	-- The generated animations drive R15 joints. If the place lets a player spawn as R6, rebuild them as R15
+	-- with the same look (this fires CharacterAdded again for the new body).
+	if humanoid.RigType ~= Enum.HumanoidRigType.R15 then
+		local ok, r15 = pcall(function()
+			local desc = humanoid:GetAppliedDescription()
+			return Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
+		end)
+		if ok and r15 then
+			r15.Name = player.Name
+			r15:PivotTo((root :: BasePart).CFrame)
+			player.Character = r15
+			r15.Parent = workspace
+			character:Destroy()
+		else
+			warn("[ChessShenanigans] could not convert", player.Name, "to R15; set Game Settings > Avatar to R15")
+		end
+		return
+	end
 	-- The combat system owns HP: remove the default regen script.
 	local regen = character:FindFirstChild("Health")
 	if regen and regen:IsA("Script") then

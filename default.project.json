@@ -21,7 +21,8 @@
         "CharacterUseJumpPower": true,
         "CharacterJumpPower": 50,
         "EnableMouseLockOption": true,
-        "CameraMaxZoomDistance": 40
+        "CameraMaxZoomDistance": 40,
+        "GameSettingsAvatar": "R15"
       },
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",

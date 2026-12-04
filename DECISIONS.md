@@ -144,6 +144,10 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
   (`src/shared/Characters/GothamStreamChat.luau`, checked by a guardrail word test), and a LIVE badge with the
   time left. Everyone sees the ring, the purple tint, the headset and the ratings.
 
+## Studio setup
+- The place forces R15 avatars (`StarterPlayer.GameSettingsAvatar`); if a player still spawns as R6, the server
+  rebuilds their character as R15 with the same look, because the generated animations drive R15 joints.
+
 ## Content / guardrails
 - In-game name comes from `Config.Characters.Gotham.DisplayName` ("GothamChess" for this private test build).
   Switch it to a parody name before any public release (docs/guardrails.md section 1).

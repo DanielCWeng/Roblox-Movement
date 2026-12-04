@@ -91,7 +91,7 @@ local function build()
 		BackgroundTransparency = 1,
 		Parent = gui,
 	}) :: Frame
-	slot(bar, 1, "Q", "SIDE", "DashSide")
+	slot(bar, 1, "Q+A/D", "SIDE", "DashSide")
 	slot(bar, 2, "Q+S", "BACK", "DashBack")
 	slot(bar, 3, "Q+W", "FRONT", "DashFront")
 	local def = Characters.get("Gotham")

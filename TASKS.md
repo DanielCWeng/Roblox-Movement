@@ -37,5 +37,5 @@ Build of docs/mvp.md milestones 1-3 (GothamChess + training dummy + practice are
 - [x] Commit + push milestone 3
 
 ## Wrap-up
-- [ ] README "How to run it in Studio"
-- [ ] Final checks, final push, GOTHAM_DONE.md
+- [x] README "How to run it in Studio"
+- [x] Final checks, final push, GOTHAM_DONE.md

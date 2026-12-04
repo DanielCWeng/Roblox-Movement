@@ -132,6 +132,28 @@ function Gotham.build(Config: any, MoveDefs: any): any
 		},
 	}
 
+	-- Domain: Guess the Elo. The cast is invulnerable from frame 1 (the one exception to "no i-frames on startup").
+	local D = G.Domain
+	moves.GuessTheElo = {
+		Id = "GuessTheElo",
+		Kind = "Domain",
+		Category = "Domain",
+		Startup = D.CastFrames,
+		Active = 1,
+		Recovery = 0,
+		IFrames = { From = 1, To = D.CastFrames },
+		AllowStartupIFrames = true,
+		IsDodge = false,
+		IsDash = false,
+		CooldownKey = "Domain",
+		CooldownSeconds = D.CooldownSeconds,
+		Trackable = false,
+		Animation = "DomainCast",
+		Hit = nil,
+		Params = { Title = "GUESS THE ELO", Radius = D.RadiusStuds },
+		Predict = false, -- the cast starts a server cutscene; don't predict it locally
+	}
+
 	return {
 		Id = "Gotham",
 		DisplayName = Config.Characters.Gotham.DisplayName,
@@ -140,7 +162,7 @@ function Gotham.build(Config: any, MoveDefs: any): any
 		M1Count = #Config.M1.Hits,
 		Moves = moves,
 		-- Input slot -> move id.
-		Slots = { Skill1 = "Rook", Skill2 = "EnPassant", Skill3 = "KnightFork" },
+		Slots = { Skill1 = "Rook", Skill2 = "EnPassant", Skill3 = "KnightFork", Domain = "GuessTheElo" },
 		Passive = "InternetsChessTeacher",
 	}
 end

@@ -597,6 +597,10 @@ Config.Characters.Gotham = {
 		CooldownSeconds = 120, -- "one per fight". The dummy menu's Reset clears it.
 		RadiusStuds = 60, -- enemies inside this radius when the cast ends are trapped and rated
 		TrapEnemies = true, -- an invisible wall keeps rated enemies inside
+		WallSegments = 32, -- pieces in the invisible ring wall
+		WallHeightStuds = 40,
+		PushBackSpeed = 30, -- a dummy that ends up outside the ring is nudged back in at this speed...
+		PushBackSeconds = 0.1, -- ...in bursts this long
 		StartRating = 2000, -- spec
 		WhiffDrop = 75, -- each attack the enemy whiffs (spec)
 		MaxDropPerSecond = 250, -- cap (spec)
@@ -604,21 +608,33 @@ Config.Characters.Gotham = {
 		FinisherAt = 300, -- spec
 		-- Damage multiplier tiers (Gotham vs the rated enemy). Spec: 2000-1500 x1.0, 1499-1000 x1.15,
 		-- 999-500 x1.3, under 500 x1.5. A tier applies when rating >= Min.
+		-- Color is the rating text's colour in that tier.
 		Tiers = {
-			{ Min = 1500, Multiplier = 1.0 },
-			{ Min = 1000, Multiplier = 1.15 },
-			{ Min = 500, Multiplier = 1.3 },
-			{ Min = -math.huge, Multiplier = 1.5 },
+			{ Min = 1500, Multiplier = 1.0, Color = { 255, 255, 255 } },
+			{ Min = 1000, Multiplier = 1.15, Color = { 255, 225, 90 } },
+			{ Min = 500, Multiplier = 1.3, Color = { 255, 150, 60 } },
+			{ Min = -math.huge, Multiplier = 1.5, Color = { 255, 70, 70 } },
 		},
 		FinisherDamage = 40, -- heavy damage, not an instant kill (spec balance note)
 		FinisherInstantKill = false, -- set true to make the 300 finisher a kill
 		FinisherHitstopFrames = 20, -- spec
+		FinisherKnockbackSpeed = 30,
+		FinisherKnockupSpeed = 30,
+		FinisherKnockbackFrames = 10,
+		FinisherRagdollFrames = 90, -- long enough to still be down when the cutscene's knockback lands
 		FinisherSlowMoScale = 0.3,
 		FinisherSlowMoSeconds = 0.4,
 		EndAfterFinisher = true,
 		ChatIntervalSeconds = 1.1, -- how often the fake chat posts a message
 		BigHitDrop = 100, -- rating drops this big make chat react
 		HeadsetColor = { 30, 30, 34 },
+		ChatMaxLines = 9, -- lines visible in the stream chat column
+		StudioTint = { 150, 110, 255 }, -- colour of the studio ring, glitch and lighting tint
+		StudioTintStrength = 0.12, -- how strongly the world is tinted while the domain is up (0-1)
+		FinisherText = "IT'S THREE HUNDRED?!",
+		FinisherRookScale = 6, -- size of the rook that falls from the sky
+		FinisherRookDropStuds = 90, -- how high above the enemy it starts
+		ShatterShards = 18, -- glass shards on impact
 	},
 }
 

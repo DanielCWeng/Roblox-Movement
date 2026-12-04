@@ -31,10 +31,10 @@ Build of docs/mvp.md milestones 1-3 (GothamChess + training dummy + practice are
 - [x] Commit + push milestone 2
 
 ## Milestone 3: domain
-- [ ] Guess the Elo: cast cutscene, stream overlay, ratings, per-second cap, damage tiers, whiff drops
-- [ ] 300 finisher cutscene
-- [ ] Tests: Elo drops, per-second cap, damage tiers
-- [ ] Commit + push milestone 3
+- [x] Guess the Elo: cast cutscene, stream overlay, ratings, per-second cap, damage tiers, whiff drops
+- [x] 300 finisher cutscene
+- [x] Tests: Elo drops, per-second cap, damage tiers
+- [x] Commit + push milestone 3
 
 ## Wrap-up
 - [ ] README "How to run it in Studio"

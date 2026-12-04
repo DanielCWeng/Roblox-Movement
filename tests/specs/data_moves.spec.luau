@@ -3,6 +3,7 @@ local Config = require("../../src/shared/Config")
 local MoveDefs = require("../../src/shared/Characters/MoveDefs")
 local Gotham = require("../../src/shared/Characters/Gotham")
 local TrainingDummy = require("../../src/shared/Characters/TrainingDummy")
+local StreamChat = require("../../src/shared/Characters/GothamStreamChat")
 
 return function(T)
 	local characters = {
@@ -49,5 +50,60 @@ return function(T)
 			T.eq(m.IFrames.To, 12)
 			T.eq(MoveDefs.totalFrames(m), Config.Dash.Side.TotalFrames)
 		end)
-	end)
+			T.it("only the domain cast (or an evasive move) is invulnerable during startup", function()
+			for charId, def in characters do
+				for moveId, m in def.Moves do
+					if m.IFrames and m.Startup > 0 and m.IFrames.From <= m.Startup then
+						T.truthy(
+							m.Category == "Domain" or m.Category == "Evasive",
+							charId .. "." .. moveId .. " has startup i-frames"
+						)
+					end
+				end
+			end
+		end)
+		T.it("every Gotham input slot points at a real move", function()
+			local g = characters.Gotham
+			for _, slotName in { "Skill1", "Skill2", "Skill3", "Domain" } do
+				local id = g.Slots[slotName]
+				T.truthy(id ~= nil and g.Moves[id] ~= nil, slotName .. " has no move")
+			end
+		end)
+		T.it("Guess the Elo: invulnerable for the whole 1.5s cast, matching its cutscene", function()
+			local m = characters.Gotham.Moves.GuessTheElo
+			local D = Config.Characters.Gotham.Domain
+			T.eq(m.Category, "Domain")
+			T.eq(m.Startup, D.CastFrames)
+			T.eq(m.IFrames.From, 1)
+			T.eq(m.IFrames.To, D.CastFrames)
+			T.truthy(m.AllowStartupIFrames)
+			T.eq(m.CooldownKey, "Domain")
+			local total = 0
+			for _, shot in Config.Cutscenes.DomainCast.Shots do
+				total += shot.Seconds
+			end
+			T.near(total, D.CastFrames / Config.FPS, 1e-6)
+		end)
+		T.it("stream chat and subtitles stay inside the content guardrails", function()
+			local banned = { "cheat", "engine", "bead", "niemann", "hans", "buzz", "vibrat", "sus" }
+			local texts = {}
+			for _, list in StreamChat do
+				for _, line in list do
+					table.insert(texts, line)
+				end
+			end
+			for _, snd in Config.Sounds do
+				if snd.Subtitle then
+					table.insert(texts, snd.Subtitle)
+				end
+			end
+			table.insert(texts, Config.Characters.Gotham.Domain.FinisherText)
+			for _, text in texts do
+				local lower = string.lower(text)
+				for _, word in banned do
+					T.truthy(string.find(lower, word, 1, true) == nil, "guardrail word '" .. word .. "' in: " .. text)
+				end
+			end
+		end)
+end)
 end

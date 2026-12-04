@@ -194,6 +194,10 @@ function CutscenePlayer.init()
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 	ClientBus.on("Cutscene", onCutscene)
+	-- The dummy menu's Reset ends any cutscene on the spot (the server unlocks everyone).
+	ClientBus.on("Reset", function()
+		finish()
+	end)
 	RunService:BindToRenderStep("ChessCutscene", Enum.RenderPriority.Camera.Value + 1, step)
 end
 

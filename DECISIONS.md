@@ -123,6 +123,27 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
 - Annotation map: "!!" perfect dodge, Rook hit, En Passant capture; "!" parry, clean 4-hit string, two-target
   fork; "?!" passive tell; "?" getting parried, Rook blocked; "??" Rook miss.
 
+## Guess the Elo (domain)
+- **Who is rated:** every fighter (players and dummies) within 60 studs of Gotham when the 1.5 s cast ends.
+  They're held inside by an invisible ring wall (dummies are also nudged back if knocked out of it). Gotham is
+  trapped too. If nobody is in range the domain still runs (the chat notices).
+- **Cast:** a locking cutscene for Gotham and everyone in range (all invulnerable for 1.5 s); Gotham's own
+  i-frames cover frames 1-90, the one allowed exception to "no i-frames on startup" (a data test enforces it).
+- **Rating drops:** a hit or guard break drops it by the hitting move's `EloDrop` (M1 50/50/60/100, Rook 150,
+  Knight Fork 100, En Passant capture 125). Blocked and parried hits don't count. A whiff is any attack that
+  ends (or is interrupted after its active frames began) without connecting; a projectile whiffs when it
+  ends without hitting. Drops are capped at 250 in any sliding 1 s window; the excess is lost, not queued
+  (the billboard shows "(cap)").
+- **Damage tiers** apply to Gotham's damage on the rated enemy, read at the moment of the hit, before the drop.
+- **Finisher:** fires as soon as a rating reaches exactly 300 (drops clamp at 300). 40 damage, ragdoll, 20f
+  hitstop, 0.4 s slow-mo; `FinisherInstantKill` turns it into a kill. Shot list 3.7 s (spec says ~4 s; the
+  shared rule is "under 4 s"). The domain ends after the finisher (`EndAfterFinisher`), on timeout (20 s), or
+  if Gotham is knocked out. Cooldown 120 s ("one per fight"); the dummy menu's Reset clears it.
+- **Stream overlay** is shown to Gotham and to rated players: a live "webcam" of Gotham's face (a copy of his
+  character in a ViewportFrame), a chat column of pre-written messages from invented handles
+  (`src/shared/Characters/GothamStreamChat.luau`, checked by a guardrail word test), and a LIVE badge with the
+  time left. Everyone sees the ring, the purple tint, the headset and the ratings.
+
 ## Content / guardrails
 - In-game name comes from `Config.Characters.Gotham.DisplayName` ("GothamChess" for this private test build).
   Switch it to a parody name before any public release (docs/guardrails.md section 1).

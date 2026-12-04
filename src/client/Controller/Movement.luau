@@ -89,6 +89,9 @@ function Movement.init()
 			hum:ChangeState(Enum.HumanoidStateType.GettingUp)
 		end
 	end)
+	ClientBus.on("Reset", function()
+		anchoredUntil = 0
+	end)
 	ClientBus.on("Cutscene", function(e)
 		if not e.Locks then
 			return

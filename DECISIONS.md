@@ -100,6 +100,29 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
 - The dummy menu is available to everyone; the developer tools in it (slow-mo, hitboxes, frame bar) only
   appear in Studio or for the place owner (`Config.Debug.AllowInLiveGame` overrides).
 
+## Gotham's kit
+- **Passive:** only moves an enemy starts within 60 studs of Gotham count as "used on him". Uses more than 6 s
+  apart don't count as "in a row". Every repeat after the second is telegraphed (not just the third) while the
+  enemy keeps spamming. Each M1 of a string is a different move, so normal combos never trigger it.
+  To make the 0.4 s tell possible on fast moves, the telegraphed move gets extra startup
+  (`0.4 s - startup`); its wind-up pose holds for that time, shown in yellow on the frame bar.
+- **THE ROOOOK!** costs 10% of current HP on cast and never kills (at least 1 HP remains). It aims where your
+  camera faces (Gotham turns to face it). Blocked: chip damage, no knockdown, no refund, "?" (Mistake).
+  Dodged: it flies on and shatters at max range, "??". Parry can't stop it (it's a projectile).
+  Cooldown 10 s. The spec's ~1.2 s "cutscene" is the wind-up + throw + impact choreography plus a 6-frame
+  camera-only track for the thrower: nobody is locked, because the throw happens before the hit is known.
+- **En Passant:** A/D picks the diagonal (default forward-right). A capture triggers when an enemy that is
+  mid-dash comes within 8 studs, or an enemy projectile comes within 8 studs, during the i-frames. A captured
+  projectile is destroyed and the ghost pawn strikes its thrower (up to 120 studs away). The capture runs
+  through the cutscene system (both locked ~0.8 s), deals 14 bonus damage + 40f stun, and its knockback waits
+  until the cutscene ends. "Capture counter" is implemented both as the automatic counter-attack and as a
+  capture tally on the HUD. Cooldown 7 s.
+- **Knight Fork:** forward = camera direction, A/D picks the side of the L (default right). Two forward squares
+  (16 studs) up and over, then one square (8 studs) sideways, landing on frame 23 with an 11-stud AoE.
+  Cooldown 9 s. "!" when it forks two targets; use the dummy menu's second dummy to test that.
+- Annotation map: "!!" perfect dodge, Rook hit, En Passant capture; "!" parry, clean 4-hit string, two-target
+  fork; "?!" passive tell; "?" getting parried, Rook blocked; "??" Rook miss.
+
 ## Content / guardrails
 - In-game name comes from `Config.Characters.Gotham.DisplayName` ("GothamChess" for this private test build).
   Switch it to a parody name before any public release (docs/guardrails.md section 1).

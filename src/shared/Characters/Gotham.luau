@@ -21,6 +21,117 @@ function Gotham.build(Config: any, MoveDefs: any): any
 		moves[m.Id] = m
 	end
 
+	local G = Config.Characters.Gotham
+
+	-- Move 1: THE ROOOOK! (big-hit slot)
+	local R = G.Rook
+	moves.Rook = {
+		Id = "Rook",
+		Kind = "Rook",
+		Category = "Attack",
+		Startup = R.StartupFrames,
+		Active = R.ActiveFrames,
+		Recovery = R.RecoveryFrames,
+		IFrames = nil,
+		AllowStartupIFrames = false,
+		IsDodge = false,
+		IsDash = false,
+		CooldownKey = "Rook",
+		CooldownSeconds = R.CooldownSeconds,
+		Trackable = true,
+		Animation = "RookThrow",
+		Hit = MoveDefs.hit({
+			Damage = R.Damage,
+			HitstopFrames = R.HitstopFrames,
+			Shake = R.Shake,
+			KnockbackSpeed = R.KnockbackSpeed,
+			KnockupSpeed = R.KnockupSpeed,
+			KnockbackFrames = R.KnockbackFrames,
+			Ragdoll = true,
+			RagdollFrames = R.RagdollFrames,
+			GuardDamage = R.GuardDamage,
+			EloDrop = R.EloDrop,
+			Parryable = false,
+		}),
+		Params = {
+			Title = "THE ROOOOK!",
+			Speed = R.SpeedStudsPerSecond,
+			Range = R.RangeStuds,
+			Radius = R.RadiusStuds,
+			Visual = "Rook",
+		},
+	}
+
+	-- Move 2: En Passant (counter slot)
+	local E = G.EnPassant
+	moves.EnPassant = {
+		Id = "EnPassant",
+		Kind = "EnPassant",
+		Category = "Evasive",
+		Startup = 0,
+		Active = E.TotalFrames - E.RecoveryFrames,
+		Recovery = E.RecoveryFrames,
+		IFrames = E.IFrames,
+		AllowStartupIFrames = false,
+		IsDodge = true,
+		IsDash = false,
+		CooldownKey = "EnPassant",
+		CooldownSeconds = E.CooldownSeconds,
+		Trackable = false,
+		Animation = "EnPassant",
+		Hit = MoveDefs.hit({
+			Damage = E.CaptureDamage,
+			Hitstun = E.CaptureStunFrames,
+			HitstopFrames = E.CaptureHitstopFrames,
+			Shake = E.Shake,
+			KnockbackSpeed = E.CaptureKnockbackSpeed,
+			KnockupSpeed = E.CaptureKnockupSpeed,
+			KnockbackFrames = E.CaptureKnockbackFrames,
+			GuardDamage = E.CaptureGuardDamage,
+			EloDrop = E.CaptureEloDrop,
+		}),
+		Params = { Title = "EN PASSANT", Distance = E.DistanceStuds, CaptureRadius = E.CaptureRadiusStuds },
+	}
+
+	-- Move 3: Knight Fork (mobility slot)
+	local K = G.KnightFork
+	moves.KnightFork = {
+		Id = "KnightFork",
+		Kind = "KnightFork",
+		Category = "Attack",
+		Startup = K.RiseFrames + K.CutFrames,
+		Active = K.ActiveFrames,
+		Recovery = K.RecoveryFrames,
+		IFrames = nil, -- no armour, not an escape tool
+		AllowStartupIFrames = false,
+		IsDodge = false,
+		IsDash = false,
+		CooldownKey = "KnightFork",
+		CooldownSeconds = K.CooldownSeconds,
+		Trackable = true,
+		Animation = "KnightFork",
+		Hit = MoveDefs.hit({
+			Damage = K.Damage,
+			Hitstun = K.StunFrames,
+			HitstopFrames = K.HitstopFrames,
+			Shake = K.Shake,
+			KnockbackSpeed = K.KnockbackSpeed,
+			KnockbackFrames = K.KnockbackFrames,
+			GuardDamage = K.GuardDamage,
+			EloDrop = K.EloDrop,
+		}),
+		Params = {
+			Title = "KNIGHT FORK",
+			MaxTargets = K.MaxTargets,
+			Radius = K.RadiusStuds,
+			ForwardStuds = K.ForwardStuds,
+			SideStuds = K.SideStuds,
+			RiseStuds = K.RiseHeightStuds,
+			RiseFrames = K.RiseFrames,
+			CutFrames = K.CutFrames,
+		},
+	}
+
 	return {
 		Id = "Gotham",
 		DisplayName = Config.Characters.Gotham.DisplayName,
@@ -28,9 +139,9 @@ function Gotham.build(Config: any, MoveDefs: any): any
 		WalkSpeed = Config.Fighter.WalkSpeed,
 		M1Count = #Config.M1.Hits,
 		Moves = moves,
-		-- Input slot -> move id. Skills are added in milestone 2.
-		Slots = {},
-		Passive = nil,
+		-- Input slot -> move id.
+		Slots = { Skill1 = "Rook", Skill2 = "EnPassant", Skill3 = "KnightFork" },
+		Passive = "InternetsChessTeacher",
 	}
 end
 

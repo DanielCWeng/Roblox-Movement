@@ -81,6 +81,8 @@ end
 --   damage      number    override damage
 --   noCancel    boolean   don't cancel the target's current move
 --   extraEvent  table     merged into the Hit event (for move-specific visuals)
+--   force       boolean   scripted cutscene hit: skips dodge/block/parry (the target is cutscene-locked)
+--   knockbackDelay number extra combat seconds before knockback (e.g. until a cutscene ends)
 -- Returns the resolver result, or nil if the target could not be hit at all.
 function HitService.apply(attacker: any, target: any, move: any, hit: any, opts: { [string]: any }?): any?
 	local o = opts or {}
@@ -105,7 +107,12 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 		fps = FPS,
 		perfectDodgeFrames = Config.PerfectDodge.WindowFrames,
 	}
-	local result = HitResolver.resolve(DEPS, target.state, target.guard, attack, ctx, Config.Block, Config.Parry)
+	local result
+	if o.force then
+		result = { outcome = "Hit", damage = attack.Damage, perfectDodge = false, dodgeSource = nil, guardBroken = false }
+	else
+		result = HitResolver.resolve(DEPS, target.state, target.guard, attack, ctx, Config.Block, Config.Parry)
+	end
 	local inst = o.inst
 	local outcome = result.outcome
 	local shake = hit.Shake or "Light"
@@ -221,7 +228,7 @@ function HitService.apply(attacker: any, target: any, move: any, hit: any, opts:
 		-- Knockback after the freeze.
 		local kb = direction * hit.KnockbackSpeed + Vector3.new(0, hit.KnockupSpeed or 0, 0)
 		if kb.Magnitude > 0 then
-			CombatClock.delay(hitstop, function()
+			CombatClock.delay(hitstop + (o.knockbackDelay or 0), function()
 				if target:alive() then
 					Physics.knockback(target, kb, frames(math.max(hit.KnockbackFrames, 1)))
 				end

@@ -60,8 +60,8 @@ return function(T)
 			for _, def in { Gotham.build(Config, MoveDefs), TrainingDummy.build(Config, MoveDefs) } do
 				for id, m in def.Moves do
 					local name = m.Animation
-					if m.IsDash and name == "DashSide" then
-						name = "DashSideLeft"
+					if name == "DashSide" or name == "EnPassant" then
+						name ..= "Left"
 					end
 					T.truthy(anims[name] ~= nil, id .. " uses missing animation " .. tostring(m.Animation))
 				end

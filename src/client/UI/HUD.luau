@@ -162,8 +162,8 @@ local function update()
 	statsLabel.Text = table.concat(lines, "\n")
 end
 
-function HUD.addCapture()
-	captures += 1
+function HUD.setCaptures(n: number)
+	captures = n
 end
 
 function HUD.init()

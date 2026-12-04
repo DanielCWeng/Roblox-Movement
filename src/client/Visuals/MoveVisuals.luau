@@ -37,8 +37,8 @@ end
 function MoveVisuals.animationName(move: any, args: any?): string
 	local name = move.Animation
 	local side = args and args.Side or 0
-	if name == "DashSide" then
-		return if side < 0 then "DashSideLeft" else "DashSideRight"
+	if name == "DashSide" or name == "EnPassant" then
+		return name .. (if side < 0 then "Left" else "Right")
 	end
 	return name
 end

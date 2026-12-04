@@ -22,13 +22,13 @@ Build of docs/mvp.md milestones 1-3 (GothamChess + training dummy + practice are
 - [x] Commit + push milestone 1
 
 ## Milestone 2: Gotham's kit
-- [ ] Passive: Internet's Chess Teacher (third-repeat tell)
-- [ ] THE ROOOOK! (HP cost, projectile, refund on hit, blunder on miss, camera beat)
-- [ ] En Passant (diagonal sidestep, i-frames, capture counter + cutscene)
-- [ ] Knight Fork (L leap, 2-target AoE stun, forked lightning)
-- [ ] Annotation pop-ups wired for every case (!!, !, ?!, ?, ??)
-- [ ] Tests: passive trigger, Rook cost/refund
-- [ ] Commit + push milestone 2
+- [x] Passive: Internet's Chess Teacher (third-repeat tell)
+- [x] THE ROOOOK! (HP cost, projectile, refund on hit, blunder on miss, camera beat)
+- [x] En Passant (diagonal sidestep, i-frames, capture counter + cutscene)
+- [x] Knight Fork (L leap, 2-target AoE stun, forked lightning)
+- [x] Annotation pop-ups wired for every case (!!, !, ?!, ?, ??)
+- [x] Tests: passive trigger, Rook cost/refund
+- [x] Commit + push milestone 2
 
 ## Milestone 3: domain
 - [ ] Guess the Elo: cast cutscene, stream overlay, ratings, per-second cap, damage tiers, whiff drops

@@ -561,6 +561,7 @@ Config.Characters.Gotham = {
 		CaptureStunFrames = 40,
 		CaptureKnockbackSpeed = 30,
 		CaptureKnockupSpeed = 12,
+		CaptureKnockbackFrames = 8,
 		CaptureGuardDamage = 50,
 		CaptureEloDrop = 125,
 		Shake = "Medium",

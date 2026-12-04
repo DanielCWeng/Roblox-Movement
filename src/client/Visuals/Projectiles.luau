@@ -23,6 +23,12 @@ function Projectiles.registerVisual(name: string, builder: any)
 	builders[name] = builder
 end
 
+-- Current drawn position of a projectile (for camera shots).
+function Projectiles.position(id: number?): Vector3?
+	local v = id and live[id]
+	return v and v.pos
+end
+
 local function pivot(inst: Instance, cf: CFrame)
 	if inst:IsA("Model") then
 		inst:PivotTo(cf)
@@ -68,6 +74,7 @@ local function step(dt: number)
 		local e = v.event
 		local d = math.min(e.Range, e.Speed * math.max(0, now - e.Start))
 		local pos = e.Origin + e.Direction * d
+		v.pos = pos
 		v.spin += dt * 10 * CombatClock.scale()
 		local cf = CFrame.lookAt(pos, pos + e.Direction)
 		if v.builder and v.builder.orient then

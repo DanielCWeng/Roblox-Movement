@@ -275,5 +275,6 @@ HP bars, cooldown icons, annotation pop-ups, Elo counter, dummy menu, debug over
 
 ## 10. Reality check
 
-- **Animations and effects are the real bottleneck, not code.** Claude can write the Luau systems (combat, i-frames, cameras, dummy, UI). It can't animate. You'll need animations from the Roblox marketplace, a tool like Moon Animator, or a commissioned animator.
-- Do milestone 1 with marketplace or placeholder animations. Only pay for custom animation once the feel is proven.
+- **Claude can author animations, but it can't see them.** It can write scripts that generate keyframe animations (poses on the rig's joints, with timing and easing), procedural motion, particle effects and camera shots. Fast, snappy moves (M1s, dashes, throws) suit this well.
+- **The bottleneck is the feedback loop.** Claude works blind, so every animation is: generate → preview in Studio → screen-record → describe or show what's off → regenerate. Budget time for several rounds per move.
+- **Hardest to get right this way:** weight and follow-through on big cinematic moments (the finisher, the domain cast). If those still feel stiff after a few rounds, that's when to bring in Moon Animator or a commissioned animator, and only for those moments.

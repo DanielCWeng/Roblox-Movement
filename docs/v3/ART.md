@@ -136,7 +136,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 ![Line-up](img/line_up.png)
 
 - The body is Roblox's blocky R15 with the standard proportions: 5 studs high. The picture shows clothes and outlines, not exact proportions.
-- A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts for clothes and hair as an aim, never more than 105 with face, headset and what is in the hands (measured 30-12: 80 to 100), no collision, massless, no shadow for anything under 0.4 studs.
+- A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts for clothes and hair as an aim, never more than 120 drawn parts for the whole body with limbs, face and what is in the hands (measured 30-12: 92 to 118, Witty the most), no collision, massless, no shadow for anything under 0.4 studs.
   Beyond 80 studs only its 8 largest parts stay.
 - **The silhouette test:** at 60 studs, all black, everyone must recognise all six. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.

@@ -283,17 +283,18 @@ local Win = clip(210, {
 	{ 210, away(AWAY), "Out" },
 }, { Face = "Calm" })
 
+-- He holds the king upright in front of him and looks past it.
 local PORTRAIT = with(SLOUCH, {
 	Root = { 3, 22, -3, 0.12, -0.08, 0.08 },
 	Waist = { -5, -8, -6 },
 	Look = { -3, 0, 7 },
-	RightHand = { 1.2, 3.3, -1.6, 0.9, -1, 0.2 },
-	RightWrist = { 6, 0, 0 },
+	RightHand = { 1.45, 3.3, -1.05, 1, -0.4, 0.4 },
+	RightWrist = { 0, 0, 0 },
 })
 local Portrait = clip(150, {
 	{ 0, PORTRAIT, "Spline" },
-	{ 50, with(PORTRAIT, { RightWrist = { 6, 70, 0 }, Root = { 3, 22, -4, 0.14, -0.1, 0.08 } }), "Spline" },
-	{ 100, with(PORTRAIT, { RightWrist = { 6, 30, 0 }, Look = { -5, -4, 9 } }), "Spline" },
+	{ 50, with(PORTRAIT, { RightWrist = { -12, 0, 0 }, Root = { 3, 22, -4, 0.14, -0.1, 0.08 } }), "Spline" },
+	{ 100, with(PORTRAIT, { RightWrist = { 10, 0, 0 }, Look = { -5, -4, 9 } }), "Spline" },
 }, { Looped = true, Face = "Calm" })
 
 return {

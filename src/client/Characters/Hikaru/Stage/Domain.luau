@@ -24,7 +24,6 @@ type Body = ClientTypes.Body
 
 local MINT, AMBER, PAPER, NIGHT = Look.Mint, Look.Amber, Look.Paper, Look.Night
 local SKIN = Color3.fromRGB(236, 196, 160)
-local SLEEVE = Color3.fromRGB(24, 28, 38)
 local DRAIN = "Scene"
 local AWAY = CFrame.new(0, -60, 0)
 local ALONE = CFrame.new(0, 0, -16) -- where the victim stands in the shots about them
@@ -91,7 +90,7 @@ local PRESS = 0.12 -- how far the button goes down
 local function clockAndHand(stage: Stage): (Model, HeroHand.Hand)
 	local clock = Props.clock(CLOCK, stage.Folder, stage.Maid)
 	clock:PivotTo(stage.Origin * CLOCK_AT)
-	local hand = HeroHand.new(SKIN, SLEEVE)
+	local hand = HeroHand.new(SKIN, SKIN) -- short sleeves: a bare arm
 	hand.Model:ScaleTo(1.5)
 	hand.Model.Parent = stage.Folder
 	stage.Maid:Add(hand.Model)

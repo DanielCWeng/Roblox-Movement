@@ -1,5 +1,6 @@
 --!strict
--- Wild Card's clothes: a dark velvet blazer, open white collar, a mop of curls that falls into a sullen face.
+-- Wild Card's clothes: a charcoal blazer, open white collar, a mop of curls that falls into a sullen face. The show stays
+-- inside until he awakens: only the lining, the lanyard and the shoes give it away.
 -- docs/v3/characters/niemann.md
 
 local Build = require("../../Model/Build")
@@ -10,37 +11,40 @@ local Habits = require("./Habits")
 local Marquee = require("./Marquee")
 
 local IVORY = Color3.fromRGB(246, 238, 222)
-local TROUSERS = Color3.fromRGB(58, 52, 74)
+local TROUSERS = Color3.fromRGB(48, 46, 58)
 local BOOTS = Color3.fromRGB(34, 28, 42)
 local HAIR = Color3.fromRGB(68, 44, 34)
 local HAIR_LIGHT = Color3.fromRGB(102, 68, 48)
 local CARD = Color3.fromRGB(26, 20, 40)
 local METAL = Enum.Material.Metal
-local VELVET = 1.3 -- how much brighter than his Ink the cloth is
+local CLOTH = { Strength = 0.35, Light = 1.25 } -- the blazer against his Ink: greyer, a little brighter
 
--- Curls: middle of each, seen from the head, and its width. No two sides alike: high on top, over the ears, into his face.
+-- Curls: middle of each, seen from the head, and its width. No two sides alike: into his eyes, wide over the ears, never
+-- a round ball on top.
 local CURLS: { { number } } = {
-	{ -0.5, 0.44, -0.4, 0.4 },
-	{ -0.26, 0.5, -0.54, 0.42 },
-	{ 0.04, 0.47, -0.6, 0.38 },
-	{ 0.3, 0.54, -0.52, 0.44 },
-	{ 0.54, 0.46, -0.34, 0.42 },
-	{ -0.36, 0.8, -0.34, 0.54 },
-	{ 0.08, 0.86, -0.42, 0.54 },
-	{ 0.44, 0.78, -0.24, 0.52 },
-	{ -0.14, 1.0, -0.08, 0.6 },
-	{ 0.26, 0.96, 0.06, 0.58 },
-	{ -0.56, 0.68, 0.0, 0.56 },
-	{ 0.62, 0.6, 0.08, 0.5 },
-	{ -0.36, 0.86, 0.32, 0.58 },
-	{ 0.18, 0.84, 0.4, 0.6 },
-	{ -0.68, 0.36, 0.16, 0.44 },
-	{ 0.68, 0.3, 0.2, 0.44 },
+	{ -0.52, 0.44, -0.42, 0.38 },
+	{ -0.3, 0.47, -0.56, 0.34 },
+	{ -0.04, 0.5, -0.62, 0.34 },
+	{ 0.22, 0.46, -0.6, 0.34 },
+	{ 0.46, 0.48, -0.46, 0.38 },
+	{ -0.42, 0.64, -0.46, 0.46 },
+	{ -0.08, 0.7, -0.56, 0.48 },
+	{ 0.28, 0.66, -0.52, 0.46 },
+	{ 0.62, 0.62, -0.2, 0.46 },
+	{ -0.2, 0.86, -0.2, 0.52 },
+	{ 0.24, 0.9, -0.12, 0.5 },
+	{ -0.62, 0.66, -0.06, 0.5 },
+	{ -0.34, 0.8, 0.3, 0.54 },
+	{ 0.2, 0.8, 0.36, 0.56 },
+	{ -0.74, 0.34, 0.06, 0.42 },
+	{ 0.76, 0.32, 0.1, 0.42 },
+	{ -0.72, 0.06, 0.24, 0.36 },
+	{ 0.7, 0.04, 0.28, 0.36 },
 	{ -0.46, 0.4, 0.52, 0.56 },
 	{ 0.46, 0.42, 0.52, 0.56 },
 	{ 0, 0.5, 0.64, 0.54 },
-	{ -0.3, 0.04, 0.58, 0.48 },
-	{ 0.28, 0.02, 0.58, 0.5 },
+	{ -0.3, 0.0, 0.58, 0.48 },
+	{ 0.28, -0.02, 0.58, 0.5 },
 }
 
 local at, turn = CFrame.new, Build.turn
@@ -54,9 +58,9 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	local limbs = model :: any
 	local pieces: { [string]: Instance } = {}
 	local hue, strength, light = colors.Ink:ToHSV()
-	local velvet = Color3.fromHSV(hue, strength * 0.7, math.min(1, light * VELVET))
+	local cloth = Color3.fromHSV(hue, strength * CLOTH.Strength, math.min(1, light * CLOTH.Light))
 	local gold, silk = colors.Main, colors.Accent
-	local lapel = Build.lighter(velvet, 0.1)
+	local lapel = Build.lighter(cloth, 0.08)
 	local skin = Build.rgb(Costume.Skin)
 
 	local function add(
@@ -87,7 +91,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	end
 
 	paint(TROUSERS, "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg")
-	paint(velvet, "UpperTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm")
+	paint(cloth, "UpperTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm")
 	paint(BOOTS, "LeftFoot", "RightFoot")
 
 	-- The shirt stands open: skin as far as the third button, then a gold buckle.
@@ -105,23 +109,16 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Block",
 			Vector3.new(0.6, 1.72, 0.14),
 			at(0.76 * side, -0.05, -0.52),
-			velvet,
+			cloth,
 			"Front" .. letter
 		)
-		-- The lapel leans outwards towards the shoulder and has a gold edge.
+		-- The lapel leans outwards towards the shoulder.
 		add(
 			"UpperTorso",
 			"Block",
 			Vector3.new(0.3, 1.25, 0.07),
 			at(0.55 * side, 0.17, -0.615) * turn(0, 0, -11 * side),
 			lapel
-		)
-		add(
-			"UpperTorso",
-			"Block",
-			Vector3.new(0.06, 1.25, 0.09),
-			at(0.39 * side, 0.14, -0.62) * turn(0, 0, -11 * side),
-			gold
 		)
 		add(
 			"UpperTorso",
@@ -136,7 +133,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Block",
 			Vector3.new(0.98, 1.25, 0.12),
 			at(0.54 * side, -0.42, 0.58) * turn(-10, 0, 5 * side),
-			velvet,
+			cloth,
 			"Tail" .. letter
 		)
 		-- The collar: wings over the lapels, a band round his neck.
@@ -155,11 +152,11 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			IVORY
 		)
 	end
-	add("UpperTorso", "Block", Vector3.new(2.1, 1.72, 0.12), at(0, -0.04, 0.5), velvet, "Back")
+	add("UpperTorso", "Block", Vector3.new(2.1, 1.72, 0.12), at(0, -0.04, 0.5), cloth, "Back")
 	add("UpperTorso", "Block", Vector3.new(1.24, 0.3, 0.2), at(0, 0.9, 0.36) * turn(-14, 0, 0), IVORY)
 	add("UpperTorso", "Block", Vector3.new(0.3, 0.18, 0.05), at(0.76, 0.28, -0.61) * turn(0, 0, 8), gold) -- the silk in his pocket
 
-	-- Padded shoulders, turned back cuffs with a gold button, a stripe down the trousers, boots with a brass tip.
+	-- Padded shoulders, turned back cuffs with a gold button, boots with a brass tip.
 	for _, sideName in { "Left", "Right" } do
 		local side = if sideName == "Left" then -1 else 1
 		add(
@@ -167,7 +164,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Block",
 			Vector3.new(1.16, 0.34, 1.14),
 			at(0.05 * side, 0.46, 0) * turn(0, 0, 7 * side),
-			velvet,
+			cloth,
 			"Pad" .. sideName
 		)
 		add(`{sideName}LowerArm`, "Block", Vector3.new(1.07, 0.1, 1.07), at(0, -0.36, 0), silk, "Cuff" .. sideName)
@@ -181,8 +178,6 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Button" .. sideName,
 			METAL
 		)
-		add(`{sideName}UpperLeg`, "Block", Vector3.new(0.05, 1.2, 0.18), at(0.5 * side, 0, 0), gold)
-		add(`{sideName}LowerLeg`, "Block", Vector3.new(0.05, 0.8, 0.18), at(0.5 * side, 0.22, 0), gold)
 		add(`{sideName}LowerLeg`, "Block", Vector3.new(1.06, 0.5, 1.06), at(0, -0.36, 0), BOOTS)
 		add(`{sideName}LowerLeg`, "Block", Vector3.new(1.09, 0.08, 1.09), at(0, -0.12, 0), gold, nil, METAL)
 		add(`{sideName}Foot`, "Block", Vector3.new(0.94, 0.28, 0.98), at(0, 0.02, -0.06), BOOTS)
@@ -203,11 +198,12 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		)
 	end
 	-- One of them always hangs lower than the rest.
-	add("Head", "Ball", Vector3.new(0.24, 0.4, 0.2), at(-0.12, 0.34, -0.62) * turn(0, 0, 24), HAIR_LIGHT)
+	add("Head", "Ball", Vector3.new(0.18, 0.34, 0.16), at(0.02, 0.32, -0.64) * turn(0, 0, 24), HAIR_LIGHT)
 	for side = -1, 1, 2 do
 		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, -0.04, 0.02), skin)
 	end
-	disc("Head", 1.215, 0.26, at(0, -0.47, 0), skin:Lerp(HAIR, 0.2)) -- a day without a razor
+	disc("Head", 1.215, 0.3, at(0, -0.45, 0), skin:Lerp(HAIR, 0.3)) -- two days without a razor
+	add("Head", "Block", Vector3.new(0.34, 0.06, 0.06), at(0, -0.17, -0.59), skin:Lerp(HAIR, 0.3))
 	-- Heavy brows, half a stare: that is his friendly face.
 	for name, part in
 		Face.build(model, {
@@ -263,17 +259,17 @@ function Costume.Awaken(body: ClientTypes.Body)
 	if body.Costume.Cape then
 		return
 	end
-	local velvet = (body.Costume.Back :: BasePart).Color
+	local cloth = (body.Costume.Back :: BasePart).Color
 	local lining = (body.Costume.CuffLeft :: BasePart).Color
 	sleeves(body, IVORY)
 	local parts: { BasePart } = {}
 	for side = -1, 1, 2 do
 		-- Half of the back, wider than he is, lining towards him; and an empty sleeve with its cuff.
 		local half = at(0.72 * side, -0.35, 0.74) * turn(-9, 16 * side, 4 * side)
-		table.insert(parts, Build.part("Block", Vector3.new(1.5, 2.5, 0.12), half, velvet))
+		table.insert(parts, Build.part("Block", Vector3.new(1.5, 2.5, 0.12), half, cloth))
 		table.insert(parts, Build.part("Block", Vector3.new(1.44, 2.44, 0.06), half * at(0, 0, -0.08), lining))
 		local sleeve = at(1.86 * side, -0.35, 0.3) * turn(6, 0, 12 * side)
-		table.insert(parts, Build.part("Block", Vector3.new(0.42, 1.7, 0.62), sleeve, velvet))
+		table.insert(parts, Build.part("Block", Vector3.new(0.42, 1.7, 0.62), sleeve, cloth))
 		table.insert(parts, Build.part("Block", Vector3.new(0.46, 0.2, 0.66), sleeve * at(0, -0.8, 0), lining))
 	end
 	local cape = Build.model("Cape", parts)

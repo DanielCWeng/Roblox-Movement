@@ -96,7 +96,10 @@ local function free(fighter: Fighter, kind: string): (boolean, string?)
 	return true, nil
 end
 
-function Dashes.press(fighter: Fighter, aim: FightTypes.Aim, seq: number?): (boolean, string?)
+type Choice = { Kind: string?, Direction: Vector3, Meant: string }
+
+-- Which dash a press would be now. Kind is nil if that one isn't ready.
+function Dashes.choose(fighter: Fighter, aim: FightTypes.Aim): Choice
 	local now = Fighters.time(fighter)
 	local look = flat(aim.Look)
 	look = if look.Magnitude > 0.01 then look.Unit else flat(fighter.Root.CFrame.LookVector)
@@ -118,7 +121,13 @@ function Dashes.press(fighter: Fighter, aim: FightTypes.Aim, seq: number?): (boo
 		ChaseReady = Cooldowns.isReady(fighter.Cooldowns, "ChaseDash", now),
 		Runner = runner ~= nil,
 	})
-	local ok, reason = free(fighter, kind or meant)
+	return { Kind = kind, Direction = Vector3.new(x, 0, z), Meant = meant }
+end
+
+function Dashes.press(fighter: Fighter, aim: FightTypes.Aim, seq: number?): (boolean, string?)
+	local choice = Dashes.choose(fighter, aim)
+	local kind = choice.Kind
+	local ok, reason = free(fighter, kind or choice.Meant)
 	if not ok then
 		return false, reason
 	elseif not kind then
@@ -136,7 +145,7 @@ function Dashes.press(fighter: Fighter, aim: FightTypes.Aim, seq: number?): (boo
 		inAir[fighter] = (inAir[fighter] or 0) + 1
 	end
 	Moves.interrupt(fighter, "Dash")
-	Dashes.start(fighter, kind, Vector3.new(x, 0, z), seq)
+	Dashes.start(fighter, kind, choice.Direction, seq)
 	startCooldown(fighter, DashChoice.cooldown(kind), Feel.Dash[kind].Cooldown)
 	return true, nil
 end

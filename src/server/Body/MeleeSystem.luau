@@ -13,6 +13,7 @@ local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local FrontDash = require("./Moves/FrontDash")
 local InputIntake = require("./InputIntake")
+local LateDefence = require("./LateDefence")
 local M1 = require("./Moves/M1")
 local Moves = require("../Fight/Moves")
 local Puppets = require("./Puppets")
@@ -56,6 +57,7 @@ return {
 	end,
 	start = function()
 		InputIntake.listen()
+		LateDefence.listen()
 		RunService.PreSimulation:Connect(Puppets.step)
 	end,
 }

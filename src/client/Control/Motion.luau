@@ -138,8 +138,15 @@ local function push(order: any)
 	if not own then
 		return
 	elseif order.Kind == "Stop" then
-		Motion.stop()
+		-- Only what the server has pushed: an escape has long begun here when this answer to it arrives.
+		local kind = Motion.kind()
+		if kind == "Throw" or kind == "Slide" then
+			Motion.stop()
+		end
 	elseif order.Kind == "Slide" then
+		if Own.Defence then
+			return -- the pull of a hit that will be taken back
+		end
 		Motion.carry(Paths.slide(order.Studs, order.Frames), order.Direction)
 	elseif order.Kind == "Launch" then
 		-- We may stand a little elsewhere than the server thinks. The landing place is what everybody agrees on.

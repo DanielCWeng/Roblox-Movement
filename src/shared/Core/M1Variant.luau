@@ -30,9 +30,11 @@ end
 -- The same for a body that is known to be off the ground or not. On the ground, holding jump means the uppercut.
 function M1Variant.now(airborne: boolean, verticalSpeed: number, jumpHeld: boolean, cfg: AirConfig): AirState
 	if airborne then
-		return if verticalSpeed > cfg.RisingMinSpeed then "Rising" else "Falling" :: AirState
+		return M1Variant.airState(math.huge, verticalSpeed, cfg)
+	elseif jumpHeld then
+		return "Rising"
 	end
-	return if jumpHeld then "Rising" else "Ground" :: AirState
+	return "Ground"
 end
 
 -- The move id for combo hit `index` of `count`, given the air state.

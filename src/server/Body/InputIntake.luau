@@ -17,6 +17,7 @@ local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
 local Ground = require("./Ground")
 local Guard = require("@game/ReplicatedStorage/Shared/Core/Guard")
+local LateDefence = require("./LateDefence")
 local Moves = require("../Fight/Moves")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Ragdoll = require("./Ragdoll")
@@ -173,14 +174,19 @@ local function take(fighter: Fighter, button: string, down: boolean, seq: number
 	if button == "Jump" then
 		fighter.Memory.JumpHeld = down
 	elseif button == "Block" then
+		-- The parry window runs on the defender's screen, where every blow is seen half a ping late and every press gets
+		-- here another half later: so the press counts from a whole ping ago. LateDefence does the other half of it.
+		local pressedAt = now - LateDefence.pingOf(fighter)
 		if down then
-			own.BlockedAt = now
-			upholdBlock(fighter, own)
+			own.BlockedAt = pressedAt
+			LateDefence.press(fighter, button, function()
+				upholdBlock(fighter, own)
+			end)
 			if seq then
 				Tell.vitals(fighter, { Kind = "Confirm", Seq = seq })
 			end
 		else
-			own.BlockReleased = now
+			own.BlockReleased = pressedAt
 		end
 	elseif down and not fighter.State.dead then
 		if seq and seq <= own.LastSeq then
@@ -192,7 +198,13 @@ local function take(fighter: Fighter, button: string, down: boolean, seq: number
 		end
 		local press = { Button = button, Seq = seq, Until = now + Feel.Buffer.Frames / Feel.FPS }
 		own.Waiting = press
-		attempt(fighter, own, press)
+		if button == "Dash" then
+			LateDefence.press(fighter, button, function()
+				attempt(fighter, own, press)
+			end)
+		else
+			attempt(fighter, own, press)
+		end
 	end
 end
 
@@ -216,6 +228,7 @@ function InputIntake.step(_dt: number)
 			attempt(fighter, own, waiting)
 		end
 		upholdBlock(fighter, own)
+		LateDefence.note(fighter)
 	end
 	Dashes.step()
 	Ragdoll.step()

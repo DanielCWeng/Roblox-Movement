@@ -1,7 +1,8 @@
 --!strict
 --[[
-	Mover: carries one body along a Path (Core/Paths), or at the speed of its feet when there is none. Owner: CORE_FEEL. The player's client has one for its own body
-	(Control/Motion), the server has one per dummy (Body/Puppets); nothing else in the game sets a velocity.
+	Mover: carries one body along a Path (Core/Paths), or at the speed of its feet when there is none. Owner: CORE_FEEL.
+	The player's client has one for its own body (Control/Motion), the server has one per dummy (Body/Puppets); nothing
+	else in the game sets a velocity.
 
 	The velocity of every step is the difference between two points of the path, so the distance is right at any frame
 	rate. In hitstop the body hangs still and gets its speed back afterwards; in slow motion it moves slower and falls slower.
@@ -13,7 +14,7 @@ local Turning = require("./Core/Turning")
 
 export type Options = {
 	CastId: number?,
-	-- Where the body would like to go now, for paths that can be steered: a flat direction.
+	-- Where its owner looks now, flat, for paths that can be steered: when the look turns, the path turns with it.
 	Steer: (() -> Vector3)?,
 	-- How many studs it may still go in this direction: walls, bodies in front. math.huge = free.
 	Room: ((direction: Vector3, stopShort: number?) -> number)?,
@@ -65,6 +66,7 @@ function Mover.new(root: BasePart, humanoid: Humanoid): Mover
 			Path = nil,
 			Direction = Vector3.new(0, 0, -1),
 			Frame = 0,
+			bearing = 0, -- from the look to the path when it began, in radians: a strafe stays a strafe
 			options = {} :: Options,
 			held = nil :: Vector3?, -- the speed to give back after a hitstop
 			fall = nil :: number?, -- own falling speed in slow motion
@@ -97,6 +99,10 @@ function Mover.play(self: any, path: Paths.Path, direction: Vector3, options: Op
 	self.Direction = if flat.Magnitude > 0.01 then flat.Unit else Vector3.new(0, 0, -1)
 	self.Path, self.options = path, options or {}
 	self.Frame, self.left = 0, nil
+	local look = self.options.Steer and self.options.Steer()
+	self.bearing = if look and look.Magnitude > 0.01
+		then Turning.delta(Turning.of(look.X, look.Z), Turning.of(self.Direction.X, self.Direction.Z))
+		else 0
 end
 
 function Mover.stop(self: any, reason: string?)
@@ -127,11 +133,11 @@ local function drive(self: any, velocity: Vector3, flatOnly: boolean)
 end
 
 local function steer(self: any, path: Paths.Path, seconds: number)
-	local wanted = path.Steer > 0 and self.options.Steer and self.options.Steer()
-	if wanted and self.Frame < path.Frames * path.SteerUntil and wanted.Magnitude > 0.01 then
+	local look = path.Steer > 0 and self.options.Steer and self.options.Steer()
+	if look and self.Frame < path.Frames * path.SteerUntil and look.Magnitude > 0.01 then
 		local yaw = Turning.of(self.Direction.X, self.Direction.Z)
 		local limit = math.rad(path.Steer) * seconds
-		yaw += math.clamp(Turning.delta(yaw, Turning.of(wanted.X, wanted.Z)), -limit, limit)
+		yaw += math.clamp(Turning.delta(yaw, Turning.of(look.X, look.Z) + self.bearing), -limit, limit)
 		local x, z = Turning.direction(yaw)
 		self.Direction = Vector3.new(x, 0, z)
 	end

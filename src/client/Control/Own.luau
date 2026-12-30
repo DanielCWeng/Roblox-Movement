@@ -13,6 +13,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local Players = game:GetService("Players")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
 export type Cast = {
@@ -29,9 +30,15 @@ export type Cast = {
 }
 export type Dash = { Kind: string, Seq: number, StartedAt: number, Arrived: boolean }
 
+-- A block or dodge the server hasn't answered yet. A hit that arrives meanwhile was dealt before the server knew of it,
+-- and will be taken back if the press was in time (server/Body/LateDefence): until the answer it doesn't stun us.
+export type Defence = { Seq: number, Until: number, Stun: { Until: number, Kind: any }? } -- Until: own time
+
 local Feel = Config.Feel
 local FPS = Feel.FPS
 local STUNS: { [string]: any } = { Hit = "Hitstun", GuardBreak = "GuardBreak", Stagger = "Parried", Freeze = "Stun" }
+
+local DEFENCE_SLACK = 0.1 -- seconds on top of the ping
 
 local Own = {
 	Body = nil :: ClientTypes.Body?,
@@ -50,6 +57,7 @@ local Own = {
 	Held = false, -- somebody has grabbed us
 	Burst = 0, -- own time until which "Simul" is open
 	Slows = {} :: { [string]: number }, -- what the server slows us by, by reason
+	Defence = nil :: Defence?,
 }
 
 function Own.time(): number
@@ -85,6 +93,7 @@ function Own.become(body: ClientTypes.Body?)
 	Own.Clock = ChessClock.new(Feel.Clock, 0)
 	Own.Cast, Own.Dash = nil, nil
 	Own.Blocking, Own.Held, Own.Burst, Own.AirDashes = false, false, 0, 0
+	Own.Defence = nil
 	table.clear(Own.Slows)
 	if body then
 		Own.Slots = body.Character.Slots
@@ -112,11 +121,41 @@ local function fall(message: any)
 	end
 end
 
+function Own.defend(seq: number)
+	if Own.canAct() then
+		local wait = Players.LocalPlayer:GetNetworkPing() + DEFENCE_SLACK
+		Own.Defence = { Seq = seq, Until = Own.time() + wait, Stun = nil }
+	end
+end
+
+-- The server has answered, or should have: a stun that was held back is real after all.
+function Own.settle(seq: number?)
+	local defence = Own.Defence
+	if defence and (seq == defence.Seq or (not seq and Own.time() > defence.Until)) then
+		Own.Defence = nil
+		local held, now = defence.Stun, Own.time()
+		if held and held.Until > now then
+			FighterState.applyStun(Own.State, now, held.Until - now, held.Kind)
+		end
+	end
+end
+
+local function stun(message: any)
+	local now, defence = Own.time(), Own.Defence
+	local kind = STUNS[message.Reason] or "Stun"
+	if message.Frames == 0 then
+		-- The blow has been taken back.
+		FighterState.clearStun(Own.State)
+		Own.Defence = nil
+	elseif defence and message.Reason == "Hit" then
+		defence.Stun = { Until = now + message.Frames / FPS, Kind = kind }
+	else
+		FighterState.applyStun(Own.State, now, message.Frames / FPS, kind)
+	end
+end
+
 local onBody: { [string]: (any) -> () } = {
-	Stun = function(message)
-		local seconds = message.Frames / FPS
-		FighterState.applyStun(Own.State, Own.time(), seconds, STUNS[message.Reason] or "Stun")
-	end,
+	Stun = stun,
 	Ragdoll = fall,
 	Slow = function(message)
 		Own.Slows[message.Reason] = (if message.Share < 1 then message.Share else nil) :: any
@@ -136,6 +175,12 @@ local onVitals: { [string]: (any) -> () } = {
 		if message.Seconds > 0 and left > 0 then
 			Cooldowns.start(Own.Cooldowns, message.Move, Own.time(), left)
 		end
+	end,
+	Confirm = function(message)
+		Own.settle(message.Seq)
+	end,
+	Refuse = function(message)
+		Own.settle(message.Seq)
 	end,
 	Clock = function(message)
 		Own.Clock.time, Own.Clock.at = message.Seconds, Own.time()

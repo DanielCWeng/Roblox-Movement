@@ -14,13 +14,19 @@ local LimpBody = require("./LimpBody")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 
 type Body = ClientTypes.Body
-type Flight = { View: FlightView.View, Direction: Vector3, From: Vector3, Room: (Vector3, number) -> number }
+type Flight = {
+	View: FlightView.View,
+	Direction: Vector3,
+	From: Vector3,
+	Room: (Vector3, number) -> number,
+}
 type Shift = { Left: Vector3, Speed: number } -- what is being worn off, at least this fast
 type Look = {
 	Root: LimpBody.Joint?,
 	Base: CFrame?, -- the animation's own Transform of the root joint
 	Written: CFrame?, -- and what we made of it
 	Shown: Vector3, -- how far the picture is from the body
+	Last: Vector3, -- where the body was a frame ago
 	Next: Vector3, -- where it will be when this frame is drawn, as far as one can tell
 	Flight: Flight?,
 	Shift: Shift?,
@@ -45,7 +51,8 @@ rays.RespectCanCollide = true
 local function lookOf(body: Body): Look
 	local look = looks[body]
 	if not look then
-		look = { Shown = Vector3.zero, Next = body.Root.Position }
+		local at = body.Root.Position
+		look = { Shown = Vector3.zero, Last = at, Next = at }
 		looks[body] = look
 	end
 	return look
@@ -90,8 +97,12 @@ function Overlay.fly(body: Body, path: Paths.Path, direction: Vector3, room: (Ve
 	Overlay.land(body)
 	local flat = Vector3.new(direction.X, 0, direction.Z)
 	if flat.Magnitude > 0.01 then
-		lookOf(body).Flight =
-			{ View = FlightView.new(path), Direction = flat.Unit, From = body.Root.Position, Room = room }
+		lookOf(body).Flight = {
+			View = FlightView.new(path),
+			Direction = flat.Unit,
+			From = body.Root.Position,
+			Room = room,
+		}
 	end
 end
 
@@ -143,17 +154,22 @@ end
 ------------------------------------------------------------------------------------------------
 
 local function flightOffset(body: Body, look: Look, flight: Flight, dt: number): Vector3
-	local real = look.Next - flight.From
+	local now = body.Root.Position
+	local real = now - flight.From
 	local direction = flight.Direction
 	local floor = -math.huge
 	if flight.View.Path.Mode == "Fall" then
-		local below = floorUnder(look.Next + look.Shown + Vector3.new(0, 2, 0))
+		local below = floorUnder(now + look.Shown + Vector3.new(0, 2, 0))
 		floor = if below then below + feetBelow(body) - flight.From.Y else -math.huge
 	end
 	local stop = flight.View.Path.StopShort
 	local room = if stop then flight.Room(direction, stop) else math.huge
 	local ahead, above, arrived =
 		FlightView.step(flight.View, dt, Clocks.rate(body.Id), room, floor, real:Dot(direction), real.Y)
+	local expected = flight.View.Body
+	look.Next = now
+		+ direction * (expected.NextAlong - expected.Along)
+		+ Vector3.new(0, expected.NextUp - expected.Up, 0)
 	local offset = direction * ahead + Vector3.new(0, above, 0)
 	if arrived then
 		look.Flight = nil
@@ -223,9 +239,15 @@ function Overlay.apply(body: Body, dt: number)
 		return
 	end
 	-- Roblox moves other players' bodies after this step. Without looking one frame ahead the picture would tremble by
-	-- as much as the body moves in one frame.
+	-- as much as the body moves in one frame. How far it came last time tells it better than its speed, which arrives late.
 	local now = body.Root.Position
-	look.Next = if body.IsLocal then now else now + body.Root.AssemblyLinearVelocity * dt
+	local came = now - look.Last
+	look.Last = now
+	if body.IsLocal or came.Magnitude > FAR_OFF then
+		look.Next = now
+	else
+		look.Next = now + came
+	end
 	local shown = wearOff(body, look, dt)
 	if look.Flight then
 		shown += flightOffset(body, look, look.Flight, dt)

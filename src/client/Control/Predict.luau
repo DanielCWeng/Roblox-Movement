@@ -202,6 +202,9 @@ local function dash(kind: string, direction: Vector3, seq: number)
 	if Movement.isAirborne() then
 		Own.AirDashes += 1
 	end
+	if Feel.Dash[kind].IFrames then
+		Own.defend(seq)
+	end
 	local own: Own.Dash = { Kind = kind, Seq = seq, StartedAt = Own.time(), Arrived = false }
 	Own.Dash = own
 	local numbers = Feel.Dash[kind]
@@ -287,6 +290,9 @@ function Predict.press(button: string, down: boolean)
 	held[button] = down
 	if not down or button == "Jump" or button == "Block" then
 		lastSeq += 1
+		if button == "Block" and down then
+			Own.defend(lastSeq)
+		end
 		send(button, down, lastSeq)
 		return
 	end
@@ -441,6 +447,7 @@ function Predict.step()
 	if not Own.Body then
 		return
 	end
+	Own.settle()
 	local can, why = Own.canAct()
 	if not can and why ~= "Blockstun" then
 		dropCast()

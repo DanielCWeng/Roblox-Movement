@@ -8,6 +8,7 @@
 local ComboChain = require("@game/ReplicatedStorage/Shared/Core/ComboChain")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("../../Fight/FightTypes")
+local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../../Fight/Fighters")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Push = require("../Push")
@@ -40,7 +41,8 @@ return function(cast: FightTypes.Cast)
 	ComboChain.onActiveEnd(fighter.Chain, Fighters.time(fighter), M1, FPS)
 	for _, victim in struck do
 		ComboChain.onHitLanded(fighter.Chain, index, victim, M1)
-		if cast.Move.Hit and cast.Move.Hit.Stun then
+		-- Not if the blow has been taken back meanwhile (LateDefence).
+		if FighterState.isStunned(victim.State, Fighters.time(victim)) and cast.Move.Hit and cast.Move.Hit.Stun then
 			pull(fighter, victim)
 		end
 	end

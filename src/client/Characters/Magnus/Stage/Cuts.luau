@@ -92,7 +92,7 @@ local LAST_AT = 0.45
 
 local function theLastMove(stage: Stage)
 	stage:Slow(LAST_AT - 0.08, 0.16, 0.12)
-	stage:Impact(LAST_AT, Impacts.lastBlow(1, "RightHand", Vector3.new(1.5, 1, -8)))
+	stage:Impact(LAST_AT, Impacts.lastBlow(1, "RightHand", Vector3.new(0, 4.8, -7.4)))
 	stage:Strike(1, "M1_4", LAST_AT, { Fade = 0, Speed = 0.7 })
 	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.2 })
 	stage:Pose(2, "Struck", { At = LAST_AT, Fade = 0, Speed = 0.7 })

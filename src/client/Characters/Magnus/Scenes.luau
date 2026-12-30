@@ -240,11 +240,11 @@ return {
 			{
 				Name = "The last move",
 				Seconds = 1.35,
-				From = { Pos = { 10.4, 2.2, -3 }, Look = { 0, 3.9, -3.3 }, Fov = 40, Roll = -3 },
+				From = { Pos = { 10.4, 2.2, -3.4 }, Look = { 0, 3.9, -3.7 }, Fov = 42, Roll = -3 },
 				Keys = {
-					{ At = 0.4, Pos = { 9, 2.2, -3 }, Look = { 0, 4, -3.2 }, Fov = 38, Roll = -4, Ease = "InOut" },
-					{ At = 0.47, Pos = { 8, 3.2, -1.6 }, Look = { 0, 4.3, -3.4 }, Fov = 40, Roll = 4, Ease = "In" },
-					{ At = 0.87, Pos = { 8.8, 3.2, -1.2 }, Look = { 0, 4.3, -4 }, Fov = 44, Roll = 3, Ease = "Out" },
+					{ At = 0.4, Pos = { 9.4, 2.2, -3.4 }, Look = { 0, 4, -3.6 }, Fov = 42, Roll = -4, Ease = "InOut" },
+					{ At = 0.47, Pos = { 8.4, 3.2, -2 }, Look = { 0, 4.1, -3.7 }, Fov = 43, Roll = 4, Ease = "In" },
+					{ At = 0.87, Pos = { 9.4, 3.2, -1.8 }, Look = { 0, 4, -4.2 }, Fov = 46, Roll = 3, Ease = "Out" },
 				},
 				Stand = { { At = { 0, 0, -0.4 } }, { At = { 0, 0, -5.6 }, Yaw = 180 } },
 				Out = "Cut",

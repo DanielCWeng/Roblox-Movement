@@ -156,7 +156,7 @@ function Impacts.blow(by: number, part: string): { Picture }
 	}
 end
 
--- The same, and it is over: the last picture is the king that goes down. lies: its foot.
+-- The same, and it is over: the last picture is the king that goes down over their heads. lies: its foot.
 function Impacts.lastBlow(by: number, part: string, lies: Spot): { Picture }
 	local pictures = Impacts.blow(by, part)
 	pictures[3] = Impacts.resigns(lies)

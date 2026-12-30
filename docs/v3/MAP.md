@@ -1,0 +1,147 @@
+# The map: The Table
+
+Owner: lane MAP. Numbers: `Config/Place.luau`. Built by `server/World` when the server starts; `client/World` does everything that only has to be seen.
+Look: [ART.md](ART.md). x is east, z is south, y = 0 is the floor.
+
+> Somebody left a chess set on a table in an old study, with books, a lamp, a clock and a half-full mug. During the night the pieces built themselves
+> a town on it. Fighters are as big as a pawn. Beyond the rim there is no sky, there is a room.
+
+![Plan](img/map_plan.png)
+
+## 1. What it has to do
+
+1. **Find a fight in 8 seconds** from any spawn: the Board is in the middle, everything looks towards it, four wide streets lead there.
+2. **Never lose your way:** from every open place you see the Tower, plus the one landmark of the district you're in.
+3. **Fights stay on flat ground.** 70 % of the area is flat and free. Heights are for escapes, ambushes and photos. No stairs steeper than 45°, no corner narrower than 14 studs, nothing at ankle height that isn't
+   a ramp or breakable.
+4. **Give people something to hit each other into.** At any place where one fights there is something breakable or dangerous within 30 studs.
+5. Runs on a phone: ≤ 6000 parts, ≤ 2500 in view, 24 lights.
+
+**Sizes:** a fighter is 5 high and 4 wide. Streets 16 to 18 between the districts, 14 at least. Doors 8 × 10. Rooms for fighting at least 40 × 30 with 14 of height. Vault up to 4.5, climb up to 8.5 (ledges are 4, 8 or a clear 12+, never in between). A jump from a sprint carries 12 studs on the level (27 studs/s for 0.45 s): gaps meant to be jumped are at most 10, all others at least 16.
+
+## 2. The districts
+
+Order: middle, then clockwise from the north. Every one has: one landmark, one thing that breaks, one joke, one reason to come back.
+
+### The Board · middle, 112 × 112 · *where it happens*
+- 8 × 8 squares of 12 studs, Ivory and Walnut, inlaid; 8-stud frame in Maple with letters and numbers (a–h, 1–8) carved 0.1 deep. One step of 0.5 up to the frame, bevelled.
+- **Four corner rooks** of 8.4 studs outside the frame at (±62, ±62) at angles, one of them (south-west) crooked. Climbable by a jump and a pull; breakable by awakened skills only.
+- **Eight pawns of 4 studs** stand around the frame as bollards: throwable (section 5).
+- The **lone king** at (0, -34): a dummy with crown; hits count but nothing is lost. Every newcomer hits him first.
+- **It stays free.** Nothing else on it, nothing hangs over it. Domains open and close here.
+- *Lights:* when somebody wears the Paper Crown, the square under them glows Brass; people see from far where to go.
+
+### Flagfall Tower · north, 26 × 26, 62 high · *the landmark*
+- A chess clock as big as a church, upright, two faces of 16 studs (south and north). They show the **real** time in the server's time zone on the left, and the time to the next Rook Express on the right. A red flag of 5 studs falls when the Express comes.
+- Through its foot runs an arch of 14 × 14 for the main street. Inside hangs the pendulum: swings across the arch every 4 s, 8 damage and a push of 14 studs. Its shadow and creaking warn.
+- **The climb:** a staircase of books and brass gears around the outside, ledges at 8, 16, 24, 32, 40, 48, 55, then the roof at 62 (18 × 18, rail 1 high). Gears turn slowly (6° per second) and carry you. 45 s for somebody who can do it.
+- Up there: a telescope (interact: slow look across the map), a bell (interact: rings, everybody hears it; once per 60 s), a perfect place for photos. Falling deals no damage in this game.
+
+### The Playing Hall · north-west, 80 × 60, roof 22 · *the big fight indoors*
+- A tournament hall out of a cigar box: open front with six columns to the south, two side doors. Inside one hall of 72 × 48, 18 high, with a gallery at 8 along three sides (8 wide, stairs in the corners).
+- Two rows of 5 tables with boards, clocks, two chairs. Everything breaks. A stage at the north end with the demonstration board, 16 × 16, on which the current top three of the server are written as a pairing.
+- **SILENCE** in big letters over the door. If anybody hits anybody inside, a small paper arbiter (a sign on a spring) shoots up from the floor and holds up "SHH". That's the joke; it does nothing.
+- *Come back:* the leaderboards of all time hang here (K.O.s, streak, duel rating).
+
+### Studio Row · north-east, 104 × 44, roofs 13, 21 and 29 · *up and down*
+- Three houses made of a microphone box, a camera box and a stack of shoe boxes; between them alleys of 14. Roofs reached by awnings, crates and a cable drum; the roofs stick out 2 studs over the alleys, so from roof to roof it is a jump of 10 at a run.
+- Rooms are open to the street: **a studio** with a ring light as big as a gate and an "ON AIR" sign that lights up when someone inside is fighting; **a streaming corner** with three screens showing the K.O. feed; **a café** with tables outside, awning in Flag and Ivory stripes.
+- *Breaks:* windows, awnings, crates, café chairs. *Joke:* a sign "Today's guest: you". *Neon* is allowed here, small.
+- The character-specific corners of the six are spread across the map, not only here: a marker board for the Coach in the café, a landing mark with a small VISITORS PARK HERE sign on the highest roof for the Visitor.
+
+### The Trophy Rotunda · east, 56 × 56, 18 high · *the round one*
+- A round hall of 12 columns under an open ring roof (you can walk on the ring, 6 wide, at 18). Marble floor with a star. In the middle a cup of 14 studs, Brass, slightly dented: the only object on the map that reflects.
+- Around it 6 niches with the busts (chess pieces with one typical thing each) of the six characters. Standing in front of one shows a card with your numbers and titles for them. That is also a place to change character without the menu.
+- *Breaks:* rope posts, small cups on plinths (24, they roll). *Joke:* the plate on the big cup: "2nd place".
+
+### Opening Theory · west, 60 × 96, up to 26 · *terraces*
+- Four stacks of giant books as stairs: terraces at 5, 10, 16 and 24 to 26, each at least 18 × 18, connected by ramps of open pages and bookmarks (ribbons, 4 wide, you can run on them).
+- Spines carry invented titles: *1.e4 and Apologise*, *My System, Your Problem*, *How to Lose in 200 Moves*, *Endgames for People Who Resign*. No real book, no real author.
+- A reading lamp of 30 studs hangs over the top terrace and gives the warmest light on the map.
+- *Breaks:* loose pages fly up when someone lands, pencils as beams (5), an eraser that slides when you push it. *Come back:* here is the best route for getting on and off rooftops, because the ribbon at 26 reaches out over the street until 10 studs before the roof of the Playing Hall.
+
+### The Cold Room · south-west, 56 × 44, 16 high · *the quiet one*
+- A bare white hall. One table, two chairs, one of them a swivel chair that turns away from you when you come in. Four lamps in the ceiling; one flickers.
+- Sound: outside goes quiet, a fan, your own steps. Light: cold; the only place where a shadow is hard. No windows; two doors opposite each other, 10 wide.
+- *Breaks:* the lamps (each one makes it darker, they return with the rest). *Joke:* a paper on the door with 14 demands about lighting, chairs, distance and crisps. Invented, about a tournament hall, never about people.
+- Fighting here feels different on purpose: 48 × 36 free, everything rebounds from the walls.
+
+### Stone Table Park · south, 124 × 100, hill 9 · *the soft one*
+- Felt as grass, paths of dominoes, 6 trees made of bottle-brush cones on wooden discs, 5 round stone tables with benches, a pond that is a saucer (ankle-deep, splashes).
+- A hill at the southern edge (9 high, ramps all round) with a bandstand 24 wide: the natural 1v1 place for people who don't want a real duel. Festoon lights around it.
+- Two pigeons made from folded paper sit on a table. They fly away when you come and return. *Breaks:* benches, tables (two halves), hedges of cork. *Joke:* one table has a position with a sign "White to move and worry".
+
+### The Practice Bays · south-east, 108 × 84, flat · *learning*
+- Four bays of 44 × 34 divided by low walls (4 high, you can jump over). Floor with a ruled grid of 5 studs and distances painted on it, so ranges can be seen.
+- **Stand**, **Block**, **Hit back**, **Sparring**: big words on the ground in front of each. A board at every bay (hold E): what the dummy does, how strong the partner is, "endless awakening", "no cooldowns", "show hit boxes and frames".
+- Inside the Bays players can hurt each other only if both have hit each other's dummy board "Practise together". Practice K.O.s count for nothing.
+- A small stand shows the move list of your character in large print (the same page as in the menu).
+- *Joke:* the block dummy is a pawn holding a cookie tin lid.
+
+## 3. The Rook Express
+
+A tram shaped like a rook on its side, 12 wide, 14 high, 30 long, on a dead straight line at x = 74 from the north rim to the south rim, through two tunnels in the rim.
+
+- Every 45 s. 3 s before: bell at both ends and at the player, rails light up in Flag from the side it comes from, posts lower. Then 408 studs at 90 studs/s: 4.5 s.
+- It hits once per person: 25 damage, launched 40 studs sideways and 14 up. A K.O. belongs to whoever hit the victim within the last 5 s. Block doesn't help, i-frames do, a jump on its roof (14) with a leap does too.
+- **You can ride it:** the roof is flat. Standing on it carries you; at the end the tunnel sweeps you off without damage.
+- Two stops with a bench, a timetable ("sometimes") and a sign of the remaining seconds at (62, 34) and (62, -52).
+- Moved on the server by time alone (position = function of server time), drawn by each client from the same function. No physics.
+
+## 4. Edges and backdrop
+
+- **Rim** 6 high, 8 wide: you can walk on it. Behind it the invisible wall, 160 high. Nobody falls off by walking; launched fighters bounce off the wall (that counts as a wall hit).
+- If somebody still gets below y = -40, they are put back at the nearest free spot without a K.O.
+- **The study around it**, only on clients, about 60 parts, no collision, no shadows: a table edge and a carpet far below, a bookshelf wall 700 studs away, a window in the west with the low sun (this is the "sky": dusty light), a table lamp of 180 studs in the north-east,
+  a mug of 60 studs in the south-east with steam, two notebooks and a pencil as hills in the south, a cat's tail that hangs into the picture from above once in ten minutes and then goes away again.
+- Fill between districts: pencils, dominoes, paper clips, buttons, spools as benches and fences. No empty area larger than 40 × 40 outside the Board.
+
+## 5. Things that break and things to throw
+
+- **Breaks** (tag `Breakable`): every one has a `Strength`: 1 (skills, launched bodies), 2 (awakened skills, domains). M1s only break what is 1 and smaller than 6 studs. `Place.breakAt` on the server removes it and tells the clients (World channel): id, position, direction.
+  The client plays 3 to 8 flying pieces of the same material (at most 40 in the air), dust, sound. Returns after 25 s, 1.5 s before that a pencil outline appears; if somebody stands in it, it waits.
+- **Wall hits:** a launched fighter who hits something breakable goes through it and takes 4 more, one that isn't gives a crack, 3 damage and 12f longer down. Once per launch.
+- **Throwing:** 14 pawn bollards on the map. Within 6 studs M1 changes to "Throw it" when you aren't in a fight within 5 studs. Carry: walk at 80 %, no sprint. Throw: 10 damage, 85 studs/s, 70 range, can be blocked and thrown back by No Comment.
+
+## 6. Secrets
+
+Each gives 200 Pawns once, a card and a line in the album; all five: the badge and the title "Looked Under the Table".
+
+| Id | Where | How |
+|---|---|---|
+| UnderTheTable | Under the largest stone table in the park a hatch leads into the drawer below: a tiny room with lost pieces and one sock | Crawl into the gap (jump against it) |
+| TowerWeights | Behind the pendulum, up inside the tower to the weights | Ride the weight upwards after the bell has been rung |
+| WrongRook | The crooked rook at the Board | Straighten it: hit it four times from the south, then it stands straight for a minute and all others are crooked |
+| ColdLight | The Cold Room with all four lamps broken: something is written on the wall that can only be read in the dark: "Good. Now we can play." | |
+| LastPage | The highest book in Opening Theory: the last page can be opened. It's empty, except for a small drawing of six pieces holding hands | Hold E for 3 s, during which someone will usually hit you |
+
+## 7. Duel boards and domain slots
+
+- **Duel boards** (4, far east at y = 60): a floor of 96 × 96 squares in the colours of the two characters, frame, invisible walls 60 high which show cracks of light when hit; round it stands of dark wood with paper spectators (6 repeated silhouettes that cheer at K.O.s), one big clock over it with the round time. Two starting marks 36 apart. No breakables, no Express, no vaulting.
+  Same light as the town. ≤ 350 parts, built when a duel starts, reused.
+- **Domain slots** (4, y = 1200): the server has only floor (radius 60) and walls. Everything visible is built by `World.luau` of the character on the clients of those inside.
+
+## 8. Building it
+
+| File | What |
+|---|---|
+| `server/World/PlaceSystem.luau` | Calls the builders in order, spread over frames; keeps the model `workspace.Place` |
+| `server/World/Kit/*.luau` | Shape functions: `slab`, `beam`, `steps`, `arch`, `roof`, `column`, `sign`, `book`, `crate`; take a palette name, not a colour |
+| `server/World/Districts/<Key>.luau` | One file per district, returns `function(folder, at: CFrame)`. Named like the keys in `Config.Place.Districts` |
+| `server/World/ExpressSystem.luau`, `BreakSystem.luau`, `SecretSystem.luau` | One thing each |
+| `client/World/BackdropSystem.luau`, `PropsSystem.luau`, `BreakSystem.luau`, `ExpressSystem.luau`, `AmbienceSystem.luau` | Backdrop, moving small things (gears, pigeons, pendulum picture), flying pieces, tram, sound and local lamps, `Events.RegionEntered` |
+
+- Server parts: anchored, `CanTouch` off, `CanQuery` only where bodies or shots should be stopped, `CastShadow` off below 2 studs. Pieces on walls that nobody touches are made by the client (`PropsSystem`) and don't count for the server.
+- Floors overlap by nothing and differ in height by at least 0.05: no flickering surfaces. One collision group `Place`; decoration doesn't collide.
+- Everything is deterministic: fixed seed 64. Same place on each server.
+- Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
+- `Place.spawnPoint`, `freeSpot`, `breakAt`, `throwableNear`, `districtAt`, `duelStarts` keep their form; other lanes call them.
+
+**Budget by district (parts on the server):** Board 180, Tower 420, Hall 700, Studio Row 750, Rotunda 420, Opening Theory 520, Cold Room 160, Park 600, Bays 260, streets, rim and fill 700, Express 60, duel boards 4 × 150. Sum 5370 of 6000.
+
+## 9. How it is checked
+
+1. `tests/specs/place.spec.luau` plus: count of parts per district, no part without a palette colour, no spawn within 4 studs of a part, doors ≥ 8 × 10, streets ≥ 14 measured on the built model.
+2. Pictures from the viewer: overview, one per district at eye level, each spawn's first view (Tower and Board visible), roofs.
+3. A walker test: from each spawn to the Board at sprint speed in under 8 s along the straight streets; the climb of the tower possible with jump 4.9 and climb 8.5.
+4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.

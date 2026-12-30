@@ -137,7 +137,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
   Beyond 80 studs only its 8 largest parts stay.
 - **The silhouette test:** at 60 studs, all black, everyone must recognise all six. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.
-- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Face` in a pose: Calm, Effort, Hurt, Joy, Shock, Bored). Never a likeness.
+- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Shout, Hurt, Smug, Shut). Never a likeness.
 - **Hands** matter: closed for blows, open for commands, one finger for Magnus. `HeroHand` is the detailed hand for close-ups.
 - **Movement style.** Strong poses, few in-betweens: anticipation 3 to 6f, one or two frames of smear, held contact, overshoot, settle. Strikes start where the last one ended. A pose must be
   readable as a black shape. The hips lead, the head stays on the opponent.

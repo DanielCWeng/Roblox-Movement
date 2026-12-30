@@ -29,7 +29,7 @@ function Place.spawnPoint(avoid: { Vector3 }): CFrame
 	return lookingAtMiddle(best[1], best[2])
 end
 
--- The two starting places on a duel board, 1 to Config.Place.DuelBoards.Boards.
+-- The two starting places on a duel board, 1 to Config.Game.Duel.Boards.
 function Place.duelStarts(board: number): (CFrame, CFrame)
 	local plan = Config.Place.DuelBoards
 	local middle = Vector3.new(plan.First[1] + plan.Apart * (board - 1), plan.First[2], plan.First[3])

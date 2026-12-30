@@ -44,11 +44,14 @@ export type Cue = {
 
 export type Effect = (Cue) -> ()
 
+-- The character's Main, Accent and Ink, or the ones the player bought.
+export type CostumeColors = { Main: Color3, Accent: Color3, Ink: Color3 }
+
 -- client/Characters/<Id>/Costume.luau
 export type Costume = {
 	Skin: Types.Vec,
 	-- Adds parts to a standard R15 body. Weld them, Massless, no collision. Return the pieces others need by name.
-	Dress: (model: Model, maid: Maid) -> { [string]: Instance },
+	Dress: (model: Model, maid: Maid, colors: CostumeColors) -> { [string]: Instance },
 	Awaken: ((body: Body) -> ())?,
 	Calm: ((body: Body) -> ())?,
 }

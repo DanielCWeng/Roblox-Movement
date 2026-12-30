@@ -181,6 +181,7 @@ Feel.Hitstop = {
 }
 
 Feel.Ragdoll = {
+	SlamSpeed = 90, -- studs per second downwards, for a launch with a height below 0
 	DefaultFrames = 45,
 	MinFrames = 12,
 	GetUpFrames = 16, -- cannot be hurt, cannot act

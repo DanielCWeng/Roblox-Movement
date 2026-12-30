@@ -4,11 +4,10 @@
 
 	The server records every fighter's position each tick. When an attacker's swing goes active, the server checks
 	the target where it was `rewind` seconds ago (the attacker's latency, capped at MaxRewindSeconds), so a hit
-	that looked clean on the attacker's screen counts. Defensive actions (dash, block) are backdated by the
-	defender's latency the same way, so a dodge that looked clean on the defender's screen counts too.
+	that looked clean on the attacker's screen counts. What the defender saw is the business of Body/LateDefence.
 
 	Values are opaque: the caller supplies a lerp function (Vector3:Lerp in Roblox, a plain function in tests).
-	Pure module.
+	Owner: CORE_FEEL. Pure module.
 ]]
 
 local LagComp = {}

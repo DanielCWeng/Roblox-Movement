@@ -11,7 +11,7 @@
 	       otherwise -> "Blocked"
 	  4. Otherwise -> "Hit"
 	A parry beats an attack that breaks guard. Nothing but i-frames beats an attack that can't be blocked.
-	It only decides, except that a blocked hit fills the guard meter. Pure module.
+	It only decides, except that a blocked hit fills the guard meter. Owner: CORE_FEEL. Pure module.
 ]]
 
 local FighterState = require("./FighterState")

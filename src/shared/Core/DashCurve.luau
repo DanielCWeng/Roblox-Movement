@@ -1,6 +1,6 @@
 --!strict
 --[[
-	DashCurve: how fast a dash moves at each moment. Pure module; the client moves by it, the server's movement check
+	DashCurve: how fast a dash moves at each moment. Owner: CORE_FEEL. Pure module; the client moves by it, the server's movement check
 	and the tests use the same formula. Explained in docs/v3/FEEL.md, section 3.
 ]]
 

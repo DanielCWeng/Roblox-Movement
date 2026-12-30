@@ -7,7 +7,7 @@
 	  - Below LowTimeSeconds you're in a time scramble (the client ticks and speeds up the music).
 	  - Some knockdowns are unescapable (move data `Unescapable = true`), and you can't escape in the first
 	    EscapeEarliestFrames of a knockdown.
-	Times are seconds on the combat clock. Pure module.
+	Times are seconds on the combat clock. Owner: CORE_FEEL. Pure module.
 ]]
 
 local ChessClock = {}

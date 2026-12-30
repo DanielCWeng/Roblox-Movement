@@ -3,7 +3,7 @@
 	M1Variant: which version of an M1 a press becomes.
 	Hit 4 is a ground knockdown (Launcher) on the ground, an Uppercut while going up or holding jump, and a Downslam
 	while falling. Hits 1-3 are the same everywhere.
-	Pure module.
+	Owner: CORE_FEEL. Pure module.
 ]]
 
 local M1Variant = {}

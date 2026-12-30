@@ -4,7 +4,7 @@
 
 	Blocking stops M1s completely and most of a skill, and fills a meter; a full meter breaks the guard. The first frames of
 	a press are a parry, unless block was let go just before (no parry by mashing). Numbers: Config.Feel.Block and Parry.
-	Pure module.
+	Owner: CORE_FEEL. Pure module.
 ]]
 
 local Guard = {}

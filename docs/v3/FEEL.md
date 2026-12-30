@@ -130,7 +130,7 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 - **Ragdolls** are a picture, and every client works it out for itself: `Core/Limp` holds thirteen points together with sticks, `Control/LimpBody`
   bends the joints after them. For the rules, the server and the physics the fighter stays one upright box. So a fall needs no
   network ownership, looks the same for everybody, works on both kinds of Roblox joints, and getting up is a blend back into the
-  animation in 16f. `Vendor/RagdollService` isn't used.
+  animation in 16f.
 
 ## 6. Block and parry
 
@@ -174,6 +174,7 @@ The five rules a move can ask for:
 | Side dash | Camera: a strafe. The path bends with the camera | Camera during the dash, then Travel |
 | Back dash | Camera: you keep looking at them | Camera during the dash, then Travel. Never turns its back |
 | Front and chase dash | Path and body steer with the camera, 120° and 200° per second | same |
+| Hopping over, climbing | The way it goes | same |
 | Dash strike | Target if there is one, else Locked | same |
 | Hitstop | Locked | Locked |
 | Hitstun, guard break, held, ragdoll | Locked, no input | Locked, no input |

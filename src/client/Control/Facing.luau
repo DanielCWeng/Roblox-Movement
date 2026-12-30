@@ -115,6 +115,8 @@ local function choose(): (Mode, string, Body?)
 	if dash then
 		local straight = dash.Kind == "Front" or dash.Kind == "Chase"
 		return (if straight then "Path" else "Camera") :: Mode, "Dash", nil
+	elseif Motion.kind() == "Vault" then
+		return "Path", "Vault", nil -- hands on the edge
 	elseif Own.Blocking then
 		return "Camera", "Block", nil
 	elseif lock then

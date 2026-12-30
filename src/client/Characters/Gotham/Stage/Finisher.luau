@@ -140,6 +140,13 @@ local function theRook(stage: Stage)
 	end)
 end
 
+local function breakRook(rook: Model, at: CFrame)
+	rook:PivotTo(Pool.Away)
+	Rook.shatter(at, HOUSE, 60, IVORY)
+	Fx.dust(at.Position, 16)
+	Fx.debris(at.Position, 20, 24)
+end
+
 local BREAKS_AT = 0.16
 
 local function getOuttaHere(stage: Stage)
@@ -160,12 +167,20 @@ local function getOuttaHere(stage: Stage)
 			rook:PivotTo(at * CFrame.Angles(0, 0, math.sin(t * 90) * 0.006))
 		elseif not broken then
 			broken = true
-			rook:PivotTo(Pool.Away)
-			Rook.shatter(at, HOUSE, 60, IVORY)
-			Fx.dust(at.Position, 16)
-			Fx.debris(at.Position, 20, 24)
+			stage.Memory.House = nil
+			breakRook(rook, at)
 		end
 	end)
+end
+
+-- In the short version the rook is still there, right where the camera wants to go.
+local function handBack(stage: Stage)
+	local rook = stage.Memory.House :: Model?
+	if rook then
+		stage.Memory.House = nil
+		stage:Sound("SceneBreaks")
+		breakRook(rook, stage.Origin * CFrame.new(SPOT))
+	end
 end
 
 return {
@@ -174,4 +189,5 @@ return {
 	["Look up"] = lookUp,
 	["The rook"] = theRook,
 	["Get outta here"] = getOuttaHere,
+	["Hand back"] = handBack,
 }

@@ -58,6 +58,8 @@ Art.Limits = {
 	High = { Emitters = 24, LooseSquares = 400, Parts = 1000, Detail = 1 },
 	SmallEffectsWithin = 150, -- studs
 	TinyEffectsWithin = 60,
+	CrowdFrom = 8, -- with more fighters than this within TinyEffectsWithin everything is drawn smaller,
+	CrowdLeast = 0.45, -- but never less than this share
 	CostumeWithin = 80, -- farther away only the largest parts stay
 	CostumeFarParts = 8,
 	FlashesPerSecond = 2,

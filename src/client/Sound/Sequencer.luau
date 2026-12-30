@@ -4,21 +4,10 @@
 	Written ahead by a fraction of a second, so that a slow frame doesn't make it stumble.
 ]]
 
+local MusicLine = require("@game/ReplicatedStorage/Shared/Core/MusicLine")
 local Speakers = require("./Speakers")
 
---[[
-	A track is a line of steps, a sixteenth each: "x" a stroke, "o" a quiet one, "." nothing, a digit or letter a note
-	of Notes. Bars: which line is played in which bar; without it the lines follow each other.
-]]
-export type Track = {
-	Id: number,
-	Volume: number?,
-	Pitch: number?, -- 1 = as recorded
-	Notes: { number }?, -- semitones, for "1", "2" ... "9"
-	Lines: { string },
-	Bars: { number }?,
-	From: number?, -- only from this intensity on
-}
+export type Track = MusicLine.Track
 export type Song = { Bpm: number, Swing: number?, Tracks: { Track } }
 
 export type Player = {
@@ -32,7 +21,6 @@ export type Player = {
 	Step: number,
 }
 
-local STEPS = 16
 local AHEAD = 0.1
 
 local Sequencer = {}
@@ -50,29 +38,6 @@ function Sequencer.new(song: Song, at: BasePart?, range: number?): Player
 	}
 end
 
--- What a track plays at a step: volume share and semitones, or nil. Pure.
-function Sequencer.note(track: Track, step: number): (number?, number)
-	local bar = math.floor(step / STEPS)
-	local line = if track.Bars
-		then track.Lines[track.Bars[bar % #track.Bars + 1]]
-		else track.Lines[bar % #track.Lines + 1]
-	if not line then
-		return nil, 0
-	end
-	local place = step % STEPS % #line + 1
-	local sign = string.sub(line, place, place)
-	if sign == "x" then
-		return 1, 0
-	elseif sign == "o" then
-		return 0.45, 0
-	end
-	local index = tonumber(sign)
-	if index and track.Notes and track.Notes[index] then
-		return 1, track.Notes[index]
-	end
-	return nil, 0
-end
-
 -- Every frame.
 function Sequencer.step(player: Player)
 	local song = player.Song
@@ -85,7 +50,7 @@ function Sequencer.step(player: Player)
 		local late = if player.Step % 2 == 1 then (song.Swing or 0) * seconds else 0
 		local delay = math.max(0, player.NextAt + late - now)
 		for _, track in song.Tracks do
-			local loud, semitones = Sequencer.note(track, player.Step)
+			local loud, semitones = MusicLine.note(track, player.Step)
 			if loud and player.Intensity >= (track.From or 0) and player.Volume > 0.01 then
 				task.delay(delay, Speakers.play, {
 					Id = track.Id,

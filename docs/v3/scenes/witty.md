@@ -6,11 +6,11 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Wi
 
 **8 s full, 2.85 s short.** Colours: night blue #0C1222, silver grass #283E3E, beam green #96FF8C, window yellow-green #DCFFBE.
 
-- **Beat we borrow:** Chimera Shadow Garden: cornered and hurt, he starts to laugh, stops holding back, and something wild and half finished floods the floor, with his creatures swimming in it.
+- **Beat we borrow:** Cornered and hurt, he starts to laugh, stops holding back, and something wild and half finished floods the floor, with his creatures swimming in it.
 - **Our version:** The flood is light and lift, not shadow liquid: a ship's shadow slides over a silver field, a chessboard burns itself into the grass as a crop circle, and ghost knights circle under the grass.
-- **Everybody else sees:** A green cone of light stands over the spot with a slow disc shadow turning round it; the dome is thin and crackles (his is the least finished one, and breaks soonest from outside).
+- **Everybody else sees:** A thin green dome that crackles, with a small ship turning over it and its light standing on the roof (his is the least finished one, and breaks soonest from outside).
 - **Marks the server keeps (full / short):** the world changes 2.95 / 1.65, the guaranteed effect starts 5.5 / 2.45, everybody can move 7.2 / 2.45
-- **Short version:** shot 1 (0.7 s), shot 2 (0.55 s), shot 3 (0.4 s), shot 5 (0.8 s), shot 9 (0.4 s)
+- **Short version:** shot 1 (0.7 s), shot 2 (0.55 s), shot 3 (0.4 s), shot 5 (0.8 s), shot 9 (0.4 s). The board, which has its own shot in the full version, burns in during shot 9
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
@@ -21,8 +21,14 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Wi
 | 5 | 2.95 to 4.45 | Mothership | From the grass, looking up past both tiny figures. | The underside of the ship fills the whole sky. Its windows switch on square by square: an 8 by 8 board. This is the scale shot. | Deep brass-like chord, one step per row of lights. | Title **THE MOTHERSHIP** |
 | 6 | 4.45 to 5.45 | Crop circle | Straight down. He spreads his arms on one side, the victim is on the other. | A chessboard burns outward through the grass in pale green, ring by ring. | Crackle running outward, left and right. |  |
 | 7 | 5.45 to 6.5 | Lifted | The beam snaps on. The victim rises three studs, kicks, turns slowly, finds nothing to push against. Knight heads circle in the grass like fins. The snap is the guaranteed hit. | Green beam, dust going up in it. | Beam thump, then muffled as if underwater. | "Come to the middle." |
-| 8 | 6.5 to 7.2 | Perfect | He rides up out of the grass on a ghost knight's neck, delighted. | Ship lights behind him. | Hoof stamp. Giggle is back. | "A full piece down. Perfect!" |
+| 8 | 6.5 to 7.2 | Perfect | He rides up out of the grass on a ghost knight's neck and beams at us over his shoulder. | Ship lights behind him. | Hoof stamp. Giggle is back. | "A full piece down. Perfect!" |
 | 9 | 7.2 to 8 | Hand back | Everyone settles into fighting idle on their marks, 16 studs apart. | World stays as revealed. | Domain music drops on its first bar. |  |
+
+**The world that stays:** silver grass and tufts to the horizon, sky in bands of night blue, the board of 8 by 8 cells of 10 studs burned into the grass
+inside a crop circle, the ship's 8 by 8 lamps above it as its mirror: a lamp that lights up tells which cell the beam will take. Ghost
+knights swim under the grass. Round the edge five great knights lie asleep with their heads on the grass; each knight given up wakes one of
+them, and with the fifth they all look up and the great one jumps. When the domain breaks, a seam runs across the field and the ship tips away
+through it. In a clash his half is the field with his half of the ship.
 
 ## Awakening: The Big King
 
@@ -30,7 +36,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Wi
 
 - **Beat we borrow:** The summoner calls up a thing far too big, and it looks at him before it looks at the enemy.
 - **Our version:** A museum-size chess king under a dust sheet, and he is thrilled to bits.
-- **Everybody else sees:** The colossus is scenery: it rises 60 studs outside the arena where everyone can see it, 12 parts, no collision, sinks again when the awakening ends.
+- **Everybody else sees:** The colossus rises behind the edge of the map, where everyone can see it, without collision. When the scene ends it ducks, and the same king comes up on the board, 15 studs tall: one giant to look at, never two.
 - **Short version:** shot 3 (0.8 s), shot 5 (0.7 s), shot 6 (0.3 s)
 
 | # | Time | Shot | Figures | World | Sound | Words |
@@ -56,6 +62,14 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Wi
 |---|---|---|---|---|---|---|
 | 1 | 0 to 0.6 | A present | Holds out a small knight. The victim, on their last legs, takes it. | Normal light. | Gift-box chime. | "For you!" |
 | 2 | 0.6 to 1.4 | Up | Victim rises, still holding the knight, starting to understand. | Night falls in a circle. Green beam. | Theremin slide, upwards. |  |
-| 3 | 1.4 to 2.3 | Up there | He is up there already, sitting on his other knight, waving. | Ship's belly close above. | Everything muffled, like in a lift. Lift bell. | "My gambit... my legacy." |
+| 3 | 1.4 to 2.3 | Up there | He is up there already, sitting on his other knight, waving. | Ship's belly close above. | Everything muffled, like in a lift. Lift bell. | "My gambit... my rules." / "My gambit... my legacy." |
 | 4 | 2.3 to 3.2 | Drop | Victim lands flat. He is already back on the ground, arms up. | Day snaps back. Tiles jump. | Slide whistle down, thud, party horn. |  |
 | 5 | 3.2 to 3.6 | Hand back | Takes his knight back and pats it. | Live map. | Fight sound returns over 0.2 s. |  |
+
+## Notes on the cut
+
+- **Hand back:** the figures are gone in that shot and the pose is played by the fighter himself. The player looks where they looked before the
+  scene. While the camera passes through his head on the way back, the head isn't there.
+- **Nobody in the lens:** whoever happens to stand within 7 studs of the camera is left out of the picture for that shot.
+- **Many victims:** in "Lifted" each of them gets a beam of their own, thinner the more there are.
+- **Parts [measured]:** the field and the ship are 984 parts on a computer and 523 on Low, where everything is laid out of fewer, longer pieces.

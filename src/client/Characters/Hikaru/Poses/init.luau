@@ -1,0 +1,18 @@
+--!nonstrict
+-- Hikaru's animations, by the name of the move or of the shared pose they replace. How they are written: Anim/Clip.
+
+local poses = {}
+for _, part in
+	{
+		require("@self/Stance"),
+		require("@self/Punches"),
+		require("@self/Skills"),
+		require("@self/Awake"),
+		require("@self/Acting"),
+	}
+do
+	for name, anim in part do
+		poses[name] = anim
+	end
+end
+return poses

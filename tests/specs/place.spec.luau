@@ -1,4 +1,6 @@
+local Clockwork = require("../../src/shared/Core/Clockwork")
 local Place = require("../../src/shared/Config/Place")
+local Regions = require("../../src/shared/Core/Regions")
 
 local STREET = 14
 
@@ -45,6 +47,66 @@ return function(T)
 				)
 				T.truthy(math.max(math.abs(spawn[1]), math.abs(spawn[2])) < Place.Table.HalfSize - 8, `spawn {i}`)
 			end
+		end)
+	end)
+
+	T.describe("The clockwork", function()
+		local express, pendulum, weights = Place.Express, Place.Pendulum, Place.TowerWeights
+		T.it("sends the Express from rim to rim, every second one the other way", function()
+			local directions = {}
+			for number = 100, 101 do
+				local start = number * express.EverySeconds
+				local first = Clockwork.express(start + 0.01)
+				local last = Clockwork.express(start + Clockwork.expressSeconds() - 0.01)
+				T.truthy(first.Running and last.Running)
+				T.truthy(math.abs(first.Z) > express.ToZ and math.abs(last.Z) > express.ToZ, "seen to appear or vanish")
+				T.near(math.abs(last.Z - first.Z), Clockwork.expressSeconds() * express.Speed, 5)
+				T.eq(first.Direction, math.sign(last.Z - first.Z))
+				table.insert(directions, first.Direction)
+			end
+			T.eq(directions[1], -directions[2])
+		end)
+		T.it("warns before it comes, never while nothing comes", function()
+			local start = 40 * express.EverySeconds
+			T.truthy(Clockwork.express(start - express.WarnSeconds + 0.1).Warning)
+			T.falsy(Clockwork.express(start - express.WarnSeconds - 0.1).Warning)
+			T.falsy(Clockwork.express(start - 1).Running)
+			T.near(Clockwork.express(start - 7).Until, 7, 1e-6)
+		end)
+		T.it("lets the pendulum swing through the arch and not through its walls", function()
+			local widest, lowest = 0, math.huge
+			for i = 0, 400 do
+				local x, y = Clockwork.bob(1000 + i / 400 * pendulum.EverySeconds)
+				widest, lowest = math.max(widest, math.abs(x)), math.min(lowest, y)
+			end
+			T.near(widest, 5, 0.6)
+			T.truthy(lowest > 3 and lowest < 6, `{lowest} over the street: a body is 5 high`)
+		end)
+		T.it("moves a weight up, lets it stay, and has both back before the next Express", function()
+			local start = 9 * express.EverySeconds
+			T.near(Clockwork.weight(start), 0, 0.01)
+			T.near(Clockwork.weight(start + weights.UpSeconds + 1), 1, 0.01)
+			T.near(Clockwork.weight(start + express.EverySeconds - 1), 0, 0.01)
+			local before = Clockwork.weight(start)
+			for i = 1, 60 * weights.UpSeconds do
+				local now = Clockwork.weight(start + i / 60)
+				local speed = math.abs(now - before) * (weights.High - weights.Low) * 60
+				T.truthy(speed < 20, `the weight moves at {speed} studs per second`)
+				before = now
+			end
+		end)
+	end)
+
+	T.describe("Regions", function()
+		T.it("know every district and the streets between them", function()
+			for key, district in Place.Districts do
+				T.eq(Regions.at(district.At[1], district.At[2]), key)
+			end
+			for _, spawn in Place.Spawns do
+				T.eq(Regions.at(spawn[1], spawn[2]), "Outside")
+			end
+			T.eq(Regions.at(58, 0), "Outside")
+			T.eq(Regions.at(58, 0, 4), "Board")
 		end)
 	end)
 end

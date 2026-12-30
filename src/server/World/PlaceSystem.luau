@@ -1,37 +1,48 @@
 --!strict
--- PlaceSystem: builds the map when the server starts. Owner: MAP. For now: a floor and the big board, nothing else.
+--[[
+	PlaceSystem: builds the town on the table when the server starts. Owner: MAP. The plan is Config.Place, the design docs/v3/MAP.md.
+	Each district is a file in Districts/, named like its key in Config.Place.Districts, that returns a function(folder, at).
+]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 
-local function floor(name: string, size: Vector3, top: CFrame, color: { number }, parent: Instance)
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Anchored = true
-	part.Size = size
-	part.CFrame = top * CFrame.new(0, -size.Y / 2, 0)
-	part.Color = Color3.fromRGB(color[1], color[2], color[3])
-	part.Material = Enum.Material.WoodPlanks
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.Parent = parent
+-- In view from everywhere, so they never stream out.
+local ALWAYS_THERE = { Board = true, ClockTower = true, Tracks = true }
+local EMPTY = { Ground = true, Rim = true, Board = true }
+-- Not districts, but built the same way, around the middle of the table.
+local EVERYWHERE = { "Ground", "Rim", "Tracks", "Fill", "Drawer" }
+
+local function build(place: Instance, name: string, at: CFrame)
+	if Config.Place.Empty and not EMPTY[name] then
+		return
+	end
+	local module = script.Parent.Districts:FindFirstChild(name)
+	if not module then
+		return
+	end
+	local model = Instance.new("Model")
+	model.Name = name
+	if ALWAYS_THERE[name] then
+		model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	end
+	local ok, problem = pcall((require :: any)(module), model, at)
+	if not ok then
+		warn(`[Place] {name}: {problem}`) -- a town without a café is better than no town
+	end
+	model.Parent = place
 end
 
 return {
+	-- At once and not over several frames: nobody is here yet, and whoever comes must have a floor.
 	init = function()
-		local place, colors = Config.Place, Config.Art.Colors
-		local folder = Instance.new("Folder")
-		folder.Name = "Place"
-
-		local width = place.Table.HalfSize * 2
-		floor("Table", Vector3.new(width, 4, width), CFrame.new(0, -0.1, 0), colors.Felt, folder)
-		local size = place.Board.SquareSize
-		for row = 1, place.Board.Squares do
-			for column = 1, place.Board.Squares do
-				local x = (column - place.Board.Squares / 2 - 0.5) * size
-				local z = (row - place.Board.Squares / 2 - 0.5) * size
-				local color = if (row + column) % 2 == 0 then colors.Ivory else colors.Walnut
-				floor("Square", Vector3.new(size, 1, size), CFrame.new(x, 0, z), color, folder)
-			end
+		local place = Instance.new("Folder")
+		place.Name = "Place"
+		for _, name in EVERYWHERE do
+			build(place, name, CFrame.identity)
 		end
-		folder.Parent = workspace
+		for key, district in Config.Place.Districts do
+			build(place, key, CFrame.new(district.At[1], 0, district.At[2]))
+		end
+		place.Parent = workspace
 	end,
 }

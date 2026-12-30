@@ -32,6 +32,8 @@ people are against him the better his evening gets. Funny because he means it.
 - **Dashes:** forward a slide on his knees; sideways a full turn; back a moonwalk. A trail of square gold confetti.
 - **M1:** 1 finger flick, 2 back of the hand, 3 a spin with the elbow, 4 a bow into a head butt. Uppercut: tosses an invisible hat. Downslam: a stage dive.
 - **Block:** a folding board, held like a menu. Parry: snaps it shut, a flashbulb goes off.
+- **What he adds by himself** (`Habits.luau`): the bored idle with its bow, the gold confetti of the dashes, the card over his head and in
+  the lanyard. They are seen by everybody and need no message from the server.
 
 ## Numbers
 
@@ -50,7 +52,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 1 | **Rapid Fire** `RapidPawns` | 12 / 25 / 10 | 5 × 3.4 | stun 34, pushed 2 | block, guard 60, no parry | 9 s | - |
 | awake 2 | **Curtain Call** `CurtainCall` | 20 / 30 / 12 | 5 + 11 | down 54, 12 away, 9 up | block, guard 70, no parry | 13 s | - |
 | awake 3 | **Louder** `Louder` | 20 / 4 / 14 | 18 | down 60, 20 away, 9 up | can't block | 14 s | finisher |
-| awake 4 | **Rollercoaster** `Rollercoaster` | 24 / 32 / 14 | 17 | down 56, 20 away, 10 up | block, guard 60, no parry | 15 s | armour 20 to 56 (9 hits); finisher |
+| awake 4 | **Rollercoaster** `Rollercoaster` | 24 / 32 / 14 | 17 | down 56, 20 away, 10 up | block, guard 60, no parry | 15 s | armour 20 to 56 (9 hits); moves 5; moves 0.5; moves 38; finisher |
 | awake R | **Swagger** `Swagger` | 4 / 40 / 4 | - | - | - | 7 s | - |
 | follow-up | **Mic Drop** `MicDrop` | 12 / 6 / 20 | 9 | down 46, 6 away, 5 up | block, guard 35 | - | - |
 | follow-up | **Next Question** `NextQuestion` | 6 / 4 / 14 | 7 | down 44, 22 away, 4 up | can't block | - | i-frames 1 to 10 |
@@ -80,14 +82,23 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | **Rapid Fire** | A hand full of pawns | Five in a fan, four bounces each | Pinball-like pings, no two alike | |
 | **Curtain Call** | Pulls a rope that isn't there | Four boards make a box round them; the box bows and bursts upwards | Curtain swish, drum | Four boards lying open like petals |
 | **Louder** | The finger again, and two speakers rise from the floor | The tap; then everybody within 14 studs gets it too | Bass drop of one note, square rings | The speakers sink with a whine |
-| **Rollercoaster** | A bar comes down over his lap | The car from the show climbs 14 studs, stops, and runs 60 studs through whatever is there | Chain clicks, a breath of silence, wheels | He steps out as it falls apart |
+| **Rollercoaster** | A bar comes down over his lap | The car from the show climbs 14 studs, stops, and runs 50 studs through whatever is there. The blow reaches down to the street, so nobody is safe under the hill | Chain clicks, a breath of silence, wheels | He steps out as it falls apart |
 | **Swagger** (R) | Three steps with nowhere to be | | The next two skills wind up a quarter faster | Bulbs brighter |
+
+**Details that are easy to get wrong**
+
+- Boards that stand are solid for everybody, him too, and anybody can break them. Only his own kick goes through them.
+- The blow after the tap follows the victim: wherever they are after the 44 frames, that is where it lands. It is lost if he is knocked out
+  first. The silence is longer than the stun of the tap, so they can walk, and they know it is coming.
+- Swagger counts for two moves, whatever they are, and is gone after 7 s at the latest.
+- Two Wild Cards share nothing: boards, bounce bonus, cards and waiting blows all belong to the one who made them.
 
 ## Passive: Wild Card
 
 When he appears and after every K.O. he draws a card: Big Entrance (10 % faster), Louder (10 % harder), Encore (cooldowns 15 % faster),
 Thick Skin (12 more health), Comeback (1 health back per hit). All five come up once before any repeats, in an order the
-server shuffles: variety, not luck. The card is stuck in his lanyard, everyone can read it.
+server shuffles: variety, not luck. The card is stuck in his lanyard, everyone can read it: FAST, LOUD, AGAIN, TOUGH or BACK. After a
+K.O. of his own he draws as well, and the order goes on where it was.
 
 ## The show instead of an awakening
 
@@ -98,6 +109,12 @@ G with a full bar goes straight to the domain, All the Stars Aligned; the awaken
   block, parry, counter, or hit him out of the wind-up.
 - One won round pays the whole awakening, at once. Three lost and the fourth runs: it pays half even if he loses it. He always
   gets something; the enemies decide how much.
+- A tap is no hit yet. The blow after it is. A blocked, parried, countered or interrupted show move is a stop; one that simply misses is
+  neither, the clock already punishes it.
+- His four cooldowns start fresh with every round, so each round can be won.
+- If nobody inside is still standing he has won. If they all left, or he is knocked out in his own show, nothing is paid. The same goes for a
+  tent that is broken from outside.
+- Nobody outside can hit him while the show runs, but everybody can follow it: the lamps on the tent are the real ones.
 - Nobody inside after the wind-up: "No audience." The lamps go off, 75 % of the bar comes back.
 - In Still Leading he heals 9 a second; 120 damage taken in total ends it early, whoever deals it. Its bar is shown to
   everyone: a row of twelve bulbs going out.
@@ -105,7 +122,9 @@ G with a full bar goes straight to the domain, All the Stars Aligned; the awaken
 ## Win, emotes, first words
 
 - **Win pose:** a bow that is longer than the applause; one eye opens to check whether it is still going.
-- **Emotes:** Is This On, Long Bow, Autograph (another player can take it with E), Collar Flick.
+- **Emotes:** Is This On (tap, tap, and then he says nothing), Long Bow (the spotlight goes out before he is done), Autograph (signs the air;
+  it flies to whoever is nearest within 14 studs and stays in their hand for 5 s), Collar Flick.
+- **Portrait:** palm up beside his head as if presenting himself, the other hand at the lapel.
 
 ## Playing him, playing against him
 

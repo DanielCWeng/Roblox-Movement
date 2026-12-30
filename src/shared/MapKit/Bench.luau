@@ -1,0 +1,230 @@
+--!strict
+--[[
+	Bench: where the map's parts are made. Owner: MAP. Every builder gets one and works in its own coordinates:
+	x right, y up, z towards the viewer, the origin in the middle of its floor. Sizes in studs, turns in degrees.
+
+		local bench = Bench.new(folder, CFrame.new(0, 0, -96))
+		bench:stand(6, 18, 26, 10, 0, 0, "Walnut")        -- a block, 6 wide, standing at (10, 0, 0)
+		bench:disc(4, 1, CFrame.new(0, 3, 0), "Brass", { Drawn = true })
+
+	Whatever is "Drawn" is only looked at: nobody bumps into it, no shot stops at it. Everything else is solid.
+]]
+
+local CollectionService = game:GetService("CollectionService")
+
+local Paint = require("./Paint")
+
+export type Options = {
+	Drawn: boolean?, -- no collision, no queries
+	Hidden: boolean?, -- solid, but nobody sees it
+	Material: Enum.Material?,
+	Transparency: number?,
+	Reflectance: number?,
+	Shadow: boolean?, -- default: solid things from 2 studs up
+	Vary: boolean?, -- a little lighter or darker than its neighbours
+	Name: string?,
+}
+
+export type Break = {
+	Id: string,
+	Strength: number, -- 1: skills and thrown bodies, 2: awakened skills and domains
+	Flimsy: boolean?, -- a dash goes through it, and an M1 breaks it
+	Look: string?, -- "Wood", "Paper", "Glass", "Felt", "Stone", "Dominoes": pieces and sound on the client
+	Alone: boolean?, -- breaks only for whoever calls Breaks.smash with its name
+}
+
+export type Bench = {
+	Folder: Instance,
+	Origin: CFrame,
+	Random: Random,
+	at: (Bench, x: number, y: number, z: number, turn: number?) -> Bench,
+	on: (Bench, CFrame) -> Bench,
+	model: (Bench, name: string) -> Bench,
+	breakable: (Bench, Break) -> Bench,
+	block: (Bench, size: Vector3, at: CFrame, paint: string, options: Options?) -> Part,
+	stand: (
+		Bench,
+		width: number,
+		height: number,
+		depth: number,
+		x: number,
+		y: number,
+		z: number,
+		paint: string,
+		options: Options?
+	) -> Part,
+	slab: (
+		Bench,
+		width: number,
+		depth: number,
+		x: number,
+		z: number,
+		top: number,
+		paint: string,
+		options: Options?
+	) -> Part,
+	disc: (Bench, width: number, height: number, at: CFrame, paint: string, options: Options?) -> Part,
+	rod: (Bench, width: number, from: Vector3, to: Vector3, paint: string, options: Options?) -> Part,
+	ball: (Bench, width: number, at: CFrame, paint: string, options: Options?) -> Part,
+	wedge: (Bench, size: Vector3, at: CFrame, paint: string, options: Options?) -> WedgePart,
+	corner: (Bench, size: Vector3, at: CFrame, paint: string, options: Options?) -> CornerWedgePart,
+	world: (Bench, CFrame) -> CFrame,
+}
+
+local SHADOW_FROM = 2 -- studs
+local SLAB_THICK = 0.6
+
+local Bench = {}
+Bench.__index = Bench
+
+local function make(folder: Instance, origin: CFrame, random: Random): Bench
+	return (setmetatable({ Folder = folder, Origin = origin, Random = random }, Bench) :: any) :: Bench
+end
+
+function Bench.new(folder: Instance, origin: CFrame, seed: number): Bench
+	return make(folder, origin, Random.new(seed))
+end
+
+-- The same bench moved to another place, turned to the left by so many degrees.
+function Bench.at(self: any, x: number, y: number, z: number, turn: number?): Bench
+	return make(self.Folder, self.Origin * CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(turn or 0), 0), self.Random)
+end
+
+function Bench.on(self: any, at: CFrame): Bench
+	return make(self.Folder, self.Origin * at, self.Random)
+end
+
+-- What is made on it goes into a model of its own.
+function Bench.model(self: any, name: string): Bench
+	local model = Instance.new("Model")
+	model.Name = name
+	model.WorldPivot = self.Origin
+	model.Parent = self.Folder
+	return make(model, self.Origin, self.Random)
+end
+
+function Bench.breakable(self: any, plan: Break): Bench
+	local bench = self:model(plan.Id)
+	local model = bench.Folder
+	model:SetAttribute("Strength", plan.Strength)
+	model:SetAttribute("Look", plan.Look or "Wood")
+	model:SetAttribute("Flimsy", plan.Flimsy == true)
+	model:SetAttribute("Alone", plan.Alone == true)
+	CollectionService:AddTag(model, "Breakable")
+	return bench
+end
+
+function Bench.world(self: any, at: CFrame): CFrame
+	return self.Origin * at
+end
+
+local function finish(self: any, part: any, size: Vector3, at: CFrame, paint: string, options: Options?)
+	local o: Options = options or {}
+	local material = o.Material or Paint.material(paint)
+	local color = Paint.color(paint)
+	part.Name = o.Name or paint
+	part.Anchored = true
+	part.Size = size
+	part.CFrame = self.Origin * at
+	part.Color = if o.Vary then Paint.vary(color, self.Random:NextNumber(-1, 1)) else color
+	part.Material = material
+	part.Reflectance = o.Reflectance or Paint.shine(paint, material)
+	part.Transparency = if o.Hidden then 1 else o.Transparency or 0
+	part.CanCollide = not o.Drawn
+	part.CanQuery = not o.Drawn
+	part.CanTouch = false
+	part.CastShadow = if o.Hidden
+		then false
+		elseif o.Shadow ~= nil then o.Shadow
+		else math.max(size.X, size.Y, size.Z) >= SHADOW_FROM and size.Y >= 0.5
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.Parent = self.Folder
+	return part
+end
+
+local function part(shape: Enum.PartType): Part
+	local made = Instance.new("Part")
+	made.Shape = shape
+	return made
+end
+
+-- at: the middle.
+function Bench.block(self: any, size: Vector3, at: CFrame, paint: string, options: Options?): Part
+	return finish(self, part(Enum.PartType.Block), size, at, paint, options)
+end
+
+-- x, y, z: the middle of its underside.
+function Bench.stand(
+	self: any,
+	width: number,
+	height: number,
+	depth: number,
+	x: number,
+	y: number,
+	z: number,
+	paint: string,
+	options: Options?
+): Part
+	return self:block(Vector3.new(width, height, depth), CFrame.new(x, y + height / 2, z), paint, options)
+end
+
+-- A piece of floor; top is where the feet are.
+function Bench.slab(
+	self: any,
+	width: number,
+	depth: number,
+	x: number,
+	z: number,
+	top: number,
+	paint: string,
+	options: Options?
+): Part
+	return self:block(
+		Vector3.new(width, SLAB_THICK, depth),
+		CFrame.new(x, top - SLAB_THICK / 2, z),
+		paint,
+		options or { Shadow = false }
+	)
+end
+
+-- An upright cylinder; at is its middle. Roblox lays cylinders along x.
+function Bench.disc(self: any, width: number, height: number, at: CFrame, paint: string, options: Options?): Part
+	return finish(
+		self,
+		part(Enum.PartType.Cylinder),
+		Vector3.new(height, width, width),
+		at * CFrame.Angles(0, 0, math.pi / 2),
+		paint,
+		options
+	)
+end
+
+-- A round stick from one point to another.
+function Bench.rod(self: any, width: number, from: Vector3, to: Vector3, paint: string, options: Options?): Part
+	local way = to - from
+	local up = if math.abs(way.Unit.Y) > 0.99 then Vector3.xAxis else Vector3.yAxis
+	return finish(
+		self,
+		part(Enum.PartType.Cylinder),
+		Vector3.new(way.Magnitude, width, width),
+		CFrame.lookAlong((from + to) / 2, way.Unit, up) * CFrame.Angles(0, math.pi / 2, 0),
+		paint,
+		options
+	)
+end
+
+function Bench.ball(self: any, width: number, at: CFrame, paint: string, options: Options?): Part
+	return finish(self, part(Enum.PartType.Ball), Vector3.one * width, at, paint, options)
+end
+
+-- Its high edge is at the back (+z), the slope looks to the front.
+function Bench.wedge(self: any, size: Vector3, at: CFrame, paint: string, options: Options?): WedgePart
+	return finish(self, Instance.new("WedgePart"), size, at, paint, options)
+end
+
+function Bench.corner(self: any, size: Vector3, at: CFrame, paint: string, options: Options?): CornerWedgePart
+	return finish(self, Instance.new("CornerWedgePart"), size, at, paint, options)
+end
+
+return Bench

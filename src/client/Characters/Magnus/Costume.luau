@@ -1,0 +1,224 @@
+--!strict
+-- Bored King's clothes: a dark blazer over an open shirt, jeans that are clearly jeans, a watch he looks at too often, and a
+-- captured black king that never leaves his right hand. docs/v3/characters/magnus.md
+
+local Build = require("../../Model/Build")
+local ClientTypes = require("../../ClientTypes")
+local Face = require("../../Model/Face")
+local Pieces = require("../../Model/Pieces")
+
+local HAIR = Color3.fromRGB(140, 101, 66)
+local HAIR_LIGHT = Color3.fromRGB(166, 123, 82)
+local BROW = Color3.fromRGB(96, 66, 42)
+local DENIM = Color3.fromRGB(66, 98, 146)
+local DENIM_WORN = Color3.fromRGB(86, 118, 164)
+local DENIM_CUFF = Color3.fromRGB(158, 180, 206)
+local STITCH = Color3.fromRGB(208, 160, 92)
+local LEATHER = Color3.fromRGB(112, 70, 46)
+local SOLE = Color3.fromRGB(62, 40, 32)
+local FABRIC = Enum.Material.Fabric
+
+local at, turn = CFrame.new, Build.turn
+
+local Costume = {}
+
+Costume.Skin = { 236, 198, 170 }
+Costume.Piece = "King"
+
+-- He is bigger than the body everything here is measured on. His own size; 1 in a menu.
+local function sizeOf(model: Model): number
+	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart?
+	return if root then root.Size.Y / 2 else 1
+end
+
+local function grown(where: CFrame, size: number): CFrame
+	return CFrame.new(where.Position * size) * where.Rotation
+end
+
+-- The two halves of the blazer, open and buttoned, by side.
+local function front(side: number, buttoned: boolean): CFrame
+	return if buttoned then at(0.52 * side, -0.04, -0.555) else at(0.75 * side, -0.04, -0.53) * turn(0, -7 * side, 0)
+end
+
+function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
+	local limbs = model :: any
+	local pieces: { [string]: Instance } = {}
+	local grows = sizeOf(model)
+
+	local function add(
+		limb: string,
+		shape: Build.Shape,
+		size: Vector3,
+		where: CFrame,
+		color: Color3,
+		name: string?,
+		material: Enum.Material?
+	): BasePart
+		local to = limbs[limb] :: BasePart
+		local part = Build.part(
+			shape,
+			size * grows,
+			to.CFrame * grown(where, grows),
+			color,
+			{ Material = material, Name = name }
+		)
+		part.Parent = model
+		Build.weld(to, part)
+		if name then
+			pieces[name] = part
+		end
+		return part
+	end
+	local function disc(limb: string, width: number, height: number, where: CFrame, color: Color3)
+		return add(limb, "Cylinder", Vector3.new(height, width, width), where * turn(0, 0, 90), color)
+	end
+	local function paint(color: Color3, ...: string)
+		for _, limb in { ... } do
+			limbs[limb].Color = color
+		end
+	end
+
+	local blazer, shirt, gold = colors.Ink, colors.Main, colors.Accent
+	local lapel = Build.lighter(blazer, 0.13)
+	local skin = Build.rgb(Costume.Skin)
+	paint(blazer, "UpperTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm")
+	paint(DENIM, "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg")
+	paint(LEATHER, "LeftFoot", "RightFoot")
+
+	-- Shirt: two buttons open.
+	add("UpperTorso", "Block", Vector3.new(0.96, 1.56, 0.06), at(0, 0, -0.5), shirt)
+	add("UpperTorso", "Block", Vector3.new(0.34, 0.34, 0.05), at(0, 0.66, -0.515) * turn(0, 0, 45), skin)
+	add("UpperTorso", "Block", Vector3.new(0.05, 1.0, 0.03), at(0, -0.25, -0.54), Build.darker(shirt, 0.22))
+	for side = -1, 1, 2 do
+		add(
+			"UpperTorso",
+			"Block",
+			Vector3.new(0.2, 0.42, 0.1),
+			at(0.24 * side, 0.72, -0.54) * turn(0, 0, -34 * side),
+			Build.lighter(shirt, 0.6)
+		)
+	end
+	-- Blazer: the fronts, a long lapel on each, the back a hand longer than the front.
+	for side = -1, 1, 2 do
+		local letter = if side < 0 then "L" else "R"
+		add("UpperTorso", "Block", Vector3.new(0.68, 1.74, 0.14), front(side, false), blazer, "Front" .. letter, FABRIC)
+		add(
+			"UpperTorso",
+			"Block",
+			Vector3.new(0.24, 1.16, 0.07),
+			at(0.47 * side, 0.32, -0.62) * turn(0, 0, -13 * side),
+			lapel,
+			"Lapel" .. letter
+		)
+		add("LowerTorso", "Block", Vector3.new(0.5, 0.42, 0.13), at(0.79 * side, 0.02, -0.53), blazer, nil, FABRIC)
+		add("LowerTorso", "Block", Vector3.new(0.13, 0.5, 1.12), at(1.04 * side, -0.02, 0), blazer, nil, FABRIC)
+	end
+	add("UpperTorso", "Block", Vector3.new(2.1, 1.66, 0.12), at(0, 0, 0.5), blazer, nil, FABRIC)
+	add("LowerTorso", "Block", Vector3.new(2.14, 0.62, 0.13), at(0, -0.06, 0.52), blazer, nil, FABRIC)
+	add("UpperTorso", "Block", Vector3.new(1.26, 0.2, 0.34), at(0, 0.84, 0.36), lapel)
+	add("UpperTorso", "Block", Vector3.new(0.3, 0.14, 0.05), at(-0.76, 0.34, -0.635) * turn(0, 0, 5), shirt) -- pocket square
+	for row = 0, 1 do
+		disc("UpperTorso", 0.13, 0.05, at(0.44, -0.3 - 0.32 * row, -0.62) * turn(90, 0, 0), gold).Name = "Button"
+	end
+
+	-- Jeans: belt, pockets with their seams, turned-up legs, worn knees.
+	add("LowerTorso", "Block", Vector3.new(2.05, 0.13, 1.06), at(0, 0.14, 0), LEATHER)
+	add("LowerTorso", "Block", Vector3.new(0.24, 0.2, 0.06), at(0, 0.14, -0.55), gold, nil, Enum.Material.Metal)
+	for _, sideName in { "Left", "Right" } do
+		local side = if sideName == "Left" then -1 else 1
+		add(`{sideName}UpperArm`, "Block", Vector3.new(1.08, 0.34, 1.1), at(0.02 * side, 0.42, 0), blazer, nil, FABRIC)
+		add(`{sideName}LowerArm`, "Block", Vector3.new(1.05, 0.13, 1.05), at(0, -0.4, 0), shirt)
+		add(
+			`{sideName}UpperLeg`,
+			"Block",
+			Vector3.new(0.52, 0.05, 0.05),
+			at(0.2 * side, 0.36, -0.51) * turn(0, 0, 32 * side),
+			STITCH
+		)
+		add(`{sideName}UpperLeg`, "Block", Vector3.new(0.05, 1.16, 0.06), at(0.51 * side, 0, 0), STITCH)
+		add(`{sideName}LowerLeg`, "Block", Vector3.new(0.62, 0.42, 0.05), at(0, 0.4, -0.5), DENIM_WORN, nil, FABRIC)
+		add(`{sideName}LowerLeg`, "Block", Vector3.new(0.05, 1.1, 0.06), at(0.51 * side, 0, 0), STITCH)
+		add(`{sideName}LowerLeg`, "Block", Vector3.new(1.12, 0.26, 1.12), at(0, -0.46, 0), DENIM_CUFF, nil, FABRIC)
+		add(`{sideName}Foot`, "Block", Vector3.new(0.94, 0.28, 1.3), at(0, 0.02, -0.14), LEATHER)
+		add(`{sideName}Foot`, "Block", Vector3.new(0.97, 0.1, 1.36), at(0, -0.12, -0.14), SOLE)
+	end
+	add("LeftLowerArm", "Block", Vector3.new(1.09, 0.16, 1.09), at(0, -0.27, 0), LEATHER)
+	add("LeftLowerArm", "Block", Vector3.new(0.09, 0.3, 0.34), at(-0.55, -0.27, 0), gold, "Watch", Enum.Material.Metal)
+
+	-- Hair, combed over from his right to his left, longer at the front than he would admit.
+	disc("Head", 1.28, 0.3, at(0, 0.5, 0.03), HAIR)
+	disc("Head", 1.16, 0.14, at(0, 0.7, 0.04), HAIR)
+	add("Head", "Block", Vector3.new(1.16, 0.8, 0.36), at(0, 0.22, 0.47), HAIR)
+	add("Head", "Block", Vector3.new(1.08, 0.24, 0.42), at(-0.04, 0.67, -0.4) * turn(12, 0, -9), HAIR_LIGHT)
+	add("Head", "Block", Vector3.new(0.84, 0.2, 0.62), at(0.06, 0.82, -0.18) * turn(8, 0, -11), HAIR)
+	add("Head", "Block", Vector3.new(0.3, 0.36, 0.24), at(-0.52, 0.46, -0.36) * turn(0, 38, -14), HAIR_LIGHT)
+	for side = -1, 1, 2 do
+		add("Head", "Block", Vector3.new(0.12, 0.34, 0.28), at(0.57 * side, 0.2, 0.06), HAIR)
+		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, 0, 0.14), skin)
+	end
+	-- An expression is painted on a head of the usual size. This holds it as far out as his head is.
+	local front = Build.part("Block", Vector3.one * 0.1, limbs.Head.CFrame * at(0, 0, -0.6 * (grows - 1)), skin, {
+		Name = "FaceFront",
+		Transparency = 1,
+	})
+	front.Parent = limbs.Head
+	Build.weld(limbs.Head, front)
+	for name, part in
+		Face.build(model, { Brow = BROW, BrowWidth = 1.05, BrowHeight = 1.05, Lid = skin, LidShare = 0.46 })
+	do
+		pieces[name] = part
+		local weld = part:FindFirstChildOfClass("Weld")
+		if weld then
+			weld.Part0 = front
+		end
+	end
+
+	-- The king he took from somebody once.
+	local king = Pieces.piece("King", 1.25 * grows, { Color = Color3.fromRGB(34, 31, 38), Trim = gold })
+	Build.attach(king, limbs.RightHand, grown(at(0, -0.1, -0.35), grows) * turn(-90, 0, 0))
+	king.Name, pieces.King = "King", king
+	return pieces
+end
+
+-- Half-closed eyes are not an expression, they are how he looks at everybody. Awake, they are open.
+local function eyes(body: ClientTypes.Body, awake: boolean)
+	local head = body.Model:FindFirstChild("Head") :: BasePart?
+	if head then
+		local face = head:GetAttribute("Face")
+		head:SetAttribute("LidShare", if awake then 0.24 else 0.46)
+		head:SetAttribute("Face", nil)
+		Face.show(body.Model, if type(face) == "string" then face else "Calm")
+	end
+end
+
+-- He buttons the blazer and opens his eyes. That is all.
+local function change(body: ClientTypes.Body, awake: boolean)
+	local size = sizeOf(body.Model)
+	for _, side in { -1, 1 } do
+		local letter = if side < 0 then "L" else "R"
+		local half, lapel = body.Costume["Front" .. letter] :: any, body.Costume["Lapel" .. letter] :: any
+		if half and lapel then
+			Build.move(half, grown(front(side, awake), size))
+			Build.move(
+				lapel,
+				grown(
+					if awake
+						then at(0.33 * side, 0.36, -0.65) * turn(0, 0, -19 * side)
+						else at(0.47 * side, 0.32, -0.62) * turn(0, 0, -13 * side),
+					size
+				)
+			)
+		end
+	end
+	eyes(body, awake)
+end
+
+function Costume.Awaken(body: ClientTypes.Body)
+	change(body, true)
+end
+
+function Costume.Calm(body: ClientTypes.Body)
+	change(body, false)
+end
+
+return Costume

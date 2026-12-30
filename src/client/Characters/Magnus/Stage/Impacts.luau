@@ -187,7 +187,7 @@ function Impacts.eyes(of: number): Picture
 		Ink = IVORY,
 		Edge = LACQUER,
 		Eyes = LACQUER,
-		Close = { Of = of, Part = "Head", Studs = 2.4, Fov = 40, Side = -5 },
+		Close = { Of = of, Part = "Head", Studs = 2.4, Fov = 40, Side = -5, Around = 0.9 },
 		Point = { Of = of, Part = "Head" },
 		Draw = Marks.all({
 			Marks.slit(LACQUER, 0.34),

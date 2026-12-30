@@ -298,7 +298,7 @@ return {
 			{
 				Name = "The last move",
 				Seconds = 1.05,
-				From = { Pos = { -9.5, 1.6, -3 }, Look = { 0, 3.8, -2.6 }, Fov = 40, Roll = 4 },
+				From = { Pos = { -9.5, 1.6, -3.4 }, Look = { 0, 3.8, -3.2 }, Fov = 42, Roll = 4 },
 				Keys = {
 					{
 						At = 0.36,

@@ -5,6 +5,7 @@ local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
 local Camera = require("../../../View/Camera")
 local ClientTypes = require("../../../ClientTypes")
+local Doubles = require("../../../Scenes/Doubles")
 local Fx = require("../../../Fx/Fx")
 local Giant = require("../Giant")
 local Glow = require("../Glow")
@@ -227,7 +228,10 @@ local function bigKing(cue: Cue)
 		end
 		stance.Squash = squash
 		bar.Place(feet.Position + Vector3.new(0, BAR_AT * height + (stance.Lift or 0), 0))
-		king:Fade(if blocksView(feet.Position) then SEE_THROUGH else 0)
+		-- A scene of his friend's is his friend's.
+		local isOff = Doubles.isCovered(cue.Body)
+		bar.Gui.Enabled = not isOff
+		king:Fade(if isOff then 1 elseif blocksView(feet.Position) then SEE_THROUGH else 0)
 		king:Tint(if age - hurt < 0.09 and hurt >= 0 then 0.7 else 0)
 		king:Pose(feet, stance)
 	end)

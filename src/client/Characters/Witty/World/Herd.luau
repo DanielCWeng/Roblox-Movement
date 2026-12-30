@@ -6,7 +6,6 @@
 
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
-local Paint = require("../Paint")
 local Pieces = require("../../../Model/Pieces")
 local Quality = require("../../../Fx/Quality")
 local RunService = game:GetService("RunService")

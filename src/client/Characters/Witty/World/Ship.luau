@@ -27,7 +27,8 @@ local MANY = 26
 local Ship = {}
 Ship.Up = UP
 
-function Ship.build(folder: Folder, center: CFrame, side: number?): Ship
+-- atOnce: for a set of a scene, which has to be whole in its first picture.
+function Ship.build(folder: Folder, center: CFrame, side: number?, atOnce: boolean?): Ship
 	local made = 0
 	local all: { { Part: BasePart, At: CFrame, Clear: number } } = {}
 	local function add(shape: Build.Shape, size: Vector3, at: CFrame, color: Color3, neon: boolean?): BasePart
@@ -40,7 +41,7 @@ function Ship.build(folder: Folder, center: CFrame, side: number?): Ship
 		part.Parent = folder
 		table.insert(all, { Part = part, At = place, Clear = 0 })
 		made += 1
-		if made >= MANY then
+		if made >= MANY and not atOnce then
 			made = 0
 			task.wait()
 		end

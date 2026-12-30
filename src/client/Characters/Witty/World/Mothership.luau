@@ -63,7 +63,9 @@ local function steer(place: Mothership, maid: ClientTypes.Maid)
 		end
 		local at = leg.From:Lerp(leg.To, math.clamp((time - leg.Starts) / leg.Seconds, 0, 1))
 		if beam and circle then
-			beam.Place(at, leg.Radius, 0.35) -- whoever is in it must be seen
+			-- Whoever is in it must be seen, and must see.
+			local eye = (workspace.CurrentCamera.CFrame.Position - at) * Vector3.new(1, 0, 1)
+			beam.Place(at, leg.Radius, if eye.Magnitude < leg.Radius + 1 then 0.86 else 0.35)
 			circle.Place(CFrame.new(at) * CFrame.Angles(0, time, 0), leg.Radius, 0.5, 0.05)
 		end
 		place.Ship.Over(at)

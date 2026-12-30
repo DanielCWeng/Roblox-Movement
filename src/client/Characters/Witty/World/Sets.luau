@@ -74,6 +74,35 @@ return {
 			Atmosphere = false,
 		},
 	},
+	-- Night round one man: for a thing that wants no background.
+	Night = {
+		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
+			local add = adder(folder, origin)
+			add("Cylinder", Vector3.new(1, 300, 300), CFrame.new(0, -0.5, 0) * LYING, Color3.fromRGB(28, 48, 62))
+			backdrop(add, {
+				{ -10, 14, Color3.fromRGB(38, 72, 88) },
+				{ 14, 34, Color3.fromRGB(28, 50, 78) },
+				{ 34, 66, Color3.fromRGB(20, 34, 62) },
+				{ 66, 150, Color3.fromRGB(13, 20, 42) },
+			}, 140)
+			local random = Random.new(3)
+			for _ = 1, 40 do
+				local turn = CFrame.Angles(0, random:NextNumber(0, 6.3), 0)
+				local at = turn * CFrame.new(0, random:NextNumber(20, 110), -138) * Build.turn(0, 0, 45)
+				local size = Vector3.new(1, 1, 0.2) * random:NextNumber(0.4, 1)
+				add("Block", size, at, Color3.fromRGB(220, 255, 190), true)
+			end
+		end,
+		Lighting = {
+			Ambient = Color3.fromRGB(126, 142, 156),
+			OutdoorAmbient = Color3.fromRGB(126, 142, 156),
+			Brightness = 1.7,
+			ClockTime = 14,
+			EnvironmentDiffuseScale = 0.2,
+			EnvironmentSpecularScale = 0,
+			Atmosphere = false,
+		},
+	},
 	-- Over the clouds, close under the ship.
 	High = {
 		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
@@ -96,7 +125,7 @@ return {
 					if i % 3 == 0 then Color3.fromRGB(150, 186, 190) else Color3.fromRGB(106, 142, 160)
 				)
 			end
-			Ship.build(folder, origin * CFrame.new(0, 2, 0)).Light(8)
+			Ship.build(folder, origin * CFrame.new(0, 2, 0), nil, true).Light(8)
 		end,
 		Lighting = {
 			Ambient = Color3.fromRGB(120, 144, 156),

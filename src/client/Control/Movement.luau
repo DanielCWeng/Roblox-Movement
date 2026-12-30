@@ -13,6 +13,7 @@ local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Neighbours = require("./Neighbours")
 local Own = require("./Own")
 local Players = game:GetService("Players")
+local Release = require("./Release")
 local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local Settings = require("../Modes/Settings")
 local ShiftLock = require("./ShiftLock")
@@ -262,6 +263,7 @@ end
 function Movement.become(body: Body?)
 	gait, walking, carried = Gait.new(), Vector3.zero, false
 	jumping, airborne, jumpHeld, crouchUntil = false, false, false, 0
+	Release.become()
 	if body then
 		local humanoid = body.Humanoid
 		highest = body.Root.Position.Y
@@ -273,6 +275,8 @@ function Movement.become(body: Body?)
 				Enum.HumanoidStateType.FallingDown,
 				Enum.HumanoidStateType.Ragdoll,
 				Enum.HumanoidStateType.Seated,
+				-- Roblox takes thin edges and stacked boxes for ladders and hangs the body on them. We have no ladders.
+				Enum.HumanoidStateType.Climbing,
 			}
 		do
 			humanoid:SetStateEnabled(state, false)
@@ -292,11 +296,20 @@ function Movement.step(dt: number)
 		takeOff(body)
 	end
 	if gait.Sprinting and not airborne and not Own.Cast and not Motion.isMoving() and Settings.get("AutoVault") then
-		local path = Vault.find(body, wish, walking.Magnitude)
+		local path, way = Vault.find(body, wish, walking.Magnitude)
 		if path then
-			Motion.carry(path, wish)
+			Motion.carry(path, way, {
+				GiveUp = Feel.Vault.GiveUpStuds,
+				Ended = function(reason)
+					if reason == "Blocked" then
+						Vault.failed()
+					end
+				end,
+			})
 		end
 	end
+	local free = not (Own.Held or Own.isDown() or Own.Cast or Own.Dash or Motion.isCarried()) and Own.rate() == 1
+	Release.step(body, dt, airborne, free)
 end
 
 return Movement

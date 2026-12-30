@@ -21,6 +21,7 @@ export type Options = {
 	Room: ((direction: Vector3, stopShort: number?) -> number)?,
 	-- A throw: how far the stick has moved the landing place, flat, at most this many studs per second.
 	Drift: (() -> Vector3)?,
+	GiveUp: number?, -- so many studs behind the path, something is in the way: "Blocked"
 	Ended: ((reason: string) -> ())?, -- "Done", "Landed", "Blocked", "Stopped"
 }
 
@@ -78,6 +79,8 @@ function Mover.new(root: BasePart, humanoid: Humanoid): Mover
 			options = {} :: Options,
 			held = nil :: Vector3?, -- the speed to give back after a hitstop
 			fall = nil :: number?, -- own falling speed in slow motion
+			due = nil :: Vector3?, -- where the last step along the path should have brought the body
+			behind = Vector3.zero, -- how far walls have kept it from there since the path began
 			left = nil :: Vector3?, -- what the body keeps when the path is over
 		}, Mover) :: any
 	) :: Mover
@@ -122,6 +125,7 @@ function Mover.play(self: any, path: Paths.Path, direction: Vector3, options: Op
 	self.Direction = if flat.Magnitude > 0.01 then flat.Unit else Vector3.new(0, 0, -1)
 	self.Path, self.options = path, options or {}
 	self.Frame, self.left = 0, nil
+	self.due, self.behind = nil, Vector3.zero
 	local look = self.options.Steer and self.options.Steer()
 	self.bearing = if look and look.Magnitude > 0.01
 		then Turning.delta(Turning.of(look.X, look.Z), Turning.of(self.Direction.X, self.Direction.Z))
@@ -195,8 +199,22 @@ local function steer(self: any, path: Paths.Path, seconds: number)
 	end
 end
 
+-- Has something held the body up for so long that this path leads nowhere?
+local function blocked(self: any): boolean
+	if self.options.GiveUp and self.due then
+		self.behind += self.due - self.root.Position
+		return self.behind.Magnitude > self.options.GiveUp
+	end
+	return false
+end
+
 -- One step along the path. Returns nothing; may end it.
 local function follow(self: any, path: Paths.Path, dt: number, rate: number, walking: Vector3)
+	if blocked(self) then
+		self:stop("Blocked")
+		drive(self, Vector3.zero, true)
+		return
+	end
 	steer(self, path, dt * rate)
 	local from = self.Frame
 	local to = from + dt * rate * Config.Feel.FPS
@@ -262,6 +280,7 @@ local function follow(self: any, path: Paths.Path, dt: number, rate: number, wal
 		drive(self, velocity + Vector3.new(0, up / dt, 0), false)
 	end
 	self.Frame = to
+	self.due = self.root.Position + self.root.AssemblyLinearVelocity * dt
 	if over then
 		self.left = if reason == "Done" then direction * path.Exit * rate else Vector3.zero
 		if path.Mode == "Add" then

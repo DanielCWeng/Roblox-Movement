@@ -14,7 +14,7 @@ type Drawing = ClientTypes.Drawing
 
 local GREEN, BONE = Color3.fromRGB(122, 236, 112), Color3.fromRGB(248, 244, 232)
 local INK, MOSS, INDIGO = Color3.fromRGB(14, 18, 44), Color3.fromRGB(32, 92, 72), Color3.fromRGB(66, 68, 172)
-local BEHIND = Canvas.BEHIND
+local BEHIND, FRONT = Canvas.BEHIND, Canvas.FRONT
 
 local Impacts = {}
 
@@ -81,6 +81,15 @@ local function knight(
 	})
 end
 
+-- A knight's head in front of everything, with an eye.
+local EYE = { { X = -0.03, Y = 0.71, Wide = 0, High = 0, Radius = 0.032 } }
+local function headOn(tall: number, turn: number, off: { number }): Drawing
+	return Marks.all({
+		Shapes.draw(Shapes.Knight, tall, BONE, { Turn = turn, Edge = INK, EdgeWide = 0.07, Off = off, Layer = FRONT }),
+		Shapes.draw(EYE, tall, INK, { Turn = turn, Off = off, Layer = FRONT + 2 }),
+	})
+end
+
 -- The knight bites. by: who holds it.
 function Impacts.bite(by: number, part: string): { Picture }
 	local point = { Of = by, Part = part }
@@ -103,8 +112,9 @@ function Impacts.bite(by: number, part: string): { Picture }
 			EdgeWidth = 0.18,
 			Eyes = INK,
 			Point = point,
+			Zoom = 0.85,
 			Roll = -6,
-			Draw = knight(2.1, 12, BONE, MOSS, { 0.45, -1.1 }),
+			Draw = headOn(2.9, 10, { 0.55, -1.95 }),
 		},
 		{
 			Paper = GREEN,

@@ -426,18 +426,11 @@ return {
 			{
 				Name = "Not looking",
 				Seconds = 1.15,
-				From = { Pos = { 6.6, 4.4, -4.2 }, Look = { 0, 4.1, -2 }, Fov = 40, Roll = 4 },
+				From = { Pos = { 6.6, 5.2, -4.6 }, Look = { 0, 4.1, -2 }, Fov = 40, Roll = 4 },
 				Keys = {
-					{ At = 0.26, Pos = { 6.4, 4.4, -4.2 }, Look = { 0, 4.1, -2 }, Fov = 39, Roll = 4, Ease = "Linear" },
-					{ At = 0.36, Pos = { 5, 3.7, -4 }, Look = { 0, 4.2, -1.5 }, Fov = 44, Roll = -5, Ease = "In" },
-					{
-						At = 0.98,
-						Pos = { 3.8, 4, -3.6 },
-						Look = { -0.1, 4.5, -0.5 },
-						Fov = 40,
-						Roll = -6,
-						Ease = "Linear",
-					},
+					{ At = 0.26, Pos = { 6.4, 5.3, -4.6 }, Look = { 0, 4.1, -2 }, Fov = 39, Roll = 4, Ease = "Linear" },
+					{ At = 0.36, Pos = { 4.8, 6.2, -5 }, Look = { 0, 4.3, -1.4 }, Fov = 44, Roll = -5, Ease = "In" },
+					{ At = 0.98, Pos = { 3.4, 6.1, -5 }, Look = { -0.1, 4.5, -0.4 }, Fov = 38, Roll = -6, Ease = "Linear" },
 				},
 				Stand = { { At = { 0, 0, 0 } }, { At = { 0, 0, -4.7 }, Yaw = 180 } },
 				Out = "Cut",

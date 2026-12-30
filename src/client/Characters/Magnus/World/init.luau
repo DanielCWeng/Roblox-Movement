@@ -15,6 +15,7 @@ type Maid = ClientTypes.Maid
 type Endgame = { Board: Board.Board, Tower: Tower.Tower?, Maid: Maid, Center: CFrame }
 
 local BEHIND = 104 -- studs from the middle to the hill, behind him
+local ASIDE = math.rad(52) -- in a clash: how far round from there
 local FALL_SECONDS = 0.6
 
 local World = {}
@@ -103,10 +104,11 @@ World.Break = function(folder: Folder)
 	end
 end
 
--- His half of a clash: his squares end at a straight edge, and the hill stands behind them.
+-- His half of a clash: his squares end at a straight edge, and the hill stands at the end of them.
 World.Side = function(folder: Folder, center: CFrame, side: number, maid: Maid): (number) -> ()
 	local board = Board.build(folder, center, maid, side)
-	local turned = center * CFrame.Angles(0, if side < 0 then math.pi else 0, 0)
+	-- Beside the seam and not straight behind him: the scene of the clash looks along it, towards -x.
+	local turned = center * CFrame.Angles(0, if side < 0 then math.pi + ASIDE else -ASIDE, 0)
 	task.spawn(function()
 		Tower.build(folder, turned * CFrame.new(0, 0, BEHIND - 14), maid, 0.9, { Simple = true })
 	end)

@@ -27,6 +27,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 **In the arena**
 
 - Inside: a marble board to the horizon, the hill of taken pieces behind him. Outside: the bare board lies flat over the ground with the hill on it, and a king and a pawn stand for the two inside.
+- In a clash his half ends in the same hill. It stands beside the seam, where the camera of that scene looks.
 - The rule, 20 s: one skill is traded when it opens and one more every four seconds. 1.5 s before, it hangs over its
   owner's head on a gold thread, as the piece it is; then the thread is pulled and the piece flies to the hill. The floor shrinks
   from 60 to 35 studs. A finisher, a skill or a parry that lands on him wins the last one back: it falls down to them out of the dark. Without any skill left, hits cost 1.2 times as much.

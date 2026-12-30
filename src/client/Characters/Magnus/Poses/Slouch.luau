@@ -2,11 +2,11 @@
 --[[
 	Slouch: how he stands when nothing asks him not to. Most poses start and end here: weight on the right leg, right shoulder
 	low, left hand in the pocket, the king in the other one. Pockets: what the hands do when both are put away; the king
-	hangs down along the leg then, out of sight.
+	goes under the blazer then, out of sight.
 ]]
 
 local LEFT = { LeftHand = { -1.0, 2.56, -0.12, -1, 0, 0.55 }, LeftWrist = { -14, 0, 0 } }
-local RIGHT = { RightHand = { 1.0, 2.56, -0.12, 1, 0, 0.55 }, RightWrist = { -82, 0, 0 } }
+local RIGHT = { RightHand = { 1.0, 2.56, -0.12, 1, 0, 0.55 }, RightWrist = { 62, 60, 0 } }
 
 -- The same pockets on hips that have turned and moved: Root as in Anim/Posture.
 local function pocketed(root: { number }): { [string]: { number } }

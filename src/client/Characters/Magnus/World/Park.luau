@@ -155,7 +155,7 @@ function Park.build(folder: Folder, origin: CFrame, maid: ClientTypes.Maid): Par
 		table.insert(park.Sky, part(folder, "Block", wall[1], origin * wall[2], SKY, Enum.Material.Neon))
 	end
 	-- What was under it the whole time.
-	for x = -12, 1 do
+	for x = -12, 3 do
 		for z = -9, 7 do
 			local square = part(
 				folder,
@@ -218,8 +218,8 @@ function Park.bare(park: Park)
 		square.CFrame += Vector3.new(0, 1.2, 0)
 	end
 	table.clear(park.Board)
-	for i, wall in park.Sky do
-		wall.Color = if i == 1 then Color3.fromRGB(34, 33, 34) else Color3.fromRGB(20, 21, 26)
+	for _, wall in park.Sky do
+		wall.Color = Color3.fromRGB(26, 26, 29)
 	end
 end
 

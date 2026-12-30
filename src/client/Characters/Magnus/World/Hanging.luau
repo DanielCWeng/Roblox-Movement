@@ -94,6 +94,9 @@ end
 function Hanging.taken(body: Body, slot: number, to: Vector3)
 	local from = over(body)
 	drop(body)
+	if Doubles.isCovered(body) then
+		return -- the scene is showing it, much closer
+	end
 	local piece = Marble.piece(KINDS[slot] or "Pawn", TALL, colorOf(body))
 	Timeline.add(0.85, function(t)
 		-- Up with a jerk, a moment of nothing, and away.

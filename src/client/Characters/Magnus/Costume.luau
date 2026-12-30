@@ -25,6 +25,16 @@ local Costume = {}
 Costume.Skin = { 236, 198, 170 }
 Costume.Piece = "King"
 
+-- He is bigger than the body everything here is measured on. His own size; 1 in a menu.
+local function sizeOf(model: Model): number
+	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart?
+	return if root then root.Size.Y / 2 else 1
+end
+
+local function grown(where: CFrame, size: number): CFrame
+	return CFrame.new(where.Position * size) * where.Rotation
+end
+
 -- The two halves of the blazer, open and buttoned, by side.
 local function front(side: number, buttoned: boolean): CFrame
 	return if buttoned then at(0.52 * side, -0.04, -0.555) else at(0.75 * side, -0.04, -0.53) * turn(0, -7 * side, 0)
@@ -33,6 +43,7 @@ end
 function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
 	local limbs = model :: any
 	local pieces: { [string]: Instance } = {}
+	local grows = sizeOf(model)
 
 	local function add(
 		limb: string,
@@ -44,7 +55,13 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		material: Enum.Material?
 	): BasePart
 		local to = limbs[limb] :: BasePart
-		local part = Build.part(shape, size, to.CFrame * where, color, { Material = material, Name = name })
+		local part = Build.part(
+			shape,
+			size * grows,
+			to.CFrame * grown(where, grows),
+			color,
+			{ Material = material, Name = name }
+		)
 		part.Parent = model
 		Build.weld(to, part)
 		if name then
@@ -139,15 +156,26 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		add("Head", "Block", Vector3.new(0.12, 0.34, 0.28), at(0.57 * side, 0.2, 0.06), HAIR)
 		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, 0, 0.14), skin)
 	end
+	-- An expression is painted on a head of the usual size. This holds it as far out as his head is.
+	local front = Build.part("Block", Vector3.one * 0.1, limbs.Head.CFrame * at(0, 0, -0.6 * (grows - 1)), skin, {
+		Name = "FaceFront",
+		Transparency = 1,
+	})
+	front.Parent = limbs.Head
+	Build.weld(limbs.Head, front)
 	for name, part in
 		Face.build(model, { Brow = BROW, BrowWidth = 1.05, BrowHeight = 1.05, Lid = skin, LidShare = 0.46 })
 	do
 		pieces[name] = part
+		local weld = part:FindFirstChildOfClass("Weld")
+		if weld then
+			weld.Part0 = front
+		end
 	end
 
 	-- The king he took from somebody once.
-	local king = Pieces.piece("King", 1.25, { Color = Color3.fromRGB(34, 31, 38), Trim = gold })
-	Build.attach(king, limbs.RightHand, at(0, -0.1, -0.35) * turn(-90, 0, 0))
+	local king = Pieces.piece("King", 1.25 * grows, { Color = Color3.fromRGB(34, 31, 38), Trim = gold })
+	Build.attach(king, limbs.RightHand, grown(at(0, -0.1, -0.35), grows) * turn(-90, 0, 0))
 	king.Name, pieces.King = "King", king
 	return pieces
 end
@@ -165,16 +193,20 @@ end
 
 -- He buttons the blazer and opens his eyes. That is all.
 local function change(body: ClientTypes.Body, awake: boolean)
+	local size = sizeOf(body.Model)
 	for _, side in { -1, 1 } do
 		local letter = if side < 0 then "L" else "R"
 		local half, lapel = body.Costume["Front" .. letter] :: any, body.Costume["Lapel" .. letter] :: any
 		if half and lapel then
-			Build.move(half, front(side, awake))
+			Build.move(half, grown(front(side, awake), size))
 			Build.move(
 				lapel,
-				if awake
-					then at(0.33 * side, 0.36, -0.65) * turn(0, 0, -19 * side)
-					else at(0.47 * side, 0.32, -0.62) * turn(0, 0, -13 * side)
+				grown(
+					if awake
+						then at(0.33 * side, 0.36, -0.65) * turn(0, 0, -19 * side)
+						else at(0.47 * side, 0.32, -0.62) * turn(0, 0, -13 * side),
+					size
+				)
 			)
 		end
 	end

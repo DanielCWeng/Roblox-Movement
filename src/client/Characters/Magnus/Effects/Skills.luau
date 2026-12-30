@@ -4,6 +4,7 @@
 local Animator = require("../../../Anim/Animator")
 local Characters = require("../../../Characters")
 local ClientTypes = require("../../../ClientTypes")
+local Doubles = require("../../../Scenes/Doubles")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Ink = require("../../../Fx/Ink")
@@ -181,8 +182,8 @@ local PIECES = { "Knight", "Bishop", "Rook", "Queen" } -- by the button that is 
 -- The badge over them: which one it was, crossed out.
 local function traded(cue: Cue)
 	local victim = cue.Victim
-	if not victim then
-		return
+	if not victim or Doubles.isCovered(victim) then
+		return -- in The Endgame the scene shows it
 	end
 	Fx.badge(victim, "Takes")
 	local kind = PIECES[cue.Data.Slot] or "Pawn"

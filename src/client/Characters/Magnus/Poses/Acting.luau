@@ -65,7 +65,7 @@ local Fine = clip(60, {
 local CHIN = with(
 	with(
 		SEAT,
-		seated({ LeftHand = { -0.6, 2.6, -1.35, -1, -0.1, 0.5 }, RightHand = { 0.3, 3.95, -1.62, 1, -0.9, -0.2 } })
+		seated({ LeftHand = { -0.6, 2.6, -1.35, -1, -0.1, 0.5 }, RightHand = { 0.34, 3.6, -1.55, 0.8, -1, -0.2 } })
 	),
 	{
 		Root = { -8, -6, 0, 0.1, HIPS[2], 0.7 },
@@ -99,12 +99,12 @@ local Thinks = clip(150, {
 	{ 118, with(CHIN, { Look = { -15, -2, 6 } }), "Spline" },
 }, { Looped = true, Face = "Calm" })
 
--- From the board up to whoever is in front of the lens. "Take your time."
+-- From the board up to the lens, which is on his left. "Take your time."
 local LooksUp = clip(60, {
 	{ 0, CHIN },
 	{ 12, CHIN, "Linear" },
-	{ 19, with(CHIN, { Look = { -1, -14, 7 } }), "Out" },
-	{ 60, with(CHIN, { Look = { 0, -15, 8 }, Waist = { -14, -6, 5 } }), "Linear" },
+	{ 19, with(CHIN, { Look = { -1, 24, 5 } }), "Out" },
+	{ 60, with(CHIN, { Look = { 0, 26, 6 }, Waist = { -14, -6, 5 } }), "Linear" },
 }, { Faces = { { 0, "Shut" }, { 15, "Calm" }, { 30, "Smug" } } })
 
 -- A big man poured into a chair: cheek on the fist, legs anywhere, one hand hanging.

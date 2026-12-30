@@ -172,7 +172,7 @@ local function piece(box: Frame, shape: string, ink: string, ground: string)
 end
 
 local function picture(gui: Instance, poster: Poster)
-	local box = boxed(gui, UDim2.fromScale(0.5, 0.42), UDim2.fromScale(0.72, 0.46))
+	local box = boxed(gui, UDim2.fromScale(0.5, 0.455), UDim2.fromScale(0.66, 0.41))
 	local ink, ground = poster.Ink, poster.Ground
 	if poster.Shape == "Gap" then
 		-- Two platforms and nothing between them.

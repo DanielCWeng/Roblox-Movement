@@ -83,24 +83,22 @@ local function free(town: Bench, way: WaysDown.WayDown)
 	local turn = turnOf(first.Way)
 	local own = town:at(first.X, first.Y, first.Z, turn)
 	Stairs.well(own, STAIRS.Covered)
-	Stairs.trim(own, 0, STAIRS.Covered)
+	Stairs.trim(own, 2, STAIRS.Covered)
 	Stairs.dark(own, DARK_AT, -DARK_AT, PLAN.Ceiling)
 	local covered = STAIRS.Covered - STAIRS.Open
 	own:stand(STAIRS.Width, 0.4, covered, 0, PLAN.Ceiling, -STAIRS.Open - covered / 2, "Ink", { Shadow = true })
 	for _, flight in way.Flights do
 		local bench = town:at(flight.X, flight.Y, flight.Z, turn)
 		Stairs.steps(bench, flight.Steps)
-		if flight == first then
-			Stairs.balustrades(bench, STAIRS.Covered, flight.Run)
-		else
-			Stairs.balustrades(bench, 0, flight.Run)
-		end
+		-- The last ones end inside the posts at their foot.
+		local to = if flight == way.Flights[#way.Flights] then flight.Run - 1.4 else flight.Run
+		Stairs.balustrades(bench, if flight == first then STAIRS.Covered else 0, to)
 	end
 	-- One pier, where the last of the ceiling is left behind.
 	local y = first.Y - STAIRS.Covered / first.Run * first.Drop - Stairs.Under
 	own:stand(STAIRS.Width - 4, y - PLAN.Floor, 3, 0, PLAN.Floor, -STAIRS.Covered + 2, "Ivory-", PLAIN)
 	local last = way.Flights[#way.Flights]
-	local foot = town:at(last.X, PLAN.Floor, last.Z, turn):at(0, 0, -last.Run - 0.5, 180)
+	local foot = town:at(last.X, PLAN.Floor, last.Z, turn):at(0, 0, -last.Run - 0.5)
 	for side = -1, 1, 2 do
 		foot:stand(1.4, 12.6, 1.4, side * (HALF + STAIRS.Wall / 2), 0, 0, "Walnut-", { Shadow = false })
 	end
@@ -131,11 +129,11 @@ local function walled(town: Bench, way: WaysDown.WayDown)
 	Stairs.steps(bench, flight.Steps)
 	Stairs.well(bench, STAIRS.Open)
 	Stairs.tube(bench, STAIRS.Open, inside)
-	Stairs.trim(bench, 0, inside)
+	Stairs.trim(bench, 2, inside)
 	Stairs.dark(bench, DARK_AT, -DARK_AT, PLAN.Ceiling)
 	Stairs.balustrades(bench, inside, flight.Run)
 	local high = flight.Y - inside / flight.Run * flight.Drop + STAIRS.Headroom
-	wayUp(bench:at(0, high, -inside, 180), 1.6, way.Plan.Leads)
+	wayUp(bench:at(0, high, -inside), 1.6, way.Plan.Leads)
 	Tiles.lamp(bench:at(0, high - 1.4, -inside + 1.4), 12, 0)
 end
 
@@ -146,7 +144,7 @@ local function corner(town: Bench, deep: Bench, way: WaysDown.WayDown)
 	Stairs.steps(down, first.Steps)
 	Stairs.well(down, STAIRS.Open)
 	Stairs.tube(down, STAIRS.Open, first.Run)
-	Stairs.trim(down, 0, first.Run)
+	Stairs.trim(down, 2, first.Run)
 
 	local landing, corridor = way.Floors[1], way.Floors[2]
 	local box = landing.Box
@@ -162,7 +160,7 @@ local function corner(town: Bench, deep: Bench, way: WaysDown.WayDown)
 	local on = deep:at(second.X, second.Y, second.Z, turnOf(second.Way))
 	Stairs.steps(on, second.Steps)
 	Stairs.tube(on, 0, second.Run)
-	Stairs.trim(on, 0, second.Run)
+	Stairs.trim(on, 1, second.Run)
 	local dark = town:at(second.X, second.Y, second.Z, turnOf(second.Way))
 	Stairs.dark(dark, 0.3, 0, STAIRS.Headroom)
 
@@ -172,7 +170,7 @@ local function corner(town: Bench, deep: Bench, way: WaysDown.WayDown)
 	Tiles.floor(own, { -HALF, -long / 2, HALF, long / 2 }, 0, 1)
 	own:stand(STAIRS.Width + 2, 1, long, 0, STAIRS.Headroom, 0, "Ivory--", PLASTER)
 	for side = -1, 1, 2 do
-		Tiles.wall(own:at(side * HALF, 0, 0, -90 * side), -long / 2, long / 2, {})
+		Tiles.wall(own:at(side * HALF, 0, 0, 90 * side), -long / 2, long / 2, {})
 	end
 	Tiles.lamp(own:at(0, 0, 0, 90), 12, STAIRS.Headroom - 2)
 	local wall = if second.Way[2] < 0 then PLAN.Hall[4] else PLAN.Hall[2]

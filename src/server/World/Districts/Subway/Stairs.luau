@@ -21,6 +21,11 @@ local BOARDS = 1.6
 
 local Stairs = { Under = UNDER + BOARDS }
 
+-- How far down the line of the steps is after so many studs of run.
+function Stairs.fall(run: number): number
+	return run * FALL
+end
+
 -- A block that goes down with the steps, from one distance to another, `low` to `high` over their line.
 function Stairs.sloped(
 	bench: Bench,
@@ -89,11 +94,12 @@ function Stairs.well(bench: Bench, to: number)
 	end
 end
 
--- Through the table: walls and a ceiling that go down with the steps.
+-- Through the table: upright walls, and a ceiling that goes down with the steps.
 function Stairs.tube(bench: Bench, from: number, to: number)
 	for side = -1, 1, 2 do
 		local x = side * (HALF + PLAN.Wall / 2)
-		Stairs.sloped(bench, from, to, x, PLAN.Wall, -Stairs.Under, PLAN.Headroom + 1, "Ivory", {
+		local low, high = -to * FALL - Stairs.Under, PLAN.Headroom + 1 - from * FALL
+		bench:stand(PLAN.Wall, high - low, to - from, x, low, -(from + to) / 2, "Ivory", {
 			Shadow = true,
 			Material = Enum.Material.SmoothPlastic,
 		})

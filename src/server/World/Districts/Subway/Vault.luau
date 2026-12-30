@@ -8,6 +8,7 @@
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cut = require("@game/ReplicatedStorage/Shared/MapKit/Cut")
+local Stairs = require("./Stairs")
 local Tiles = require("./Tiles")
 local WaysDown = require("@game/ReplicatedStorage/Shared/Core/WaysDown")
 
@@ -27,8 +28,9 @@ local OUTER = COLUMN.Z - BEAM / 2 -- where the vault meets them
 local AISLE = COLUMN.Z + BEAM / 2
 local THICK = 1.2
 local TILES = 12 -- how high a column is tiled
+local CHEEK = 10 -- studs of run from there on in which the walls of a stairwell are still over the vault
 local SADDLE = 19 -- how long the wood on top of a column is
-local HIDES = 3 -- studs of run after which the stairs come down through the vault
+local HIDES = 7.3 -- studs of run after which the stairs come down through the vault: under the table, over its lowest point
 -- One row over the track, as long as the hall, and one over each platform.
 local LAMPS = { Long = 24, Aisle = 65, Under = 1.4 }
 local PIECE = PLAN.Bay * 2 -- the longest part of a ceiling
@@ -185,6 +187,17 @@ local function edges(bench: Bench)
 					"Walnut-",
 					DRAWN
 				)
+			end
+		end
+		-- Between the vault and the table there is nothing: closed, or the sky shows in the gaps beside the steps.
+		local back = if well.Way[1] < 0 then box[3] else box[1]
+		local over = -PLAN.Floor - Stairs.fall(HIDES) - 0.2
+		local low = if nave then VAULT.Spring else VAULT.Aisle
+		bench:stand(0.4, over - low, z1 - z0, back, low, (z0 + z1) / 2, "Walnut-", DRAWN)
+		if not nave then
+			local cheek = STAIRS.Wall * 0.9
+			for _, z in { z0 + STAIRS.Wall / 2, z1 - STAIRS.Wall / 2 } do
+				bench:stand(CHEEK, HIGH - low, cheek, back + well.Way[1] * CHEEK / 2, low, z, "Ivory", DRAWN)
 			end
 		end
 		local foot = if nave then VAULT.Spring else VAULT.Aisle - 2

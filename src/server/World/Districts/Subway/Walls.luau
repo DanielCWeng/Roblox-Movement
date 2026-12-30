@@ -20,6 +20,7 @@ local HIGH = PLAN.Ceiling - PLAN.Floor
 local PLAIN: Bench.Options = { Shadow = true, Material = Enum.Material.SmoothPlastic }
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local MURALS = { "Pawn", "Rook", "Bishop", "Queen", "Bishop", "Rook" }
+local POST = 2.6 -- studs: the wood between two bays
 local FRAME = 0.7 -- studs: the wood around an opening
 local UNDER = 3 -- studs from the steps down to where a wall under them begins
 
@@ -47,6 +48,16 @@ local function openings(side: number): { Cut.Box }
 		open(PLAN.LostProperty.X, PLAN.LostProperty.Door[1] / 2, 0, PLAN.LostProperty.Door[2])
 	end
 	return list
+end
+
+-- Would a post at this place stand in an opening?
+local function cutsInto(x: number, holes: { Cut.Box }): boolean
+	for _, hole in holes do
+		if x > hole[1] - POST and x < hole[3] + POST then
+			return true
+		end
+	end
+	return false
 end
 
 local function frame(bench: Bench, opening: Cut.Box)
@@ -84,8 +95,8 @@ local function longWall(hall: Bench, side: number)
 				Posters.mural(wall, Enum.NormalId.Front, shape, 3, 23, "Felt", "Ivory-")
 			end
 		end
-		if number > 1 then
-			bench:stand(2.6, VAULT.Aisle, 1, x - long / 2, 0, -0.3, "Walnut-", DRAWN)
+		if number > 1 and not cutsInto(x - long / 2, holes) then
+			bench:stand(POST, VAULT.Aisle, 1, x - long / 2, 0, -0.3, "Walnut-", DRAWN)
 		end
 	end)
 	bench:stand((HALL[3] - HALL[1]) / 2, 0.6, 0.8, along(side, -100), Tiles.Low - 0.3, -0.2, "Brass", DRAWN)

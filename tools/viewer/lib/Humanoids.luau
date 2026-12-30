@@ -557,8 +557,11 @@ local function stepUpright(
 		end
 	end
 
-	-- Ground.
+	-- Ground. What stands on it cannot be pushed into it, however hard.
 	local before = cf.Position
+	if grounded and velocity.Y < 0 then
+		position = Vector3.new(position.X, math.max(position.Y, before.Y), position.Z)
+	end
 	root[PROPS].CFrame = cf.Rotation + position
 	local reach = stand + (if grounded then STEP_UP else math.max(0, before.Y - position.Y) + 0.05)
 	local floor, material = findFloor(machine, root, reach)

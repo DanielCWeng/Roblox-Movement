@@ -6,6 +6,7 @@ local Build = require("../../../Model/Build")
 local Chat = require("../Chat")
 local ClientTypes = require("../../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Doubles = require("../../../Scenes/Doubles")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Paper = require("../../../Fx/Paper")
@@ -255,11 +256,11 @@ local function line(cue: Cue)
 			bishop:Destroy()
 		end
 	end)
-	-- Folded paper standing up: from lying flat behind him to upright.
+	-- Up through the floor behind him, turning.
 	Hands.draw(cue.Body, 18, function(_, t)
 		if waiting[cue.Body] == bishop then
 			local up = 1 - (1 - math.clamp(t * 1.25, 0, 1)) ^ 3
-			bishop:PivotTo(foot * CFrame.new(0, 0, 4) * CFrame.Angles(math.rad(90 * (1 - up)), 0, 0))
+			bishop:PivotTo(foot * CFrame.new(0, -BISHOP * (1 - up), 4) * CFrame.Angles(0, 4 * (1 - up), 0))
 		end
 	end)
 end
@@ -280,8 +281,8 @@ local function bishopGoes(cue: Cue)
 		bishop:PivotTo(foot * CFrame.new(0, 0.6, 4 - way) * CFrame.Angles(math.rad(-38 * math.min(1, gone * 4)), 0, 0))
 		local thin = 1 - math.clamp((t - 0.35) / 0.65, 0, 1)
 		local long = math.max(way, 1)
-		light.Size = Vector3.new(1.5 * thin + 0.02, 4.4 * thin + 0.02, long)
-		light.CFrame = foot * CFrame.new(0, 3, -long / 2)
+		light.Size = Vector3.new(1.7 * thin + 0.02, 1.7 * thin + 0.02, long)
+		light.CFrame = foot * CFrame.new(0, 3, -long / 2) * CFrame.Angles(0, 0, math.pi / 4)
 		rim.Size = Vector3.new(3.2 * thin + 0.02, 0.12, long)
 		rim.CFrame = foot * CFrame.new(0, 0.15, -long / 2)
 		light.Transparency, rim.Transparency = 0.1 + 0.9 * (1 - thin), 0.15 + 0.85 * (1 - thin)
@@ -299,6 +300,9 @@ local function bishopGoes(cue: Cue)
 		bishop:Destroy()
 	end)
 	Fx.dust(foot.Position, 6)
+	for i = 0, 3 do
+		Fx.ring(foot * CFrame.new(0, 3, -8 - i * 13), 9 - i, 0.2 + i * 0.05, if i % 2 == 0 then VIOLET else IVORY)
+	end
 	Fx.streaks(foot * CFrame.new(0, 3, -4), 10, 20, IVORY)
 	local far = foot * CFrame.new(0, 3, -LINE)
 	task.delay(0.15, function()
@@ -376,21 +380,22 @@ end
 
 local function aura(cue: Cue)
 	local body = cue.Body
-	local count = math.max(3, math.ceil(7 * cue.Detail))
+	local count = math.max(3, math.ceil(6 * cue.Detail))
 	local bubbles: { { Bubble: Chat.Bubble, Turn: number, Up: number, Next: number } } = {}
 	for i = 1, count do
 		table.insert(bubbles, {
 			Bubble = Chat.take(),
 			Turn = i / count * math.pi * 2,
-			Up = (i % 3) * 0.7 - 0.5,
+			Up = 2.9 + (i % 3) * 0.75,
 			Next = random:NextNumber(1, 3),
 		})
 	end
 	local began = Bodies.time(body)
 	local link = RunService.RenderStepped:Connect(function()
 		local age = Bodies.time(body) - began
-		local hidden = body.IsLocal
-			and (workspace.CurrentCamera.Focus.Position - workspace.CurrentCamera.CFrame.Position).Magnitude < 1
+		local hidden = Doubles.isCovered(body)
+			or body.IsLocal
+				and (workspace.CurrentCamera.Focus.Position - workspace.CurrentCamera.CFrame.Position).Magnitude < 1
 		for _, one in bubbles do
 			if age > one.Next then -- another message
 				one.Next = age + random:NextNumber(2, 4)
@@ -400,14 +405,14 @@ local function aura(cue: Cue)
 			local left = one.Next - age
 			local size = math.clamp(left * 5, 0, 1) * math.clamp(age * 2, 0, 1)
 			local angle = one.Turn + age * 0.9
-			local out = 3.5 + 0.3 * math.sin(age * 2 + one.Turn * 3)
+			local out = 2.5 + 0.3 * math.sin(age * 2 + one.Turn * 3)
 			local at = body.Root.Position
 				+ Vector3.new(
 					math.cos(angle) * out,
 					one.Up + math.sin(age * 1.6 + one.Turn) * 0.35,
 					math.sin(angle) * out
 				)
-			one.Bubble.Place(at, if hidden then 0 else size * 0.72, 0.08)
+			one.Bubble.Place(at, if hidden then 0 else size * 0.6, 0.06)
 		end
 	end)
 	cue.Maid:Add(function()

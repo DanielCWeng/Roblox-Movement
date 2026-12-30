@@ -77,6 +77,10 @@ function Cast:fillMeter(fighter: any)
 	fighter.Model:SetAttribute("Eval", full)
 end
 
+function Cast:awaken(fighter: any)
+	self:onServer(self.stage:module("server", "Fight.Awakenings").give, fighter)
+end
+
 --[[
 	Plays a scene and returns the server time at which it began. `viewer` is who the camera belongs to: "Caster",
 	"Victim" or "Watcher". The server's own way in is tried first; when nothing plays on the player's screen, or when

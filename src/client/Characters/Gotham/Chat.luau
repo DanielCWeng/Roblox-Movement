@@ -124,13 +124,17 @@ local function make(): Bubble
 	return bubble
 end
 
+function Chat.line(): string
+	return LINES[random:NextInteger(1, #LINES)]
+end
+
 -- text: default one of our lines. color: default one of the three of his chat.
 function Chat.take(text: string?, color: Color3?): Bubble
 	local bubble = table.remove(free) or make()
 	local tint = color or (({ WHITE, WHITE, LILAC, CREAM }) :: { Color3 })[random:NextInteger(1, 4)]
 	bubble.Paper.BackgroundColor3 = tint
 	bubble.Tail.BackgroundColor3 = tint
-	bubble.Label.Text = text or LINES[random:NextInteger(1, #LINES)]
+	bubble.Label.Text = text or Chat.line()
 	return bubble
 end
 

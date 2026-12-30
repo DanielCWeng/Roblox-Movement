@@ -68,6 +68,7 @@ In a game with several characters (v3) say who does it to whom; the opponent is 
 ```
 viewer move "0 One" --character Witty --against Magnus --distance 10
 viewer move "0 G" --character Hikaru --meter            with a full Eval bar
+viewer move "0 One" --character Gotham --awake          the awakened moves, without the cutscene first
 ```
 
 Views: `player` (what they see, HUD included), `side`, `front`, `close`, `top` and others in `viewer list`.
@@ -127,7 +128,7 @@ viewer scene Shared.ClashOpen --short --quick
 ```
 
 For the cutscenes of v3. Names of shots and their lengths come from `client/Characters/<Id>/Scenes`. The scene is
-started the way the game does it (`Domains.open`, `Awakenings.press` or `Scenes.play`). If the server doesn't start it,
+started the way the game does it (`Awakenings.give`, `Awakenings.press` or `Scenes.play`). If the server doesn't start it,
 or with `--short` or `--direct`, the player gets only the message on the `Scene` channel: then the pictures are right
 but nobody is moved to their marks. `--against Magnus` chooses the victims, `--device phone` the screen.
 

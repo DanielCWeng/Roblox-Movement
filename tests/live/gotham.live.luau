@@ -34,6 +34,17 @@ return function(T)
 	end
 
 	T.describe("live Gotham", function()
+		T.it("nobody is stamped through the floor", function()
+			for _, distance in { 0.5, 3, 5 } do
+				local a, b = pair(distance)
+				arena:cast(a, "ForkStomp", b)
+				for _ = 1, 60 do
+					arena:frames(1)
+					assert(b.Root.Position.Y > -1, `from {distance} studs they fell to {b.Root.Position.Y}`)
+				end
+			end
+		end)
+
 		T.it("the knight lands beside them, turns round and hits three times", function()
 			for _, distance in { 6, 10, 13, 16 } do
 				local a, b = pair(distance)

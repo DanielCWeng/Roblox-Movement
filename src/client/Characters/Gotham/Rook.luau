@@ -63,7 +63,7 @@ function Rook.squares(count: number, reach: number): ((share: number, where: CFr
 end
 
 -- Falls apart into squares and chips.
-function Rook.shatter(at: CFrame, height: number, count: number?)
+function Rook.shatter(at: CFrame, height: number, count: number?, color: Color3?)
 	local many = count or 22
 	for i = 1, many do
 		local up = (i - 0.5) / many * height
@@ -72,7 +72,7 @@ function Rook.shatter(at: CFrame, height: number, count: number?)
 			At = (at * CFrame.new(0, up, 0)).Position + side * height * 0.1,
 			Velocity = side * (6 + i % 6),
 			Size = Vector3.new(0.3 + (i % 4) * 0.14, 0.14, 0.3 + (i % 3) * 0.16) * (height / 5),
-			Color = if i % 4 == 0 then LIGHT else BRASS:Lerp(Color3.new(0, 0, 0), (i % 5) * 0.07),
+			Color = if i % 4 == 0 then LIGHT else (color or BRASS):Lerp(Color3.new(0, 0, 0), (i % 5) * 0.07),
 			Material = Enum.Material.Wood,
 			Flutter = 0.2,
 			Rest = 0.9,

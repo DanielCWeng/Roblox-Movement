@@ -2,6 +2,7 @@
 	viewer move <name>          a move or cutscene from scenes/moves.luau, as frame strips from one or more cameras
 	viewer move "0 One, 0.5 Q+D"   or any timed key presses
 	--character Witty --against Magnus   who does it to whom, in a game with several characters;  --meter   Eval bar full
+	--awake   already awakened, without its cutscene
 ]]
 local roblox = require("@lune/roblox")
 
@@ -42,6 +43,9 @@ return function(args: any)
 		end
 		if args.options.meter or recipe.meter then
 			cast:fillMeter(fighter)
+		end
+		if args.options.awake then
+			cast:awaken(fighter)
 		end
 		stage:advance(SETTLE_SECONDS)
 	end

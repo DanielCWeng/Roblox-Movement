@@ -4,7 +4,7 @@
 	docs/v3/scenes/niemann.md. Lengths must match Scenes in
 	shared/Characters/Niemann.luau (a test checks). The shape of this table is Types.Scene, by name.
 ]]
-return {
+local Scenes = {
 	Domain = {
 		Shots = {
 			{
@@ -239,3 +239,30 @@ return {
 		},
 	},
 }
+
+-- The same scene with other words: `captions` by the name of the shot.
+local function reworded(scene, captions)
+	local copy = table.clone(scene)
+	copy.Shots = table.clone(scene.Shots)
+	for i, shot in copy.Shots do
+		if captions[shot.Name] then
+			copy.Shots[i] = table.clone(shot)
+			copy.Shots[i].Caption = captions[shot.Name]
+		end
+	end
+	return copy
+end
+
+Scenes.RoundLost = reworded(Scenes.Round, { ["Red or green"] = "Warm-up." })
+
+-- He has won a round, so nothing looks lost: straight to the board.
+Scenes.AwakeningEarly = reworded(Scenes.Awakening, { Recount = "One is enough." })
+table.remove(Scenes.AwakeningEarly.Shots, 2)
+table.remove(Scenes.AwakeningEarly.Shots, 1)
+Scenes.AwakeningEarly.Short = {
+	{ Shot = 1, Seconds = 0.5 },
+	{ Shot = 2, Seconds = 0.6 },
+	{ Shot = 4, Seconds = 0.4 },
+}
+
+return Scenes

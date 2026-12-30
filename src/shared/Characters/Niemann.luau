@@ -35,7 +35,7 @@ return Types.character({
 		Special = "Swagger",
 		Opens = "Domain",
 		Seconds = 20,
-		Params = { HealPerSecond = 9, DamageToEnd = 120, HalfSeconds = 10, HalfHeal = 5 },
+		Params = { HealPerSecond = 9, DamageToEnd = 120, Bulbs = 12, HalfSeconds = 10, HalfHeal = 5 },
 	},
 	Domain = {
 		Id = "StarsAligned",
@@ -69,7 +69,7 @@ return Types.character({
 				Radius = 1.2,
 				Bounces = 3,
 				CloseRange = 12,
-				Close = { Damage = 9, Down = 42, Launch = { Distance = 10, Height = 4 } },
+				Close = { Down = 42, Launch = { Distance = 10, Height = 4 } },
 				PerBounce = 1.5,
 			},
 		},
@@ -93,7 +93,15 @@ return Types.character({
 				Shake = "Medium",
 			},
 			Labels = { "SHOW MOVE", "SETS M1 TO 3" },
-			Params = { Range = 25, StaySeconds = 7, SetsStringTo = 3, BounceSpeed = 60, Health = 25 },
+			Params = {
+				Range = 25,
+				ThroughWalls = true,
+				SetsStringTo = 3,
+				StaySeconds = 7,
+				Health = 25,
+				BounceSpeed = 60,
+				BounceHeight = 5,
+			},
 		},
 		SpeaksForItself = {
 			Name = "Speaks for Itself",
@@ -121,7 +129,7 @@ return Types.character({
 		MicDrop = {
 			Name = "Mic Drop",
 			Hint = "In the air: feet first onto the stage. The higher, the harder.",
-			Kind = "Strike",
+			Kind = "MicDrop",
 			Startup = 12,
 			Active = 6,
 			Recovery = 20,
@@ -137,7 +145,7 @@ return Types.character({
 			},
 			Motion = { { Kind = "Dive", At = 12, Speed = 100, Forward = 20 } },
 			Labels = { "HITS FLOOR" },
-			Params = { HighFallStuds = 15, HighFallDamage = 14 },
+			Params = { HighFallStuds = 15, HighFallDamage = 14, LeastRecovery = 10 },
 		},
 		GrandEntrance = {
 			Name = "Grand Entrance",
@@ -245,7 +253,7 @@ return Types.character({
 					Shake = "Medium",
 				},
 			},
-			Params = { Range = 35 },
+			Params = { Range = 35, ThroughWalls = true },
 		},
 		Louder = {
 			Name = "Louder",
@@ -267,7 +275,20 @@ return Types.character({
 			},
 			Finisher = true,
 			Labels = { "CAN'T BLOCK" },
-			Params = { DelayFrames = 40, TapStun = 24, ColdShoulderBonus = 3, SplashRadius = 14, SplashDamage = 8 },
+			Params = {
+				DelayFrames = 40,
+				TapStun = 24,
+				ColdShoulderBonus = 3,
+				SplashRadius = 14,
+				Splash = {
+					Damage = 8,
+					Stun = 24,
+					Stop = 6,
+					Guard = 20,
+					Push = { Distance = 6, Frames = 10 },
+					Shake = "Medium",
+				},
+			},
 		},
 		Rollercoaster = {
 			Name = "Rollercoaster",
@@ -288,9 +309,15 @@ return Types.character({
 				Parryable = false,
 				Shake = "Heavy",
 			},
+			-- Up the hill (the first half of a leap), a breath at the top, down, and along the street.
+			Motion = {
+				{ Kind = "Leap", At = 8, Frames = 32, Distance = 8, Height = 14 },
+				{ Kind = "Leap", At = 24, Frames = 5, Distance = 0.5, Height = 0.2 },
+				{ Kind = "Dive", At = 29, Speed = 90, Forward = 130 },
+				{ Kind = "Rush", At = 38, Frames = 18, Distance = 34, Exit = 10, Steer = 60 },
+			},
 			Armour = { From = 20, To = 56, Hits = 9, Damage = 1 },
 			Finisher = true,
-			Params = { Length = 60, Height = 14 },
 		},
 		Swagger = {
 			Name = "Swagger",
@@ -321,7 +348,20 @@ return Types.character({
 			ShortMarks = { Swap = 1.25, Rule = 2.05, Return = 2.05 },
 		},
 		Round = { Full = 2.6, Short = 1.2, Marks = {}, ShortMarks = {} },
-		Awakening = { Full = 4.3, Short = 1.5, Marks = {}, ShortMarks = {} },
+		RoundLost = { Full = 2.6, Short = 1.2, Marks = {}, ShortMarks = {} },
+		-- Out: the tent opens, and 0.6 seconds later everybody is back on the map.
+		Awakening = {
+			Full = 4.3,
+			Short = 1.5,
+			Marks = { Out = 3.3, Return = 3.9 },
+			ShortMarks = { Out = 0.5, Return = 1.1 },
+		},
+		AwakeningEarly = {
+			Full = 3,
+			Short = 1.5,
+			Marks = { Out = 2, Return = 2.6 },
+			ShortMarks = { Out = 0.5, Return = 1.1 },
+		},
 		Finisher = { Full = 3.4, Short = 1.6, Marks = { Hit = 2.2 }, ShortMarks = { Hit = 0.9 } },
 	},
 	Lines = {
@@ -330,6 +370,8 @@ return Types.character({
 		RoundWon = "Still leading.",
 		RoundLost = "Warm-up.",
 		SpeaksForItself = { Parody = "It speaks. I don't.", Real = "Speaks for itself." },
+		TapMissed = "...",
+		NoAudience = "No audience.",
 		NoComment = "Next question.",
 		GrandEntrance = "You can start now.",
 		Win = { Parody = "I said what I said. Nothing.", Real = "Chess speaks for itself." },
@@ -351,7 +393,7 @@ return Types.character({
 		{ Id = "WildCard", Name = "Wild Card", Task = "Win a K.O. with each of the five cards", Goal = 5 },
 		{ Id = "StillLeading", Name = "Still Leading", Task = "Lose three rounds and win the fourth", Goal = 1 },
 		{ Id = "Speaks", Name = "Speaks for Itself", Task = "Land the tap 100 times and never look back", Goal = 100 },
-		{ Id = "Encore", Name = "Encore", Task = "Win two rounds of the show in a row", Goal = 1 },
+		{ Id = "Encore", Name = "Encore", Task = "Win your show twice in a row", Goal = 1 },
 	},
 	Sparring = {
 		Range = 9,

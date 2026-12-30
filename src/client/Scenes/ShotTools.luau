@@ -3,8 +3,7 @@
 	ShotTools: what a stage can do beside poses and places: hold time, impact frames, shake, rim light, smears, colours.
 	SceneStage makes one per shot and adds these functions to the stage. docs/v3/CUTSCENES.md, section 10.
 
-	There are two times. The shot's clock always runs; what the shot shows follows its own time, which stands still in a
-	Hold and creeps in a Slow. `inner` turns one into the other.
+	Every `At` is the shot's own time, see Core/ShotTime.
 ]]
 
 local GuiService = game:GetService("GuiService")
@@ -19,10 +18,11 @@ local Light = require("./Light")
 local Marks = require("./Marks")
 local Pictures = require("./Pictures")
 local Settings = require("../Modes/Settings")
+local ShotTime = require("@game/ReplicatedStorage/Shared/Core/ShotTime")
 
 type Stage = ClientTypes.Stage
 type Drawing = ClientTypes.Drawing
-type Hold = { At: number, Seconds: number, Rate: number, Pictures: { ClientTypes.Picture }? }
+type Hold = ShotTime.Part & { Pictures: { ClientTypes.Picture }? }
 type Stroke = { At: number, Seconds: number, Drawing: Drawing, Point: ClientTypes.Spot? }
 type Shake = { At: number, Way: Vector3, Seconds: number, Turn: number }
 
@@ -83,24 +83,13 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 	end
 
 	local function inner(raw: number): (number, Hold?, number)
-		local t = raw
-		for _, hold in holds do
-			if t >= hold.At + hold.Seconds then
-				t -= hold.Seconds * (1 - hold.Rate)
-			elseif t >= hold.At then
-				return hold.At + (t - hold.At) * hold.Rate, hold, t - hold.At
-			end
-		end
-		return t, nil, 0
+		return ShotTime.own(holds, raw) :: any
 	end
 
 	stage.Slow = function(_, at, long, rate)
 		local hold: Hold = { At = at, Seconds = long, Rate = rate }
-		table.insert(holds, hold)
-		table.sort(holds, function(a, b)
-			return if a.At == b.At then a.Rate < b.Rate else a.At < b.At -- first it stops, then it creeps
-		end)
-		tools.Seconds -= long * (1 - rate)
+		ShotTime.add(holds, hold)
+		tools.Seconds -= ShotTime.loss(hold)
 		stage.Seconds = tools.Seconds
 	end
 	stage.Hold = function(self, at, long)
@@ -260,16 +249,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 			return (inner(raw))
 		end,
 		outer = function(at)
-			local raw = at
-			for _, hold in holds do
-				local within = hold.Seconds * hold.Rate
-				if at >= hold.At + within and at > hold.At then
-					raw += hold.Seconds - within
-				elseif at > hold.At then
-					raw += (at - hold.At) / hold.Rate - (at - hold.At)
-				end
-			end
-			return raw
+			return ShotTime.clock(holds, at)
 		end,
 		poseTime = function(t)
 			for _, two in twos do

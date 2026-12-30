@@ -106,7 +106,7 @@ local StandsUp = clip(24, {
 local ENOUGH = plain({
 	Root = { 2, 8, 0, 0, -0.03, 0 },
 	Waist = { 3, 6, 0 },
-	RightHand = { 0.5, 4.5, -1.5, 1, -0.8, 0.1 },
+	RightHand = { 1.15, 4.05, -1.55, 1, -0.8, 0.1 },
 	RightWrist = { 62, 0, 0 },
 })
 local Enough = clip(60, {

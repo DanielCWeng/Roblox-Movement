@@ -11,6 +11,7 @@ local Quality = require("../../../Fx/Quality")
 type Piece = { Part: BasePart, At: CFrame, Out: Vector3 } -- At: from the middle of the dial, which looks along -z
 export type Dial = {
 	At: CFrame,
+	Scale: number,
 	Pieces: { Piece },
 	Hands: { [string]: Piece },
 	Flag: { Piece },
@@ -32,21 +33,28 @@ local Dial = {}
 Dial.Radius = RADIUS
 
 -- Clockwise for whoever looks at it, from the twelve on. The face looks along -z, so its right is -x.
+local function sized(offset: CFrame, scale: number): CFrame
+	return offset.Rotation + offset.Position * scale
+end
+
 local function turned(share: number): CFrame
 	return CFrame.Angles(0, 0, share * math.pi * 2)
 end
 
--- at: the middle, looking at the people. low: the floor's height under the middle; what lies below it isn't built.
-function Dial.build(folder: Instance, at: CFrame, low: number): Dial
-	local dial: Dial = { At = at, Pieces = {}, Hands = {}, Flag = {}, Seconds = 60, FellAt = nil, Gone = false }
+-- at: the middle, looking at the people. under: how far down the floor is; what lies below it isn't built.
+function Dial.build(folder: Instance, at: CFrame, under: number, scale: number): Dial
+	local low = under / scale
+	local dial: Dial =
+		{ At = at, Scale = scale, Pieces = {}, Hands = {}, Flag = {}, Seconds = 60, FellAt = nil, Gone = false }
 	local function add(size: Vector3, offset: CFrame, color: Color3, shape: Build.Shape?): Piece
-		local part = Build.part(shape or "Block", size, at * offset, color, {
+		local own = sized(offset, scale)
+		local part = Build.part(shape or "Block", size * scale, at * own, color, {
 			Material = NEON,
 			Anchored = true,
 			Shadow = false,
 		})
 		part.Parent = folder
-		local piece = { Part = part, At = offset, Out = offset.Position }
+		local piece = { Part = part, At = own, Out = own.Position }
 		return piece
 	end
 	local function keep(piece: Piece)
@@ -129,7 +137,7 @@ function Dial.show(dial: Dial, seconds: number, now: number)
 		local hand = dial.Hands[name]
 		hand.Part.CFrame = dial.At * turned(share) * hand.At
 	end
-	local swing = FLAG_AT * CFrame.Angles(0, 0, -lifted(dial, now) * math.pi / 2)
+	local swing = sized(FLAG_AT, dial.Scale) * CFrame.Angles(0, 0, -lifted(dial, now) * math.pi / 2)
 	for _, piece in dial.Flag do
 		piece.Part.CFrame = dial.At * swing * piece.At
 	end
@@ -143,7 +151,7 @@ end
 function Dial.crack(dial: Dial, seconds: number)
 	dial.Gone = true
 	local function throw(piece: Piece, i: number)
-		local far = piece.Out.Magnitude / RADIUS
+		local far = piece.Out.Magnitude / (RADIUS * dial.Scale)
 		local own = math.max(0, seconds - far * 0.18)
 		piece.Part.CFrame = dial.At
 			* CFrame.new(piece.Out * own * 0.5 + Vector3.new(0, -120 * own * own, -own * (26 + i % 5 * 9)))
@@ -157,7 +165,10 @@ function Dial.crack(dial: Dial, seconds: number)
 		throw(dial.Hands[name], #name)
 	end
 	for _, piece in dial.Flag do
-		piece.Part.CFrame = dial.At * FLAG_AT * CFrame.new(0, -160 * seconds * seconds, -4) * piece.At
+		piece.Part.CFrame = dial.At
+			* sized(FLAG_AT, dial.Scale)
+			* CFrame.new(0, -160 * seconds * seconds, -4)
+			* piece.At
 	end
 end
 

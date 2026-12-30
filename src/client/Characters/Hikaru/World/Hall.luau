@@ -9,6 +9,7 @@ local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Dial = require("./Dial")
 local Look = require("../Look")
+local Paper = require("../../../Fx/Paper")
 local Quality = require("../../../Fx/Quality")
 
 type Strip = { Part: BasePart, Z: number }
@@ -26,10 +27,12 @@ export type Hall = {
 local NEON = Enum.Material.Neon
 local WALL = Color3.fromRGB(6, 10, 17)
 local FLOOR = Color3.fromRGB(9, 13, 20)
+local CHIPS = Color3.fromRGB(30, 54, 60) -- what breaks out of the floor
 local LINE = Color3.fromRGB(26, 58, 64)
 local HORIZON = Color3.fromRGB(58, 122, 124)
 local WIDE, CELL = 330, 12 -- of the floor, and of one square on it
 local DIAL_FAR, DIAL_HIGH = 152, 37
+local NEARER, SMALLER = 0.58, 0.6 -- in a clash: the roof over both halves is lower than his own
 local WALL_FAR, WALL_HIGH = 176, 230
 local MANY = 26 -- parts per frame while building
 -- Turn round the middle (0 is under the dial), how far, how high, how often it splits.
@@ -76,8 +79,10 @@ function Hall.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, side
 
 	local deep = if side then WIDE / 2 else WIDE
 	local floor = plain(Vector3.new(WIDE, 1, deep), center * CFrame.new(0, -0.5, (side or 0) * deep / 2), FLOOR)
-	local dial =
-		Dial.build(folder, ahead * CFrame.new(0, DIAL_HIGH, -DIAL_FAR) * CFrame.Angles(0, math.pi, 0), DIAL_HIGH)
+	local near, small = if side then NEARER else 1, if side then SMALLER else 1
+	local high = DIAL_HIGH * small
+	local face = ahead * CFrame.new(0, high, -DIAL_FAR * near) * CFrame.Angles(0, math.pi, 0)
+	local dial = Dial.build(folder, face, high, small)
 	rest(MANY)
 	local hall: Hall = {
 		Center = center,
@@ -90,8 +95,17 @@ function Hall.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, side
 		Gone = false,
 	}
 	all[folder] = hall
+	-- What one really stands on is the server's, grey and out of sight: cracks and rubble take their colour from it.
+	local _, ground = Paper.floor(center.Position)
+	local grey = ground and ground.Color
+	if ground then
+		ground.Color = CHIPS
+	end
 	maid:Add(function()
 		all[folder] = nil
+		if ground and grey then
+			ground.Color = grey
+		end
 	end)
 	if not side then
 		plain(Vector3.new(WIDE + 40, 2, WIDE + 40), center * CFrame.new(0, WALL_HIGH - 10, 0), WALL, true)
@@ -136,7 +150,7 @@ function Hall.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, side
 	local strips = if detailed then 34 else 16
 	for i = 1, strips do
 		local share = i / strips
-		local z = -(14 + (DIAL_FAR - 18) * share)
+		local z = -(14 + (DIAL_FAR * near - 18) * share)
 		local wide = (5 + 62 * share ^ 1.5) * random:NextNumber(0.4, 1)
 		local x = random:NextNumber(-1, 1) * wide * 0.25
 		local color = FLOOR:Lerp(Look.Mint, 0.26 + 0.6 * share * random:NextNumber(0.6, 1))
@@ -148,9 +162,12 @@ function Hall.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, side
 		if side and math.cos(turn) < 0.1 then
 			continue
 		end
-		local foot = ahead * CFrame.Angles(0, turn, 0) * CFrame.new(0, 0, -place[2]) * CFrame.Angles(0, math.pi, 0)
+		local foot = ahead
+			* CFrame.Angles(0, turn, 0)
+			* CFrame.new(0, 0, -place[2] * near)
+			* CFrame.Angles(0, math.pi, 0)
 		local levels = if detailed and not side then place[4] else 4
-		table.insert(hall.Trees, Branches.tree(folder, foot, place[3], levels, detailed, random))
+		table.insert(hall.Trees, Branches.tree(folder, foot, place[3] * small, levels, detailed, random))
 		rest(MANY)
 	end
 	return hall

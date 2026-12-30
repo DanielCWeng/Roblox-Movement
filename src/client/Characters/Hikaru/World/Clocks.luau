@@ -64,13 +64,13 @@ local function make(body: ClientTypes.Body): Card
 	board.MaxDistance = 200
 	board.StudsOffsetWorldSpace = Vector3.new(0, 2.7, 0)
 	board.Adornee = head
-	local edge = frame(board, UDim2.fromScale(0.96, 0.6), UDim2.fromScale(0.5, 0.32), Look.Paper)
+	local edge = frame(board, UDim2.fromScale(0.68, 0.46), UDim2.fromScale(0.5, 0.25), Look.Paper)
 	local plate = frame(edge, UDim2.new(1, -4, 1, -4), UDim2.fromScale(0.5, 0.5), Look.Night)
 	local bar = frame(plate, UDim2.fromScale(1, 0.1), UDim2.fromScale(0.5, 0.95), Look.Mint)
 	local card = {
 		Board = board,
 		Number = text(plate, UDim2.fromScale(0.92, 0.86), UDim2.fromScale(0.5, 0.45), Config.Art.Fonts.Clock.Family),
-		Note = text(board, UDim2.fromScale(1, 0.3), UDim2.fromScale(0.5, 0.82), Config.Art.Fonts.Display.Family),
+		Note = text(board, UDim2.fromScale(1, 0.4), UDim2.fromScale(0.5, 0.74), Config.Art.Fonts.Display.Family),
 		Edge = edge,
 		Bar = bar,
 		PressedAt = 0,
@@ -88,7 +88,7 @@ local function draw(card: Card, seconds: number, runs: boolean)
 	local pressed = now - card.PressedAt < PRESS_SECONDS
 	-- Never only the colour: a clock that runs is bigger than one that waits, and the last seconds beat.
 	local size = if not runs then 0.86 elseif seconds <= LAST then 1.2 + 0.08 * math.sin(now * 14) else 1
-	card.Board.Size = UDim2.fromScale(3.7 * size, 2.3 * size)
+	card.Board.Size = UDim2.fromScale(5.4 * size, 3.1 * size)
 	card.Board.StudsOffsetWorldSpace = Vector3.new(0, if pressed then 2.45 else 2.7, 0)
 	card.Number.Text = string.format("%d:%02d", seconds // 60, seconds % 60)
 	card.Number.TextColor3 = color

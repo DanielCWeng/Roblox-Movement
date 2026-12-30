@@ -114,11 +114,11 @@ local function shell(folder: Folder, at: CFrame, radius: number, maid: Maid): (n
 		Around = 24,
 		Colors = { GLASS, GLASS_EDGE },
 		Gap = 0.008,
-		Material = Enum.Material.Glass,
+		Material = Enum.Material.SmoothPlastic, -- glass takes on the colour of the sky
 		Thick = 0.6,
 	}, folder)
 	for _, part in dome.Parts do
-		part.Reflectance = 0.16
+		part.Reflectance = 0.07
 	end
 	dome.Draw(at, 1)
 	local hand = handOf(folder, at, radius)
@@ -126,12 +126,12 @@ local function shell(folder: Folder, at: CFrame, radius: number, maid: Maid): (n
 	Fx.ring(Fx.down(at.Position + Vector3.new(0, 1, 0)), radius * 3, 0.3, Look.Mint)
 	Fx.dust(at.Position, radius)
 	-- Over the hub: how much time the lowest of them has left.
-	local digits = Digits.new(2, 3, Look.Paper, folder, Color3.fromRGB(24, 40, 48), Look.Night)
+	local digits = Digits.new(2, 5, Look.Paper, folder, Color3.fromRGB(24, 40, 48), Look.Night)
 	local began = os.clock()
 	local link = RunService.RenderStepped:Connect(function()
 		local t = os.clock() - began
 		hand(t * SWEEP, math.clamp(t / 0.12, 0, 1))
-		local over = at.Position + Vector3.new(0, radius + 4.6, 0)
+		local over = at.Position + Vector3.new(0, radius + 5.4, 0)
 		local eye = workspace.CurrentCamera.CFrame.Position
 		local lowest = Clocks.lowest()
 		if lowest then
@@ -146,6 +146,10 @@ local function shell(folder: Folder, at: CFrame, radius: number, maid: Maid): (n
 	maid:Add(function()
 		link:Disconnect()
 		shards(26, 30)
+		-- Time is up: gone in one frame, and a flash along the ground where it stood.
+		Fx.star(at.Position + Vector3.new(0, radius * 0.5, 0), radius * 0.9, Look.Mint)
+		Fx.ring(Fx.down(at.Position + Vector3.new(0, 0.4, 0)), radius * 2.6, 0.35, Look.Amber)
+		Fx.dust(at.Position, radius)
 	end)
 	return function(share)
 		dome.Draw(at, 1, 0.25 + 0.75 * share)

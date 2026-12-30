@@ -15,6 +15,7 @@ local Timeline = require("../../Fx/Timeline")
 local SPRINTS = 24 -- studs per second: from here on it is no walk
 local DASHES = 44
 local BLINKS = 200 -- nobody runs like this: he has been put somewhere else
+local PLACED, QUIET = 60, 0.3 -- studs in one frame: another place in the world; seconds without a line after that
 local AHEAD_SECONDS, MOST_AHEAD = 0.09, 4.5 -- how far ahead of him the shape stands, in studs at most
 local GHOST_EVERY = 0.5 -- seconds: one for each dash
 local LINES = {
@@ -92,18 +93,33 @@ function Haste.wear(model: Model, color: Color3, maid: ClientTypes.Maid)
 		end
 	end
 	local drags, nextGhost = false, 0
+	local was, quietUntil = root.Position, 0
 	maid:Connect(RunService.Heartbeat, function()
+		local now = os.clock()
+		if (root.Position - was).Magnitude > PLACED then
+			quietUntil = now + QUIET
+			for _, item in model:GetDescendants() do -- also what the aura and his moves drag
+				if item:IsA("Trail") then
+					item:Clear()
+				end
+			end
+		end
+		was = root.Position
 		local speed = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
 		local fast = speed.Magnitude
-		local wanted = fast > SPRINTS and fast < BLINKS
+		local wanted = fast > SPRINTS and fast < BLINKS and now > quietUntil
 		if wanted ~= drags then
 			drags = wanted
 			for _, trail in trails do
 				trail.Enabled = wanted
 			end
 		end
-		local now = os.clock()
-		if fast > DASHES and fast < BLINKS and now > nextGhost and model:GetAttribute("Downed") ~= true then
+		if
+			fast > DASHES
+			and fast < BLINKS
+			and now > math.max(nextGhost, quietUntil)
+			and model:GetAttribute("Downed") ~= true
+		then
 			nextGhost = now + GHOST_EVERY
 			if Quality.at(root.Position) > 0 and not isCasting(model) then
 				ghostAhead(model, speed.Unit * math.min(MOST_AHEAD, fast * AHEAD_SECONDS), color)

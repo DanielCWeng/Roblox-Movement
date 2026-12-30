@@ -11,6 +11,7 @@ local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
+local Pointer = require("../Pointer")
 local Pool = require("../../../Fx/Pool")
 local Rook = require("../Rook")
 local RunService = game:GetService("RunService")
@@ -315,25 +316,9 @@ end
 -- The Pin
 ------------------------------------------------------------------------------------------------
 
-local POINTER = 7.5
-
-local function pointer(): Model
-	return Build.model("Pointer", {
-		Build.part(
-			"Cylinder",
-			Vector3.new(POINTER, 0.26, 0.26),
-			CFrame.Angles(0, math.pi / 2, 0),
-			BRASS,
-			{ Material = Enum.Material.Metal }
-		),
-		Build.part("Block", Vector3.new(0.5, 0.5, 0.9), CFrame.new(0, 0, -POINTER / 2), VIOLET),
-		Build.part("Block", Vector3.new(0.75, 0.75, 0.3), CFrame.new(0, 0, POINTER / 2), IVORY),
-	})
-end
-
 local function thePin(cue: Cue)
 	local body = cue.Body
-	local pin = pointer()
+	local pin = Pointer()
 	pin.Parent = workspace:FindFirstChild("Effects")
 	cue.Maid:Add(pin)
 	local stop = Hands.draw(body, 38, function(frame)
@@ -360,7 +345,7 @@ local function thePinHit(cue: Cue)
 	Fx.crack(foot.Position, 4)
 	Fx.ring(Fx.down(foot.Position + Vector3.new(0, 0.3, 0)), 9, 0.22, BRASS)
 	Sounds.play("PinRings", foot.Position, { Character = "Gotham" })
-	local pin = pointer()
+	local pin = Pointer()
 	pin.Parent = workspace:FindFirstChild("Effects")
 	cue.Maid:Add(pin)
 	Hands.draw(victim, 96, function(frame)

@@ -1,6 +1,7 @@
 --!strict
 -- Three Hundred?!, shot by shot. The rook as big as a house is in the world for everybody.
 
+local Air = require("../../../Scenes/Air")
 local ClientTypes = require("../../../ClientTypes")
 local Digits = require("../../../Model/Digits")
 local Fx = require("../../../Fx/Fx")
@@ -14,47 +15,69 @@ type Stage = ClientTypes.Stage
 
 local IVORY = Color3.fromRGB(243, 234, 214)
 local INK = Color3.fromRGB(43, 30, 74)
+local BRASS = Color3.fromRGB(255, 205, 104)
+local VIOLET = Color3.fromRGB(150, 104, 255)
 local HOUSE = 24 -- studs
-local HIT_AT = 0.35 -- into "The rook"; the damage lands with it
+local LANDS_AT = 0.36 -- his last punch, into "Freeze"
+local READS_AT = 0.74 -- the number stands still, into "The reveal"
+local HIT_AT = 0.3 -- into "The rook"; the damage lands with it
 local SPOT = Vector3.new(0, 0, -5) -- where the victim lies, seen from him
-local REVEAL_FOV = { 44, 40 }
 
+-- The last punch, over the shoulder of whoever gets it: a wind-up in steps, three pictures, and the body gives way.
 local function freeze(stage: Stage)
-	stage:Impact(0.06, Impacts.hit(1, "RightHand"))
-	stage:World("Paper")
-	stage:Pose(1, "M1_4", { From = 0.24, Speed = 0.12, Fade = 0 })
-	stage:Pose(2, "Struck", { From = 0.08, Speed = 0.15, Fade = 0 })
-	stage:Sound("SceneStop")
+	stage:Impact(LANDS_AT, Impacts.hit(1, "RightHand"))
+	stage:Strike(1, "M1_4", LANDS_AT, { Fade = 0, Speed = 0.8 })
+	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.25 })
+	stage:Pose(2, "Struck", { At = LANDS_AT, Fade = 0, Speed = 0.6 })
+	stage:Twos(0, LANDS_AT - 0.05)
+	stage:Smear(1, "RightHand", LANDS_AT - 0.07, 0.16, IVORY)
+	stage:Shake(LANDS_AT, Vector3.new(0.35, 0.12, 0), 0.3, 5)
+	stage:Rim(1, BRASS, { Side = 1 })
+	stage:Rim(2, VIOLET, { Side = -1 })
+	stage:Grade({ Saturation = -0.15, Contrast = 0.18, Brightness = -0.03 })
+	stage:Focus(7, 5, 0.5)
+	stage:Sound("SceneStop", LANDS_AT)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, -2),
+		Vector3.new(12, 7, 10),
+		{ Color = BRASS, Glow = true, Count = 22, Size = 0.07 }
+	)
+	Air.dust(stage, LANDS_AT, Vector3.new(0, 0, -4.4), 3.4, { Count = 12 })
+	stage:Each(function(t)
+		-- The one who is hit slides half a stud, more than a pose can do.
+		stage:Place(2, CFrame.new(0, 0, -5 - 1.4 * Props.smooth((t - LANDS_AT) / 0.3)) * CFrame.Angles(0, math.pi, 0))
+	end)
 end
 
--- 2000 runs down to 300, slower and slower, and stays there for half a second in which nobody says anything.
+-- 2000 runs down to 300, slower and slower. Then two pictures of a man who can't believe it, and nobody says anything.
 local function theReveal(stage: Stage)
+	stage:Impact(READS_AT, Impacts.blunder(1))
 	stage:World("Room")
 	stage:Pose(1, "Reveal")
+	stage:Rim(1, VIOLET, { Side = -1 })
+	stage:Shake(READS_AT, Vector3.new(0, 0.05, 0), 0.25, 3)
 	stage:Sound("SceneRattle", 0.12)
 	stage:Sound("SceneRattle", 0.42)
-	stage:Sound("SceneNumber", 0.74)
+	stage:Sound("SceneNumber", READS_AT)
 	if not stage.Close then
 		return
 	end
 	local webcam = Props.webcam(stage.Folder, stage.Maid)
 	local digits = Digits.new(4, 0.13, Props.Cream, stage.Folder, Color3.fromRGB(52, 38, 84), Props.Ink)
 	stage.Maid:Add(digits.Model)
-	stage:Each(function(t)
-		local lens = stage:Lens(t)
-		local fov = REVEAL_FOV[1] + (REVEAL_FOV[2] - REVEAL_FOV[1]) * (t / stage.Seconds) ^ 2
+	stage:After(function(t, lens, fov)
 		webcam(lens, fov, 0.2 + 0.8 * Props.over(t / 0.16))
 		local u = math.clamp((t - 0.12) / 0.6, 0, 1)
 		local value = 2000 - 1700 * (1 - (1 - u) ^ 2.2)
 		value = if u >= 1 then 300 else math.floor(value / 7) * 7
 		digits:Tint(if u >= 1 then Color3.fromRGB(255, 120, 104) else Props.Cream)
 		local jump = if u >= 1 then 1 + 0.35 * math.max(0, 1 - (t - 0.72) * 9) else 1
-		-- Turned round: a number is read from the side it looks to.
+		local tall = math.tan(math.rad(fov / 2))
+		-- Turned round: a number is read from the side it looks to. It keeps its size when the lens crashes in.
 		digits:Show(
 			value,
-			lens
-				* CFrame.new(0, -math.tan(math.rad(fov / 2)) * 0.56, -0.96 + 0.1 * (jump - 1))
-				* CFrame.Angles(0, math.pi, 0)
+			lens * CFrame.new(0, -tall * 0.56, -0.96 * 0.404 / tall + 0.1 * (jump - 1)) * CFrame.Angles(0, math.pi, 0)
 		)
 	end)
 end
@@ -65,6 +88,7 @@ local function house(stage: Stage): Model
 	return rook
 end
 
+-- The shadow comes first, then the wind it pushes down, then the thing itself, until its sole is the whole picture.
 local function lookUp(stage: Stage)
 	stage:Pose(1, "Idle")
 	stage:Pose(2, "LookUp")
@@ -74,11 +98,26 @@ local function lookUp(stage: Stage)
 	if not stage.Close then
 		return -- seen from outside it only falls in the next shot
 	end
+	stage:Rim(2, IVORY, { Side = 1, Width = 0.06 })
+	Air.motes(
+		stage,
+		Vector3.new(0, 6, 0),
+		Vector3.new(16, 14, 16),
+		{ Wind = Vector3.new(2, -16, 1), Count = 40, Size = 0.16 }
+	)
+	Air.dust(stage, 0.3, Vector3.zero, 11, { Seconds = 0.9, Count = 26, Size = 1.6, Up = 0.3 })
+	local dark = Instance.new("ColorCorrectionEffect")
+	dark.Name = "FxTint"
+	dark.Parent = game:GetService("Lighting")
+	stage.Maid:Add(dark)
 	local rook = house(stage)
 	stage.Maid:Add(rook)
 	stage:Each(function(t)
-		local u = t / stage.Seconds
-		rook:PivotTo(spot * CFrame.new(0, 150 * (1 - u) ^ 1.2 + 9, 0) * CFrame.Angles(0, u * 0.6, 0))
+		local u = math.min(1, t / stage.Seconds)
+		rook:PivotTo(spot * CFrame.new(0, 150 * (1 - u) ^ 1.25 + 5.6, 0) * CFrame.Angles(0, u * 0.7, 0))
+		dark.Brightness = -0.16 * Props.smooth(u * 1.6)
+		dark.Contrast = 0.2 * u
+		dark.Saturation = -0.4 * u
 	end)
 end
 
@@ -92,8 +131,16 @@ local function impact(at: CFrame)
 end
 
 local function theRook(stage: Stage)
+	stage:Hold(HIT_AT - 0.02, 0.08) -- a breath without a sound
+	stage:Impact(HIT_AT, Impacts.slam(SPOT))
 	stage:Pose(1, "Winces")
 	stage:Pose(2, "LookUp", { From = 0.6 })
+	stage:Shake(HIT_AT, Vector3.new(0, 1.1, 0), 0.6, 2)
+	stage:Rim(1, BRASS, { Side = 1, Width = 0.1 })
+	stage:Grade({ Contrast = 0.16, Saturation = 0.05 })
+	Air.shatter(stage, HIT_AT, SPOT, 9)
+	Air.dust(stage, HIT_AT, SPOT, 17, { Count = 30, Size = 4.4, Seconds = 1.4 })
+	Air.shock(stage, HIT_AT, SPOT, 30, IVORY)
 	stage:Sound("SceneHouse", HIT_AT)
 	local spot = stage.Origin * CFrame.new(SPOT)
 	local rook = house(stage)
@@ -153,6 +200,10 @@ local BREAKS_AT = 0.16
 
 local function getOuttaHere(stage: Stage)
 	stage:Pose(1, "GetOut")
+	stage:Rim(1, BRASS, { Side = -1 })
+	stage:Focus(7, 4, 0.35)
+	stage:Shake(BREAKS_AT, Vector3.new(0, 0.12, 0), 0.4, 1)
+	Air.motes(stage, Vector3.new(0, 4, 2), Vector3.new(14, 9, 14), { Wind = Vector3.new(1.5, -0.6, -2), Count = 40 })
 	stage:Sound("SceneBreaks", BREAKS_AT)
 	stage:Sound("SceneLaugh", 0.2)
 	local rook = stage.Memory.House :: Model?

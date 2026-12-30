@@ -32,7 +32,7 @@ return function(T)
 		for i, shot in scene.Shots do
 			full += shot.Seconds
 			windUp += if shot.WindUp then shot.Seconds else 0
-			T.truthy(table.find(EASES, shot.Ease) and table.find(OUTS, shot.Out), `{where} shot {i}`)
+			T.truthy((shot.Keys or table.find(EASES, shot.Ease)) and table.find(OUTS, shot.Out), `{where} shot {i}`)
 			T.truthy(shot.From or i == #scene.Shots, `{where}: only the last shot may have no camera`)
 			checkStand(`{where} shot {i}`, shot)
 			local last = 0

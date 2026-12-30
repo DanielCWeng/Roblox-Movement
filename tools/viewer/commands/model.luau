@@ -1,7 +1,8 @@
 --[[
 	viewer model <name>   a model from several angles.
 	<name> is something in Workspace (TrainingDummy, Arena.Rook ...), "Player" for a joining player's character, or an
-	entry in scenes/models.luau, or a character's id (the game's own Costumes.mannequin). --call Module.function --args "1, Color3.new(1, 0, 0)" shows whatever a function builds.
+	entry in scenes/models.luau, or a character's id (the game's own Costumes.mannequin).
+	--call Module.function --args "1, Color3.new(1, 0, 0)" shows whatever a function builds.
 ]]
 local luau = require("@lune/luau")
 local roblox = require("@lune/roblox")
@@ -14,9 +15,18 @@ local Stage = require("../lib/Stage")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
+local FOV = 30
+local FILL = 0.92 -- how much of the picture the model may take
+
 -- name -> turn around the model, height of the camera (degrees)
 local ANGLES: { [string]: { number } } = {
-	front = { 0, 6 }, ["three-quarter"] = { 35, 14 }, side = { 90, 6 }, back = { 180, 6 }, ["back-quarter"] = { 215, 14 }, top = { 0, 80 }, low = { 25, -20 },
+	front = { 0, 6 },
+	["three-quarter"] = { 35, 14 },
+	side = { 90, 6 },
+	back = { 180, 6 },
+	["back-quarter"] = { 215, 14 },
+	top = { 0, 80 },
+	low = { 25, -20 },
 }
 
 local function build(stage: any, machine: any, call: string, args: string): any
@@ -77,50 +87,85 @@ local function box(item: any): (any, any)
 	return (lo + hi) / 2, hi - lo
 end
 
+-- The camera's rotation; yaw 0 looks at the model's front (its -Z side).
+local function lookFrom(facing: any, yaw: number, pitch: number): any
+	local a, b = math.rad(pitch), math.rad(yaw)
+	local out = facing * Vector3.new(-math.sin(b) * math.cos(a), math.sin(a), -math.cos(b) * math.cos(a))
+	return CFrame.lookAt(Vector3.zero, -out, if math.abs(pitch) > 75 then facing * -Vector3.zAxis else Vector3.yAxis)
+end
+
+local function distanceToFit(rotation: any, size: any): number
+	local slope = math.tan(math.rad(FOV / 2)) * FILL
+	local distance = 0
+	for corner = 0, 7 do
+		local at = Vector3.new(corner % 2 - 0.5, corner // 2 % 2 - 0.5, corner // 4 - 0.5) * size
+		local p = rotation:PointToObjectSpace(at)
+		distance = math.max(distance, math.max(math.abs(p.X), math.abs(p.Y)) / slope + p.Z)
+	end
+	return distance
+end
+
 return function(args: any)
 	local name = args.words[1] or error("which model? e.g. viewer model TrainingDummy", 0)
 	local stage = Stage.new(args:stage())
 	local machine = stage:player().client
-	local recipe = if args.options.call then { call = args.options.call, args = args:text("args", "") } else MODELS[name]
+	local recipe = if args.options.call
+		then { call = args.options.call, args = args:text("args", "") }
+		else MODELS[name]
 	local item
 	if name == "Player" then
 		item = stage:player():character()
 	elseif recipe then
 		item = build(stage, machine, recipe.call, recipe.args)
 	else
-		item = find(stage, name) or mannequin(stage, name) or error(`no model called {name} in Workspace, scenes/models.luau or the characters`, 0)
+		item = find(stage, name)
+			or mannequin(stage, name)
+			or error(`no model called {name} in Workspace, scenes/models.luau or the characters`, 0)
 	end
 	local center, size = box(item)
 	-- Characters are looked at from their own front; everything else from the world's -Z side.
 	local root = item:FindFirstChild("HumanoidRootPart")
 	local facing = if root then root.CFrame.Rotation else CFrame.identity
 	local turn = args:number("turn", nil)
-	local cells = {}
-	local side = args:number("size", 512)
-	local fov = 30
-	local reach = size.Magnitude / 2 / math.sin(math.rad(fov / 2)) * args:number("fit", 0.86)
-	local function add(label: string, yaw: number, pitch: number)
-		-- Yaw 0 looks at the model's front (its -Z side).
-		local out = CFrame.fromEulerAnglesYXZ(math.rad(pitch), math.rad(yaw), 0):VectorToWorldSpace(-Vector3.zAxis)
-		out = Vector3.new(out.X, math.sin(math.rad(pitch)), out.Z)
-		local from = center + facing * (out.Unit * reach)
-		local up = if math.abs(pitch) > 75 then facing * -Vector3.zAxis else Vector3.yAxis
-		local cf = CFrame.lookAt(from, center, up)
-		local frame = Export.frame(stage.renderer, machine, { camera = { cf = cf, fov = fov }, only = { item }, gui = false, width = side, height = side, samples = 3 })
-		table.insert(cells, { frame = frame, label = label })
-	end
+	local views = {}
 	if turn then
 		for i = 0, turn - 1 do
-			add(`{math.round(i * 360 / turn)} degrees`, i * 360 / turn, 10)
+			table.insert(views, { label = `{math.round(i * 360 / turn)} degrees`, yaw = i * 360 / turn, pitch = 10 })
 		end
 	else
 		for _, v in args:list("views", { "front", "three-quarter", "side", "back", "top", "low" }) do
-			local a = ANGLES[v] or error(`unknown angle "{v}"`, 0)
-			add(v, a[1], a[2])
+			local angle = ANGLES[v] or error(`unknown angle "{v}"`, 0)
+			table.insert(views, { label = v, yaw = angle[1], pitch = angle[2] })
 		end
 	end
+	local side = args:number("size", 512)
+	-- One distance for every view, so that sizes compare: the nearest one from which no view cuts anything off.
+	local distance = 0
+	for _, v in views do
+		v.rotation = lookFrom(facing, v.yaw, v.pitch)
+		distance = math.max(distance, distanceToFit(v.rotation, size))
+	end
+	distance *= args:number("fit", 1)
+	local cells = {}
+	for _, v in views do
+		local cf = CFrame.new(center) * v.rotation * CFrame.new(0, 0, distance)
+		local frame = Export.frame(
+			stage.renderer,
+			machine,
+			{ camera = { cf = cf, fov = FOV }, only = { item }, gui = false, width = side, height = side, samples = 3 }
+		)
+		table.insert(cells, { frame = frame, label = v.label })
+	end
 	local path = args:text("out", `out/model-{name}.png`)
-	stage:sheet(path, cells, { columns = args:number("columns", 3), cellWidth = side, title = string.format("%s   %.1f x %.1f x %.1f studs", name, size.X, size.Y, size.Z) })
+	stage:sheet(
+		path,
+		cells,
+		{
+			columns = args:number("columns", 3),
+			cellWidth = side,
+			title = string.format("%s   %.1f x %.1f x %.1f studs", name, size.X, size.Y, size.Z),
+		}
+	)
 	stage:draw()
 	stage:report()
 end

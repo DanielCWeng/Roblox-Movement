@@ -57,18 +57,66 @@ local PARTS = {
 			FaceCenterAttachment = { 0, 0, 0 },
 		},
 	},
-	{ "LeftUpperArm", { 1, 1.169, 1 }, { LeftShoulderRigAttachment = { 0.5, 0.394, 0 }, LeftElbowRigAttachment = { 0, -0.334, 0 }, LeftShoulderAttachment = { 0, 0.583, 0 } } },
-	{ "RightUpperArm", { 1, 1.169, 1 }, { RightShoulderRigAttachment = { -0.5, 0.394, 0 }, RightElbowRigAttachment = { 0, -0.334, 0 }, RightShoulderAttachment = { 0, 0.583, 0 } } },
-	{ "LeftLowerArm", { 1, 1.052, 1 }, { LeftElbowRigAttachment = { 0, 0.259, 0 }, LeftWristRigAttachment = { 0, -0.501, 0 } } },
-	{ "RightLowerArm", { 1, 1.052, 1 }, { RightElbowRigAttachment = { 0, 0.259, 0 }, RightWristRigAttachment = { 0, -0.501, 0 } } },
+	{
+		"LeftUpperArm",
+		{ 1, 1.169, 1 },
+		{
+			LeftShoulderRigAttachment = { 0.5, 0.394, 0 },
+			LeftElbowRigAttachment = { 0, -0.334, 0 },
+			LeftShoulderAttachment = { 0, 0.583, 0 },
+		},
+	},
+	{
+		"RightUpperArm",
+		{ 1, 1.169, 1 },
+		{
+			RightShoulderRigAttachment = { -0.5, 0.394, 0 },
+			RightElbowRigAttachment = { 0, -0.334, 0 },
+			RightShoulderAttachment = { 0, 0.583, 0 },
+		},
+	},
+	{
+		"LeftLowerArm",
+		{ 1, 1.052, 1 },
+		{ LeftElbowRigAttachment = { 0, 0.259, 0 }, LeftWristRigAttachment = { 0, -0.501, 0 } },
+	},
+	{
+		"RightLowerArm",
+		{ 1, 1.052, 1 },
+		{ RightElbowRigAttachment = { 0, 0.259, 0 }, RightWristRigAttachment = { 0, -0.501, 0 } },
+	},
 	{ "LeftHand", { 1, 0.3, 1 }, { LeftWristRigAttachment = { 0, 0.125, 0 }, LeftGripAttachment = { 0, -0.15, 0 } } },
-	{ "RightHand", { 1, 0.3, 1 }, { RightWristRigAttachment = { 0, 0.125, 0 }, RightGripAttachment = { 0, -0.15, 0 } } },
-	{ "LeftUpperLeg", { 1, 1.217, 1 }, { LeftHipRigAttachment = { 0, 0.421, 0 }, LeftKneeRigAttachment = { 0, -0.401, 0 } } },
-	{ "RightUpperLeg", { 1, 1.217, 1 }, { RightHipRigAttachment = { 0, 0.421, 0 }, RightKneeRigAttachment = { 0, -0.401, 0 } } },
-	{ "LeftLowerLeg", { 1, 1.193, 1 }, { LeftKneeRigAttachment = { 0, 0.379, 0 }, LeftAnkleRigAttachment = { 0, -0.547, 0 } } },
-	{ "RightLowerLeg", { 1, 1.193, 1 }, { RightKneeRigAttachment = { 0, 0.379, 0 }, RightAnkleRigAttachment = { 0, -0.547, 0 } } },
+	{
+		"RightHand",
+		{ 1, 0.3, 1 },
+		{ RightWristRigAttachment = { 0, 0.125, 0 }, RightGripAttachment = { 0, -0.15, 0 } },
+	},
+	{
+		"LeftUpperLeg",
+		{ 1, 1.217, 1 },
+		{ LeftHipRigAttachment = { 0, 0.421, 0 }, LeftKneeRigAttachment = { 0, -0.401, 0 } },
+	},
+	{
+		"RightUpperLeg",
+		{ 1, 1.217, 1 },
+		{ RightHipRigAttachment = { 0, 0.421, 0 }, RightKneeRigAttachment = { 0, -0.401, 0 } },
+	},
+	{
+		"LeftLowerLeg",
+		{ 1, 1.193, 1 },
+		{ LeftKneeRigAttachment = { 0, 0.379, 0 }, LeftAnkleRigAttachment = { 0, -0.547, 0 } },
+	},
+	{
+		"RightLowerLeg",
+		{ 1, 1.193, 1 },
+		{ RightKneeRigAttachment = { 0, 0.379, 0 }, RightAnkleRigAttachment = { 0, -0.547, 0 } },
+	},
 	{ "LeftFoot", { 1, 0.3, 1 }, { LeftAnkleRigAttachment = { 0, 0.102, 0 }, LeftFootAttachment = { 0, -0.15, 0 } } },
-	{ "RightFoot", { 1, 0.3, 1 }, { RightAnkleRigAttachment = { 0, 0.102, 0 }, RightFootAttachment = { 0, -0.15, 0 } } },
+	{
+		"RightFoot",
+		{ 1, 0.3, 1 },
+		{ RightAnkleRigAttachment = { 0, 0.102, 0 }, RightFootAttachment = { 0, -0.15, 0 } },
+	},
 }
 
 -- joint = { parent part, child part }; the joint lives in the child part.
@@ -91,11 +139,22 @@ local JOINTS = {
 }
 
 local REGION = {
-	Head = "Head", UpperTorso = "Torso", LowerTorso = "Torso", HumanoidRootPart = "Torso",
-	LeftUpperArm = "LeftArm", LeftLowerArm = "LeftArm", LeftHand = "LeftArm",
-	RightUpperArm = "RightArm", RightLowerArm = "RightArm", RightHand = "RightArm",
-	LeftUpperLeg = "LeftLeg", LeftLowerLeg = "LeftLeg", LeftFoot = "LeftLeg",
-	RightUpperLeg = "RightLeg", RightLowerLeg = "RightLeg", RightFoot = "RightLeg",
+	Head = "Head",
+	UpperTorso = "Torso",
+	LowerTorso = "Torso",
+	HumanoidRootPart = "Torso",
+	LeftUpperArm = "LeftArm",
+	LeftLowerArm = "LeftArm",
+	LeftHand = "LeftArm",
+	RightUpperArm = "RightArm",
+	RightLowerArm = "RightArm",
+	RightHand = "RightArm",
+	LeftUpperLeg = "LeftLeg",
+	LeftLowerLeg = "LeftLeg",
+	LeftFoot = "LeftLeg",
+	RightUpperLeg = "RightLeg",
+	RightLowerLeg = "RightLeg",
+	RightFoot = "RightLeg",
 }
 
 -- What a player who joins looks like when nothing dresses them: a plain skin, blue shirt, dark trousers.
@@ -127,7 +186,10 @@ function Rig.build(machine: any, name: string, colors: { [string]: any }, scale:
 		p.Size = v3(spec[2] :: any) * s
 		p.Color = colors[REGION[partName]] or Color3.fromRGB(163, 162, 165)
 		p.Material = Enum.Material.Plastic
-		p.CanCollide = partName == "HumanoidRootPart" or partName == "UpperTorso" or partName == "LowerTorso" or partName == "Head"
+		p.CanCollide = partName == "HumanoidRootPart"
+			or partName == "UpperTorso"
+			or partName == "LowerTorso"
+			or partName == "Head"
 		if partName == "HumanoidRootPart" then
 			p.Transparency = 1
 		end
@@ -153,7 +215,11 @@ function Rig.build(machine: any, name: string, colors: { [string]: any }, scale:
 			motor.Part0, motor.Part1, motor.C0, motor.C1 = part0, part1, c0, c1
 			motor.Parent = part1
 		else
-			for i, class in if joint[1] == "Root" then { "AnimationConstraint" } else { "AnimationConstraint", "BallSocketConstraint" } do
+			for i, class in
+				if joint[1] == "Root"
+					then { "AnimationConstraint" }
+					else { "AnimationConstraint", "BallSocketConstraint" }
+			do
 				local constraint = new(class)
 				constraint.Name = if i == 1 then joint[1] else joint[1] .. "BallSocket"
 				constraint.Attachment0, constraint.Attachment1 = part0[attachment], part1[attachment]

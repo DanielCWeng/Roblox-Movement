@@ -32,8 +32,21 @@ local Machine = {}
 Machine.__index = Machine
 
 local STARTING_SERVICES = {
-	"Workspace", "Players", "Lighting", "ReplicatedFirst", "ReplicatedStorage", "StarterGui", "StarterPack", "StarterPlayer",
-	"SoundService", "Teams", "TextChatService", "Chat", "RunService", "CollectionService", "GuiService",
+	"Workspace",
+	"Players",
+	"Lighting",
+	"ReplicatedFirst",
+	"ReplicatedStorage",
+	"StarterGui",
+	"StarterPack",
+	"StarterPlayer",
+	"SoundService",
+	"Teams",
+	"TextChatService",
+	"Chat",
+	"RunService",
+	"CollectionService",
+	"GuiService",
 }
 local MAX_LOG = 400
 
@@ -257,7 +270,10 @@ function Machine:run(script: any): any
 	environment.require = function(target: any): any
 		return self:require(target, script)
 	end
-	return luau.load(bytecode, { debugName = Instances.fullName(script), environment = environment, injectGlobals = false })
+	return luau.load(
+		bytecode,
+		{ debugName = Instances.fullName(script), environment = environment, injectGlobals = false }
+	)
 end
 
 -- "./Sibling", "../Uncle/Child", "@self/Child" and "@game/ReplicatedStorage/Thing".
@@ -271,7 +287,9 @@ local function resolvePath(machine: any, from: any, path: string): any
 		elseif piece == ".." then
 			node = if i == 1 then (from[PARENT] :: any)[PARENT] else node[PARENT]
 		elseif piece ~= "." and piece ~= "" then
-			local child = if node == machine.game then machine:service(piece, true) else Instances.findChild(node, piece)
+			local child = if node == machine.game
+				then machine:service(piece, true)
+				else Instances.findChild(node, piece)
 			if not child then
 				error(`could not find module "{path}" from {Instances.fullName(from)}`, 3)
 			end
@@ -361,7 +379,9 @@ function Machine:runsHere(script: any): boolean
 	local zone = script[ZONE][INFO].name
 	local context = script[INFO].name == "Script" and script.RunContext.Name or "Legacy"
 	if self.kind == "server" then
-		return script[INFO].name == "Script" and context ~= "Client" and (zone == "ServerScriptService" or zone == "Workspace" or context == "Server")
+		return script[INFO].name == "Script"
+			and context ~= "Client"
+			and (zone == "ServerScriptService" or zone == "Workspace" or context == "Server")
 	end
 	if context == "Client" then
 		return zone ~= "StarterPlayer" and zone ~= "StarterGui"
@@ -405,7 +425,9 @@ local MOUSE = { MouseButton1 = true, MouseButton2 = true, MouseButton3 = true }
 
 function Machine:inputObject(name: string, state: string, position: any?): any
 	local isMouse = MOUSE[name]
-	local isPad = string.sub(name, 1, 6) == "Button" or string.sub(name, 1, 4) == "DPad" or string.sub(name, 1, 5) == "Thumb"
+	local isPad = string.sub(name, 1, 6) == "Button"
+		or string.sub(name, 1, 4) == "DPad"
+		or string.sub(name, 1, 5) == "Thumb"
 	local kind = if name == "Touch"
 		then Enum.UserInputType.Touch
 		elseif isMouse then (Enum.UserInputType :: any)[name]
@@ -587,7 +609,11 @@ function Machine:stepTouches()
 		local signals = part[F.signals]
 		if signals.Touched and #signals.Touched.list > 0 and part.CanTouch ~= false then
 			for _, other in self:service("Workspace"):GetPartBoundsInBox(part[PROPS].CFrame, part[PROPS].Size) do
-				if other ~= part and (not other[PROPS].Anchored or not part[PROPS].Anchored) and Parts.assembly(other) ~= Parts.assembly(part) then
+				if
+					other ~= part
+					and (not other[PROPS].Anchored or not part[PROPS].Anchored)
+					and Parts.assembly(other) ~= Parts.assembly(part)
+				then
 					self:touch(part, other)
 				end
 			end

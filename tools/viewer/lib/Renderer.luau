@@ -34,7 +34,10 @@ end
 -- One picture file showing one frame.
 function Renderer:still(path: string, frame: any)
 	local index = self:add(frame)
-	table.insert(self.images, { out = path, w = frame.w, h = frame.h, cells = { { x = 0, y = 0, w = frame.w, h = frame.h, frame = index } } })
+	table.insert(
+		self.images,
+		{ out = path, w = frame.w, h = frame.h, cells = { { x = 0, y = 0, w = frame.w, h = frame.h, frame = index } } }
+	)
 end
 
 --[[
@@ -50,7 +53,13 @@ function Renderer:sheet(path: string, cells: { any }, options: any)
 	local top = if options.title then 34 else 0
 	local gap = 4
 	local rows = math.ceil(#cells / columns)
-	local image: any = { out = path, w = columns * (cw + gap) + gap, h = top + rows * (ch + caption + gap) + gap, cells = {}, labels = {} }
+	local image: any = {
+		out = path,
+		w = columns * (cw + gap) + gap,
+		h = top + rows * (ch + caption + gap) + gap,
+		cells = {},
+		labels = {},
+	}
 	if options.title then
 		table.insert(image.labels, { x = 10, y = 24, text = options.title, size = 20 })
 	end

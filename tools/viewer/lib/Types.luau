@@ -53,7 +53,11 @@ Types.Vector3 = extend(Vector3, {
 		return NORMALS[id.Name]
 	end,
 	FromAxis = function(axis: any): any
-		return Vector3.new(if axis.Name == "X" then 1 else 0, if axis.Name == "Y" then 1 else 0, if axis.Name == "Z" then 1 else 0)
+		return Vector3.new(
+			if axis.Name == "X" then 1 else 0,
+			if axis.Name == "Y" then 1 else 0,
+			if axis.Name == "Z" then 1 else 0
+		)
 	end,
 })
 
@@ -94,7 +98,14 @@ local function enumItem(value: any, kind: any, default: any): any
 end
 
 Types.TweenInfo = {
-	new = function(time: number?, style: any, direction: any, repeatCount: number?, reverses: boolean?, delayTime: number?): any
+	new = function(
+		time: number?,
+		style: any,
+		direction: any,
+		repeatCount: number?,
+		reverses: boolean?,
+		delayTime: number?
+	): any
 		return marked("TweenInfo", {
 			Time = time or 1,
 			EasingStyle = enumItem(style, Enum.EasingStyle, Enum.EasingStyle.Quad),
@@ -201,7 +212,10 @@ end
 
 Types.PathWaypoint = {
 	new = function(position: any, action: any, label: string?): any
-		return marked("PathWaypoint", { Position = position, Action = action or Enum.PathWaypointAction.Walk, Label = label or "" })
+		return marked(
+			"PathWaypoint",
+			{ Position = position, Action = action or Enum.PathWaypointAction.Walk, Label = label or "" }
+		)
 	end,
 }
 
@@ -215,7 +229,15 @@ function Types.dateTime(now: () -> number): any
 			end,
 			ToUniversalTime = function()
 				local d = os.date("!*t", math.floor(seconds)) :: any
-				return { Year = d.year, Month = d.month, Day = d.day, Hour = d.hour, Minute = d.min, Second = d.sec, Millisecond = 0 }
+				return {
+					Year = d.year,
+					Month = d.month,
+					Day = d.day,
+					Hour = d.hour,
+					Minute = d.min,
+					Second = d.sec,
+					Millisecond = 0,
+				}
 			end,
 			FormatUniversalTime = function(_, _format)
 				return os.date("!%Y-%m-%d %H:%M", math.floor(seconds))
@@ -248,8 +270,25 @@ Types.globals = {
 }
 for _, name in
 	{
-		"Vector2", "Color3", "UDim2", "UDim", "ColorSequence", "NumberSequence", "NumberSequenceKeypoint", "ColorSequenceKeypoint",
-		"NumberRange", "Ray", "Region3", "Rect", "Font", "Axes", "Faces", "PhysicalProperties", "BrickColor", "Enum", "Content",
+		"Vector2",
+		"Color3",
+		"UDim2",
+		"UDim",
+		"ColorSequence",
+		"NumberSequence",
+		"NumberSequenceKeypoint",
+		"ColorSequenceKeypoint",
+		"NumberRange",
+		"Ray",
+		"Region3",
+		"Rect",
+		"Font",
+		"Axes",
+		"Faces",
+		"PhysicalProperties",
+		"BrickColor",
+		"Enum",
+		"Content",
 	}
 do
 	Types.globals[name] = roblox[name]

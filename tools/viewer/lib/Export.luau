@@ -24,7 +24,12 @@ local eachDescendant, isA = Instances.eachDescendant, Instances.isA
 local MAX_SCREEN = 2048 -- longest side of a SurfaceGui canvas
 local FACES = { Right = 0, Left = 1, Top = 2, Bottom = 3, Back = 4, Front = 5 }
 local FACE_DIRECTION = {
-	Right = Vector3.xAxis, Left = -Vector3.xAxis, Top = Vector3.yAxis, Bottom = -Vector3.yAxis, Back = Vector3.zAxis, Front = -Vector3.zAxis,
+	Right = Vector3.xAxis,
+	Left = -Vector3.xAxis,
+	Top = Vector3.yAxis,
+	Bottom = -Vector3.yAxis,
+	Back = Vector3.zAxis,
+	Front = -Vector3.zAxis,
 }
 local BODY = { UpperTorso = true, LowerTorso = true }
 for _, side in { "Left", "Right" } do
@@ -32,7 +37,15 @@ for _, side in { "Left", "Right" } do
 		BODY[side .. piece] = true
 	end
 end
-local MESH_SHAPES = { Brick = "Box", Head = "Head", Torso = "RoundedBox", Sphere = "Ellipsoid", Cylinder = "Cylinder", Wedge = "Wedge", CornerWedge = "CornerWedge" }
+local MESH_SHAPES = {
+	Brick = "Box",
+	Head = "Head",
+	Torso = "RoundedBox",
+	Sphere = "Ellipsoid",
+	Cylinder = "Cylinder",
+	Wedge = "Wedge",
+	CornerWedge = "CornerWedge",
+}
 
 ------------------------------------------------------------------------------------------------
 -- Solids
@@ -48,7 +61,9 @@ local function solidShape(world: any, part: any): (string, any, any)
 			local shape = "Box"
 			if class == "CylinderMesh" then
 				-- The old cylinder mesh stands upright.
-				return "Cylinder", Vector3.new(size.Y * scale.Y, size.X * scale.X, size.Z * scale.Z), cf * CFrame.new(offset) * CFrame.Angles(0, 0, math.pi / 2)
+				return "Cylinder",
+					Vector3.new(size.Y * scale.Y, size.X * scale.X, size.Z * scale.Z),
+					cf * CFrame.new(offset) * CFrame.Angles(0, 0, math.pi / 2)
 			elseif class == "SpecialMesh" then
 				local kind = m.MeshType.Name
 				if MESH_SHAPES[kind] then
@@ -59,7 +74,9 @@ local function solidShape(world: any, part: any): (string, any, any)
 				if kind == "Sphere" or kind == "Head" then
 					-- The head mesh is drawn 1.25 times the part.
 					local grow = if kind == "Head" then 1.25 else 1
-					return shape, Vector3.new(size.X * scale.X, size.Y * scale.Y, size.Z * scale.Z) * grow, cf * CFrame.new(offset)
+					return shape,
+						Vector3.new(size.X * scale.X, size.Y * scale.Y, size.Z * scale.Z) * grow,
+						cf * CFrame.new(offset)
 				end
 			end
 			return shape, Vector3.new(size.X * scale.X, size.Y * scale.Y, size.Z * scale.Z), cf * CFrame.new(offset)
@@ -103,13 +120,22 @@ local function partEntry(state: any, part: any): any
 	local decals
 	for _, c in part[CHILDREN] do
 		local class = c[INFO].name
-		if (class == "Decal" or class == "Texture") and c.Transparency < 1 and c.Texture ~= "" and not (hidden >= 1 and c.Name == "face") then
+		if
+			(class == "Decal" or class == "Texture")
+			and c.Transparency < 1
+			and c.Texture ~= ""
+			and not (hidden >= 1 and c.Name == "face")
+		then
 			state.picture(c.Texture)
 			decals = decals or {}
 			table.insert(decals, {
-				face = FACES[c.Face.Name], img = c.Texture, c = color(c.Color3),
+				face = FACES[c.Face.Name],
+				img = c.Texture,
+				c = color(c.Color3),
 				a = round((1 - c.Transparency) * (1 - (part[PROPS].LocalTransparencyModifier or 0))),
-				tile = if class == "Texture" then { c.StudsPerTileU, c.StudsPerTileV, c.OffsetStudsU, c.OffsetStudsV } else nil,
+				tile = if class == "Texture"
+					then { c.StudsPerTileU, c.StudsPerTileV, c.OffsetStudsU, c.OffsetStudsV }
+					else nil,
 			})
 		end
 	end
@@ -122,11 +148,19 @@ local function partEntry(state: any, part: any): any
 			-- Laid out at full size; the picture is only made smaller when the canvas is huge.
 			ExportGui.layer({ ops = ops, viewport = state.viewport, image = state.picture }, layer, 0, 0, w, h)
 			if shrink < 1 then
-				state.world:unmodelled(`SurfaceGui {layer.Name}: canvas {math.round(w)}x{math.round(h)} is cut off at {MAX_SCREEN}`)
+				state.world:unmodelled(
+					`SurfaceGui {layer.Name}: canvas {math.round(w)}x{math.round(h)} is cut off at {MAX_SCREEN}`
+				)
 			end
-			table.insert(state.out.screens, { w = math.min(MAX_SCREEN, math.round(w)), h = math.min(MAX_SCREEN, math.round(h)), ops = ops })
+			table.insert(
+				state.out.screens,
+				{ w = math.min(MAX_SCREEN, math.round(w)), h = math.min(MAX_SCREEN, math.round(h)), ops = ops }
+			)
 			decals = decals or {}
-			table.insert(decals, { face = FACES[layer.Face.Name], screen = #state.out.screens - 1, lit = layer.LightInfluence })
+			table.insert(
+				decals,
+				{ face = FACES[layer.Face.Name], screen = #state.out.screens - 1, lit = layer.LightInfluence }
+			)
 		end
 	end
 	if hidden >= 0.99 and not decals then
@@ -158,7 +192,14 @@ local function light(state: any, item: any)
 		return
 	end
 	local class = item[INFO].name
-	local entry: any = { k = if class == "PointLight" then 0 else 1, c = color(item.Color), r = item.Range, b = item.Brightness, sh = item.Shadows, p = vector(frame.Position) }
+	local entry: any = {
+		k = if class == "PointLight" then 0 else 1,
+		c = color(item.Color),
+		r = item.Range,
+		b = item.Brightness,
+		sh = item.Shadows,
+		p = vector(frame.Position),
+	}
 	if class ~= "PointLight" then
 		local direction = FACE_DIRECTION[item.Face.Name]
 		entry.d = vector(frame:VectorToWorldSpace(direction))
@@ -168,7 +209,17 @@ local function light(state: any, item: any)
 	table.insert(state.out.lights, entry)
 end
 
-local function quad(state: any, corners: { any }, uv: { number }, c0: any, c1: any, a0: number, a1: number, image: string, source: any)
+local function quad(
+	state: any,
+	corners: { any },
+	uv: { number },
+	c0: any,
+	c1: any,
+	a0: number,
+	a1: number,
+	image: string,
+	source: any
+)
 	if a0 <= 0.002 and a1 <= 0.002 then
 		return
 	end
@@ -178,9 +229,21 @@ local function quad(state: any, corners: { any }, uv: { number }, c0: any, c1: a
 	end
 	local strength = source.Brightness
 	table.insert(state.out.quads, {
-		p = p, uv = uv, a = { round(a0), round(a1) },
-		c = { round(c0.R * strength), round(c0.G * strength), round(c0.B * strength), round(c1.R * strength), round(c1.G * strength), round(c1.B * strength) },
-		img = if image ~= "" then image else nil, e = round(source.LightEmission), inf = round(source.LightInfluence), z = if source[INFO].members.ZOffset then round(source.ZOffset) else 0,
+		p = p,
+		uv = uv,
+		a = { round(a0), round(a1) },
+		c = {
+			round(c0.R * strength),
+			round(c0.G * strength),
+			round(c0.B * strength),
+			round(c1.R * strength),
+			round(c1.G * strength),
+			round(c1.B * strength),
+		},
+		img = if image ~= "" then image else nil,
+		e = round(source.LightEmission),
+		inf = round(source.LightInfluence),
+		z = if source[INFO].members.ZOffset then round(source.ZOffset) else 0,
 	})
 end
 
@@ -198,7 +261,10 @@ local function particles(state: any, emitter: any)
 			if orientation == "FacingCameraWorldUp" then
 				y = Vector3.yAxis
 				x = look:Cross(y).Unit
-			elseif (orientation == "VelocityParallel" or orientation == "VelocityPerpendicular") and p.velocity.Magnitude > 1e-3 then
+			elseif
+				(orientation == "VelocityParallel" or orientation == "VelocityPerpendicular")
+				and p.velocity.Magnitude > 1e-3
+			then
 				local v = p.velocity.Unit
 				if orientation == "VelocityParallel" then
 					y = v
@@ -224,7 +290,17 @@ local function particles(state: any, emitter: any)
 				u1, v1 = u0 + 1 / grid, v0 + 1 / grid
 			end
 			local m = p.position
-			quad(state, { m - ax + ay, m + ax + ay, m + ax - ay, m - ax - ay }, { u0, v0, u1, v0, u1, v1, u0, v1 }, p.color, p.color, p.alpha, p.alpha, image, emitter)
+			quad(
+				state,
+				{ m - ax + ay, m + ax + ay, m + ax - ay, m - ax - ay },
+				{ u0, v0, u1, v0, u1, v1, u0, v1 },
+				p.color,
+				p.color,
+				p.alpha,
+				p.alpha,
+				image,
+				emitter
+			)
 		end
 	end
 end
@@ -246,8 +322,19 @@ local function ribbon(state: any, points: { any }, source: any, offset: number)
 		local whole = math.floor(math.min(ua, ub))
 		ua, ub = ua - whole, ub - whole
 		local ca, cb = Types.sampleColor(source.Color, a.t), Types.sampleColor(source.Color, b.t)
-		local ta, tb = 1 - Types.sampleNumber(source.Transparency, a.t), 1 - Types.sampleNumber(source.Transparency, b.t)
-		quad(state, { a.position + a.side, a.position - a.side, b.position - b.side, b.position + b.side }, { ua, 0, ua, 1, ub, 1, ub, 0 }, ca, cb, ta, tb, image, source)
+		local ta, tb =
+			1 - Types.sampleNumber(source.Transparency, a.t), 1 - Types.sampleNumber(source.Transparency, b.t)
+		quad(
+			state,
+			{ a.position + a.side, a.position - a.side, b.position - b.side, b.position + b.side },
+			{ ua, 0, ua, 1, ub, 1, ub, 0 },
+			ca,
+			cb,
+			ta,
+			tb,
+			image,
+			source
+		)
 	end
 end
 
@@ -284,7 +371,15 @@ local function beam(state: any, item: any)
 			local up = f0.UpVector:Lerp(f1.UpVector, t)
 			side = if up.Magnitude > 1e-4 then up.Unit else f0.UpVector
 		end
-		table.insert(points, { position = position, side = side * ((item.Width0 + (item.Width1 - item.Width0) * t) / 2), t = t, length = length })
+		table.insert(
+			points,
+			{
+				position = position,
+				side = side * ((item.Width0 + (item.Width1 - item.Width0) * t) / 2),
+				t = t,
+				length = length,
+			}
+		)
 	end
 	ribbon(state, points, item, -(state.time * item.TextureSpeed) % 1)
 end
@@ -303,7 +398,10 @@ local function trail(state: any, item: any)
 	local a0, a1 = item.Attachment0, item.Attachment1
 	if item.Enabled and a0 and a1 and a0[ZONE] and a1[ZONE] and #list > 0 then
 		-- The newest piece reaches all the way to the attachments.
-		table.insert(list, { t = state.time, a = Parts.attachmentWorld(a0).Position, b = Parts.attachmentWorld(a1).Position })
+		table.insert(
+			list,
+			{ t = state.time, a = Parts.attachmentWorld(a0).Position, b = Parts.attachmentWorld(a1).Position }
+		)
 	end
 	for i = #list, 1, -1 do
 		local p = list[i]
@@ -333,9 +431,27 @@ end
 -- Highlights and handle adornments
 ------------------------------------------------------------------------------------------------
 
-local function overlay(state: any, parts: { any }, fill: any, fillAlpha: number, outline: any, outlineAlpha: number, onTop: boolean)
+local function overlay(
+	state: any,
+	parts: { any },
+	fill: any,
+	fillAlpha: number,
+	outline: any,
+	outlineAlpha: number,
+	onTop: boolean
+)
 	if #parts > 0 and (fillAlpha > 0 or outlineAlpha > 0) then
-		table.insert(state.out.overlays, { parts = parts, fill = color(fill), fa = round(fillAlpha), outline = color(outline), oa = round(outlineAlpha), top = onTop })
+		table.insert(
+			state.out.overlays,
+			{
+				parts = parts,
+				fill = color(fill),
+				fa = round(fillAlpha),
+				outline = color(outline),
+				oa = round(outlineAlpha),
+				top = onTop,
+			}
+		)
 	end
 end
 
@@ -352,7 +468,15 @@ local function highlight(state: any, item: any)
 	end
 	take(target)
 	eachDescendant(target, take)
-	overlay(state, parts, item.FillColor, 1 - item.FillTransparency, item.OutlineColor, 1 - item.OutlineTransparency, item.DepthMode.Name == "AlwaysOnTop")
+	overlay(
+		state,
+		parts,
+		item.FillColor,
+		1 - item.FillTransparency,
+		item.OutlineColor,
+		1 - item.OutlineTransparency,
+		item.DepthMode.Name == "AlwaysOnTop"
+	)
 end
 
 -- A box drawn as a faint fill with bright edges: hitboxes, selection boxes.
@@ -363,16 +487,38 @@ function Export.wireBox(frame: any, cf: any, size: any, tint: any, options: any?
 	local edges = {}
 	for _, i in { -1, 1 } do
 		for _, j in { -1, 1 } do
-			table.insert(edges, { s = "Box", z = { size.X + thick, thick, thick }, f = frameOf(cf * CFrame.new(0, y * i, z * j)) })
-			table.insert(edges, { s = "Box", z = { thick, size.Y + thick, thick }, f = frameOf(cf * CFrame.new(x * i, 0, z * j)) })
-			table.insert(edges, { s = "Box", z = { thick, thick, size.Z + thick }, f = frameOf(cf * CFrame.new(x * i, y * j, 0)) })
+			table.insert(
+				edges,
+				{ s = "Box", z = { size.X + thick, thick, thick }, f = frameOf(cf * CFrame.new(0, y * i, z * j)) }
+			)
+			table.insert(
+				edges,
+				{ s = "Box", z = { thick, size.Y + thick, thick }, f = frameOf(cf * CFrame.new(x * i, 0, z * j)) }
+			)
+			table.insert(
+				edges,
+				{ s = "Box", z = { thick, thick, size.Z + thick }, f = frameOf(cf * CFrame.new(x * i, y * j, 0)) }
+			)
 		end
 	end
 	local top = o.onTop ~= false
 	if (o.fill or 0.16) > 0 then
-		table.insert(frame.overlays, { parts = { { s = "Box", z = vector(size), f = frameOf(cf) } }, fill = color(tint), fa = o.fill or 0.16, outline = { 1, 1, 1 }, oa = 0, top = top })
+		table.insert(
+			frame.overlays,
+			{
+				parts = { { s = "Box", z = vector(size), f = frameOf(cf) } },
+				fill = color(tint),
+				fa = o.fill or 0.16,
+				outline = { 1, 1, 1 },
+				oa = 0,
+				top = top,
+			}
+		)
 	end
-	table.insert(frame.overlays, { parts = edges, fill = color(tint), fa = o.edge or 0.95, outline = { 1, 1, 1 }, oa = 0, top = top })
+	table.insert(
+		frame.overlays,
+		{ parts = edges, fill = color(tint), fa = o.edge or 0.95, outline = { 1, 1, 1 }, oa = 0, top = top }
+	)
 end
 
 local function adornment(state: any, item: any)
@@ -395,10 +541,29 @@ local function adornment(state: any, item: any)
 	end
 	local class = item[INFO].name
 	if class == "SelectionBox" then
-		Export.wireBox(state.out, base, extent, item.Color3, { thickness = item.LineThickness, fill = 1 - item.SurfaceTransparency, edge = 1 - item.Transparency, onTop = false })
+		Export.wireBox(
+			state.out,
+			base,
+			extent,
+			item.Color3,
+			{
+				thickness = item.LineThickness,
+				fill = 1 - item.SurfaceTransparency,
+				edge = 1 - item.Transparency,
+				onTop = false,
+			}
+		)
 		return
 	elseif class == "SelectionSphere" then
-		overlay(state, { { s = "Ball", z = vector(extent), f = frameOf(base) } }, item.SurfaceColor3, 1 - item.SurfaceTransparency, item.Color3, 0, false)
+		overlay(
+			state,
+			{ { s = "Ball", z = vector(extent), f = frameOf(base) } },
+			item.SurfaceColor3,
+			1 - item.SurfaceTransparency,
+			item.Color3,
+			0,
+			false
+		)
 		return
 	end
 	local offset = item.SizeRelativeOffset
@@ -410,7 +575,11 @@ local function adornment(state: any, item: any)
 		entry = { s = "Ball", z = { item.Radius * 2, item.Radius * 2, item.Radius * 2 }, f = frameOf(cf) }
 	elseif class == "CylinderHandleAdornment" then
 		-- Its axis is Z.
-		entry = { s = "Cylinder", z = { item.Height, item.Radius * 2, item.Radius * 2 }, f = frameOf(cf * CFrame.Angles(0, math.pi / 2, 0)) }
+		entry = {
+			s = "Cylinder",
+			z = { item.Height, item.Radius * 2, item.Radius * 2 },
+			f = frameOf(cf * CFrame.Angles(0, math.pi / 2, 0)),
+		}
 	elseif class == "LineHandleAdornment" then
 		local thick = math.max(0.03, item.Thickness * 0.02)
 		entry = { s = "Box", z = { thick, thick, item.Length }, f = frameOf(cf * CFrame.new(0, 0, -item.Length / 2)) }
@@ -427,15 +596,32 @@ end
 
 local function environment(lighting: any): any
 	local env: any = {
-		clock = lighting.ClockTime, latitude = lighting.GeographicLatitude, brightness = lighting.Brightness, exposure = lighting.ExposureCompensation,
-		envDiffuse = lighting.EnvironmentDiffuseScale, envSpecular = lighting.EnvironmentSpecularScale, ambient = color(lighting.Ambient), outdoor = color(lighting.OutdoorAmbient),
-		shiftTop = color(lighting.ColorShift_Top), shiftBottom = color(lighting.ColorShift_Bottom), shadows = lighting.GlobalShadows,
-		fogStart = lighting.FogStart, fogEnd = round(lighting.FogEnd), fogColor = color(lighting.FogColor),
+		clock = lighting.ClockTime,
+		latitude = lighting.GeographicLatitude,
+		brightness = lighting.Brightness,
+		exposure = lighting.ExposureCompensation,
+		envDiffuse = lighting.EnvironmentDiffuseScale,
+		envSpecular = lighting.EnvironmentSpecularScale,
+		ambient = color(lighting.Ambient),
+		outdoor = color(lighting.OutdoorAmbient),
+		shiftTop = color(lighting.ColorShift_Top),
+		shiftBottom = color(lighting.ColorShift_Bottom),
+		shadows = lighting.GlobalShadows,
+		fogStart = lighting.FogStart,
+		fogEnd = round(lighting.FogEnd),
+		fogColor = color(lighting.FogColor),
 	}
 	for _, c in lighting[CHILDREN] do
 		local class = c[INFO].name
 		if class == "Atmosphere" then
-			env.atmosphere = { density = c.Density, offset = c.Offset, glare = c.Glare, haze = c.Haze, color = color(c.Color), decay = color(c.Decay) }
+			env.atmosphere = {
+				density = c.Density,
+				offset = c.Offset,
+				glare = c.Glare,
+				haze = c.Haze,
+				color = color(c.Color),
+				decay = color(c.Decay),
+			}
 		elseif class == "Sky" then
 			env.stars = math.min(1, c.StarCount / 3000)
 		elseif class == "Clouds" then
@@ -453,7 +639,17 @@ local function postEffects(world: any, lighting: any, camera: any): any
 			if e[INFO].isA.PostEffect and e.Enabled then
 				if class == "ColorCorrectionEffect" then
 					local t = e.TintColor
-					table.insert(post.grades, { round(e.Brightness), round(e.Contrast), round(e.Saturation), round(t.R), round(t.G), round(t.B) })
+					table.insert(
+						post.grades,
+						{
+							round(e.Brightness),
+							round(e.Contrast),
+							round(e.Saturation),
+							round(t.R),
+							round(t.G),
+							round(t.B),
+						}
+					)
 				elseif class == "BloomEffect" then
 					post.bloom = { e.Intensity, e.Size, e.Threshold }
 				elseif class == "BlurEffect" then
@@ -496,7 +692,9 @@ local function billboard(state: any, layer: any, list: { any })
 		return
 	end
 	local camera = state.camera
-	local position = base.Position + base:VectorToWorldSpace(layer.ExtentsOffsetWorldSpace * extent / 2) + base.Rotation * layer.StudsOffsetWorldSpace
+	local position = base.Position
+		+ base:VectorToWorldSpace(layer.ExtentsOffsetWorldSpace * extent / 2)
+		+ base.Rotation * layer.StudsOffsetWorldSpace
 	position += camera:VectorToWorldSpace(layer.StudsOffset + layer.ExtentsOffset * extent / 2)
 	local x, y, depth = project(state, position)
 	local distance = (position - camera.Position).Magnitude
@@ -529,10 +727,23 @@ local function nameTag(state: any, humanoid: any, list: { any })
 	end
 	local name = if humanoid.DisplayName ~= "" then humanoid.DisplayName else model.Name
 	local health = humanoid.HealthDisplayType.Name
-	local bar = distance < humanoid.HealthDisplayDistance and health ~= "AlwaysOff" and (health == "AlwaysOn" or humanoid.Health < humanoid.MaxHealth)
+	local bar = distance < humanoid.HealthDisplayDistance
+		and health ~= "AlwaysOff"
+		and (health == "AlwaysOn" or humanoid.Health < humanoid.MaxHealth)
 	local named = distance < humanoid.NameDisplayDistance and name ~= ""
 	if bar or named then
-		table.insert(list, { depth = distance, x = x, y = y, w = 1, h = 1, name = if named then name else nil, health = if bar then humanoid.Health / math.max(1, humanoid.MaxHealth) else nil })
+		table.insert(
+			list,
+			{
+				depth = distance,
+				x = x,
+				y = y,
+				w = 1,
+				h = 1,
+				name = if named then name else nil,
+				health = if bar then humanoid.Health / math.max(1, humanoid.MaxHealth) else nil,
+			}
+		)
 	end
 end
 
@@ -542,10 +753,16 @@ local function prompt(state: any, item: any, list: { any })
 		return
 	end
 	local parent = item[PARENT]
-	local at = if isA(parent, "BasePart") then parent[PROPS].CFrame.Position elseif isA(parent, "Model") then parent:GetPivot().Position else Parts.attachmentWorld(parent).Position
+	local at = if isA(parent, "BasePart")
+		then parent[PROPS].CFrame.Position
+		elseif isA(parent, "Model") then parent:GetPivot().Position
+		else Parts.attachmentWorld(parent).Position
 	local x, y, depth = project(state, at)
 	if depth > 0.3 then
-		table.insert(list, { depth = depth, x = x + item.UIOffset.X, y = y + item.UIOffset.Y, w = 1, h = 1, prompt = item, top = true })
+		table.insert(
+			list,
+			{ depth = depth, x = x + item.UIOffset.X, y = y + item.UIOffset.Y, w = 1, h = 1, prompt = item, top = true }
+		)
 	end
 end
 
@@ -557,9 +774,27 @@ local function drawPrompt(context: any, entry: any)
 	ExportGui.box(context, x, y, width, 72, 8, dark, 0.8)
 	ExportGui.box(context, x + 14, y + 14, 44, 44, 8, white, 0.9, 2)
 	ExportGui.text(context, item.KeyboardKeyCode.Name, x + 36, y + 36, 20, "Montserrat-Medium", white, 1)
-	ExportGui.text(context, item.ActionText, x + 72 + (width - 90) / 2, y + (if item.ObjectText ~= "" then 45 else 36), 19, "Montserrat-Medium", white, 1)
+	ExportGui.text(
+		context,
+		item.ActionText,
+		x + 72 + (width - 90) / 2,
+		y + (if item.ObjectText ~= "" then 45 else 36),
+		19,
+		"Montserrat-Medium",
+		white,
+		1
+	)
 	if item.ObjectText ~= "" then
-		ExportGui.text(context, item.ObjectText, x + 72 + (width - 90) / 2, y + 23, 14, "Montserrat-Medium", Color3.fromRGB(180, 180, 180), 1)
+		ExportGui.text(
+			context,
+			item.ObjectText,
+			x + 72 + (width - 90) / 2,
+			y + 23,
+			14,
+			"Montserrat-Medium",
+			Color3.fromRGB(180, 180, 180),
+			1
+		)
 	end
 end
 
@@ -585,10 +820,17 @@ local function coreInterface(context: any, machine: any)
 	end
 	local safe = screen.safe or { left = 0, right = 0, top = 0, bottom = 0 }
 	-- Menu button and chat button in the top bar.
-	for i, glyph in { "≡", "…" } do
-		local x = safe.left + 16 + (i - 1) * 52
-		ExportGui.box(context, x, screen.topInset - 47, 44, 44, 22, dark, 0.55)
-		ExportGui.text(context, glyph, x + 22, screen.topInset - 26, 22, "Arimo-Bold", white, 0.95)
+	local top = screen.topInset - 47
+	for i = 0, 1 do
+		local x = safe.left + 16 + i * 52
+		ExportGui.box(context, x, top, 44, 44, 22, dark, 0.55)
+		for row = -1, 1 do
+			if i == 0 then
+				ExportGui.box(context, x + 13, top + 21 + row * 6, 18, 2, 1, white, 0.95)
+			else
+				ExportGui.box(context, x + 20 + row * 7, top + 20, 4, 4, 2, white, 0.95)
+			end
+		end
 	end
 	if screen.touch then
 		-- The jump button and thumbstick of Roblox's touch controls (sizes from its PlayerModule).
@@ -643,10 +885,32 @@ local function viewportFrame(renderer: any, world: any, picture: any, self: any,
 		return nil
 	end
 	local out: any = {
-		w = w, h = h, ss = 3, camera = { cf = frameOf(camera.CFrame), fov = camera.FieldOfView }, parts = {}, screens = {}, lights = {}, quads = {}, overlays = {},
-		viewport = { ambient = color(self.Ambient), light = color(self.LightColor), direction = vector(self.LightDirection) },
+		w = w,
+		h = h,
+		ss = 3,
+		camera = { cf = frameOf(camera.CFrame), fov = camera.FieldOfView },
+		parts = {},
+		screens = {},
+		lights = {},
+		quads = {},
+		overlays = {},
+		viewport = {
+			ambient = color(self.Ambient),
+			light = color(self.LightColor),
+			direction = vector(self.LightDirection),
+		},
 	}
-	local state = { out = out, world = world, parts = {}, others = {}, surfaces = {}, picture = picture, viewport = function() return nil end }
+	local state = {
+		out = out,
+		world = world,
+		parts = {},
+		others = {},
+		surfaces = {},
+		picture = picture,
+		viewport = function()
+			return nil
+		end,
+	}
 	collect(state, self)
 	fill(state)
 	return renderer:add(out)
@@ -672,8 +936,19 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 	local fov = if o.camera then (o.camera.fov or 70) else current.FieldOfView
 	local w, h = o.width or screen.width, o.height or screen.height
 	local out: any = {
-		w = w, h = h, ss = o.samples or 2, quick = o.quick, camera = { cf = frameOf(cf), fov = fov }, parts = {}, screens = {}, lights = {}, quads = {}, overlays = {},
-		env = environment(lighting), post = if o.only then { grades = {} } else postEffects(world, lighting, current), backdrop = o.backdrop,
+		w = w,
+		h = h,
+		ss = o.samples or 2,
+		quick = o.quick,
+		camera = { cf = frameOf(cf), fov = fov },
+		parts = {},
+		screens = {},
+		lights = {},
+		quads = {},
+		overlays = {},
+		env = environment(lighting),
+		post = if o.only then { grades = {} } else postEffects(world, lighting, current),
+		backdrop = o.backdrop,
 	}
 	local function picture(id: string)
 		if id ~= "" and not string.find(id, "^rbxasset://") then
@@ -681,8 +956,19 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 		end
 	end
 	local state: any = {
-		out = out, world = world, machine = machine, camera = cf, time = world.time, w = w, h = h, parts = {}, others = {}, surfaces = {}, picture = picture,
-		pixels = h / 2 / math.tan(math.rad(fov) / 2), own = machine.player and machine.player.Character,
+		out = out,
+		world = world,
+		machine = machine,
+		camera = cf,
+		time = world.time,
+		w = w,
+		h = h,
+		parts = {},
+		others = {},
+		surfaces = {},
+		picture = picture,
+		pixels = h / 2 / math.tan(math.rad(fov) / 2),
+		own = machine.player and machine.player.Character,
 		viewport = function(self, vw, vh)
 			return viewportFrame(renderer, world, picture, self, vw, vh)
 		end,
@@ -744,7 +1030,13 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 			nameTag(state, d, billboards)
 		elseif name == "ProximityPrompt" then
 			prompt(state, d, billboards)
-		elseif name == "Fire" or name == "Smoke" or name == "Sparkles" or name == "Explosion" or name == "ForceField" then
+		elseif
+			name == "Fire"
+			or name == "Smoke"
+			or name == "Sparkles"
+			or name == "Explosion"
+			or name == "ForceField"
+		then
 			world:unmodelled(name .. " (the old effect object)")
 		end
 	end
@@ -760,7 +1052,8 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 		return a.depth > b.depth
 	end)
 	for _, b in billboards do
-		local context = { ops = ops, depth = if b.top then nil else round(b.depth), viewport = state.viewport, image = picture }
+		local context =
+			{ ops = ops, depth = if b.top then nil else round(b.depth), viewport = state.viewport, image = picture }
 		if b.layer then
 			ExportGui.layer(context, b.layer, b.x, b.y, b.w, b.h)
 		elseif b.prompt then

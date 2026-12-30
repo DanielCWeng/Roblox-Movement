@@ -47,7 +47,10 @@ end
 
 function Scheduler:schedule(thread: thread, seconds: number, args: any, since: number?)
 	self.order += 1
-	table.insert(self.timers, { at = self.clock() + math.max(0, seconds), order = self.order, thread = thread, args = args, since = since })
+	table.insert(
+		self.timers,
+		{ at = self.clock() + math.max(0, seconds), order = self.order, thread = thread, args = args, since = since }
+	)
 end
 
 function Scheduler:delay(seconds: number, fn: any, ...: any): thread

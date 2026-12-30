@@ -75,12 +75,24 @@ return function(args: any)
 	local function picture(view: string, label: string, hitbox: any, reach: number)
 		local camera = CAMERAS[view] or error(`unknown view "{view}"`, 0)
 		local frame = Export.frame(stage.renderer, player.client, {
-			camera = { cf = root.CFrame * CFrame.new(0, 0, -reach / 3) * camera * CFrame.new(0, 0, reach * 0.8), fov = 48 },
-			only = { model }, gui = false, width = 360, height = 360,
+			camera = {
+				cf = root.CFrame * CFrame.new(0, 0, -reach / 3) * camera * CFrame.new(0, 0, reach * 0.8),
+				fov = 48,
+			},
+			only = { model },
+			gui = false,
+			width = 360,
+			height = 360,
 		})
 		if hitbox then
 			local s, o = hitbox.Size, hitbox.Offset
-			Export.wireBox(frame, root.CFrame * CFrame.new(o[1], o[2], o[3]), Vector3.new(s[1], s[2], s[3]), Stage.HITBOX, { fill = 0.12 })
+			Export.wireBox(
+				frame,
+				root.CFrame * CFrame.new(o[1], o[2], o[3]),
+				Vector3.new(s[1], s[2], s[3]),
+				Stage.HITBOX,
+				{ fill = 0.12 }
+			)
 		end
 		table.insert(cells, { frame = frame, label = label })
 	end
@@ -135,7 +147,11 @@ return function(args: any)
 	if #cells == 0 then
 		error("the game has none of those yet", 0)
 	end
-	stage:sheet(args:text("out", `out/pose-{string.gsub(name, "/", "-")}.png`), cells, { columns = args:number("columns", columns), cellWidth = args:number("width", 240), title = title })
+	stage:sheet(
+		args:text("out", `out/pose-{string.gsub(name, "/", "-")}.png`),
+		cells,
+		{ columns = args:number("columns", columns), cellWidth = args:number("width", 240), title = title }
+	)
 	stage:draw()
 	stage:report()
 end

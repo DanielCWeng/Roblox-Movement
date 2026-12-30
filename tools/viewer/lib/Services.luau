@@ -80,7 +80,15 @@ ClassDb.methods("RunService", {
 			error("BindToRenderStep can only be called from a LocalScript", 2)
 		end
 		machine.renderOrder += 1
-		table.insert(machine.renderSteps, { name = name, priority = if type(priority) == "number" then priority else priority.Value, order = machine.renderOrder, fn = fn })
+		table.insert(
+			machine.renderSteps,
+			{
+				name = name,
+				priority = if type(priority) == "number" then priority else priority.Value,
+				order = machine.renderOrder,
+				fn = fn,
+			}
+		)
 		table.sort(machine.renderSteps, function(a, b)
 			if a.priority ~= b.priority then
 				return a.priority < b.priority
@@ -156,7 +164,9 @@ end
 local function rayAt(camera: any, x: number, y: number, depth: number?): any
 	local size = camera.ViewportSize
 	local scale = size.Y / 2 / math.tan(math.rad(camera.FieldOfView) / 2)
-	local direction = camera[PROPS].CFrame:VectorToWorldSpace(Vector3.new((x - size.X / 2) / scale, (size.Y / 2 - y) / scale, -1)).Unit
+	local direction = camera[PROPS].CFrame:VectorToWorldSpace(
+		Vector3.new((x - size.X / 2) / scale, (size.Y / 2 - y) / scale, -1)
+	).Unit
 	return (roblox :: any).Ray.new(camera[PROPS].CFrame.Position + direction * (depth or 0), direction)
 end
 
@@ -396,7 +406,18 @@ ClassDb.methods("UserInputService", {
 	end,
 	GetStringForKeyCode = function(_, code)
 		local name = code.Name
-		local digits = { One = "1", Two = "2", Three = "3", Four = "4", Five = "5", Six = "6", Seven = "7", Eight = "8", Nine = "9", Zero = "0" }
+		local digits = {
+			One = "1",
+			Two = "2",
+			Three = "3",
+			Four = "4",
+			Five = "5",
+			Six = "6",
+			Seven = "7",
+			Eight = "8",
+			Nine = "9",
+			Zero = "0",
+		}
 		return digits[name] or (if #name == 1 then name else "")
 	end,
 	GetImageForKeyCode = function(_, code)
@@ -410,7 +431,14 @@ ClassDb.methods("UserInputService", {
 	end,
 	RecenterUserHeadCFrame = function() end,
 })
-for _, spec in { { "TouchEnabled", "touch" }, { "KeyboardEnabled", "keyboard" }, { "MouseEnabled", "mouse" }, { "GamepadEnabled", "gamepad" } } do
+for _, spec in
+	{
+		{ "TouchEnabled", "touch" },
+		{ "KeyboardEnabled", "keyboard" },
+		{ "MouseEnabled", "mouse" },
+		{ "GamepadEnabled", "gamepad" },
+	}
+do
 	ClassDb.getter("UserInputService", spec[1], function(self)
 		return self[MACHINE].screen[spec[2]] == true
 	end)
@@ -418,7 +446,10 @@ end
 ClassDb.getter("UserInputService", "PreferredInput", function(self)
 	local screen = self[MACHINE].screen
 	local kind = (Enum :: any).PreferredInput
-	return if screen.touch then kind.Touch elseif screen.gamepad and not screen.keyboard then kind.Gamepad else kind.KeyboardAndMouse
+	return if screen.touch
+		then kind.Touch
+		elseif screen.gamepad and not screen.keyboard then kind.Gamepad
+		else kind.KeyboardAndMouse
 end)
 
 dataTable("ContextActionService", function()
@@ -427,7 +458,8 @@ end)
 local function bind(self: any, name: string, fn: any, touchButton: boolean, priority: number, inputs: { any })
 	local data = self[DATA]
 	data.order += 1
-	data.bound[name] = { name = name, fn = fn, inputs = inputs, priority = priority, order = data.order, touch = touchButton }
+	data.bound[name] =
+		{ name = name, fn = fn, inputs = inputs, priority = priority, order = data.order, touch = touchButton }
 	Instances.fire(self, "BoundActionAdded", name, touchButton, {})
 end
 ClassDb.methods("ContextActionService", {
@@ -447,13 +479,16 @@ ClassDb.methods("ContextActionService", {
 	GetAllBoundActionInfo = function(self)
 		local out = {}
 		for name, b in self[DATA].bound do
-			out[name] = { inputTypes = b.inputs, priorityLevel = b.priority, createTouchButton = b.touch, stackOrder = b.order }
+			out[name] =
+				{ inputTypes = b.inputs, priorityLevel = b.priority, createTouchButton = b.touch, stackOrder = b.order }
 		end
 		return out
 	end,
 	GetBoundActionInfo = function(self, name)
 		local b = self[DATA].bound[name]
-		return if b then { inputTypes = b.inputs, priorityLevel = b.priority, createTouchButton = b.touch, stackOrder = b.order } else {}
+		return if b
+			then { inputTypes = b.inputs, priorityLevel = b.priority, createTouchButton = b.touch, stackOrder = b.order }
+			else {}
 	end,
 	SetTitle = function() end,
 	SetImage = function() end,
@@ -901,7 +936,10 @@ local function playSound(self: any)
 	data.token += 1
 	local token = data.token
 	if machine.kind == "client" then
-		table.insert(machine.sounds, { t = machine.world.time, id = self.SoundId, name = self.Name, volume = self.Volume })
+		table.insert(
+			machine.sounds,
+			{ t = machine.world.time, id = self.SoundId, name = self.Name, volume = self.Volume }
+		)
 	end
 	Instances.fire(self, "Played", self.SoundId)
 	if not self.Looped then
@@ -919,7 +957,18 @@ local function stopSound(self: any)
 		Instances.fire(self, "Stopped", self.SoundId)
 	end
 end
-ClassDb.methods("Sound", { Play = playSound, play = playSound, Stop = stopSound, stop = stopSound, Pause = stopSound, pause = stopSound, Resume = playSound })
+ClassDb.methods(
+	"Sound",
+	{
+		Play = playSound,
+		play = playSound,
+		Stop = stopSound,
+		stop = stopSound,
+		Pause = stopSound,
+		pause = stopSound,
+		Resume = playSound,
+	}
+)
 for _, name in { "Playing", "IsPlaying" } do
 	ClassDb.getter("Sound", name, function(self)
 		return self[DATA].playing
@@ -1041,7 +1090,12 @@ ClassDb.methods("KeyframeSequenceProvider", {
 				local poses = {}
 				Instances.eachDescendant(frame, function(d)
 					if d[INFO].name == "Pose" then
-						poses[d.Name] = { cf = d.CFrame, weight = d.Weight, style = d.EasingStyle.Name, direction = d.EasingDirection.Name }
+						poses[d.Name] = {
+							cf = d.CFrame,
+							weight = d.Weight,
+							style = d.EasingStyle.Name,
+							direction = d.EasingDirection.Name,
+						}
 					end
 				end)
 				table.insert(keys, { t = frame.Time, poses = poses, name = frame.Name })

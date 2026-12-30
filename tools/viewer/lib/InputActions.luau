@@ -21,7 +21,8 @@ local Vector2, Vector3, Enum = roblox.Vector2, roblox.Vector3, roblox.Enum
 local InputActions = {}
 
 -- UserInputService's names for the mouse buttons, and the key codes bindings use for them.
-local MOUSE_KEYS = { MouseButton1 = "MouseLeftButton", MouseButton2 = "MouseRightButton", MouseButton3 = "MouseMiddleButton" }
+local MOUSE_KEYS =
+	{ MouseButton1 = "MouseLeftButton", MouseButton2 = "MouseRightButton", MouseButton3 = "MouseMiddleButton" }
 local POINTERS = { MousePosition = true, TouchPosition = true }
 
 local COMPOSITES = {
@@ -213,7 +214,11 @@ local function release(machine: any, key: string?, button: any?)
 				if slot and held[slot] then
 					held[slot] = nil
 					changed = true
-				elseif key and next(held) and (binding.PrimaryModifier.Name == key or binding.SecondaryModifier.Name == key) then
+				elseif
+					key
+					and next(held)
+					and (binding.PrimaryModifier.Name == key or binding.SecondaryModifier.Name == key)
+				then
 					table.clear(held)
 					changed = true
 				end

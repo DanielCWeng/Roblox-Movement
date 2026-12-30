@@ -92,10 +92,15 @@ local function before(stage: any, player: any, poses: any, anim: any): any
 		clips = anim.library,
 		hold = function(model: any, name: string, t: number)
 			local clip = anim.library[name] or { Length = 0, Keyframes = { { T = 0, Pose = poses[name] } } }
-			anim.library[TEMPORARY] = { Name = TEMPORARY, Length = clip.Length + HOLD_SECONDS, Looped = false, Keyframes = clip.Keyframes }
+			anim.library[TEMPORARY] =
+				{ Name = TEMPORARY, Length = clip.Length + HOLD_SECONDS, Looped = false, Keyframes = clip.Keyframes }
 			player.client.scheduler:spawn(function()
 				anim.stop(model, nil, 0)
-				anim.play(model, TEMPORARY, { Priority = 100, FadeIn = 0, StartAt = math.max(t, 1e-4), HoldAt = 0, HoldFor = HOLD_SECONDS })
+				anim.play(
+					model,
+					TEMPORARY,
+					{ Priority = 100, FadeIn = 0, StartAt = math.max(t, 1e-4), HoldAt = 0, HoldFor = HOLD_SECONDS }
+				)
 			end)
 			stage:advance(SETTLE_SECONDS)
 			anim.library[TEMPORARY] = nil

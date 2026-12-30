@@ -12,7 +12,16 @@ local Text = {}
 local F = Instances.Fields
 local CHILDREN, INFO = F.children, F.info
 
-export type Run = { text: string, font: string, size: number, color: any?, alpha: number?, stroke: any?, underline: boolean?, strike: boolean? }
+export type Run = {
+	text: string,
+	font: string,
+	size: number,
+	color: any?,
+	alpha: number?,
+	stroke: any?,
+	underline: boolean?,
+	strike: boolean?,
+}
 
 local ENTITIES = { lt = "<", gt = ">", amp = "&", quot = '"', apos = "'" }
 
@@ -88,7 +97,9 @@ local function parseRich(source: string, base: Run): { Run }?
 			run.font = Fonts.fromRich(run.font, {}, true)
 		elseif name == "font" then
 			run.font = Fonts.fromRich(run.font, attributes, false)
-			run.size = if attributes.size then (tonumber(attributes.size) or run.size) * (base :: any).scale else run.size
+			run.size = if attributes.size
+				then (tonumber(attributes.size) or run.size) * (base :: any).scale
+				else run.size
 			run.color = if attributes.color then parseColor(attributes.color) or run.color else run.color
 			run.alpha = if attributes.transparency then 1 - (tonumber(attributes.transparency) or 0) else run.alpha
 		elseif name == "stroke" then

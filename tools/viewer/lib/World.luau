@@ -30,11 +30,22 @@ local PROPS, CHILDREN, PARENT, MACHINE, ZONE, ID, INFO, DATA, ATTRIBUTES, TAGS =
 local CFrame, Vector3 = roblox.CFrame, roblox.Vector3
 
 local REPLICATED = {
-	Workspace = true, Players = true, Lighting = true, ReplicatedFirst = true, ReplicatedStorage = true, StarterGui = true,
-	StarterPack = true, StarterPlayer = true, SoundService = true, Teams = true, TextChatService = true, Chat = true,
+	Workspace = true,
+	Players = true,
+	Lighting = true,
+	ReplicatedFirst = true,
+	ReplicatedStorage = true,
+	StarterGui = true,
+	StarterPack = true,
+	StarterPlayer = true,
+	SoundService = true,
+	Teams = true,
+	TextChatService = true,
+	Chat = true,
 }
 -- Properties that exist per machine.
-local LOCAL_ONLY = { Transform = true, CurrentCamera = true, LocalTransparencyModifier = true, Source = true, Archivable = true }
+local LOCAL_ONLY =
+	{ Transform = true, CurrentCamera = true, LocalTransparencyModifier = true, Source = true, Archivable = true }
 local PHYSICS_SECONDS = 1 / 20
 local EPOCH = 1700000000
 
@@ -70,7 +81,16 @@ end
 -- Loading the place
 ------------------------------------------------------------------------------------------------
 
-local SKIP = { Parent = true, ClassName = true, UniqueId = true, HistoryId = true, SourceAssetId = true, Capabilities = true, Tags = true, Attributes = true }
+local SKIP = {
+	Parent = true,
+	ClassName = true,
+	UniqueId = true,
+	HistoryId = true,
+	SourceAssetId = true,
+	Capabilities = true,
+	Tags = true,
+	Attributes = true,
+}
 
 -- Copies an instance from a place or model file into a machine.
 function World.import(machine: any, source: any, target: any?): any
@@ -263,7 +283,9 @@ local function pack(value: any, world: any, depth: number): any
 			end
 		end
 		if array > 0 and dictionary then
-			world:unmodelled("a remote was sent a table with both array and named entries: the engine drops the named ones")
+			world:unmodelled(
+				"a remote was sent a table with both array and named entries: the engine drops the named ones"
+			)
 		end
 		local out = {}
 		for k, v in value do
@@ -529,7 +551,12 @@ function World:broadcastChange(item: any, key: string, value: any)
 						assign(client, copy, key, value)
 					elseif value == nil then
 						Instances.store(copy, key, nil)
-					elseif copy[INFO].members[key] and copy[INFO].members[key].set and key ~= "Health" and key ~= "Playing" then
+					elseif
+						copy[INFO].members[key]
+						and copy[INFO].members[key].set
+						and key ~= "Health"
+						and key ~= "Playing"
+					then
 						Instances.store(copy, key, value)
 					else
 						(copy :: any)[key] = value
@@ -737,8 +764,11 @@ function World:spawnCharacter(player: any)
 	local starter = server:service("StarterPlayer")
 	for from, to in
 		{
-			CharacterWalkSpeed = "WalkSpeed", CharacterJumpPower = "JumpPower", CharacterJumpHeight = "JumpHeight",
-			CharacterUseJumpPower = "UseJumpPower", CharacterMaxSlopeAngle = "MaxSlopeAngle",
+			CharacterWalkSpeed = "WalkSpeed",
+			CharacterJumpPower = "JumpPower",
+			CharacterJumpHeight = "JumpHeight",
+			CharacterUseJumpPower = "UseJumpPower",
+			CharacterMaxSlopeAngle = "MaxSlopeAngle",
 		}
 	do
 		humanoid[PROPS][to] = (starter :: any)[from]
@@ -789,7 +819,13 @@ function World:sendPhysics(machine: any)
 	machine.nextPhysics = self.time + PHYSICS_SECONDS
 	local function send(root: any, state: any)
 		local id = root[ID]
-		local packet = { t = self.time, cf = root[PROPS].CFrame, v = Parts.assembly(root).velocity, move = state and state.move, floor = state and state.floor }
+		local packet = {
+			t = self.time,
+			cf = root[PROPS].CFrame,
+			v = Parts.assembly(root).velocity,
+			move = state and state.move,
+			floor = state and state.floor,
+		}
 		local function deliver(target: any)
 			local copy = target.byId[id]
 			if copy and copy[ZONE] then
@@ -835,7 +871,12 @@ function World:sendPhysics(machine: any)
 	if machine.kind == "server" then
 		for part in machine.space.loose do
 			local assembly = Parts.assembly(part)
-			if assembly.root == part and not sent[part] and self:simulates(machine, part) and REPLICATED[part[ZONE][INFO].name] then
+			if
+				assembly.root == part
+				and not sent[part]
+				and self:simulates(machine, part)
+				and REPLICATED[part[ZONE][INFO].name]
+			then
 				if assembly.velocity.Magnitude > 0.05 or assembly.spin.Magnitude > 0.05 then
 					send(part, nil)
 				end

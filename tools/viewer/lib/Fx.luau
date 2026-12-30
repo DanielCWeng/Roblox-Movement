@@ -76,7 +76,11 @@ local function birthPlace(emitter: any, size: any, random: any): (any, any)
 		local y = if shape == "Disc" then 0 else random:NextNumber(-0.5, 0.5) * size.Y
 		return Vector3.new(d.X * r * size.X / 2, y, d.Z * r * size.Z / 2), d
 	end
-	local p = Vector3.new(random:NextNumber(-0.5, 0.5) * size.X, random:NextNumber(-0.5, 0.5) * size.Y, random:NextNumber(-0.5, 0.5) * size.Z)
+	local p = Vector3.new(
+		random:NextNumber(-0.5, 0.5) * size.X,
+		random:NextNumber(-0.5, 0.5) * size.Y,
+		random:NextNumber(-0.5, 0.5) * size.Z
+	)
 	return p, nil
 end
 
@@ -96,7 +100,11 @@ function Fx.emit(emitter: any, count: number, early: number?)
 			break
 		end
 		local place, outward = birthPlace(emitter, size, random)
-		local tilt = CFrame.Angles(math.rad(random:NextNumber(-spread.X, spread.X)), 0, math.rad(random:NextNumber(-spread.Y, spread.Y)))
+		local tilt = CFrame.Angles(
+			math.rad(random:NextNumber(-spread.X, spread.X)),
+			0,
+			math.rad(random:NextNumber(-spread.Y, spread.Y))
+		)
 		local direction = (facing * tilt):VectorToWorldSpace(Vector3.yAxis)
 		if outward and emitter.Shape.Name ~= "Box" then
 			direction = tilt:VectorToWorldSpace(if inOut == "Inward" then -outward else outward)

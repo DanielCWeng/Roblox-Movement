@@ -17,7 +17,8 @@ local Shapes = require("./Shapes")
 local Humanoids = {}
 
 local F = Instances.Fields
-local PROPS, CHILDREN, PARENT, MACHINE, ZONE, INFO, DATA = F.props, F.children, F.parent, F.machine, F.zone, F.info, F.data
+local PROPS, CHILDREN, PARENT, MACHINE, ZONE, INFO, DATA =
+	F.props, F.children, F.parent, F.machine, F.zone, F.info, F.data
 local Vector3, CFrame, Enum = roblox.Vector3, roblox.CFrame, roblox.Enum
 local ZERO = Vector3.zero
 local State = Enum.HumanoidStateType
@@ -183,8 +184,18 @@ ClassDb.methods("Humanoid", {
 ------------------------------------------------------------------------------------------------
 
 local MOVERS = {
-	LinearVelocity = true, VectorForce = true, AlignOrientation = true, AlignPosition = true, AngularVelocity = true,
-	BodyVelocity = true, BodyGyro = true, BodyPosition = true, BodyForce = true, BodyAngularVelocity = true, LineForce = true, Torque = true,
+	LinearVelocity = true,
+	VectorForce = true,
+	AlignOrientation = true,
+	AlignPosition = true,
+	AngularVelocity = true,
+	BodyVelocity = true,
+	BodyGyro = true,
+	BodyPosition = true,
+	BodyForce = true,
+	BodyAngularVelocity = true,
+	LineForce = true,
+	Torque = true,
 }
 for class in MOVERS do
 	ClassDb.zone(class, function(self, zone)
@@ -234,7 +245,11 @@ local function approach(v: any, target: any, limit: number): any
 	return if m <= limit or m < 1e-6 then target else v + d / m * limit
 end
 
-local function applyMovers(assembly: any, movers: { any }, dt: number): { gravity: boolean, horizontal: boolean, vertical: boolean, turn: any }
+local function applyMovers(
+	assembly: any,
+	movers: { any },
+	dt: number
+): { gravity: boolean, horizontal: boolean, vertical: boolean, turn: any }
 	local out = { gravity = true, horizontal = false, vertical = false, turn = nil }
 	local root = assembly.root
 	local mass = Parts.assemblyMass(assembly)
@@ -286,8 +301,12 @@ local function applyMovers(assembly: any, movers: { any }, dt: number): { gravit
 			if class == "BodyPosition" then
 				goal, here, top, rate = m.Position, root[PROPS].CFrame.Position, math.huge, 10
 			else
-				here = if m.Attachment0 then Parts.attachmentWorld(m.Attachment0).Position else root[PROPS].CFrame.Position
-				goal = if m.Mode.Name == "TwoAttachment" and m.Attachment1 then Parts.attachmentWorld(m.Attachment1).Position else m.Position
+				here = if m.Attachment0
+					then Parts.attachmentWorld(m.Attachment0).Position
+					else root[PROPS].CFrame.Position
+				goal = if m.Mode.Name == "TwoAttachment" and m.Attachment1
+					then Parts.attachmentWorld(m.Attachment1).Position
+					else m.Position
 				top, rate = m.MaxVelocity, if m.RigidityEnabled then 1 / dt else m.Responsiveness
 			end
 			local want = (goal - here) * math.min(rate, 1 / dt)
@@ -298,7 +317,9 @@ local function applyMovers(assembly: any, movers: { any }, dt: number): { gravit
 			if class == "BodyGyro" then
 				goal, rate = m.CFrame.Rotation, 15
 			else
-				goal = if m.Mode.Name == "TwoAttachment" and m.Attachment1 then Parts.attachmentWorld(m.Attachment1).Rotation else m.CFrame.Rotation
+				goal = if m.Mode.Name == "TwoAttachment" and m.Attachment1
+					then Parts.attachmentWorld(m.Attachment1).Rotation
+					else m.CFrame.Rotation
 				rate = if m.RigidityEnabled then 1 / dt else m.Responsiveness
 			end
 			out.turn = { goal = goal, alpha = math.min(1, rate * dt) }
@@ -320,10 +341,18 @@ local function pushOut(machine: any, self: any, centre: any, radius: number, ign
 	local normal = nil
 	Parts.near(
 		machine.space,
-		centre.X - radius, centre.Y - radius, centre.Z - radius,
-		centre.X + radius, centre.Y + radius, centre.Z + radius,
+		centre.X - radius,
+		centre.Y - radius,
+		centre.Z - radius,
+		centre.X + radius,
+		centre.Y + radius,
+		centre.Z + radius,
 		function(part)
-			if part[DATA].model == self or not Parts.collide(self, part) or Parts.assembly(part) == Parts.assembly(self) then
+			if
+				part[DATA].model == self
+				or not Parts.collide(self, part)
+				or Parts.assembly(part) == Parts.assembly(self)
+			then
 				return
 			end
 			local cf, half = part[PROPS].CFrame, part[DATA].half
@@ -372,7 +401,8 @@ local function findFloor(machine: any, root: any, reach: number): (number?, any)
 	local p = root[PROPS].CFrame.Position
 	local best, material = nil, nil
 	for _, o in { { 0, 0 }, { 0.6, 0 }, { -0.6, 0 }, { 0, 0.4 }, { 0, -0.4 } } do
-		local part, t, normal = Parts.cast(machine.space, p + Vector3.new(o[1], 0, o[2]), Vector3.new(0, -reach, 0), 0, accept)
+		local part, t, normal =
+			Parts.cast(machine.space, p + Vector3.new(o[1], 0, o[2]), Vector3.new(0, -reach, 0), 0, accept)
 		if part and normal.Y > 0.3 then
 			local y = p.Y - reach * t
 			if not best or y > best then
@@ -438,7 +468,15 @@ local function stepLimp(machine: any, humanoid: any, root: any, assembly: any, f
 	Parts.move(root, rotation + pushed)
 end
 
-local function stepUpright(machine: any, humanoid: any, root: any, assembly: any, forces: any, dt: number, gravity: number)
+local function stepUpright(
+	machine: any,
+	humanoid: any,
+	root: any,
+	assembly: any,
+	forces: any,
+	dt: number,
+	gravity: number
+)
 	local data = humanoid[DATA]
 	local cf = root[PROPS].CFrame
 	local velocity = assembly.velocity
@@ -448,7 +486,9 @@ local function stepUpright(machine: any, humanoid: any, root: any, assembly: any
 	-- Where the character wants to go.
 	local move = data.move
 	if data.walkTo then
-		local goal = if data.walkTo.part then data.walkTo.part[PROPS].CFrame:PointToWorldSpace(data.walkTo.position) else data.walkTo.position
+		local goal = if data.walkTo.part
+			then data.walkTo.part[PROPS].CFrame:PointToWorldSpace(data.walkTo.position)
+			else data.walkTo.position
 		local to = goal - cf.Position
 		to = Vector3.new(to.X, 0, to.Z)
 		if to.Magnitude < 1 or machine.clock() > data.walkTo.untilTime then
@@ -470,7 +510,11 @@ local function stepUpright(machine: any, humanoid: any, root: any, assembly: any
 		local want = move * humanoid.WalkSpeed
 		local rate = 1 - math.exp(-(if grounded then GROUND_RATE else AIR_RATE) * dt)
 		if grounded or move.Magnitude > 0.01 then
-			velocity = Vector3.new(velocity.X + (want.X - velocity.X) * rate, velocity.Y, velocity.Z + (want.Z - velocity.Z) * rate)
+			velocity = Vector3.new(
+				velocity.X + (want.X - velocity.X) * rate,
+				velocity.Y,
+				velocity.Z + (want.Z - velocity.Z) * rate
+			)
 		end
 	end
 	if forces.gravity and not (grounded and velocity.Y <= 0) then
@@ -481,7 +525,9 @@ local function stepUpright(machine: any, humanoid: any, root: any, assembly: any
 	if data.jump then
 		data.jump = false
 		if grounded and not data.disabled.Jumping then
-			local power = if humanoid.UseJumpPower then humanoid.JumpPower else math.sqrt(2 * gravity * humanoid.JumpHeight)
+			local power = if humanoid.UseJumpPower
+				then humanoid.JumpPower
+				else math.sqrt(2 * gravity * humanoid.JumpHeight)
 			if power > 0 then
 				velocity = Vector3.new(velocity.X, power, velocity.Z)
 				grounded = false
@@ -521,7 +567,11 @@ local function stepUpright(machine: any, humanoid: any, root: any, assembly: any
 		local target = floor + stand
 		-- Rise and sink smoothly over ledges, as the hip spring does.
 		local rise = target - position.Y
-		position = Vector3.new(position.X, if math.abs(rise) < 0.05 or not grounded then target else position.Y + rise * math.min(1, 20 * dt), position.Z)
+		position = Vector3.new(
+			position.X,
+			if math.abs(rise) < 0.05 or not grounded then target else position.Y + rise * math.min(1, 20 * dt),
+			position.Z
+		)
 		velocity = Vector3.new(velocity.X, 0, velocity.Z)
 		if not grounded then
 			setState(humanoid, State.Landed)
@@ -638,7 +688,12 @@ function Humanoids.step(machine: any, dt: number, owns: (any) -> boolean)
 				if not anchored then
 					local forces = if wanted[assembly] then applyMovers(assembly, wanted[assembly], dt) else none
 					local state = humanoid[DATA].state
-					if state == State.Physics or state == State.FallingDown or state == State.Dead or humanoid.PlatformStand then
+					if
+						state == State.Physics
+						or state == State.FallingDown
+						or state == State.Dead
+						or humanoid.PlatformStand
+					then
 						humanoid[DATA].grounded = false
 						stepLimp(machine, humanoid, root, assembly, forces, dt, gravity)
 					else

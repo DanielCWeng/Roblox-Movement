@@ -35,8 +35,16 @@ local TAP_SECONDS = 0.07
 local BYSTANDER_STUDS = 30 -- other fighters nearer than this decide which side the side camera stands on
 local HEAD_HEIGHT = Vector3.new(0, 1, 0)
 local ALIASES = {
-	M1 = "MouseButton1", M2 = "MouseButton2", ["1"] = "One", ["2"] = "Two", ["3"] = "Three", ["4"] = "Four", ["5"] = "Five",
-	Shift = "LeftShift", Ctrl = "LeftControl", Jump = "Space",
+	M1 = "MouseButton1",
+	M2 = "MouseButton2",
+	["1"] = "One",
+	["2"] = "Two",
+	["3"] = "Three",
+	["4"] = "Four",
+	["5"] = "Five",
+	Shift = "LeftShift",
+	Ctrl = "LeftControl",
+	Jump = "Space",
 }
 
 ------------------------------------------------------------------------------------------------
@@ -56,7 +64,12 @@ local function tune(world: any, list: { string }): { [string]: any }
 			error(`--set {text}: expected Path.To.Number=value`, 0)
 		end
 		local module, rest = string.match(path, "^([^:]+):(.+)$")
-		local change = { text = text, module = module or "Config", keys = string.split(rest or path, "."), value = if value == "true" then true elseif value == "false" then false else tonumber(value) or value }
+		local change = {
+			text = text,
+			module = module or "Config",
+			keys = string.split(rest or path, "."),
+			value = if value == "true" then true elseif value == "false" then false else tonumber(value) or value,
+		}
 		table.insert(changes, change)
 		unused[change] = change
 	end
@@ -92,18 +105,31 @@ end
 function Stage.new(options: { [string]: any }?): any
 	local o = options or {}
 	Renderer.prepare()
-	local world = World.new({ ping = o.ping or 0.05, jitter = o.jitter, studio = o.studio == true, echo = o.echo, serverFps = o.serverFps, clientFps = o.clientFps, joints = o.joints, signals = o.signals })
+	local world = World.new({
+		ping = o.ping or 0.05,
+		jitter = o.jitter,
+		studio = o.studio == true,
+		echo = o.echo,
+		serverFps = o.serverFps,
+		clientFps = o.clientFps,
+		joints = o.joints,
+		signals = o.signals,
+	})
 	world:loadProject(o.project or ".")
 	local unused = tune(world, o.set or {})
 	world:start()
-	local self = setmetatable({ world = world, server = world.server, players = {}, renderer = Renderer.new(), assets = o.assets, tracks = {} }, Stage)
+	local self = setmetatable(
+		{ world = world, server = world.server, players = {}, renderer = Renderer.new(), assets = o.assets, tracks = {} },
+		Stage
+	)
 	for _, settings in o.players or { "Alice" } do
 		if type(settings) == "string" then
 			settings = { name = settings }
 		end
 		settings.screen = settings.screen or o.screen
 		local client = world:join(settings)
-		local player = setmetatable({ stage = self, client = client, name = settings.name, plans = {}, captures = {} }, Player)
+		local player =
+			setmetatable({ stage = self, client = client, name = settings.name, plans = {}, captures = {} }, Player)
 		client.onFrame = function()
 			player:frame()
 		end
@@ -144,17 +170,25 @@ function Stage:model(name: string): any
 end
 
 local function rootOf(model: any): any
-	return model:FindFirstChild("HumanoidRootPart") or model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
+	return model:FindFirstChild("HumanoidRootPart")
+		or model.PrimaryPart
+		or model:FindFirstChildWhichIsA("BasePart", true)
 end
 
 -- Finds a ModuleScript by name on a machine ("server" or a player) and requires the copy the game itself uses.
 function Stage:module(where: any, name: string): any
 	local machine = if where == "server" then self.server else where.client
-	local places = if where == "server" then { "ServerScriptService", "ReplicatedStorage" } else { "Players", "ReplicatedStorage" }
+	local places = if where == "server"
+		then { "ServerScriptService", "ReplicatedStorage" }
+		else { "Players", "ReplicatedStorage" }
 	for _, place in places do
 		local found
 		Instances.eachDescendant(machine:service(place), function(d)
-			if not found and d[INFO].name == "ModuleScript" and (d.Name == name or string.sub(Instances.fullName(d), -#name - 1) == "." .. name) then
+			if
+				not found
+				and d[INFO].name == "ModuleScript"
+				and (d.Name == name or string.sub(Instances.fullName(d), -#name - 1) == "." .. name)
+			then
 				found = d
 			end
 		end)
@@ -172,7 +206,9 @@ end
 -- Moves something the server controls, such as a dummy.
 function Stage:put(model: any, position: any, toward: any?)
 	local root = rootOf(model)
-	local flat = if toward then Vector3.new(toward.X, position.Y, toward.Z) else position + root[PROPS].CFrame.LookVector
+	local flat = if toward
+		then Vector3.new(toward.X, position.Y, toward.Z)
+		else position + root[PROPS].CFrame.LookVector
 	Parts.move(root, CFrame.lookAt(position, flat))
 	Parts.assembly(root).velocity = Vector3.zero
 end
@@ -226,7 +262,8 @@ end
 
 function Player:root(): any
 	local c = self:character()
-	return c and c:FindFirstChild("HumanoidRootPart") or error(`{self.name} has no character: the game has not spawned one`, 0)
+	return c and c:FindFirstChild("HumanoidRootPart")
+		or error(`{self.name} has no character: the game has not spawned one`, 0)
 end
 
 -- The same character on the server.
@@ -276,7 +313,6 @@ function Player:fire(remoteName: string, ...: any)
 	end
 	remote:FireServer(...)
 end
-
 
 -- Presses the visible GuiButton of that name where it is on the screen.
 function Player:tap(name: string)
@@ -406,7 +442,11 @@ local VIEWS: { [string]: (any, any, number) -> (any, number) } = {
 		local gap = if other then (other - a.Position).Magnitude else 0
 		local middle = if other and gap < 40 then (a.Position + other) / 2 else a.Position
 		local away = math.max(9, gap * 0.75 + 6)
-		return CFrame.lookAt(middle + a.RightVector * away * hand + Vector3.new(0, 1.5, 0), middle + Vector3.new(0, 0.3, 0)), 50
+		return CFrame.lookAt(
+			middle + a.RightVector * away * hand + Vector3.new(0, 1.5, 0),
+			middle + Vector3.new(0, 0.3, 0)
+		),
+			50
 	end,
 	front = function(root)
 		local a = root.CFrame
@@ -414,7 +454,11 @@ local VIEWS: { [string]: (any, any, number) -> (any, number) } = {
 	end,
 	back = function(root)
 		local a = root.CFrame
-		return CFrame.lookAt(a.Position - a.LookVector * 10 + a.RightVector * 4 + Vector3.new(0, 3.5, 0), a.Position + a.LookVector * 4), 60
+		return CFrame.lookAt(
+			a.Position - a.LookVector * 10 + a.RightVector * 4 + Vector3.new(0, 3.5, 0),
+			a.Position + a.LookVector * 4
+		),
+			60
 	end,
 	top = function(root)
 		local a = root.CFrame
@@ -422,7 +466,11 @@ local VIEWS: { [string]: (any, any, number) -> (any, number) } = {
 	end,
 	close = function(root)
 		local a = root.CFrame
-		return CFrame.lookAt(a.Position + a.LookVector * 5.5 + a.RightVector * 2.5 + Vector3.new(0, 1.8, 0), a.Position + HEAD_HEIGHT), 45
+		return CFrame.lookAt(
+			a.Position + a.LookVector * 5.5 + a.RightVector * 2.5 + Vector3.new(0, 1.8, 0),
+			a.Position + HEAD_HEIGHT
+		),
+			45
 	end,
 }
 Stage.VIEWS = VIEWS
@@ -439,7 +487,10 @@ function Player:strip(times: { number }, options: any?): { any }
 	local o = options or {}
 	local cells, start = {}, {}
 	for i, t in times do
-		table.insert(self.captures, { at = self.stage.world.time + t, t = t, options = o, cells = cells, start = start, index = i })
+		table.insert(
+			self.captures,
+			{ at = self.stage.world.time + t, t = t, options = o, cells = cells, start = start, index = i }
+		)
 	end
 	return cells
 end
@@ -456,7 +507,11 @@ function Player:clearSide(target: any?): number
 	local frame = self:root().CFrame
 	local score = 0
 	for _, item in self.client:service("Workspace"):GetDescendants() do
-		if item[INFO].name == "Humanoid" and item.Parent ~= self:character() and item.Parent.Name ~= (target and target.Name) then
+		if
+			item[INFO].name == "Humanoid"
+			and item.Parent ~= self:character()
+			and item.Parent.Name ~= (target and target.Name)
+		then
 			local root = item.Parent:FindFirstChild("HumanoidRootPart")
 			local offset = if root then frame:PointToObjectSpace(root.Position) else Vector3.zero
 			if offset.Magnitude < BYSTANDER_STUDS and math.abs(offset.X) > 1 then
@@ -482,7 +537,8 @@ function Player:capture(c: any)
 		-- The first picture fixes the direction, so that the strip does not spin with the character.
 		local root = self:root()
 		if not o.follow and c.start.frame then
-			root = { CFrame = c.start.frame.Rotation + (if o.fixed then c.start.frame.Position else root.CFrame.Position) }
+			root =
+				{ CFrame = c.start.frame.Rotation + (if o.fixed then c.start.frame.Position else root.CFrame.Position) }
 		else
 			c.start.frame = root.CFrame
 		end
@@ -497,7 +553,8 @@ function Player:capture(c: any)
 			Export.wireBox(frame, cf, size, color, boxOptions)
 		end)
 	end
-	c.cells[c.index] = { frame = frame, label = (if o.label then o.label .. "  " else "") .. string.format("%.3f s", c.t), t = c.t }
+	c.cells[c.index] =
+		{ frame = frame, label = (if o.label then o.label .. "  " else "") .. string.format("%.3f s", c.t), t = c.t }
 end
 
 -- Called when the client's screen is drawn.

@@ -9,8 +9,31 @@ local World = require("./World")
 local Smoke = {}
 
 local KEYS = {
-	"MouseButton1", "MouseButton1", "MouseButton1", "MouseButton2", "F", "Q", "One", "Two", "Three", "Four", "Five", "R", "G", "E", "T", "Z", "X", "C", "V",
-	"Space", "LeftShift", "LeftControl", "M", "P", "Tab",
+	"MouseButton1",
+	"MouseButton1",
+	"MouseButton1",
+	"MouseButton2",
+	"F",
+	"Q",
+	"One",
+	"Two",
+	"Three",
+	"Four",
+	"Five",
+	"R",
+	"G",
+	"E",
+	"T",
+	"Z",
+	"X",
+	"C",
+	"V",
+	"Space",
+	"LeftShift",
+	"LeftControl",
+	"M",
+	"P",
+	"Tab",
 }
 local DIRECTIONS = { "W", "A", "S", "D" }
 

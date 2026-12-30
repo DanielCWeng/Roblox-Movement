@@ -12,11 +12,18 @@ local Vector3 = roblox.Vector3
 
 return function(args: any)
 	local name = args.words[1] or error("which move? e.g. viewer move Rook", 0)
-	local recipe = MOVES[name] or (if string.match(name, "^%s*[%d%.]+%s") then { script = name } else error(`no move called {name}; see scenes/moves.luau, or give timed keys`, 0))
+	local recipe = MOVES[name]
+		or (
+			if string.match(name, "^%s*[%d%.]+%s")
+				then { script = name }
+				else error(`no move called {name}; see scenes/moves.luau, or give timed keys`, 0)
+		)
 	local hitboxes = args.options.hitboxes == true
 	local stage = Stage.new(args:stage({
-		studio = recipe.studio or hitboxes or args.options.studio, ping = args:number("ping", 50) / 1000,
-		screen = DEVICES[args:text("device", "laptop")], set = args:list("set", recipe.set),
+		studio = recipe.studio or hitboxes or args.options.studio,
+		ping = args:number("ping", 50) / 1000,
+		screen = DEVICES[args:text("device", "laptop")],
+		set = args:list("set", recipe.set),
 	}))
 	local player = stage:player()
 	local targetName = args:text("target", recipe.target or "TrainingDummy")
@@ -53,9 +60,19 @@ return function(args: any)
 	local strips = {}
 	local views = args:list("views", { "player", "side" })
 	for _, v in views do
-		table.insert(strips, { view = v, cells = player:strip(times, {
-			view = v, target = target, core = args.options.core, quick = args.options.quick, samples = args:number("samples", if args.options.still then 2 else 1),
-		}) })
+		table.insert(
+			strips,
+			{
+				view = v,
+				cells = player:strip(times, {
+					view = v,
+					target = target,
+					core = args.options.core,
+					quick = args.options.quick,
+					samples = args:number("samples", if args.options.still then 2 else 1),
+				}),
+			}
+		)
 	end
 	stage:advance(times[#times] + 0.05)
 	for _, s in strips do
@@ -66,7 +83,15 @@ return function(args: any)
 		if args.options.still or #times == 1 then
 			stage:still(path, s.cells[1])
 		else
-			stage:sheet(path, s.cells, { columns = args:number("columns", 4), cellWidth = args:number("width", 480), title = `{name}   ({s.view} view)` })
+			stage:sheet(
+				path,
+				s.cells,
+				{
+					columns = args:number("columns", 4),
+					cellWidth = args:number("width", 480),
+					title = `{name}   ({s.view} view)`,
+				}
+			)
 		end
 	end
 	stage:draw()

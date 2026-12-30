@@ -9,12 +9,23 @@ local COMMANDS = { "model", "pose", "move", "map", "screen", "fight", "run", "li
 local list = table.clone(process.args)
 local name = table.remove(list, 1)
 if not name or not table.find(COMMANDS, name) then
-	print("usage: tools/viewer/viewer <command> ...\ncommands: " .. table.concat(COMMANDS, ", ") .. "\nEvery command is explained, with examples, in tools/viewer/README.md")
+	print(
+		"usage: tools/viewer/viewer <command> ...\ncommands: "
+			.. table.concat(COMMANDS, ", ")
+			.. "\nEvery command is explained, with examples, in tools/viewer/README.md"
+	)
 	process.exit(if name and name ~= "help" and name ~= "--help" then 1 else 0)
 end
 local commands = {
-	model = require("./commands/model"), pose = require("./commands/pose"), move = require("./commands/move"), map = require("./commands/map"),
-	screen = require("./commands/screen"), fight = require("./commands/fight"), run = require("./commands/run"), list = require("./commands/list"), smoke = require("./commands/smoke"),
+	model = require("./commands/model"),
+	pose = require("./commands/pose"),
+	move = require("./commands/move"),
+	map = require("./commands/map"),
+	screen = require("./commands/screen"),
+	fight = require("./commands/fight"),
+	run = require("./commands/run"),
+	list = require("./commands/list"),
+	smoke = require("./commands/smoke"),
 }
 local ok, message = xpcall(function()
 	commands[name](Args.parse(list))

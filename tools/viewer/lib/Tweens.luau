@@ -28,16 +28,36 @@ end
 
 -- "In" versions; Out and InOut are derived.
 local EASE_IN: { [string]: (number) -> number } = {
-	Linear = function(t) return t end,
-	Sine = function(t) return 1 - math.cos(t * math.pi / 2) end,
-	Quad = function(t) return t * t end,
-	Cubic = function(t) return t * t * t end,
-	Quart = function(t) return t ^ 4 end,
-	Quint = function(t) return t ^ 5 end,
-	Exponential = function(t) return if t <= 0 then 0 else 2 ^ (10 * (t - 1)) end,
-	Circular = function(t) return 1 - math.sqrt(math.max(0, 1 - t * t)) end,
-	Back = function(t) return t * t * (2.70158 * t - 1.70158) end,
-	Bounce = function(t) return 1 - bounceOut(1 - t) end,
+	Linear = function(t)
+		return t
+	end,
+	Sine = function(t)
+		return 1 - math.cos(t * math.pi / 2)
+	end,
+	Quad = function(t)
+		return t * t
+	end,
+	Cubic = function(t)
+		return t * t * t
+	end,
+	Quart = function(t)
+		return t ^ 4
+	end,
+	Quint = function(t)
+		return t ^ 5
+	end,
+	Exponential = function(t)
+		return if t <= 0 then 0 else 2 ^ (10 * (t - 1))
+	end,
+	Circular = function(t)
+		return 1 - math.sqrt(math.max(0, 1 - t * t))
+	end,
+	Back = function(t)
+		return t * t * (2.70158 * t - 1.70158)
+	end,
+	Bounce = function(t)
+		return 1 - bounceOut(1 - t)
+	end,
 	Elastic = function(t)
 		if t <= 0 or t >= 1 then
 			return math.clamp(t, 0, 1)
@@ -59,7 +79,19 @@ function Tweens.ease(alpha: number, style: any, direction: any): number
 	return 1 - f((1 - alpha) * 2) / 2
 end
 
-local TWEENABLE = { number = true, boolean = true, CFrame = true, Rect = true, Color3 = true, UDim = true, UDim2 = true, Vector2 = true, Vector2int16 = true, Vector3 = true, EnumItem = true }
+local TWEENABLE = {
+	number = true,
+	boolean = true,
+	CFrame = true,
+	Rect = true,
+	Color3 = true,
+	UDim = true,
+	UDim2 = true,
+	Vector2 = true,
+	Vector2int16 = true,
+	Vector3 = true,
+	EnumItem = true,
+}
 
 local function lerp(a: any, b: any, t: number): any
 	local kind = typeof(a)
@@ -210,10 +242,20 @@ ClassDb.methods("TweenService", {
 			local current = target[key]
 			local kind = Types.typeof(goal)
 			if not TWEENABLE[kind] then
-				error(`TweenService:Create property named '{key}' cannot be tweened due to type mismatch (property is a '{Types.typeof(current)}', but given type is '{kind}')`, 2)
+				error(
+					`TweenService:Create property named '{key}' cannot be tweened due to type mismatch (property is a '{Types.typeof(
+						current
+					)}', but given type is '{kind}')`,
+					2
+				)
 			end
 			if Types.typeof(current) ~= kind then
-				error(`TweenService:Create property named '{key}' cannot be tweened due to type mismatch (property is a '{Types.typeof(current)}', but given type is '{kind}')`, 2)
+				error(
+					`TweenService:Create property named '{key}' cannot be tweened due to type mismatch (property is a '{Types.typeof(
+						current
+					)}', but given type is '{kind}')`,
+					2
+				)
 			end
 		end
 		local tween = Instances.create(self[MACHINE], "Tween")

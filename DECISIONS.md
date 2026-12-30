@@ -233,6 +233,18 @@ Every number mentioned here lives in `src/shared/Config.luau` and can be tuned t
   Switch it to a parody name before any public release (docs/guardrails.md section 1).
 - Voice lines are empty placeholder slots that show subtitles; no real voice is used.
 
+## The offline viewer (tools/viewer)
+- Nobody working on this repo can open Roblox Studio, so `tools/viewer` runs the real game code in a stand-in for
+  Roblox and draws it. `tools/viewer/README.md` has the commands and the list of what it only approximates.
+- **Own renderer** (a small C++ ray tracer, compiled on first use) instead of three.js in a browser: this server has
+  no browser, no GPU and four ARM cores, and shadows, neon and transparency are simpler to get right this way.
+- **Classes and defaults come from data** (Lune's reflection database and luau-lsp's type definitions), so only
+  behaviour is written by hand. A member nobody wrote behaviour for is reported, never silently wrong.
+- **Joints default to what players get today**: `AnimationConstraint`s, since Roblox's Avatar Joint Upgrade reached
+  every game on default settings in May 2026. `--joints motor6d` shows the older rig.
+- **Event handlers run immediately or deferred as the place file says**; `--signals deferred` checks the other way.
+- A failure to run is an error; a bad picture is not. The pictures are there to be looked at.
+
 ## Combat systems v2 (docs/combat-systems.md)
 docs/combat-systems.md overrides docs/mvp.md where they conflict. Where this section disagrees with an older
 section above (for example "Guess the Elo (domain)": 1.5 s locking cast, 40 damage / instant-kill finisher,

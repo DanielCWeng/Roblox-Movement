@@ -57,9 +57,15 @@ T.describe("task", function()
 		local order, waited = {}, nil
 		local task = world.server.scheduler.library
 		world.server.scheduler:spawn(function()
-			task.defer(function() table.insert(order, "defer") end)
-			task.delay(0.1, function() table.insert(order, "delay") end)
-			task.spawn(function() table.insert(order, "spawn") end)
+			task.defer(function()
+				table.insert(order, "defer")
+			end)
+			task.delay(0.1, function()
+				table.insert(order, "delay")
+			end)
+			task.spawn(function()
+				table.insert(order, "spawn")
+			end)
 			table.insert(order, "body")
 			waited = task.wait(0.5)
 		end)
@@ -71,8 +77,12 @@ T.describe("task", function()
 		local world = empty()
 		local part = world.server.Instance.new("Part")
 		local order = {}
-		part.ChildAdded:Connect(function() table.insert(order, "first") end)
-		local second = part.ChildAdded:Connect(function() table.insert(order, "second") end)
+		part.ChildAdded:Connect(function()
+			table.insert(order, "first")
+		end)
+		local second = part.ChildAdded:Connect(function()
+			table.insert(order, "second")
+		end)
 		world.server.Instance.new("Attachment", part)
 		second:Disconnect()
 		world.server.Instance.new("Attachment", part)
@@ -85,9 +95,15 @@ T.describe("tween", function()
 		local world = empty()
 		local part = world.server.Instance.new("Part")
 		part.Anchored, part.Position, part.Parent = true, Vector3.zero, world.server:service("Workspace")
-		local tween = world.server:service("TweenService"):Create(part, Types.TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Position = Vector3.new(10, 0, 0) })
+		local tween = world.server:service("TweenService"):Create(
+			part,
+			Types.TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Position = Vector3.new(10, 0, 0) }
+		)
 		local state
-		tween.Completed:Connect(function(s) state = s end)
+		tween.Completed:Connect(function(s)
+			state = s
+		end)
 		tween:Play()
 		world:advance(0.5)
 		T.near(part.Position.X, 7.5, 0.35)
@@ -109,8 +125,17 @@ T.describe("workspace queries", function()
 		p.Parent = space
 		return p
 	end
-	local box = part({ Name = "Box", Size = Vector3.new(4, 4, 4), CFrame = CFrame.new(0, 2, -10) * CFrame.Angles(0, math.pi / 4, 0) })
-	local ball = part({ Name = "Ball", Shape = Enum.PartType.Ball, Size = Vector3.new(4, 4, 4), Position = Vector3.new(20, 2, -10) })
+	local box = part({
+		Name = "Box",
+		Size = Vector3.new(4, 4, 4),
+		CFrame = CFrame.new(0, 2, -10) * CFrame.Angles(0, math.pi / 4, 0),
+	})
+	local ball = part({
+		Name = "Ball",
+		Shape = Enum.PartType.Ball,
+		Size = Vector3.new(4, 4, 4),
+		Position = Vector3.new(20, 2, -10),
+	})
 	T.it("rays hit turned boxes and balls where geometry says", function()
 		local hit = space:Raycast(Vector3.new(0, 2, 0), Vector3.new(0, 0, -50))
 		T.eq(hit.Instance, box)
@@ -134,37 +159,37 @@ T.describe("workspace queries", function()
 end)
 
 for _, kind in { "AnimationConstraint", "Motor6D" } do
-T.describe("R15 rig with " .. kind, function()
-	local world = empty({ ping = 0, joints = string.lower(kind) })
-	local model = Rig.build(world.server, "Rig", Rig.PlayerLook)
-	model.Parent = world.server:service("Workspace")
-	T.it("has the fifteen joints of the default body, each holding its part where the attachments meet", function()
-		local joints = 0
-		for _, d in model:GetDescendants() do
-			if d:IsA(kind) then
-				joints += 1
-				local a = d.Part0.CFrame * d.C0
-				local b = d.Part1.CFrame * d.C1
-				T.near((a.Position - b.Position).Magnitude, 0, 1e-4, d.Name)
+	T.describe("R15 rig with " .. kind, function()
+		local world = empty({ ping = 0, joints = string.lower(kind) })
+		local model = Rig.build(world.server, "Rig", Rig.PlayerLook)
+		model.Parent = world.server:service("Workspace")
+		T.it("has the fifteen joints of the default body, each holding its part where the attachments meet", function()
+			local joints = 0
+			for _, d in model:GetDescendants() do
+				if d:IsA(kind) then
+					joints += 1
+					local a = d.Part0.CFrame * d.C0
+					local b = d.Part1.CFrame * d.C1
+					T.near((a.Position - b.Position).Magnitude, 0, 1e-4, d.Name)
+				end
 			end
-		end
-		T.eq(joints, 15)
+			T.eq(joints, 15)
+		end)
+		T.it("stands with its feet three studs under the root", function()
+			local foot = model.LeftFoot
+			T.near(model.HumanoidRootPart.Position.Y - (foot.Position.Y - foot.Size.Y / 2), 3, 0.02)
+		end)
+		T.it("moves the whole limb when a joint's Transform changes", function()
+			local before = model.RightHand.Position
+			model.RightUpperArm.RightShoulder.Transform = CFrame.Angles(math.pi / 2, 0, 0)
+			Parts.solve(world.server, 1 / 60)
+			local shoulder = model.RightUpperArm.CFrame * model.RightUpperArm.RightShoulder.C1
+			T.truthy((model.RightHand.Position - before).Magnitude > 1.5, "hand moved")
+			-- Arm straight forward: the hand is in front of the shoulder, level with it.
+			T.near(model.RightHand.Position.Y, shoulder.Position.Y, 0.05)
+			T.truthy(model.RightHand.Position.Z < shoulder.Position.Z - 1, "hand in front")
+		end)
 	end)
-	T.it("stands with its feet three studs under the root", function()
-		local foot = model.LeftFoot
-		T.near(model.HumanoidRootPart.Position.Y - (foot.Position.Y - foot.Size.Y / 2), 3, 0.02)
-	end)
-	T.it("moves the whole limb when a joint's Transform changes", function()
-		local before = model.RightHand.Position
-		model.RightUpperArm.RightShoulder.Transform = CFrame.Angles(math.pi / 2, 0, 0)
-		Parts.solve(world.server, 1 / 60)
-		local shoulder = model.RightUpperArm.CFrame * model.RightUpperArm.RightShoulder.C1
-		T.truthy((model.RightHand.Position - before).Magnitude > 1.5, "hand moved")
-		-- Arm straight forward: the hand is in front of the shoulder, level with it.
-		T.near(model.RightHand.Position.Y, shoulder.Position.Y, 0.05)
-		T.truthy(model.RightHand.Position.Z < shoulder.Position.Z - 1, "hand in front")
-	end)
-end)
 end
 
 T.describe("Avatar Joint Upgrade", function()
@@ -175,9 +200,12 @@ T.describe("Avatar Joint Upgrade", function()
 	T.it("is not a Motor6D, and its old names only read", function()
 		T.eq(shoulder:IsA("Motor6D"), false)
 		T.eq(shoulder.Part1, model.LeftUpperArm)
-		T.eq(pcall(function()
-			shoulder.C0 = CFrame.identity
-		end), false)
+		T.eq(
+			pcall(function()
+				shoulder.C0 = CFrame.identity
+			end),
+			false
+		)
 	end)
 	T.it("leaves the limb on its ball socket when switched off", function()
 		local before = model.LeftHand.Position
@@ -339,7 +367,9 @@ T.describe("interface layout", function()
 		local holder = frame(gui, UDim2.fromOffset(100, 100))
 		f.Parent = holder
 		local seen
-		f:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() seen = f.AbsoluteSize.X end)
+		f:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+			seen = f.AbsoluteSize.X
+		end)
 		holder.Size = UDim2.fromOffset(300, 100)
 		world:advance(0.1)
 		T.near(seen, 150)
@@ -386,8 +416,12 @@ T.describe("input", function()
 		local punch = action(client, play, "Bool", { { KeyCode = KeyCode.E }, { KeyCode = KeyCode.MouseLeftButton } })
 		local log = {}
 		for name, a in { close = close, punch = punch } do
-			a.Pressed:Connect(function() table.insert(log, name .. " down") end)
-			a.Released:Connect(function() table.insert(log, name .. " up") end)
+			a.Pressed:Connect(function()
+				table.insert(log, name .. " down")
+			end)
+			a.Released:Connect(function()
+				table.insert(log, name .. " up")
+			end)
 		end
 		client:input("E", true)
 		T.eq(close:GetState(), true)
@@ -414,7 +448,12 @@ T.describe("input", function()
 	T.it("a modifier has to be down first", function()
 		local _, clients = joined(nil, { "A" })
 		local client = clients[1]
-		local a = action(client, context(client, 1000, false), "Bool", { { KeyCode = KeyCode.Q, PrimaryModifier = KeyCode.LeftShift } })
+		local a = action(
+			client,
+			context(client, 1000, false),
+			"Bool",
+			{ { KeyCode = KeyCode.Q, PrimaryModifier = KeyCode.LeftShift } }
+		)
 		client:input("Q", true)
 		T.eq(a:GetState(), false)
 		client:input("Q", false)
@@ -431,8 +470,12 @@ T.describe("input", function()
 		button.Position, button.Size, button.Parent = UDim2.fromOffset(100, 100), UDim2.fromOffset(80, 40), gui
 		local dash = action(client, context(client, 1000, false), "Bool", { { UIButton = button } })
 		local clicks, processed = 0, nil
-		button.Activated:Connect(function() clicks += 1 end)
-		client:service("UserInputService").InputBegan:Connect(function(_, p) processed = p end)
+		button.Activated:Connect(function()
+			clicks += 1
+		end)
+		client:service("UserInputService").InputBegan:Connect(function(_, p)
+			processed = p
+		end)
 		local at = Gui.centerOf(button)
 		client:input("Touch", true, at)
 		T.eq(dash:GetState(), true)

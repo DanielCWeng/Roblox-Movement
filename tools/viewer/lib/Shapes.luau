@@ -137,7 +137,19 @@ local function rayWedge(ox, oy, oz, dx, dy, dz, hx, hy, hz): (number?, number?, 
 end
 
 -- `grow` inflates the solid (used to sweep a sphere instead of a ray).
-function Shapes.ray(shape: string, hx, hy, hz, grow: number, ox, oy, oz, dx, dy, dz): (number?, number?, number?, number?)
+function Shapes.ray(
+	shape: string,
+	hx,
+	hy,
+	hz,
+	grow: number,
+	ox,
+	oy,
+	oz,
+	dx,
+	dy,
+	dz
+): (number?, number?, number?, number?)
 	if shape == "Ball" then
 		return rayBall(ox, oy, oz, dx, dy, dz, math.min(hx, hy, hz) + grow)
 	elseif shape == "Cylinder" then
@@ -199,7 +211,10 @@ function Shapes.boxesOverlap(a: any, ah: any, b: any, bh: any): boolean
 		end
 	end
 	for j = 1, 3 do
-		if math.abs(T[1] * R[1][j] + T[2] * R[2][j] + T[3] * R[3][j]) > B[j] + A[1] * Q[1][j] + A[2] * Q[2][j] + A[3] * Q[3][j] then
+		if
+			math.abs(T[1] * R[1][j] + T[2] * R[2][j] + T[3] * R[3][j])
+			> B[j] + A[1] * Q[1][j] + A[2] * Q[2][j] + A[3] * Q[3][j]
+		then
 			return false
 		end
 	end

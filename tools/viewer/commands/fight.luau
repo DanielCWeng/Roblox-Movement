@@ -14,11 +14,20 @@ local Vector3 = roblox.Vector3
 
 return function(args: any)
 	local name = args.words[1] or "trade"
-	local fight = FIGHTS[name] or (if args.options.a then { distance = 8, length = 3, a = "", b = "" } else error(`no fight called {name}; see scenes/fights.luau`, 0))
+	local fight = FIGHTS[name]
+		or (
+			if args.options.a
+				then { distance = 8, length = 3, a = "", b = "" }
+				else error(`no fight called {name}; see scenes/fights.luau`, 0)
+		)
 	local ping = args:number("ping", 80)
 	local stage = Stage.new(args:stage({
-		screen = DEVICES.laptop, jitter = args:number("jitter", 0) / 1000,
-		players = { { name = "A", ping = args:number("pingA", ping) / 1000 }, { name = "B", ping = args:number("pingB", ping) / 1000 } },
+		screen = DEVICES.laptop,
+		jitter = args:number("jitter", 0) / 1000,
+		players = {
+			{ name = "A", ping = args:number("pingA", ping) / 1000 },
+			{ name = "B", ping = args:number("pingB", ping) / 1000 },
+		},
 	}))
 	local a, b = stage:player("A"), stage:player("B")
 	local gap = args:number("distance", fight.distance)
@@ -37,7 +46,9 @@ return function(args: any)
 	a:script(args:text("a", fight.a))
 	b:script(args:text("b", fight.b))
 	local times = args:times(fight.length, 10)
-	local seenA, seenB = a:strip(times, { samples = 1, quick = args.options.quick, label = "A sees" }), b:strip(times, { samples = 1, quick = args.options.quick, label = "B sees" })
+	local seenA, seenB =
+		a:strip(times, { samples = 1, quick = args.options.quick, label = "A sees" }),
+		b:strip(times, { samples = 1, quick = args.options.quick, label = "B sees" })
 	stage:advance(math.max(times[#times], args:number("length", fight.length)) + 0.05)
 	trace:stop()
 	local cells = {}
@@ -46,7 +57,15 @@ return function(args: any)
 		table.insert(cells, seenB[i])
 	end
 	local base = string.gsub(args:text("out", `out/fight-{name}.png`), "%.png$", "")
-	stage:sheet(base .. ".png", cells, { columns = args:number("columns", 4), cellWidth = args:number("width", 480), title = `{name}   ping {ping} ms   {fight.about or ""}` })
+	stage:sheet(
+		base .. ".png",
+		cells,
+		{
+			columns = args:number("columns", 4),
+			cellWidth = args:number("width", 480),
+			title = `{name}   ping {ping} ms   {fight.about or ""}`,
+		}
+	)
 	stage:still(base .. "-chart.png", { frame = trace:chart("A", "B") })
 	stage:draw()
 	trace:write(base .. "-trace.csv")

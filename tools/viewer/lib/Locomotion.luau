@@ -17,8 +17,21 @@ local CFrame, Enum = roblox.CFrame, roblox.Enum
 local State = Enum.HumanoidStateType
 
 local JOINTS = {
-	"Root", "Waist", "Neck", "LeftShoulder", "LeftElbow", "LeftWrist", "RightShoulder", "RightElbow", "RightWrist",
-	"LeftHip", "LeftKnee", "LeftAnkle", "RightHip", "RightKnee", "RightAnkle",
+	"Root",
+	"Waist",
+	"Neck",
+	"LeftShoulder",
+	"LeftElbow",
+	"LeftWrist",
+	"RightShoulder",
+	"RightElbow",
+	"RightWrist",
+	"LeftHip",
+	"LeftKnee",
+	"LeftAnkle",
+	"RightHip",
+	"RightKnee",
+	"RightAnkle",
 }
 
 local function motorsOf(model: any): { [string]: any }
@@ -66,12 +79,26 @@ local function run(phase: number, amount: number): { [string]: { number } }
 end
 
 local JUMP = {
-	Root = { 0, 0, 0, 0 }, LeftShoulder = { 150, 0, -12 }, RightShoulder = { 150, 0, 12 }, LeftElbow = { 20, 0, 0 }, RightElbow = { 20, 0, 0 },
-	LeftHip = { 20, 0, 0 }, LeftKnee = { -35, 0, 0 }, RightHip = { -8, 0, 0 }, RightKnee = { -12, 0, 0 },
+	Root = { 0, 0, 0, 0 },
+	LeftShoulder = { 150, 0, -12 },
+	RightShoulder = { 150, 0, 12 },
+	LeftElbow = { 20, 0, 0 },
+	RightElbow = { 20, 0, 0 },
+	LeftHip = { 20, 0, 0 },
+	LeftKnee = { -35, 0, 0 },
+	RightHip = { -8, 0, 0 },
+	RightKnee = { -12, 0, 0 },
 }
 local FALL = {
-	Root = { 0, 0, 0, 0 }, LeftShoulder = { 60, 0, -70 }, RightShoulder = { 60, 0, 70 }, LeftElbow = { 25, 0, 0 }, RightElbow = { 25, 0, 0 },
-	LeftHip = { 12, 0, -4 }, LeftKnee = { -22, 0, 0 }, RightHip = { 4, 0, 4 }, RightKnee = { -14, 0, 0 },
+	Root = { 0, 0, 0, 0 },
+	LeftShoulder = { 60, 0, -70 },
+	RightShoulder = { 60, 0, 70 },
+	LeftElbow = { 25, 0, 0 },
+	RightElbow = { 25, 0, 0 },
+	LeftHip = { 12, 0, -4 },
+	LeftKnee = { -22, 0, 0 },
+	RightHip = { 4, 0, 4 },
+	RightKnee = { -14, 0, 0 },
 }
 
 local function toCFrame(j: { number }?): any
@@ -106,7 +133,10 @@ local function clipPose(clip: any, t: number): { [string]: { cf: any, weight: nu
 				local nextPose = b and b.poses[name]
 				local cf = pose.cf
 				if nextPose then
-					cf = cf:Lerp(nextPose.cf, poseEase(pose.style, pose.direction, (t - a.t) / math.max(b.t - a.t, 1e-6)))
+					cf = cf:Lerp(
+						nextPose.cf,
+						poseEase(pose.style, pose.direction, (t - a.t) / math.max(b.t - a.t, 1e-6))
+					)
 				end
 				out[name] = { cf = cf, weight = pose.weight }
 			end
@@ -121,7 +151,9 @@ local function stepTracks(machine: any, dt: number)
 	for track in table.clone(machine.tracks) do
 		local d = track[DATA]
 		local rate = if d.fade > 0 then dt / d.fade else 1
-		d.weight = if d.weight < d.target then math.min(d.target, d.weight + rate) else math.max(d.target, d.weight - rate)
+		d.weight = if d.weight < d.target
+			then math.min(d.target, d.weight + rate)
+			else math.max(d.target, d.weight - rate)
 		if d.playing then
 			local before = d.time
 			d.time += dt * d.speed
@@ -169,7 +201,10 @@ local function stepTracks(machine: any, dt: number)
 			for part, pose in clipPose(d.clip, d.time) do
 				local motor = byPart[part]
 				if motor and pose.weight > 0 then
-					motor[PROPS].Transform = (motor[PROPS].Transform or CFrame.identity):Lerp(pose.cf, d.weight * pose.weight)
+					motor[PROPS].Transform = (motor[PROPS].Transform or CFrame.identity):Lerp(
+						pose.cf,
+						d.weight * pose.weight
+					)
 				end
 			end
 		end

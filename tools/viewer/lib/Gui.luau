@@ -49,10 +49,20 @@ local function padding(self: any, w: number, h: number, scale: number): (number,
 	if not p then
 		return 0, 0, 0, 0
 	end
-	return udim(p.PaddingLeft, w, scale), udim(p.PaddingTop, h, scale), udim(p.PaddingRight, w, scale), udim(p.PaddingBottom, h, scale)
+	return udim(p.PaddingLeft, w, scale),
+		udim(p.PaddingTop, h, scale),
+		udim(p.PaddingRight, w, scale),
+		udim(p.PaddingBottom, h, scale)
 end
 
-local function constrain(self: any, w: number, h: number, parentW: number, parentH: number, scale: number): (number, number)
+local function constrain(
+	self: any,
+	w: number,
+	h: number,
+	parentW: number,
+	parentH: number,
+	scale: number
+): (number, number)
 	local limits = child(self, "UISizeConstraint")
 	if limits then
 		local lo, hi = limits.MinSize, limits.MaxSize
@@ -155,7 +165,13 @@ local function measure(self: any, parentW: number, parentH: number, scale: numbe
 	return math.max(0, w), math.max(0, h), inner
 end
 
-local function listLayout(self: any, layout: any, area: Box, scale: number, visit: ((any, number, number, number, number, number) -> ())?): (number, number)
+local function listLayout(
+	self: any,
+	layout: any,
+	area: Box,
+	scale: number,
+	visit: ((any, number, number, number, number, number) -> ())?
+): (number, number)
 	local horizontal = layout.FillDirection.Name == "Horizontal"
 	local gap = udim(layout.Padding, if horizontal then area.w else area.h, scale)
 	local items = {}
@@ -220,7 +236,8 @@ local function listLayout(self: any, layout: any, area: Box, scale: number, visi
 			for _, item in l.items do
 				local cross = if horizontal then item.h else item.w
 				local lineAlign = layout.ItemLineAlignment.Name
-				local offset = if lineAlign == "Automatic" then alignOffset(crossAlign, l.cross - cross)
+				local offset = if lineAlign == "Automatic"
+					then alignOffset(crossAlign, l.cross - cross)
 					elseif lineAlign == "Center" then (l.cross - cross) / 2
 					elseif lineAlign == "End" then l.cross - cross
 					else 0
@@ -248,7 +265,13 @@ local function listLayout(self: any, layout: any, area: Box, scale: number, visi
 	return totalCross, totalMain
 end
 
-local function gridLayout(self: any, layout: any, area: Box, scale: number, visit: ((any, number, number, number, number, number) -> ())?): (number, number)
+local function gridLayout(
+	self: any,
+	layout: any,
+	area: Box,
+	scale: number,
+	visit: ((any, number, number, number, number, number) -> ())?
+): (number, number)
 	local cw, ch = udim(layout.CellSize.X, area.w, scale), udim(layout.CellSize.Y, area.h, scale)
 	local aspect = child(layout, "UIAspectRatioConstraint")
 	if aspect then
@@ -261,7 +284,8 @@ local function gridLayout(self: any, layout: any, area: Box, scale: number, visi
 	local gx, gy = udim(layout.CellPadding.X, area.w, scale), udim(layout.CellPadding.Y, area.h, scale)
 	local items = ordered(self, layout)
 	local horizontal = layout.FillDirection.Name == "Horizontal"
-	local space, cell, gap = if horizontal then area.w else area.h, if horizontal then cw else ch, if horizontal then gx else gy
+	local space, cell, gap =
+		if horizontal then area.w else area.h, if horizontal then cw else ch, if horizontal then gx else gy
 	local perLine = math.max(1, math.floor((space + gap + 0.01) / math.max(cell + gap, 1e-6)))
 	if layout.FillDirectionMaxCells > 0 then
 		perLine = math.min(perLine, layout.FillDirectionMaxCells)
@@ -285,7 +309,14 @@ local function gridLayout(self: any, layout: any, area: Box, scale: number, visi
 			end
 			local own = child(c, "UIScale")
 			local iw, ih = constrain(c, cw, ch, area.w, area.h, scale)
-			visit(c, area.x + ox + col * (cw + gx) + (cw - iw) / 2, area.y + oy + row * (ch + gy) + (ch - ih) / 2, iw, ih, scale * (if own then own.Scale else 1))
+			visit(
+				c,
+				area.x + ox + col * (cw + gx) + (cw - iw) / 2,
+				area.y + oy + row * (ch + gy) + (ch - ih) / 2,
+				iw,
+				ih,
+				scale * (if own then own.Scale else 1)
+			)
 		end
 	end
 	return w, h
@@ -309,7 +340,14 @@ local function runLayout(self: any, layout: any, area: Box, scale: number, visit
 			local w, h, inner = measure(c, area.w, area.h, scale)
 			local current = layout.CurrentPage
 			if visit then
-				visit(c, area.x + (if c == current or (current == nil and i == 1) then 0 else area.w * 4), area.y, w, h, inner)
+				visit(
+					c,
+					area.x + (if c == current or (current == nil and i == 1) then 0 else area.w * 4),
+					area.y,
+					w,
+					h,
+					inner
+				)
 			end
 		end
 		return area.w, area.h
@@ -394,14 +432,30 @@ place = function(result: any, self: any, x: number, y: number, w: number, h: num
 			if isGuiObject(c) then
 				local cw, ch, inner = measure(c, area.w, area.h, scale)
 				local p, a = c.Position, c.AnchorPoint
-				place(result, c, area.x + udim(p.X, area.w, scale) - a.X * cw, area.y + udim(p.Y, area.h, scale) - a.Y * ch, cw, ch, inner)
+				place(
+					result,
+					c,
+					area.x + udim(p.X, area.w, scale) - a.X * cw,
+					area.y + udim(p.Y, area.h, scale) - a.Y * ch,
+					cw,
+					ch,
+					inner
+				)
 			elseif c[INFO].name == "Folder" or c[INFO].name == "Configuration" then
 				-- Folders group objects without taking part in layout.
 				for _, g in c[CHILDREN] do
 					if isGuiObject(g) then
 						local cw, ch, inner = measure(g, area.w, area.h, scale)
 						local p, a = g.Position, g.AnchorPoint
-						place(result, g, area.x + udim(p.X, area.w, scale) - a.X * cw, area.y + udim(p.Y, area.h, scale) - a.Y * ch, cw, ch, inner)
+						place(
+							result,
+							g,
+							area.x + udim(p.X, area.w, scale) - a.X * cw,
+							area.y + udim(p.Y, area.h, scale) - a.Y * ch,
+							cw,
+							ch,
+							inner
+						)
 					end
 				end
 			end
@@ -429,7 +483,15 @@ function Gui.layoutLayer(layer: any, x: number, y: number, w: number, h: number)
 				if isGuiObject(c) then
 					local cw, ch, inner = measure(c, area.w, area.h, scale)
 					local p, a = c.Position, c.AnchorPoint
-					place(result, c, area.x + udim(p.X, area.w, scale) - a.X * cw, area.y + udim(p.Y, area.h, scale) - a.Y * ch, cw, ch, inner)
+					place(
+						result,
+						c,
+						area.x + udim(p.X, area.w, scale) - a.X * cw,
+						area.y + udim(p.Y, area.h, scale) - a.Y * ch,
+						cw,
+						ch,
+						inner
+					)
 				elseif c[INFO].name == "Folder" then
 					each(c)
 				end
@@ -448,7 +510,12 @@ function Gui.screenArea(layer: any): Box
 	if layer.IgnoreGuiInset or insets == "None" then
 		return { x = 0, y = 0, w = screen.width, h = screen.height }
 	elseif insets == "DeviceSafeInsets" then
-		return { x = safe.left, y = safe.top, w = screen.width - safe.left - safe.right, h = screen.height - safe.top - safe.bottom }
+		return {
+			x = safe.left,
+			y = safe.top,
+			w = screen.width - safe.left - safe.right,
+			h = screen.height - safe.top - safe.bottom,
+		}
 	end
 	local top = math.max(screen.topInset, safe.top)
 	return { x = safe.left, y = top, w = screen.width - safe.left - safe.right, h = screen.height - top - safe.bottom }
@@ -485,7 +552,11 @@ local function nodeOf(self: any): any
 			local size = layer.Size
 			area = { x = 0, y = 0, w = size.X.Offset + size.X.Scale * 50, h = size.Y.Offset + size.Y.Scale * 50 }
 		end
-		cache = { version = machine.guiVersion, nodes = Gui.layoutLayer(layer, area.x, area.y, area.w, area.h), area = area }
+		cache = {
+			version = machine.guiVersion,
+			nodes = Gui.layoutLayer(layer, area.x, area.y, area.w, area.h),
+			area = area,
+		}
 		layer[DATA].layout = cache
 	end
 	return cache.nodes[self], cache.area
@@ -537,7 +608,15 @@ function Gui.buttonAt(machine: any, position: any): any
 					end
 					local n = nodeOf(c)
 					local total = layer.DisplayOrder * 1e6 + order * 1e4 + c.ZIndex * 100 + rank * 0.001
-					if shown and n and position.X >= n.x and position.X <= n.x + n.w and position.Y >= n.y and position.Y <= n.y + n.h and total > bestRank then
+					if
+						shown
+						and n
+						and position.X >= n.x
+						and position.X <= n.x + n.w
+						and position.Y >= n.y
+						and position.Y <= n.y + n.h
+						and total > bestRank
+					then
 						best, bestRank = c, total
 					end
 				end
@@ -637,7 +716,8 @@ ClassDb.methods("TextBox", {
 local Easing = roblox.Enum
 local function tweenGui(self: any, goals: any, direction: any, style: any, time: number?, callback: any): boolean
 	local machine = self[MACHINE]
-	local info = Types.TweenInfo.new(time or 1, style or Easing.EasingStyle.Quad, direction or Easing.EasingDirection.Out)
+	local info =
+		Types.TweenInfo.new(time or 1, style or Easing.EasingStyle.Quad, direction or Easing.EasingDirection.Out)
 	local tween = machine:service("TweenService"):Create(self, info, goals)
 	if callback then
 		tween.Completed:Connect(callback)
@@ -685,7 +765,12 @@ ClassDb.methods("TextService", {
 		return Vector2.new(math.ceil(laid.width), math.ceil(laid.height))
 	end,
 	GetTextBoundsAsync = function(_, params)
-		local laid = Text.measure(params.Text, Fonts.fromFace(params.Font), params.Size, if params.Width > 0 then params.Width else math.huge)
+		local laid = Text.measure(
+			params.Text,
+			Fonts.fromFace(params.Font),
+			params.Size,
+			if params.Width > 0 then params.Width else math.huge
+		)
 		return Vector2.new(math.ceil(laid.width), math.ceil(laid.height))
 	end,
 })

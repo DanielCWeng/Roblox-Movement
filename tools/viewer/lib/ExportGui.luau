@@ -22,9 +22,12 @@ type Matrix = { number } -- a, b, c, d, e, f: x' = a x + c y + e, y' = b x + d y
 
 local function multiply(m: Matrix, n: Matrix): Matrix
 	return {
-		m[1] * n[1] + m[3] * n[2], m[2] * n[1] + m[4] * n[2],
-		m[1] * n[3] + m[3] * n[4], m[2] * n[3] + m[4] * n[4],
-		m[1] * n[5] + m[3] * n[6] + m[5], m[2] * n[5] + m[4] * n[6] + m[6],
+		m[1] * n[1] + m[3] * n[2],
+		m[2] * n[1] + m[4] * n[2],
+		m[1] * n[3] + m[3] * n[4],
+		m[2] * n[3] + m[4] * n[4],
+		m[1] * n[5] + m[3] * n[6] + m[5],
+		m[2] * n[5] + m[4] * n[6] + m[6],
 	}
 end
 
@@ -131,15 +134,28 @@ local function drawText(context: Context, state: State, self: any, node: any)
 			if budget >= 0 then
 				local n = utf8.len(text) or #text
 				if n > budget then
-					text = if budget == 0 then "" else string.sub(text, 1, (utf8.offset(text, budget + 1) or #text + 1) - 1)
+					text = if budget == 0
+						then ""
+						else string.sub(text, 1, (utf8.offset(text, budget + 1) or #text + 1) - 1)
 				end
 				budget = math.max(0, budget - n)
 			end
 			if text ~= "" then
 				local entry = {
-					x = round(x), w = round(piece.width), t = text, f = run.font, s = round(run.size),
-					y = round(y + (height - line.height) / 2 + Fonts.ascent(run.font) * run.size + (line.height - run.size) * 0.8),
-					c = ink(run.color or color, alpha * (run.alpha or 1)), u = run.underline, strike = run.strike,
+					x = round(x),
+					w = round(piece.width),
+					t = text,
+					f = run.font,
+					s = round(run.size),
+					y = round(
+						y
+							+ (height - line.height) / 2
+							+ Fonts.ascent(run.font) * run.size
+							+ (line.height - run.size) * 0.8
+					),
+					c = ink(run.color or color, alpha * (run.alpha or 1)),
+					u = run.underline,
+					strike = run.strike,
 				}
 				table.insert(runs, entry)
 				if run.stroke then
@@ -154,16 +170,40 @@ local function drawText(context: Context, state: State, self: any, node: any)
 		return
 	end
 	if self.TextStrokeTransparency < 1 then
-		emit(context, state, { k = "text", runs = runs, st = { w = 1, c = ink(self.TextStrokeColor3, (1 - self.TextStrokeTransparency) * alpha) } })
+		emit(
+			context,
+			state,
+			{
+				k = "text",
+				runs = runs,
+				st = { w = 1, c = ink(self.TextStrokeColor3, (1 - self.TextStrokeTransparency) * alpha) },
+			}
+		)
 		context.ops[#context.ops].only = true
 	end
 	for _, s in inlineStrokes do
-		emit(context, state, { k = "text", runs = s.runs, st = { w = s.stroke.width, c = ink(s.stroke.color or color, s.stroke.alpha * alpha) }, only = true })
+		emit(
+			context,
+			state,
+			{
+				k = "text",
+				runs = s.runs,
+				st = { w = s.stroke.width, c = ink(s.stroke.color or color, s.stroke.alpha * alpha) },
+				only = true,
+			}
+		)
 	end
 	for _, stroke in self[CHILDREN] do
-		if stroke[INFO].name == "UIStroke" and stroke.Enabled and stroke.ApplyStrokeMode.Name == "Contextual" and stroke.Transparency < 1 then
+		if
+			stroke[INFO].name == "UIStroke"
+			and stroke.Enabled
+			and stroke.ApplyStrokeMode.Name == "Contextual"
+			and stroke.Transparency < 1
+		then
 			emit(context, state, {
-				k = "text", runs = runs, only = true,
+				k = "text",
+				runs = runs,
+				only = true,
 				st = { w = stroke.Thickness * node.scale, c = ink(stroke.Color, (1 - stroke.Transparency)) },
 				g = gradientOf(stroke, node.x, node.y, node.w, node.h),
 			})
@@ -191,15 +231,42 @@ local function drawOne(context: Context, state: State, self: any, node: any)
 	local solid = 1 - self.BackgroundTransparency
 	if solid > 0 and class.name ~= "CanvasGroup" then
 		if self.BorderSizePixel > 0 and not r then
-			emit(context, state, { k = "stroke", x = x0, y = y0, w = w, h = h, thick = self.BorderSizePixel, join = "Miter", c = ink(self.BorderColor3, solid) })
+			emit(
+				context,
+				state,
+				{
+					k = "stroke",
+					x = x0,
+					y = y0,
+					w = w,
+					h = h,
+					thick = self.BorderSizePixel,
+					join = "Miter",
+					c = ink(self.BorderColor3, solid),
+				}
+			)
 		end
-		emit(context, state, { k = "rect", x = x0, y = y0, w = w, h = h, r = r, c = ink(self.BackgroundColor3, solid), g = gradient })
+		emit(
+			context,
+			state,
+			{ k = "rect", x = x0, y = y0, w = w, h = h, r = r, c = ink(self.BackgroundColor3, solid), g = gradient }
+		)
 	end
 	if class.isA.ImageLabel or class.isA.ImageButton then
 		if self.Image ~= "" and self.ImageTransparency < 1 then
 			context.image(self.Image)
 			local scaleType = self.ScaleType.Name
-			local op: any = { k = "img", x = x0, y = y0, w = w, h = h, r = r, img = self.Image, c = ink(self.ImageColor3, 1 - self.ImageTransparency), g = gradient }
+			local op: any = {
+				k = "img",
+				x = x0,
+				y = y0,
+				w = w,
+				h = h,
+				r = r,
+				img = self.Image,
+				c = ink(self.ImageColor3, 1 - self.ImageTransparency),
+				g = gradient,
+			}
 			local rect = self.ImageRectSize
 			if rect.X > 0 and rect.Y > 0 then
 				op.rect = { self.ImageRectOffset.X, self.ImageRectOffset.Y, rect.X, rect.Y }
@@ -209,7 +276,10 @@ local function drawOne(context: Context, state: State, self: any, node: any)
 				op.slice, op.sliceScale = { c.Min.X, c.Min.Y, c.Max.X, c.Max.Y }, self.SliceScale * node.scale
 			elseif scaleType == "Tile" then
 				local t = self.TileSize
-				op.tile = { math.max(1, t.X.Scale * w + t.X.Offset * node.scale), math.max(1, t.Y.Scale * h + t.Y.Offset * node.scale) }
+				op.tile = {
+					math.max(1, t.X.Scale * w + t.X.Offset * node.scale),
+					math.max(1, t.Y.Scale * h + t.Y.Offset * node.scale),
+				}
 			elseif scaleType == "Fit" or scaleType == "Crop" then
 				op.fit = scaleType
 			end
@@ -218,7 +288,20 @@ local function drawOne(context: Context, state: State, self: any, node: any)
 	elseif class.name == "ViewportFrame" then
 		local index = context.viewport(self, math.max(1, math.round(w)), math.max(1, math.round(h)))
 		if index then
-			emit(context, state, { k = "view", x = x0, y = y0, w = w, h = h, r = r, frame = index, c = ink(self.ImageColor3, 1 - self.ImageTransparency) })
+			emit(
+				context,
+				state,
+				{
+					k = "view",
+					x = x0,
+					y = y0,
+					w = w,
+					h = h,
+					r = r,
+					frame = index,
+					c = ink(self.ImageColor3, 1 - self.ImageTransparency),
+				}
+			)
 		end
 	end
 	for _, stroke in self[CHILDREN] do
@@ -233,10 +316,24 @@ local function drawOne(context: Context, state: State, self: any, node: any)
 				elseif place and place.Name == "Center" then
 					out = -thick / 2
 				end
-				local rr = r and { math.max(0, r[1] + out), math.max(0, r[2] + out), math.max(0, r[3] + out), math.max(0, r[4] + out) }
+				local rr = r
+					and {
+						math.max(0, r[1] + out),
+						math.max(0, r[2] + out),
+						math.max(0, r[3] + out),
+						math.max(0, r[4] + out),
+					}
 				emit(context, state, {
-					k = "stroke", x = x0 - out, y = y0 - out, w = w + out * 2, h = h + out * 2, r = rr, thick = thick, join = stroke.LineJoinMode.Name,
-					c = ink(stroke.Color, 1 - stroke.Transparency), g = gradientOf(stroke, x0, y0, w, h),
+					k = "stroke",
+					x = x0 - out,
+					y = y0 - out,
+					w = w + out * 2,
+					h = h + out * 2,
+					r = rr,
+					thick = thick,
+					join = stroke.LineJoinMode.Name,
+					c = ink(stroke.Color, 1 - stroke.Transparency),
+					g = gradientOf(stroke, x0, y0, w, h),
 				})
 				if out ~= 0 then
 					local op = context.ops[#context.ops]
@@ -261,17 +358,42 @@ local function drawScrollBars(context: Context, state: State, self: any, node: a
 	if canvas.needsY then
 		local size = math.max(bar * 2, node.h * node.h / canvas.h)
 		local at = math.clamp(self.CanvasPosition.Y / math.max(1, canvas.h - node.h), 0, 1)
-		emit(context, state, { k = "rect", x = node.x + node.w - bar, y = node.y + (node.h - size) * at, w = bar, h = size, r = round2, c = c })
+		emit(
+			context,
+			state,
+			{
+				k = "rect",
+				x = node.x + node.w - bar,
+				y = node.y + (node.h - size) * at,
+				w = bar,
+				h = size,
+				r = round2,
+				c = c,
+			}
+		)
 	end
 	if canvas.needsX then
 		local size = math.max(bar * 2, node.w * node.w / canvas.w)
 		local at = math.clamp(self.CanvasPosition.X / math.max(1, canvas.w - node.w), 0, 1)
-		emit(context, state, { k = "rect", x = node.x + (node.w - size) * at, y = node.y + node.h - bar, w = size, h = bar, r = round2, c = c })
+		emit(
+			context,
+			state,
+			{
+				k = "rect",
+				x = node.x + (node.w - size) * at,
+				y = node.y + node.h - bar,
+				w = size,
+				h = bar,
+				r = round2,
+				c = c,
+			}
+		)
 	end
 end
 
 local function clipTo(clip: { number }?, node: any): { number }
-	local x0, y0, x1, y1 = math.round(node.x), math.round(node.y), math.round(node.x + node.w), math.round(node.y + node.h)
+	local x0, y0, x1, y1 =
+		math.round(node.x), math.round(node.y), math.round(node.x + node.w), math.round(node.y + node.h)
 	if clip then
 		x0, y0, x1, y1 = math.max(x0, clip[1]), math.max(y0, clip[2]), math.min(x1, clip[3]), math.min(y1, clip[4])
 	end
@@ -338,7 +460,11 @@ local function drawTree(context: Context, nodes: any, self: any, state: State)
 		emit(context, own, { k = "push" })
 		local solid = 1 - self.BackgroundTransparency
 		if solid > 0 then
-			emit(context, own, { k = "rect", x = node.x, y = node.y, w = node.w, h = node.h, c = ink(self.BackgroundColor3, solid) })
+			emit(
+				context,
+				own,
+				{ k = "rect", x = node.x, y = node.y, w = node.w, h = node.h, c = ink(self.BackgroundColor3, solid) }
+			)
 		end
 	end
 	drawOne(context, own, self, node)
@@ -353,8 +479,14 @@ local function drawTree(context: Context, nodes: any, self: any, state: State)
 	end
 	if group then
 		emit(context, own, {
-			k = "pop", x = node.x, y = node.y, w = node.w, h = node.h, r = radii(self, node.w, node.h, node.scale),
-			c = ink(self.GroupColor3, 1 - self.GroupTransparency), g = gradientOf(self, node.x, node.y, node.w, node.h),
+			k = "pop",
+			x = node.x,
+			y = node.y,
+			w = node.w,
+			h = node.h,
+			r = radii(self, node.w, node.h, node.scale),
+			c = ink(self.GroupColor3, 1 - self.GroupTransparency),
+			g = gradientOf(self, node.x, node.y, node.w, node.h),
 		})
 	end
 end
@@ -403,16 +535,46 @@ function ExportGui.layer(context: Context, layer: any, x: number, y: number, w: 
 end
 
 -- Plain drawing for things the engine itself draws over the game (name tags, prompts, touch buttons).
-function ExportGui.text(context: Context, text: string, x: number, y: number, size: number, font: string, color: any, alpha: number, stroke: number?)
+function ExportGui.text(
+	context: Context,
+	text: string,
+	x: number,
+	y: number,
+	size: number,
+	font: string,
+	color: any,
+	alpha: number,
+	stroke: number?
+)
 	local width = Fonts.width(font, size, text)
-	local runs = { { x = round(x - width / 2), y = round(y + size * 0.3), w = width, t = text, f = font, s = size, c = ink(color, alpha) } }
+	local runs = {
+		{
+			x = round(x - width / 2),
+			y = round(y + size * 0.3),
+			w = width,
+			t = text,
+			f = font,
+			s = size,
+			c = ink(color, alpha),
+		},
+	}
 	if stroke then
 		emit(context, {}, { k = "text", runs = runs, only = true, st = { w = stroke, c = { 0, 0, 0, alpha * 0.6 } } })
 	end
 	emit(context, {}, { k = "text", runs = runs })
 end
 
-function ExportGui.box(context: Context, x: number, y: number, w: number, h: number, radius: number, color: any, alpha: number, ring: number?)
+function ExportGui.box(
+	context: Context,
+	x: number,
+	y: number,
+	w: number,
+	h: number,
+	radius: number,
+	color: any,
+	alpha: number,
+	ring: number?
+)
 	local r = { radius, radius, radius, radius }
 	if ring then
 		emit(context, {}, { k = "stroke", x = x, y = y, w = w, h = h, r = r, thick = ring, c = ink(color, alpha) })

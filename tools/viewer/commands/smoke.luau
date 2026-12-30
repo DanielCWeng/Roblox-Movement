@@ -7,16 +7,32 @@ local process = require("@lune/process")
 local Smoke = require("../lib/Smoke")
 
 local REMOTES = {
-	{ "Dummy", "SetMode", "DashSpam" }, { "Dummy", "SetMode", "Repeat" }, { "Dummy", "SetMode", "Projectile" }, { "Dummy", "SetMode", "Counter" }, { "Dummy", "SetMode", "Block" },
-	{ "Dummy", "Reset" }, { "Dummy", "FillEval" }, { "Dummy", "FillEval" }, { "Dummy", "FillEval" }, { "Dummy", "EmptyClock" }, { "Dummy", "DoubleKO" }, { "Dummy", "Hitboxes", true }, { "Dummy", "SlowMo", false },
+	{ "Dummy", "SetMode", "DashSpam" },
+	{ "Dummy", "SetMode", "Repeat" },
+	{ "Dummy", "SetMode", "Projectile" },
+	{ "Dummy", "SetMode", "Counter" },
+	{ "Dummy", "SetMode", "Block" },
+	{ "Dummy", "Reset" },
+	{ "Dummy", "FillEval" },
+	{ "Dummy", "FillEval" },
+	{ "Dummy", "FillEval" },
+	{ "Dummy", "EmptyClock" },
+	{ "Dummy", "DoubleKO" },
+	{ "Dummy", "Hitboxes", true },
+	{ "Dummy", "SlowMo", false },
 }
 
 return function(args: any)
 	local began = os.clock()
 	local seconds = args:number("seconds", 60)
 	local errors, world = Smoke.run({
-		project = args:text("project"), seconds = seconds, seed = args:number("seed", 1), players = args:number("players", 2), ping = args:number("ping", 80) / 1000,
-		studio = true, remotes = REMOTES,
+		project = args:text("project"),
+		seconds = seconds,
+		seed = args:number("seed", 1),
+		players = args:number("players", 2),
+		ping = args:number("ping", 80) / 1000,
+		studio = true,
+		remotes = REMOTES,
 	})
 	local seen, unique = {}, 0
 	for _, e in errors do
@@ -27,7 +43,15 @@ return function(args: any)
 			print(e)
 		end
 	end
-	print(string.format("%d errors (%d different) in %d game seconds, %.1f s of computing", #errors, unique, seconds, os.clock() - began))
+	print(
+		string.format(
+			"%d errors (%d different) in %d game seconds, %.1f s of computing",
+			#errors,
+			unique,
+			seconds,
+			os.clock() - began
+		)
+	)
 	if #world.unmodelledList > 0 then
 		print("used but not modelled: " .. table.concat(world.unmodelledList, "; "))
 	end

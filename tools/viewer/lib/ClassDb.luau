@@ -93,7 +93,10 @@ local NO_KEY = (Enum.KeyCode :: any)["None"]
 -- Enum properties the reflection database leaves out and whose engine default is not the enum's lowest value (which
 -- is what Instances falls back to). Values are those of Instance.new, not of Studio's Insert menu.
 local ENUM_DEFAULTS: { [string]: { [string]: any } } = {
-	UIGridStyleLayout = { HorizontalAlignment = Enum.HorizontalAlignment.Left, VerticalAlignment = Enum.VerticalAlignment.Top },
+	UIGridStyleLayout = {
+		HorizontalAlignment = Enum.HorizontalAlignment.Left,
+		VerticalAlignment = Enum.VerticalAlignment.Top,
+	},
 	UIListLayout = { FillDirection = Enum.FillDirection.Vertical },
 	UITableLayout = { FillDirection = Enum.FillDirection.Vertical },
 	BasePart = { Material = Enum.Material.Plastic },
@@ -109,7 +112,14 @@ local function definition(name: string): any?
 end
 
 local NUMERIC = { Float32 = "number", Float64 = "number", Int32 = "number", Int64 = "number" }
-local TYPES = { String = "string", Bool = "boolean", ContentId = "string", BinaryString = "string", SharedString = "string", Ref = "Instance" }
+local TYPES = {
+	String = "string",
+	Bool = "boolean",
+	ContentId = "string",
+	BinaryString = "string",
+	SharedString = "string",
+	Ref = "Instance",
+}
 
 local function normalise(datatype: string): string
 	return NUMERIC[datatype] or TYPES[datatype] or datatype
@@ -177,7 +187,12 @@ function ClassDb.get(name: string): Info?
 				local kind = if string.sub(bare, 1, 4) == "Enum" and #bare > 4
 					then "Enum." .. string.sub(bare, 5)
 					elseif string.find(bare, "%->") then "function"
-					elseif bare == "number" or bare == "string" or bare == "boolean" or typeof((roblox :: any)[bare]) ~= "nil" then bare
+					elseif
+						bare == "number"
+						or bare == "string"
+						or bare == "boolean"
+						or typeof((roblox :: any)[bare]) ~= "nil"
+					then bare
 					elseif api[bare] then "Instance"
 					else "any"
 				info.members[key] = { kind = "property", type = kind, readOnly = false }

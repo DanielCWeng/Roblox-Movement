@@ -151,7 +151,16 @@ end
 -- Assemblies
 ------------------------------------------------------------------------------------------------
 
-local RIGID = { AnimationConstraint = true, Motor6D = true, Motor = true, Weld = true, WeldConstraint = true, RigidConstraint = true, BallSocketConstraint = true, Snap = true }
+local RIGID = {
+	AnimationConstraint = true,
+	Motor6D = true,
+	Motor = true,
+	Weld = true,
+	WeldConstraint = true,
+	RigidConstraint = true,
+	BallSocketConstraint = true,
+	Snap = true,
+}
 
 local LIMP_TORQUE = 200 -- a force-based joint weaker than this cannot hold a limb up
 
@@ -175,9 +184,16 @@ end
 
 -- How a limb hangs once a ragdoll has replaced its motor: arms and legs splayed, in degrees.
 local LIMP = {
-	UpperTorso = { -6, 8, 0 }, Head = { 12, 25, 0 },
-	LeftUpperArm = { 20, 0, -65 }, RightUpperArm = { -15, 0, 80 }, LeftLowerArm = { 25, 0, 0 }, RightLowerArm = { 40, 0, 0 },
-	LeftUpperLeg = { 12, 0, -14 }, RightUpperLeg = { 30, 0, 18 }, LeftLowerLeg = { -20, 0, 0 }, RightLowerLeg = { -45, 0, 0 },
+	UpperTorso = { -6, 8, 0 },
+	Head = { 12, 25, 0 },
+	LeftUpperArm = { 20, 0, -65 },
+	RightUpperArm = { -15, 0, 80 },
+	LeftLowerArm = { 25, 0, 0 },
+	RightLowerArm = { 40, 0, 0 },
+	LeftUpperLeg = { 12, 0, -14 },
+	RightUpperLeg = { 30, 0, 18 },
+	LeftLowerLeg = { -20, 0, 0 },
+	RightLowerLeg = { -45, 0, 0 },
 }
 local LIMP_RATE = 7
 
@@ -289,7 +305,10 @@ local function rebuild(space: any)
 					if not space.jointed[l.other] then
 						space.jointed[l.other] = assembly
 						table.insert(assembly.parts, l.other)
-						table.insert(assembly.steps, { parent = part, child = l.other, joint = l.joint, forward = l.forward })
+						table.insert(
+							assembly.steps,
+							{ parent = part, child = l.other, joint = l.joint, forward = l.forward }
+						)
 						table.insert(queue, l.other)
 						if l.joint[INFO].name == "BallSocketConstraint" then
 							hanging[l.joint] = true
@@ -881,7 +900,11 @@ function Parts.collide(a: any, b: any): boolean
 	if a.CanCollide == false or b.CanCollide == false then
 		return false
 	end
-	return Parts.groupsCollide(a[MACHINE].space, a[PROPS].CollisionGroup or "Default", b[PROPS].CollisionGroup or "Default")
+	return Parts.groupsCollide(
+		a[MACHINE].space,
+		a[PROPS].CollisionGroup or "Default",
+		b[PROPS].CollisionGroup or "Default"
+	)
 end
 
 -- Builds a test for the parts a query may return.
@@ -966,7 +989,13 @@ function Parts.near(space: any, x0, y0, z0, x1, y1, z1, fn: (any) -> ())
 end
 
 -- Casts a ray, or a sphere when radius > 0. Returns part, fraction, world normal.
-function Parts.cast(space: any, origin: any, direction: any, radius: number, accept: (any) -> boolean): (any, number, any)
+function Parts.cast(
+	space: any,
+	origin: any,
+	direction: any,
+	radius: number,
+	accept: (any) -> boolean
+): (any, number, any)
 	local ox, oy, oz = origin.X, origin.Y, origin.Z
 	local dx, dy, dz = direction.X, direction.Y, direction.Z
 	local best, bestT, bnx, bny, bnz = nil, 1, 0, 0, 0
@@ -1064,7 +1093,9 @@ local function overlapping(self: any, cf: any, half: any, params: any, precise: 
 	local limit = if params and params.MaxParts > 0 then params.MaxParts else math.huge
 	Parts.near(space, x - ex, y - ey, z - ez, x + ex, y + ey, z + ez, function(part)
 		if accept(part) then
-			local hit = if precise then precise(part) else Shapes.boxesOverlap(cf, half, part[PROPS].CFrame, part[DATA].half)
+			local hit = if precise
+				then precise(part)
+				else Shapes.boxesOverlap(cf, half, part[PROPS].CFrame, part[DATA].half)
 			if hit then
 				table.insert(out, part)
 			end
@@ -1096,8 +1127,13 @@ local Queries = {
 	end,
 	Shapecast = function(self, shape, direction, params)
 		local size = shape.Size
-		local part, t, normal =
-			Parts.cast(self[MACHINE].space, shape.Position, direction, math.min(size.X, size.Y, size.Z) / 2, filter(params))
+		local part, t, normal = Parts.cast(
+			self[MACHINE].space,
+			shape.Position,
+			direction,
+			math.min(size.X, size.Y, size.Z) / 2,
+			filter(params)
+		)
 		return result(shape.Position, direction, part, t, normal, 0)
 	end,
 	GetPartBoundsInBox = function(self, cf, size, params)

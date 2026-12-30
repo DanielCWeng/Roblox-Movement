@@ -63,3 +63,10 @@ Build of docs/mvp.md milestones 1-3 (GothamChess + training dummy + practice are
       air M1s, counter, takeback, awakening aura, Zugzwang tag, king topple / stalemate, en passant is forced,
       touch-move hint, escape), dummy plates + debug overlay with Clock and Eval, dev buttons
 - [x] Docs: README controls + Studio steps, DECISIONS.md, open questions; final checks, push, COMBATV2_DONE.md
+
+## Offline viewer (tools/viewer)
+- [x] Stand-in for Roblox: instances, replication, remotes with latency, clock, tweens, R15 rig, input (UserInputService,
+      ContextActionService, Input Action System), raycasts, overlap queries, simple physics
+- [x] Renderer: parts, materials, lights, shadows, sky, bloom, particles, beams, trails, highlights, interface
+- [x] Commands: model, pose, move, map, screen, fight, run, smoke, list; README with an example of each
+- [x] Tests: `lune run tools/viewer/tests/run`; the current game runs 60 s of key mashing without a script error

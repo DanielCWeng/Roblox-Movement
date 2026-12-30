@@ -18,7 +18,10 @@ local STEP_SECONDS = 1 / 60
 
 -- models: { name = server model }
 function Trace.start(stage: any, models: { [string]: any }): any
-	local self = setmetatable({ stage = stage, models = models, rows = {}, events = {}, last = {}, began = stage:now(), views = {} }, Trace)
+	local self = setmetatable(
+		{ stage = stage, models = models, rows = {}, events = {}, last = {}, began = stage:now(), views = {} },
+		Trace
+	)
 	stage.tracer = function(machine)
 		self:step(machine)
 	end
@@ -57,23 +60,54 @@ function Trace:step(machine: any)
 			local dt = math.max(t - last.movedAt, STEP_SECONDS)
 			local explained = math.max(velocity.Magnitude, last.speed) * dt
 			if moved > explained + JUMP_STUDS then
-				table.insert(self.events, { t = t, view = machine.name, who = name, kind = "jump", text = string.format("put %.2f studs away at once (its speed explains %.2f)", moved, explained), size = moved - explained })
+				table.insert(
+					self.events,
+					{
+						t = t,
+						view = machine.name,
+						who = name,
+						kind = "jump",
+						text = string.format("put %.2f studs away at once (its speed explains %.2f)", moved, explained),
+						size = moved - explained,
+					}
+				)
 			end
 			if state ~= last.state then
-				table.insert(self.events, { t = t, view = machine.name, who = name, kind = "state", text = `{last.state} -> {state}` })
+				table.insert(
+					self.events,
+					{ t = t, view = machine.name, who = name, kind = "state", text = `{last.state} -> {state}` }
+				)
 			end
 			if machine.kind == "server" then
 				for attribute, value in copy[ATTRIBUTES] do
 					local before = last.attributes[attribute]
 					if before ~= value and type(value) ~= "number" then
-						table.insert(self.events, { t = t, view = "server", who = name, kind = "attribute", text = `{attribute}: {before} -> {value}` })
+						table.insert(
+							self.events,
+							{
+								t = t,
+								view = "server",
+								who = name,
+								kind = "attribute",
+								text = `{attribute}: {before} -> {value}`,
+							}
+						)
 					elseif attribute == "HP" and before ~= value then
-						table.insert(self.events, { t = t, view = "server", who = name, kind = "damage", text = `HP {before} -> {value}` })
+						table.insert(
+							self.events,
+							{ t = t, view = "server", who = name, kind = "damage", text = `HP {before} -> {value}` }
+						)
 					end
 				end
 			end
 		end
-		self.last[key] = { movedAt = movedAt, position = cf.Position, speed = velocity.Magnitude, state = state, attributes = if machine.kind == "server" then table.clone(copy[ATTRIBUTES]) else {} }
+		self.last[key] = {
+			movedAt = movedAt,
+			position = cf.Position,
+			speed = velocity.Magnitude,
+			state = state,
+			attributes = if machine.kind == "server" then table.clone(copy[ATTRIBUTES]) else {},
+		}
 		local list = self.views[key]
 		if not list then
 			list = {}
@@ -81,10 +115,24 @@ function Trace:step(machine: any)
 		end
 		local look = cf.LookVector
 		table.insert(list, { t = t, position = cf.Position, speed = velocity.Magnitude, state = state })
-		table.insert(self.rows, string.format(
-			"%.4f,%s,%s,%.3f,%.3f,%.3f,%.1f,%.2f,%.2f,%.2f,%.2f,%s", t, machine.name, name, cf.X, cf.Y, cf.Z, math.deg(math.atan2(-look.X, -look.Z)),
-			velocity.X, velocity.Y, velocity.Z, velocity.Magnitude, state
-		))
+		table.insert(
+			self.rows,
+			string.format(
+				"%.4f,%s,%s,%.3f,%.3f,%.3f,%.1f,%.2f,%.2f,%.2f,%.2f,%s",
+				t,
+				machine.name,
+				name,
+				cf.X,
+				cf.Y,
+				cf.Z,
+				math.deg(math.atan2(-look.X, -look.Z)),
+				velocity.X,
+				velocity.Y,
+				velocity.Z,
+				velocity.Magnitude,
+				state
+			)
+		)
 	end
 end
 
@@ -121,7 +169,10 @@ function Trace:summary(): string
 		end
 	end
 	table.insert(out, "")
-	table.insert(out, "How far each machine's picture of a fighter is from the machine that controls it, at the same moment:")
+	table.insert(
+		out,
+		"How far each machine's picture of a fighter is from the machine that controls it, at the same moment:"
+	)
 	for name, model in self.models do
 		local owner = "server"
 		for _, p in self.stage.players do
@@ -141,7 +192,17 @@ function Trace:summary(): string
 						worst = { d = d, t = row.t }
 					end
 				end
-				table.insert(out, string.format("  %-14s seen by %-8s mean %5.2f studs, worst %5.2f at %.2f s", name, viewer, total / #list, worst.d, worst.t))
+				table.insert(
+					out,
+					string.format(
+						"  %-14s seen by %-8s mean %5.2f studs, worst %5.2f at %.2f s",
+						name,
+						viewer,
+						total / #list,
+						worst.d,
+						worst.t
+					)
+				)
 			end
 		end
 	end
@@ -177,7 +238,10 @@ function Trace:chart(a: string, b: string): any
 		table.insert(ops, { k = "rect", x = x, y = y, w = bw, h = bh, c = c })
 	end
 	local function label(text: string, x: number, y: number, c: { number })
-		table.insert(ops, { k = "text", runs = { { x = x, y = y, w = 0, t = text, f = "Montserrat-SemiBold", s = 16, c = c } } })
+		table.insert(
+			ops,
+			{ k = "text", runs = { { x = x, y = y, w = 0, t = text, f = "Montserrat-SemiBold", s = 16, c = c } } }
+		)
 	end
 	local palette = { { 0.95, 0.75, 0.3, 1 }, { 0.4, 0.8, 1, 1 }, { 0.95, 0.45, 0.45, 1 }, { 0.6, 0.95, 0.5, 1 } }
 	local function panel(y0: number, height: number, title: string, series: { any })

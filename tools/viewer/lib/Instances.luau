@@ -289,7 +289,10 @@ function Instances.setParent(self: any, parent: any)
 		local node = parent
 		while node do
 			if node == self then
-				error(`Attempt to set parent of {fullName(self)} to {fullName(parent)} would result in circular reference`, 3)
+				error(
+					`Attempt to set parent of {fullName(self)} to {fullName(parent)} would result in circular reference`,
+					3
+				)
 			end
 			node = node[PARENT]
 		end
@@ -772,9 +775,22 @@ function M:ClearAllChildren()
 end
 
 local ATTRIBUTE_TYPES = {
-	string = true, boolean = true, number = true, UDim = true, UDim2 = true, BrickColor = true, Color3 = true,
-	Vector2 = true, Vector3 = true, CFrame = true, NumberSequence = true, ColorSequence = true, NumberRange = true,
-	Rect = true, Font = true, EnumItem = true,
+	string = true,
+	boolean = true,
+	number = true,
+	UDim = true,
+	UDim2 = true,
+	BrickColor = true,
+	Color3 = true,
+	Vector2 = true,
+	Vector3 = true,
+	CFrame = true,
+	NumberSequence = true,
+	ColorSequence = true,
+	NumberRange = true,
+	Rect = true,
+	Font = true,
+	EnumItem = true,
 }
 
 function M:SetAttribute(name: string, value: any)
@@ -808,8 +824,13 @@ end
 
 -- Properties the layout works out. Machine compares them once a frame for whoever asked to hear of changes.
 local LAID_OUT = {
-	AbsoluteSize = true, AbsolutePosition = true, AbsoluteContentSize = true, AbsoluteCanvasSize = true,
-	AbsoluteWindowSize = true, TextBounds = true, TextFits = true,
+	AbsoluteSize = true,
+	AbsolutePosition = true,
+	AbsoluteContentSize = true,
+	AbsoluteCanvasSize = true,
+	AbsoluteWindowSize = true,
+	TextBounds = true,
+	TextFits = true,
 }
 
 function M:GetPropertyChangedSignal(name: string): any

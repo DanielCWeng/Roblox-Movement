@@ -106,14 +106,15 @@ G with a full bar awakens him where he stands, like everybody else: his scene, t
 buttons. Until v3/domainfix the first G opened the show and the awakening was its prize. Daniel played it and thought the awakening was
 broken: none of its moves ever turned up. So now the show is his domain, on the second G, and what it pays is *more* of the awakening.
 
-- **Still Leading:** 30 seconds. He heals 3 a second. Behind him glow twelve bulbs, and everybody sees them going out: 120 damage taken in
+- **Still Leading:** 30 seconds. He heals 1.5 a second, about half of what one opponent takes from him on average (100
+  health last 37 seconds in the simulated fights): it helps, it doesn't save him. Behind him glow twelve bulbs, and everybody sees them going out: 120 damage taken in
   total, whoever deals it, ends it early.
 - **All the Stars Aligned:** four rounds of ten seconds. He wins one by landing **two different** skills. Somebody inside wins it by
   stopping two: block, parry, counter, or hit him out of the wind-up. Rules in [CHARACTERS.md](../CHARACTERS.md#4-domains-in-play),
   staging in [scenes/niemann.md](../scenes/niemann.md).
 - **The clock stands still on his stage,** and so do the bulbs and the healing: what happens there decides about the show and nothing else.
-- **He wins a round:** the show is over. 20 seconds more, 9 health a second instead of 3, all twelve bulbs lit again.
-- **He loses all four:** 10 seconds more and 5 health a second. He always gets something; the enemies decide how much.
+- **He wins a round:** the show is over. 10 seconds more, 9 health a second instead of 1.5, all twelve bulbs lit again.
+- **He loses all four:** 5 seconds more and 4 health a second. He always gets something; the enemies decide how much.
 - A tap is no hit yet. The blow after it is. A blocked, parried, countered or interrupted skill is a stop; one that simply misses is
   neither, the clock already punishes it.
 - His four cooldowns start fresh with every round, so each round can be won.

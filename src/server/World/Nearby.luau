@@ -5,6 +5,7 @@
 ]]
 
 local CELL = 24 -- studs
+local SPAN = 1024 -- cells along one axis, more than there are
 
 export type Nearby<T> = {
 	add: (Nearby<T>, item: T, at: CFrame, half: Vector3) -> (),
@@ -15,7 +16,7 @@ local Nearby = {}
 Nearby.__index = Nearby
 
 function Nearby.new(): Nearby<any>
-	return (setmetatable({ cells = {} :: { [Vector3]: { any } } }, Nearby) :: any) :: Nearby<any>
+	return (setmetatable({ cells = {} :: { [number]: { any } } }, Nearby) :: any) :: Nearby<any>
 end
 
 -- Half the size of the upright box around a turned one.
@@ -28,11 +29,11 @@ function Nearby.reach(at: CFrame, half: Vector3): Vector3
 	)
 end
 
-local function each(from: Vector3, to: Vector3, fn: (Vector3) -> ())
+local function each(from: Vector3, to: Vector3, fn: (number) -> ())
 	for x = math.floor(from.X / CELL), math.floor(to.X / CELL) do
 		for y = math.floor(from.Y / CELL), math.floor(to.Y / CELL) do
 			for z = math.floor(from.Z / CELL), math.floor(to.Z / CELL) do
-				fn(Vector3.new(x, y, z))
+				fn((x * SPAN + y) * SPAN + z)
 			end
 		end
 	end

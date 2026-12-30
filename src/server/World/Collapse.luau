@@ -30,7 +30,10 @@ function Collapse.gather()
 			section = { Name = name, Least = plan.Least, Supports = {}, Load = {}, FallsAt = nil }
 			sections[name] = section
 		end
-		table.insert(if wall.Role == "Support" then section.Supports else section.Load, wall)
+		local isFoot = wall.Role == "Support" and #wall.Cut.Panels == 1 -- under a column: carries nothing by itself
+		if not isFoot then
+			table.insert(if wall.Role == "Support" then section.Supports else section.Load, wall)
+		end
 	end
 end
 

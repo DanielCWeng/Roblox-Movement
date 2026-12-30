@@ -117,7 +117,7 @@ Place.Walls = {
 	HardThrow = { Speed = 42, Distance = 18 }, -- studs per second or studs: from either on a body goes through
 	BigSkill = { Damage = 14, Launch = 18 }, -- a skill that hurts or throws this much counts as 2 as well
 	BodyHole = { Wide = 4.6, Over = 2.6, Under = 2.4 }, -- what a body takes along, from its middle
-	Bite = { 3, 4.4, 6.5 }, -- radius of what a blow of 1, 2 or 3 (a domain) takes
+	Bite = { 3.5, 4.8, 7 }, -- radius of what a blow of 1, 2 or 3 (a domain) takes
 	Through = 3, -- walls one throw can go through
 	CrackSeconds = 18,
 	ReturnSeconds = 24, -- after the last blow

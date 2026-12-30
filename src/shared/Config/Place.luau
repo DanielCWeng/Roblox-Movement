@@ -6,6 +6,27 @@
 
 local Place = {}
 
+Place.Seed = 64 -- everything that looks thrown together is thrown the same way on every server
+
+-- Colours only the map has. The others are those of Config.Art; how they are shaded: server/World/Kit/Paint.
+Place.Paints = {
+	Plaster = { 226, 232, 236 }, -- the Cold Room
+	Lamp = { 255, 218, 158 }, -- warm light
+	ColdLamp = { 214, 234, 255 },
+	Vary = 0.08, -- how far neighbouring boards may differ, as a share towards Ivory or Ink
+}
+
+-- Where the dots of a domino are, from the middle of its half: -1 to 1.
+Place.Pips = {
+	[0] = {},
+	{ { 0, 0 } },
+	{ { -1, -1 }, { 1, 1 } },
+	{ { -1, -1 }, { 0, 0 }, { 1, 1 } },
+	{ { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } },
+	{ { -1, -1 }, { 1, -1 }, { 0, 0 }, { -1, 1 }, { 1, 1 } },
+	{ { -1, -1 }, { 1, -1 }, { -1, 0 }, { 1, 0 }, { -1, 1 }, { 1, 1 } },
+}
+
 Place.Table = {
 	HalfSize = 204, -- middle to the rim; the table is a square
 	RimHeight = 6,
@@ -18,7 +39,7 @@ Place.Table = {
 export type District = { Name: string, At: { number }, Size: { number }, Top: number }
 Place.Districts = {
 	Board = { Name = "The Board", At = { 0, 0 }, Size = { 112, 112 }, Top = 0 },
-	ClockTower = { Name = "Flagfall Tower", At = { 0, -96 }, Size = { 26, 26 }, Top = 62 },
+	ClockTower = { Name = "Flagfall Tower", At = { 0, -96 }, Size = { 26, 26 }, Top = 56 },
 	TournamentHall = { Name = "The Playing Hall", At = { -118, -116 }, Size = { 80, 60 }, Top = 22 },
 	StudioRow = { Name = "Studio Row", At = { 142, -118 }, Size = { 104, 44 }, Top = 30 },
 	TrophyHall = { Name = "The Trophy Rotunda", At = { 146, -14 }, Size = { 56, 56 }, Top = 18 },
@@ -29,6 +50,13 @@ Place.Districts = {
 } :: { [string]: District }
 
 Place.Board = { Squares = 8, SquareSize = 12, FrameWidth = 8 }
+
+-- Flagfall Tower: a terrace around the clock, its roof, the dials. The pendulum hangs in the gate below.
+Place.Tower = { Terrace = 40, Roof = 56, DialWidth = 12.6 }
+Place.Ribbon = { Height = 26 } -- from the highest book towards the roof of the Playing Hall
+
+-- The secret room under the largest stone table: middle of its floor, inner size.
+Place.Drawer = { At = { -51, -18, 147 }, Size = { 22, 11, 16 } }
 
 -- The Rook Express: a tram shaped like a rook on a straight line along z. Its line is the one dangerous street.
 Place.Express = {
@@ -78,8 +106,33 @@ Place.DuelBoards = { First = { 1500, 60, 0 }, Apart = 260, Size = 96, WallHeight
 Place.DomainSlots = { First = { -900, 1200, 0 }, Apart = 600, FloorRadius = 60, WallHeight = 80 }
 
 Place.Breakables = { ReturnSeconds = 25, DebrisSeconds = 4, MaxFlyingPieces = 40, WarnBeforeReturnSeconds = 1.5 }
-Place.Throwables =
-	{ Damage = 10, Speed = 85, Range = 70, Stun = 40, PickUpRange = 6, NoEnemyWithin = 5, CarrySpeed = 0.8, Count = 14 }
+-- Pawns that stand about to be thrown. Eight guard the streets to the Board.
+Place.Throwables = {
+	Damage = 10,
+	Speed = 85,
+	Range = 70,
+	Stun = 40,
+	PickUpRange = 6,
+	NoEnemyWithin = 5,
+	CarrySpeed = 0.8,
+	Height = 4,
+	At = {
+		{ -14, -61 },
+		{ 14, -61 },
+		{ -14, 61 },
+		{ 14, 61 },
+		{ -61, -14 },
+		{ -61, 14 },
+		{ 61, -14 },
+		{ 61, 14 },
+		{ -80, -90 },
+		{ 86, -98 },
+		{ 113, 2 },
+		{ -106, 116 },
+		{ -60, 78 },
+		{ 84, 120 },
+	},
+}
 
 -- A launched fighter hits something: once per launch.
 Place.WallHit = { Damage = 3, ExtraDownFrames = 12, ThroughDamage = 4 }

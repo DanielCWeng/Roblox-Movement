@@ -1,0 +1,130 @@
+--!strict
+--[[
+	The Cold Room: white, bare, too quiet. Owner: MAP. One table, two chairs, four lamps, a list of demands on the door.
+	Everything rebounds from its walls. The swivel chair is turned by the clients; the writing on the wall by SecretSystem.
+]]
+
+local Bench = require("../Kit/Bench")
+local Carpentry = require("../Kit/Carpentry")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Signs = require("../Kit/Signs")
+local Stationery = require("../Kit/Stationery")
+
+type Bench = Bench.Bench
+
+local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
+local X, Z = 28, 22
+local WALL = 2
+local HIGH = 16
+local DOOR = 10
+
+local DEMANDS = {
+	"The hall is to be quiet.",
+	"The hall is to be more quiet.",
+	"The light is to come from above, and not from there.",
+	"The chair turns.",
+	"The other chair does not.",
+	"The table is the width of the table.",
+	"Nobody in the first row.",
+	"Nobody in the second row either.",
+	"The fan is off.",
+	"The other fan is on.",
+	"No crisps.",
+	"The clock is to tick when I look at it.",
+	"The curtain stays where it is. There is no curtain.",
+	"See number one.",
+}
+
+local function shell(bench: Bench)
+	for side = -1, 1, 2 do
+		for i = -1, 1 do
+			bench:stand(X * 2 / 3 - 0.06, HIGH - 1, WALL, i * X * 2 / 3, 0, side * (Z - WALL / 2), "Plaster")
+		end
+		local wall = side * (X - WALL / 2)
+		local half = (Z * 2 - WALL * 2 - DOOR) / 2
+		for z = -1, 1, 2 do
+			bench:stand(WALL, HIGH - 1, half, wall, 0, z * (DOOR / 2 + half / 2), "Plaster")
+		end
+		bench:stand(WALL, HIGH - 1 - DOOR, DOOR, wall, DOOR, 0, "Plaster")
+		Carpentry.frame(bench:at(side * X, 0, 0, 90), DOOR, DOOR, 0.7, "Ink+")
+	end
+	for x = -1, 1, 2 do
+		bench:stand(X - 0.05, 1, Z * 2, x * X / 2, HIGH - 1, 0, "Plaster")
+		for z = -1, 1, 2 do
+			bench:slab(X - 0.08, Z - 0.08, x * X / 2, z * Z / 2, 0, "Plaster", { Shadow = false })
+		end
+	end
+	-- One dark line around the whole room, inside and out: the only decoration.
+	for side = -1, 1, 2 do
+		bench:stand(X * 2 + 0.2, 0.6, 0.12, 0, HIGH - 2.2, side * (Z + 0.02), "Ink+", DRAWN)
+		bench:stand(X * 2 - WALL * 2, 0.5, 0.1, 0, 0, side * (Z - WALL - 0.04), "Ink++", DRAWN)
+	end
+end
+
+local function lamps(bench: Bench)
+	for i, at in { { -13, -9 }, { 13, -9 }, { -13, 9 }, { 13, 9 } } do
+		local own = bench:breakable({ Id = `ColdLamp{i}`, Strength = 1, Look = "Glass" })
+		own:stand(8, 0.5, 3, at[1], HIGH - 1.5, at[2], "Ink+", { Shadow = false })
+		local tube = own:stand(7.2, 0.3, 2.2, at[1], HIGH - 1.75, at[2], "ColdLamp", {
+			Shadow = false,
+			Material = Enum.Material.Neon,
+		})
+		tube.Name = "Tube"
+		tube:SetAttribute("Flickers", i == 2)
+		Carpentry.light(tube, "ColdLamp", 1.5, 30, i == 1)
+		own.Folder:AddTag("ColdLamp")
+	end
+end
+
+local function middle(bench: Bench)
+	bench:stand(5.4, 0.4, 5.4, 0, 2.7, 0, "Walnut-")
+	bench:disc(1, 2.7, CFrame.new(0, 1.35, 0), "Ebony", { Shadow = false })
+	bench:disc(3.4, 0.3, CFrame.new(0, 0.15, 0), "Ebony", DRAWN)
+	local board = bench:stand(3.6, 0.14, 3.6, 0, 3.1, 0, "Ivory", DRAWN)
+	Carpentry.checks(board, 8, "Ink")
+	-- The chair that doesn't turn. The other one stands opposite and is the clients' (client/World/PropsSystem).
+	local chair = bench:at(5.6, 0, 0, 90)
+	chair:stand(2.4, 0.4, 2.4, 0, 1.6, 0, "Ink+", { Shadow = false })
+	chair:stand(2.4, 2.8, 0.4, 0, 1.8, 1, "Ink+", { Shadow = false })
+	for x = -1, 1, 2 do
+		chair:stand(0.3, 1.6, 2, x, 0, 0, "Ebony", DRAWN)
+	end
+	local seat = bench:stand(2.6, 1.8, 2.6, -5.6, 0, 0, "Ebony", { Hidden = true, Name = "SwivelChair" })
+	seat:AddTag("SwivelChair")
+
+	-- Only readable in the dark. Transparency is the business of SecretSystem.
+	local wall = bench:stand(34, 6, 0.05, 0, 5, -Z + WALL + 0.06, "Plaster", { Drawn = true, Transparency = 1 })
+	wall.Name = "Writing"
+	wall:AddTag("ColdWriting")
+	local words =
+		Signs.write(wall, Enum.NormalId.Back, "Good. Now we can play.", { Fill = 0.6, Glow = true, Color = "ColdLamp" })
+	words.TextTransparency = 1
+end
+
+local function outside(bench: Bench)
+	for side = -1, 1, 2 do
+		local text = "TERMS\n"
+		for i, demand in DEMANDS do
+			text ..= `\n{i}. {demand}`
+		end
+		local sheet = Signs.board(
+			bench,
+			5,
+			8,
+			CFrame.new(side * (X + 0.2), 5.4, side * 9.4) * CFrame.Angles(0, math.rad(-90) * side, 0),
+			text,
+			{ Frame = "Ink+", Text = { Lines = 16, Font = "Text", Fill = 0.92, Align = Enum.TextXAlignment.Left } }
+		)
+		sheet.Name = "Terms"
+	end
+	-- The way onto the roof: a box somebody left when they moved out.
+	Stationery.matchbox(bench:at(-8, 0, Z + 5), 14, 8, 10, "Ivory-", "CHAIR (OLD)")
+end
+
+return function(folder: Instance, at: CFrame)
+	local bench = Bench.new(folder, at, Config.Place.Seed)
+	shell(bench)
+	lamps(bench)
+	middle(bench)
+	outside(bench)
+end

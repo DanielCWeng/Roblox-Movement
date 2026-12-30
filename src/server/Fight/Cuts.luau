@@ -1,0 +1,147 @@
+--!strict
+--[[
+	Cuts: signature cuts, the scenes of a second that interrupt a fight at its best moment. Owner: SCENES.
+	docs/v3/CUTSCENES.md, section 9. A cut is a scene like any other (Scenes.luau), but nobody is owed one: it plays only if
+	everybody in it wants cutscenes, hasn't had one for a while, and no third fighter is close enough to be cheated of a target.
+
+		Strike    the strongest awakened move lands (Move.Cut)
+		Answer    a parry
+		LastHit   the blow that decides a duel, unless the finisher plays
+		Collide   two awakened fighters strike at the same time (a shared scene)
+		Entrance, Victory   before and after a duel: pictures only, nobody is locked by them
+]]
+
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local FightTypes = require("./FightTypes")
+local Fighters = require("./Fighters")
+local Push = require("../Body/Push")
+local Rules = require("./Rules")
+local Scenes = require("./Scenes")
+local Tell = require("./Tell")
+
+type Fighter = FightTypes.Fighter
+
+local RULES = Config.Fight.Cuts
+
+local Cuts = {}
+
+local last: { [any]: { [string]: number } } = setmetatable({}, { __mode = "k" }) :: any
+local ANY = "Any"
+
+local function inDuel(fighter: Fighter): boolean
+	return string.sub(fighter.Arena, 1, 4) == "Duel"
+end
+
+local function wantsIt(fighter: Fighter, name: string, now: number): boolean
+	local player = fighter.Player
+	if not player then
+		return true
+	elseif Rules.SceneSetting and Rules.SceneSetting(player) ~= "Full" then
+		return false
+	end
+	local seen = last[player] or {}
+	return now - (seen[ANY] or -math.huge) >= RULES.EverySeconds
+		and now - (seen[name] or -math.huge) >= RULES.SameEverySeconds
+end
+
+-- Nobody but these two anywhere near.
+local function alone(a: Fighter, b: Fighter): boolean
+	for _, other in Fighters.near(a.Arena, a.Root.Position, RULES.AloneStuds) do
+		if other ~= a and other ~= b and not other.State.dead then
+			return false
+		end
+	end
+	return true
+end
+
+local function remember(cast: { Fighter }, name: string, now: number)
+	for _, fighter in cast do
+		if fighter.Player then
+			local seen: { [string]: number } = last[fighter.Player] or {}
+			last[fighter.Player] = seen
+			seen[ANY], seen[name] = now, now
+		end
+	end
+end
+
+local function facing(from: Fighter, to: Fighter): CFrame
+	local feet, other = Fighters.feet(from), Fighters.feet(to)
+	local toward = Vector3.new(other.X, feet.Y, other.Z)
+	return if (toward - feet.Position).Magnitude > 0.5 then CFrame.lookAt(feet.Position, toward) else feet
+end
+
+local function start(owner: string, name: string, cast: { Fighter }, options: Scenes.Options?): Scenes.Scene?
+	local now = Tell.now()
+	local how: any = options or {}
+	how.Short = false
+	local place = if cast[2] then facing(cast[1], cast[2]) else Fighters.feet(cast[1])
+	local scene = Scenes.play(owner, name, cast, place, how)
+	if scene then
+		remember(cast, name, now)
+	end
+	return scene
+end
+
+--[[
+	In the middle of a fight. The first one is the hero. Returns nil if it isn't the moment for one; then everything goes on
+	as if nobody had asked. What the cut has interrupted has to go on in scene.Ended.
+]]
+function Cuts.play(name: string, hero: Fighter, other: Fighter): Scenes.Scene?
+	local owner = if name == "Collide" then "Shared" else hero.Character.Id
+	local exists = if owner == "Shared" then (Config.Fight.Scenes.Shared :: any)[name] else hero.Character.Scenes[name]
+	local now = Tell.now()
+	if not exists or not (hero.Player or other.Player) or hero.State.dead or other.State.dead then
+		return nil
+	elseif inDuel(hero) and name ~= "LastHit" then
+		return nil -- a duel is only interrupted by its end
+	elseif name ~= "LastHit" and not (wantsIt(hero, name, now) and wantsIt(other, name, now)) then
+		return nil
+	elseif not alone(hero, other) then
+		return nil
+	end
+	return start(owner, name, { hero, other })
+end
+
+-- Two awakened fighters hit each other in the same moment. They are thrown apart, and nobody is hurt.
+function Cuts.clash(a: Fighter, b: Fighter): boolean
+	local cast = b.Cast
+	if not (cast and a.Model:GetAttribute("Awake") and b.Model:GetAttribute("Awake")) then
+		return false
+	end
+	local move, frame = cast.Move, cast:Frame()
+	local strikes = (move.Hit or move.Hits) and move.Startup + move.Active < RULES.ClashMostFrames
+	local inTime = frame > move.Startup - RULES.ClashFrames and frame <= move.Startup + move.Active
+	local toA = a.Root.Position - b.Root.Position
+	local meets = toA.Magnitude < RULES.ClashStuds and b.Aim.Look:Dot(toA.Unit) > 0.5
+	if not (strikes and inTime and meets) then
+		return false
+	end
+	local scene = Cuts.play("Collide", a, b)
+	if not scene then
+		return false
+	end
+	scene.Ended = function(reason)
+		if reason == "Done" then
+			local way = facing(a, b).LookVector
+			Push.slide(a, -way, RULES.ClashApartStuds, RULES.ClashApartFrames)
+			Push.slide(b, way, RULES.ClashApartStuds, RULES.ClashApartFrames)
+		end
+	end
+	return true
+end
+
+-- For the modes: before a duel. Both stand still already; whoever wants no cutscenes sees nothing of it.
+function Cuts.entrance(hero: Fighter, other: Fighter): Scenes.Scene?
+	return if hero.Character.Scenes.Entrance
+		then start(hero.Character.Id, "Entrance", { hero, other }, { Show = true })
+		else nil
+end
+
+-- After it: the winner alone. others: whoever lost has no body any more, but sees it too.
+function Cuts.victory(winner: Fighter, others: { Player }?): Scenes.Scene?
+	return if winner.Character.Scenes.Victory and not winner.State.dead
+		then start(winner.Character.Id, "Victory", { winner }, { Show = true, Audience = others })
+		else nil
+end
+
+return Cuts

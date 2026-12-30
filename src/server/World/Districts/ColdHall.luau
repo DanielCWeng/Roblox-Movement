@@ -36,7 +36,10 @@ local DEMANDS = {
 	"See number one.",
 }
 
-local function shell(bench: Bench)
+local STONE: Bench.Brittle = { Look = "Stone" }
+
+local function shell(hall: Bench)
+	local bench = hall:brittle(STONE)
 	for side = -1, 1, 2 do
 		for i = -1, 1 do
 			bench:stand(X * 2 / 3 - 0.06, HIGH - 1, WALL, i * X * 2 / 3, 0, side * (Z - WALL / 2), "Plaster")
@@ -52,7 +55,7 @@ local function shell(bench: Bench)
 	for x = -1, 1, 2 do
 		bench:stand(X - 0.05, 1, Z * 2, x * X / 2, HIGH - 1, 0, "Plaster")
 		for z = -1, 1, 2 do
-			bench:slab(X - 0.08, Z - 0.08, x * X / 2, z * Z / 2, 0, "Plaster", { Shadow = false })
+			hall:slab(X - 0.08, Z - 0.08, x * X / 2, z * Z / 2, 0, "Plaster", { Shadow = false })
 		end
 	end
 	-- One dark line around the whole room, inside and out: the only decoration.
@@ -185,11 +188,12 @@ local function outside(bench: Bench)
 		)
 		sheet.Name = "Terms"
 	end
+	local drawn = bench:brittle(STONE)
 	for side = -1, 1, 2 do
-		front(bench:at(side * X, 0, 0, side * -90), side)
+		front(drawn:at(side * X, 0, 0, side * -90), side)
 	end
-	back(bench:at(0, 0, -Z), "QUIET.")
-	back(bench:at(0, 0, Z, 180))
+	back(drawn:at(0, 0, -Z), "QUIET.")
+	back(drawn:at(0, 0, Z, 180))
 	-- The way onto the roof: a box somebody left when they moved out.
 	Stationery.matchbox(bench:at(-8, 0, Z + 5), 14, 8, 10, "Ivory-", "CHAIR (OLD)")
 end

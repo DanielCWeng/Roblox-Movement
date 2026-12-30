@@ -49,7 +49,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
 - **Running away:** the chase dash. Healing starts only after 8 s without a fight.
-- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating. One that somebody is hitting stays until they have left it alone for 4 s.
+- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating. They only go for people they may hurt: nobody in the lesson, and nobody new while the lesson is on offer (12 s, or until they answer or hit somebody). One that somebody is hitting stays until they have left it alone for 4 s.
 
 ## 5. After a K.O.: one useful sentence
 
@@ -111,8 +111,8 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 | Escape | "When you're down: Q. It costs you clock." | One escape |
 | Awaken | "Your meter is full. G." | Awakened, then 10 s of fun with it |
 
-Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them.
-Every learner gets a king of their own on one of six spots of the Board. You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words. Walking 70 studs away ends it.
+Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
+Every learner gets a king of their own on one of six spots of the Board. You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
 
 ## 9. What stays
 
@@ -144,30 +144,40 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Screen | Opens with | Contains |
 |---|---|---|
 | Loading | by itself | Logo, bar, advice |
-| Title | first visit | Logo, "Press anything" |
+| Title | first visit | Logo, "Press anything". Whoever presses plays at once; the server hears of it meanwhile |
+| Curtain | start and end of a duel | The picture closes square by square and opens again |
 | Hud | Playing | ART.md, section 7 |
 | Touch | device Touch | Buttons, and the editor for moving them |
 | Reticle | lock, gamepad | Reticle, sign over the lock-on target |
-| WorldTags | always | Name plates, health, badges, damage numbers, status signs, edge arrow to the crown |
+| WorldTags | always | Name plates, health, badges, damage numbers, edge arrow to the crown |
+| Nearby | somebody one could ask or join | The key E over them: tap joins the emote, hold asks for a duel. On touch two tiles. With a gamepad one asks in the list of players |
 | Subtitles | always | Lines, scene titles, letterbox bars |
 | Announce | events | Streaks, district names (first time only), Express warning, ends of domains |
 | Toasts | events | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
 | Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
-| Moves | menu, Bays | Every move of the character with numbers in plain words, combos, labels explained, statuses |
+| Moves | menu, Bays | Every move of all six with its numbers, straight from the character files; combos as rows of signs; labels explained; statuses |
+| ComboTry | "Try it" beside a combo, in a bay | The combo as a strip: what comes next has a brass frame, what landed is green, and it says at which step it broke |
 | Players | Tab, menu | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
 | DuelCard | request | Shake hands / Not now |
 | DuelHud | duel | Two health bars at the top, score as squares, big clock, countdown |
 | DuelResult | end | Section 6 |
 | Watch | Watching | Name, vitals small, next/previous, Back in |
-| Training | board in the bay | Section 7; strip with the frame bar |
+| Training | board in the bay, menu | Section 7. FrameBar: the last two moves as strips of wind-up, hits and recovery, and who is free first |
 | Lesson | tutorial | One line, key picture, progress in squares, skip |
-| Tasks, Titles, Shop, Boards | menu | Lists |
-| EmoteWheel | B | 8 fields; from the menu: fill the fields |
+| Tasks, Titles, Boards | menu | Lists |
+| Shop | menu | The shelf with your own figure. Everything can be tried on before buying; one brass button does whatever can be done with the thing now. Prices in Robux appear only for products that have an id |
+| EmoteWheel | B | Nine squares with you as the king in the middle. Hold B, point, let go; or tap and choose in peace |
+| Emotes | menu, wheel | Pick a square, then what goes on it; what isn't yours yet says what it takes |
+| MoveButtons | settings, touch | The touch buttons as they lie, to be dragged; it counts at once |
 | Settings | menu | Four pages from `Config/Settings`; every change works at once; "Back to normal" per page |
 | PrivateServer | menu, owner | `Config.Game.PrivateServer.Options` |
 | Problem | trouble | One sentence and what you can do: profile not loaded ("Nothing will be saved this time"), server closing, lost connection |
+
+**Two kinds of modules.** Pages (`page`) are opened, lie on each other and go one step back; overlays (`build`, `Shows`) come and go by themselves with what is going on (`Shared/Now`). `ScreensSystem` explains both at its top; to add a screen, add a file.
+
+**Nobody waits for the server.** Whoever has a body counts as playing even if the server hasn't said so, and nobody sees the loading screen for more than 8 s. A press that needs the server waits 3 s for the answer, then says "No answer from the server"; after several of those the card "The line went quiet" comes.
 
 **Shapes of screens.** Designed for 1280×720 and 844×390; everything also works on a tablet (1024×768), in **portrait** (390×844) and on a TV (1920×1080, scale 1.5, nothing within 5 % of the edge). In portrait: HUD strip (health, Eval lying down above it, clock) in the middle third above the buttons, buttons as in landscape but M1 at the
 bottom right and skills in a row of four above it, stick bottom left; menus take the full width and become one column, lists scroll, the main action sticks to the bottom; character select shows the figure on top and the text below. Cutscenes in portrait: no bars, the camera's FOV is widened so that the middle 4:3 of the shot fits the width.

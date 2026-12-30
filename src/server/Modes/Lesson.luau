@@ -70,6 +70,11 @@ end
 Town.Forbids.Lesson = function(attacker, victim)
 	return byFighter(attacker) ~= byFighter(victim)
 end
+-- Somebody new is still reading whether they want the lesson: no clockwork walks up and hits them meanwhile.
+Town.Forbids.Offer = function(attacker, victim)
+	local session = victim.Player and Sessions.of(victim.Player)
+	return attacker.Player == nil and session ~= nil and os.clock() < session.OfferedUntil
+end
 
 ------------------------------------------------------------------------------------------------
 -- Steps
@@ -173,6 +178,10 @@ end
 
 -- Every blow of the server comes by here.
 function Lesson.blow(blow: FightTypes.Blow)
+	local session = blow.Attacker.Player and Sessions.of(blow.Attacker.Player)
+	if session then
+		session.OfferedUntil = 0 -- they have started without it
+	end
 	local lesson = byFighter(blow.Victim)
 	if not lesson or lesson ~= byFighter(blow.Attacker) then
 		return
@@ -248,6 +257,7 @@ function Lesson.start(session: Session): boolean
 		NextKnock = 0,
 	}
 	lessons[session.Player] = lesson
+	session.OfferedUntil = 0
 	enter(lesson, 1)
 	return true
 end
@@ -268,6 +278,13 @@ function Lesson.stop(player: Player)
 		Figures.take(session)
 		session.Meter = nil -- the bar was a present
 		Town.enter(session, Place.freeSpot(at))
+	elseif Sessions.of(player) == session and learner.State.dead then
+		-- Nobody else brings them back: while the lesson ran they were none of KnockoutSystem's business.
+		task.delay(Config.Game.Spawn.RespawnSeconds, function()
+			if Sessions.of(player) == session and Fighters.ofPlayer(player) == learner then
+				Town.enter(session)
+			end
+		end)
 	end
 end
 

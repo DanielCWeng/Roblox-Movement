@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SecretSystem: the five secrets, the bell and everything else on the map one can put a hand on. Owner: MAP.
+	SecretSystem: the nine secrets, the bell and everything else on the map one can put a hand on. Owner: MAP.
 	docs/v3/MAP.md, section 6. Whoever finds something: Events.SecretFound; what that earns is up to Modes.
 	Telescope, busts and bay boards only matter to the player who uses them: client/World/PromptSystem answers those.
 ]]
@@ -53,6 +53,60 @@ local function drawerFloor(): Vector3
 	return Vector3.new(at[1], at[2], at[3])
 end
 
+-- The scenes of Districts/Riddles: a piece moves or tips over, and after a while all is as it was.
+local busy: { [string]: boolean } = {}
+
+local function riddle(id: string): (Fighter, BasePart) -> ()
+	return function(fighter, part)
+		find(fighter.Player, id)
+		if busy[id] then
+			return
+		end
+		busy[id] = true
+		local before: { [Model]: CFrame } = {}
+		for _, item in CollectionService:GetTagged("Riddle") do
+			if item:GetAttribute("Riddle") == id then
+				local model = item :: Model
+				before[model] = model:GetPivot()
+				model:PivotTo((item:GetAttribute("Goal") :: CFrame) * model:GetPivot())
+			end
+		end
+		Net.tell("World", nil, { Kind = "Cue", Name = "RookKnock", Data = { At = part.Position, Count = 1 } })
+		task.delay(PLAN.Riddles.BackSeconds, function()
+			for model, at in before do
+				model:PivotTo(at)
+			end
+			busy[id] = nil
+		end)
+	end
+end
+
+-- The drawer has one sock, the lost property of the subway the other. For a while they are together again.
+local PAIR_SECONDS = 120
+local pair: { { Model: Model, Home: Instance } } = {} -- the one in the subway, then its place in the drawer
+
+local function socks()
+	for i, tag in { "OtherSock", "SecondSock" } do
+		local model = CollectionService:GetTagged(tag)[1] :: Model
+		pair[i] = { Model = model, Home = model.Parent :: Instance }
+	end
+	pair[2].Model.Parent = nil
+end
+
+local function pairUp(fighter: Fighter)
+	local lost, drawer = pair[1], pair[2]
+	if not lost.Model.Parent then
+		return
+	end
+	lost.Model.Parent, drawer.Model.Parent = nil, drawer.Home
+	if fighter.Player then
+		Net.tell("World", { fighter.Player }, { Kind = "Cue", Name = "Sock" })
+	end
+	task.delay(PAIR_SECONDS, function()
+		lost.Model.Parent, drawer.Model.Parent = lost.Home, nil
+	end)
+end
+
 local uses: { [string]: (Fighter, BasePart) -> () } = {
 	Hatch = function(fighter)
 		Fighters.place(fighter, CFrame.new(drawerFloor() + Vector3.new(0, 0, 3)))
@@ -73,6 +127,10 @@ local uses: { [string]: (Fighter, BasePart) -> () } = {
 		find(fighter.Player, "LastPage")
 		Net.tell("World", nil, { Kind = "Cue", Name = "LastPage", Data = { At = part.CFrame } })
 	end,
+	MateInOne = riddle("MateInOne"),
+	Stalemate = riddle("Stalemate"),
+	Resigned = riddle("Resigned"),
+	Sock = pairUp,
 	Bell = function(_, part)
 		if os.clock() - rangAt >= BELL_EVERY then
 			rangAt = os.clock()
@@ -177,6 +235,35 @@ local function inside(at: Vector3, middle: { number }, half: Vector3, low: numbe
 		and at.Y < low + half.Y * 2
 end
 
+-- A walk along one file of the Board, from the first rank to the last, at the pace of a pawn.
+type March = { File: number, From: number, At: number }
+local marches: { [Player]: March } = {}
+
+local function march(player: Player, at: Vector3)
+	local size, squares = PLAN.Board.SquareSize, PLAN.Board.Squares
+	local file = math.floor(at.X / size + squares / 2) + 1
+	local rank = math.floor(at.Z / size + squares / 2) + 1
+	if file < 1 or file > squares or rank < 1 or rank > squares or at.Y > 12 then
+		marches[player] = nil
+		return
+	end
+	local own = marches[player]
+	local isEdge = rank == 1 or rank == squares
+	if own and own.File == file then
+		if isEdge and rank ~= own.From then
+			local took = os.clock() - own.At
+			marches[player] = nil
+			if took >= PLAN.Promotion.LeastSeconds and took <= PLAN.Promotion.MostSeconds then
+				find(player, "Promotion")
+			end
+		elseif rank == own.From then
+			own.At = os.clock() -- still at the start
+		end
+	else
+		marches[player] = if isEdge then { File = file, From = rank, At = os.clock() } else nil :: any
+	end
+end
+
 local lampsOut = false
 local reading: { [Player]: number } = {}
 
@@ -211,6 +298,7 @@ local function look()
 			continue
 		end
 		local at = fighter.Root.Position
+		march(player, at)
 		if inside(at, PLAN.Districts.ClockTower.At, Vector3.new(10, 9, 10), 19) then
 			find(player, "TowerWeights")
 		end
@@ -227,9 +315,12 @@ return {
 	Needs = { "PlaceSystem", "BreakSystem" },
 	start = function()
 		hands()
+		if not PLAN.Empty then
+			socks()
+		end
 		rooks()
 		Players.PlayerRemoving:Connect(function(player)
-			found[player], reading[player] = nil, nil
+			found[player], reading[player], marches[player] = nil, nil, nil
 		end)
 		while true do
 			task.wait(LOOK_EVERY)

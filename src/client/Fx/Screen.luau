@@ -9,6 +9,7 @@ local Players = game:GetService("Players")
 
 local Build = require("../Model/Build")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Flicker = require("@game/ReplicatedStorage/Shared/Core/Flicker")
 local Settings = require("../Modes/Settings")
 local Timeline = require("./Timeline")
 
@@ -28,25 +29,26 @@ local function gui(name: string, order: number): ScreenGui
 end
 
 local flashFrame: Frame?
-local flashes: { number } = {}
+local flicker = Flicker.new(LIMITS.FlashesPerSecond)
 local endFlash: (() -> ())?
 
-local function calm(color: Color3): Color3
+-- Without the red that is dangerous when it flashes.
+function Screen.calm(color: Color3): Color3
 	local h, s, v = color:ToHSV()
 	local red = h < 0.06 or h > 0.92
 	return if red and s > 0.35 then Color3.fromHSV(h, 0.35, v) else color
 end
 
+-- Asked by everything that turns the whole picture bright for a moment. Yes counts as one of the flashes of this second.
+function Screen.mayFlash(): boolean
+	return flicker:allows(os.clock())
+end
+
 -- strength 0 to 1, of what is allowed
 function Screen.flash(color: Color3, strength: number, seconds: number)
-	local now = os.clock()
-	while flashes[1] and now - flashes[1] > 1 do
-		table.remove(flashes, 1)
-	end
-	if #flashes >= LIMITS.FlashesPerSecond then
+	if not Screen.mayFlash() then
 		return
 	end
-	table.insert(flashes, now)
 	local frame = flashFrame
 	if not frame then
 		local made = Instance.new("Frame")
@@ -62,7 +64,7 @@ function Screen.flash(color: Color3, strength: number, seconds: number)
 		endFlash()
 	end
 	local most = if Settings.get("Flashes") then LIMITS.FlashStrength else LIMITS.FlashStrengthReduced
-	frame.BackgroundColor3 = calm(color)
+	frame.BackgroundColor3 = Screen.calm(color)
 	endFlash = Timeline.add(seconds, function(t)
 		frame.BackgroundTransparency = 1 - math.min(strength, 1) * most * (1 - t) ^ 1.6
 	end, function()

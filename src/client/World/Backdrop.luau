@@ -18,6 +18,7 @@ local CLOTH: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Mat
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 
 local DESK = -21 -- the desk under the table, deep enough for the drawer (Config.Place.Drawer) in between
+local HOLE = 206 -- half of the hole in the desk
 local FLOOR, CEILING = -430, 500
 local X, Z = 760, 700 -- half of the room
 
@@ -140,12 +141,21 @@ local function shelves(bench: Bench, wide: number)
 end
 
 local function desk(bench: Bench)
-	bench:stand(1180, 26, 1010, 30, DESK - 26, 20, "Walnut", WOOD)
-	bench:stand(1204, 10, 1034, 30, DESK - 34, 20, "Walnut-", WOOD)
+	-- With a hole under the table, where the subway is; from the rim nobody can look into it.
+	for side = -1, 1, 2 do
+		local x = if side < 0 then { -560, -HOLE } else { HOLE, 620 }
+		local z = if side < 0 then { -485, -HOLE } else { HOLE, 525 }
+		for _, layer in { { 26, 26, "Walnut" }, { 10, 36, "Walnut-" } } :: { { any } } do
+			bench:stand(x[2] - x[1], layer[1], 1010, (x[1] + x[2]) / 2, DESK - layer[2], 20, layer[3], WOOD)
+			bench:stand(HOLE * 2, layer[1], z[2] - z[1], 0, DESK - layer[2], (z[1] + z[2]) / 2, layer[3], WOOD)
+		end
+		bench:slab(360 - HOLE, 640, side * (360 + HOLE) / 2, 10, DESK + 1, "Felt--", CLOTH)
+		local far = if side < 0 then -310 else 330
+		bench:slab(HOLE * 2, math.abs(far) - HOLE, 0, (far + side * HOLE) / 2, DESK + 1, "Felt--", CLOTH)
+	end
 	for x = -1, 1, 2 do
 		bench:stand(220, 380, 900, 30 + x * 460, FLOOR, 20, "Walnut-", WOOD)
 	end
-	bench:slab(720, 640, 0, 10, DESK + 1, "Felt--", CLOTH)
 	for x = -1, 1, 2 do
 		for z = -1, 1, 2 do
 			bench:block(

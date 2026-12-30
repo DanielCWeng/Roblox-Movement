@@ -1,13 +1,14 @@
 --!strict
 -- Place: what the rest of the game may ask of the map. Owner: MAP. The plan is Config.Place, the design docs/v3/MAP.md.
 
-local Breaks = require("./Breaks")
+local Blows = require("./Blows")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local DuelBoards = require("./DuelBoards")
 local FightTypes = require("../Fight/FightTypes")
 local FreeSpot = require("./FreeSpot")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
 local Throwables = require("./Throwables")
+local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")
 
 local Place = {}
 
@@ -52,13 +53,8 @@ function Place.freeSpot(near: CFrame): CFrame
 	return FreeSpot.near(near)
 end
 
--- Breaks what can break within the radius. power: 1 skill, 2 awakened skill or domain. by gets the credit.
-function Place.breakAt(at: Vector3, radius: number, power: number, by: FightTypes.Fighter?)
-	local found = Breaks.near(at, radius, power)
-	if #found > 0 then
-		Breaks.smash(found, if by then by.Root.Position else at, power, by)
-	end
-end
+-- What blows do to the map: see Blows.
+Place.powerOf, Place.breakAt, Place.breakIn = Blows.powerOf, Blows.breakAt, Blows.breakIn
 
 -- The thing this fighter could pick up now, or nil. ThrowSystem's prompt does it; Moves may put it on the M1 button.
 function Place.throwableNear(fighter: FightTypes.Fighter): Instance?
@@ -66,8 +62,11 @@ function Place.throwableNear(fighter: FightTypes.Fighter): Instance?
 	return if one then one.Model else nil
 end
 
--- "Training" or a district key of Config.Place.Districts; "Outside" on the streets.
+-- "Training" or a district key of Config.Place.Districts; "Subway" under the table, "Outside" on the streets.
 function Place.districtAt(at: Vector3): string
+	if Underground.at(at) then
+		return "Subway"
+	end
 	return Regions.at(at.X, at.Z)
 end
 

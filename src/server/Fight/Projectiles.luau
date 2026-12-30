@@ -4,6 +4,7 @@
 	They follow their owner's time: a shot from somebody in slow motion is slow.
 ]]
 
+local Blows = require("../World/Blows")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("./FightTypes")
 local Fighters = require("./Fighters")
@@ -35,6 +36,7 @@ local HALF = Config.Fight.Health.HurtboxHalfSize
 local BODY_RADIUS = (HALF[1] + HALF[3]) / 2
 local STEER_EVERY = 1 / 15 -- how often a steered shot tells the clients where it goes now
 local WALL_GAP = 0.05
+local WALL_REACH = 1 -- studs beyond its own radius in which a shot breaks what it ends on
 
 local Projectiles = {}
 
@@ -253,6 +255,8 @@ local function fly(flight: Flight)
 	flight.At = to
 	flight.Travelled += way.Magnitude
 	if wall then
+		local power = Blows.powerOf(flight.Owner, flight.Shot.Hit or flight.Move.Hit)
+		Blows.breakAt(to, flight.Shot.Radius + WALL_REACH, power, flight.Owner)
 		if flight.Bounces <= 0 then
 			finish(flight)
 			return

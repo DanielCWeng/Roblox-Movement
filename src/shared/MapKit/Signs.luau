@@ -10,7 +10,7 @@ local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Paint = require("./Paint")
 
 export type Text = {
-	Font: string?, -- of Config.Art.Fonts: "Display", "Text", "Clock"
+	Font: string?, -- of Config.Art.Fonts; default "Sign"
 	Color: string?, -- a paint
 	Name: string?, -- of the label, for whoever writes on it later
 	Lines: number?, -- how many the space is meant for; default 1
@@ -28,6 +28,9 @@ local FACES = {
 
 local SEEN_FROM = 60 -- times the short side of the canvas
 local NEAREST, FARTHEST = 80, 600 -- studs
+
+local ARROW = Vector3.new(11, 2.2, 0.3) -- of a signpost: read from across the street
+local ARROW_APART = 2.6
 
 local Signs = {}
 
@@ -71,7 +74,7 @@ function Signs.label(parent: Instance, text: string, at: UDim2, size: UDim2, opt
 	label.AnchorPoint = Vector2.new(0.5, 0.5)
 	label.Position = at
 	label.Size = size
-	label.FontFace = Signs.font(o.Font or "Display")
+	label.FontFace = Signs.font(o.Font or "Sign")
 	label.Text = Names.text(text)
 	label.TextColor3 = Paint.color(o.Color or "Ebony")
 	label.TextScaled = true
@@ -124,22 +127,25 @@ end
 -- A post with arrows of paper. 0 degrees points to -z, 90 to -x.
 export type Arrow = { Words: string, Degrees: number }
 function Signs.post(bench: Bench.Bench, arrows: { Arrow })
-	local high = 6.6 + #arrows * 1.5
+	local high = 7.2 + #arrows * ARROW_APART
 	bench:disc(1.6, 0.5, CFrame.new(0, 0.25, 0), "Walnut-")
 	bench:disc(0.6, high, CFrame.new(0, high / 2, 0), "Walnut")
 	bench:ball(1, CFrame.new(0, high + 0.2, 0), "Brass", { Drawn = true })
 	for i, arrow in arrows do
 		-- The board hangs beside the post; its long side runs the way it points.
-		local turn = CFrame.new(0, high - 0.5 - i * 1.5, 0) * CFrame.Angles(0, math.rad(arrow.Degrees - 90), 0)
-		local at = turn * CFrame.new(-2.2, 0, 0)
-		local sheet = bench:block(Vector3.new(6, 1.2, 0.3), at, "Ivory", { Drawn = true })
-		Signs.write(sheet, Enum.NormalId.Front, arrow.Words, { Fill = 0.8 })
-		Signs.write(sheet, Enum.NormalId.Back, arrow.Words, { Fill = 0.8 })
+		local turn = CFrame.new(0, high - 0.4 - i * ARROW_APART + 0.3, 0)
+			* CFrame.Angles(0, math.rad(arrow.Degrees - 90), 0)
+		local at = turn * CFrame.new(-(ARROW.X / 2 + 0.2), 0, 0)
+		local sheet = bench:block(ARROW, at, "Ivory", { Drawn = true })
+		Signs.write(sheet, Enum.NormalId.Front, arrow.Words, { Fill = 0.9 })
+		Signs.write(sheet, Enum.NormalId.Back, arrow.Words, { Fill = 0.9 })
 		for flip = -1, 1, 2 do
 			-- Two wedges make the tip.
 			bench:wedge(
-				Vector3.new(0.3, 0.6, 0.9),
-				at * CFrame.new(-3.45, 0.3 * flip, 0) * CFrame.Angles(0, math.rad(90), if flip < 0 then math.pi else 0),
+				Vector3.new(0.3, ARROW.Y / 2, 1.5),
+				at
+					* CFrame.new(-(ARROW.X / 2 + 0.75), ARROW.Y / 4 * flip, 0)
+					* CFrame.Angles(0, math.rad(90), if flip < 0 then math.pi else 0),
 				"Ivory",
 				{ Drawn = true }
 			)

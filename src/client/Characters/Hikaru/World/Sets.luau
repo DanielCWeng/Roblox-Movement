@@ -89,26 +89,6 @@ return {
 		end,
 		Lighting = flatLight(Color3.fromRGB(196, 200, 206), 1.7),
 	},
-	-- The frozen moment, inverted: everything is mint, and dark strokes point at the hit.
-	Negative = {
-		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
-			local add = adder(folder, origin)
-			add(Vector3.new(400, 1, 400), CFrame.new(0, -0.5, 0), MINT, true)
-			add(Vector3.new(2, 300, 400), CFrame.new(-26, 0, 0), MINT, true)
-			local random = Random.new(15)
-			for i = 1, 40 do
-				local turn = i / 40 * math.pi * 2 + random:NextNumber(-0.05, 0.05)
-				local long, from = random:NextNumber(9, 16), random:NextNumber(8, 11)
-				add(
-					Vector3.new(0.2, long, random:NextNumber(0.1, 0.55)),
-					CFrame.new(-24.6, 4, -2.5) * CFrame.Angles(turn, 0, 0) * CFrame.new(0, from + long / 2, 0),
-					if i % 4 == 0 then PAPER else NIGHT,
-					true
-				)
-			end
-		end,
-		Lighting = flatLight(Color3.fromRGB(120, 150, 150), 0.8),
-	},
 	-- Nothing at all, but with enough light to see what is held into it.
 	Dark = {
 		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)

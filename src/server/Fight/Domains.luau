@@ -261,6 +261,8 @@ local function expand(windUp: WindUp)
 	Awakenings.pause(owner, scene.EndsAt - Tell.now())
 	announce(state, scene.EndsAt + (owner.Character.Domain :: any).Seconds)
 	scene:Mark("Swap")
+	-- The shell grows into whatever stands around the caster.
+	Place.breakAt(scene.Origin.Position + Vector3.new(0, 2, 0), RULES.ShellRadius, 3, nil)
 	for i, fighter in table.clone(scene.Cast) do
 		Domains.bringIn(state, fighter, Interiors.mark(windUp.Room, i))
 	end
@@ -286,9 +288,37 @@ local function drop(windUp: WindUp, reason: string)
 	windUp.Scene:Stop(reason)
 end
 
+-- A gesture that led to nothing, through no fault of the owner: they may try again soon, and the meter stays.
+local function callOff(owner: Fighter, room: Interiors.Room)
+	Interiors.close(room)
+	EvalBar.domainCancelled(owner.Eval, Fighters.time(owner), Config.Fight.Awakening)
+	Awakenings.tell(owner)
+end
+
+--[[
+	Answered from inside: somebody opened theirs in the domain of somebody else. Nobody can be in two rooms, so the one that
+	stands breaks, everybody is back on the map, and there the two boards meet.
+]]
+local function overrule(state: Open, owner: Fighter, against: Fighter, room: Interiors.Room)
+	close(state, "Overruled")
+	while open[state.Domain] do
+		task.wait()
+	end
+	local both = true
+	for _, fighter in { owner, against } do
+		both = both and Fighters.get(fighter.Id) == fighter and not fighter.State.dead and not Domains.of(fighter)
+	end
+	if both and Domains.Meet then
+		Domains.Meet(owner, against, room)
+	else
+		callOff(owner, room)
+	end
+end
+
 -- The behaviour of every move of the kind "Domain".
 function Domains.perform(cast: FightTypes.Cast)
 	local owner = cast.Fighter
+	local around = Domains.of(owner)
 	local room = Interiors.open()
 	local scene = room
 		and Scenes.play(
@@ -320,7 +350,19 @@ function Domains.perform(cast: FightTypes.Cast)
 	cast:Startup()
 	local other = rival(owner)
 	winding[owner] = nil
-	if other and Domains.Meet then
+	if around then
+		local state = open[around]
+		scene:Stop("Clash")
+		if other then
+			drop(other, "Clash")
+			Interiors.close(other.Room)
+		end
+		if state and state.State == "Live" then
+			task.spawn(overrule, state, owner, if other then other.Owner else around.Owner, room)
+		else
+			callOff(owner, room) -- it fell apart around them during the gesture
+		end
+	elseif other and Domains.Meet then
 		drop(other, "Clash")
 		scene:Stop("Clash")
 		Interiors.close(other.Room)
@@ -334,6 +376,10 @@ end
 function Domains.refusal(owner: Fighter): string?
 	if not Interiors.hasRoom() then
 		return "DomainsFull"
+	end
+	local around = Domains.of(owner)
+	if around then
+		return if around.Owner == owner then "DomainUsed" else nil
 	end
 	local victims, spared = collect(owner)
 	return if spared and #victims == 0 then "JustCameBack" else nil
@@ -352,7 +398,9 @@ function Domains.enter(domain: Domain, intruder: Fighter)
 	end
 	local owner = domain.Owner
 	local cast = { owner, intruder, domain.Inside[1] }
-	local origin = Fighters.feet(owner)
+	-- The room's own marks, not where the owner happens to stand: the door of the scene is part of the picture
+	-- and has to stand inside the room even if the owner is looking at a wall.
+	local origin = state.Room.Center * CFrame.new(0, 0, RULES.MarkDistance / 2)
 	local scene = Scenes.play(intruder.Character.Id, "BreakIn", cast, origin, { ShortLocks = { intruder } })
 	if not scene then
 		return
@@ -360,7 +408,11 @@ function Domains.enter(domain: Domain, intruder: Fighter)
 	domain.EndsAt += if scene.Short then 0 else scene.EndsAt - Tell.now()
 	local mark = origin * CFrame.new(0, 0, -RULES.MarkDistance)
 	local feet = Interiors.inside(state.Room, mark.Position)
-	local toOwner = Vector3.new(origin.X, feet.Y, origin.Z)
+	local stands = Fighters.feet(owner).Position
+	local toOwner = Vector3.new(stands.X, feet.Y, stands.Z)
+	if (toOwner - feet).Magnitude < 1 then
+		toOwner = Vector3.new(origin.X, feet.Y, origin.Z)
+	end
 	Domains.bringIn(state, intruder, CFrame.lookAt(feet, toOwner))
 	table.insert(domain.Inside, intruder)
 	announce(state, Tell.now() + secondsLeft(domain))

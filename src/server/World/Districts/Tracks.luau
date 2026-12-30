@@ -105,11 +105,12 @@ local function stop(bench: Bench)
 	bench:slab(7.4, 14, 0, 0, 0.1, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
 	bench:slab(0.8, 14, 3.2, 0, 0.16, "Flag", { Shadow = false })
 	-- A shelter: half a matchbox.
+	local shelter = bench:brittle({ Look = "Wood" })
 	for side = -1, 1, 2 do
-		bench:stand(0.5, 9, 0.5, -3, 0, side * 6, "Walnut-", { Shadow = false })
+		shelter:stand(0.5, 9, 0.5, -3, 0, side * 6, "Walnut-", { Shadow = false })
 	end
-	bench:stand(5.4, 0.5, 14, -1.4, 9, 0, "Felt-")
-	bench:stand(5.8, 0.3, 14.4, -1.4, 9.4, 0, "Ivory", { Shadow = false })
+	shelter:stand(5.4, 0.5, 14, -1.4, 9, 0, "Felt-")
+	shelter:stand(5.8, 0.3, 14.4, -1.4, 9.4, 0, "Ivory", { Shadow = false })
 	bench:stand(1.8, 0.5, 8, -2.4, 1.5, 0, "Maple-", { Shadow = false })
 	bench:stand(1.2, 1.5, 0.6, -2.4, 0, -3, "Walnut", DRAWN)
 	bench:stand(1.2, 1.5, 0.6, -2.4, 0, 3, "Walnut", DRAWN)

@@ -1,6 +1,8 @@
 --!strict
 -- Double King Walk: the most serious stand-off in the game, until it can't be.
 
+local Air = require("../Air")
+local Blows = require("../Blows")
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -18,6 +20,8 @@ end
 
 local function theWalk(stage: Stage)
 	both(stage, "Stroll")
+	stage:Focus(13, 6, 0.4)
+	Air.motes(stage, Vector3.new(4, 3, -7), Vector3.new(16, 6, 16), { Wind = Vector3.new(0, 0.2, 3), Count = 44 })
 	for i = 0, 2 do
 		stage:Sound("Footstep", 0.08 + i * 0.36)
 	end
@@ -53,6 +57,15 @@ end
 
 local function kingToKing(stage: Stage)
 	stage:World("Storm")
+	stage:Rim(1, IVORY, { Side = 1 })
+	stage:Rim(2, IVORY, { Side = -1 })
+	stage:Shake(0.3, Vector3.new(0, 0.08, 0), 0.25, 1)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, 0),
+		Vector3.new(9, 6, 8),
+		{ Wind = Vector3.new(7, -2, 0), Color = IVORY, Size = 0.07 }
+	)
 	both(stage, "NoseToNose")
 	stage:Sound("Bell", 0.05)
 	stage:Sound("Rumble", 0.34)
@@ -131,6 +144,9 @@ local function heBreaks(stage: Stage)
 end
 
 local function draw(stage: Stage)
+	stage:Impact(0, Blows.collide(stage.Cast[1], stage.Cast[2], Vector3.new(0, 4, 0)))
+	stage:Shake(0, Vector3.new(0, 0.6, 0), 0.35, 3)
+	Air.dust(stage, 0, Vector3.zero, 9, { Color = IVORY, Up = 0.4, Count = 16 })
 	stage:Pose(1, "SlidesBack")
 	stage:Pose(2, "SlidesBack", { Mirror = true })
 	stage:Sound("SoftThump")

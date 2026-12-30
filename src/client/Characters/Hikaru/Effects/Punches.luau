@@ -66,7 +66,7 @@ end
 local function timeEdge(cue: Cue)
 	local at: CFrame, way: Vector3 = cue.Data.At, cue.Data.Way
 	Shades.leave(cue.Body, at, Look.Paper, 0.3)
-	Fx.badge(cue.Body, "Sharp")
+	Fx.badge(cue.Body, "Great")
 	for i = 0, 2 do
 		local up = Vector3.new(0, 1.4 - i * 1.4, 0)
 		Look.line(at.Position + up, at.Position + up + way * 4.5, 0.14, 0.2, Look.Mint, i * 0.015)

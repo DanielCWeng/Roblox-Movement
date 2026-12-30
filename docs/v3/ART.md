@@ -40,6 +40,9 @@ trees, rarity colours, 3D bevelled logos, gold coins raining down, "epic" partic
 - **Light and dark versions:** mix towards Ivory for light (15 or 30 %) and towards Ink for dark (20 or 40 %). Never towards grey.
 - **Character colours** are in each data file: Main (effects, name), Accent (second effect colour), Ink (dark part of effects). An effect uses these three and
   Ivory, nothing else. That is how you know whose it is.
+- **Badges over the head** are the one exception to our own colours and to the rule about squares: round discs with the names, signs and colours of
+  Chess.com's game review (Brilliant teal, Great blue, Best and Excellent green, Good soft green, Book tan, Inaccuracy yellow, Mistake orange, Miss pink,
+  Blunder red), because every player knows them. Daniel asked for this on 30-12. Numbers in `Config.Art.Badges`; the signs are drawn by us.
 - **Colour is never the only sign.** Good and bad also differ by shape and symbol. The setting for colour blindness changes Flag to `#D55E00`
   and Mint to `#0072B2`.
 
@@ -120,7 +123,7 @@ colour, then paper squares that fall down.
 | Cold Warrior | A white edge, a door of light, cut-out shadows, flying paper sheets | One frame, then silence | Greys, leather, one white | Lamps go out near him, his shadow becomes longer | Any colour, any glow |
 | Wild Card | Square confetti, bulbs, playing boards that open, spotlights, flashbulbs | Opens like a show: ta-da, held a moment too long | Marquee gold, raspberry, deep violet | A ring of bulbs behind him, running light | Dirt, subtlety |
 
-**Limits** (`Config.Art.Limits`). At most 24 emitters and 400 loose squares in view on a computer, 10 and 120 on a phone. Effects aim for 1000 parts at once on a computer and 300 on a phone: the closer it gets, the smaller every new effect is drawn (`Fx/Quality`); first the paper goes, then dark edges, then small limbs of afterimages, never the afterimage itself. With more than 8 fighters within 60 studs (`CrowdFrom`) every new effect shrinks further. Twenty people who all use a skill in the same moment reach about 1800 for an instant [measured]; `tests/live/scenes.live.luau` fails above 2000. Small effects are dropped beyond 150 studs, all Tiny ones beyond 60.
+**Limits** (`Config.Art.Limits`). At most 24 emitters and 400 loose squares in view on a computer, 10 and 120 on a phone. Effects aim for 1000 parts at once on a computer and 300 on a phone: the closer it gets, the smaller every new effect is drawn (`Fx/Quality`); first the paper goes, then dark edges, then small limbs of afterimages, never the afterimage itself. With more than 8 fighters within 60 studs (`CrowdFrom`) every new effect shrinks further. Twenty people who all use a skill in the same moment reach about 1800 for an instant [measured]; `tests/live/scenes.live.luau` fails above 2000. Small effects are dropped beyond 150 studs, all Tiny ones beyond 60. Pieces of the map (`Rubble`) and cracks, torn edges and craters (`Scars`) have limits of their own, by the same setting: 150 and 240 on High, 40 and 60 on Low; see [MAP.md](MAP.md), section 5.
 Two full-screen flashes per second at most, never over 70 % strength; with "Bright flashes" off: 20 %. Everything pooled. No effect hides a fighter for more than 6 frames
 outside a cutscene. Every effect must work without its texture: the shapes are parts; textures only improve them.
 
@@ -147,14 +150,14 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 
 **Everything is on the table:** panels are scoresheets, buttons are wooden tiles, counters are chess clocks, choices are squares. No floating glass.
 
-- **Fonts:** Denk One for names of moves, titles and results (from 18 px, never whole sentences). Titillium Web Bold for everything one reads (from 14 px, 16 on phones). Roboto Mono Bold for everything that counts.
+- **Fonts:** Denk One for names of moves, titles and results (from 18 px, never whole sentences). Titillium Web Bold for everything one reads (from 14 px, 16 on phones). Roboto Mono Bold for everything that counts. Builder Sans ExtraBold, Roblox's own, for everything written on the map, as large as the sign allows.
   `Config.Art.Fonts`. Text over the world: Ivory with an Ebony edge of 2 px.
 - **Panel:** Ivory, 3 px Ebony line, corners square, hard shadow 4 px down right in Ebony at 25 %, thin ruled lines like a scoresheet. Title top left in Denk One, close tile top right.
 - **Tile (button):** Maple with a lighter upper edge. Pointed at: rises 2 px. Pressed: sinks 3 px, shadow gone, click. Chosen: Brass and a second line around it. Not possible: flat, no shadow, reason in one line below.
-- **Main action** of a screen: one, Brass, right or bottom right. "Back" is always bottom left and Backspace / gamepad B.
+- **Main action** of a screen: one, Brass, right or bottom right. "Back" is always bottom left and Backspace / gamepad B; on a phone held sideways, where the height is precious, it is a tile in the title line.
 - **Movement:** panels slide in 0.18 s from the edge they belong to and overshoot a little (`Spr`, damping 0.8, frequency 5). Numbers count up. Nothing loops except the running clock. With reduced motion everything only fades, 0.1 s.
 - **Sizes:** designed for 1280×720 and 844×390, one `UIScale` from the shorter side, 0.7 to 1.5. Touch targets at least 48 px, 8 px apart. Everything inside the safe area.
-- **Icons** are drawn from frames and text signs (`Screens/Kit/Icon`): squares, arrows, pieces from 3 to 6 rectangles. No image needed anywhere.
+- **Signs** are drawings of twelve by twelve squares, written as text (`Screens/Signs`): pieces, buttons, statuses, and one for every move of every character. They are painted from as few frames as possible and shown at 24, 36 or 48 px so that every square stays sharp. No image needed anywhere.
 - **Words:** short, dry, from chess. The full list of terms is in GAME.md, section 12. Buttons are verbs: Fight, Again, Shake hands, Back.
 
 **The HUD**
@@ -164,19 +167,28 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 | # | | Behaviour |
 |---|---|---|
 | 1 | Health | Mint; the part just lost stays pale for 0.5 s, then drains. Under 30 %: Flag, a slow tick, the edge of the screen darkens a little |
-| 2 | Skills | Sign, key, name. Cooldown: a dark blind that rises, seconds in the middle; when ready one quick shine and a quiet click. Labels like CAN'T BLOCK appear as a strip above when you hold or point at it, and always in the training area |
+| 2 | Skills | Sign, key, name. Cooldown: a dark blind that rises, seconds in the middle; when ready one quick shine and a quiet click. Labels like CAN'T BLOCK appear as a strip above when you point at it, and in a training bay for five seconds over the skill used last |
 | 3 | Special | Same, smaller. Character-specific state is drawn in the tile: number of knights, stack height, Bishop or Rook |
-| 4 | Eval bar | Vertical like in every chess app, `+0.0` to `M1`. Full: Brass, breathes slowly, key G on it. Awakened: it becomes the time left and then "G: domain" |
+| 4 | Eval bar | Vertical like in every chess app, `+0.0` to `M1`. Full: Brass, breathes slowly, key G on it. Awakened: it becomes the time left and then "G: domain". The number stands on an ivory foot plate |
 | 5 | Chess clock | Ten seconds in escapes. Runs visibly while you're down, "Q dash up" appears when it's enough |
 | 6 | Today's tasks | Folds away after 6 s and when a fight starts; comes back with progress |
 | 7 | Pawns | Only shown when it changes and in menus |
 | 8 | Players, menu, emotes | Small, always there |
-| 9 | K.O. list | Four lines, 6 s each: who, with what, whom |
+| 9 | K.O. list | Four lines (two on phones), 6 s each: who, with what, whom. Bottom left with a keyboard or gamepad, top left on touch, where the thumb is below |
 | 10 | Announcements | One at a time, 1.6 s, never while you are being hit |
 | 11 | Name plate, badge, damage | Health of others only in fights within 60 studs. Damage numbers on your hits only, added up per combo |
 | 12 | Reticle | Small open square, only with the lock on or on gamepad; closes when a punch would reach |
 
 The top left corner belongs to Roblox (menu button, chat): nothing of ours goes there.
+
+**Who may be where.** One place for each kind of thing, so that nothing ever lies on something else:
+- *Top middle* (`Shared/TopPlace`): one strip at a time: the duel's score, the frame bar, a combo being tried, the lesson, on phones a duel request. On an upright phone it lies under the three buttons. Toasts and today's tasks give way to it.
+- *Right edge*: today's tasks, toasts. *Left edge*: a duel request (computer), K.O. list.
+- *A menu* takes the right 60 % (two thirds on a phone held sideways, all of an upright one) and the HUD moves to what is left, smaller. On phones the HUD goes, and the column that is left at the side carries toasts and subtitles.
+- *A card in the middle* (K.O., result of a duel, trouble) has the picture to itself: HUD, touch buttons and tiles go, the mouse is free.
+- Cards that come by themselves during a fight never take the mouse: they have keys (Y and N, left and right on the D-pad) printed on their tiles.
+
+**The shelf** (`Shared/Booth`). Character select and shop show the figures themselves: all six on a shelf of squares under a lamp, the chosen one a step in front. It stands 2,600 studs over the table, exists only while it is looked at, and takes the light and the camera.
 
 Status signs sit directly over the health bar, at most four, with a ring of remaining time. Victims of a trade see the tile lie in a box.
 During cutscenes everything goes except subtitles and, for the person who may skip, "hold to skip".

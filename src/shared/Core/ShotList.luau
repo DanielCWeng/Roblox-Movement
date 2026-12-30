@@ -54,20 +54,38 @@ local function ease(shot: Types.Shot, u: number): number
 	return if shot.Ease == "Hold" then 0 else KeyframeSampler.ease(shot.Ease, u)
 end
 
+local function between(from: Types.CameraKey, to: Types.CameraKey, u: number): View
+	return {
+		Pos = mix(from.Pos, to.Pos, u),
+		Look = mix(from.Look, to.Look, u),
+		Fov = from.Fov + (to.Fov - from.Fov) * u,
+		Roll = (from.Roll or 0) + ((to.Roll or 0) - (from.Roll or 0)) * u,
+	}
+end
+
+local function alongKeys(shot: Types.Shot, t: number): View
+	local before: Types.CameraKey, beforeAt: number = shot.From :: any, 0
+	local stops: { Types.CameraStop } = shot.Keys or {} :: any
+	for _, key in stops do
+		if t < key.At then
+			local u = (t - beforeAt) / (key.At - beforeAt)
+			return between(before, key, if key.Ease == "Hold" then 0 else KeyframeSampler.ease(key.Ease or "InOut", u))
+		end
+		before, beforeAt = key, key.At
+	end
+	return between(before, before, 0)
+end
+
 -- nil for a hand-back, which has no camera of its own.
 function ShotList.view(entry: Entry, t: number): View?
 	local from, to = entry.Shot.From, entry.Shot.To
 	if not from then
 		return nil
+	elseif entry.Shot.Keys then
+		return alongKeys(entry.Shot, t)
 	end
 	local u = ease(entry.Shot, math.clamp(t / entry.Seconds, 0, 1))
-	local goal = to or from
-	return {
-		Pos = mix(from.Pos, goal.Pos, u),
-		Look = mix(from.Look, goal.Look, u),
-		Fov = from.Fov + (goal.Fov - from.Fov) * u,
-		Roll = (from.Roll or 0) + ((goal.Roll or 0) - (from.Roll or 0)) * u,
-	}
+	return between(from, to or from, u)
 end
 
 -- Feet and turn (degrees) of one of the cast. nil: not in the picture. "Mark": nothing is said, they stand on their mark.

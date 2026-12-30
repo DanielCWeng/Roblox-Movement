@@ -1,16 +1,19 @@
 --!strict
 -- Versus the World, shot by shot. The bubbles are in the world for everybody; only the colour belongs to the scene's camera.
 
+local Air = require("../../../Scenes/Air")
 local Bodies = require("../../../Bodies")
 local Chat = require("../Chat")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Props = require("./Props")
 local Quality = require("../../../Fx/Quality")
 
 type Stage = ClientTypes.Stage
 
 local GREY = "Awakening"
+local GREYISH, BRASS = Color3.fromRGB(196, 190, 204), Color3.fromRGB(255, 205, 104)
 
 local function drain(stage: Stage, seconds: number)
 	if stage.Close and not stage.Memory.Grey then
@@ -25,6 +28,14 @@ end
 local function headInHands(stage: Stage)
 	drain(stage, 0.35)
 	stage:Pose(1, "Blunder")
+	stage:Rim(1, GREYISH, { Side = -1 })
+	stage:Focus(6.5, 2.5, 0.6)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, 0),
+		Vector3.new(9, 7, 9),
+		{ Wind = Vector3.new(0.1, -0.5, 0), Color = GREYISH, Size = 0.07 }
+	)
 	stage:Sound("SceneNote", 0.1)
 end
 
@@ -32,6 +43,8 @@ end
 local function oneMessage(stage: Stage)
 	drain(stage, 0.1)
 	stage:Pose(1, "Blunder", { From = 0.6 })
+	stage:Rim(1, GREYISH, { Side = 1 })
+	stage:Focus(6, 1.6, 0.8)
 	stage:Sound("ScenePop", 0.12)
 	local bubble = Chat.take("get up", Props.Cream)
 	stage.Maid:Add(function()
@@ -47,6 +60,18 @@ end
 local function everybody(stage: Stage)
 	drain(stage, 0.05)
 	stage:Pose(1, "Lifted")
+	stage:Rim(1, Chat.Lilac, { Side = 1, At = stage.Seconds * 0.45 })
+	stage:Shake(stage.Seconds * 0.55, Vector3.new(0, 0.12, 0), 0.4, 1.5)
+	Air.motes(stage, Vector3.new(0, 6, 0), Vector3.new(16, 14, 16), {
+		Wind = Vector3.new(0, 11, 0),
+		Color = Chat.Lilac,
+		Glow = true,
+		Count = 50,
+		Size = 0.12,
+	})
+	stage:Once(0, function()
+		Fx.crack(stage.Origin.Position, 6)
+	end)
 	stage:Sound("SceneRoar", 0.1)
 	for i = 0, 5 do
 		stage:Sound("ScenePop", 0.05 + 0.5 * (i / 5) ^ 0.6)
@@ -84,7 +109,13 @@ end
 local LANDS = 0.12
 
 local function ladiesAndGentlemen(stage: Stage)
+	stage:Impact(LANDS, Impacts.lands(Vector3.new(0, 0.6, 0)))
 	stage:Pose(1, "LandsWide")
+	stage:Shake(LANDS, Vector3.new(0, 0.8, 0), 0.4, -2)
+	stage:Rim(1, BRASS, { Side = -1, At = LANDS })
+	Air.shatter(stage, LANDS, Vector3.zero, 6, { Lift = 4, Count = 14 })
+	Air.dust(stage, LANDS, Vector3.zero, 8, { Color = Chat.Lilac, Count = 12, Size = 0.9, Up = 0.3 })
+	Air.shock(stage, LANDS, Vector3.new(0, 0.4, 0), 15, BRASS)
 	stage:Sound("SceneCheer", LANDS)
 	local share = Quality.limits().Detail
 	local fliers = Props.swarm(math.ceil(26 * share), math.ceil(60 * share), stage.Maid)

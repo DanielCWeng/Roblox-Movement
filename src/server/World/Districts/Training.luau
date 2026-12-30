@@ -57,11 +57,12 @@ local function bay(bench: Bench, index: number, name: string, side: number)
 	local slab = bench:slab(WIDE, DEEP, 0, 0, 0, "Felt-", { Shadow = false })
 	ruled(slab)
 	-- Low walls on three sides; the fourth, towards the path, is open.
-	bench:stand(WIDE + 2, LOW_WALL, 1, 0, 0, -side * (DEEP / 2 + 0.5), "Maple")
-	bench:stand(WIDE + 2, 0.4, 1.4, 0, LOW_WALL - 0.3, -side * (DEEP / 2 + 0.5), "Walnut", { Shadow = false })
+	local low = bench:brittle({ Look = "Wood" })
+	low:stand(WIDE + 2, LOW_WALL, 1, 0, 0, -side * (DEEP / 2 + 0.5), "Maple")
+	low:stand(WIDE + 2, 0.4, 1.4, 0, LOW_WALL - 0.3, -side * (DEEP / 2 + 0.5), "Walnut", { Shadow = false })
 	for x = -1, 1, 2 do
-		bench:stand(1, LOW_WALL, DEEP, x * (WIDE / 2 + 0.5), 0, 0, "Maple")
-		bench:stand(1.4, 0.4, DEEP, x * (WIDE / 2 + 0.5), LOW_WALL - 0.3, 0, "Walnut", { Shadow = false })
+		low:stand(1, LOW_WALL, DEEP, x * (WIDE / 2 + 0.5), 0, 0, "Maple")
+		low:stand(1.4, 0.4, DEEP, x * (WIDE / 2 + 0.5), LOW_WALL - 0.3, 0, "Walnut", { Shadow = false })
 	end
 	-- The word on the ground, read from the path.
 	local word = bench:slab(24, 4.4, 0, side * (DEEP / 2 - 2.6), 0.06, "Ivory", { Shadow = false })

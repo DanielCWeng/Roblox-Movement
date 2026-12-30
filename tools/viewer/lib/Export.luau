@@ -10,6 +10,7 @@ local ExportGui = require("./ExportGui")
 local Fx = require("./Fx")
 local Gui = require("./Gui")
 local Instances = require("./Instances")
+local Navigation = require("./Navigation")
 local Numbers = require("./Numbers")
 local Parts = require("./Parts")
 local Types = require("./Types")
@@ -794,7 +795,7 @@ end
 -- The parts of the engine's own interface that a game's HUD has to live with.
 local function coreInterface(context: any, machine: any)
 	local white, dark = ExportGui.White, Color3.fromRGB(18, 18, 21)
-	for name, b in EngineControls(machine.screen) do
+	for name, b in EngineControls(machine.screen, machine) do
 		local radius = b.w / 2
 		if name == "Menu" then
 			ExportGui.box(context, b.x, b.y, b.w, b.h, radius, dark, 0.55)
@@ -1046,6 +1047,12 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 		for _, layer in screens do
 			local area = Gui.screenArea(layer)
 			ExportGui.layer(context, layer, area.x, area.y, area.w, area.h)
+		end
+		local selection = Navigation.box(machine)
+		if selection then
+			local b, dark, bright = selection, Color3.fromRGB(30, 27, 34), Color3.fromRGB(217, 164, 65)
+			ExportGui.box(context, b.x - 5, b.y - 5, b.w + 10, b.h + 10, 0, dark, 1, 7)
+			ExportGui.box(context, b.x - 4, b.y - 4, b.w + 8, b.h + 8, 0, bright, 1, 4)
 		end
 		if o.core then
 			coreInterface(context, machine)

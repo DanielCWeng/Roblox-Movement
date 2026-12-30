@@ -18,9 +18,6 @@ return function(cast: FightTypes.Cast)
 			if not cast.Landed[victim] then
 				cast:Give(victim)
 			end
-			if cast.Fighter.Cast ~= cast then
-				return -- somebody had an answer to it
-			end
 		end
 		cast:Wait(params.StepFrames)
 	end

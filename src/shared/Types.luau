@@ -87,6 +87,7 @@ export type Move = {
 	Cost: { Eval: number?, HealthShare: number?, Clock: number? }?,
 	Labels: { string }?, -- shown on the button; see Labels in docs/v3/CHARACTERS.md
 	Finisher: boolean?, -- a K.O. by this move plays the character's finisher scene
+	Cut: boolean?, -- when it lands, the signature cut Strike may play first (server/Fight/Cuts)
 	Counter: { Catches: { string }, Into: string }?, -- active frames catch these attack families
 	Family: string?, -- "Melee", "Projectile", "Grab", "Area", "Summon"; default Melee
 	Params: { [string]: any }?, -- anything only this move's own behaviour reads
@@ -100,6 +101,7 @@ export type SceneTiming = {
 	Full: number,
 	Short: number,
 	WindUp: number?, -- the part before anybody is locked
+	Cut: boolean?, -- a signature cut: has no short version
 	Marks: { [string]: number }, -- seconds into the full scene: Swap, Rule, Hit, Return
 	ShortMarks: { [string]: number },
 }
@@ -148,6 +150,9 @@ export type Character = {
 ------------------------------------------------------------------------------------------------
 
 export type CameraKey = { Pos: Vec, Look: Vec, Fov: number, Roll: number? }
+export type Ease = "In" | "Out" | "InOut" | "Linear" | "Hold" | "Over"
+-- A stop on the camera's way: At seconds into the shot it is here. Ease is how it gets here from the stop before; Hold: a jump.
+export type CameraStop = CameraKey & { At: number, Ease: Ease? }
 
 -- Feet, and the turn in degrees: 0 faces negative z, 180 faces back, 90 faces negative x. Goes to To and ToYaw evenly over the shot.
 export type StandKey = { At: Vec, Yaw: number?, To: Vec?, ToYaw: number? }
@@ -157,10 +162,11 @@ export type Shot = {
 	Seconds: number,
 	From: CameraKey?, -- nil in the last shot: it blends to the player's own camera
 	To: CameraKey?,
+	Keys: { CameraStop }?, -- instead of To: whip pans, crash zooms and pushes have more than one speed
 	-- Where each of the cast stands, in the order of the cast. false or left out: not in the picture.
 	-- No Stand at all: everybody on their mark, see Scene.
 	Stand: { StandKey | false }?,
-	Ease: "In" | "Out" | "InOut" | "Linear" | "Hold",
+	Ease: Ease,
 	Out: "Cut" | "Through" | "Blend", -- how it leaves: hard cut, same camera goes on, blend to the live camera
 	WindUp: boolean?, -- plays only for the caster
 	OnVictim: boolean?, -- about whoever is watching: with several victims each one sees themselves in this shot

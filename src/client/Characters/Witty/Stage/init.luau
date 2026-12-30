@@ -1,8 +1,15 @@
 --!strict
--- Knight Visitor's scenes, by scene and by the name of the shot in Scenes.luau.
+-- Witty's scenes, by scene and by the name of the shot in Scenes.luau.
+
+local Cuts = require("@self/Cuts")
 
 return {
-	Awakening = require("@self/Awakening"),
 	Domain = require("@self/Domain"),
+	Awakening = require("@self/Awakening"),
 	Finisher = require("@self/Finisher"),
+	Strike = Cuts.Strike,
+	Answer = Cuts.Answer,
+	LastHit = Cuts.LastHit,
+	Entrance = Cuts.Entrance,
+	Victory = Cuts.Victory,
 }

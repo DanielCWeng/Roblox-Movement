@@ -18,7 +18,19 @@ export type Ride = {
 	Direction: number, -- 1 southwards, -1 northwards
 }
 
+export type Train = {
+	Leg: number, -- which stop or ride since the beginning of time
+	X: number, -- of its middle
+	Speed: number, -- studs per second along x, with its sign
+	Stands: boolean, -- at a station, doors open or not
+	Station: number, -- where it stands or is going
+	Doors: number, -- 0 shut, 1 open
+	Warning: boolean, -- it will stop at Station in a moment
+	Until: number, -- seconds until it stops at Station, or until it leaves
+}
+
 local EXPRESS = Place.Express
+local SUBWAY = Place.Subway
 local PENDULUM = Place.Pendulum
 local WEIGHTS = Place.TowerWeights
 
@@ -47,6 +59,68 @@ function Clockwork.express(now: number): Ride
 		Z = from + direction * gone,
 		Direction = direction,
 	}
+end
+
+-- How far a train that speeds up and brakes evenly has come after u seconds of its ride, 0 to 1, and how fast it goes.
+local function travelled(u: number): (number, number)
+	local time = SUBWAY.Timetable
+	local ramp, last = time.RampSeconds, time.RideSeconds
+	local top = 1 / (last - ramp)
+	if u < ramp then
+		return top * u * u / (2 * ramp), top * u / ramp
+	elseif u > last - ramp then
+		local left = last - u
+		return 1 - top * left * left / (2 * ramp), top * left / ramp
+	end
+	return top * (u - ramp / 2), top
+end
+
+local DOOR_SECONDS = 0.6
+
+-- The subway: it stands at the first station, rides to the second, stands there, rides back.
+function Clockwork.subway(now: number): Train
+	local time, stations = SUBWAY.Timetable, SUBWAY.Stations
+	local leg = time.StandSeconds + time.RideSeconds
+	local number = math.floor(now / leg)
+	local since = now - number * leg
+	local here = number % 2 + 1
+	local there = 3 - here
+	if since < time.StandSeconds then
+		local opened = (since - time.OpenAfter) / DOOR_SECONDS
+		local closes = (time.StandSeconds - time.CloseBefore - since) / DOOR_SECONDS
+		return {
+			Leg = number * 2,
+			X = stations[here].X,
+			Speed = 0,
+			Stands = true,
+			Station = here,
+			Doors = math.clamp(math.min(opened, closes), 0, 1),
+			Warning = false,
+			Until = time.StandSeconds - since,
+		}
+	end
+	local share, speed = travelled(since - time.StandSeconds)
+	local way = stations[there].X - stations[here].X
+	return {
+		Leg = number * 2 + 1,
+		X = stations[here].X + way * share,
+		Speed = way * speed,
+		Stands = false,
+		Station = there,
+		Doors = 0,
+		Warning = leg - since <= time.WarnSeconds,
+		Until = leg - since,
+	}
+end
+
+-- Seconds until the train stops at this station; 0 while it stands there.
+function Clockwork.nextTrain(now: number, station: number): number
+	local train = Clockwork.subway(now)
+	if train.Station == station then
+		return if train.Stands then 0 else train.Until
+	end
+	local time = SUBWAY.Timetable
+	return train.Until + (if train.Stands then 0 else time.StandSeconds) + time.RideSeconds
 end
 
 -- Radians from the vertical, towards +x.

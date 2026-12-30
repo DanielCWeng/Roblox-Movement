@@ -20,7 +20,7 @@ Fight.Combo = { DamageCap = 50, FreeFramesToReset = 40 }
 -- The Eval bar. Kept on a K.O.; emptied by awakening.
 Fight.Eval = {
 	Max = 100,
-	PerDamageDealt = 0.625,
+	PerDamageDealt = 0.625, -- a whole K.O. is about two thirds of the bar
 	PerDamageTaken = 0.25,
 	DisplayMaxPawns = 9.9,
 	MateText = "M1",
@@ -98,11 +98,24 @@ Fight.Scenes = {
 	LetterboxSeconds = 0.12,
 	-- The scenes that belong to nobody, like Character.Scenes.
 	Shared = {
-		ClashOpen = { Full = 4, Short = 1.4, Marks = { Swap = 1.8 }, ShortMarks = { Swap = 0.4 } },
-		ClashEnd = { Full = 1.7, Short = 1.7, Marks = { Rule = 0.95 }, ShortMarks = { Rule = 0.95 } },
-		DoubleKingWalk = { Full = 5.3, Short = 1.6, Marks = { Hit = 4.2 }, ShortMarks = { Hit = 0.6 } },
+		ClashOpen = { Full = 4.22, Short = 1.4, Marks = { Swap = 2.02 }, ShortMarks = { Swap = 0.4 } },
+		ClashEnd = { Full = 1.95, Short = 1.95, Marks = { Rule = 1.2 }, ShortMarks = { Rule = 1.2 } },
+		Collide = { Full = 1.7, Cut = true, Marks = {}, ShortMarks = {} }, -- a signature cut, see Fight.Cuts
+		DoubleKingWalk = { Full = 5.55, Short = 1.8, Marks = { Hit = 4.2 }, ShortMarks = { Hit = 0.6 } },
 	},
 	BystanderRadius = 60,
+}
+
+-- Signature cuts: how seldom they come. server/Fight/Cuts
+Fight.Cuts = {
+	EverySeconds = 40, -- for each player, whatever cut it is
+	SameEverySeconds = 100,
+	AloneStuds = 35, -- a third fighter this close: no cut
+	ClashFrames = 6, -- both blows within so many frames
+	ClashMostFrames = 60, -- slow moves don't clash
+	ClashStuds = 11,
+	ClashApartStuds = 9,
+	ClashApartFrames = 14,
 }
 
 Fight.Knockout = {

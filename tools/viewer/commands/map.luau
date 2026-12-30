@@ -5,10 +5,13 @@
 local roblox = require("@lune/roblox")
 
 local CAMERAS = require("../scenes/cameras")
+local Cast = require("../lib/Cast")
 local Export = require("../lib/Export")
 local Stage = require("../lib/Stage")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
+local HOME = { 0, 0, 62 }
+local SETTLES = 1.2 -- seconds until light and far detail have followed
 
 local function point(list: any): any
 	return Vector3.new(tonumber(list[1]) :: number, tonumber(list[2]) :: number, tonumber(list[3]) :: number)
@@ -42,9 +45,20 @@ return function(args: any)
 	if #wanted == 0 then
 		error("no such camera; see scenes/cameras.luau", 0)
 	end
+	-- Some places only look right while the player is there. Afterwards they go back to where most cameras expect them.
+	local cast, away = Cast.find(stage), false
+	local function stand(at: any?)
+		if cast and (at or away) then
+			local feet = point(at or HOME)
+			cast:become(stage:player(), nil, CFrame.new(feet))
+			stage:advance(SETTLES)
+			away = at ~= nil
+		end
+	end
 	local width = args:number("width", 1280)
 	local cells = {}
 	for _, c in wanted do
+		stand(c.stand)
 		local cf = CFrame.lookAt(point(c.from), point(c.to))
 		local frame = Export.frame(stage.renderer, client, {
 			camera = { cf = cf, fov = c.fov or 70 },

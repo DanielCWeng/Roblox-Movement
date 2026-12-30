@@ -12,11 +12,13 @@ local TweenService = game:GetService("TweenService")
 local Bodies = require("../Bodies")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
+local Gloom = require("./Gloom")
 local MapSounds = require("./MapSounds")
 local MapVoice = require("./MapVoice")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Quality = require("../Fx/Quality")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
+local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")
 
 local LOOK_EVERY = 0.25
 local FADE = TweenInfo.new(1.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
@@ -125,8 +127,13 @@ local function look()
 	local at = if body then body.Root.Position else eye
 	local inTown = math.abs(at.X) < TOWN and math.abs(at.Z) < TOWN and at.Y < 400
 	if inTown then
-		local now = Regions.at(at.X, at.Z)
-		if now == "Outside" and region ~= "Outside" and Regions.at(at.X, at.Z, BORDER) == region then
+		local now = if Underground.at(at, BORDER) then "Subway" else Regions.at(at.X, at.Z)
+		if
+			now == "Outside"
+			and region ~= "Subway"
+			and region ~= "Outside"
+			and Regions.at(at.X, at.Z, BORDER) == region
+		then
 			now = region
 		end
 		if now ~= region then
@@ -136,6 +143,7 @@ local function look()
 	else
 		region = "" -- coming back counts as entering
 	end
+	Gloom.step(eye)
 	listen(at, inTown)
 	motes.Rate = if inTown and region ~= "ColdHall" then 14 * Quality.limits().Detail else 0
 	dust.CFrame = CFrame.new(eye + camera.CFrame.LookVector * Vector3.new(24, 0, 24))

@@ -21,6 +21,10 @@ function Props.smooth(t: number): number
 	return t * t * (3 - 2 * t)
 end
 
+function Props.out(t: number): number
+	return 1 - (1 - math.clamp(t, 0, 1)) ^ 3
+end
+
 -- Comes in fast and goes a little too far.
 function Props.over(t: number): number
 	t = math.clamp(t, 0, 1) - 1

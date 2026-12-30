@@ -61,6 +61,57 @@ export type Costume = {
 -- DashBack, DashSide, Block, Win and Portrait replace the shared pose; every other name is free.
 export type Poses = { [string]: KeyframeSampler.Anim }
 
+-- A sheet in front of the lens, see Scenes/Canvas for the coordinates and layers. turn in degrees; clear: transparency.
+export type Canvas = {
+	Fill: (Canvas, color: Color3, clear: number?) -> (),
+	Block: (
+		Canvas,
+		layer: number,
+		x: number,
+		y: number,
+		wide: number,
+		high: number,
+		turn: number,
+		color: Color3,
+		clear: number?
+	) -> (),
+	Disc: (Canvas, layer: number, x: number, y: number, radius: number, color: Color3) -> (),
+	Spike: (Canvas, layer: number, x: number, y: number, turn: number, long: number, wide: number, color: Color3) -> (),
+}
+
+-- What is drawn on a sheet. x, y: the point it is about, on the sheet. u: 0 to 1, how far its time has run.
+export type Drawing = (canvas: Canvas, x: number, y: number, random: Random, u: number) -> ()
+
+-- A place in a scene: a spot in its own coordinates, or a part of somebody.
+export type Spot = Vector3 | { Of: number, Part: string }
+
+-- One impact frame: a drawn picture that covers the screen for a moment while everything stands still.
+export type Picture = {
+	Seconds: number?, -- default Pictures.SECONDS
+	Paper: Color3,
+	Ink: Color3, -- the figures
+	Edge: Color3?, -- a line around them
+	EdgeWidth: number?, -- studs, default 0.12
+	Eyes: Color3?, -- eyes and mouth in the silhouette; nil: the colour of the paper
+	Cast: { number }?, -- who is in it; default: whoever the shot shows
+	Point: Spot?, -- of contact: what the drawing is about; default: the middle of the picture
+	Draw: Drawing?, -- see Scenes/Marks
+	-- A camera of its own, for close-ups: this far from that part; Side 0 is in front of the body, 90 on its right, Up above
+	-- Only what lies within Around (1.2) studs of the part is drawn, so that no hand hides a face
+	Close: {
+		Of: number,
+		Part: string,
+		Studs: number,
+		Fov: number,
+		Side: number?,
+		Up: number?,
+		Roll: number?,
+		Around: number?,
+	}?,
+	Roll: number?,
+	Zoom: number?, -- 1.2: a fifth closer than the shot
+}
+
 -- What a scene's stage gets, once per shot. Everything put in Maid disappears when the shot ends; SceneMaid lasts longer.
 export type Stage = {
 	-- Doubles of the cast, made for this scene and already where the shot's Stand puts them: move, pose or undress them freely.
@@ -79,12 +130,36 @@ export type Stage = {
 	Memory: { [string]: any }, -- shared by the shots of one playing
 	-- Runs every frame of this shot with the time in seconds. Must draw the same picture for the same time.
 	Each: (Stage, (t: number) -> ()) -> (),
+	-- The same, once everybody is placed and posed and the camera stands: for what hangs on a hand or hangs before the lens
+	After: (Stage, (t: number, lens: CFrame, fov: number) -> ()) -> (),
+	Once: (Stage, at: number, () -> ()) -> (), -- for effects that run by themselves (Fx); not for who joins later than that
 	Pose: (Stage, index: number, pose: string, options: PoseOptions?) -> (),
 	Face: (Stage, index: number, face: string, at: number?) -> (),
 	Place: (Stage, index: number, feet: CFrame) -> (), -- in scene coordinates; only for paths that Stand can't describe
 	Lens: (Stage, t: number) -> CFrame, -- where the camera is at this time of the shot, for things that hang in front of it
 	World: (Stage, name: string?) -> (), -- for this shot: a set of this character's World module, or "Void", all black
 	Sound: (Stage, name: string, at: number?) -> (),
+
+	-- Time. Everything above counts in the shot's own time, and that stands still during a Hold and an Impact.
+	Hold: (Stage, at: number, seconds: number) -> (), -- hitstop: say it before anything that comes later in the shot
+	Impact: (Stage, at: number, pictures: { Picture }) -> (), -- impact frames; a Hold as long as they are
+	-- An attack whose contact pose falls on `at`. Put the Impact there, or a frame later
+	Strike: (Stage, index: number, pose: string, at: number, options: PoseOptions?) -> (),
+	Twos: (Stage, from: number, to: number, perSecond: number?) -> (), -- poses change 12 times a second only, for a wind-up
+
+	-- Camera and air. See docs/v3/CUTSCENES.md, section 10.
+	Shake: (Stage, at: number, way: Vector3, seconds: number, turn: number?) -> (), -- way: studs to the right, up, back
+	Whip: (Stage, at: number, seconds: number, turn: number?) -> (), -- blur and streaks of a fast camera
+	Draw: (Stage, at: number, seconds: number, drawing: Drawing, point: Spot?) -> (), -- over the running picture
+	Rim: (
+		Stage,
+		index: number,
+		color: Color3,
+		options: { Side: number?, Width: number?, At: number?, To: number? }?
+	) -> (),
+	Smear: (Stage, index: number, part: string, at: number, seconds: number, color: Color3, wide: number?) -> (),
+	Grade: (Stage, properties: { [string]: any }) -> (), -- colours of this shot: Brightness, Contrast, Saturation, TintColor
+	Focus: (Stage, studs: number, radius: number, far: number?, near: number?) -> (), -- depth of field; blur 0 to 1
 }
 
 -- At: seconds into the shot, default 0. Several poses in one shot follow each other.

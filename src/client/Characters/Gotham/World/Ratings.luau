@@ -158,6 +158,18 @@ function Ratings.run(maid: ClientTypes.Maid, each: (lowest: number) -> ())
 	end)
 end
 
+-- For everybody outside; nil when nobody has a number.
+function Ratings.lowest(): number?
+	local lowest: number?
+	for _, body in Bodies.all() do
+		local rating = body.Model:GetAttribute(ATTRIBUTE) :: number?
+		if rating then
+			lowest = math.min(lowest or math.huge, rating)
+		end
+	end
+	return lowest
+end
+
 function Ratings.note(id: number, change: number, why: string)
 	local card = cards[id]
 	if card then

@@ -5,6 +5,7 @@ Args.__index = Args
 local SWITCHES = {
 	hitboxes = true,
 	core = true,
+	faces = true,
 	echo = true,
 	studio = true,
 	help = true,

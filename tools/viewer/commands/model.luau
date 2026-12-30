@@ -2,6 +2,7 @@
 	viewer model <name>   a model from several angles.
 	<name> is something in Workspace (TrainingDummy, Arena.Rook ...), "Player" for a joining player's character, or an
 	entry in scenes/models.luau, or a character's id (the game's own Costumes.mannequin).
+	--faces shows the head of a character with every expression there is.
 	--call Module.function --args "1, Color3.new(1, 0, 0)" shows whatever a function builds.
 ]]
 local luau = require("@lune/luau")
@@ -105,6 +106,43 @@ local function distanceToFit(rotation: any, size: any): number
 	return distance
 end
 
+-- One big picture of the head for every expression.
+local function faces(args: any, stage: any, machine: any, item: any, name: string)
+	local face = stage:module(stage:player(), "Model.Face")
+	local head = item:FindFirstChild("Head")
+	local side = args:number("size", 300)
+	local names = table.clone(face.Names)
+	table.sort(names)
+	local cells = {}
+	for _, expression in names do
+		machine.scheduler:spawn(function()
+			face.show(item, expression)
+		end)
+		for _, place in item:GetDescendants() do -- nothing moves a mannequin's welds
+			if Instances.isA(place, "JointInstance") and place.Part0 == head and place.Part1 then
+				place.Part1.CFrame = head.CFrame * place.C0 * place.C1:Inverse()
+			end
+		end
+		local at = head.CFrame * CFrame.Angles(0, math.rad(args:number("yaw", 18)), 0) * CFrame.new(0, 0.1, -4.4)
+		local frame = Export.frame(stage.renderer, machine, {
+			camera = { cf = CFrame.lookAt(at.Position, head.Position), fov = FOV },
+			only = { item },
+			gui = false,
+			width = side,
+			height = side,
+			samples = 3,
+		})
+		table.insert(cells, { frame = frame, label = expression })
+	end
+	stage:sheet(args:text("out", `out/faces-{name}.png`), cells, {
+		columns = args:number("columns", 4),
+		cellWidth = side,
+		title = `{name}, every expression`,
+	})
+	stage:draw()
+	stage:report()
+end
+
 return function(args: any)
 	local name = args.words[1] or error("which model? e.g. viewer model TrainingDummy", 0)
 	local stage = Stage.new(args:stage())
@@ -121,6 +159,9 @@ return function(args: any)
 		item = find(stage, name)
 			or mannequin(stage, name)
 			or error(`no model called {name} in Workspace, scenes/models.luau or the characters`, 0)
+	end
+	if args.options.faces then
+		return faces(args, stage, machine, item, name)
 	end
 	local center, size = box(item)
 	-- Characters are looked at from their own front; everything else from the world's -Z side.

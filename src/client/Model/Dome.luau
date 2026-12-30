@@ -14,6 +14,7 @@ export type Plan = {
 	Gap: number?, -- share of each board left open at its edge
 	Material: Enum.Material?,
 	Thick: number?,
+	Half: number?, -- 1: only the boards behind +z, -1: only those behind -z
 }
 export type Dome = {
 	Parts: { BasePart },
@@ -37,6 +38,9 @@ function Dome.new(plan: Plan, parent: Instance): Dome
 		local wide = 2 * radius * math.cos(low) * math.tan(math.pi / around)
 		for i = 1, around do
 			local turn = (i + row * 0.5) / around * math.pi * 2
+			if plan.Half and -math.cos(turn) * plan.Half < -0.02 then
+				continue
+			end
 			local part = Build.part(
 				"Block",
 				Vector3.new(wide * gap, tall * gap, thick),
@@ -67,8 +71,10 @@ function Dome.new(plan: Plan, parent: Instance): Dome
 		Anchored = true,
 		Shadow = false,
 	})
-	cap.Parent = parent
-	table.insert(parts, cap)
+	if not plan.Half then
+		cap.Parent = parent
+		table.insert(parts, cap)
+	end
 
 	return {
 		Parts = parts,

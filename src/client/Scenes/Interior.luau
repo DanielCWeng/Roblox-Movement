@@ -10,6 +10,8 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local Light = require("./Light")
+local PlainWorld = require("./PlainWorld")
+local TwoShells = require("./TwoShells")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 type World = ClientTypes.World
@@ -19,8 +21,10 @@ type Room = {
 	Folder: Folder,
 	Maid: ClientTypes.Maid,
 	Entered: boolean,
-	Shell: { Maid: ClientTypes.Maid, Struck: ((number) -> ())? }?,
+	Shell: { Maid: ClientTypes.Maid, Struck: ((number) -> ())?, Two: TwoShells.Shells? }?,
 	Sides: { (number) -> () }?, -- a clash: both halves want to know where the seam is
+	Two: TwoShells.Shells?, -- a clash: the roof and the seam
+	Characters: { string }?, -- of a clash, seen from outside
 	Closing: boolean,
 }
 
@@ -45,7 +49,7 @@ function Interior.origin(slot: number): CFrame
 end
 
 local function worldOf(character: string?): World?
-	return if character then Characters.part(character, "World") else nil
+	return if character then Characters.part(character, "World") or PlainWorld.of(character) else nil
 end
 
 -- One plug-in's mistake must not leave somebody in the dark: warn and go on.
@@ -104,12 +108,45 @@ function Interior.prepare(slot: number, character: string)
 	if room.Character == character then
 		return
 	end
-	room.Maid:Clean()
-	room.Folder:ClearAllChildren()
-	room.Character, room.Sides = character, nil
+	-- What stood here, a clash for example, stays until the new world is whole: nobody may look into nothing.
+	local oldMaid, oldFolder = room.Maid, room.Folder
+	local isGone = false
+	local function clearOld()
+		if not isGone then
+			isGone = true
+			oldMaid:Clean()
+			oldFolder:Destroy()
+		end
+	end
+	room.Folder, room.Maid = Instance.new("Folder"), Trove.new() :: any
+	room.Folder.Name = oldFolder.Name
+	room.Folder.Parent = home
+	room.Maid:Add(clearOld)
+	room.Character, room.Sides, room.Two = character, nil, nil
 	local world = worldOf(character)
 	if world then
-		task.spawn(try, `{character}.World.Build`, world.Build, room.Folder, Interior.center(slot), room.Maid)
+		if room.Entered then
+			Light.push("Domain", world.Lighting) -- a clash is over, and we are already in there
+		end
+		task.spawn(function()
+			try(`{character}.World.Build`, world.Build, room.Folder, Interior.center(slot), room.Maid)
+			clearOld()
+		end)
+	else
+		clearOld()
+	end
+end
+
+-- A clash is decided. Those inside get the winner's world, those outside see the winner's colours take the whole shell.
+function Interior.won(slot: number, character: string)
+	local room = rooms[slot]
+	if not room or room.Closing then
+		return
+	elseif room.Entered then
+		Interior.prepare(slot, character)
+	elseif room.Shell and room.Shell.Two then
+		local isFirst = room.Characters ~= nil and room.Characters[1] == character
+		room.Shell.Two.Struck(RULES.FloorRadius * (if isFirst then 1 else -1))
 	end
 end
 
@@ -155,6 +192,10 @@ function Interior.opened(message: any)
 	end
 	local room = roomOf(message.Slot)
 	local world = worldOf(character)
+	if room.Shell and room.Shell.Two then
+		room.Shell.Maid:Clean() -- a clash is over
+		room.Shell = nil
+	end
 	if not room.Shell and world then
 		local maid = Trove.new() :: any
 		local folder = Instance.new("Folder")
@@ -201,6 +242,15 @@ function Interior.ended(message: any)
 		return
 	end
 	room.Closing = true
+	if room.Two then
+		room.Two.Fall()
+	end
+	if room.Shell and room.Shell.Two then
+		room.Shell.Two.Fall()
+	end
+	if message.Reason == "Adjourned" and (room.Entered or room.Shell) then
+		Events.Titled:Fire("ADJOURNED", nil)
+	end
 	local world = worldOf(room.Character)
 	if room.Entered and world and world.Break then
 		task.spawn(try, `{room.Character}.World.Break`, world.Break, room.Folder)
@@ -213,7 +263,7 @@ function Interior.ended(message: any)
 end
 
 -- Two worlds in one room, each behind its owner. seam: studs from the middle towards the second owner.
-function Interior.clash(slot: number, characters: { string }, seam: number)
+function Interior.clash(slot: number, characters: { string }, seam: number, endsAt: number)
 	local room = roomOf(slot)
 	if not room.Sides then
 		room.Maid:Clean()
@@ -221,8 +271,10 @@ function Interior.clash(slot: number, characters: { string }, seam: number)
 		room.Character = nil
 		local sides: { (number) -> () } = {}
 		room.Sides = sides
+		room.Two = TwoShells.room(room.Folder, Interior.center(slot), characters, room.Maid)
 		for i, character in characters do
 			local world = worldOf(character)
+			world = if world and world.Side then world else PlainWorld.of(character)
 			if world and world.Side then
 				task.spawn(function()
 					local moved = try(
@@ -241,8 +293,30 @@ function Interior.clash(slot: number, characters: { string }, seam: number)
 			end
 		end
 	end
+	room.Folder:SetAttribute("EndsAt", endsAt)
+	if room.Two then
+		room.Two.Struck(seam)
+	end
 	for _, moved in room.Sides :: { (number) -> () } do
 		try("Side", moved, -seam) -- the second owner stands towards -z
+	end
+end
+
+-- What everybody else sees of a clash: one box in two halves, and the seam where the score is.
+function Interior.clashShell(slot: number, characters: { string }, at: CFrame, seam: number)
+	local room = roomOf(slot)
+	if not room.Shell then
+		local maid = Trove.new() :: any
+		local folder = Instance.new("Folder")
+		folder.Name = `Shell{slot}`
+		folder.Parent = home
+		maid:Add(folder)
+		room.Shell = { Maid = maid, Two = TwoShells.build(folder, at, characters, maid) }
+		room.Characters = characters
+	end
+	local shell = room.Shell
+	if shell and shell.Two then
+		shell.Two.Struck(seam)
 	end
 end
 

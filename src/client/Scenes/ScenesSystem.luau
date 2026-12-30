@@ -40,10 +40,12 @@ local on: { [string]: (any) -> () } = {
 			characters[i] = if body then body.Character.Id else "Gotham"
 		end
 		if own and table.find(message.Fighters, own.Id) then
-			Interior.clash(message.Slot, characters, message.Seam)
+			Interior.clash(message.Slot, characters, message.Seam, message.EndsAt)
 			if not ScenePlayer.isPlaying() then
 				Interior.enterClash(message.Slot)
 			end
+		else
+			Interior.clashShell(message.Slot, characters, message.Shell, message.Seam)
 		end
 	end,
 }

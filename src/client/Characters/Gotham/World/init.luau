@@ -5,6 +5,7 @@ local Bodies = require("../../Bodies")
 local Build = require("../../Model/Build")
 local Chat = require("./Chat")
 local ClientTypes = require("../../ClientTypes")
+local Digits = require("../../Model/Digits")
 local Dome = require("../../Model/Dome")
 local Fx = require("../../Fx/Fx")
 local Ratings = require("@self/Ratings")
@@ -48,13 +49,17 @@ local function feetOf(id: number): Vector3?
 end
 
 local Cues: { [string]: (CFrame, Folder, { [string]: any }) -> () } = {
-	Rating = function(_, _, data)
+	Rating = function(_, folder, data)
 		Ratings.note(data.Fighter, data.Change, data.Why)
 		local body = Bodies.get(data.Fighter)
 		if body then
 			local loud = if body.IsLocal then 1 else 0.45
 			local name = if data.Change < 0 then "RatingFalls" else "RatingClimbs"
 			Sounds.play(name, body.Root, { Character = "Gotham", Volume = loud })
+		end
+		local studio = Studio.of(folder)
+		if studio then
+			Studio.flash(studio, math.ceil(math.abs(data.Change) / 8))
 		end
 	end,
 	Bottom = function(_, folder, data)
@@ -118,7 +123,19 @@ local function shell(folder: Folder, at: CFrame, radius: number, maid: Maid): (n
 		end
 		Sounds.play("LidShuts", at.Position, { Character = "Gotham" })
 	end))
+	-- Over the lamp: how low the lowest of them has fallen.
+	local digits = Digits.new(4, 2.6, Chat.Cream, folder, Color3.fromRGB(52, 38, 84), INK)
+	local link = RunService.RenderStepped:Connect(function()
+		local lowest = Ratings.lowest()
+		local over = at.Position + Vector3.new(0, radius + 5.4, 0)
+		local eye = workspace.CurrentCamera.CFrame.Position
+		local here = if lowest and core.Transparency < 1
+			then CFrame.lookAt(over, Vector3.new(eye.X, over.Y, eye.Z))
+			else nil
+		digits:Show(lowest or 0, here)
+	end)
 	maid:Add(function()
+		link:Disconnect()
 		Fx.squares(CFrame.lookAlong(at.Position + Vector3.new(0, radius * 0.6, 0), Vector3.yAxis), 26, 30, PURPLE)
 	end)
 	return function(share)
@@ -130,23 +147,23 @@ end
 
 local function halve(folder: Folder, origin: CFrame, side: number, maid: Maid): (number) -> ()
 	local studio = Studio.build(folder, origin, maid, side)
-	-- The seam on his side is a row of empty window frames.
+	-- The seam on his side is a row of empty window frames, lying on the floor.
 	local frames: { { Part: BasePart, At: CFrame } } = {}
 	for i = -5, 5 do
-		for _, bar in { { 0, 0.3, 11.4, 0.5 }, { 0, 9.5, 11.4, 0.5 }, { 5.5, 4.9, 0.5, 9.4 } } do
-			local part = Build.part("Block", Vector3.new(bar[3], bar[4], 0.5), CFrame.identity, Chat.Lilac, {
+		for _, bar in { { 0, 0.6, 11, 0.3 }, { 0, 4.6, 11, 0.3 }, { 5.35, 2.6, 0.3, 4.3 }, { -5.35, 2.6, 0.3, 4.3 } } do
+			local part = Build.part("Block", Vector3.new(bar[3], 0.1, bar[4]), CFrame.identity, Chat.Lilac, {
 				Material = Enum.Material.Neon,
 				Anchored = true,
 				Shadow = false,
 			})
 			part.Parent = folder
-			table.insert(frames, { Part = part, At = CFrame.new(i * 11.5 + bar[1], bar[2], 0) })
+			table.insert(frames, { Part = part, At = CFrame.new(i * 11.5 + bar[1], 0.05, side * bar[2]) })
 		end
 	end
 	return function(seam)
 		Studio.cut(studio, side, seam)
 		for _, one in frames do
-			one.Part.CFrame = origin * CFrame.new(0, 0, seam + side * 0.3) * one.At
+			one.Part.CFrame = origin * CFrame.new(0, 0, seam) * one.At
 		end
 	end
 end

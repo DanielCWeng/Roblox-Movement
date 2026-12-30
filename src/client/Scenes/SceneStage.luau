@@ -10,6 +10,7 @@ local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
 local Doubles = require("./Doubles")
 local Light = require("./Light")
+local SharedSets = require("./SharedSets")
 local ShotList = require("@game/ReplicatedStorage/Shared/Core/ShotList")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Sounds = require("../Sound/Sounds")
@@ -107,7 +108,8 @@ local function openSet(running: Running, owner: string, name: string)
 		Light.push("Set", VOID_LIGHT)
 	else
 		local world: ClientTypes.World? = Characters.part(owner, "World")
-		local set = world and world.Sets and world.Sets[name]
+		local sets: { [string]: any }? = if owner == "Shared" then SharedSets else world and world.Sets
+		local set: any = sets and sets[name]
 		assert(set, `{owner} has no set called {name}`)
 		set.Build(folder, PRIVATE, running.Maid)
 		Light.push("Set", set.Lighting)

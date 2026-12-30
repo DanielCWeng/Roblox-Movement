@@ -81,6 +81,34 @@ function Cast:awaken(fighter: any)
 	self:onServer(self.stage:module("server", "Fight.Awakenings").give, fighter)
 end
 
+-- Two domains meet, as they do when two people press at the same time. With `fought`, the first one has already won.
+function Cast:clash(first: any, second: any, fought: boolean)
+	self:onServer(function()
+		local room = self.stage:module("server", "Fight.Interiors").open()
+		self.stage:module("server", "Fight.Domains").Meet(first, second, room)
+	end)
+	if not fought then
+		return
+	end
+	local rules = self.stage:module("server", "Shared.Config").Fight.Clash
+	local clash = self.stage:module("server", "Fight.Clash")
+	self.stage:advance(6) -- the opening, and the hands are free again
+	for _ = 1, rules.HitsToWin do
+		if clash.of(first) then
+			self:onServer(function()
+				self.stage:module("server", "Events").HitLanded:Fire({
+					Attacker = first,
+					Victim = second,
+					Outcome = "Hit",
+					Damage = 0,
+					Hit = {},
+					Move = {},
+				})
+			end)
+		end
+	end
+end
+
 --[[
 	Plays a scene and returns the server time at which it began. `viewer` is who the camera belongs to: "Caster",
 	"Victim" or "Watcher". The server's own way in is tried first; when nothing plays on the player's screen, or when
@@ -116,6 +144,9 @@ function Cast:play(
 		elseif scene.Name == "Awakening" then
 			self:fillMeter(caster)
 			self:onServer(self.stage:module("server", "Fight.Awakenings").press, caster)
+		elseif scene.Owner == "Shared" and string.find(scene.Name, "^Clash") then
+			self:clash(caster, scene.Fighters[2], scene.Name == "ClashEnd")
+			began = self.stage:now()
 		else
 			local scenes = self.stage:module("server", "Fight.Scenes")
 			self:onServer(scenes.play, scene.Owner, scene.Name, scene.Fighters, origin)
@@ -126,6 +157,9 @@ function Cast:play(
 			if screen and screen.isPlaying() then
 				return began
 			end
+		end
+		if scene.Viewer == "Watcher" then
+			return began -- nothing takes a watcher's screen
 		end
 		print("the server did not start this scene; showing the clients' half of it")
 	end

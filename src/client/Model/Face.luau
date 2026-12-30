@@ -30,25 +30,27 @@ local EYE_X, EYE_Y = 0.235, 0.06
 local EBONY = Color3.fromRGB(30, 27, 34)
 local IVORY = Color3.fromRGB(250, 243, 228)
 
+-- Brow: x, y, slant in degrees: more than 0 is angry, less is worried.
 local EXPRESSIONS: { [string]: Expression } = {
 	Calm = { Brow = { 0.25, 0.3, 4 }, Eye = { 0.22, 0.28, 0 }, Mouth = { 0, -0.27, 0.26, 0.045, 0 } },
 	Shout = {
-		Brow = { 0.24, 0.27, -20 },
+		Brow = { 0.24, 0.27, 20 },
 		Eye = { 0.24, 0.27, 0 },
 		Mouth = { 0, -0.3, 0.4, 0.3, 0 },
 		Teeth = { 0.1, 0.34, 0.07 },
 	},
+	Fierce = { Brow = { 0.23, 0.22, 20 }, Eye = { 0.24, 0.17, 0 }, Mouth = { 0, -0.29, 0.3, 0.05, 0 } },
 	Hurt = {
-		Brow = { 0.24, 0.25, 22 },
+		Brow = { 0.24, 0.27, -22 },
 		Eye = { 0.24, 0.07, 0 },
 		Mouth = { 0, -0.28, 0.36, 0.15, 0 },
 		Teeth = { 0, 0.32, 0.1 },
 	},
-	Smug = { Brow = { 0.25, 0.31, -10 }, Eye = { 0.23, 0.17, 0.03 }, Mouth = { 0.07, -0.26, 0.28, 0.055, 14 } },
+	Smug = { Brow = { 0.25, 0.29, 10 }, Eye = { 0.23, 0.17, 0.03 }, Mouth = { 0.07, -0.26, 0.28, 0.055, 14 } },
 	Shut = { Brow = { 0.25, 0.27, 6 }, Eye = { 0.24, 0.045, 0 }, Mouth = { 0, -0.27, 0.18, 0.045, 0 } },
 	-- For big moments: whites all round, brows on the way to the ceiling.
 	Shock = {
-		Brow = { 0.26, 0.42, 10 },
+		Brow = { 0.26, 0.42, -10 },
 		Eye = { 0.29, 0.36, 0 },
 		Mouth = { 0, -0.33, 0.24, 0.32, 0 },
 	},

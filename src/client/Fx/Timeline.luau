@@ -65,6 +65,7 @@ function Timeline.step(dt: number)
 		item.Age = if item.Clock then item.Clock() - item.Began else item.Age + dt
 		if item.Age >= item.Seconds then
 			table.remove(items, i)
+			item.Draw(1) -- however long the frame was, everything ends where it should
 			finish(item)
 		elseif item.Age >= 0 then
 			item.Draw(item.Age / item.Seconds)

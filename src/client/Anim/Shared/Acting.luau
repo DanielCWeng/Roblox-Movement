@@ -178,6 +178,131 @@ local Stare = clip(60, {
 	{ 30, with(with(EASE, POCKETS), { Waist = { 6, 0, 0 }, Root = { 0, 0, 0, 0, -0.05, 0 } }), "Spline" },
 }, { Looped = true, Face = "Smug" })
 
+-- In no hurry at all. One step is 22 frames.
+local function strollStep(ahead, behind)
+	return with(with(EASE, POCKETS), {
+		Root = { 3, 0, 0, 0, -0.08, 0 },
+		Waist = { 5, 0, 0 },
+		[ahead] = { if ahead == "LeftFoot" then -0.45 else 0.45, -0.95, 0.05, -14, 0 },
+		[behind] = { if behind == "LeftFoot" then -0.45 else 0.45, 0.85, 0.12, 26, 0 },
+	})
+end
+local function strollPass(lifted)
+	return with(with(EASE, POCKETS), {
+		Root = { 0, 0, if lifted == "LeftFoot" then 2 else -2, 0, 0, 0 },
+		Waist = { 4, 0, 0 },
+		[lifted] = { if lifted == "LeftFoot" then -0.45 else 0.45, 0.1, 0.35, 8, 0 },
+	})
+end
+local Stroll = clip(44, {
+	{ 0, strollStep("RightFoot", "LeftFoot"), "Spline" },
+	{ 11, strollPass("LeftFoot"), "Spline" },
+	{ 22, strollStep("LeftFoot", "RightFoot"), "Spline" },
+	{ 33, strollPass("RightFoot"), "Spline" },
+}, { Looped = true, Face = "Calm" })
+
+-- As close as it gets. Nobody blinks.
+local NOSE = with(with(EASE, POCKETS), {
+	Root = { -9, 0, 0, 0, -0.06, -0.1 },
+	Waist = { -4, 0, 0 },
+	Look = { 10, 0, 0 },
+})
+local NoseToNose = clip(60, {
+	{ 0, NOSE },
+	{ 50, with(NOSE, { Root = { -13, 0, 0, 0, -0.08, -0.22 }, Look = { 13, 0, 0 } }), "InOut" },
+	{ 60, with(NOSE, { Root = { -13, 0, 0, 0, -0.08, -0.22 }, Look = { 13, 0, 0 } }), "Linear" },
+}, { Face = "Fierce" })
+-- To the left, at whoever is watching, and back.
+local Glance = clip(30, {
+	{ 0, with(NOSE, { Root = { -13, 0, 0, 0, -0.08, -0.22 }, Look = { 13, 0, 0 } }) },
+	{ 5, with(NOSE, { Root = { -13, 0, 0, 0, -0.08, -0.22 }, Look = { 2, 62, 4 }, Waist = { -2, 16, 0 } }), "Out" },
+	{ 22, with(NOSE, { Root = { -13, 0, 0, 0, -0.08, -0.22 }, Look = { 0, 64, 6 }, Waist = { -2, 16, 0 } }), "Linear" },
+	{ 30, with(NOSE, { Root = { -13, 0, 0, 0, -0.08, -0.22 }, Look = { 13, 0, 0 } }), "InOut" },
+}, { Face = "Calm" })
+-- Pushed back on both feet, still laughing.
+local SlidesBack = clip(42, {
+	{ 0, with(LAUGHS, { Root = { 10, 0, 0, 0, -0.3, 0.3 } }) },
+	{
+		6,
+		with(EASE, {
+			Root = { -30, 0, 0, 0, -0.7, 0.3 },
+			Waist = { -24, 0, 0 },
+			Look = { 26, 0, 0 },
+			LeftHand = { -1.5, 3.1, -1.9 },
+			RightHand = { 1.5, 3.3, -1.8 },
+			LeftFoot = { -0.6, -0.75, 0, 0, 10 },
+			RightFoot = { 0.7, 0.35, 0, 0, -14 },
+		}),
+		"Out",
+	},
+	{
+		42,
+		with(EASE, {
+			Root = { -12, 0, 0, 0, -0.35, 0.2 },
+			Waist = { -10, 0, 0 },
+			Look = { 14, 0, 0 },
+			LeftHand = { -0.5, 3, -0.8 },
+			RightHand = { 1.5, 3.2, -1 },
+			LeftFoot = { -0.6, -0.5, 0, 0, 10 },
+			RightFoot = { 0.7, 0.3, 0, 0, -14 },
+		}),
+		"InOut",
+	},
+}, { Face = "Grin" })
+
+-- For whoever has no gesture of their own: an invisible king is lifted high and set down in front of them.
+local Domain = clip(60, {
+	{ 0, EASE },
+	{
+		14,
+		with(EASE, {
+			Root = { -8, 0, 0, 0, 0.05, 0.1 },
+			Waist = { -10, -14, 0 },
+			Look = { 24, 0, 0 },
+			LeftHand = { -1.5, 1.5, 0.4 },
+			RightHand = { 0.5, 5.3, -0.9 },
+		}),
+		"Out",
+	},
+	{
+		24,
+		with(EASE, {
+			Root = { -10, 0, 0, 0, 0.1, 0.1 },
+			Waist = { -12, -16, 0 },
+			Look = { 26, 0, 0 },
+			LeftHand = { -1.6, 1.5, 0.5 },
+			RightHand = { 0.5, 5.5, -0.8 },
+		}),
+		"Linear",
+	},
+	{
+		30,
+		with(EASE, {
+			Root = { 16, 0, 0, 0, -0.5, -0.2 },
+			Waist = { 16, 8, 0 },
+			Look = { -14, 0, 0 },
+			LeftHand = { -1.7, 1.8, 0.9 },
+			RightHand = { 0.35, 1.7, -2.2 },
+			LeftFoot = { -0.6, -0.8, 0, 0, 10 },
+			RightFoot = { 0.6, 0.7, 0, -12, -10 },
+		}),
+		"In",
+	},
+	{
+		60,
+		with(EASE, {
+			Root = { 13, 0, 0, 0, -0.45, -0.2 },
+			Waist = { 13, 8, 0 },
+			Look = { -8, 0, 0 },
+			LeftHand = { -1.7, 1.8, 0.9 },
+			RightHand = { 0.35, 1.75, -2.2 },
+			LeftFoot = { -0.6, -0.8, 0, 0, 10 },
+			RightFoot = { 0.6, 0.7, 0, -12, -10 },
+		}),
+		"Linear",
+	},
+}, { Face = "Fierce" })
+
 local Fists = clip(36, {
 	{ 0, EASE },
 	{ 14, GUARD, "Over" },
@@ -195,4 +320,9 @@ return {
 	ThrowsArms = ThrowsArms,
 	Stare = Stare,
 	Fists = Fists,
+	Domain = Domain,
+	Stroll = Stroll,
+	NoseToNose = NoseToNose,
+	Glance = Glance,
+	SlidesBack = SlidesBack,
 }

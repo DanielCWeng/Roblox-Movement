@@ -35,6 +35,7 @@ viewer model Player                          the character a joining player gets
 viewer model Rook --turn 8                   an entry of scenes/models.luau, from 8 angles round
 viewer model Arena.RookTower --views front,top   anything in Workspace
 viewer model Gotham                          a character id, once Costumes.mannequin exists
+viewer model Gotham --faces                  his head with every expression
 viewer model any --call Pieces.rook --args "2, Color3.new(1, 0, 0), Enum.Material.Neon"
 ```
 

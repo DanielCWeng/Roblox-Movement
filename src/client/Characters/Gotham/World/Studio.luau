@@ -30,7 +30,7 @@ export type Studio = {
 	Calm: boolean,
 	Gone: boolean, -- it falls apart: nobody else may move the windows
 }
-type Board = { Lines: { TextLabel }, Rule: TextLabel, Until: number }
+type Board = { Lines: { TextLabel }, Rule: TextLabel, Until: number, Parts: { Square } }
 
 local INK, PURPLE = Color3.fromRGB(24, 16, 42), Color3.fromRGB(96, 68, 160)
 local FRAME = Color3.fromRGB(44, 32, 74)
@@ -49,6 +49,7 @@ local FIRST, BEHIND = 80, 7 -- radius of the lowest ring of windows; how much fa
 local AROUND, WIDE, TALL, STEP = 28, 16.4, 9.6, 11
 local WALL_GAP = math.rad(25) -- room for the wall of messages behind the owner
 local CELL = 10 -- side of a floor square
+local LEANS_FROM = 24 -- studs of the floor lost in a clash before his wall begins to tip
 local MANY = 26 -- parts per frame while building
 
 local Studio = {}
@@ -100,15 +101,18 @@ local function window(studio: Studio, folder: Instance, ring: number, turn: numb
 end
 
 -- The wall of messages, with the lamp over it.
-local function board(studio: Studio, folder: Instance)
-	local at = studio.Center * CFrame.new(0, 19, FIRST - 2)
+local function board(studio: Studio, folder: Instance, side: number)
+	local own = Instance.new("Folder")
+	own.Name = "Wall"
+	own.Parent = folder
+	local at = studio.Center * CFrame.Angles(0, if side < 0 then math.pi else 0, 0) * CFrame.new(0, 19, FIRST - 2)
 	local function add(size: Vector3, offset: CFrame, color: Color3, neon: boolean?): BasePart
 		local part = Build.part("Block", size, at * offset, color, {
 			Material = if neon then Enum.Material.Neon else Enum.Material.SmoothPlastic,
 			Anchored = true,
 			Shadow = false,
 		})
-		part.Parent = folder
+		part.Parent = own
 		return part
 	end
 	add(Vector3.new(54, 34, 1), CFrame.new(0, 0, 0.8), FRAME)
@@ -148,9 +152,12 @@ local function board(studio: Studio, folder: Instance)
 	local rule = label(UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.8), CREAM)
 	rule.TextWrapped = true
 	rule.Visible = false
-	studio.Board = { Lines = lines, Rule = rule, Until = 0 }
-
-	Studio.lamp(folder, at * CFrame.new(0, 21.5, -0.5), 1.6)
+	Studio.lamp(own, at * CFrame.new(0, 21.5, -0.5), 1.6)
+	local parts: { Square } = {}
+	for _, part in own:GetChildren() :: { any } do
+		table.insert(parts, { Part = part, At = studio.Center:ToObjectSpace(part.CFrame) })
+	end
+	studio.Board = { Lines = lines, Rule = rule, Until = 0, Parts = parts }
 end
 
 -- The red ON AIR lamp. Returns a function that switches it.
@@ -245,15 +252,14 @@ function Studio.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, si
 			rest(1)
 		end
 	end
-	local rings = if side then 3 elseif Quality.limits().Detail < 0.6 then 3 else 5
-	if side ~= -1 then
-		board(studio, folder)
-	end
+	local rings = if Quality.limits().Detail < 0.6 then 2 elseif side then 3 else 5
+	board(studio, folder, side or 1)
+	local wallAt = if side == -1 then math.pi else 0
 	for ring = 0, rings - 1 do
 		for i = 0, AROUND - 1 do
 			local turn = (i + (ring % 2) * 0.5) / AROUND * math.pi * 2
-			local offset = (turn + math.pi) % (math.pi * 2) - math.pi -- 0 is behind the owner
-			local isBehind = side ~= -1 and ring < 4 and math.abs(offset) < WALL_GAP
+			local offset = (turn - wallAt + math.pi) % (math.pi * 2) - math.pi -- 0 is behind the owner
+			local isBehind = ring < 4 and math.abs(offset) < WALL_GAP
 			local isMine = not side or math.cos(turn) * side > 0.05
 			if isMine and not isBehind then
 				window(studio, folder, ring, turn, random)
@@ -392,7 +398,24 @@ function Studio.fall(studio: Studio, seconds: number)
 	end
 end
 
--- Half of a clash: only what lies on its own side of the seam.
+-- Some of them jump up: their windows turn white for a blink.
+function Studio.flash(studio: Studio, count: number)
+	if studio.Gone or #studio.Windows == 0 then
+		return
+	end
+	local random = Random.new()
+	for _ = 1, count do
+		local one = studio.Windows[random:NextInteger(1, #studio.Windows)]
+		if one.Lit then
+			one.Screen.Color = Color3.new(1, 1, 1)
+			task.delay(random:NextNumber(0.08, 0.2), function()
+				one.Screen.Color = if one.Lit then one.Color else DARK
+			end)
+		end
+	end
+end
+
+-- Half of a clash: only what lies on its own side of the seam. Whoever has lost half of the way sees his wall lean over.
 function Studio.cut(studio: Studio, side: number, seam: number)
 	for _, square in studio.Squares do
 		square.Part.Transparency = if (square.At.Position.Z - seam) * side > -CELL / 2 then 0 else 1
@@ -401,6 +424,19 @@ function Studio.cut(studio: Studio, side: number, seam: number)
 		local shown = if (one.Base.Position.Z - seam) * side > 0 then 0 else 1
 		for _, part in one.Parts do
 			part.Transparency = shown
+		end
+	end
+	local wall = studio.Board
+	if wall then
+		local lost = math.max(0, seam * side)
+		local tip = math.clamp((lost - LEANS_FROM) / 30, 0, 1)
+		local foot = CFrame.new(0, 0, side * (FIRST - 2))
+		for _, one in wall.Parts do
+			one.Part.CFrame = studio.Center
+				* foot
+				* CFrame.Angles(-side * tip * 0.5, 0, tip * 0.12)
+				* foot:Inverse()
+				* one.At
 		end
 	end
 end

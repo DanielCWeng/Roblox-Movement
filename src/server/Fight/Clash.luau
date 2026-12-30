@@ -53,6 +53,7 @@ local function tell(state: State)
 		Fighters = { state.A.Id, state.B.Id },
 		Seam = state.Seam,
 		EndsAt = state.EndsAt,
+		Shell = state.Shell,
 	})
 end
 

@@ -114,8 +114,8 @@ return {
 				Seconds = 1.1,
 				From = { Pos = { 0, 11, -13 }, Look = { 0, 2, 0 }, Fov = 44 },
 				Stand = {
-					{ At = { -2.2, 0, 0 }, Yaw = -90, To = { -3.8, 0, 0 } },
-					{ At = { 2.2, 0, 0 }, Yaw = 90, To = { 3.8, 0, 0 } },
+					{ At = { -5.4, 0, 0 }, Yaw = -90 },
+					{ At = { 5.4, 0, 0 }, Yaw = 90 },
 				},
 				Ease = "Hold",
 				Out = "Cut",
@@ -132,8 +132,8 @@ return {
 			{
 				Name = "Draw",
 				Seconds = 0.7,
-				From = { Pos = { 0, 9, -20 }, Look = { 0, 3, 0 }, Fov = 50 },
-				To = { Pos = { 0, 10, -22 }, Look = { 0, 3, 0 }, Fov = 54 },
+				From = { Pos = { 0, 5, -17 }, Look = { 0, 4.4, 0 }, Fov = 50 },
+				To = { Pos = { 0, 5.4, -20 }, Look = { 0, 4.6, 0 }, Fov = 54 },
 				Stand = {
 					{ At = { -3, 0, 0 }, Yaw = -90, To = { -9, 2, 0 } },
 					{ At = { 3, 0, 0 }, Yaw = 90, To = { 9, 2, 0 } },

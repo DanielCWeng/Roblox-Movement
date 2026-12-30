@@ -111,6 +111,25 @@ local Library: { [string]: Sound } = {
 		PitchSpread = 0,
 		Layers = { { Ids = { 9113804573 }, Volume = 0.5, Pitch = 0.6 }, { Ids = whoosh, Volume = 0.4, Pitch = 0.5 } },
 	},
+	BoardClack = { Group = "Scene", PitchSpread = 0.05, Layers = { { Ids = wood, Volume = 0.8, Pitch = 0.9 } } },
+	BoardGroan = {
+		Group = "Scene",
+		PitchSpread = 0,
+		Layers = { { Ids = { 9119661508 }, Pitch = 0.5 }, { Ids = wood, Pitch = 0.3 }, { Ids = crack, Volume = 0.4 } },
+	},
+	Footstep = { Group = "Scene", Layers = { { Ids = wood, Volume = 0.4, Pitch = 0.7 } } },
+	Laughter = { Group = "Scene", Range = 120, Layers = { { Ids = { 9112766176 }, Volume = 0.7, Pitch = 1.15 } } },
+	SoftThump = { Group = "Scene", Range = 160, Layers = { { Ids = { 9120871244 }, Pitch = 1.1 } } },
+	TaDa = {
+		Group = "Scene",
+		Range = 160,
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9113804436 }, Volume = 0.5, Pitch = 1 },
+			{ Ids = { 9113804436 }, Volume = 0.6, Pitch = 1.33, Delay = 0.12 },
+			{ Ids = { 9113804436 }, Volume = 0.5, Pitch = 1.68, Delay = 0.12 },
+		},
+	},
 	SceneNote = { Group = "Scene", PitchSpread = 0, Layers = { { Ids = { 9113804436 }, Volume = 0.5, Pitch = 0.5 } } },
 
 	Debris = { Group = "World", Layers = { { Ids = { 9114221862 }, Volume = 0.6 } } },

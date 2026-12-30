@@ -305,8 +305,10 @@ function ScenePlayer.play(message: any)
 		scene.List = ShotList.of(sceneOf(scene.Owner, scene.Name) :: Types.Scene, scene.Short)
 		gather(scene)
 	end
-	if scene.Slot and scene.Owner ~= "Shared" then
-		local caster = scene.Cast[1]
+	local caster = scene.Cast[1]
+	if scene.Slot and scene.Name == "ClashEnd" and caster then
+		Interior.won(scene.Slot, caster.Character.Id)
+	elseif scene.Slot and scene.Owner ~= "Shared" then
 		local eye = workspace.CurrentCamera.CFrame.Position
 		if caster and (scene.Close or (scene.Place.Position - eye).Magnitude < Config.Fight.Domain.CastRadius * 2) then
 			Interior.prepare(scene.Slot, caster.Character.Id)

@@ -12,6 +12,9 @@
 	    When selfCanBlock is false, block and parry rolls become "take the hit".
 	  - Ragdoll escape: one roll per knockdown (the difficulty's EscapeChance); if it wins, a
 	    reaction later it side-dashes out, but only when the knockdown is escapable and its Clock allows it.
+	  - Skills, by the roles in the character's Sparring data: an opener on the way in, a finisher instead of the last
+	    punch, a punish into somebody's recovery. Each is one roll of SkillChance, and only what would reach is pressed.
+	  - The meter: a moment after it is full it awakens, and opens its domain when somebody is near enough.
 	  - Spacing: circles at SpacingStuds, walks in, swings the 4-hit string, then backs off.
 	  - Fair offence: never presses an attack while it can't act (stun, hitstop, ragdoll), never attacks a downed
 	    player (ragdoll, get-up, wake-up i-frames), and pauses after each combo so the player gets a turn.
@@ -29,7 +32,11 @@ export type Difficulty = {
 	ParryChance: number,
 	Aggression: number,
 	EscapeChance: number?,
+	SkillChance: number?,
 }
+
+-- A skill that is ready now. Reach in studs.
+export type Skill = { Button: string, Role: "Opener" | "Punish" | "Finisher", Reach: number }
 
 export type Defence = "Block" | "Dash" | "Parry" | "None"
 export type Pending = { choice: Defence, at: number, expires: number }
@@ -52,6 +59,10 @@ export type View = {
 	selfRagdolled: boolean?, -- knocked down
 	selfCanEscape: boolean?, -- a ragdoll escape would be accepted right now (escapable knockdown + Clock time)
 	selfCanBlock: boolean?, -- false when it had better not (nil = true)
+	skills: { Skill }?,
+	selfMayChain: boolean?, -- the punch that is still running may already be left for a skill
+	targetOpenSeconds: number?, -- the player's attack is over and they can't act again for this long
+	awakenWithin: number?, -- G would do something now, and is worth it when the player is this near
 }
 
 -- What the brain asks the Roblox side to do.
@@ -59,6 +70,8 @@ export type View = {
 --   { Type = "Walk", Mode = "Strafe", Side = +-1, Range = n }   circle the player at n studs
 --   { Type = "Walk", Mode = "Hold" }               stand still
 --   { Type = "M1" }
+--   { Type = "Skill", Button = "Skill1" to "Skill4" or "Special" }
+--   { Type = "Awaken" }
 --   { Type = "Block", Down = boolean }
 --   { Type = "Dash", Kind = "Side" | "Front", Side = +-1, Escape = true? }   (Escape: a ragdoll escape)
 export type Command = { [string]: any }
@@ -89,6 +102,12 @@ export type Brain = {
 	lastSwingSerial: number,
 	wasDown: boolean,
 	escapeAt: number?,
+	opener: boolean, -- rolled for this approach
+	finisher: boolean, -- rolled for this string
+	skillReactAt: number?, -- when it has noticed that the player is in reach of its opener
+	punishedSerial: number, -- the attack it last thought about punishing
+	punishAt: number?,
+	awakenAt: number?,
 }
 
 local function lerp(a: number, b: number, t: number): number
@@ -122,6 +141,12 @@ function SparringBrain.new(cfg: any, difficulty: string?, rng: (() -> number)?):
 		lastSwingSerial = 0,
 		wasDown = false,
 		escapeAt = nil,
+		opener = false,
+		finisher = false,
+		skillReactAt = nil,
+		punishedSerial = 0,
+		punishAt = nil,
+		awakenAt = nil,
 	}
 end
 
@@ -193,6 +218,21 @@ local function setPhase(b: Brain, phase: Phase, now: number)
 	b.phaseSince = now
 end
 
+-- Of the ready skills with this role that reach so far, any one.
+local function skillFor(b: Brain, view: View, role: string): Skill?
+	local fitting = {}
+	for _, skill in view.skills or {} :: { Skill } do
+		if skill.Role == role and view.distance <= skill.Reach then
+			table.insert(fitting, skill)
+		end
+	end
+	return fitting[1 + math.floor(b.rng() * #fitting * 0.9999)]
+end
+
+local function rollSkill(b: Brain): boolean
+	return b.rng() < (b.diff.SkillChance or 0)
+end
+
 local function toNeutral(b: Brain, now: number, wait: number?)
 	setPhase(b, "Neutral", now)
 	b.engageAt = now + (wait or neutralWait(b))
@@ -213,6 +253,8 @@ function SparringBrain.activate(b: Brain, now: number)
 	b.lastTargetAttackAt = -math.huge
 	b.wasDown = false
 	b.escapeAt = nil
+	b.punishAt = nil
+	b.awakenAt = nil
 	b.strafeSwitchAt = now
 	-- It notices it's been switched on like anything else: after a reaction delay, then a short look at you.
 	toNeutral(b, now, delay(b) + neutralWait(b) * 0.5)
@@ -367,12 +409,52 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		end
 	end
 
+	-- G, once it has had a moment to enjoy the thought.
+	if view.awakenWithin then
+		b.awakenAt = b.awakenAt or now + delay(b) + lerp(cfg.AwakenSeconds[1], cfg.AwakenSeconds[2], b.rng())
+		if
+			now >= (b.awakenAt :: number)
+			and view.distance <= view.awakenWithin
+			and view.selfCanAct
+			and not view.selfBusy
+			and not guarding
+		then
+			table.insert(out, { Type = "Awaken" })
+			b.awakenAt = now + cfg.AwakenSeconds[2] -- if it didn't work, not again at once
+			return out
+		end
+	else
+		b.awakenAt = nil
+	end
+
+	-- Somebody has missed and stands there.
+	local open = view.targetOpenSeconds or 0
+	if open <= 0 then
+		b.punishAt = nil
+	elseif b.punishedSerial ~= view.targetAttackSerial then
+		b.punishedSerial = view.targetAttackSerial
+		b.punishAt = if rollSkill(b) then now + delay(b) else nil
+	end
+	if b.punishAt and now >= b.punishAt and view.selfCanAct and not view.selfBusy and not guarding and targetOpen then
+		b.punishAt = nil
+		local skill = skillFor(b, view, "Punish")
+		if skill then
+			table.insert(out, { Type = "Skill", Button = skill.Button })
+			setPhase(b, "Attack", now)
+			b.swingsAtStart, b.finisher = view.selfSwingSerial, false
+			return out
+		elseif b.phase == "Neutral" then
+			b.engageAt = now
+		end
+	end
+
 	-- Offence.
 	if b.phase == "Neutral" then
 		keepSpacing()
 		if now >= b.engageAt and targetOpen and not guarding then
 			setPhase(b, "Approach", now)
 			b.approachDashRolled = false
+			b.opener, b.skillReactAt = rollSkill(b), nil
 		end
 	elseif b.phase == "Approach" then
 		table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.AttackRangeStuds * 0.8 })
@@ -386,8 +468,23 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 					table.insert(out, { Type = "Dash", Kind = "Front", Side = 0 })
 				end
 			end
-			if b.inRangeSince and now >= b.rangeReactAt then
+			local opener = if b.opener
+					and view.selfCanAct
+					and not view.selfBusy
+				then skillFor(b, view, "Opener")
+				else nil
+			if opener then
+				b.skillReactAt = b.skillReactAt or now + delay(b)
+			end
+			if opener and now >= (b.skillReactAt :: number) then
+				b.opener = false
+				table.insert(out, { Type = "Skill", Button = opener.Button })
 				setPhase(b, "Attack", now)
+				b.finisher = rollSkill(b)
+				b.swingsAtStart = view.selfSwingSerial
+			elseif b.inRangeSince and now >= b.rangeReactAt then
+				setPhase(b, "Attack", now)
+				b.finisher = rollSkill(b)
 				b.swingsAtStart = view.selfSwingSerial
 			end
 		end
@@ -398,8 +495,17 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		else
 			table.insert(out, { Type = "Walk", Mode = "Hold" })
 		end
+		local finisher = if b.finisher
+				and swings >= cfg.ComboHits - 1
+				and (not view.selfBusy or view.selfMayChain)
+			then skillFor(b, view, "Finisher")
+			else nil
 		if view.selfStunned then
 			toNeutral(b, now) -- got hit out of it: back off and reset
+		elseif finisher and targetOpen and not guarding then
+			b.finisher = false
+			b.swingsAtStart -= cfg.ComboHits -- nothing comes after it
+			table.insert(out, { Type = "Skill", Button = finisher.Button })
 		elseif not view.selfBusy and swings >= cfg.ComboHits then
 			setPhase(b, "Pause", now)
 			b.pauseUntil = now + cfg.PostComboPauseSeconds

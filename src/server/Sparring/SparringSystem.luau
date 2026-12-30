@@ -1,10 +1,17 @@
 --!strict
 --[[
-	SparringSystem: the dummies and the sparring partner. Owner: CORE_KIT. Decisions: Core/SparringBrain; numbers:
-	Config.Practice; places: Config.Place.Training. Everything a dummy does goes through Body/InputIntake, like a player.
+	SparringSystem: puts the dummies and the partner in their places and lets them act. Owner: CORE_KIT. Decisions:
+	Core/SparringBrain; numbers: Config.Practice; places: Config.Place.Training and BoardDummy.
 ]]
 
+local RunService = game:GetService("RunService")
+
+local Sparring = require("./Sparring")
+
 return {
-	Needs = { "PlaceSystem", "FightSystem" },
-	start = function() end,
+	Needs = { "PlaceSystem", "FightSystem", "MeleeSystem" },
+	start = function()
+		Sparring.open()
+		RunService.Heartbeat:Connect(Sparring.step)
+	end,
 }

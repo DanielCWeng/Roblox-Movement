@@ -459,6 +459,66 @@ return function(T)
 			end
 			T.truthy(rates.Easy < rates.Normal and rates.Normal < rates.Hard)
 		end)
+		T.it("opens, punishes and finishes with skills that reach, and only those", function()
+			local skills = {
+				{ Button = "Skill1", Role = "Opener", Reach = 14 },
+				{ Button = "Skill2", Role = "Punish", Reach = 9 },
+				{ Button = "Skill3", Role = "Finisher", Reach = 6 },
+			}
+			local used = {}
+			for seed = 1, 60 do
+				local b = SparringBrain.new(S, "Hard", lcg(seed))
+				SparringBrain.activate(b, 0)
+				local distance, swings, attack = 20, 0, 0
+				for i = 0, 60 * 20 do
+					local isOpen = i % 300 > 250
+					if i % 300 == 251 then
+						attack += 1
+					end
+					local cmds = SparringBrain.update(
+						b,
+						view(i * DT, {
+							distance = distance,
+							skills = skills,
+							selfSwingSerial = swings,
+							targetAttackSerial = attack,
+							targetOpenSeconds = if isOpen then 0.4 else 0,
+						})
+					)
+					for _, c in cmds do
+						if c.Type == "Skill" then
+							used[c.Button] = (used[c.Button] or 0) + 1
+							local skill = skills[tonumber(string.sub(c.Button, -1)) :: number]
+							T.truthy(distance <= skill.Reach, `{c.Button} from {distance} studs`)
+						elseif c.Type == "M1" and i % 20 == 0 then
+							swings += 1
+						elseif c.Type == "Walk" and c.Mode == "Range" then
+							distance += math.sign(c.Range - distance) * 16 * DT
+						end
+					end
+				end
+			end
+			for _, skill in skills do
+				T.truthy(
+					(used[skill.Button] or 0) >= 10,
+					`{skill.Role} was used {used[skill.Button]} times in 20 minutes`
+				)
+			end
+		end)
+		T.it("awakens a moment after the meter is full, once", function()
+			local b = SparringBrain.new(S, "Normal", lcg(4))
+			SparringBrain.activate(b, 0)
+			local pressed = {}
+			for i = 0, 60 * 3 do
+				for _, c in SparringBrain.update(b, view(i * DT, { awakenWithin = if i * DT < 1 then nil else 60 })) do
+					if c.Type == "Awaken" then
+						table.insert(pressed, i * DT)
+					end
+				end
+			end
+			T.truthy(pressed[1] and pressed[1] > 1 + S.MinReactionSeconds, "at once, or never")
+			T.truthy(#pressed <= 2, `{#pressed} presses`)
+		end)
 		T.it("in Zugzwang it never tries to block or parry", function()
 			for seed = 1, 40 do
 				local b = SparringBrain.new(S, "Hard", lcg(seed))

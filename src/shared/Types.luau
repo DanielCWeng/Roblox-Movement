@@ -106,7 +106,7 @@ export type SceneTiming = {
 
 export type Character = {
 	Id: string,
-	Order: number, -- place in the character select
+	Order: number?, -- place in the character select; nil: nobody can choose it
 	Name: Text,
 	Role: string,
 	Tagline: string,

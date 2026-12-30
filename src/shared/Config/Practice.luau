@@ -11,12 +11,19 @@ Practice.Dummy = {
 	AutoHealAfterSeconds = 5, -- full again when nobody has hit it for this long
 	RespawnSeconds = 2,
 	-- What a training dummy can be told to do. The interface lists them in this order.
+	-- "Sparring" is not a mode of a dummy: a partner stands there instead.
 	Modes = { "Stand", "Block", "Block after first hit", "Hit back", "Dash", "Throw", "Jump" },
 	Block = { RepressIntervalSeconds = 2.5, ReleaseSeconds = 0.25 },
 	HitBack = { IntervalSeconds = 1.6 },
-	Throw = { IntervalSeconds = 2, Damage = 8, Speed = 70, Range = 90, Radius = 1.5, Stun = 30 },
-	Dash = { IntervalSeconds = 1.4 },
+	Throw = { IntervalSeconds = 2, Range = 60 }, -- the pawn itself: shared/Characters/Dummy
+	Dash = { IntervalSeconds = 1.4, Room = 9 },
+	Jump = { IntervalSeconds = 1.1 },
+	HitBackRange = 7,
+	GuardAfterHitSeconds = 1.6, -- "Block after first hit" lets go when nothing has come for this long
 }
+
+Practice.PartnerName = "Clockwork Bishop"
+Practice.KingName = "The Lone King"
 
 Practice.Sparring = {
 	DefaultDifficulty = "Normal",
@@ -74,6 +81,9 @@ Practice.Sparring = {
 	FrontDashChance = 0.35,
 	ComboHits = 4,
 	PostComboPauseSeconds = 0.6, -- your turn
+	AwakenSeconds = { 0.8, 2.5 }, -- how long it waits with a full meter
+	AimLagSeconds = 0.12, -- its aim follows you this much late
+	SightStuds = 45, -- a partner without an opponent of its own takes on whoever comes this near
 
 	PromptHoldSeconds = 1.0,
 	PromptRangeStuds = 12,

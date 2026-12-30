@@ -19,10 +19,12 @@ function Characters.add(character: Character)
 		return
 	end
 	byId[character.Id] = character
-	table.insert(ordered, character)
-	table.sort(ordered, function(a, b)
-		return a.Order < b.Order
-	end)
+	if character.Order then
+		table.insert(ordered, character)
+		table.sort(ordered, function(a, b)
+			return (a.Order :: number) < (b.Order :: number)
+		end)
+	end
 end
 
 function Characters.get(id: string): Character

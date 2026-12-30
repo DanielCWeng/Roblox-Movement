@@ -177,6 +177,8 @@ return {
 		Range = 400,
 		Layers = both(slide(0.4, 1.8, 12, 1.4, 0.4), { { Ids = low, Pitch = 0.6 } }),
 	},
+	ShipKnight = fight(slide(1.9, 0.9, 6, 0.6, 0.22), 160),
+	ShipClonk = fight({ { Ids = wood, Pitch = 0.5 }, { Ids = drum, Pitch = 1.2, Volume = 0.6 } }, 200),
 	ShellCrackles = {
 		Group = "World",
 		Range = 220,

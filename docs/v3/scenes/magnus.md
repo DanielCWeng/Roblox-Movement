@@ -4,7 +4,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 
 ## Domain: The Endgame
 
-**8 s full, 2.85 s short.** Colours: lacquer black #0A0B0E, old ivory #E2DAC8, one dull gold #BEA054. No red..
+**8 s full, 2.85 s short.** Colours: lacquer black #0A0B0E, old ivory #E2DAC8, one dull gold #BEA054. No red.
 
 - **Beat we borrow:** Malevolent Shrine: no hurry, two hands, a quiet voice, a monument rising behind him; then everything in range is cut away, and the cut pieces hang in the air a moment before they fall.
 - **Our version:** Nothing is slashed. The world is traded off, item by item, until only a bare board is left. The monument is a hill of every piece he ever captured. He sits down in front of it.
@@ -24,6 +24,25 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 | 8 | 6.55 to 7.2 | Take your time | Chin on fist, he studies the board, not the victim. | Tower out of focus behind. | A clock ticks, very slowly. | "Take your time." |
 | 9 | 7.2 to 8 | Hand back | Everyone settles into fighting idle on their marks, 16 studs apart. | World stays as revealed. | Domain music drops on its first bar. |  |
 
+**In the arena**
+
+- Inside: a marble board to the horizon, the hill of taken pieces behind him. Outside: the bare board lies flat over the ground with the hill on it, and a king and a pawn stand for the two inside.
+- In a clash his half ends in the same hill. It stands beside the seam, where the camera of that scene looks.
+- The rule, 20 s: one skill is traded when it opens and one more every four seconds. 1.5 s before, it hangs over its
+  owner's head on a gold thread, as the piece it is; then the thread is pulled and the piece flies to the hill. The floor shrinks
+  from 60 to 35 studs. A finisher, a skill or a parry that lands on him wins the last one back: it falls down to them out of the dark. Without any skill left, hits cost 1.2 times as much.
+
+**Decided while building**
+
+- The trades (shot 4) play in a small park of our own: map pieces can't be taken away for one viewer and put back for certain.
+  Each thing turns into the chess piece it resembles and is lifted off; then the colours go, then the sky.
+- One victim is filmed, however many there are: everybody sees themselves, bystanders see the first.
+- "Traded" is staged 20 studs further out, so that the arena's own marks aren't in the close-up.
+- "One square": the square is gold, so that nobody takes it for any of the others.
+- The short version ends on the arena.
+- Hand back, in all three scenes: home is behind one's own back, looking where one looked before (in the arena: at the other one). A
+  camera that was in front of him cuts there; one that is already on that side flies.
+
 ## Awakening: Sits Up Straight
 
 **3.5 s full, 1.7 s short.** Colours: black, bone white and one thin gold crown.
@@ -40,6 +59,10 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 | 3 | 1.4 to 2.3 | Up | He sits up straight, once, all the way. Eyes open fully for the first time. | A thin gold crown lights up line by line over his head. | One low string note that keeps going down. |  |
 | 4 | 2.3 to 3.1 | Fine | Standing, hands in pockets, chair gone. | Every chess piece near him bows outwards and tips over at the same moment. Colour snaps back. | Nine wooden thumps as one. | "Fine. I'll play." |
 | 5 | 3.1 to 3.5 | Hand back | Same lazy idle, but upright. | Live map. | Fight sound returns over 0.2 s. |  |
+
+**Decided while building**
+
+- The crown is lit only while it is being drawn. In the fight it is plain metal: nothing about him shines.
 
 ## Finisher: Resign
 
@@ -59,3 +82,10 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 | 4 | 1.85 to 2.6 | The king tips |  | Time returns; everything falls out of picture except the victim's king, which stands, wobbles, and falls. Victim hits the floor behind. | Rain of wood. One last tok. Rolling. |  |
 | 5 | 2.6 to 3.2 | Sorry | A small, stiff nod. Already turning. | Colour back. | Somebody coughs. | "Sorry about the table." |
 | 6 | 3.2 to 3.6 | Hand back | Idle. | Live map. | Fight sound returns over 0.2 s. |  |
+
+**Decided while building**
+
+- The slam is one short flash of contrast, a thud and the lines in the wood. A larger effect covered the fist.
+- "They hang" has a black room in the full version. In the short one it plays on the live map with the colours down, so
+  that the camera can go home from there without a jump.
+- Their king is still on the floor and the broken table in front of him when he says sorry.

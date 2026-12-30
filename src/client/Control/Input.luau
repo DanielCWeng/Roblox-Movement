@@ -8,6 +8,7 @@ local ContextActionService = game:GetService("ContextActionService")
 local UserInputService = game:GetService("UserInputService")
 
 local Aim = require("./Aim")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local LockOn = require("./LockOn")
 local Movement = require("./Movement")
@@ -58,18 +59,38 @@ local LOCK_KEYS: { [string]: { Enum.KeyCode } } = {
 	["Left Ctrl"] = { K.LeftControl },
 	Both = { K.LeftShift, K.LeftControl },
 }
+local SCENE = "Scene" -- the one hold that ends by itself, so that a player can press ahead of its end
+local KEPT_SECONDS = Config.Feel.Buffer.Frames / Config.Feel.FPS
 local ABOVE_CAMERA = 3000 -- priority of the pad's lock button
 
 local Input = {}
 
 local device = "Mouse"
 local holds: { [string]: boolean } = {} -- why fighting is off
-local down: { [string]: boolean } = {} -- fight buttons that are held
+local pressed: { [string]: boolean } = {} -- fight buttons that a finger is on
+local down: { [string]: boolean } = {} -- those of them that Predict knows of
+local early = { Button = "", At = -math.huge } -- the last one pressed during a scene
 local handlers: { [string]: { (boolean) -> () } } = {}
 
 local isFight: { [string]: boolean } = {}
 for _, button in Net.Buttons do
 	isFight[button] = true
+end
+
+local function onlyScene(): boolean
+	for reason in holds do
+		if reason ~= SCENE then
+			return false
+		end
+	end
+	return true
+end
+
+local function tell(button: string, isDown: boolean)
+	if isDown or down[button] then
+		down[button] = (if isDown then true else nil) :: any
+		Predict.press(button, isDown)
+	end
 end
 
 function Input.press(button: string, isDown: boolean)
@@ -82,19 +103,43 @@ function Input.press(button: string, isDown: boolean)
 			task.spawn(handler, isDown)
 		end
 	elseif isDown then
+		pressed[button] = true
 		if next(holds) == nil then
-			down[button] = true
-			Predict.press(button, true)
+			tell(button, true)
+		elseif button == "Jump" then
+			return -- in a scene it skips
+		elseif onlyScene() then
+			early = { Button = button, At = os.clock() }
+		elseif device == "Mouse" and button ~= "M1" then
+			Events.Refused:Fire(button, "Menu") -- clicks and the pad's buttons work the menu itself
 		end
-	elseif down[button] then
-		down[button] = nil
-		Predict.press(button, false)
+	else
+		pressed[button] = nil
+		tell(button, false)
 	end
 end
 
 local function letGo()
 	for button in table.clone(down) do
-		Input.press(button, false)
+		tell(button, false)
+	end
+end
+
+-- The hands are free again: what was pressed a moment too early counts now, and a shield that is still held goes up.
+local function pickUp()
+	if next(holds) ~= nil then
+		return -- one scene has only made way for the next
+	end
+	local button = early.Button
+	if os.clock() - early.At <= KEPT_SECONDS then
+		tell(button, true)
+		if not pressed[button] then
+			tell(button, false)
+		end
+	end
+	early.At = -math.huge
+	if pressed.Block and not down.Block then
+		tell("Block", true)
 	end
 end
 
@@ -123,13 +168,16 @@ end
 
 -- Menus turn fighting off while they are open. Every reason has to be taken back.
 function Input.hold(reason: string, on: boolean)
+	local before = next(holds) ~= nil
 	holds[reason] = (if on then true else nil) :: any
 	local held = next(holds) ~= nil
-	if held then
-		letGo()
-	end
 	Movement.Halted = held
 	ShiftLock.freeMouse(held)
+	if held then
+		letGo()
+	elseif before then
+		task.defer(pickUp)
+	end
 end
 
 -- The interface listens to "Emotes", "Players", "Menu" and "Interact" here.
@@ -199,7 +247,10 @@ function Input.listen()
 			Input.press(button, false)
 		end
 	end)
-	UserInputService.WindowFocusReleased:Connect(letGo)
+	UserInputService.WindowFocusReleased:Connect(function()
+		table.clear(pressed)
+		letGo()
+	end)
 	ContextActionService:BindActionAtPriority("LockOn", function(_, state, input)
 		if state == Enum.UserInputState.Begin then
 			setDevice(input.UserInputType) -- bound actions hear of a button before InputBegan does

@@ -46,7 +46,13 @@ local Settings: { Setting } = {
 	},
 	{ Id = "ButtonPlaces", Page = "Controls", Name = "Move the buttons", Default = {}, Only = "Touch" },
 	-- Picture
-	{ Id = "Scenes", Page = "Picture", Name = "Cutscenes", Default = "Full", Choices = { "Full", "Short", "Off" } },
+	{
+		Id = "Scenes",
+		Page = "Picture",
+		Name = "Full cutscenes",
+		Default = "First time",
+		Choices = { "First time", "Always", "Short", "Off" },
+	},
 	{ Id = "Shake", Page = "Picture", Name = "Camera shake", Default = 1, Range = { 0, 1, 0.1 } },
 	{ Id = "Flashes", Page = "Picture", Name = "Bright flashes", Default = true },
 	{ Id = "FieldOfView", Page = "Picture", Name = "Field of view", Default = 70, Range = { 60, 100, 1 } },

@@ -92,21 +92,6 @@ local TakesSeat = clip(96, {
 	{ 96, with(CHIN, { Waist = { -18, -6, 5 } }), "Linear" },
 }, { Face = "Calm" })
 
-local Thinks = clip(150, {
-	{ 0, CHIN, "Spline" },
-	{ 40, with(CHIN, { Look = { -18, 14, 6 } }), "Spline" },
-	{ 80, with(CHIN, { Waist = { -18, -6, 5 }, Look = { -17, -8, 7 } }), "Spline" },
-	{ 118, with(CHIN, { Look = { -15, -2, 6 } }), "Spline" },
-}, { Looped = true, Face = "Calm" })
-
--- From the board up to the lens, which is on his left. "Take your time."
-local LooksUp = clip(60, {
-	{ 0, CHIN },
-	{ 12, CHIN, "Linear" },
-	{ 19, with(CHIN, { Look = { -1, 24, 5 } }), "Out" },
-	{ 60, with(CHIN, { Look = { 0, 26, 6 }, Waist = { -14, -6, 5 } }), "Linear" },
-}, { Faces = { { 0, "Shut" }, { 15, "Calm" }, { 30, "Smug" } } })
-
 -- A big man poured into a chair: cheek on the fist, legs anywhere, one hand hanging.
 local HANGS = with(
 	with(
@@ -146,23 +131,6 @@ local SitsUp = clip(54, {
 ------------------------------------------------------------------------------------------------
 -- The table (3.6 studs ahead, its top 2.45 up)
 ------------------------------------------------------------------------------------------------
-
-local OVER_TABLE = {
-	Root = { -14, -10, 0, 0, -0.18, 0.05 },
-	Waist = { -20, -6, 0 },
-	Look = { -26, 0, 0 },
-	LeftHand = { -0.9, 2.75, -1.75, -1, -0.2, 0.2 },
-	RightHand = { 0.35, 3.05, -2.55, 1, -0.4, 0 },
-	RightWrist = { -20, 0, 0 },
-	LeftFoot = { -0.75, -0.5, 0, 0, 10 },
-	RightFoot = { 0.7, 0.45, 0, -10, -14 },
-}
--- The last move. The hand stays on the piece a moment longer than it has to.
-local LastMove = clip(40, {
-	{ 0, with(OVER_TABLE, { RightHand = { 0.35, 3.5, -2.4, 1, -0.4, 0 } }) },
-	{ 8, OVER_TABLE, "In" },
-	{ 40, with(OVER_TABLE, { Look = { -8, 0, 0 } }), "InOut" },
-}, { Face = "Calm" })
 
 local FIST_UP = {
 	Root = { 12, 22, 4, 0.05, -0.08, 0.3 },
@@ -226,15 +194,6 @@ local Regrets = clip(72, {
 		"Linear",
 	},
 }, { Faces = { { 0, "Fierce" }, { 20, "Shock" }, { 50, "Calm" } } })
-
--- A small, stiff nod, and he is already leaving.
-local Sorry = clip(42, {
-	{ 0, WAITS },
-	{ 9, with(WAITS, { Look = { -24, 0, 0 }, Waist = { -14, 0, 0 } }), "InOut" },
-	{ 15, with(WAITS, { Look = { -24, 0, 0 }, Waist = { -14, 0, 0 } }), "Linear" },
-	{ 24, with(WAITS, { Look = { 0, 6, 2 } }), "InOut" },
-	{ 42, stands({ Root = { 3, 38, -2, 0.05, -0.08, 0.05 }, Waist = { -6, 22, -2 }, Look = { -4, 52, 2 } }), "InOut" },
-}, { Faces = { { 0, "Calm" }, { 6, "Shut" }, { 18, "Calm" } } })
 
 ------------------------------------------------------------------------------------------------
 -- After the fight, and before it
@@ -301,14 +260,10 @@ return {
 	Waits = Waits,
 	Fine = Fine,
 	TakesSeat = TakesSeat,
-	Thinks = Thinks,
-	LooksUp = LooksUp,
 	Hangs = Hangs,
 	SitsUp = SitsUp,
-	LastMove = LastMove,
 	Slams = Slams,
 	Regrets = Regrets,
-	Sorry = Sorry,
 	Win = Win,
 	Portrait = Portrait,
 }

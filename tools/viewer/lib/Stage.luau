@@ -102,7 +102,8 @@ end
 	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
 	joints, signals (see World.new), dataStores (another stage's world.dataStores: the same saved data, seen by a
 	second server), privateOwner (user id: this is their private server), title (true: newcomers start at the title screen, as
-	in the game; otherwise they are past it, because it covers the picture and takes the first press)
+	in the game; otherwise they are past it, because it covers the picture and takes the first press), idle (names of systems
+	that load but never start, for tests that need only a part of the game and many hours of it)
 ]]
 function Stage.new(options: { [string]: any }?): any
 	local o = options or {}
@@ -126,6 +127,15 @@ function Stage.new(options: { [string]: any }?): any
 		table.insert(set, "Game.Join.TitleSeconds=0")
 	end
 	local unused = tune(world, set)
+	if o.idle then
+		local tuned = world.onModule
+		world.onModule = function(name, loaded)
+			tuned(name, loaded)
+			if table.find(o.idle, name) then
+				loaded.init, loaded.start = nil, nil
+			end
+		end
+	end
 	world:start()
 	local self = setmetatable({
 		world = world,

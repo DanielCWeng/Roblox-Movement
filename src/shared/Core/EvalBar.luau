@@ -109,6 +109,11 @@ function EvalBar.domainOpened(e: Eval)
 	e.domainsOpened += 1
 end
 
+-- It closed before anybody fought in it: this awakening may open another.
+function EvalBar.domainReturned(e: Eval)
+	e.domainsOpened = math.max(0, e.domainsOpened - 1)
+end
+
 -- The domain's wind-up was hit: it didn't open; try again after a short wait.
 function EvalBar.domainCancelled(e: Eval, now: number, cfg: AwakeningConfig)
 	e.domainRetryAt = now + cfg.DomainRetrySeconds

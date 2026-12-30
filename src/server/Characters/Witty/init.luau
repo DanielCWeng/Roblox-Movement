@@ -34,10 +34,7 @@ local Kit: FightTypes.Kit = {
 		ThrowMe = KingOrders.throwMe,
 		Castling = KingOrders.castling,
 	},
-	CanStart = function(fighter, moveId)
-		local why = KingOrders.refusal(fighter, moveId)
-		return why == nil, why
-	end,
+	Closed = KingOrders.refusal,
 	Starting = LoyalKnight.starting,
 	Step = function(fighter)
 		Blasts.step(fighter)

@@ -17,6 +17,7 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Push = require("../Body/Push")
 local Rules = require("./Rules")
 local SceneRules = require("@game/ReplicatedStorage/Shared/Core/SceneRules")
+local SlowMotion = require("../Body/SlowMotion")
 local Tell = require("./Tell")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
@@ -34,6 +35,7 @@ export type Scene = {
 	-- After a wind-up: these are taken along, and from now on everybody in it is locked and safe.
 	Join: (Scene, victims: { Fighter }) -> (),
 	Stop: (Scene, reason: string) -> (),
+	Returned: (() -> ())?, -- set by whoever plays it: everybody has just been let go, a moment before the last picture
 	Ended: ((reason: string) -> ())?, -- set by whoever plays it: "Done", "CasterLeft", "NobodyLeft" or what Stop was given
 }
 
@@ -43,6 +45,7 @@ export type Options = {
 	Short: boolean?, -- decided by somebody else
 	ShortLocks: { Fighter }?, -- in the short version only these are locked and shown it
 	Show: boolean?, -- pictures only: somebody else already holds them, and goes on doing so
+	Holds: Fighter?, -- their move only waits for the end of the scene; everybody else's is over
 	Audience: { Player }?, -- see it like a victim, without being in it
 }
 
@@ -53,7 +56,11 @@ type State = {
 	StartedAt: number,
 	Domain: number?,
 	Locked: { Fighter },
+	Holds: Fighter?,
+	Back: boolean, -- everybody has been let go
 	Waiting: { Waiting },
+	Tired: { [Player]: boolean }, -- have asked to skip it
+	Winding: boolean, -- the others aren't in it yet
 	Over: boolean,
 }
 
@@ -65,7 +72,7 @@ local Scenes = {}
 local running: { [Scene]: State } = {}
 local lastId = 0
 
-local seen: { [Player]: { [string]: boolean } } = {}
+local seen: { [Player]: { [string]: boolean } } = {} -- in full
 local lastFull: { [any]: { [string]: number } } = setmetatable({}, { __mode = "k" }) :: any
 
 local function timingOf(owner: string, name: string): Types.SceneTiming
@@ -91,49 +98,41 @@ local function fullOnes(caster: Fighter): { [string]: number }
 end
 
 local function decideShort(owner: string, name: string, cast: { Fighter }): boolean
-	local caster = cast[1]
+	local caster, victim = cast[1], cast[2]
 	local key = `{owner}.{name}`
-	local mine = fullOnes(caster)
-	local now = os.clock()
-	local settings, new = {}, false
-	for i, fighter in cast do
+	local viewers: { SceneRules.Viewer } = {}
+	for _, fighter in cast do
 		local player = fighter.Player
-		if player and Rules.SceneSetting then
-			table.insert(settings, Rules.SceneSetting(player))
-		end
-		if i > 1 and not (player and seen[player] and seen[player][key]) then
-			new = true
+		if player then
+			table.insert(viewers, {
+				Setting = if Rules.SceneSetting then Rules.SceneSetting(player) else "First time",
+				IsNew = not (seen[player] and seen[player][key]),
+			})
 		end
 	end
-	local isFinisher = name == "Finisher"
-	local victim = cast[2]
 	return not SceneRules.isFull({
-		Settings = settings,
-		Victims = #cast - 1,
-		NewToSomebody = new,
-		SinceFull = now - (mine[key] or -math.huge),
-		IsFinisher = isFinisher,
-		SinceFullFinisher = now - (mine.AnyFinisher or -math.huge),
-		InDuel = string.sub(caster.Arena, 1, 4) == "Duel",
-		DecidesDuel = victim ~= nil and Rules.DecidesDuel ~= nil and Rules.DecidesDuel(victim),
+		Viewers = viewers,
+		SinceFull = os.clock() - (fullOnes(caster)[key] or -math.huge),
+		DecidesDuel = name == "Finisher"
+			and string.sub(caster.Arena, 1, 4) == "Duel"
+			and victim ~= nil
+			and Rules.DecidesDuel ~= nil
+			and Rules.DecidesDuel(victim),
 	}, RULES)
 end
 
 -- Once it is certain that they all see it. A gesture that is broken off must not cost somebody the full version.
 local function remember(owner: string, name: string, cast: { Fighter }, short: boolean)
-	local caster = cast[1]
-	if not short then
-		local mine = fullOnes(caster)
-		mine[`{owner}.{name}`] = os.clock()
-		if name == "Finisher" then
-			mine.AnyFinisher = os.clock()
-		end
+	if short then
+		return
 	end
+	local key = `{owner}.{name}`
+	fullOnes(cast[1])[key] = os.clock()
 	for _, fighter in cast do
 		if fighter.Player then
 			local own: { [string]: boolean } = seen[fighter.Player] or {}
 			seen[fighter.Player] = own
-			own[`{owner}.{name}`] = true
+			own[key] = true
 		end
 	end
 end
@@ -143,7 +142,9 @@ end
 ------------------------------------------------------------------------------------------------
 
 local function lock(state: State, fighter: Fighter)
-	if fighter.Cast then
+	if fighter == state.Holds then
+		SlowMotion.hold(fighter)
+	elseif fighter.Cast then
 		fighter.Cast:Stop("Scene")
 	end
 	Push.stop(fighter)
@@ -157,6 +158,7 @@ local function unlock(state: State)
 	for _, fighter in state.Locked do
 		if Fighters.get(fighter.Id) == fighter then
 			FighterState.unlock(fighter.State)
+			SlowMotion.release(fighter)
 			MoveBudget.forgive(fighter, 1)
 			Fighters.setSafe(fighter, false)
 			if not fighter.State.dead then
@@ -273,6 +275,7 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 			end
 		end,
 		Join = function(self, victims)
+			state.Winding = false
 			table.move(victims, 1, #victims, #self.Cast + 1, self.Cast)
 			self.Short = decideShort(owner, name, self.Cast)
 			self.EndsAt = state.StartedAt + lengthOf(state)
@@ -293,7 +296,11 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 		StartedAt = Tell.now(),
 		Domain = how.Domain,
 		Locked = {},
+		Holds = how.Holds,
+		Back = false,
 		Waiting = {},
+		Tired = {},
+		Winding = how.WindUp == true,
 		Over = false,
 	}
 	scene.EndsAt = state.StartedAt + lengthOf(state)
@@ -312,32 +319,34 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 	return scene
 end
 
--- Only when nobody else has to watch it: everything up to the hand-back happens now.
-local function skip(player: Player)
-	for scene, state in running do
-		local involved, others = false, false
-		for _, fighter in scene.Cast do
-			if fighter.Player == player then
-				involved = true
-			elseif fighter.Player then
-				others = true
-			end
-		end
-		local windUp = state.Timing.WindUp or 0
-		local passed = Tell.now() - state.StartedAt
-		if involved and not others and passed >= windUp then
-			local marks = if scene.Short then state.Timing.ShortMarks else state.Timing.Marks
-			local to = marks.Return or (lengthOf(state) - Config.Feel.Camera.SceneBlendSeconds)
-			if passed < to then
-				state.StartedAt -= to - passed
-				for _, waiting in state.Waiting do
-					waiting.At -= to - passed
-				end
-				scene.EndsAt = state.StartedAt + lengthOf(state)
-				tellPlay(state, scene.Cast)
+local function allTired(state: State): boolean
+	local some = false
+	for _, fighter in state.Scene.Cast do
+		local player = fighter.Player
+		if player then
+			some = true
+			if not state.Tired[player] then
+				return false
 			end
 		end
 	end
+	return some
+end
+
+-- Everybody who has to watch it wants to go on: everything up to the hand-back happens now.
+local function skip(state: State, now: number)
+	local scene = state.Scene
+	local passed = now - state.StartedAt
+	local to = SceneRules.returnAt(state.Timing, scene.Short, RULES.HandBack)
+	if passed >= to then
+		return
+	end
+	state.StartedAt -= to - passed
+	for _, waiting in state.Waiting do
+		waiting.At -= to - passed
+	end
+	scene.EndsAt = state.StartedAt + lengthOf(state)
+	tellPlay(state, scene.Cast)
 end
 
 local function step(state: State, now: number)
@@ -358,6 +367,9 @@ local function step(state: State, now: number)
 			end
 		end
 	end
+	if not state.Winding and allTired(state) then
+		skip(state, now)
+	end
 	for i = #state.Waiting, 1, -1 do
 		local waiting = state.Waiting[i]
 		if waiting and now >= waiting.At then
@@ -368,9 +380,12 @@ local function step(state: State, now: number)
 	if state.Over then
 		return
 	end
-	local marks = if scene.Short then state.Timing.ShortMarks else state.Timing.Marks
-	if marks.Return and #state.Locked > 0 and now >= state.StartedAt + marks.Return then
+	if not state.Back and now >= state.StartedAt + SceneRules.returnAt(state.Timing, scene.Short, RULES.HandBack) then
+		state.Back = true
 		unlock(state)
+		if scene.Returned then
+			scene.Returned()
+		end
 	end
 	if now >= scene.EndsAt then
 		finish(state, "Done")
@@ -389,7 +404,13 @@ end
 function Scenes.watchPlayers()
 	Net.listen("Ask", function(player, message)
 		if message.Name == "SkipScene" then
-			skip(player)
+			for scene, state in running do
+				for _, fighter in scene.Cast do
+					if fighter.Player == player then
+						state.Tired[player] = true
+					end
+				end
+			end
 		end
 	end)
 	game:GetService("Players").PlayerRemoving:Connect(function(player)

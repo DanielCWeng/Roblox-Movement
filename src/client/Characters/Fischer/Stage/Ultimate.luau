@@ -1,7 +1,7 @@
 --!strict
 --[[
 	The Empty Chair, shot by shot. docs/v3/scenes/fischer.md
-	The chair turns on one clock through the shots it is in, so that a cut away from it doesn't stop it.
+	Slow and quiet, and one blow. The room beside the victim's face stays empty for so long that everybody looks at it.
 ]]
 
 local Air = require("../../../Scenes/Air")
@@ -26,12 +26,6 @@ local CHAIR_LIGHT = { Height = 13, Radius = 4.4 }
 local DARK_RADIUS = 30 -- studs in which the lamps of the map go off
 local DARK = "Ultimate"
 local CHEST = Vector3.new(0, 3.4, 0)
-
-local function ticks(stage: Stage, name: string, every: number)
-	for i = 0, math.floor(stage.Seconds / every) do
-		stage:Sound(name, i * every)
-	end
-end
 
 -- For everybody around, and for himself when he plays without scenes: the chair stands where he stood, and he is gone.
 local function seenFromOutside(stage: Stage)
@@ -58,37 +52,30 @@ local function seenFromOutside(stage: Stage)
 	end)
 end
 
-local function heLeaves(stage: Stage)
-	Props.dress(stage, 1, false)
-	stage:Rim(1, Look.White, { Side = 1 })
-	stage:Pose(1, "LooksAtWatch", { From = 0.1, Speed = 1.2 })
-	stage:Pose(1, "Walk", { At = stage.Seconds * 0.55, Fade = 0.08 })
-	for i = 0, 1 do
-		stage:Sound("SceneStep", stage.Seconds * 0.6 + i * 0.2)
-	end
-end
-
 local ROW = 5
 local NIGHT = Color3.fromRGB(10, 12, 18)
-local FIRST_OFF, NEXT_OFF = 0.08, 0.11 -- seconds
+local FIRST_OFF, LAST_OFF = 0.36, 1.06 -- seconds
 
--- A row of lamps over the two of them; the dark walks along it towards the victim.
-local function lights(stage: Stage)
+-- A look at the watch. The lamps over him go out one after the other, from far away to right above him; with the last he is gone.
+local function theLightsGoOut(stage: Stage)
+	Props.dress(stage, 1, false)
+	stage:Rim(1, Look.White, { Side = 1 })
+	stage:Pose(1, "LooksAtWatch", { From = 0.05, Speed = 0.7 })
 	Lamps.off(DARK, function()
 		return stage.Origin.Position
 	end, DARK_RADIUS)
 	stage.SceneMaid:Add(function()
 		Lamps.on(DARK)
 	end)
-	stage:Pose(2, "LookUp")
-	stage:Pose(1, "Walk")
+	local function offAt(i: number): number
+		return FIRST_OFF + (LAST_OFF - FIRST_OFF) * (i - 1) / (ROW - 1)
+	end
+	stage:Sound("SceneTick", 0.1)
 	for i = 1, ROW do
-		local at = FIRST_OFF + (i - 1) * NEXT_OFF
-		stage:Sound("SceneLamp", at)
-		stage:Shake(at, Vector3.new(0, 0.06 + 0.02 * i, 0), 0.1, if i % 2 == 0 then 0.6 else -0.6)
+		stage:Sound("SceneLamp", offAt(i))
+		stage:Shake(offAt(i), Vector3.new(0, 0.05 + 0.03 * i, 0), 0.12, if i % 2 == 0 then 0.6 else -0.6)
 	end
 	if not stage.Close then
-		seenFromOutside(stage)
 		return
 	end
 	stage.Maid:Add(function()
@@ -97,28 +84,28 @@ local function lights(stage: Stage)
 	local lamps = {}
 	for i = 1, ROW do
 		local lamp = Furniture.hangingLamp(stage.Folder, 12, 2.6)
-		lamp:PivotTo(stage.Origin * CFrame.new(0, 22.6, 3 - i * 4))
+		lamp:PivotTo(stage.Origin * CFrame.new(0, 21.4, (ROW - i) * 6 + 1))
 		stage.Maid:Add(lamp)
 		lamps[i] = lamp
 	end
 	local off = 0
 	stage:Each(function(t)
-		while off < ROW and t >= FIRST_OFF + off * NEXT_OFF do
+		while off < ROW and t >= offAt(off + 1) do
 			off += 1
 			Furniture.switch(lamps[off], "Bulb", false)
 			local gone = off / ROW
-			Fx.tint(DARK, { TintColor = Color3.new(1, 1, 1):Lerp(NIGHT, gone ^ 0.7), Saturation = -0.6 * gone }, 0.03)
+			Fx.tint(DARK, { TintColor = Color3.new(1, 1, 1):Lerp(NIGHT, gone ^ 1.4), Saturation = -0.6 * gone }, 0.03)
+		end
+		if t >= LAST_OFF then
+			stage:Place(1, CFrame.new(0, -60, 0))
 		end
 	end)
 end
 
--- Seconds of the chair's own clock at which each shot begins.
-local CHAIR_AT = { Chair = 0, Stops = 1.35 }
-local STANDS_STILL = 1.55
+local STANDS_STILL = 1.3 -- seconds until the chair has stopped, and it faces whoever looks at it
 
 local function chairAngle(now: number): number
-	local left = math.max(0, 1 - now / STANDS_STILL)
-	return math.rad(430) * left ^ 1.5
+	return math.rad(400) * math.max(0, 1 - now / STANDS_STILL) ^ 1.6
 end
 
 local function chairInLight(stage: Stage): Chair.Chair
@@ -140,16 +127,17 @@ local function theChair(stage: Stage)
 	if not stage.Close then
 		return
 	end
-	ticks(stage, "SceneTick", 0.45)
+	for i = 0, 3 do
+		stage:Sound("SceneTick", 0.1 + i * 0.4)
+	end
 	stage:Sound("SceneCreak", 0.1)
-	stage:Sound("SceneCreak", 0.6)
+	stage:Sound("SceneCreak", 0.75)
 	local chair = chairInLight(stage)
 	stage:Each(function(t)
-		chair.Place(stage.Origin * CHAIR, chairAngle(CHAIR_AT.Chair + t))
+		chair.Place(stage.Origin * CHAIR, chairAngle(t))
 	end)
 end
 
--- One face in the dark. The room beside it is left empty on purpose.
 local function faceInTheDark(stage: Stage)
 	stage:World("Black")
 	Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 3, NoShaft = true })(stage.Origin * VICTIM, 0.9)
@@ -163,44 +151,33 @@ local function faceInTheDark(stage: Stage)
 	)
 end
 
-local function where(stage: Stage)
+-- One face in the dark, and the room beside it is empty. They look left. They look right. It isn't empty any more.
+local function behindYou(stage: Stage)
 	seenFromOutside(stage)
-	stage:Pose(2, "LookAround", { Speed = 1.35 })
-	if stage.Close then
-		ticks(stage, "SceneTickNear", 0.35)
-		faceInTheDark(stage)
-	end
-end
-
-local function itStops(stage: Stage)
-	seenFromOutside(stage)
+	local there = if stage.Short then 0.24 else 1.34 -- seconds
+	Props.dress(stage, 1, false)
+	stage:Pose(1, "Looms", { Speed = 0.8, At = there - 0.1 })
+	stage:Pose(2, "LookAround", { Speed = if stage.Short then 1.6 else 0.78 })
+	stage:Face(2, "Shock", there + 0.12)
+	stage:Rim(1, Look.White, { Side = -1, Width = 0.05, At = there })
+	stage:Swell(if stage.Short then 0 else 0.15, there - 0.04)
+	stage:Sound("SceneFlag", there)
 	if not stage.Close then
 		return
 	end
-	stage:Sound("SceneTickNear", 0.02)
-	stage:Sound("SceneTickNear", 0.3)
-	local chair = chairInLight(stage)
+	faceInTheDark(stage)
 	stage:Each(function(t)
-		chair.Place(stage.Origin * CHAIR, chairAngle(CHAIR_AT.Stops + t))
+		if t < there then
+			stage:Place(1, CFrame.new(0, -60, 0))
+		end
 	end)
-end
-
-local function behindYou(stage: Stage)
-	seenFromOutside(stage)
-	Props.dress(stage, 1, false)
-	stage:Pose(1, "Looms", { Speed = 2 })
-	stage:Pose(2, "LookAround", { From = 0.95, Speed = 0.1 })
-	stage:Sound("SceneFlag")
-	stage:Impact(stage.Seconds - 0.09, { Impacts.eyes(1, 0.09) })
-	if stage.Close then
-		faceInTheDark(stage)
-	end
 end
 
 local function theHit(stage: Stage)
 	stage:Impact(0, Impacts.line({ Of = 2, Part = "UpperTorso" }))
+	stage:Slow(0, 0.3, 0.2) -- both of them stand on either side of a line, and nothing has happened yet
 	stage:Shake(0, Vector3.new(0.6, 0, 0), 0.25, 4)
-	stage:Sound("SceneOneCrack")
+	stage:Blow("SceneOneCrack", 0)
 	stage:Pose(2, "Struck", { Fade = 0 })
 	if not stage.Close then
 		-- He was never where they looked: one line through them, and nobody at either end of it.
@@ -218,14 +195,14 @@ local function theHit(stage: Stage)
 		fischer.Model:SetAttribute("Style", "Bishop")
 	end
 	stage:World("Black")
-	stage:Pose(1, "BestByTest", { From = 15 / 60, Speed = 0.25, Fade = 0 })
+	stage:Pose(1, "BestByTest", { From = 15 / 60, Speed = 0.2, Fade = 0 })
 	Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 5, NoShaft = true })(stage.Origin * VICTIM, 1)
 	Spot.fill(stage, Vector3.new(9, 7, -13), 0.8)
 	local line = Cut.line()
 	stage.Maid:Add(line.Release)
 	local from, to = stage.Origin * (Vector3.new(0, 0, -30) + CHEST), stage.Origin * (Vector3.new(0, 0, 6) + CHEST)
 	stage:Each(function(t)
-		line.Draw(from, to, 1.1 * (1 - Look.smooth(t / 0.3)))
+		line.Draw(from, to, 1.1 * (1 - Look.smooth(t / 0.4)))
 	end)
 	stage:Rim(1, Look.White, { Side = -1 })
 	stage:Rim(2, Look.White, { Side = -1 })
@@ -237,11 +214,11 @@ local function theHit(stage: Stage)
 	)
 end
 
-local FALLS, LANDS = 0.12, 0.5
+local FALLS, LANDS = 0.28, 0.72
 
 local function seated(stage: Stage)
 	seenFromOutside(stage)
-	stage:Pose(1, "Seated", { From = 0.05, Speed = 1.2 })
+	stage:Pose(1, "Seated", { From = 0.05, Speed = 0.9 })
 	stage:Sound("SceneCreak", 0.02)
 	stage:Sound("SceneFalls", LANDS - 0.06)
 	if not stage.Close then
@@ -291,11 +268,8 @@ local function handBack(stage: Stage)
 end
 
 return {
-	["He leaves"] = heLeaves,
-	Lights = lights,
+	["The lights go out"] = theLightsGoOut,
 	["The chair"] = theChair,
-	["Where?"] = where,
-	["It stops"] = itStops,
 	["Behind you"] = behindYou,
 	["The hit"] = theHit,
 	Seated = seated,

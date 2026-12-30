@@ -1,14 +1,12 @@
 --!strict
 -- The Endgame, shot by shot. docs/v3/scenes/magnus.md
 
-local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
 local Impacts = require("./Impacts")
 local Marble = require("../Marble")
 local Park = require("../World/Park")
-local Pictures = require("../../../Scenes/Pictures")
 local Pieces = require("../../../Model/Pieces")
 local Pool = require("../../../Fx/Pool")
 local Props = require("./Props")
@@ -20,15 +18,6 @@ type Stage = ClientTypes.Stage
 local SKILLS = { "Knight", "Bishop", "Rook", "Queen" } -- by button, as they hang over a head later
 local WOOD, WOOD_DARK = Color3.fromRGB(150, 108, 72), Color3.fromRGB(96, 66, 44)
 
-local function bored(stage: Stage)
-	stage:Pose(1, "Bored")
-	stage:Rim(1, Marble.Ivory, { Side = 1 })
-	stage:Focus(7, 4, 0.5)
-	stage:Grade({ Saturation = -0.35, Contrast = 0.12 })
-	Air.motes(stage, Vector3.new(0, 4, 0), Vector3.new(14, 8, 12), { Wind = Vector3.new(3, 0.2, 0.5) })
-	stage:Sound("SceneWind")
-end
-
 ------------------------------------------------------------------------------------------------
 -- The king
 ------------------------------------------------------------------------------------------------
@@ -36,11 +25,12 @@ end
 local KING_TALL, HAND = 1.95, 1.5
 local GRIP = Vector3.new(-0.3, -0.8, -1.02) -- between thumb and fingers of a hand that pinches, at scale 1
 local PALM = Vector3.new(-0.12, 3.62, 0)
-local SETS_DOWN = 0.2 -- seconds
+local SETS_DOWN, TURNS = 0.5, 0.36 -- seconds: down to the palm, then a quarter turn
 
 local function theKing(stage: Stage)
 	stage:World("Grey")
 	stage:Pose(1, "Domain", { From = 0.7 })
+	stage:Sound("SceneWind")
 	stage:Sound("SceneSet", SETS_DOWN - 0.02)
 	stage:Shake(SETS_DOWN, Vector3.new(0, 0.05, 0), 0.14, 0.4)
 	stage:Focus(6.6, 1.6, 0.8)
@@ -56,9 +46,9 @@ local function theKing(stage: Stage)
 	stage:Each(function(t)
 		local down = Props.smooth(t / SETS_DOWN)
 		-- Set down first, then turned a quarter until it stands the way he likes it.
-		local turn = Props.smooth((t - SETS_DOWN - 0.06) / 0.22)
+		local turn = Props.smooth((t - SETS_DOWN - 0.1) / TURNS)
 		local sinks = -0.05 * down
-		local foot = stage.Origin * CFrame.new(PALM + Vector3.new(0.25 * (1 - down), 0.9 * (1 - down) + sinks, 0))
+		local foot = stage.Origin * CFrame.new(PALM + Vector3.new(0.25 * (1 - down), 1.3 * (1 - down) + sinks, 0))
 		local twist = CFrame.Angles(0, math.rad(-24 + 52 * turn), 0)
 		king:PivotTo(foot * twist)
 		local grip = foot * CFrame.new(0, KING_TALL * 0.74, 0) * twist * fromAbove
@@ -73,7 +63,7 @@ local function theKing(stage: Stage)
 end
 
 ------------------------------------------------------------------------------------------------
--- Nothing happens, and the trades
+-- The trades
 ------------------------------------------------------------------------------------------------
 
 -- Leaves that hang in the air because the wind has stopped.
@@ -93,31 +83,22 @@ local function leaves(stage: Stage)
 	Props.put(stage, Build.model("Leaves", parts)):PivotTo(stage.Origin)
 end
 
-local function nothingHappens(stage: Stage)
-	stage:World("Park")
-	stage:Pose(1, "Waits")
-	Props.pose(stage, "Fists")
-	if stage.Close then
-		leaves(stage)
-	end
-end
-
--- { share of the shot, what goes with it }: 1, 1, 2, 2, the colour, everything.
-local TRADES = { { 0.07, 1 }, { 0.21, 2 }, { 0.35, 3, 4 }, { 0.5, 5, 6 } }
-local PALE, BARE = 0.62, 0.84
+-- { share of the shot, what goes with it }: 1, 1, 2, 2, the colour, everything. First nothing happens at all.
+local TRADES = { { 0.2, 1 }, { 0.34, 2 }, { 0.46, 3, 4 }, { 0.57, 5, 6 } }
+local PALE, BARE = 0.64, 0.8
 local AS_PIECES = { "Bishop", "Pawn", "Knight", "Knight", "Rook", "Rook" }
 local PIECE_TALL = { 7, 4, 12, 13, 22, 25 }
-local STANDS, LEAVES = 0.075, 0.1 -- seconds: it is a piece for a moment, then it is lifted off the board
+local STANDS, LEAVES = 0.13, 0.16 -- seconds: it is a piece for a moment, then it is lifted off the board
 
 local function theTrades(stage: Stage)
 	stage:World("Park")
-	local pictures = Impacts.bare()
-	stage:Impact(BARE * (stage.Seconds - Pictures.length(pictures)), pictures)
-	stage:Pose(1, "Waits", { From = 0.5 })
+	stage:Pose(1, "Waits")
+	Props.pose(stage, "Fists")
 	Props.pose(stage, "LookAround", { At = stage.Seconds * 0.3 })
 	for _, trade in TRADES do
 		stage:Sound("SceneClick", trade[1] * stage.Seconds)
 	end
+	stage:Swell(TRADES[1][1] * stage.Seconds, BARE * stage.Seconds)
 	stage:Sound("SceneTakes", BARE * stage.Seconds)
 	if not stage.Close then
 		return
@@ -174,17 +155,17 @@ end
 -- The board
 ------------------------------------------------------------------------------------------------
 
-local RISES = 0.14 -- share of the shot: he sits down first
+local RISES, RISEN = 0.14, 0.66 -- shares of the shot: he sits down first, and at the end it stands there
 
 local function theTower(stage: Stage)
-	stage:Pose(1, "TakesSeat", { Speed = if stage.Short then 1.9 else 1.1 })
+	stage:Pose(1, "TakesSeat", { Speed = if stage.Short then 1.9 else 1 })
 	Props.pose(stage, "LookUp")
 	stage:Sound("SceneTower")
 	stage:Rim(1, Marble.Ivory, { Side = -1 })
 	-- It comes up through the floor, and the floor tells you.
 	for i = 0, 7 do
 		stage:Shake(
-			stage.Seconds * (0.14 + 0.08 * i),
+			stage.Seconds * (RISES + (RISEN - RISES) * i / 8),
 			Vector3.new(if i % 2 == 0 then 0.05 else -0.05, 0.1, 0),
 			0.16,
 			0.5
@@ -204,9 +185,9 @@ local function theTower(stage: Stage)
 	local top = Tower.top(tower)
 	local thrown = 0
 	stage:Each(function(t)
-		Tower.rise(tower, 0.1 + 0.9 * math.clamp((t - RISES * stage.Seconds) / (stage.Seconds * 0.64), 0, 1))
+		Tower.rise(tower, 0.1 + 0.9 * math.clamp((t / stage.Seconds - RISES) / (RISEN - RISES), 0, 1))
 		-- What it pushes out of its way.
-		if t > thrown * 0.22 and t < stage.Seconds * 0.7 then
+		if t > thrown * 0.22 and t < stage.Seconds * RISEN then
 			thrown += 1
 			for side = -1, 1, 2 do
 				local foot = stage.Origin * Vector3.new(side * (16 + 7 * thrown), 1, 74)
@@ -217,48 +198,14 @@ local function theTower(stage: Stage)
 	end)
 end
 
--- Straight down on somebody who has become a pawn. The shadow lies over their own, which is why it is so black.
-local PAWN_SHADOW = {
-	{ 0, 0.3, 3.4, 0.9 },
-	{ 0, 1, 2.8, 0.9 },
-	{ 0, 1.7, 2, 1 },
-	{ 0, 3.2, 1.3, 2.4 },
-	{ 0, 4.5, 1.9, 0.7 },
-	{ 0, 5, 2.9, 0.6 },
-	{ 0, 6.7, 3.4 },
-}
-local LIGHT_FROM = 6 -- degrees off the line from them to him
-local CELL, ITS_MIDDLE = 10, 18 -- of the square they stand on, seen from him
-
-local function oneSquare(stage: Stage)
-	stage:Pose(1, "Thinks")
-	Props.pose(stage, "LookAround", { Speed = 1.2 })
-	if not stage.Close then
-		return
-	end
-	local index = Props.filmed(stage)
-	local feet = CFrame.new(0, 0, -ITS_MIDDLE)
-	stage:Each(function()
-		stage:Place(index, feet * CFrame.Angles(0, math.pi, 0))
-	end)
-	local at = stage.Origin * feet
-	local square = Props.put(
-		stage,
-		Build.model("Square", {
-			Build.part("Block", Vector3.new(CELL - 0.2, 0.06, CELL - 0.2), CFrame.identity, Marble.Gold),
-		})
-	)
-	square:PivotTo(at * CFrame.new(0, 0.02, 0))
-	Props.shadow(stage, PAWN_SHADOW):PivotTo(at * CFrame.new(0, 0.07, 0) * CFrame.Angles(0, math.rad(LIGHT_FROM), 0))
-end
-
 -- Four skills, one row. The one that goes stands nearest to the box.
 local ROW =
 	{ Vector3.new(-3.1, 0, -14.4), Vector3.new(-4.9, 0, -14.9), Vector3.new(2.7, 0, -14.4), Vector3.new(4.5, 0, -14.9) }
 local BOX = Vector3.new(-6.4, 0, -12)
 local SKILL_TALL = 2.7
 local FURTHER = 20 -- studs behind everybody's real place, where nothing of the fight is drawn
-local SHADOW_OVER, LIFTED, FALLS, LANDS, SHUTS = 0.2, 0.3, 0.68, 0.78, 0.9 -- shares of the shot
+-- Seconds: the shadow is over it, it goes up, hangs over the box while nobody breathes, and is in it.
+local SHADOW_OVER, LIFTED, FALLS, LANDS, SHUTS = 0.35, 0.5, 1.02, 1.14, 1.3
 local HAND_SHADOW = {
 	{ 0, 0, 3.4, 3.2 },
 	{ -1.35, -2.8, 0.75, 2.6, 5 },
@@ -290,11 +237,14 @@ local function box(stage: Stage): (at: CFrame, open: number) -> ()
 end
 
 local function traded(stage: Stage)
+	stage:Slow(FALLS - 0.06, 0.24, 0.12)
+	stage:Impact(LANDS, Impacts.taken(Vector3.new(BOX.X, 1, BOX.Z - FURTHER)))
 	Props.pose(stage, "Stare")
 	stage:Rim(2, Marble.Gold, { Side = 1 })
-	stage:Shake(LANDS * stage.Seconds, Vector3.new(0, 0.12, 0), 0.2, 0.8)
-	stage:Sound("SceneLift", LIFTED * stage.Seconds)
-	stage:Sound("SceneBox", LANDS * stage.Seconds)
+	stage:Shake(LANDS, Vector3.new(0, 0.4, 0), 0.3, 2)
+	stage:Swell(0.1, FALLS - 0.06)
+	stage:Sound("SceneLift", LIFTED)
+	stage:Blow("SceneBox", LANDS)
 	if not stage.Close then
 		return
 	end
@@ -316,26 +266,22 @@ local function traded(stage: Stage)
 	local lay = box(stage)
 	local shadow = Props.shadow(stage, HAND_SHADOW)
 	stage:Each(function(t)
-		local share = t / stage.Seconds
-		lay(
-			around * CFrame.new(BOX) * CFrame.Angles(0, 0.3, 0),
-			1 - Props.smooth((share - LANDS - 0.02) / (SHUTS - LANDS))
-		)
+		lay(around * CFrame.new(BOX) * CFrame.Angles(0, 0.3, 0), 1 - Props.smooth((t - LANDS - 0.02) / (SHUTS - LANDS)))
 		-- In over the row, stops on the one it wants, and goes with it.
-		local comes = Props.out(share / SHADOW_OVER)
-		local goes = Props.smooth((share - LIFTED - 0.08) / 0.3)
+		local comes = Props.out(t / SHADOW_OVER)
+		local goes = Props.smooth((t - LIFTED - 0.1) / 0.5)
 		shadow:PivotTo(
 			around
 				* CFrame.new(ROW[1] + Vector3.new(16 * (1 - comes) + 1, 0.05, 2 + 14 * goes))
 				* CFrame.Angles(0, math.rad(14), 0)
 		)
-		if share >= LANDS then
+		if t >= LANDS then
 			pieces[1]:PivotTo(Pool.Away) -- in the box, under the lid
 			return
 		end
-		local up = Props.out((share - LIFTED) / 0.08)
-		local over = Props.smooth((share - FALLS + 0.12) / 0.12)
-		local fall = math.clamp((share - FALLS) / (LANDS - FALLS), 0, 1) ^ 2
+		local up = Props.out((t - LIFTED) / 0.16)
+		local over = Props.smooth((t - FALLS + 0.3) / 0.28)
+		local fall = math.clamp((t - FALLS) / (LANDS - FALLS), 0, 1) ^ 2
 		pieces[1]:PivotTo(
 			around
 				* CFrame.new(ROW[1]:Lerp(BOX, over) + Vector3.new(0, 2.7 * up * (1 - fall) + 0.2 * fall, 0))
@@ -344,34 +290,14 @@ local function traded(stage: Stage)
 	end)
 end
 
-local function takeYourTime(stage: Stage)
-	stage:Pose(1, "LooksUp")
-	stage:Rim(1, Marble.Ivory, { Side = 1 })
-	stage:Focus(8, 3, 0.7)
-	Air.motes(
-		stage,
-		Vector3.new(0, 4, 0),
-		Vector3.new(9, 7, 9),
-		{ Wind = Vector3.new(0.1, 0.12, 0), Color = Marble.Ivory, Size = 0.08 }
-	)
-	stage:Sound("SceneClock")
-	if stage.Close then
-		Props.chair(stage, stage.Origin)
-	end
-end
-
 local function handBack(stage: Stage)
 	Props.noChair(stage)
 end
 
 return {
-	Bored = bored,
 	["The king"] = theKing,
-	["Nothing happens"] = nothingHappens,
 	["The trades"] = theTrades,
 	["The tower"] = theTower,
-	["One square"] = oneSquare,
 	Traded = traded,
-	["Take your time"] = takeYourTime,
 	["Hand back"] = handBack,
 }

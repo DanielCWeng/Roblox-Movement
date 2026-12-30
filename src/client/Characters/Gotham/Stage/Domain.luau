@@ -9,7 +9,6 @@ local ClientTypes = require("../../../ClientTypes")
 local Digits = require("../../../Model/Digits")
 local Dome = require("../../../Model/Dome")
 local Fx = require("../../../Fx/Fx")
-local HeroHand = require("../../../Model/HeroHand")
 local Impacts = require("./Impacts")
 local Props = require("./Props")
 local Studio = require("../World/Studio")
@@ -39,6 +38,7 @@ local function everyVictim(stage: Stage, pose: string, options: ClientTypes.Pose
 	end
 end
 
+-- The gesture, and then nothing moves but the lens, until there is only the face in the frame.
 local function theFrame(stage: Stage)
 	stage:Pose(1, "Frame")
 	stage:Rim(1, BRASS, { Side = -1 })
@@ -50,88 +50,17 @@ local function theFrame(stage: Stage)
 		{ Color = BRASS, Glow = true, Count = 26, Size = 0.07 }
 	)
 	stage:Sound("SceneCrowd")
+	stage:Sound("Shutter", stage.Seconds - 0.05)
 	if stage.Close then
-		Fx.tint("Scene", { Brightness = -0.05, Saturation = -0.15 }, 0.6)
+		Fx.tint("Scene", { Brightness = -0.1, Saturation = -0.3, Contrast = 0.1 }, stage.Seconds)
 		stage.SceneMaid:Add(function()
 			Fx.tint("Scene", nil, 0.2)
 		end)
 	end
 end
 
--- Through his own eyes. The right hand hangs from the upper corner, the left one stands in the lower.
-local function throughTheFrame(stage: Stage)
-	stage:Pose(1, "Frame", { From = 0.7 })
-	everyVictim(stage, "LookAround", { From = 0.2 })
-	stage:Sound("Shutter", stage.Seconds - 0.05)
-	if not stage.Close then
-		return
-	end
-	local skin = stage.Cast[1] and (stage.Cast[1] :: Body).Model:FindFirstChild("RightHand") :: BasePart?
-	-- Lighter than he is: the light comes from the other side of them.
-	local color = Build.lighter(if skin then skin.Color else Color3.fromRGB(226, 172, 128), 0.35)
-	local hands = {}
-	for i = 1, 2 do
-		local hand = HeroHand.new(color, Color3.fromRGB(232, 226, 214), i == 1)
-		hand.Model:ScaleTo(1.05)
-		hand.Model.Parent = stage.Folder
-		stage.Maid:Add(hand.Model)
-		hand:Pose("Frame", 1)
-		hands[i] = hand.Model
-	end
-	-- Columns: where the hand's own x, y and z point, seen from the lens.
-	local left = CFrame.fromMatrix(Vector3.zero, Vector3.yAxis, -Vector3.zAxis, -Vector3.xAxis)
-	local right = CFrame.fromMatrix(Vector3.zero, Vector3.yAxis, Vector3.zAxis, Vector3.xAxis)
-	stage:Each(function(t)
-		local lens = stage:Lens(t)
-		local closer = Props.smooth(t / stage.Seconds)
-		local x, y = 2.32 - 0.16 * closer, 1.12 - 0.12 * closer
-		local shake = math.sin(t * 9) * 0.01
-		hands[1]:PivotTo(lens * CFrame.new(-x, -y + shake, -2.6) * left)
-		hands[2]:PivotTo(lens * CFrame.new(x, y - shake, -2.6) * right)
-	end)
-end
-
-local function onAir(stage: Stage)
-	stage:World("Void")
-	if not stage.Close then
-		return
-	end
-	local at = CFrame.lookAt(stage.Origin * Vector3.new(0, 8.4, -28), stage.Origin * Vector3.new(0, 5, 0))
-	local lamps = Instance.new("Folder")
-	lamps.Parent = stage.Folder
-	stage.Maid:Add(lamps)
-	local switch = Studio.lamp(lamps, at, 1)
-	switch(false)
-	local glow: { BasePart } = {}
-	for i = 1, 3 do
-		local part = Build.part(
-			"Block",
-			Vector3.new(9.6 + i * 1.5, 4 + i * 1.5, 0.05),
-			at * CFrame.new(0, 0, 0.3 + i * 0.1),
-			Props.Red,
-			{
-				Material = Enum.Material.Neon,
-				Transparency = 1,
-				Anchored = true,
-				Shadow = false,
-			}
-		)
-		part.Parent = lamps
-		glow[i] = part
-	end
-	stage:Sound("Relay", 0.25)
-	stage:Each(function(t)
-		-- A tube that catches: on, off for a blink, on.
-		local on = t >= 0.25 and not (t > 0.29 and t < 0.325)
-		switch(on)
-		for i, part in glow do
-			part.Transparency = if on then 0.72 + 0.08 * i else 1
-		end
-	end)
-end
-
--- Row after row, faster and faster.
-local LID_SECONDS, LID_EASE = 0.88, 1.35
+-- Seen from behind whoever is in it: row after row folds up round them, faster and faster, and shuts out the sky.
+local LID_SECONDS, LID_EASE = 1.12, 1.5
 local function lidShare(t: number): number
 	return math.clamp(t / LID_SECONDS, 0, 1) ^ LID_EASE
 end
@@ -139,10 +68,11 @@ end
 local function theLid(stage: Stage)
 	stage:World("Lid")
 	stage:Pose(1, "Frame", { From = 1 })
-	everyVictim(stage, "LookUp")
+	everyVictim(stage, "LookUp", { Speed = 0.8 })
 	if not stage.Close then
 		return
 	end
+	stage:Rim(2, LILAC, { Side = 1 })
 	local folder = Instance.new("Folder")
 	folder.Parent = stage.Folder
 	stage.Maid:Add(folder)
@@ -161,17 +91,24 @@ local function theLid(stage: Stage)
 		-- Every row comes down harder than the one before.
 		stage:Shake(at, Vector3.new(0, 0.1 + 0.1 * row, 0), 0.14, if row % 2 == 0 then 0.7 else -0.7)
 	end
+	local dark = Instance.new("ColorCorrectionEffect")
+	dark.Name = "FxTint"
+	dark.Parent = game:GetService("Lighting")
+	stage.Maid:Add(dark)
 	stage:Each(function(t)
 		dome.Draw(middle, lidShare(t))
+		dark.Brightness = -0.5 * Props.smooth((t - LID_SECONDS) / 0.3) -- the last daylight is gone
 	end)
 end
 
+local LIGHTS_UP = 0.42 -- seconds of nothing at all, and then the tube catches
 local function ringLight(stage: Stage)
 	stage:World("Void")
-	stage:Pose(1, "Host")
-	stage:Rim(1, BRASS, { Side = 1, At = 0.24 })
+	stage:Pose(1, "Host", { At = LIGHTS_UP - 0.1, Speed = 0.8 })
+	stage:Rim(1, BRASS, { Side = 1, At = LIGHTS_UP })
 	Air.motes(stage, Vector3.new(0, 5, 1), Vector3.new(12, 9, 8), { Color = Props.Cream, Count = 40, Size = 0.07 })
-	stage:Sound("SceneHum", 0.16)
+	stage:Sound("Relay", LIGHTS_UP - 0.08)
+	stage:Sound("SceneHum", LIGHTS_UP)
 	if not stage.Close then
 		return
 	end
@@ -185,21 +122,23 @@ local function ringLight(stage: Stage)
 	shadow.Parent = stage.Folder
 	stage.Maid:Add(shadow)
 	stage:Each(function(t)
-		-- Flickers twice before it stays.
-		local power = if t < 0.16
+		-- One blink before it stays.
+		local since = t - LIGHTS_UP
+		local power = if since < -0.08
 			then 0
-			elseif t < 0.2 then 0.7
-			elseif t < 0.24 then 0.15
-			else Props.over((t - 0.24) / 0.2)
+			elseif since < -0.04 then 0.6
+			elseif since < 0 then 0.1
+			else Props.over(since / 0.2)
 		halo(stage.Origin * CFrame.new(0, 5.6, 1.6), 3.5 + 0.12 * t, math.clamp(power, 0, 1))
 		shadow.Transparency = 1 - 0.07 * math.clamp(power, 0, 1)
 	end)
 end
 
+-- The windows go on in rows while the camera flies back; it is still long before the last ones are.
 local function theStudio(stage: Stage)
-	stage:Pose(1, "HostRests")
-	everyVictim(stage, "LookAround")
-	stage:Sound("SceneStudio", 0.12)
+	stage:Pose(1, "HostRests", { Speed = 0.7 })
+	everyVictim(stage, "LookAround", { Speed = 0.8 })
+	stage:Sound("SceneStudio", 0.3)
 	local studio = Studio.at(stage.Origin.Position)
 	if not (stage.Close and studio) then
 		return
@@ -208,7 +147,7 @@ local function theStudio(stage: Stage)
 		Studio.light(studio, 1)
 	end)
 	stage:Each(function(t)
-		Studio.light(studio, Props.smooth((t - 0.12) / (stage.Seconds * 0.62)))
+		Studio.light(studio, Props.smooth((t - 0.2) / (stage.Seconds * 0.62)))
 	end)
 end
 
@@ -222,89 +161,58 @@ local function numbers(stage: Stage, maid: ClientTypes.Maid, count: number): { D
 	return list
 end
 
-local SLAMS = 0.42 -- seconds: the number is down
--- A window drops round everybody but him, and their number slams down on it.
-local function twoThousand(stage: Stage)
-	stage:Impact(SLAMS, Impacts.number({ Of = 2, Part = "Head" }))
-	everyVictim(stage, "Trapped")
-	stage:Rim(2, LILAC, { Side = -1 })
-	stage:Shake(SLAMS, Vector3.new(0, 0.5, 0), 0.35, 3)
-	stage:Sound("SceneNumber", SLAMS)
-	if not stage.Close then
-		return
-	end
-	local list = victims(stage)
-	local windows: { Model } = {}
-	for i in list do
-		local parts = {}
-		for _, bar in
-			{
-				{ 0, 0.15, 5.6, 0.3 },
-				{ 0, 6.5, 5.6, 0.75 },
-				{ -2.65, 3.4, 0.3, 6.4 },
-				{ 2.65, 3.4, 0.3, 6.4 },
-			}
-		do
-			table.insert(
-				parts,
-				Build.part("Block", Vector3.new(bar[3], bar[4], 0.45), CFrame.new(bar[1], bar[2], 0), Chat.Violet, {
-					Material = Enum.Material.Neon,
-				})
-			)
-		end
+local DROPS, HUSH, SLAMS = 0.12, 0.6, 0.82 -- seconds: the window comes down, silence, the number is on it
+local FIRST_KNOCK, KNOCK, KNOCKS = 1.18, 0.075, 5 -- then it falls, and nobody has touched them
+
+local function window(stage: Stage): Model
+	local parts = {}
+	for _, bar in
+		{
+			{ 0, 0.15, 5.6, 0.3 },
+			{ 0, 6.5, 5.6, 0.75 },
+			{ -2.65, 3.4, 0.3, 6.4 },
+			{ 2.65, 3.4, 0.3, 6.4 },
+		}
+	do
 		table.insert(
 			parts,
-			Build.part(
-				"Block",
-				Vector3.new(0.4, 0.4, 0.55),
-				CFrame.new(-2.3, 6.5, 0),
-				Props.Red,
-				{ Material = Enum.Material.Neon }
-			)
+			Build.part("Block", Vector3.new(bar[3], bar[4], 0.45), CFrame.new(bar[1], bar[2], 0), Chat.Violet, {
+				Material = Enum.Material.Neon,
+			})
 		)
-		local model = Build.model("Window", parts)
-		model.Parent = stage.Folder
-		stage.Maid:Add(model)
-		windows[i] = model
 	end
-	local digits = numbers(stage, stage.Maid, #list)
-	local landed = false
-	stage:Each(function(t)
-		local lens = stage:Lens(t)
-		for i, body in list do
-			local feet = body.Root.Position - Vector3.new(0, 3, 0)
-			local toward = Vector3.new(lens.X, feet.Y, lens.Z)
-			local at = CFrame.lookAt(feet, toward)
-			local down = Props.over(t / 0.24)
-			windows[i]:PivotTo(at * CFrame.new(0, 16 * (1 - down), -0.6 - 0.2 * math.max(0, down - 1)))
-			local slam = math.clamp((t - 0.3) / 0.12, 0, 1) ^ 2
-			if t < 0.3 then
-				digits[i]:Show("2000", nil)
-			else
-				digits[i]:Show(
-					"2000",
-					at * CFrame.new(0, 7.75 + 7 * (1 - slam) - 0.12 * math.max(0, 1 - (t - 0.42) * 12) * slam, -0.7)
-				)
-			end
-			if slam >= 1 and not landed then
-				Fx.squares(at * CFrame.new(0, 7.6, -0.8), 12, 12, Props.Cream)
-				Fx.dust(feet, 4)
-			end
-		end
-		landed = landed or t > 0.42
-	end)
+	table.insert(
+		parts,
+		Build.part(
+			"Block",
+			Vector3.new(0.4, 0.4, 0.55),
+			CFrame.new(-2.3, 6.5, 0),
+			Props.Red,
+			{ Material = Enum.Material.Neon }
+		)
+	)
+	local model = Build.model("Window", parts)
+	model.Parent = stage.Folder
+	stage.Maid:Add(model)
+	return model
 end
 
-local function theLaw(stage: Stage)
+-- A window drops round everybody but him; their number slams down on it, and then it starts to fall: the rule of this place.
+local function twoThousand(stage: Stage)
+	stage:Impact(SLAMS, Impacts.number({ Of = 2, Part = "Head" }))
 	stage:Pose(1, "PointsUp")
-	stage:Rim(1, BRASS, { Side = 1 })
-	stage:Rim(2, LILAC, { Side = 1 })
-	for step = 0, 4 do
-		stage:Shake(0.36 + step * 0.055, Vector3.new(if step % 2 == 0 then 0.12 else -0.12, 0, 0), 0.08, 0.6)
+	everyVictim(stage, "Trapped", { Speed = 0.8 })
+	everyVictim(stage, "Stare", { At = FIRST_KNOCK, Fade = 0.2 })
+	stage:Rim(2, LILAC, { Side = -1 })
+	stage:Shake(SLAMS, Vector3.new(0, 0.5, 0), 0.35, 3)
+	stage:Swell(DROPS, HUSH)
+	stage:Blow("SceneNumber", SLAMS)
+	stage:Sound("SceneClack", DROPS + 0.2)
+	stage:Sound("SceneTrombone", FIRST_KNOCK)
+	for step = 0, KNOCKS - 1 do
+		local way = if step % 2 == 0 then 0.12 else -0.12
+		stage:Shake(FIRST_KNOCK + step * KNOCK, Vector3.new(way, 0, 0), 0.08, 0.6)
 	end
-	everyVictim(stage, "Stare")
-	stage:Sound("SceneTrombone", 0.42)
-	stage:Sound("ScenePop", 0.5)
 	local studio = Studio.at(stage.Origin.Position)
 	if studio then
 		Studio.say(studio, "EVERY\nMISTAKE\nCOSTS YOU", 3)
@@ -313,30 +221,42 @@ local function theLaw(stage: Stage)
 		return
 	end
 	local list = victims(stage)
+	local windows: { Model } = {}
+	for i in list do
+		windows[i] = window(stage)
+	end
 	local digits = numbers(stage, stage.Maid, #list)
 	local params = (Characters.get("Gotham") :: any).Domain.Params
 	local start, first = params.Start, params.FirstDrop
+	local landed = false
 	stage:Each(function(t)
 		local lens = stage:Lens(t)
-		-- Falls in five steps, each one a knock.
-		local steps = math.clamp(math.floor((t - 0.36) / 0.055) + 1, 0, 5)
-		local value = start - first * steps / 5
-		local jolt = if steps > 0 and steps < 5 then (if steps % 2 == 0 then 0.12 else -0.12) else 0
+		local down = Props.over((t - DROPS) / 0.26)
+		local slam = math.clamp((t - SLAMS + 0.1) / 0.1, 0, 1) ^ 2
+		local knocks = math.clamp(math.floor((t - FIRST_KNOCK) / KNOCK) + 1, 0, KNOCKS)
+		local jolt = if knocks > 0 and knocks < KNOCKS then (if knocks % 2 == 0 then 0.12 else -0.12) else 0
 		for i, body in list do
-			local over = body.Root.Position + Vector3.new(0, 3.7, 0)
-			digits[i]:Tint(if steps > 0 then Color3.fromRGB(255, 176, 96) else Props.Cream)
-			digits[i]:Show(value, CFrame.lookAt(over, lens.Position) * CFrame.new(jolt, 0, 0))
+			local feet = body.Root.Position - Vector3.new(0, 3, 0)
+			local at = CFrame.lookAt(feet, Vector3.new(lens.X, feet.Y, lens.Z))
+			windows[i]:PivotTo(at * CFrame.new(0, 16 * (1 - down), -0.6 - 0.2 * math.max(0, down - 1)))
+			digits[i]:Tint(if knocks > 0 then Color3.fromRGB(255, 176, 96) else Props.Cream)
+			digits[i]:Show(
+				start - first * knocks / KNOCKS,
+				if slam <= 0 then nil else at * CFrame.new(jolt, 7.75 + 7 * (1 - slam), -0.7)
+			)
+			if slam >= 1 and not landed then
+				Fx.squares(at * CFrame.new(0, 7.6, -0.8), 12, 12, Props.Cream)
+				Fx.dust(feet, 4)
+			end
 		end
+		landed = landed or slam >= 1
 	end)
 end
 
 return {
 	["The frame"] = theFrame,
-	["Through the frame"] = throughTheFrame,
-	["On air"] = onAir,
 	["The lid"] = theLid,
 	["Ring light"] = ringLight,
 	["The studio"] = theStudio,
 	["Two thousand"] = twoThousand,
-	["The law"] = theLaw,
 }

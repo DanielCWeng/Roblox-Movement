@@ -14,7 +14,7 @@ type Stage = ClientTypes.Stage
 local TABLE_TALL, AHEAD = 2.45, 3.6
 local PALE = Color3.fromRGB(238, 230, 212)
 local KINDS = { "Pawn", "Knight", "Pawn", "Bishop", "Rook", "Pawn", "Queen" }
-local LANDS = 0.3 -- seconds into "The slam"; the damage comes with it
+local LANDS = 0.7 -- seconds into "The slam"; the damage comes with it
 
 -- One piece: where it stood on the table, and how it leaves.
 type Flier = { Piece: Model, At: Vector3, Way: Vector3, Spin: Vector3, Turn: number }
@@ -59,41 +59,19 @@ local function fly(fliers: { Flier }, at: CFrame, now: number)
 	end
 end
 
-local function theMove(stage: Stage)
-	stage:World("Grey")
-	stage:Pose(1, "LastMove", { Fade = 0 })
-	stage:Pose(2, "Stare", { From = 0.1, Speed = 0.3 })
-	stage:Face(2, "Shock")
-	stage:Rim(1, PALE, { Side = -1 })
-	stage:Rim(2, PALE, { Side = 1 })
-	stage:Grade({ Saturation = -0.6, Contrast = 0.2, Brightness = -0.05 })
-	stage:Focus(4.6, 2.5, 0.6)
-	stage:Whip(0.36, 0.16, 180)
-	stage:Sound("SceneTok", 0.13)
-	Air.motes(
-		stage,
-		Vector3.new(0, 4, -3.5),
-		Vector3.new(9, 6, 10),
-		{ Wind = Vector3.new(0.2, 0.15, 0.1), Color = PALE, Size = 0.08 }
-	)
-	local at = Props.feet(stage) * CFrame.new(0, 0, -AHEAD)
-	local board, fliers = setTable(stage, 14)
-	board.Place(at)
-	fly(fliers, at, 0)
-end
-
 local SLAM_FEET = CFrame.new(0, 0, 1.2) -- as in Scenes
 
 local function theSlam(stage: Stage)
 	stage:World("Dark")
-	stage:Hold(LANDS - 0.03, 0.12) -- the fist is up there, and nobody breathes
+	stage:Slow(LANDS - 0.12, 0.28, 0.12) -- the fist is up there, and nobody breathes
 	stage:Impact(LANDS, Impacts.slam({ Of = 1, Part = "RightHand" }))
-	stage:Strike(1, "Slams", LANDS, { Fade = 0, Speed = 0.8 })
+	stage:Pose(1, "Waits")
+	stage:Strike(1, "Slams", LANDS, { Fade = 0.3, Speed = 0.5 })
 	stage:Pose(2, "Struck", { At = LANDS })
-	stage:Twos(0, LANDS - 0.06)
 	stage:Rim(1, PALE, { Side = 1 })
 	stage:Shake(LANDS, Vector3.new(0, 0.6, 0), 0.4, 3)
-	stage:Sound("SceneSlam", LANDS)
+	stage:Swell(0.05, LANDS - 0.12)
+	stage:Blow("SceneSlam", LANDS)
 	Air.motes(
 		stage,
 		Vector3.new(0, 4, -2),
@@ -182,19 +160,19 @@ end
 ------------------------------------------------------------------------------------------------
 
 local KING_TALL = 2.6
-local RAINS, TIPS, DOWN = 0.3, 0.34, 0.62 -- seconds
-local VICTIM_DOWN = 0.5
-
+local RAINS, TIPS, DOWN = 0.3, 0.62, 0.95 -- seconds
 local function theKingTips(stage: Stage)
 	stage:World("Dark")
-	stage:Pose(2, "Struck", { From = 0.15, Fade = 0 })
-	stage:Pose(2, "GetUp", { At = VICTIM_DOWN, Speed = 0.05 })
-	stage:Pose(1, "Regrets")
-	stage:Impact(DOWN, { Impacts.resigns(Vector3.new(0, 0.2, -AHEAD)) })
+	stage:Pose(2, "GetUp", { Speed = 0.05, Fade = 0 })
+	stage:Pose(1, "Waits", { Fade = 0 })
+	stage:Pose(1, "Regrets", { At = DOWN - 0.05, From = 22 / 60, Fade = 0.1 })
+	stage:Rim(1, PALE, { Side = 1 })
+	stage:Rim(2, Marble.Gold, { Side = -1 })
 	stage:Shake(DOWN, Vector3.new(0, 0.16, 0), 0.2, 1)
 	stage:Focus(6.5, 2.5, 0.7)
 	stage:Sound("SceneRain")
 	stage:Sound("SceneTok", DOWN)
+	stage:Sound("SceneCough", DOWN + 0.3)
 	local victim = stage.Cast[2]
 	local color = if victim then victim.Character.Colors.Main else nil
 	local foot = Props.feet(stage) * CFrame.new(0, 0.12, -AHEAD)
@@ -226,7 +204,7 @@ local function theKingTips(stage: Stage)
 			)
 		end
 		-- It stands. It wobbles, once this way and once that way. It has made up its mind.
-		local wobble = math.sin(t * 24) * 5 * Props.smooth(t / 0.12) * (1 - Props.smooth((t - TIPS + 0.08) / 0.1))
+		local wobble = math.sin(t * 16) * 6 * Props.smooth(t / 0.12) * (1 - Props.smooth((t - TIPS + 0.08) / 0.1))
 		local falls = math.clamp((t - TIPS) / (DOWN - TIPS), 0, 1)
 		local angle = 90 * falls * falls * falls
 		if t > DOWN then
@@ -244,34 +222,8 @@ local function theKingTips(stage: Stage)
 	end)
 end
 
-local function sorry(stage: Stage)
-	stage:Pose(1, "Sorry")
-	stage:Rim(1, PALE, { Side = 1 })
-	stage:Grade({ Saturation = -0.3, Contrast = 0.1 })
-	Air.motes(stage, Vector3.new(0, 4, -2), Vector3.new(12, 8, 12), { Wind = Vector3.new(0.3, -0.5, 0), Count = 44 })
-	stage:Sound("SceneCough", 0.08)
-	local board = Marble.table(TABLE_TALL, stage.SceneMaid)
-	board.Split(Props.feet(stage) * CFrame.new(0, 0, -AHEAD) * CFrame.Angles(0, 0.3, 0), 1)
-	stage.Memory.Broken = board
-end
-
-local function handBack(stage: Stage)
-	Fx.tint("Scene", nil, stage.Seconds * 0.6)
-	local board = stage.Memory.Broken :: Marble.Table?
-	if board then
-		-- Nobody has to climb over it.
-		local at = Props.feet(stage) * CFrame.new(0, 0, -AHEAD) * CFrame.Angles(0, 0.3, 0)
-		stage:Each(function(t)
-			board.Split(at * CFrame.new(0, -3 * Props.smooth(t / stage.Seconds), 0), 1)
-		end)
-	end
-end
-
 return {
-	["The move"] = theMove,
 	["The slam"] = theSlam,
 	["They hang"] = theyHang,
 	["The king tips"] = theKingTips,
-	Sorry = sorry,
-	["Hand back"] = handBack,
 }

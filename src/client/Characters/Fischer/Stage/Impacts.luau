@@ -85,18 +85,15 @@ local function queen(tall: number, turn: number, color: Color3, under: Color3): 
 	end
 end
 
--- Only his eyes, in the slit of a shutter that closes.
-function Impacts.eyes(of: number, seconds: number?): Picture
+-- A face that is only an outline and two eyes.
+function Impacts.eyes(of: number): Picture
 	return {
 		Paper = INK,
-		Ink = WHITE,
-		Edge = INK,
-		EdgeWidth = 0.035, -- this close, a wider line of brows and hair would cover the face
-		Eyes = INK,
-		Close = { Of = of, Part = "Head", Studs = 1.8, Fov = 40, Side = 6, Around = 0.78 },
+		Ink = INK,
+		Edge = WHITE,
+		EdgeWidth = 0.05,
+		Eyes = WHITE,
 		Point = { Of = of, Part = "Head" },
-		Draw = Marks.slit(INK, 0.3),
-		Seconds = seconds or 0.08,
 	}
 end
 
@@ -129,7 +126,6 @@ function Impacts.hit(by: number, part: string, turn: number?): { Picture }
 			Point = point,
 			Zoom = 1.45,
 			Roll = 5,
-			Seconds = 0.09,
 			Draw = Marks.all({ beams(WHITE, 7, 0.7, 30), film(INK, WHITE, 0.04) }),
 		},
 	}
@@ -163,7 +159,6 @@ function Impacts.line(point: Spot): { Picture }
 			Point = point,
 			Zoom = 1.6,
 			Roll = 3,
-			Seconds = 0.1,
 			Draw = Marks.all({ beams(GREY, 11, 0.36, 4), Marks.slash(INK, 2, 0.09), film(INK, WHITE, 0.11) }),
 		},
 	}
@@ -189,30 +184,12 @@ function Impacts.queen(at: Spot): { Picture }
 			Point = at,
 			Zoom = 1.25,
 			Roll = 5,
-			Seconds = 0.1,
 			Draw = Marks.all({
 				beams(GREY, 13, 0.4, 8),
 				queen(1.7, 14, INK, WHITE),
 				film(INK, WHITE, 0.06),
 			}),
 		},
-	}
-end
-
--- Black, and one thin upright line of light: the gap of a door.
-function Impacts.gap(at: Spot): Picture
-	return {
-		Paper = INK,
-		Ink = INK,
-		Edge = GREY,
-		EdgeWidth = 0.04,
-		Eyes = GREY,
-		Point = at,
-		Seconds = 0.09,
-		Draw = function(canvas, x, y)
-			canvas:Block(BEHIND - 2, x, y, 0.035, 1.5, 0, WHITE)
-			canvas:Spike(BEHIND - 3, x, y - 0.75, -90, 1, 0.5, GREY)
-		end,
 	}
 end
 

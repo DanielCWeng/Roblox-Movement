@@ -149,14 +149,15 @@ local function hasSatDown(stage: Stage)
 	if stage.Close then
 		Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 4.4 })(stage.Origin, 1)
 		Spot.fill(stage, Vector3.new(-3, 6, -7), 0.9)
-		Spot.fill(stage, Vector3.new(-3, 7, 3), 1.2) -- on the one who falls
+		Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 3.4 })(stage.Origin * CFrame.new(-6.4, 0, 7), 1)
+		Spot.fill(stage, Vector3.new(-4, 6, 2), 1)
 		Chair.new(stage.Folder, stage.Maid).Place(stage.Origin, 0)
 	end
 	stage:Each(function(t)
 		local down = Look.share(t, FALLS, LANDS) ^ 2.2
 		stage:Place(
 			2,
-			CFrame.new(-4.6, 0.5 * down, 7)
+			CFrame.new(-6.4, 0.5 * down, 6)
 				* CFrame.Angles(0, math.rad(-20), 0)
 				* CFrame.Angles(math.rad(84) * down, 0, 0)
 		)

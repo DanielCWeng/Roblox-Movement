@@ -106,6 +106,20 @@ return function(T)
 		return seen
 	end
 
+	-- Has to stay the first one: any other scene before it would hide what it looks for.
+	T.it("a signature cut may be the first scene of somebody's life", function()
+		cast:become(watcher, "Gotham")
+		clear()
+		local other = arena:fighter("Magnus", 100, 94, Vector3.new(100, 0, 100))
+		arena:frames(20)
+		local scene = arena:run(function()
+			return cuts.play("Answer", own(), other)
+		end)
+		T.truthy(scene, "no cut")
+		arena.stage:advance(scene.EndsAt - arena.stage:now() + 0.5)
+		T.eq(scenes.isLocked(own()), false)
+	end)
+
 	T.describe("the way back", function()
 		for _, owner in { "Shared", "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann" } do
 			if ONLY and ONLY ~= owner then

@@ -20,6 +20,8 @@ local MapSounds = {
 	HighAt = 34, -- studs over the table at which one hears the height
 	LowAt = 14, -- and from which on it begins
 
+	Echo = "Hangar", -- under the table everything sounds like this (Enum.ReverbType)
+
 	-- Loops that lie under everything.
 	Beds = {
 		Birds = { -- outside the study's window
@@ -40,15 +42,14 @@ local MapSounds = {
 		Depths = { Id = 9125446564, Usual = 0, In = { Subway = 0.22 }, Pitch = 0.5 }, -- the same fan, very far down
 	} :: { [string]: Bed },
 
-	Subway = { Id = 9112879154, Volume = 0.85, Range = 170 }, -- on the train under the table: the same rails, lower
+	Subway = { Id = 9112879154, Volume = 1, Range = 420 }, -- on the train under the table: the same rails, lower, heard through the whole hall
 	Rails = { Id = 9112879154, Volume = 0.7, Range = 190 }, -- on the tram itself
 
 	-- Single sounds. Range in studs.
 	Once = {
 		Tick = { Id = 9119717523, Volume = 0.16, Pitch = 0.62, Range = 60 },
 		TramBell = { Id = 9125390319, Volume = 0.7, Pitch = 0.8, Range = 150 },
-		SubwayBell = { Id = 9125390319, Volume = 0.6, Pitch = 1.25, Range = 130 },
-		SubwayDoors = { Id = 9118835414, Volume = 0.7, Pitch = 0.55, Range = 60 },
+		SubwayBell = { Id = 9125390319, Volume = 0.7, Pitch = 0.62, Range = 180 },
 		TowerBell = { Id = 9113803913, Volume = 1, Pitch = 0.85, Range = 600 },
 		Scribble = { Id = 9117277530, Volume = 0.6, Pitch = 1, Range = 50 },
 		Sketch = { Id = 9116493294, Volume = 0.35, Pitch = 1, Range = 40 },

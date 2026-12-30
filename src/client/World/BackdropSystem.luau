@@ -10,8 +10,11 @@ local Backdrop = require("./Backdrop")
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Bodies = require("../Bodies")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local WaysDown = require("@game/ReplicatedStorage/Shared/Core/WaysDown")
 
 local LOOK_EVERY = 0.5
+local UNDER = -Config.Place.Table.Depth
+local SEEN_FROM_STAIRS = 60 -- studs around the head of the stairs: from there one looks out at the room
 local DOMAINS_FROM = 600 -- studs up: nobody of the town is that high
 local DUEL_DROP = 30 -- studs the room lies lower under a duel board: it hovers over the desk
 
@@ -26,6 +29,20 @@ local function middleFor(at: Vector3): Vector3?
 		return Vector3.new(x + plan.Apart * board, y - DUEL_DROP, z)
 	end
 	return if at.Y < DOMAINS_FROM then Vector3.zero else nil
+end
+
+-- Nobody under the table sees the room, except from the stairs.
+local function hiddenFrom(eye: Vector3): boolean
+	if eye.Y > UNDER then
+		return false
+	end
+	for _, way in WaysDown.all() do
+		local top = way.Flights[1]
+		if (Vector3.new(top.X, top.Y, top.Z) - eye).Magnitude < SEEN_FROM_STAIRS then
+			return false
+		end
+	end
+	return true
 end
 
 -- A tail that hangs into the picture from above, sways and is pulled up again.
@@ -72,7 +89,12 @@ return {
 		local tail = cat(model)
 		local at = Vector3.zero
 		local next = 0
+		local hidden = false
 		RunService.RenderStepped:Connect(function()
+			if hiddenFrom(workspace.CurrentCamera.CFrame.Position) ~= hidden then
+				hidden = not hidden
+				model.Parent = if hidden then nil else workspace
+			end
 			tail(workspace:GetServerTimeNow(), CFrame.new(at))
 			local clock = os.clock()
 			if clock < next then

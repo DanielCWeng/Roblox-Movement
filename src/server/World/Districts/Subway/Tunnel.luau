@@ -48,12 +48,12 @@ local function niche(bench: Bench, number: number)
 	if number ~= PLAN.LostProperty.Niche then
 		bench:stand(wide + 2, HIGH, 1, 0, 0, deep + 0.5, "Ink", BRICK)
 	end
-	bench:stand(wide + 2, 1, deep, 0, 11, deep / 2, "Ink-", { Shadow = false })
+	bench:stand(wide + 2, 1, deep, 0, PLAN.NicheHeight, deep / 2, "Ink-", { Shadow = false })
 	-- A lit frame: one sees from afar where to run.
 	for side = -1, 1, 2 do
-		bench:stand(0.4, 10.4, 0.4, side * (wide / 2 - 0.2), 0.1, 0.1, "Lamp", GLOW)
+		bench:stand(0.4, PLAN.NicheHeight - 0.6, 0.4, side * (wide / 2 - 0.2), 0.1, 0.1, "Lamp", GLOW)
 	end
-	bench:stand(wide, 0.5, 0.4, 0, 10.5, 0.1, "Lamp", GLOW)
+	bench:stand(wide, 0.5, 0.4, 0, PLAN.NicheHeight - 0.5, 0.1, "Lamp", GLOW)
 end
 
 local function walls(bench: Bench)
@@ -85,7 +85,7 @@ local function walls(bench: Bench)
 		for _, hole in holes do
 			stretch(hole[1] - PLAN.NicheSize[1] / 2)
 			from = hole[1] + PLAN.NicheSize[1] / 2
-			wall:stand(PLAN.NicheSize[1], HIGH - 11, 1, hole[1], 11, 0.5, "Ink", BRICK)
+			wall:stand(PLAN.NicheSize[1], HIGH - PLAN.NicheHeight, 1, hole[1], PLAN.NicheHeight, 0.5, "Ink", BRICK)
 			niche(wall:at(hole[1], 0, 0), hole[2])
 		end
 		stretch(last)

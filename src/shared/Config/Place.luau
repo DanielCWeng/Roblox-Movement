@@ -107,6 +107,7 @@ Place.Subway = {
 		{ X = 94, Side = 1 },
 	},
 	NicheSize = { 9, 6.5 },
+	NicheHeight = 11,
 	-- Behind the loose boards of the third niche.
 	LostProperty = { Niche = 3, Size = { 16, 14 } },
 	Train = {

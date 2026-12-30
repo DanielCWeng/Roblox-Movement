@@ -13,7 +13,7 @@ local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 local PLAN = Config.Place.Subway
 local LINE = PLAN.Line
-local HIGH = 11
+local HIGH = PLAN.NicheHeight
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local PLAIN: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 

@@ -63,7 +63,7 @@ for index, niche in PLAN.Niches do
 		niche.X + wide / 2,
 		edge + niche.Side * deep,
 		LINE.Bed,
-		LINE.TunnelCeiling
+		LINE.Bed + PLAN.NicheHeight
 	)
 	if index == PLAN.LostProperty.Niche then
 		local size = PLAN.LostProperty.Size
@@ -76,7 +76,7 @@ for index, niche in PLAN.Niches do
 			niche.X + size[1] / 2,
 			from + niche.Side * size[2],
 			LINE.Bed,
-			LINE.TunnelCeiling
+			LINE.Bed + PLAN.NicheHeight
 		)
 	end
 end

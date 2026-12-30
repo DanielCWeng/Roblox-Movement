@@ -23,8 +23,11 @@ local Tiles = {
 	Colors = { "Felt", "Sky--" }, -- by station
 }
 
--- Cuts a length into equal pieces that are not longer than `most`.
+-- Cuts a length into equal pieces that are not longer than `most`. Where a wall has no length, there is none.
 function Tiles.cut(from: number, to: number, most: number, fn: (middle: number, long: number) -> ())
+	if to - from < 0.05 then
+		return
+	end
 	local count = math.max(1, math.ceil((to - from) / most - 0.01))
 	local long = (to - from) / count
 	for i = 1, count do

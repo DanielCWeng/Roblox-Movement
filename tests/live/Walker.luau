@@ -128,6 +128,12 @@ local function link(a: Spot, b: Spot)
 	table.insert(b.Into, a)
 end
 
+-- Does one land on this spot when one falls from so high, or is there a floor in between?
+function Walker:falls(high: number, spot: Spot): boolean
+	local hit = self:floor(spot.X, high + 0.5, spot.Z)
+	return hit ~= nil and hit.Position.Y < spot.Y + 0.6
+end
+
 function Walker:passes(a: Spot, b: Spot): boolean
 	local up = b.Y - a.Y
 	local high = math.max(a.Y, b.Y)
@@ -135,7 +141,7 @@ function Walker:passes(a: Spot, b: Spot): boolean
 		return false
 	elseif up > STAIR and not self:free(a.X, high, a.Z) then
 		return false
-	elseif up < -STAIR and not self:free(b.X, high, b.Z) then
+	elseif up < -STAIR and not (self:free(b.X, high, b.Z) and self:falls(high, b)) then
 		return false
 	end
 	return self:free((a.X + b.X) / 2, high, (a.Z + b.Z) / 2)
@@ -192,6 +198,9 @@ function Walker:leaps(a: Spot, b: Spot): boolean
 		return false
 	end
 	local high = math.max(a.Y, b.Y)
+	if up < -STAIR and not self:falls(high, b) then
+		return false
+	end
 	for f = 0, 5 do
 		local share = f / 6
 		local y = high + 0.3 + math.sin(share * math.pi)

@@ -4,7 +4,7 @@
 	SceneStage makes one per shot and adds these functions to the stage. docs/v3/CUTSCENES.md, section 10.
 
 	There are two times. The shot's clock always runs; what the shot shows follows its own time, which stands still in a
-	Hold. `inner` turns one into the other.
+	Hold and creeps in a Slow. `inner` turns one into the other.
 ]]
 
 local GuiService = game:GetService("GuiService")
@@ -22,7 +22,7 @@ local Settings = require("../Modes/Settings")
 
 type Stage = ClientTypes.Stage
 type Drawing = ClientTypes.Drawing
-type Hold = { At: number, Seconds: number, Pictures: { ClientTypes.Picture }? }
+type Hold = { At: number, Seconds: number, Rate: number, Pictures: { ClientTypes.Picture }? }
 type Stroke = { At: number, Seconds: number, Drawing: Drawing, Point: ClientTypes.Spot? }
 type Shake = { At: number, Way: Vector3, Seconds: number, Turn: number }
 
@@ -86,22 +86,25 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 		local t = raw
 		for _, hold in holds do
 			if t >= hold.At + hold.Seconds then
-				t -= hold.Seconds
+				t -= hold.Seconds * (1 - hold.Rate)
 			elseif t >= hold.At then
-				return hold.At, hold, t - hold.At
+				return hold.At + (t - hold.At) * hold.Rate, hold, t - hold.At
 			end
 		end
 		return t, nil, 0
 	end
 
-	stage.Hold = function(_, at, long)
-		local hold: Hold = { At = at, Seconds = long }
+	stage.Slow = function(_, at, long, rate)
+		local hold: Hold = { At = at, Seconds = long, Rate = rate }
 		table.insert(holds, hold)
 		table.sort(holds, function(a, b)
-			return a.At < b.At
+			return if a.At == b.At then a.Rate < b.Rate else a.At < b.At -- first it stops, then it creeps
 		end)
-		tools.Seconds -= long
+		tools.Seconds -= long * (1 - rate)
 		stage.Seconds = tools.Seconds
+	end
+	stage.Hold = function(self, at, long)
+		self:Slow(at, long, 0)
 	end
 	stage.Impact = function(self, at, pictures)
 		self:Hold(at, Pictures.length(pictures))
@@ -257,12 +260,16 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 			return (inner(raw))
 		end,
 		outer = function(at)
+			local raw = at
 			for _, hold in holds do
-				if hold.At < at then
-					at += hold.Seconds
+				local within = hold.Seconds * hold.Rate
+				if at >= hold.At + within and at > hold.At then
+					raw += hold.Seconds - within
+				elseif at > hold.At then
+					raw += (at - hold.At) / hold.Rate - (at - hold.At)
 				end
 			end
-			return at
+			return raw
 		end,
 		poseTime = function(t)
 			for _, two in twos do
@@ -273,9 +280,9 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 			return t
 		end,
 		view = function(raw, lens, fov)
-			local pictures, index = picture(raw)
+			local pictures, index, shown = picture(raw)
 			if pictures and not Pictures.isCalm() then
-				return Pictures.view(pictures[index], stage.Cast, lens, fov)
+				return Pictures.view(pictures[index], shown, stage.Cast, lens, fov)
 			end
 			local strength = if calm() then 0 else Settings.get("Shake")
 			local t = inner(raw)

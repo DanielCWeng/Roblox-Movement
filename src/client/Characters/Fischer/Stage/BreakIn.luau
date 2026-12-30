@@ -10,9 +10,9 @@ local ClientTypes = require("../../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Door = require("../Door")
 local Fx = require("../../../Fx/Fx")
-local Impacts = require("./Impacts")
 local Look = require("../Look")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Pool = require("../../../Fx/Pool")
 local Props = require("./Props")
 local Spot = require("./Spot")
 
@@ -34,9 +34,29 @@ local function hush(stage: Stage, seconds: number)
 	end
 end
 
-local function theLine(stage: Stage)
+local LINE, SHRINKS, LATCH, OPEN = 0.05, 0.5, 0.84, 1.5 -- seconds; later ones say what happens until then
+local SEEN = 0.55 -- how far the door must be open for him to stand behind it
+
+-- A line is drawn down from the sky to the floor, then it is only as tall as a door, then it is one, and it opens.
+local function theDoor(stage: Stage)
+	local early = if stage.Short then LATCH - 0.1 else 0 -- the short version begins with the latch
+	local latch, open = LATCH - early, (if stage.Short then 1.3 else OPEN) - early
+	Props.dress(stage, 2, true)
 	stage:Pose(1, "M1_3", { From = 0.12, Speed = 0.05, Fade = 0 })
 	stage:Pose(3, "Shield", { From = 0.3, Speed = 0.1, Fade = 0 })
+	stage:Pose(2, "Doorway", { Speed = 1, At = latch })
+	stage:Rim(2, Look.White, { Side = 1, Width = 0.1 })
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, -28),
+		Vector3.new(6, 7, 14),
+		{ Color = Look.White, Size = 0.1, Wind = Vector3.new(0, 0.1, 3), At = latch }
+	)
+	if not stage.Short then
+		stage:Sound("SceneHum", 0.25)
+	end
+	stage:Sound("SceneLatch", latch)
+	stage:Sound("SceneHum", latch + 0.05)
 	if not stage.Close then
 		return
 	end
@@ -47,49 +67,25 @@ local function theLine(stage: Stage)
 	})
 	line.Parent = stage.Folder
 	stage.Maid:Add(line)
-	stage:Sound("SceneHum", 0.25)
-	stage:Each(function(t)
-		-- It is drawn down from the sky to the floor, and then it is only as tall as a door.
-		local foot = SKY * (1 - Look.smooth(Look.share(t, 0.05, 0.36)))
-		local head = SKY + (Door.Tall - SKY) * Look.smooth(Look.share(t, 0.42, 0.62))
-		line.Size = Vector3.new(0.14 + 0.1 * Look.share(t, 0.5, 0.7), math.max(0.05, head - foot), 0.1)
-		line.CFrame = stage.Origin * DOOR * CFrame.new(1.9, (head + foot) / 2, 0)
-	end)
-end
-
-local CLICK = 0.1 -- seconds until the latch
-local SEEN = 0.55 -- how far the door must be open for him to stand behind it
-
-local function theDoor(stage: Stage)
-	Props.dress(stage, 2, true)
-	stage:Impact(CLICK, { Impacts.gap(Vector3.new(0, 3.6, -33)) })
-	stage:Pose(2, "Doorway", { Speed = 1.2 })
-	stage:Rim(2, Look.White, { Side = 1, Width = 0.1 })
-	Air.motes(
-		stage,
-		Vector3.new(0, 4, -28),
-		Vector3.new(6, 7, 14),
-		{ Color = Look.White, Size = 0.1, Wind = Vector3.new(0, 0.1, 3), At = CLICK }
-	)
-	stage:Sound("SceneLatch", CLICK)
-	stage:Sound("SceneHum", CLICK + 0.05)
-	if not stage.Close then
-		return
-	end
 	local door = Door.new(stage.Folder, stage.Maid, 17)
 	stage:Each(function(t)
-		local open = Look.smooth(Look.share(t, CLICK, stage.Seconds * 0.62))
-		door.Place(stage.Origin * DOOR, open)
-		if t >= CLICK then
-			hush(stage, 0.05)
+		local own = t + early
+		local foot = SKY * (1 - Look.smooth(Look.share(own, LINE, LINE + 0.4)))
+		local head = SKY + (Door.Tall - SKY) * Look.smooth(Look.share(own, SHRINKS, SHRINKS + 0.24))
+		line.Size = Vector3.new(0.18 + 0.1 * Look.share(own, SHRINKS, LATCH), math.max(0.05, head - foot), 0.1)
+		line.CFrame = if t < latch then stage.Origin * DOOR * CFrame.new(1.9, (head + foot) / 2, 0) else Pool.Away
+		local share = Look.smooth(Look.share(t, latch, open))
+		door.Place(if t < latch then Pool.Away else stage.Origin * DOOR, share)
+		if t >= latch then
+			hush(stage, 0.3)
 		end
-		if open < SEEN then
+		if share < SEEN then
 			stage:Place(2, CFrame.new(0, -60, 0))
 		end
 	end)
 end
 
-local STEPS = { { At = 0.2, Z = -18.6, X = 0.2 }, { At = 0.62, Z = -15.4, X = -0.2 } }
+local STEPS = { { At = 0.24, Z = -18.6, X = 0.2 }, { At = 0.72, Z = -15.4, X = -0.2 } }
 
 local function shoes(stage: Stage)
 	hush(stage, 0)
@@ -159,12 +155,12 @@ local function sign(stage: Stage, words: string): (left: number) -> ()
 	end
 end
 
-local GOES_OUT = 0.16 -- seconds
+local GOES_OUT = 0.3 -- seconds
 
 local function theOwner(stage: Stage)
 	hush(stage, 0)
 	stage:Pose(1, "ThrowsArms", { Speed = 1.4 })
-	stage:Pose(1, "Stare", { At = 0.4 })
+	stage:Pose(1, "Stare", { At = 0.5 })
 	stage:Sound("SceneMuffled", 0.1)
 	local owner = stage.Cast[1]
 	local domain = owner and owner.Character.Domain
@@ -176,7 +172,7 @@ local function theOwner(stage: Stage)
 	stage:Focus(8, 4, 0.4)
 	local show = sign(stage, string.upper(Names.text(domain.Name)))
 	for i = 0, 4 do
-		stage:Sound("ScenePop", GOES_OUT + i * 0.09)
+		stage:Sound("ScenePop", GOES_OUT + i * 0.12)
 	end
 	stage:Each(function(t)
 		show(1 - Look.share(t, GOES_OUT, stage.Seconds * 0.86))
@@ -186,7 +182,7 @@ end
 local function notMyBoard(stage: Stage)
 	Props.dress(stage, 2, true)
 	stage:World("Black")
-	stage:Pose(2, "Buttons", { Speed = 1.1 })
+	stage:Pose(2, "Buttons", { Speed = 0.9 })
 	stage:Rim(2, Look.White, { Side = 1 })
 	Air.motes(
 		stage,
@@ -209,7 +205,6 @@ local function handBack(stage: Stage)
 end
 
 return {
-	["A line in the sky"] = theLine,
 	["The door"] = theDoor,
 	Shoes = shoes,
 	["The owner"] = theOwner,

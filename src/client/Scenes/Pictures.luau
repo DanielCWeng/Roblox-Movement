@@ -40,22 +40,28 @@ local AROUND = 1.2 -- studs: what a close-up shows around its part
 local EDGE = 0.12
 local EBONY = Color3.fromRGB(30, 27, 34)
 
-local Pictures = {
-	SECONDS = 0.07, -- four frames of 60: two of a drawn film
-}
+local SECONDS = 0.09 -- five frames of 60: long enough to be seen
+local LAST_SECONDS = 0.24 -- the last one stands
+local CREEP = 0.07 -- how much closer the last one comes meanwhile
+
+local Pictures = {}
+
+local function secondsOf(pictures: { Picture }, index: number): number
+	return pictures[index].Seconds or (if index == #pictures then LAST_SECONDS else SECONDS)
+end
 
 function Pictures.length(pictures: { Picture }): number
 	local all = 0
-	for _, picture in pictures do
-		all += picture.Seconds or Pictures.SECONDS
+	for i in pictures do
+		all += secondsOf(pictures, i)
 	end
 	return all
 end
 
 -- Which one is shown so many seconds after the first began, and how far its time has run.
 function Pictures.at(pictures: { Picture }, passed: number): (number, number)
-	for i, picture in pictures do
-		local long = picture.Seconds or Pictures.SECONDS
+	for i in pictures do
+		local long = secondsOf(pictures, i)
 		if passed < long or i == #pictures then
 			return i, math.clamp(passed / long, 0, 1)
 		end
@@ -76,7 +82,7 @@ local function bright(color: Color3): boolean
 end
 
 -- The camera of a picture: the shot's own, a little closer or rolled, or one of its own.
-function Pictures.view(picture: Picture, cast: { Body? }, lens: CFrame, fov: number): (CFrame, number)
+function Pictures.view(picture: Picture, u: number, cast: { Body? }, lens: CFrame, fov: number): (CFrame, number)
 	local close = picture.Close
 	local body = close and cast[close.Of]
 	local part = body and body.Model:FindFirstChild((close :: any).Part, true) :: BasePart?
@@ -88,7 +94,7 @@ function Pictures.view(picture: Picture, cast: { Body? }, lens: CFrame, fov: num
 			* CFrame.new(0, 0, -close.Studs)
 		return CFrame.lookAt(eye.Position, part.Position) * CFrame.Angles(0, 0, math.rad(close.Roll or 0)), close.Fov
 	end
-	local tall = math.tan(math.rad(fov / 2)) / (picture.Zoom or 1)
+	local tall = math.tan(math.rad(fov / 2)) / ((picture.Zoom or 1) * (1 + CREEP * u))
 	return lens * CFrame.Angles(0, 0, math.rad(picture.Roll or 0)), math.deg(math.atan(tall)) * 2
 end
 

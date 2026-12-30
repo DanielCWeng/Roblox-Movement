@@ -1,8 +1,8 @@
 --!strict
 --[[
 	His impact frames: brass and violet paper, marker spikes like his signature, the double exclamation mark and the arrow of
-	an analysis board. `hit` is what a blow of his looks like, `slam` the rook that falls from above, `blunder` the moment
-	somebody reads a number, `fork` the clean hit of a counter.
+	an analysis board. `hit` is what a blow of his looks like, `slam` the rook that falls from above, `number` the one
+	that comes down on somebody, `answer` the clean hit of a counter.
 ]]
 
 local Canvas = require("../../../Scenes/Canvas")
@@ -51,34 +51,6 @@ local function brilliant(x: number, y: number, size: number, color: Color3, unde
 					-12,
 					tint
 				)
-			end
-		end
-	end
-end
-
--- "??" the same way: a hook of strokes, a stem and a square dot.
-local function blunder(x: number, y: number, size: number, color: Color3, under: Color3): Drawing
-	return function(canvas)
-		for side = -1, 1, 2 do
-			local cx = x + side * 0.36 * size
-			for pass, tint in { under, color } do
-				local fat, layer = (if pass == 1 then 0.07 else 0) * size, Canvas.FRONT + 1 + pass
-				local thick = 0.17 * size + fat
-				local px, py = nil :: number?, nil :: number?
-				for step = 0, 6 do
-					-- From the left end of the hook over the top and back to the middle.
-					local a = math.rad(165 - step * 38)
-					local out = if step == 6 then 0.12 else 0.23
-					local nx, ny = cx + math.cos(a) * out * size, y + 0.24 * size + math.sin(a) * out * size
-					if px and py then
-						local long = math.sqrt((nx - px) ^ 2 + (ny - py) ^ 2)
-						local turn = math.deg(math.atan2(ny - py, nx - px))
-						canvas:Block(layer, (nx + px) / 2, (ny + py) / 2, long + thick * 0.7, thick, turn, tint)
-					end
-					px, py = nx, ny
-				end
-				canvas:Block(layer, cx - 0.02 * size, y - 0.14 * size, thick, 0.26 * size + fat, -6, tint)
-				canvas:Block(layer, cx - 0.05 * size, y - 0.46 * size, 0.18 * size + fat, 0.18 * size + fat, -8, tint)
 			end
 		end
 	end
@@ -146,44 +118,11 @@ function Impacts.slam(at: Vector3): { Picture }
 			Point = at,
 			Zoom = 1.4,
 			Roll = -4,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Marks.lines(CREAM, { Inner = 0.5, Wide = 0.2, Count = 26 }),
 				Marks.burst({ VIOLET, INK }, 0.95, { Count = 11 }),
 				rook(1.5, CREAM, INK, Canvas.BEHIND - 1),
 			}),
-		},
-	}
-end
-
--- of: whose eyes read it.
-function Impacts.blunder(of: number): { Picture }
-	return {
-		{
-			Paper = INK,
-			Ink = BRASS,
-			Edge = INK,
-			Eyes = INK,
-			Close = { Of = of, Part = "Head", Studs = 2.1, Fov = 40, Side = -14, Up = 0.1, Roll = 9, Around = 0.9 },
-			Point = { Of = of, Part = "Head" },
-			Draw = Marks.all({
-				Marks.lines(VIOLET, { Inner = 0.85, Wide = 0.16, Count = 30 }),
-				Marks.slit(INK, 0.36, 9),
-			}),
-			Seconds = 0.09,
-		},
-		{
-			Paper = CREAM,
-			Ink = VIOLET,
-			Edge = INK,
-			Eyes = CREAM,
-			Close = { Of = of, Part = "Head", Studs = 5.2, Fov = 44, Side = 12, Up = -0.6, Roll = -6 },
-			Point = { Of = of, Part = "Head" },
-			Draw = Marks.all({
-				Marks.lines(INK, { Inner = 0.9, Wide = 0.08, Count = 56 }),
-				blunder(-1.0, 0.32, 0.95, BRASS, INK),
-			}),
-			Seconds = 0.1,
 		},
 	}
 end
@@ -216,7 +155,6 @@ function Impacts.hit(by: number, part: string): { Picture }
 			Edge = CREAM,
 			EdgeWidth = 0.08,
 			Point = point,
-			Seconds = 0.1,
 			Draw = Marks.all({
 				Marks.lines(INK, { Inner = 0.9, Wide = 0.14, Count = 28 }),
 				Marks.burst({ BRASS, CREAM }, 0.4),
@@ -261,7 +199,6 @@ function Impacts.lands(at: Vector3): { Picture }
 			Point = at,
 			Zoom = 1.45,
 			Roll = 3,
-			Seconds = 0.1,
 			Draw = Marks.all({
 				Marks.lines(VIOLET, { Inner = 0.8, Wide = 0.16 }),
 				brilliant(1.15, 0.34, 0.7, CREAM, INK),
@@ -291,7 +228,6 @@ function Impacts.number(at: ClientTypes.Spot): { Picture }
 			Point = at,
 			Zoom = 1.3,
 			Roll = 4,
-			Seconds = 0.09,
 			Draw = Marks.all({ Marks.lines(INK, { Inner = 0.75, Count = 38 }), Marks.cracks(CREAM, { Count = 7 }) }),
 		},
 	}
@@ -319,7 +255,6 @@ function Impacts.answer(by: number, part: string): { Picture }
 			Point = point,
 			Zoom = 1.3,
 			Roll = 6,
-			Seconds = 0.1,
 			Draw = Marks.all({
 				Marks.squares(BRASS, { Size = 0.2, Out = true }),
 				Marks.lines(INK, { Inner = 0.75, Count = 34 }),
@@ -355,7 +290,6 @@ function Impacts.pin(at: ClientTypes.Spot): { Picture }
 				Marks.cracks(BRASS, { Count = 9, Wide = 0.09 }),
 				Marks.burst({ BRASS, CREAM }, 0.42, { Count = 11 }),
 			}),
-			Seconds = 0.1,
 		},
 	}
 end
@@ -366,7 +300,6 @@ function Impacts.oneNil(): Picture
 		Paper = VIOLET,
 		Ink = INK,
 		Edge = CREAM,
-		Seconds = 0.12,
 		Draw = Marks.all({
 			Marks.lines(INK, { Inner = 1.1, Wide = 0.12, Count = 36 }),
 			function(canvas)

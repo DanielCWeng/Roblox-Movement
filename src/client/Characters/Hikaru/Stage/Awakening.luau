@@ -15,11 +15,11 @@ type Stage = ClientTypes.Stage
 
 local MINT, AMBER, PAPER, NIGHT = Look.Mint, Look.Amber, Look.Paper, Look.Night
 local WOOD, STEEL = Color3.fromRGB(126, 92, 66), Color3.fromRGB(150, 160, 170)
-local ARROWS, EVERY = 15, 0.03 -- one after another
+local ARROWS, EVERY = 15, 0.02 -- one after another
 local FAN = math.rad(150)
 local ARROWS_STAY = 1
 
-local TICKS_AT = 0.3
+local TICKS_AT = 0.6
 -- The light of the windows only; the hall itself lies in the dark.
 local EMPTY_HALL = { Brightness = -0.14, Contrast = 0.32, Saturation = -0.3, TintColor = Color3.fromRGB(206, 226, 234) }
 
@@ -87,6 +87,7 @@ local function hereHeComes(stage: Stage)
 	stage:Sound("SceneSip", 0.05)
 	stage:Sound("SceneStep", 0.22)
 	stage:Sound("SceneStep", 0.67)
+	stage:Sound("SceneStep", 1.12)
 	local own = stage.Cast[1]
 	if not (stage.Close and own) then
 		return
@@ -108,49 +109,36 @@ local function hereHeComes(stage: Stage)
 end
 
 -- They lie on the floor for a second, for everybody: the ways he can go now.
-local function fifteenArrows(stage: Stage)
-	stage:Pose(1, "Sweeps")
-	stage:Sound("SceneSqueaks", 0.08)
-	stage:Smear(1, "RightHand", 0.14, 0.2, MINT)
-	stage:Rim(1, MINT, { Side = -1 })
-	stage:Grade(Props.Dusk)
-	Air.motes(
-		stage,
-		Vector3.new(0, 3, -4),
-		Vector3.new(18, 7, 18),
-		{ Color = MINT, Glow = true, Count = 40, Wind = Vector3.new(0, 1, -7) }
-	)
-	local own = stage.Cast[1]
-	if stage.Close and own then
-		Costume.Calm(own)
-	end
+local function fifteenArrows(stage: Stage, at: number)
 	local floor = stage.Origin * CFrame.new(0, 0.12, 0)
-	local drawn = 0
-	stage:Each(function(t)
-		while drawn < ARROWS and t >= 0.08 + drawn * EVERY do
-			drawn += 1
-			local turn = FAN * (0.5 - (drawn - 1) / (ARROWS - 1))
-			local way = (floor * CFrame.Angles(0, turn, 0)).LookVector
-			local long = 13 + (drawn * 7 % 5) * 1.7
-			local color = if drawn % 5 == 0 then AMBER elseif drawn % 2 == 0 then PAPER else MINT
+	stage:Sound("SceneSqueaks", at)
+	for i = 1, ARROWS do
+		stage:Once(at + (i - 1) * EVERY, function()
+			local way = (floor * CFrame.Angles(0, FAN * (0.5 - (i - 1) / (ARROWS - 1)), 0)).LookVector
+			local long = 13 + (i * 7 % 5) * 1.7
+			local color = if i % 5 == 0 then AMBER elseif i % 2 == 0 then PAPER else MINT
 			stage.SceneMaid:Add(
 				Fx.arrow(floor.Position + way * 2.6, floor.Position + way * long, 0.6, ARROWS_STAY, color)
 			)
 			Fx.squares(CFrame.lookAlong(floor.Position + way * long, Vector3.yAxis), 2, 7, color)
-		end
-	end)
+		end)
+	end
 end
 
-local LISTENS_AT = 0.36
+local LISTENS_AT = 0.54
+local PULL = 0.75 -- speed of the gesture
 
--- They run into his eyes, and the headphones go down: from now on he listens.
+-- Every line runs into his eyes, the headphones go down, a breath: from now on he listens. Then they all lie at his feet.
 local function justWinning(stage: Stage)
+	stage:Slow(LISTENS_AT - 0.08, 0.2, 0.12)
 	stage:Impact(LISTENS_AT, Impacts.awake())
-	stage:Pose(1, "PhonesOff", { Speed = 1.15, Fade = 0 })
+	fifteenArrows(stage, LISTENS_AT + 0.02)
+	stage:Pose(1, "PhonesOff", { Speed = PULL, Fade = 0 })
 	stage:Face(1, "Fierce", LISTENS_AT)
 	stage:Sound("ScenePhones", 0.05)
+	stage:Swell(0, LISTENS_AT - 0.08)
 	stage:Sound("SceneBeat", LISTENS_AT)
-	stage:Sound("SceneSlap", LISTENS_AT)
+	stage:Blow("SceneSlap", LISTENS_AT)
 	Air.shock(stage, LISTENS_AT, Vector3.new(0, 0.3, 0), 24, MINT, 0.5)
 	Air.shatter(stage, LISTENS_AT, Vector3.zero, 4.5, { Hang = 0.5, Lift = 5 })
 	Air.dust(stage, LISTENS_AT, Vector3.zero, 8, { Count = 20 })
@@ -183,10 +171,10 @@ local function justWinning(stage: Stage)
 			awake = true
 			Costume.Awaken(own)
 		end
-		Props.phones(own, (t * 1.15 - 0.13) / 0.27)
+		Props.phones(own, (t * PULL - 0.13) / 0.27)
 		local eyes = stage.Origin * CFrame.new(0, 4.5, -0.7)
 		for i, arrow in arrows do
-			local u = math.clamp((t - i * 0.009) / 0.2, 0, 1)
+			local u = math.clamp((t - i * 0.018) / 0.22, 0, 1)
 			local side = if i % 2 == 0 then 1 else -1
 			local from = eyes * Vector3.new(side * (1.4 + i * 0.22), ((i * 5) % 7 - 3) * 0.5, -5 + i % 3)
 			local to = eyes * Vector3.new(side * 0.28, 0, 0)
@@ -202,6 +190,5 @@ end
 return {
 	["No-show"] = noShow,
 	["Here he comes"] = hereHeComes,
-	["Fifteen arrows"] = fifteenArrows,
 	["Just winning"] = justWinning,
 }

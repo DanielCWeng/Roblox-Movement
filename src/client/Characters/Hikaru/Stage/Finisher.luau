@@ -22,7 +22,7 @@ local MINT, AMBER, PAPER = Look.Mint, Look.Amber, Look.Paper
 local SKIN, SLEEVE = Color3.fromRGB(236, 196, 160), Color3.fromRGB(24, 28, 38)
 local LANDS = CFrame.new(0, 0, -24) -- where the king comes down
 local CROWD, APART, ROW = 7, 3.4, -28 -- how many watch, and where they stand
-local FULL, SHORT = 0.8, 0.4 -- seconds into "Into the crowd": the king lands and the damage with it
+local FULL, SHORT = 1, 0.45 -- seconds into "Into the crowd": the king lands and the damage with it
 
 -- Wooden figures, made while the first shots run, so that nothing stutters when they are needed.
 local function invite(stage: Stage)
@@ -48,38 +48,9 @@ local function invite(stage: Stage)
 	end)
 end
 
-local KICKS_AT = 0.24
-
--- The last kick: into the steps of the wind-up, three pictures, and the body gives way.
-local function mate(stage: Stage)
-	invite(stage)
-	stage:Impact(KICKS_AT, Impacts.kick(1, "LeftFoot", 14))
-	stage:Strike(1, "Increment", KICKS_AT, { Fade = 0 })
-	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.3 })
-	stage:Pose(2, "Struck", { At = KICKS_AT, Fade = 0, From = 0.08, Speed = 0.6 })
-	stage:Twos(0, KICKS_AT - 0.05)
-	stage:Smear(1, "LeftFoot", KICKS_AT - 0.07, 0.16, MINT)
-	stage:Rim(1, MINT, { Side = -1 })
-	stage:Rim(2, AMBER, { Side = 1 })
-	stage:Shake(KICKS_AT, Vector3.new(0.45, 0.15, 0), 0.3, 5)
-	stage:Grade(Props.Dusk)
-	stage:Sound("SceneSlap", KICKS_AT)
-	stage:Sound("SceneTick")
-	Air.dust(stage, KICKS_AT, Vector3.new(0, 0, -4.6), 4, { Way = Vector3.new(0, 0.05, -1), Count = 16 })
-	Air.motes(
-		stage,
-		Vector3.new(0, 4, -3),
-		Vector3.new(12, 7, 10),
-		{ Color = MINT, Glow = true, Count = 26, Size = 0.08 }
-	)
-	stage:Each(function(t)
-		stage:Place(2, CFrame.new(0, 0, -5 - 1.6 * Props.smooth((t - KICKS_AT) / 0.25)) * CFrame.Angles(0, math.pi, 0))
-	end)
-end
-
 local TABLE = 2.52 -- its top
-local GRIPS = 0.36 -- seconds until the fingers are shut
-local PULLS = 0.5 -- and until it leaves its square
+local GRIPS = 0.62 -- seconds until the fingers are shut
+local PULLS = 0.82 -- and until it leaves its square
 local KING = 1.05
 local SQUARE = 0.45
 local LEFT = {
@@ -96,7 +67,7 @@ local GRIP = CFrame.new(0.42, 1.38, 0.98) * Build.turn(-36, 0, 0)
 local function heTakesIt(stage: Stage)
 	invite(stage)
 	stage:World("Table")
-	stage:Pose(1, "TakesKing")
+	stage:Pose(1, "TakesKing", { Speed = 0.6 })
 	stage:Sound("SceneTakesKing", GRIPS)
 	if not stage.Close then
 		return
@@ -131,8 +102,8 @@ local function heTakesIt(stage: Stage)
 	local foot = stage.Origin * CFrame.new(-0.25, TABLE + 0.25, -0.25)
 	stage:Each(function(t)
 		-- Hangs over it, spread, and then it is shut.
-		local comes = 0.35 * Props.smooth(t / 0.22) + 0.65 * Props.falls((t - 0.24) / (GRIPS - 0.24))
-		local lifts = Props.over((t - PULLS) / 0.24) * 1.1
+		local comes = 0.35 * Props.smooth(t / 0.4) + 0.65 * Props.falls((t - 0.46) / (GRIPS - 0.46))
+		local lifts = Props.over((t - PULLS) / 0.3) * 1.1
 		if t < PULLS then
 			lifts = 0
 		end
@@ -143,14 +114,15 @@ local function heTakesIt(stage: Stage)
 	end)
 end
 
-local THROWS = 13 / 60 -- in his pose
+local THROWS = 0.42
+local IN_HIS_POSE = 13 / 60
 
-local function up(stage: Stage)
+-- He looks at us, and it is already gone.
+local function overHisShoulder(stage: Stage)
 	invite(stage)
 	stage:World("Stand")
-	stage:Pose(1, "OverShoulder")
+	stage:Pose(1, "OverShoulder", { Speed = IN_HIS_POSE / THROWS })
 	stage:Sound("SceneTurns", THROWS)
-	stage:Twos(0, THROWS - 0.06)
 	stage:Smear(1, "RightHand", THROWS - 0.05, 0.14, MINT)
 	stage:Rim(1, PAPER, { Side = 1 })
 	stage:Whip(THROWS + 0.03, 0.16, 90)
@@ -163,7 +135,7 @@ local function up(stage: Stage)
 		local since = t - THROWS
 		local held = stage.Origin * CFrame.new(0.85, 2.3, -1.7)
 		if since < 0 then
-			king:PivotTo(held * CFrame.new(0.2 * t, 3 * math.max(0, t - 0.12) * 9, 0))
+			king:PivotTo(held * CFrame.new(0.1 * t, 27 * math.max(0, t - THROWS + 0.1), 0))
 		else
 			king:PivotTo(
 				stage.Origin
@@ -181,6 +153,7 @@ local function intoTheCrowd(stage: Stage)
 	stage:Pose(2, "GetUp", { Speed = 0 })
 	local hitsAt = if stage.Short then SHORT else FULL
 	stage:Impact(hitsAt, Impacts.landing(LANDS.Position, 1.1))
+	stage:Slow(hitsAt, 0.2, 0.2) -- everything it has thrown up hangs there
 	stage:Rim(1, MINT, { Side = -1, Width = 0.08 })
 	stage:Shake(hitsAt, Vector3.new(0, 0.5, 0), 0.5, 3)
 	stage:Grade({ Contrast = 0.22, Brightness = -0.07, TintColor = Color3.fromRGB(206, 232, 236) })
@@ -194,7 +167,8 @@ local function intoTheCrowd(stage: Stage)
 		Vector3.new(14, 8, 14),
 		{ Color = PAPER, Glow = true, Count = 30, Size = 0.06, Wind = Vector3.new(0, 0.6, 5) }
 	)
-	stage:Sound("SceneCatch", hitsAt)
+	stage:Swell(0, hitsAt - 0.12)
+	stage:Blow("SceneCatch", hitsAt)
 	stage:Sound("SceneCheer", hitsAt + 0.12)
 	local king = Kings.of(stage, if stage.Close then 3.4 else 1.6)
 	stage.Maid:Add(king)
@@ -256,9 +230,8 @@ local function handBack(stage: Stage)
 end
 
 return {
-	Mate = mate,
 	["He takes it"] = heTakesIt,
-	Up = up,
+	["Over his shoulder"] = overHisShoulder,
 	["Into the crowd"] = intoTheCrowd,
 	["Hand back"] = handBack,
 }

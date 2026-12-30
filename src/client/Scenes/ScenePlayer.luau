@@ -45,7 +45,7 @@ type Playing = SceneStage.Scene & {
 	Mirrored: boolean, -- something is in the way of this shot's camera
 	Reach: number, -- 1, or less: how far from what it looks at the camera may be
 	Aside: { [Body]: boolean }, -- people who aren't in the scene and would stand in front of its camera
-	Title: { Text: string, At: number }?, -- waits until the shot is this far (Shot.TitleAt)
+	Words: { { At: number, Say: () -> () } }, -- title and line of this shot, until it is this far (Shot.TitleAt, CaptionAt)
 	Entered: boolean, -- the world has changed
 	Free: boolean, -- the controls are back
 	Given: boolean, -- the camera is back
@@ -58,6 +58,7 @@ local LONG_FLIGHT = 12 -- studs a camera may travel in a shot with reduced motio
 local CALM_FOV = 10
 local BODY_WIDE = 1.8 -- studs from the middle of somebody to their hands
 local WIDEST = 2.2 -- a phone on its side
+local LEAST_SAID = 1.2 -- seconds a line stays, also over the next shot
 local ELBOW_ROOM = 5 -- studs in front of the lens that are always kept free
 
 local ScenePlayer = {}
@@ -262,6 +263,7 @@ local function open(message: any): Playing?
 		Mirrored = false,
 		Reach = 1,
 		Aside = {},
+		Words = {},
 		Entered = false,
 		Free = not involved,
 		Given = false,
@@ -471,20 +473,32 @@ local function announce(scene: Playing, shot: Types.Shot, seconds: number)
 	if shot.Caption then
 		local speaker = speakerOf(scene, shot)
 		local words = Names.text(shot.Caption)
-		Events.Said:Fire(speaker, words, seconds)
-		if speaker then
-			Sounds.voice(speaker, words, if scene.Close then "Scene" else nil)
-		end
+		local at = shot.CaptionAt or 0
+		table.insert(scene.Words, {
+			At = at,
+			Say = function()
+				Events.Said:Fire(speaker, words, math.max(LEAST_SAID, seconds - at))
+				if speaker then
+					Sounds.voice(speaker, words, if scene.Close then "Scene" else nil)
+				end
+			end,
+		})
 	end
-	if shot.Title and scene.Viewer ~= "Watcher" then
-		scene.Title = { Text = shot.Title, At = shot.TitleAt or 0 }
+	local title = shot.Title
+	if title and scene.Viewer ~= "Watcher" then
+		table.insert(scene.Words, {
+			At = shot.TitleAt or 0,
+			Say = function()
+				Events.Titled:Fire(title, nil)
+			end,
+		})
 	end
 end
 
 local function enterShot(scene: Playing, index: number, t: number)
 	leaveShot(scene)
 	scene.ShotIndex = index
-	scene.Title = nil
+	table.clear(scene.Words)
 	local entry = scene.List[index]
 	local shot = entry.Shot
 	if scene.Close then
@@ -540,10 +554,12 @@ local function step(scene: Playing)
 	end
 	local shot = scene.Shot
 	if shot then
-		local title = scene.Title
-		if title and shot.Tools.inner(t) >= title.At then
-			scene.Title = nil
-			Events.Titled:Fire(title.Text, nil)
+		for i = #scene.Words, 1, -1 do
+			local one = scene.Words[i]
+			if one and shot.Tools.inner(t) >= one.At then
+				table.remove(scene.Words, i)
+				one.Say()
+			end
 		end
 		local problem = SceneStage.step(shot, t, scene.Given)
 		if problem then

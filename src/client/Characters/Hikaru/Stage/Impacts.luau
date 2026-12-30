@@ -122,67 +122,11 @@ function Impacts.kick(by: number, part: string, turn: number): { Picture }
 			Point = point,
 			Zoom = 0.95,
 			Roll = -5,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Marks.streaks(INK, turn, { Count = 30, Wide = 0.09, Free = 0.3 }),
 				Marks.slash(PAPER, turn, 0.14, BEHIND - 2),
 				Marks.slash(AMBER, turn + 4, 0.04, FRONT),
 			}),
-		},
-	}
-end
-
--- Every move at once goes into one eye.
-function Impacts.overload(of: number): { Picture }
-	local head = { Of = of, Part = "Head" }
-	return {
-		{
-			Paper = INK,
-			Ink = MINT,
-			Edge = INK,
-			Eyes = PAPER,
-			Close = { Of = of, Part = "Head", Studs = 4.2, Fov = 42, Side = -28, Up = -10, Roll = -8 },
-			Point = head,
-			Seconds = 0.09,
-			Draw = Impacts.arrows({ PAPER, MINT, AMBER }, 20, 0.95, 0.06),
-		},
-		{
-			Paper = PAPER,
-			Ink = INK,
-			Edge = MINT,
-			EdgeWidth = 0.1,
-			Close = { Of = of, Part = "Head", Studs = 5.4, Fov = 46, Side = 16, Up = -0.8, Roll = 7 },
-			Point = head,
-			Draw = Marks.all({ Impacts.arrows({ INK, DEEP, AMBER }, 26, 0.8, 0.075) }),
-		},
-	}
-end
-
--- One second, as two pictures: before and after.
-function Impacts.flick(): { Picture }
-	return {
-		{
-			Paper = INK,
-			Ink = MINT,
-			Edge = INK,
-			Draw = Marks.all({
-				Marks.lines(DEEP, { Inner = 1, Wide = 0.12, Count = 40 }),
-				Shapes.draw(Shapes.digits("1:00"), 1.05, PAPER, { At = { 0, -0.15 }, Turn = -5, Edge = DEEP }),
-			}),
-			Zoom = 1.1,
-			Seconds = 0.1,
-		},
-		{
-			Paper = MINT,
-			Ink = INK,
-			Edge = PAPER,
-			Draw = Marks.all({
-				Marks.squares(PAPER, { Size = 0.2, Out = true }),
-				Shapes.draw(Shapes.digits("0:59"), 1.25, INK, { At = { 0, -0.2 }, Turn = 7, Edge = PAPER }),
-			}),
-			Zoom = 1.3,
-			Roll = 6,
-			Seconds = 0.1,
 		},
 	}
 end
@@ -199,7 +143,6 @@ function Impacts.awake(): { Picture }
 			Eyes = AMBER,
 			Close = { Of = 1, Part = "Head", Studs = 2.4, Fov = 40, Side = 0, Up = 0.05, Roll = 5 },
 			Point = head,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Marks.lines(MINT, { Inner = 1.1, Wide = 0.05, Count = 40 }),
 				Marks.slit(INK, 0.34, 5),
@@ -213,7 +156,6 @@ function Impacts.awake(): { Picture }
 			Eyes = AMBER,
 			Close = { Of = 1, Part = "Head", Studs = 6.4, Fov = 50, Side = 14, Up = -1.6, Roll = -7 },
 			Point = head,
-			Seconds = 0.08,
 			Draw = Marks.all({
 				Impacts.dial(INK, INK, 0.98, 0),
 				Marks.squares(DEEP, { Size = 0.17, Out = true, Reach = 1.9 }),
@@ -227,7 +169,6 @@ function Impacts.awake(): { Picture }
 			Eyes = INK,
 			Close = { Of = 1, Part = "Head", Studs = 8.5, Fov = 54, Side = -16, Up = -2.6, Roll = 9 },
 			Point = head,
-			Seconds = 0.08,
 			Draw = Impacts.arrows({ MINT, AMBER, PAPER }, 15, 0.7, 0.07, true),
 		},
 	}
@@ -267,7 +208,6 @@ function Impacts.landing(at: ClientTypes.Spot, tall: number): { Picture }
 			Point = at,
 			Zoom = 1.3,
 			Roll = 4,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Impacts.arrows({ INK, DEEP, PAPER }, 15, tall * 0.55, 0.075, true),
 				Shapes.draw(Shapes.King, tall * 1.1, PAPER, { Edge = INK, Layer = BEHIND - 1 }),
@@ -300,34 +240,11 @@ function Impacts.caught(by: number, part: string): { Picture }
 			Point = point,
 			Zoom = 1.35,
 			Roll = -7,
-			Seconds = 0.1,
 			Draw = Marks.all({
 				Impacts.dial(MINT, AMBER, 0.95, 0),
 				Marks.lines(INK, { Inner = 1.15, Wide = 0.07, Count = 44 }),
 			}),
 		},
-	}
-end
-
--- What is left on his clock when the other one's flag falls.
-function Impacts.time(text: string): Picture
-	return {
-		Paper = INK,
-		Ink = MINT,
-		Edge = INK,
-		Eyes = INK,
-		Seconds = 0.12,
-		Zoom = 1.1,
-		Roll = 5,
-		Draw = Marks.all({
-			Impacts.arrows({ DEEP }, 24, 1.1, 0.07),
-			Shapes.draw(
-				Shapes.digits(text),
-				0.64,
-				AMBER,
-				{ At = { 0, 0.24 }, Turn = -5, Edge = INK, EdgeWide = 0.07, Layer = BEHIND - 2 }
-			),
-		}),
 	}
 end
 

@@ -111,7 +111,6 @@ function Impacts.boop(of: number): { Picture }
 			Eyes = IVORY,
 			Point = { Of = of, Part = "RightHand" },
 			Zoom = 1.15,
-			Seconds = 0.1,
 			Draw = Impacts.star(GOLD, 0.24, 12, FRONT),
 		},
 	}
@@ -129,7 +128,6 @@ function Impacts.show(): { Picture }
 			Eyes = GOLD,
 			Point = middle,
 			Draw = Marks.all({ Impacts.rays(PALE, 14), Impacts.bulbs(IVORY, ROSE) }),
-			Seconds = 0.09,
 		},
 		{
 			Paper = INK,
@@ -140,7 +138,6 @@ function Impacts.show(): { Picture }
 			Zoom = 1.25,
 			Roll = -6,
 			Draw = Marks.all({ Impacts.rays(VIOLET, 14, 12), Impacts.bulbs(GOLD, ROSE) }),
-			Seconds = 0.09,
 		},
 	}
 end
@@ -160,7 +157,6 @@ function Impacts.caught(of: number): { Picture }
 				Impacts.cone(ROSE, 1.3, 1.3, 3),
 				Impacts.cone(PALE, 0.1, 0.95, 4),
 			}),
-			Seconds = 0.09,
 		},
 		{
 			Paper = GOLD,
@@ -170,7 +166,6 @@ function Impacts.caught(of: number): { Picture }
 			Zoom = 1.15,
 			Roll = 5,
 			Draw = Marks.lines(INK, { Inner = 0.95, Wide = 0.1, Count = 34 }),
-			Seconds = 0.08,
 		},
 	}
 end
@@ -213,7 +208,6 @@ function Impacts.loud(of: number, way: number): { Picture }
 				Impacts.star(IVORY, 0.95, 14),
 				Impacts.bulbs(GOLD, IVORY),
 			}),
-			Seconds = 0.09,
 		},
 	}
 end
@@ -230,7 +224,6 @@ function Impacts.grin(): { Picture }
 			Close = { Of = 1, Part = "Head", Studs = 4.4, Fov = 38, Side = 14, Up = -14, Roll = 8, Around = 2 },
 			Point = { Of = 1, Part = "Head" },
 			Draw = Impacts.cone(VIOLET, 0.5, 1.9, 2),
-			Seconds = 0.13,
 		},
 	}
 end
@@ -260,7 +253,6 @@ function Impacts.crowned(): { Picture }
 				Impacts.rays(VIOLET, 12)(canvas, x, y + 0.45, random, u)
 				crown(GOLD, 0.62)(canvas, x, y + 0.24, random, u)
 			end,
-			Seconds = 0.1,
 		},
 		{
 			Paper = GOLD,
@@ -275,7 +267,6 @@ function Impacts.crowned(): { Picture }
 				crown(ROSE, 0.7)(canvas, x, y + 0.27, random, u)
 				Impacts.bulbs(IVORY, ROSE)(canvas, x, y, random, u)
 			end,
-			Seconds = 0.1,
 		},
 	}
 end
@@ -296,7 +287,6 @@ function Impacts.decided(won: boolean): { Picture }
 				Impacts.bulbs(if won then IVORY else INK, ROSE),
 			}),
 			Roll = if won then -4 else 4,
-			Seconds = 0.12,
 		},
 	}
 end
@@ -326,7 +316,6 @@ function Impacts.photographs(of: number, part: string): { Picture }
 			Zoom = 1.2,
 			Roll = 6,
 			Draw = Marks.all({ Impacts.rays(VIOLET, 10, 9), Impacts.star(ROSE, 1.05, -10) }),
-			Seconds = 0.09,
 		},
 	}
 end

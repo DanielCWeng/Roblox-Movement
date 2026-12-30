@@ -174,6 +174,7 @@ export type Shot = {
 	Title: string?,
 	TitleAt: number?, -- seconds into the shot, for a title that lets the impact frames go first
 	Caption: Text?,
+	CaptionAt: number?, -- the same for the line: said when there is something to say it about
 	By: string?, -- who speaks, when it isn't the caster
 }
 

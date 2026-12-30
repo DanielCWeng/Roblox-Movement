@@ -163,6 +163,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 		)
 	end
 
+	local covered = false -- an impact frame shows: whatever hangs in the air near the figures would be right at its lens
 	stage.Rim = function(_, index, color, options)
 		local body = stage.Cast[index]
 		if not body or not stage.Close then
@@ -171,7 +172,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 		local o: any = options or {}
 		local figure = Figures.new(body, stage.Folder, stage.Maid, false)
 		table.insert(after, function(t, lens)
-			if t >= (o.At or 0) and t <= (o.To or math.huge) then
+			if not covered and t >= (o.At or 0) and t <= (o.To or math.huge) then
 				Figures.rim(figure, lens, o.Side or 1, o.Width or 0.07, color)
 			else
 				Figures.hide(figure)
@@ -187,7 +188,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 		local spike: Ink.Shape? = nil
 		local trail: { { At: number, Point: Vector3 } } = {}
 		table.insert(after, function(t, lens)
-			local shown = t >= at and t <= at + long
+			local shown = not covered and t >= at and t <= at + long
 			if not shown then
 				if spike then
 					Ink.release(spike)
@@ -289,6 +290,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 		end,
 		draw = function(raw, lens, fov)
 			local t = inner(raw)
+			covered = picture(raw) ~= nil
 			for i = #after, 1, -1 do
 				local ok, problem: any = pcall(after[i], t, lens, fov)
 				if not ok then

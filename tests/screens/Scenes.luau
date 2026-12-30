@@ -61,7 +61,13 @@ return {
 					if body ~= own and id > 0 then
 						body.Model:SetAttribute("Title", "PaperCrown")
 						body.Model:SetAttribute("Safe", true)
-						game.Events.HitSeen:Fire({ Attacker = own.Id, Victim = id, Damage = 41, Outcome = "Hit" })
+						game.Events.HitSeen:Fire({
+							Attacker = own.Id,
+							Victim = id,
+							Damage = 41,
+							Outcome = "Hit",
+							At = body.Root.Position,
+						})
 						game.Events.KnockoutSeen:Fire({
 							Victim = id,
 							By = own.Id,
@@ -313,6 +319,7 @@ return {
 						Damage = 3,
 						MoveId = move,
 						Outcome = "Hit",
+						At = own.Root.Position,
 					})
 				end
 			end)

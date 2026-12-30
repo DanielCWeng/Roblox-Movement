@@ -132,7 +132,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"LowerTorso",
 			"Block",
 			Vector3.new(0.98, 1.25, 0.12),
-			at(0.54 * side, -0.42, 0.58) * turn(-10, 0, 5 * side),
+			at(0.54 * side, -0.42, 0.66) * turn(-10, 0, 5 * side),
 			cloth,
 			"Tail" .. letter
 		)
@@ -187,7 +187,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 
 	-- Curls: a lot of them.
 	disc("Head", 1.2, 0.3, at(0, 0.54, 0.06), HAIR)
-	add("Head", "Block", Vector3.new(1.06, 0.7, 0.3), at(0, 0.12, 0.44), HAIR)
+	add("Head", "Block", Vector3.new(1.06, 0.74, 0.36), at(0, 0.1, 0.46), HAIR)
 	for i, curl in CURLS do
 		add(
 			"Head",

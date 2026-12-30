@@ -181,7 +181,7 @@ return function(T)
 	end
 
 	T.describe("A server of", function()
-		for _, plan in { { 2, 60, 1 }, { 6, 60, 2 }, { 12, 40, 3 }, { 20, 30, 4 } } do
+		for _, plan in { { 2, 60, 1 }, { 6, 60, 2 }, { 12, 40, 3 }, { 20, 20, 4 } } do
 			T.it(`{plan[1]}`, function()
 				simulate(plan[1], plan[2], plan[3])
 			end)

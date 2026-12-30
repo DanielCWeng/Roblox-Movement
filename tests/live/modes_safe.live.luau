@@ -134,6 +134,7 @@ return function(T)
 			local crowd = Crowd.new({
 				guests = { { name = "Owner", userId = 50 }, { name = "Friend", userId = 51 } },
 				privateOwner = 50,
+				map = true, -- partners only come where there is a town
 			})
 			local owner, friend = crowd.guests[1], crowd.guests[2]
 			owner:ask("Begin")

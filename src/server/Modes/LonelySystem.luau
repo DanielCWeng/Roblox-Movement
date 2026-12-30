@@ -49,7 +49,7 @@ end
 return {
 	Needs = { "JoinSystem", "SparringSystem" },
 	start = function()
-		if (Config.Place :: any).Empty then
+		if Config.Place.Empty then
 			return -- an empty table is for trying out the fight, and nobody should walk into that
 		end
 		-- A partner that was knocked out comes back as somebody new with the same name.

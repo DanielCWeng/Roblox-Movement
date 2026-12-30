@@ -201,4 +201,30 @@ return function(T)
 			T.eq(a:session().Knockouts, 1)
 		end)
 	end)
+
+	T.describe("A server with hardly anybody on it", function()
+		T.it("has partners of clockwork until enough people have come", function()
+			local crowd =
+				Crowd.new({ guests = 1, lonely = true, map = true, set = { "Game.LonelyServer.AfterSeconds=1" } })
+			local function partners(): number
+				local count = 0
+				for _, fighter in crowd.fighters.all() do
+					if not fighter.Player and string.find(fighter.Name, "^Clockwork") and fighter.Arena == "Town" then
+						count += 1
+					end
+				end
+				return count
+			end
+			T.truthy(crowd:waitFor(6, function()
+				return partners() == 2
+			end))
+			for i = 2, 4 do
+				crowd:join(`G{i}`)
+			end
+			T.truthy(crowd:waitFor(30, function()
+				return partners() == 0
+			end))
+			T.eq(#crowd:errors(), 0, table.concat(crowd:errors(), "\n"))
+		end)
+	end)
 end

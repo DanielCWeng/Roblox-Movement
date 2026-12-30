@@ -19,11 +19,11 @@ return function(T)
 			for _, good in Config.Goods do
 				if good.Kind == "CostumeColors" then
 					T.truthy(Roster.All[good.Character], `{good.Character} is nobody`)
-					T.equal(#good.Colors, 3)
+					T.eq(#good.Colors, 3)
 					count += 1
 				end
 			end
-			T.equal(count, 6)
+			T.eq(count, 6)
 		end)
 	end)
 end

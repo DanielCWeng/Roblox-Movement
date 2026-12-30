@@ -86,7 +86,7 @@ Gamepad: D-pad left accepts while the card is visible; on touch the card is a bu
 The place is described in MAP.md. Rules here:
 - Board at each bay, hold E: *Dummy does:* Stand, Block, Block after first hit, Hit back, Dash, Throw, Jump. *Partner:* Easy, Normal, Hard, any character. *For me:* no cooldowns, full meter, endless awakening. *Show:* frame bar, hit boxes, damage and stun numbers. All only valid inside the bay and only for you.
 - Frame bar: the last two moves as coloured strips (wind-up, active, recovery), with "you're free {n} frames earlier/later".
-- **Combo lessons:** three verified routes per character (`tests/Combos.luau` → list on the move page). Each shows the buttons, lights them up when it's time, and says at which step it broke. No reward except a tick.
+- **Combo lessons:** the verified routes of each character (`shared/Combos.luau`; also on the move page). Each shows the buttons, lights them up when it's time, and says at which step it broke. No reward except a tick.
 - Dummies heal when left alone for 5 s. K.O.s here count for nothing.
 
 ## 8. The tutorial

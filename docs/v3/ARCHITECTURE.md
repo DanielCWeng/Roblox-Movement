@@ -1,0 +1,257 @@
+# Architecture
+
+How the code is cut up so that eleven lanes can write it at the same time and it reads as if one person had written it. Who owns which file: [PLAN.md](PLAN.md).
+
+## 1. Six rules
+
+1. **One owner per thing.** One module decides walking speed, one the direction of the body, one health, one the camera. Everybody else asks it. The list is in FEEL.md, section 1; for the server in section 3 below.
+2. **Nobody edits a list.** Systems, characters, districts and screens are found by name. Adding one means adding a file.
+3. **The server decides, the client answers at once.** Hits, health, stuns, cooldowns: server. Poses, effects, own movement: client, started before the server knows.
+4. **Rules are pure.** `shared/Core` and the data files know no Roblox objects and are tested in Lune. What touches Roblox is thin.
+5. **Numbers live in data.** `shared/Config` for the game, `shared/Characters/<Id>.luau` for a character. A number in code that somebody might want to turn is a mistake.
+6. **Whatever starts must end.** Everything that is created goes into a `Maid` (Trove) that belongs to a cast, a body, a shot or a domain.
+
+## 2. The tree
+
+```
+src/shared/      -> ReplicatedStorage.Shared
+  Types, Messages      the shapes everybody agrees on
+  Net, Check           the only place with remotes; clients' messages are checked and limited here
+  Boot, Names          starts systems; parody or real names
+  Config/              Feel Fight Practice Game Goods Place Art Settings
+  Characters/<Id>      one data file per character
+  Combos               routes that always work
+  Core/                pure rules, tested
+  Vendor/              other people's code, unchanged
+src/server/      -> ServerScriptService.Server
+  Main.server          two lines
+  Events               "this happened", for whoever wants to know
+  Fight/               fighters, moves, hits, statuses, projectiles, minions, grabs, awakenings, domains, scenes
+  Body/                input, history (lag compensation), pushes, ragdoll, slow motion, movement check
+  Characters/<Id>/     the character's behaviour on the server
+  Sparring/ World/ Modes/
+src/client/      -> StarterPlayerScripts.Client
+  Main.client, Events, Bodies, Vitals
+  Control/             input, movement, motion, facing, shift lock, prediction
+  View/                camera
+  Anim/ Fx/ Sound/ Model/     shared tools for looks
+  Moves/ Scenes/       plays moves and cutscenes for every body
+  Characters/<Id>/     the character's looks
+  Screens/ Modes/ World/
+```
+
+**Require** by path: `./Sibling`, `../Folder/Module`, `@game/ReplicatedStorage/Shared/...`. In an `init.luau`, `./` is the folder that contains the module's folder, `@self/` its own.
+What a Lune test loads (`shared/Core`, `shared/Config`, `shared/Characters`, `Scenes.luau`) must not use `@game/` or Roblox globals.
+
+## 3. Starting and running
+
+**Boot.** `Main` calls `Boot.run`, which loads every ModuleScript whose name ends in `System`:
+
+```lua
+return {
+	Needs = { "FightSystem" }, -- started before me; optional
+	init = function() end,     -- connect things; never yield
+	start = function() end,    -- own thread; may yield
+}
+```
+A system that fails is reported and left out; the others run. Only `*System` modules may do something when they are loaded; all others return functions.
+
+**Server, one loop, 60 steps a second** (`Fight/FightSystem`; the order is fixed):
+
+| Step | Module | Does |
+|---|---|---|
+| 1 | Body/InputIntake | Due buttons → move, dash, block, escape |
+| 2 | Fight/Fighters | Own time, statuses, regeneration, plug-ins' `Step` |
+| 3 | Fight/Moves | Continues move threads whose frame has come. Hits happen here |
+| 4 | Fight/Projectiles | |
+| 5 | Fight/Minions | |
+| 6 | Fight/Domains | |
+| 7 | Body/History | Remembers where everybody is |
+| 8 | Body/MoveBudget | Movement check |
+
+**Client, one drawn frame:**
+
+| When | Owner | Does |
+|---|---|---|
+| `BindToRenderStep` Input | Control/Input | Devices → buttons → Predict |
+| Character + 1 | Control/ControlSystem | Movement (speed), then Facing (direction) |
+| Camera (Roblox) | Roblox | Orbit, zoom |
+| Camera + 1 | View/CameraSystem | Shoulder, follow, FOV, shake; or the scene that has taken the camera |
+| Camera + 2 | Screens | World tags, HUD |
+| `PreSimulation` 1 | Control/Motion | Own velocity |
+| `PreSimulation` 2 | Anim/AnimatorSystem | Every body's joints, on its own time |
+| `PreSimulation` 3 | Moves/MovesSystem | Cues that wait for a frame, projectiles, minions |
+
+**Who owns what on the server:** health `Fight/Hits` · position and speed `Body/Push` and `Fighters.place` · a fighter's time `Body/SlowMotion` · starting and stopping moves `Fight/Moves` · Arena and Safe `Fighters` (Modes and Domains ask) · saved data `Modes/Profiles`.
+
+**Time.** A fighter's own time (`Fighters.time`, `Bodies.time`) runs slower in slow motion and stops in hitstop. Moves, stuns, cooldowns, poses and effects follow it. `os.clock()` is only for things that concern nobody's body. Frames are 1/60 s; `Core/Frames` converts.
+
+**Arenas.** A fighter is in "Town", "Duel1" to "Duel4" or "Domain1" to "Domain4". Two fighters meet only in the same one. `Fighters.canHurt` is the only place that asks.
+
+## 4. A character on the server
+
+`src/server/Characters/<Id>/init.luau` returns a `Kit` (`Fight/FightTypes`). Nothing else has to be registered. Large kits: one file per move beside it, required with `@self/`.
+
+```lua
+local Kit: FightTypes.Kit = {
+	Moves = { -- by Move.Kind; Kinds not listed here come from Fight/Behaviours
+		EnPassant = require("@self/EnPassant"),
+	},
+	BeforeHit = function(fighter, blow) ... end,
+	Domain = { Opened = ..., Step = ..., Closed = ... },
+}
+```
+
+**A behaviour is a function that runs from top to bottom.** The runner has already checked (cooldown, stun, cost, target), started the cooldown, set facing, speed, armour, i-frames and `Motion` from the data, and told the clients.
+
+```lua
+return function(cast)
+	cast:Startup()                          -- until the first active frame
+	local hit = cast:Sweep(cast.Move.Active) -- everyone at most once
+	if #hit > 0 and cast:Again() then
+		cast:Turn("EnPassantAgain")           -- goes on as another move of the data file
+		cast:Startup()
+		cast:Give(hit[1])
+	end
+	cast:Recover()
+end
+```
+
+- When the fighter is interrupted, the thread is cancelled during the wait it is in and `cast.Maid` is cleaned. Therefore **nothing after a wait may be needed for tidying up**: what must happen in any case goes into the Maid.
+- `cast.Aim` is the aim at the press, `cast.Fighter.Aim` the live one. Steerable things read the live one.
+- Damage only through `cast:Strike/Sweep/Give/Shoot`, `Hits.deal` (minions, domains) or `Hits.hurt` (price, clock). Never `Humanoid.Health`.
+- Moving somebody only through the data (`Motion`, `Launch`, `Push`), `Body/Push` or `Fight/Grabs`.
+- `fighter.Memory` is free for the plug-in, and only for the plug-in of that character. A key beginning with "Keep" survives a K.O.
+- `BeforeHit` may change the numbers of the blow; it's called for the attacker's kit, then for the victim's. `AfterHit` may start things. `Step` runs 60 times per second per fighter: compare a time, leave.
+- **Shared behaviours** in `Fight/Behaviours` (CORE_KIT): `Strike`, `Barrage`, `Grab`, `Counter`, `Projectile`, `Domain`; by CORE_FEEL through `Moves.register`: `M1`, `FrontDash`. They read everything from the data (`Every`, `Counter`, `Params.Hold` ...). Every other `Kind` in a data file is written by that character's lane in its own folder; a Kind there overrides a shared one of the same name.
+- Statuses `Statuses.give`, minions `Minions.add`, second kit automatic from `Awakening.Slots`, dynamic slots by writing `fighter.Slots` and nothing else (the runner tells the client).
+- Titles: `Events.Deed:Fire(fighter, "RookDonor", 1)`.
+
+**Order in one blow** (`Fight/Hits.deal`): canHurt → fifty-point rule → `Core/HitResolver` (dodged, blocked, parried, broken) → armour → domain rule → attacker's BeforeHit → victim's BeforeHit → damage → stun or ragdoll → push → hitstop → statuses → eval and clock → AfterHit (both) → `Events.HitLanded` → clients.
+
+## 5. A character on the client
+
+`src/client/Characters/<Id>/`, every file optional, shapes in `client/ClientTypes`. If something is missing, the shared version plays: a character is playable from the first file on.
+
+| File | Returns | Called by |
+|---|---|---|
+| Costume | `Dress(model, maid)` → named parts; `Awaken`, `Calm` | Model/Costumes |
+| Poses | Animations by name (`Core/KeyframeSampler.Anim`). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, Uppercut, Downslam, DashFront, DashBack, DashSide, Block, Parry, Win, Portrait | Anim/Animator |
+| Effects | Functions by name, `(cue) -> ()`: `<Move>` at the start, `<Move>Hit` at each hit, `<Move>End`, plus any name that the server gives to `cast:Show`, `shot.Look` or a minion's `Look` | Moves/MovePlayer |
+| Sounds | Names → sound as in Sound/Library. `<Move>` and `<Move>Hit` are played by themselves | Sound/Sounds |
+| Scenes | Camera data (exists already) | Scenes/ScenePlayer |
+| Stage | Functions by scene and name of the shot | Scenes/ScenePlayer |
+| World | The inside of the domain, its shell, its half for the clash | Scenes/ScenePlayer |
+| Emotes | By id: pose, effect, sound | Modes/EmoteSystem |
+
+**Rules for effects.** They get a `Cue` and never yield except through `cue:Wait(frames)`, which follows the fighter's time. Everything goes into `cue.Maid`. Draw as much as `cue.Detail` allows. Own shapes with `Fx` and `Pieces` as building blocks. An effect never moves a real body, never touches the camera except through `View/Camera`, never decides anything.
+
+**What `Animator` promises.** Writes only `Transform`, on Motor6D and AnimationConstraint alike, never C0 or C1. Layers: Walk < Stance < Action < Reaction < Scene. Action takes only the upper body as long as the fighter walks, unless the move has a `Motion` that isn't a Step or has speed 0. Fades from the current pose, never from rest.
+
+**Prediction** (`Control/Predict` ↔ `Moves/MovePlayer`): on the press Predict calls `Start(moveId, -seq)`. The server's `Start` with the same `Seq` renames this cast to the real id and changes nothing visible if they're less than 4 frames apart; otherwise it eases to the server's time.
+`Refuse` with this `Seq` calls `Undo(-seq)`: 6 frames fade.
+
+## 6. Messages
+
+Channels are in `shared/Net.luau`, shapes in `shared/Messages.luau`. Nobody makes their own remote; new kinds of message are asked for (section 11).
+
+| Channel | Direction | Sent by → heard by |
+|---|---|---|
+| Input, Aim | client → server | Control/Predict, Facing → Body/InputIntake |
+| Fight | server → all within 250 studs in the same arena | Moves, Hits, Projectiles, Minions, Grabs, Awakenings, Statuses (KIT); Push, Ragdoll, SlowMotion, dashes (FEEL) → MovePlayer, Bodies, Animator (KIT); Control/OthersSystem (FEEL) |
+| Fx | same, may get lost | Minions → MovePlayer |
+| Body | server → one player | Push, Ragdoll, MoveBudget (FEEL); Fighters.place, Statuses, Grabs (KIT) → Control/ (FEEL) |
+| Vitals | server → one player | Moves, Awakenings, Fighters (KIT); InputIntake: Confirm, Refuse, Clock (FEEL) → client/Vitals (KIT), Predict (FEEL) |
+| Scene | server → involved and near | Scenes, Domains (KIT) → ScenePlayer (KIT) |
+| World | server → all | World (MAP) → client/World (MAP) |
+| Mode | server → one player or all | Modes → client/Modes (MODES) |
+| Ask | client → server | ClientState.ask → Modes; `Dummy` and `Sparring` are passed on to Sparring |
+
+- A client's message is checked by `Net` for shape and rate. The handler then only asks: may this player do this now?
+- Broken messages are dropped silently, never answered, never an error.
+- Everything that happens is sent as an event with its server time. State that somebody who comes later must know too stands as an **attribute** on the model:
+
+| Attribute on the fighter's model | Type | Written by |
+|---|---|---|
+| FighterId, Character, Arena, Safe | number, string, string, boolean | Fighters |
+| Health, MaxHealth, Eval, Awake | number, number, number, boolean | Fighters, Hits, Awakenings |
+| Blocking, Downed | boolean | InputIntake, Ragdoll |
+| Title, TitleColor, Streak, Crown, Rank, KnockoutEffect, WalkTrail, CostumeColors, Emote | string or number | Modes |
+
+The model lies in `workspace.Fighters`, has a normal R15 build with a `Humanoid` (`BreakJointsOnDeath` off, `RequiresNeck` off, health always 100: real health is ours), is `Persistent` for its owner.
+
+## 7. The cutscene system
+
+Data (`Types.Scene`) → camera, titles, subtitles by themselves. Staging (`Stage.luau`) → figures, scenery, sound. Server (`Fight/Scenes`) → who is locked, marks, end.
+
+**Camera path.** Each shot has `From` and `To` with position, look point, FOV, roll in the scene's own coordinates: origin = floor under `Cast[1]`, who faces negative z; `Cast[2]` stands at (0, 0, -16) facing back. Position and look point are eased separately with `Ease`; FOV and roll too. `Out`: *Cut*, *Through* (the next shot starts from the current camera) or *Blend* (to the live camera).
+A shot without `From` is the hand-back. `ScenePlayer.cameraAt` is pure: same time, same picture. It also feeds the viewer.
+On the clash and the break-in the same coordinates hold: `Cast[1]` is the first owner (clash) or the owner of the domain (break-in), `Cast[2]` the second owner or the intruder.
+
+**Stage.** One function per shot name. It gets a `Stage` with cast, folder, length, viewer; builds, then `stage:Each(function(t) ... end)` puts everything where it belongs **at time t**, without memory of the frame before. That's how a late client can join in the middle and the viewer can draw any moment.
+`stage.Memory` is only for handles on things built earlier in the scene.
+
+**World swap.**
+
+| When | Server | Client |
+|---|---|---|
+| Wind-up starts | Reserves a slot, floor and wall exist; ring check 40 studs | `World.Build` a few parts per frame in the slot, invisible from the map; streaming asked for the slot |
+| Mark *Swap* | `Fighters.place` on marks, Arena = "DomainN" | `World.Lighting`, own sky; the shell appears for those outside |
+| Mark *Rule* | `Domain` rules begin | |
+| Mark *Return* | Unlocked, 0.3 s safe | Blend over, camera looks as the body does |
+| End | Back to the old places or `Place.freeSpot` | `World.Break` 0.6 s, everything cleaned |
+
+**Letterbox, titles, subtitles** go as `Events.LetterboxChanged`, `Titled`, `Said` to the interface; ScenePlayer draws nothing itself. **Sound:** `Sounds.hush("Scene", true)` for silences. **Restore list:** CUTSCENES.md, section 7.
+**`Scenes.play` on the server** returns at once; `scene:Mark("Hit")` yields until the mark. If the scene is stopped, the waiting thread is cancelled with its Maid.
+
+## 8. Dummies, sparring, minions
+
+- Dummies and partners are normal fighters without a `Player`. They press buttons through `InputIntake.press`, so nobody writes special cases. The server moves their bodies (`Push`, `Humanoid:MoveTo`), and Facing has a server version in `Body/`.
+- Minions are not fighters: a point, a radius, some health. Drawn by clients. They hit through `Hits.deal` in the name of their owner.
+
+## 9. Data and tests
+
+- `scripts/check.sh` runs everything: Lune tests, tables in the docs, luau-lsp, stylua, rojo build. Green before every push.
+- `tests/specs/*.spec.luau` are found by themselves. Existing ones check data: characters, combos, balance, scenes, words, place, goods.
+- After changing numbers of a character: `lune run scripts/kit_tables` writes the tables in its page.
+- **The viewer** (`tools/viewer`, branch v3/viewer) runs server and clients in a pretend Roblox and draws pictures and clips. Everything that is supposed to look like something is looked at there before it's called done.
+
+## 10. Style
+
+- Small modules, one job, 300 lines at most; `--!strict` (data files `--!nonstrict`). Names say what a thing is in the game: `Push`, not `PhysicsManagerService`.
+- A file begins with what it is and who owns it. Comments only for the why. No dead code, no TODO, no version history in comments.
+- Events for "this happened", calls for "do this". No global tables, no `_G`, no `wait()`, `spawn()`, `delay()`; `task` instead.
+- Errors: a plug-in that fails must not take the game along; the runner catches, warns once with character and move, ends the cast.
+- Text a player reads goes through `Names.text` or a data file.
+
+## 11. If something shared doesn't do what you need
+
+You own your files and nobody else's. In this order:
+1. Look whether it can be done with what's there (`Params`, `Memory`, own behaviour, own effect).
+2. Build it in your own folder.
+3. Write it in `out/KITREQ_<LANE>.md`: what, why, the exact signature you'd like. Carry on with 2 until then. The integration lane puts it in place.
+
+Never copy a shared module into your folder to change it, and never edit `Types`, `Messages`, `Net`, `Config` or other people's data.
+
+## 12. From the old code to the new
+
+The old game is on the branch `main` (`git show main:<path>`). It's there to look things up, not to be brought back: movement, joints and prediction were wrong in principle.
+
+| Old | New | Worth reading |
+|---|---|---|
+| server/Combat/Fighter, Registry | server/Fight/Fighters | Order in which things are built and removed |
+| server/Combat/MoveRunner, MoveKinds/* | server/Fight/Moves, Behaviours/ | Phase logic; behaviours are now functions |
+| server/Combat/HitService, Hooks | server/Fight/Hits, Kit.BeforeHit / AfterHit | Yes |
+| server/Combat/Hitbox | server/Fight/Hitbox | Shape tests; "best of both positions" |
+| server/Combat/Physics | server/Body/Push | No: server-side velocity |
+| server/Combat/CutsceneService, shared/Core/CutsceneRules | server/Fight/Scenes, Config.Fight.Scenes | The clean end |
+| server/Combat/Broadcast | Net.tell | No |
+| server/Dummy/* | server/Sparring/ | Brain driving, yes |
+| server/Characters/Gotham/* | server/Characters/Gotham/ | Rules yes, form no |
+| client/Controller/* | client/Control/ | Buffering yes, movement no |
+| client/Animation/AnimPlayer, shared/Animations/* | client/Anim/Animator, SharedPoses | Poses as a starting point; the player no (Motor6D) |
+| client/Effects/*, Visuals/* | client/Fx, client/Characters/<Id>/Effects | Ideas; colours and shapes are new |
+| client/Cutscene/CutscenePlayer | client/Scenes/ScenePlayer | Order of restoring |
+| client/UI/* | client/Screens/ | No |
+| shared/Config.luau, Characters/Gotham* | shared/Config/, shared/Characters/ | No, everything has been set anew |
+| shared/Core/* | shared/Core/ | Taken over, renamed or removed |

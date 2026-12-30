@@ -1,0 +1,93 @@
+--!nonstrict
+--[[
+	Combos: routes that always work, for the move list and the training lessons. "P1" to "P4" are punches of the M1
+	string, everything else a move id. A test walks through each one frame by frame (tests/Combos).
+	Travel: frames a move needs to arrive, when it covers ground before it hits.
+]]
+
+export type Route = { Name: string, Steps: { string }, Travel: { [string]: number }?, Note: string }
+
+local Combos: { [string]: { Route } } = {
+	Gotham = {
+		{
+			Name = "First one to learn",
+			Steps = { "P1", "P2", "P3", "KnightFork", "P4" },
+			Note = "The fork keeps your count, so the fourth punch is still there. Hold jump for the uppercut.",
+		},
+		{
+			Name = "The donation",
+			Steps = { "KnightFork", "P1", "P2", "P3", "TheRook" },
+			Note = "The rook can't be blocked and can't be escaped.",
+		},
+		{
+			Name = "Awakened",
+			Steps = { "ThePin", "P1", "P2", "P3", "DiscoveredAttack" },
+			Note = "Pinned, they can't dash out between the punches.",
+		},
+	},
+	Witty = {
+		{
+			Name = "Come here",
+			Steps = { "TractorBeam", "P1", "P2", "P3", "P4" },
+			Note = "The only sure way from far away into a string.",
+		},
+		{
+			Name = "Come back",
+			Steps = { "P1", "P2", "P3", "TractorBeam", "P1", "P2", "P3", "P4" },
+			Note = "The beam starts your count again. Close to the fifty-point rule when you are nearly down yourself.",
+		},
+	},
+	Magnus = {
+		{
+			Name = "Small advantages",
+			Steps = { "Squeeze", "P1", "P2", "P3", "TableSlam" },
+			Note = "Ten threats on the way: their next skill slips.",
+		},
+		{
+			Name = "Off the board",
+			Steps = { "P1", "P2", "P3", "Trade" },
+			Note = "Less damage, but the skill they needed is gone for five seconds.",
+		},
+	},
+	Hikaru = {
+		{
+			Name = "Blitz",
+			Steps = { "Increment", "P1", "P2", "P3", "BulletBrawl" },
+			Note = "And two seconds back on the clock.",
+		},
+		{
+			Name = "Into the crowd",
+			Steps = { "P1", "P2", "P3", "KingToss" },
+			Note = "Aim the camera at their friends.",
+		},
+	},
+	Fischer = {
+		{ Name = "Correct", Steps = { "BestByTest", "P1", "P2", "P3", "LongDiagonal" }, Note = "Bishop all the way." },
+		{
+			Name = "Change of piece",
+			Steps = { "BestByTest", "P1", "P2", "P3", "SwapPiece", "CrushTheMind" },
+			Note = "The swap takes two frames right after a hit. The hammer needs every one that is left.",
+		},
+	},
+	Niemann = {
+		{
+			Name = "Through the boards",
+			Steps = { "FoldingBoards", "GrandEntrance" },
+			Travel = { GrandEntrance = 12 },
+			Note = "Boards at 20 studs, then kick through them: 27 in all with the bonus.",
+		},
+		{
+			Name = "Long distance",
+			Steps = { "FlickedPawn", "GrandEntrance" },
+			Travel = { GrandEntrance = 14 },
+			Note = "Only when the pawn hits from more than 12 studs.",
+		},
+		{
+			Name = "Say it",
+			Steps = { "P1", "P2", "P3", "SpeaksForItself" },
+			Note = "Then walk away. The bonus is for not attacking.",
+		},
+	},
+}
+
+return Combos

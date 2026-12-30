@@ -6,12 +6,12 @@ Every lane works in its own clone. **You edit only the files you own.** If you n
 
 | Wave | Lanes | Branch | Starts from |
 |---|---|---|---|
-| 1 | CORE_FEEL, CORE_KIT, at the same time | the shared branch | DESIGN |
+| 1 | CORE_FEEL, CORE_KIT, at the same time | `v3/main` | DESIGN |
 | 2 | HIKARU, MAGNUS, WITTY, FISCHER, NIEMANN, MAP, INTERFACE, MODES, at the same time | `v3/<lane>` | end of wave 1 |
-| 3 | INTEGRATE | the shared branch | all of wave 2 |
+| 3 | INTEGRATE | `v3/main` | all of wave 2 |
 | 4 | REVIEW | `v3/review` | INTEGRATE |
 
-**The shared branch** is called `v3` in the briefs. Git can't hold a branch `v3` next to `v3/viewer`; which name is used instead is decided by whoever runs the campaign. It's meant wherever this page says "the shared branch".
+**The shared branch** is `v3/main`. Each lane of wave 2 starts its own branch from `origin/v3/main`; CORE_FEEL, CORE_KIT and INTEGRATE push to it directly.
 
 Between CORE_FEEL and CORE_KIT: pull before each push, small commits, own files only. Then there is nothing to resolve.
 

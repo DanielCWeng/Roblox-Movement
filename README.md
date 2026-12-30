@@ -40,6 +40,7 @@ The last playable version (one character, two dummies) is `ChessShenanigans.rbxl
 
 ## For people who write code
 
+- Work happens on the branch `v3/main`; who builds what, on which branch: [PLAN.md](docs/v3/PLAN.md).
 - Design: [docs/v3](docs/v3/README.md). Start with [ARCHITECTURE.md](docs/v3/ARCHITECTURE.md) and [PLAN.md](docs/v3/PLAN.md).
 - Content rules, before adding anything: [docs/guardrails.md](docs/guardrails.md).
 - All checks: `scripts/check.sh` (needs lune, luau-lsp, stylua, rojo).

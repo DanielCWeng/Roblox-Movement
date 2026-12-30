@@ -253,6 +253,7 @@ Place.TowerWeights =
 -- Off the map: OutsideStuds behind the rim (inside the wall nobody sees), or below Table.FallY and in no room under the table.
 Place.Rescue = {
 	EverySeconds = 0.1,
+	GoneSeconds = 0.5, -- so long somebody has to be off the map; longer than the way home from a domain takes with a bad line
 	OutsideStuds = 3,
 	SearchStep = 6,
 	SearchRings = 9,

@@ -12,17 +12,20 @@ local Bodies = require("../Bodies")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 
 local LOOK_EVERY = 0.5
+local DOMAINS_FROM = 600 -- studs up: nobody of the town is that high
 local DUEL_DROP = 30 -- studs the room lies lower under a duel board: it hovers over the desk
 
 local CAT = { EverySeconds = 600, Lasts = 22, Links = 14, Link = 24, Width = 26 }
 
-local function middleOf(arena: string?): Vector3?
-	local board = tonumber(string.match(arena or "", "^Duel(%d+)$"))
-	if board then
-		local plan = Config.Place.DuelBoards
-		return Vector3.new(plan.First[1] + plan.Apart * (board - 1), plan.First[2] - DUEL_DROP, plan.First[3])
+-- Where the middle of the room has to be for somebody standing here. nil: it doesn't matter, a domain has its own walls.
+local function middleFor(at: Vector3): Vector3?
+	local plan = Config.Place.DuelBoards
+	local x, y, z = plan.First[1], plan.First[2], plan.First[3]
+	if at.X > x - plan.Apart / 2 then
+		local board = math.round((at.X - x) / plan.Apart)
+		return Vector3.new(x + plan.Apart * board, y - DUEL_DROP, z)
 	end
-	return if arena == "Town" or arena == nil then Vector3.zero else nil -- a domain has walls of its own
+	return if at.Y < DOMAINS_FROM then Vector3.zero else nil
 end
 
 -- A tail that hangs into the picture from above, sways and is pulled up again.
@@ -77,7 +80,7 @@ return {
 			end
 			next = clock + LOOK_EVERY
 			local body = Bodies.mine()
-			local middle = middleOf(if body then body.Model:GetAttribute("Arena") :: string? else nil)
+			local middle = middleFor(if body then body.Root.Position else Vector3.zero)
 			if middle and middle ~= at then
 				at = middle
 				model:PivotTo(CFrame.new(at))

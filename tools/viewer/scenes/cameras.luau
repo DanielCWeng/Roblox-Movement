@@ -18,7 +18,7 @@ return {
 	{ name = "tower-books", from = { 46, 14, -120 }, to = { 8, 30, -96 }, fov = 80 },
 	{ name = "tower-roof", from = { 12, 63, -89 }, to = { -30, 40, -40 }, fov = 80 },
 	{ name = "hall", from = { -104, 7, -66 }, to = { -119, 10, -116 }, fov = 80 },
-	{ name = "hall-inside", from = { -118, 7, -93 }, to = { -121, 8, -140 }, fov = 85 },
+	{ name = "hall-inside", from = { -118, 6, -104 }, to = { -121, 7, -140 }, fov = 85 },
 	{ name = "hall-gallery", from = { -86, 14, -98 }, to = { -140, 4, -130 }, fov = 85 },
 	{ name = "row", from = { 104, 7, -72 }, to = { 150, 12, -118 }, fov = 80 },
 	{ name = "row-studio", from = { 140, 7, -86 }, to = { 143, 8, -128 }, fov = 80 },

@@ -10,6 +10,7 @@ local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 export type Card = {
 	Gui: BillboardGui,
 	Button: TextButton,
+	Remove: () -> (),
 	Fill: (share: number, seconds: number) -> (),
 }
 
@@ -44,9 +45,13 @@ function PromptCard.make(prompt: ProximityPrompt, key: string): Card
 	local wide = math.clamp(math.max(#prompt.ActionText * 11, #object * 7) + KEY + 34, 130, 300)
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Prompt"
-	gui.Adornee = prompt.Parent :: any
+	-- Up is up, however the thing itself lies.
+	local pin = Instance.new("Attachment")
+	pin.Name = "PromptPin"
+	pin.Parent = prompt.Parent
+	pin.WorldPosition = (prompt.Parent :: BasePart).Position + Vector3.new(0, RISE, 0)
+	gui.Adornee = pin
 	gui.Size = UDim2.fromOffset(wide, HEIGHT)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, RISE, 0)
 	gui.AlwaysOnTop = true
 	gui.Active = true
 	gui.ResetOnSpawn = false
@@ -101,6 +106,10 @@ function PromptCard.make(prompt: ProximityPrompt, key: string): Card
 	return {
 		Gui = gui,
 		Button = sheet,
+		Remove = function()
+			gui:Destroy()
+			pin:Destroy()
+		end,
 		Fill = function(share, seconds)
 			TweenService
 				:Create(bar, TweenInfo.new(seconds, Enum.EasingStyle.Linear), { Size = UDim2.new(share, 0, 0, 4) })

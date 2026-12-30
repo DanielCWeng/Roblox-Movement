@@ -82,7 +82,7 @@ local function shown(prompt: ProximityPrompt, input: Enum.ProximityPromptInputTy
 	prompt.PromptHidden:Once(function()
 		began:Disconnect()
 		ended:Disconnect()
-		card.Gui:Destroy()
+		card.Remove()
 	end)
 end
 

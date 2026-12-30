@@ -50,17 +50,17 @@
       "Atmosphere": {
         "$className": "Atmosphere",
         "$properties": {
-          "Density": 0.28,
+          "Density": 0.24,
           "Offset": 0.1,
           "Color": [0.93, 0.84, 0.7],
           "Decay": [0.55, 0.42, 0.34],
           "Glare": 0.3,
-          "Haze": 1.2
+          "Haze": 1
         }
       },
       "Sky": { "$className": "Sky", "$properties": { "SunAngularSize": 18, "StarCount": 0 } },
       "Bloom": { "$className": "BloomEffect", "$properties": { "Intensity": 0.25, "Size": 24, "Threshold": 1.6 } },
-      "ColorCorrection": { "$className": "ColorCorrectionEffect", "$properties": { "Contrast": 0.06, "Saturation": 0.05 } },
+      "ColorCorrection": { "$className": "ColorCorrectionEffect", "$properties": { "Contrast": 0.1, "Saturation": 0.1 } },
       "SunRays": { "$className": "SunRaysEffect", "$properties": { "Intensity": 0.05, "Spread": 0.6 } }
     },
     "Workspace": {

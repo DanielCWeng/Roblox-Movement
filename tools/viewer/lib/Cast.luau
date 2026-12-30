@@ -101,6 +101,10 @@ function Cast:play(
 	local origin = self:feet(caster)
 	local screen = self.stage:module(player, "ScenePlayer")
 	local began = self.stage:now()
+	for _, fighter in scene.Fighters do -- a body that has just appeared can't be drawn into anything
+		self:onServer(self.fighters.protect, fighter, 0)
+	end
+	self.stage:advance(1 / 60)
 	if not scene.direct then
 		if scene.Name == "Domain" then
 			local awakenings = self.stage:module("server", "Fight.Awakenings")
@@ -116,9 +120,12 @@ function Cast:play(
 			local scenes = self.stage:module("server", "Fight.Scenes")
 			self:onServer(scenes.play, scene.Owner, scene.Name, scene.Fighters, origin)
 		end
-		self.stage:advance(2 / 60)
-		if screen and screen.isPlaying() then
-			return began
+		-- The caster sees it at once, everybody else only when the world changes.
+		for _ = 1, if scene.Name == "Domain" and scene.Viewer ~= "Caster" then 90 else 2 do
+			self.stage:advance(1 / 60)
+			if screen and screen.isPlaying() then
+				return began
+			end
 		end
 		print("the server did not start this scene; showing the clients' half of it")
 	end

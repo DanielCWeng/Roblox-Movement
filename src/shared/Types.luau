@@ -163,6 +163,7 @@ export type Shot = {
 	Ease: "In" | "Out" | "InOut" | "Linear" | "Hold",
 	Out: "Cut" | "Through" | "Blend", -- how it leaves: hard cut, same camera goes on, blend to the live camera
 	WindUp: boolean?, -- plays only for the caster
+	OnVictim: boolean?, -- about whoever is watching: with several victims each one sees themselves in this shot
 	Title: string?,
 	Caption: Text?,
 	By: string?, -- who speaks, when it isn't the caster

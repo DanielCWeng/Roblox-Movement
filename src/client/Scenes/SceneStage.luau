@@ -53,12 +53,21 @@ local STILL: Doubles.Beat = { Pose = "Idle", At = 0, Speed = 1, Fade = 0, Mirror
 local SceneStage = {}
 
 -- Where somebody stands if the shot says nothing: the first in the middle, the others opposite on a circle.
+local function turnTo(index: number): CFrame
+	local step = math.ceil((index - 2) / 2) * (if index % 2 == 1 then 1 else -1)
+	return CFrame.Angles(0, step * ARC, 0)
+end
+
 local function mark(index: number): CFrame
 	if index == 1 then
 		return CFrame.identity
 	end
-	local step = math.ceil((index - 2) / 2) * (if index % 2 == 1 then 1 else -1)
-	return CFrame.Angles(0, step * ARC, 0) * CFrame.new(0, 0, -MARK) * CFrame.Angles(0, math.pi, 0)
+	return turnTo(index) * CFrame.new(0, 0, -MARK) * CFrame.Angles(0, math.pi, 0)
+end
+
+-- For a camera that is set up for the first victim: turned round the first of the cast, it films the one with this number.
+function SceneStage.turnTo(index: number): CFrame
+	return if index > 2 then turnTo(index) else CFrame.identity
 end
 
 local function void(folder: Folder, origin: CFrame)

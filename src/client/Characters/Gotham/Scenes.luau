@@ -68,9 +68,9 @@ return {
 				Seconds = 1,
 				From = { Pos = { 0, 5.2, -3.5 }, Look = { 0, 4.8, -16 }, Fov = 44 },
 				To = { Pos = { 0.9, 4.2, -6.6 }, Look = { 0, 5.4, -16 }, Fov = 44 },
-				Stand = { false, { At = { 0, 0, -16 }, Yaw = 180 } },
 				Ease = "Out",
 				Out = "Cut",
+				OnVictim = true,
 			},
 			{
 				Name = "The law",
@@ -79,6 +79,7 @@ return {
 				To = { Pos = { 2.2, 5.8, -20.5 }, Look = { 0, 4.4, -4 }, Fov = 50 },
 				Ease = "Out",
 				Out = "Blend",
+				OnVictim = true,
 				Caption = "Every mistake costs you.",
 			},
 			{

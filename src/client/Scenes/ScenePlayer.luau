@@ -414,6 +414,11 @@ local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?,
 		end
 	end
 	local origin = if scene.Shot and scene.Shot.Set then scene.Shot.Set else scene.Origin()
+	if entry.Shot.OnVictim and scene.Viewer == "Victim" then
+		local mine = Bodies.mine()
+		local index = mine and table.find(scene.Ids, mine.Id)
+		origin *= SceneStage.turnTo(index or 2)
+	end
 	return origin * frameOf(view, scene.Mirrored, scene.Reach, calm), view.Fov
 end
 

@@ -1,0 +1,255 @@
+--!strict
+--[[
+	Feel: every number that decides how the game feels to control. The reasons are in docs/v3/FEEL.md.
+
+	Units: f = frames at 60 per second. s = seconds. Speeds are studs per second. A fighter is about 5.4 studs tall.
+	Change a number here, press Play, feel the difference. Nothing else needs editing.
+]]
+
+local Feel = {}
+
+Feel.FPS = 60
+
+Feel.Walk = {
+	Speed = 17,
+	BackwardsSpeed = 14, -- walking away from where you face (only possible with the lock on)
+	SprintSpeed = 27,
+	SprintDelaySeconds = 0.25, -- walk this long before the sprint builds up by itself
+	SprintConeDegrees = 55, -- with the lock on, only moving this close to straight ahead sprints
+	Acceleration = 130, -- standing to walking in 0.13 s
+	SprintAcceleration = 40, -- walking to sprinting in 0.25 s
+	Deceleration = 190, -- walking to standing in 0.09 s
+	AirAcceleration = 45, -- a jump keeps the speed it had
+	TurnDegreesPerSecond = 720, -- body turn with the lock off
+	ReverseKeep = 0.6, -- speed kept when you reverse direction: a small skid
+	BrakeSeconds = 0.1, -- slide after letting go of the stick at a sprint
+	SlowInSeconds = 0.08, -- easing into a slowdown (attack, block)
+	SlowOutSeconds = 0.18, -- and back out of it
+}
+
+Feel.Jump = {
+	Power = 44, -- 4.9 studs high, 0.45 s in the air
+	CoyoteFrames = 6, -- you can still jump this long after walking off an edge
+	BufferFrames = 8, -- a press this long before landing jumps on landing
+	HardLandingStuds = 14, -- falls higher than this land in a crouch, or a roll if you are moving
+	HardLandingFrames = 10,
+	RollKeepsSpeed = true,
+}
+
+-- Sprinting into something low goes over it without a key press. Off during fights in a duel arena or a domain.
+Feel.Vault = {
+	MaxHeight = 4.5, -- hop over
+	MaxClimbHeight = 8.5, -- grab the edge and pull up
+	MaxDepth = 5,
+	VaultFrames = 16,
+	ClimbFrames = 28,
+	MinSpeed = 20,
+}
+
+-- Share of the walking speed you keep, when a move does not set its own.
+Feel.SpeedDuring = { M1 = 0.55, Skill = 0.35, Recovery = 0.55, Block = 0.45, Hitstun = 0, Counter = 0 }
+
+--[[
+	M1 string. From the contact of one hit to the contact of the next, the attacker needs:
+	  Active + Recovery of this hit + Startup of the next hit.
+	Stun must always be at least SpareFrames longer than that, or the string is not a combo online (tests check it).
+]]
+Feel.M1 = {
+	SpareFrames = 10,
+	ChainWindowFrames = 24, -- press the next one this long after a swing ends, or the string starts over
+	StringEndLockFrames = 60, -- after hit 4
+	BlockedRecoveryMultiplier = 2, -- a blocked swing recovers this much slower: the blocker gets a turn
+	StepStuds = 2.2, -- the step forward, added to the speed you already have
+	StepFrames = 8,
+	PullStuds = 1, -- a landed hit draws the victim this much toward the ideal punching distance
+	IdealDistance = 4,
+	Hits = {
+		{ Name = "One", Startup = 11, Active = 3, Recovery = 10, Damage = 3, Stun = 36, Stop = 3, Guard = 10 },
+		{ Name = "Two", Startup = 11, Active = 3, Recovery = 10, Damage = 3, Stun = 38, Stop = 3, Guard = 10 },
+		{ Name = "Three", Startup = 12, Active = 3, Recovery = 12, Damage = 4, Stun = 42, Stop = 4, Guard = 10 },
+		{ Name = "Four", Startup = 15, Active = 4, Recovery = 24, Damage = 4, Stun = 0, Stop = 7, Guard = 25 },
+	},
+	Shape = { Kind = "Box", Size = { 7, 7, 7 }, Offset = { 0, 0, -4 } },
+	-- Hit 4 decides what happens to them.
+	Finishers = {
+		Launcher = { Launch = { Distance = 14, Height = 4 }, Down = 50 },
+		-- Holding jump when hit 4 starts. You rise with them.
+		Uppercut = { Launch = { Distance = 4, Height = 12 }, Down = 62, Rise = 9 },
+		-- Falling when hit 4 starts. Beats block and reaches fighters on the floor.
+		Downslam = { Launch = { Distance = 2, Height = -1 }, Down = 56, BreaksGuard = true, Grounded = true, Stop = 9 },
+	},
+	RisingMinSpeed = 1,
+	GroundProbeStuds = 1,
+}
+
+--[[
+	Dash speed over time: speed(u) = (Distance / T - Exit) * (Sharpness + 1) * (1 - u) ^ Sharpness + Exit
+	It covers Distance exactly, starts fastest and ends at walking or sprinting speed.
+]]
+Feel.Dash = {
+	Side = { Distance = 17, Frames = 18, ExitSpeed = 17, Sharpness = 1, IFrames = { From = 2, To = 12 }, Cooldown = 2 },
+	Back = { Distance = 15, Frames = 16, ExitSpeed = 14, Sharpness = 1, IFrames = { From = 2, To = 9 }, Cooldown = 2 },
+	Front = {
+		Distance = 24,
+		Frames = 20,
+		ExitSpeed = 27,
+		Sharpness = 1,
+		Cooldown = 5,
+		MinFrames = 6, -- the strike never comes sooner, so it can be seen
+		StopShort = 4, -- stops this far from the first fighter in its path and strikes there
+		Strike = {
+			Active = 4,
+			Recovery = 14,
+			WhiffRecovery = 22,
+			Damage = 5,
+			Stun = 36,
+			Stop = 5,
+			Guard = 20,
+			BlockedStun = 30, -- the dasher is open this long if it is blocked
+			Shape = { Kind = "Box", Size = { 7, 7, 7 }, Offset = { 0, 0, -4 } },
+		},
+	},
+	-- Your front dash is not ready and someone runs from you: Q with W catches up instead. No strike.
+	Chase = { Distance = 20, Frames = 18, ExitSpeed = 27, Sharpness = 1, Cooldown = 1.2, ConeDegrees = 15, Range = 60 },
+	-- Side and back dash share one cooldown. The front dash has its own.
+	SteerDegreesPerSecond = { Side = 180, Back = 180, Front = 120, Chase = 200 },
+	SteerUntil = 0.75, -- part of the dash during which it can be steered
+	FrontConeDegrees = 50, -- stick within this of forward = front dash; within the same of back = back dash
+	NoDirection = "Front",
+	CancelStartupFrames = 6, -- a side or back dash may cancel the first frames of your own M1 or skill
+}
+
+Feel.PerfectDodge = {
+	WindowFrames = 9, -- from the moment the dash reaches the server
+	SlowRate = 0.35,
+	SlowSeconds = 0.35, -- only the two fighters involved
+	CounterDamage = 1.5, -- your next hit within CounterSeconds
+	CounterSeconds = 2,
+	CounterMaxBonus = 8,
+	RefundsDash = true,
+}
+
+Feel.Block = {
+	FrontArcDegrees = 180,
+	DamageReduction = 1, -- blocked M1s do nothing
+	SkillChip = 0.25, -- blocked skills still do this share of their damage
+	GuardMeterMax = 100,
+	GuardRegenDelaySeconds = 1.5,
+	GuardRegenPerSecond = 30,
+	GuardBreakStunFrames = 60,
+	M1BlockstunFrames = 10,
+	SkillBlockstunFrames = 16, -- you stay in the block, you just can't act out of it
+	RaiseFrames = 0, -- the guard is up the frame it arrives
+}
+
+Feel.Parry = {
+	WindowFrames = 9, -- counted from the moment the press reaches the server, so ping never shortens it
+	AttackerStunFrames = 42,
+	StopFrames = 8,
+	RepressLockoutFrames = 24, -- pressing again sooner gives a block without a parry
+}
+
+Feel.Hitstop = {
+	BlockedMultiplier = 0.6,
+	CrowdMultiplier = 0.6, -- when three or more fighters are within CrowdRadius
+	CrowdRadius = 20,
+	MaxFrames = 14,
+	CreepSpeed = 0.06, -- the attacker's pose keeps creeping instead of stopping dead
+	ShakeStuds = 0.35, -- the victim's picture shakes, the body does not
+}
+
+Feel.Ragdoll = {
+	DefaultFrames = 45,
+	GetUpFrames = 16, -- cannot be hurt, cannot act
+	WakeUpIFrames = 30, -- cannot be hurt; attacking ends it
+	LandingSteerStuds = 5, -- holding a direction moves where you land
+	HitsExtendRagdoll = false,
+	GroundedHitsPerKnockdown = 1,
+}
+
+-- Your chess clock pays for getting up early.
+Feel.Clock = {
+	StartSeconds = 10,
+	MaxSeconds = 10,
+	EscapeCostSeconds = 6,
+	IncrementSeconds = 0.5, -- per landed move, not per hit of a barrage
+	RefillPerSecond = 0.3,
+	LowTimeSeconds = 6,
+	EscapeEarliestFrames = 10,
+	EscapeIFrames = 14,
+}
+
+-- "Simul": two different enemies hit you within WindowSeconds, so you may burst out even while stunned.
+Feel.Simul =
+	{ WindowSeconds = 1.75, OpenSeconds = 1.5, Heal = 10, RefillClock = true, Radius = 12, CooldownSeconds = 12 }
+
+Feel.Buffer = { Frames = 12 } -- one buffer for everything: move ends, stun ends, cooldown ends, get-up ends
+
+Feel.Network = {
+	SmoothingSeconds = 0.1, -- how far behind other players are drawn
+	MaxRewindSeconds = 0.35, -- attacks are judged where the attacker saw the target
+	HistorySeconds = 0.6,
+	AlsoCheckCurrentPosition = true,
+	CorrectionSeconds = 0.12, -- a wrong prediction eases back
+	SnapStuds = 8, -- unless it is wronger than this
+	InputsPerSecond = 25,
+}
+
+-- The server's check that a body only moves as fast as it was allowed to.
+Feel.MoveBudget = {
+	EverySeconds = 0.1,
+	Slack = 1.15,
+	CapStuds = 30,
+	TeleportStuds = 60,
+	GraceSeconds = 2, -- after spawning, a scene, a grab or a teleport we ordered
+	FlightSeconds = 2,
+	WallSteps = 3,
+}
+
+Feel.Camera = {
+	FieldOfView = 70, -- players can set 60 to 100
+	SprintFov = 6,
+	SprintFovSeconds = 0.25,
+	FrontDashFov = 9,
+	SideDashFov = 3,
+	HeavyHitFov = -6, -- a quick push in
+	HitFovSeconds = 0.18,
+	FovInFrames = 2,
+	MaxFovAdd = 12,
+	Distance = 12.5,
+	MinDistance = 0.5,
+	MaxDistance = 26,
+	ShoulderOffset = { 1.75, 0.3 }, -- right, up, with the lock on
+	ShoulderSharpness = 14, -- how fast the shoulder moves in and out
+	HeadFollow = 0.5, -- 0 = off, 1 = glued to the head. A setting.
+	HeadFollowSharpness = 10,
+	WallRadius = 0.4,
+	SceneBlendSeconds = 0.35,
+}
+
+Feel.Shake = {
+	Tiny = { Amplitude = 0.08, Frequency = 30, Seconds = 0.1 }, -- M1 1 to 3
+	Light = { Amplitude = 0.22, Frequency = 26, Seconds = 0.16 }, -- M1 4, blocks, parries
+	Medium = { Amplitude = 0.55, Frequency = 22, Seconds = 0.26 }, -- skills
+	Heavy = { Amplitude = 1.2, Frequency = 16, Seconds = 0.45 }, -- signature hits, domains
+	Roll = 0.4, -- degrees per 0.1 of amplitude; never pitch or yaw, they would turn your aim
+	BystanderScale = 0.3,
+	BystanderRadius = 60,
+}
+
+-- Who your attack turns to when the lock is off, and how much help touch and gamepad get.
+Feel.Aim = {
+	M1Range = 10,
+	StickConeDegrees = 60, -- first choice: an enemy this close to the direction you hold
+	CameraConeDegrees = 60, -- second choice: an enemy this close to the middle of the screen
+	TouchConeDegrees = 80,
+	SkillPullDegrees = { Mouse = 0, Gamepad = 10, Touch = 16 },
+	WindupTurnFrames = 3, -- the body reaches the attack direction this fast
+	ActiveTurnDegreesPerSecond = 180,
+	HoldAfterAttackSeconds = 0.25, -- with the lock off the body stays on target this long
+	LockOnRange = 85, -- gamepad lock-on
+	LockOnStrength = 6,
+	LockOnBreakStuds = 100,
+}
+
+return Feel

@@ -1,0 +1,193 @@
+--!nonstrict
+--[[
+	Magnus's scenes: camera, timing and words. What happens in each shot is staged in Stage.luau, following
+	docs/v3/scenes/magnus.md. Lengths must match Scenes in shared/Characters/Magnus.luau (a test checks).
+]]
+local Types = require("@game/ReplicatedStorage/Shared/Types")
+
+return Types.scenes({
+	Domain = {
+		Shots = {
+			{
+				Name = "Bored",
+				Seconds = 0.65,
+				From = { Pos = { 2.4, 1, -7 }, Look = { 0, 3.9, 0 }, Fov = 50 },
+				To = { Pos = { 2, 1, -6.4 }, Look = { 0, 4, 0 }, Fov = 48 },
+				Ease = "Out",
+				Out = "Cut",
+				WindUp = true,
+			},
+			{
+				Name = "The king",
+				Seconds = 0.6,
+				From = { Pos = { 0, 6, 7.5 }, Look = { 0, 4.4, 0 }, Fov = 42 },
+				To = { Pos = { 0, 5.6, 6.6 }, Look = { 0, 4.4, 0 }, Fov = 40 },
+				Ease = "InOut",
+				Out = "Cut",
+				WindUp = true,
+				Caption = "Set the board.",
+			},
+			{
+				Name = "Nothing happens",
+				Seconds = 0.5,
+				From = { Pos = { 26, 9, -8 }, Look = { -6, 5, -14 }, Fov = 62 },
+				Ease = "Hold",
+				Out = "Through",
+			},
+			{
+				Name = "The trades",
+				Seconds = 1.4,
+				From = { Pos = { 26, 9, -8 }, Look = { -6, 5, -14 }, Fov = 62 },
+				Ease = "Hold",
+				Out = "Cut",
+			},
+			{
+				Name = "The tower",
+				Seconds = 1.6,
+				From = { Pos = { 0, 1.6, -9 }, Look = { 0, 3.6, 0 }, Fov = 50 },
+				To = { Pos = { 0, 0.8, -11 }, Look = { 0, 19, 12 }, Fov = 76 },
+				Ease = "InOut",
+				Out = "Cut",
+				Title = "THE ENDGAME",
+			},
+			{
+				Name = "One square",
+				Seconds = 0.8,
+				From = { Pos = { 0, 24, -15.9 }, Look = { 0, 0, -16 }, Fov = 40 },
+				To = { Pos = { 0, 60, -15.9 }, Look = { 0, 0, -16 }, Fov = 40 },
+				Ease = "In",
+				Out = "Cut",
+			},
+			{
+				Name = "Traded",
+				Seconds = 1,
+				From = { Pos = { -0.6, 3.2, -4 }, Look = { -0.6, 3.3, -16 }, Fov = 44 },
+				To = { Pos = { -0.6, 3, -5 }, Look = { -0.6, 3.3, -16 }, Fov = 44 },
+				Ease = "Out",
+				Out = "Cut",
+				Caption = "That one's mine.",
+			},
+			{
+				Name = "Take your time",
+				Seconds = 0.65,
+				From = { Pos = { 3.4, 3.4, -7.5 }, Look = { 0, 3.6, 0 }, Fov = 40 },
+				To = { Pos = { 3.2, 3.4, -7 }, Look = { 0, 3.6, 0 }, Fov = 38 },
+				Ease = "Out",
+				Out = "Blend",
+				Caption = "Take your time.",
+			},
+			{
+				Name = "Hand back",
+				Seconds = 0.8,
+				Ease = "InOut",
+				Out = "Blend",
+			},
+		},
+		Short = {
+			{ Shot = 1, Seconds = 0.65 },
+			{ Shot = 2, Seconds = 0.6 },
+			{ Shot = 4, Seconds = 0.5 },
+			{ Shot = 5, Seconds = 0.7 },
+			{ Shot = 9, Seconds = 0.4 },
+		},
+	},
+	Awakening = {
+		Shots = {
+			{
+				Name = "Slumped",
+				Seconds = 0.8,
+				From = { Pos = { 3.2, 2.6, -7.5 }, Look = { 0, 3.3, 0 }, Fov = 44 },
+				To = { Pos = { 2.9, 2.6, -7 }, Look = { 0, 3.3, 0 }, Fov = 42 },
+				Ease = "Out",
+				Out = "Cut",
+			},
+			{
+				Name = "Fingers",
+				Seconds = 0.6,
+				From = { Pos = { 0, 3.4, -4.6 }, Look = { 0, 1.6, 0 }, Fov = 40 },
+				To = { Pos = { 0, 3.2, -4.2 }, Look = { 0, 1.6, 0 }, Fov = 38 },
+				Ease = "In",
+				Out = "Cut",
+			},
+			{
+				Name = "Up",
+				Seconds = 0.9,
+				From = { Pos = { 0, 2.8, -7.5 }, Look = { 0, 4, 0 }, Fov = 44 },
+				To = { Pos = { 0, 2.4, -7.2 }, Look = { 0, 4.8, 0 }, Fov = 46 },
+				Ease = "InOut",
+				Out = "Cut",
+			},
+			{
+				Name = "Fine",
+				Seconds = 0.8,
+				From = { Pos = { 0, 1.4, -15 }, Look = { 0, 4.2, 0 }, Fov = 46 },
+				To = { Pos = { 0, 1.6, -13.5 }, Look = { 0, 4.2, 0 }, Fov = 44 },
+				Ease = "Out",
+				Out = "Cut",
+				Caption = "Fine. I'll play.",
+			},
+			{
+				Name = "Hand back",
+				Seconds = 0.4,
+				Ease = "InOut",
+				Out = "Blend",
+			},
+		},
+		Short = { { Shot = 3, Seconds = 0.7 }, { Shot = 4, Seconds = 0.7 }, { Shot = 5, Seconds = 0.3 } },
+	},
+	Finisher = {
+		Shots = {
+			{
+				Name = "The move",
+				Seconds = 0.3,
+				From = { Pos = { 11, 5, -4 }, Look = { 0, 3.4, -3.4 }, Fov = 44 },
+				Ease = "Hold",
+				Out = "Cut",
+			},
+			{
+				Name = "The slam",
+				Seconds = 0.65,
+				From = { Pos = { 2.5, 8.6, -9.5 }, Look = { 0, 4.4, 0 }, Fov = 48 },
+				To = { Pos = { 2.2, 8.2, -8.6 }, Look = { 0, 3.8, 0 }, Fov = 46 },
+				Ease = "In",
+				Out = "Cut",
+			},
+			{
+				Name = "They hang",
+				Seconds = 0.9,
+				From = { Pos = { 13, 4.6, -4.5 }, Look = { 0, 4.4, -4.5 }, Fov = 46 },
+				To = { Pos = { 12, 4.6, -5.5 }, Look = { 0, 4.4, -4.5 }, Fov = 46 },
+				Ease = "Linear",
+				Out = "Cut",
+			},
+			{
+				Name = "The king tips",
+				Seconds = 0.75,
+				From = { Pos = { 2.2, 4.4, -8.4 }, Look = { 0, 3.9, -3.4 }, Fov = 42 },
+				To = { Pos = { 2, 4.3, -8 }, Look = { 0, 3.7, -3.4 }, Fov = 40 },
+				Ease = "InOut",
+				Out = "Cut",
+			},
+			{
+				Name = "Sorry",
+				Seconds = 0.6,
+				From = { Pos = { 0.8, 4.4, -6 }, Look = { 0, 4.3, 0 }, Fov = 38 },
+				Ease = "Out",
+				Out = "Cut",
+				Caption = "Sorry about the table.",
+			},
+			{
+				Name = "Hand back",
+				Seconds = 0.4,
+				Ease = "InOut",
+				Out = "Blend",
+			},
+		},
+		Short = {
+			{ Shot = 1, Seconds = 0.2 },
+			{ Shot = 2, Seconds = 0.5 },
+			{ Shot = 3, Seconds = 0.6 },
+			{ Shot = 6, Seconds = 0.3 },
+		},
+	},
+})

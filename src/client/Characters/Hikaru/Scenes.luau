@@ -1,0 +1,186 @@
+--!nonstrict
+--[[
+	Hikaru's scenes: camera, timing and words. What happens in each shot is staged in Stage.luau, following
+	docs/v3/scenes/hikaru.md. Lengths must match Scenes in shared/Characters/Hikaru.luau (a test checks).
+]]
+local Types = require("@game/ReplicatedStorage/Shared/Types")
+
+return Types.scenes({
+	Domain = {
+		Shots = {
+			{
+				Name = "Headphones off",
+				Seconds = 0.6,
+				From = { Pos = { 3.6, 4.8, -3.4 }, Look = { 0, 4.7, 0 }, Fov = 30 },
+				To = { Pos = { 3, 4.8, -3.2 }, Look = { 0, 4.7, 0 }, Fov = 28 },
+				Ease = "Out",
+				Out = "Cut",
+				WindUp = true,
+			},
+			{
+				Name = "The hand",
+				Seconds = 0.65,
+				From = { Pos = { 0, 3.4, 6.5 }, Look = { 0.2, 3.6, 0 }, Fov = 40 },
+				To = { Pos = { 0, 3.3, 5.2 }, Look = { 0.3, 3.3, 0 }, Fov = 38 },
+				Ease = "In",
+				Out = "Cut",
+				WindUp = true,
+				Caption = "Set the board.",
+			},
+			{
+				Name = "The slap",
+				Seconds = 0.2,
+				From = { Pos = { 0, 3.3, 5.2 }, Look = { 0.3, 3.2, 0 }, Fov = 38 },
+				Ease = "Hold",
+				Out = "Cut",
+			},
+			{
+				Name = "The eye",
+				Seconds = 0.6,
+				From = { Pos = { 0, 4.6, 6 }, Look = { 0, 4.6, 1 }, Fov = 28 },
+				To = { Pos = { 0, 4.6, 3.4 }, Look = { 0, 4.6, 1 }, Fov = 20 },
+				Ease = "In",
+				Out = "Cut",
+			},
+			{
+				Name = "Every line",
+				Seconds = 1.2,
+				From = { Pos = { 0, 4.6, 4 }, Look = { 0, 4.6, -40 }, Fov = 84 },
+				To = { Pos = { 0, 4.6, -10 }, Look = { 0, 4.6, -60 }, Fov = 112, Roll = 20 },
+				Ease = "In",
+				Out = "Cut",
+			},
+			{
+				Name = "The hall of moves",
+				Seconds = 1.8,
+				From = { Pos = { 0, 4.8, -9 }, Look = { 0, 6, -60 }, Fov = 60 },
+				To = { Pos = { 0, 6, 6 }, Look = { 0, 32, -120 }, Fov = 70 },
+				Ease = "Out",
+				Out = "Cut",
+				Title = "ONE PLUS ZERO",
+			},
+			{
+				Name = "Too many moves",
+				Seconds = 1.4,
+				From = { Pos = { 0, 4.6, -7 }, Look = { 0, 4.7, -16 }, Fov = 40 },
+				To = { Pos = { 0, 4.7, -10.2 }, Look = { 0, 4.8, -16 }, Fov = 36 },
+				Ease = "InOut",
+				Out = "Cut",
+				Caption = "You see every move.",
+			},
+			{
+				Name = "Your move",
+				Seconds = 1.15,
+				From = { Pos = { -5.6, 5, -9.5 }, Look = { 1, 5.3, -16 }, Fov = 54 },
+				To = { Pos = { -4.6, 4.9, -9.6 }, Look = { 1, 5.6, -16 }, Fov = 52 },
+				Ease = "Out",
+				Out = "Blend",
+				Caption = "You only get one. Your move.",
+			},
+			{
+				Name = "Hand back",
+				Seconds = 0.8,
+				Ease = "InOut",
+				Out = "Blend",
+			},
+		},
+		Short = {
+			{ Shot = 1, Seconds = 0.6 },
+			{ Shot = 2, Seconds = 0.65 },
+			{ Shot = 3, Seconds = 0.2 },
+			{ Shot = 6, Seconds = 0.9 },
+			{ Shot = 9, Seconds = 0.4 },
+		},
+	},
+	Awakening = {
+		Shots = {
+			{
+				Name = "No-show",
+				Seconds = 0.8,
+				From = { Pos = { 4, 5.2, -9 }, Look = { 0, 3, -1 }, Fov = 48 },
+				To = { Pos = { 3.6, 5, -8.4 }, Look = { 0, 3, -1 }, Fov = 46 },
+				Ease = "InOut",
+				Out = "Cut",
+			},
+			{
+				Name = "Here he comes",
+				Seconds = 0.9,
+				From = { Pos = { 0.6, 4, -3.4 }, Look = { 0, 4, 8 }, Fov = 40 },
+				Ease = "Linear",
+				Out = "Cut",
+			},
+			{
+				Name = "Fifteen arrows",
+				Seconds = 0.7,
+				From = { Pos = { 0, 9, 9 }, Look = { 0, 3, -6 }, Fov = 62 },
+				To = { Pos = { 0, 14, 11 }, Look = { 0, 1, -7 }, Fov = 66 },
+				Ease = "Out",
+				Out = "Cut",
+			},
+			{
+				Name = "Just winning",
+				Seconds = 0.6,
+				From = { Pos = { 0.9, 4.7, -5 }, Look = { 0, 4.6, 0 }, Fov = 36 },
+				To = { Pos = { 0.7, 4.7, -4.5 }, Look = { 0, 4.6, 0 }, Fov = 34 },
+				Ease = "Out",
+				Out = "Cut",
+				Caption = { Parody = "I still have time.", Real = "And that's just winning." },
+			},
+			{
+				Name = "Hand back",
+				Seconds = 0.4,
+				Ease = "InOut",
+				Out = "Blend",
+			},
+		},
+		Short = { { Shot = 3, Seconds = 0.7 }, { Shot = 4, Seconds = 0.6 }, { Shot = 5, Seconds = 0.3 } },
+	},
+	Finisher = {
+		Shots = {
+			{
+				Name = "Mate",
+				Seconds = 0.25,
+				From = { Pos = { 8, 4, -2.5 }, Look = { 0, 3.6, -2.5 }, Fov = 44 },
+				Ease = "Hold",
+				Out = "Cut",
+			},
+			{
+				Name = "He takes it",
+				Seconds = 0.8,
+				From = { Pos = { 1.5, 3.8, -6 }, Look = { 0, 2.8, 0 }, Fov = 42 },
+				To = { Pos = { 1.3, 3.8, -5.4 }, Look = { 0, 2.9, 0 }, Fov = 40 },
+				Ease = "InOut",
+				Out = "Cut",
+			},
+			{
+				Name = "Up",
+				Seconds = 0.75,
+				From = { Pos = { 0, 3.2, -8.5 }, Look = { 0, 6, 0 }, Fov = 56 },
+				To = { Pos = { 0, 2.8, -9.5 }, Look = { 0, 7.6, 0 }, Fov = 60 },
+				Ease = "Out",
+				Out = "Cut",
+				Caption = "Thanks for the points.",
+			},
+			{
+				Name = "Into the crowd",
+				Seconds = 1.2,
+				From = { Pos = { 3, 6, 12 }, Look = { 0, 4, -14 }, Fov = 54 },
+				To = { Pos = { 2.6, 6, 10 }, Look = { 0, 4, -14 }, Fov = 52 },
+				Ease = "InOut",
+				Out = "Cut",
+			},
+			{
+				Name = "Hand back",
+				Seconds = 0.4,
+				Ease = "InOut",
+				Out = "Blend",
+			},
+		},
+		Short = {
+			{ Shot = 1, Seconds = 0.25 },
+			{ Shot = 3, Seconds = 0.5 },
+			{ Shot = 4, Seconds = 0.7 },
+			{ Shot = 5, Seconds = 0.3 },
+		},
+	},
+})

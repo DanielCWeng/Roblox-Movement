@@ -86,7 +86,10 @@ function Guard.endBlock(g: State, now: number, blockCfg: BlockConfig)
 end
 
 function Guard.isParryWindow(g: State, now: number, parryCfg: ParryConfig, fps: number): boolean
-	return g.blocking and g.parryEligible and now >= g.blockStart and (now - g.blockStart) + 1e-7 < parryCfg.WindowFrames / fps
+	return g.blocking
+		and g.parryEligible
+		and now >= g.blockStart
+		and (now - g.blockStart) + 1e-7 < parryCfg.WindowFrames / fps
 end
 
 -- Is an attack coming from `angleDegrees` off the defender's facing inside the block arc?

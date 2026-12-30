@@ -1,0 +1,25 @@
+--!strict
+--[[
+	Events: things that happened on the server, for systems that only want to know. Fire them where they happen,
+	listen from anywhere. If you need an answer back, call the module instead.
+]]
+
+local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
+local FightTypes = require("./Fight/FightTypes")
+
+type Fighter = FightTypes.Fighter
+
+return {
+	FighterSpawned = Signal.new() :: Signal.Signal<Fighter>,
+	FighterRemoved = Signal.new() :: Signal.Signal<Fighter>,
+	MoveStarted = Signal.new() :: Signal.Signal<FightTypes.Cast>,
+	HitLanded = Signal.new() :: Signal.Signal<FightTypes.Blow>, -- every outcome, also blocked and dodged
+	KnockedOut = Signal.new() :: Signal.Signal<Fighter, Fighter?, { Fighter }>, -- victim, who gets it, assists
+	Awakened = Signal.new() :: Signal.Signal<Fighter>,
+	DomainOpened = Signal.new() :: Signal.Signal<FightTypes.Domain>,
+	DomainClosed = Signal.new() :: Signal.Signal<FightTypes.Domain, string>,
+	SceneStarted = Signal.new() :: Signal.Signal<string, { Fighter }>, -- name, who is locked in it
+	SceneEnded = Signal.new() :: Signal.Signal<string, { Fighter }>,
+	PlaceBroken = Signal.new() :: Signal.Signal<BasePart, Fighter?>,
+	SecretFound = Signal.new() :: Signal.Signal<Player, string>,
+}

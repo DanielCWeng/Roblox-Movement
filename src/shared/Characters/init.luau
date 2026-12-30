@@ -1,33 +1,56 @@
 --!strict
 --[[
-	Character registry (Roblox side). To add a character: add <Name>.luau next to this file with a
-	build(Config, MoveDefs) function, then list it below. Pure data modules; this file only wires them up.
+	Characters: finds every character data file in this folder. Adding a character means adding a file here;
+	no list has to be edited. A character without Order stays out of the character select.
 ]]
 
-local Config = require(script.Parent.Config)
-local MoveDefs = require(script.MoveDefs)
+local Types = require("./Types")
+
+type Character = Types.Character
 
 local Characters = {}
 
-local defs: { [string]: any } = {
-	Gotham = require(script.Gotham).build(Config, MoveDefs),
-	TrainingDummy = require(script.TrainingDummy).build(Config, MoveDefs),
-}
+local byId: { [string]: Character } = {}
+local ordered: { Character } = {}
 
-function Characters.get(id: string): any
-	local def = defs[id]
-	assert(def, "Unknown character " .. tostring(id))
-	return def
+function Characters.add(character: Character)
+	if byId[character.Id] then
+		return
+	end
+	byId[character.Id] = character
+	table.insert(ordered, character)
+	table.sort(ordered, function(a, b)
+		return a.Order < b.Order
+	end)
 end
 
-function Characters.all(): { [string]: any }
-	return defs
+function Characters.get(id: string): Character
+	local character = byId[id]
+	assert(character, `no character called {id}`)
+	return character
 end
 
--- Look up a move on a character.
-function Characters.move(characterId: string, moveId: string): any?
-	local def = defs[characterId]
-	return def and def.Moves[moveId]
+function Characters.has(id: string): boolean
+	return byId[id] ~= nil
+end
+
+-- In the order of the character select.
+function Characters.all(): { Character }
+	return ordered
+end
+
+function Characters.move(id: string, move: string): Types.Move
+	local found = Characters.get(id).Moves[move]
+	assert(found, `{id} has no move called {move}`)
+	return found
+end
+
+if script then
+	for _, module in script:GetChildren() do
+		if module:IsA("ModuleScript") then
+			Characters.add((require :: any)(module))
+		end
+	end
 end
 
 return Characters

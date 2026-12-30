@@ -1,0 +1,101 @@
+--!strict
+--[[
+	Fight: the rules around the kits: health, the Eval bar, statuses, awakenings, domains, clashes, scenes, K.O.s.
+	What each rule is for is explained in docs/v3/CHARACTERS.md (shared rules) and docs/v3/CUTSCENES.md.
+]]
+
+local Fight = {}
+
+Fight.Health = {
+	Base = 100, -- characters set their own, 90 to 110
+	RegenDelaySeconds = 8, -- without giving or taking damage
+	RegenPerSecond = 2, -- never in a duel
+	KnockoutHeal = 25,
+	HurtboxHalfSize = { 1.6, 2.7, 1.3 },
+}
+
+-- The fifty-point rule: a combo that has done this much ends itself. The victim drops and is safe until standing.
+Fight.Combo = { DamageCap = 50, FreeFramesToReset = 40 }
+
+-- The Eval bar. Kept on a K.O.; emptied by awakening.
+Fight.Eval = {
+	Max = 100,
+	PerDamageDealt = 0.625,
+	PerDamageTaken = 0.25,
+	DisplayMaxPawns = 9.9,
+	MateText = "M1",
+}
+
+Fight.Awakening = {
+	DurationSeconds = 40, -- a domain stops this clock
+	Heal = 20,
+	CooldownMultiplier = 0.75,
+	DomainsPerAwakening = 1,
+	DomainRetrySeconds = 4,
+	PushRadius = 12, -- people this close are nudged back when it starts
+}
+
+Fight.Statuses = {
+	-- Acting hurts: the next attack, dash or block costs Damage and staggers. Walking and waiting are free.
+	Zugzwang = { Seconds = 3, Damage = 10, StaggerFrames = 20 },
+	Pinned = { Seconds = 1.2 }, -- no dashes, walking at half speed
+	Tilted = { Seconds = 5, DamageMultiplier = 0.8 },
+	Slowed = { Seconds = 2, SpeedMultiplier = 0.7 },
+	Misfire = { Seconds = 6, CooldownSeconds = 3 }, -- the next skill slips out of their hands
+	Traded = { Seconds = 5 }, -- one skill slot is locked. Never M1, dash or block.
+}
+
+Fight.Domain = {
+	WindUpSeconds = 1.25, -- a hit cancels it
+	CastRadius = 40,
+	FloorRadius = 60,
+	MarkDistance = 16, -- where caster and victims stand when the world has changed
+	SafeSecondsAfter = 0.3,
+	ShellHealth = 100, -- people outside can break it
+	ShellMapDamageMultiplier = 2,
+	CancelKeepsEval = 0.5,
+	MinSecondsBetweenPerVictim = 20,
+	Slots = 4, -- interiors that can be open at once
+	MaxVictims = 6,
+}
+
+Fight.Clash = {
+	WindowSeconds = 1.25,
+	Range = 40,
+	Seconds = 15,
+	HitsToWin = 16, -- the seam moves 60 / 16 studs per hit
+	WarnLead = 8,
+	LoserRefund = 0.75,
+	FinalSeconds = 3,
+}
+
+Fight.KingWalk = { ClashWindowSeconds = 1.5, ClashRange = 20, Heal = 15, TruceSeconds = 3, BurstRadius = 14 }
+
+Fight.Scenes = {
+	MaxSeconds = 9,
+	Setting = { "Full", "Short", "Off" },
+	FullAgainAfterSeconds = 180, -- per caster and scene
+	FullFinisherEverySeconds = 60,
+	WatchdogSeconds = 0.5,
+	LateSkipSeconds = 1,
+	LetterboxHeight = 0.11,
+	LetterboxSeconds = 0.12,
+	BystanderRadius = 60,
+}
+
+Fight.Knockout = {
+	AssistDamage = 20,
+	CreditSeconds = 15, -- the K.O. goes to whoever did the most damage in this time
+	CombatTagSeconds = 10,
+	StalemateWindowSeconds = 0.5,
+	ToppleSeconds = 0.8,
+	ShowSeconds = 2.2,
+	SlowRate = 0.45,
+	SlowSeconds = 0.35,
+}
+
+Fight.Minions = { PerOwner = 8, PerServer = 40 }
+
+Fight.Outnumbered = { Radius = 30 }
+
+return Fight

@@ -1,0 +1,183 @@
+--!strict
+--[[
+	Types: the shapes every part of the game agrees on. docs/v3/ARCHITECTURE.md explains them.
+
+	Data files hold positions as { x, y, z } so that tests can load them without Roblox. Offsets are in the
+	fighter's own space: x right, y up, negative z in front.
+	Frames are 60 per second and count from 1.
+]]
+
+export type Vec = { number }
+
+export type Window = { From: number, To: number }
+
+-- Text that names a real person has two versions; shared/Names picks one. Everything else is a plain string.
+export type Text = string | { Parody: string, Real: string }
+
+------------------------------------------------------------------------------------------------
+-- Moves
+------------------------------------------------------------------------------------------------
+
+export type Shape =
+	{ Kind: "Box", Size: Vec, Offset: Vec }
+	| { Kind: "Sphere", Radius: number, Offset: Vec? }
+	| { Kind: "Cone", Radius: number, Degrees: number, Height: number }
+	| { Kind: "Line", Length: number, Width: number, Height: number }
+
+export type Launch = { Distance: number, Height: number } -- Height below 0 slams down
+
+export type Hit = {
+	Damage: number,
+	At: number?, -- in a list of hits: frames after the first active frame. Later hits only reach who the first one reached
+	Stun: number?, -- frames after hitstop; 0 or nil with Down set
+	Stop: number?, -- hitstop frames
+	Guard: number?, -- how much a block of this fills the guard meter
+	Launch: Launch?,
+	Push: { Distance: number, Frames: number }?, -- slides, no knockdown
+	Down: number?, -- ragdoll frames
+	Shape: Shape?,
+	Blockable: boolean?, -- default true
+	Parryable: boolean?, -- default true for melee, false for projectiles
+	BreaksGuard: boolean?,
+	Unescapable: boolean?, -- the chess clock can't get you out of this knockdown
+	Grounded: boolean?, -- also hits fighters on the floor
+	KeepsString: boolean?, -- your M1 count is not reset
+	NonLethal: boolean?,
+	Status: { Id: string, Seconds: number? }?,
+	Shake: string?, -- Tiny, Light, Medium, Heavy
+	Badge: string?, -- the badge the attacker gets, see Config.Badges
+}
+
+-- Who decides which way the body points during a phase. Rules in docs/v3/FEEL.md.
+export type FacingRule = "Camera" | "Locked" | "Target" | "Travel" | "Free"
+
+-- How a move carries its owner. Times are frames from the start of the move.
+export type Motion =
+	{ Kind: "Step", At: number, Frames: number, Distance: number }
+	| { Kind: "Rush", At: number, Frames: number, Distance: number, Exit: number?, Steer: number?, StopAtTarget: boolean? }
+	| { Kind: "Leap", At: number, Frames: number, Distance: number, Height: number, Side: number? }
+	| { Kind: "Blink", At: number, Distance: number?, Behind: boolean? }
+	| { Kind: "Dive", At: number, Speed: number, Forward: number }
+	| { Kind: "Walk", At: number, Frames: number, Speed: number }
+
+export type Phases<T> = { Startup: T?, Active: T?, Recovery: T? }
+
+export type Move = {
+	Name: Text, -- on the button and in the move list
+	Hint: string, -- one line for the move list, written to the player
+	Kind: string, -- which behaviour runs it: a shared one (Strike, Projectile, ...) or the character's own
+	Startup: number,
+	Active: number,
+	Recovery: number,
+	Cooldown: number?, -- seconds, starts when the move starts
+	Hit: Hit?,
+	Hits: { Hit }?, -- several different hits, in order
+	Every: number?, -- barrage: the hit repeats every this many frames while active
+	Facing: Phases<FacingRule>?, -- default Camera, Locked, Locked
+	Speed: Phases<number>?, -- share of walking speed; default Config.Feel.SpeedDuring
+	Motion: { Motion }?,
+	Armour: { From: number, To: number, Hits: number, Damage: number? }?, -- Damage = share still taken
+	IFrames: Window?,
+	Evasive: boolean?, -- its i-frames can earn a perfect dodge
+	Air: string?, -- the move used instead when you are off the ground
+	Again: { Move: string, From: number, To: number }?, -- the same button pressed again inside this window
+	With: { [string]: string }?, -- another button pressed during startup turns it into this move
+	Chain: { From: number, Into: { string } }?, -- on hit, may be cancelled into "M1", "Dash", "Skill" from here
+	Cost: { Eval: number?, HealthShare: number?, Clock: number? }?,
+	Labels: { string }?, -- shown on the button; see Labels in docs/v3/CHARACTERS.md
+	Finisher: boolean?, -- a K.O. by this move plays the character's finisher scene
+	Counter: { Catches: { string }, Into: string }?, -- active frames catch these attack families
+	Family: string?, -- "Melee", "Projectile", "Grab", "Area", "Summon"; default Melee
+	Params: { [string]: any }?, -- anything only this move's own behaviour reads
+}
+
+------------------------------------------------------------------------------------------------
+-- Characters
+------------------------------------------------------------------------------------------------
+
+export type SceneTiming = {
+	Full: number,
+	Short: number,
+	WindUp: number?, -- the part before anybody is locked
+	Marks: { [string]: number }, -- seconds into the full scene: Swap, Rule, Hit, Return
+	ShortMarks: { [string]: number },
+}
+
+export type Character = {
+	Id: string,
+	Order: number, -- place in the character select
+	Name: Text,
+	Role: string,
+	Tagline: string,
+	Difficulty: number, -- 1 to 5
+	Health: number,
+	Walk: number?, -- default Config.Feel.Walk.Speed
+	Sprint: number?,
+	Scale: number?, -- body size, 1 = standard
+	Colors: { Main: Vec, Accent: Vec, Ink: Vec }, -- 0 to 255
+	Meter: "Eval" | "Score",
+	Passive: { Name: string, Hint: string, Params: { [string]: any } },
+	M1: { Hits: { [number]: { [string]: any } }?, Shape: Shape?, Hint: string }?, -- changes to Config.Feel.M1
+	Slots: { string }, -- skills 1 to 4
+	Special: string, -- R
+	Awakening: {
+		Name: string,
+		Hint: string,
+		Slots: { string },
+		Special: string?,
+		Seconds: number?,
+		Opens: "Awakening" | "Domain", -- what a full meter and G does first
+		Params: { [string]: any }?,
+	},
+	Domain: { Id: string, Name: string, Hint: string, Seconds: number, Params: { [string]: any } }?,
+	Ultimate: string?, -- a move that replaces the domain (Fischer)
+	Moves: { [string]: Move },
+	Scenes: { [string]: SceneTiming },
+	Lines: { [string]: Text }, -- subtitles by moment
+	Meets: { [string]: Text }?, -- first words to another character, by id
+	Emotes: { { Id: string, Name: string, Hint: string } },
+	Titles: { { Id: string, Name: string, Task: string } },
+	Sparring: { Range: number, Openers: { string }, Punishes: { string }, Finishers: { string }, Avoids: { string }? },
+}
+
+------------------------------------------------------------------------------------------------
+-- Scenes (client/Characters/<Id>/Scenes.luau)
+------------------------------------------------------------------------------------------------
+
+export type CameraKey = { Pos: Vec, Look: Vec, Fov: number, Roll: number? }
+
+export type Shot = {
+	Name: string,
+	Seconds: number,
+	From: CameraKey?, -- nil in the last shot: it blends to the player's own camera
+	To: CameraKey?,
+	Ease: "In" | "Out" | "InOut" | "Linear" | "Hold",
+	Out: "Cut" | "Through" | "Blend", -- how it leaves: hard cut, same camera goes on, blend to the live camera
+	WindUp: boolean?, -- plays only for the caster
+	Title: string?,
+	Caption: Text?,
+	By: string?, -- who speaks, when it isn't the caster
+}
+
+-- 0, 0, 0 is the floor under the first fighter of the cast, who faces negative z. The second stands at 0, 0, -16.
+export type Scene = {
+	Shots: { Shot },
+	Short: { { Shot: number, Seconds: number } },
+}
+
+------------------------------------------------------------------------------------------------
+-- Data files are too deeply nested for the type checker, so they go through these two and are checked by
+-- tests/specs/characters.spec.luau instead, which gives better messages anyway.
+------------------------------------------------------------------------------------------------
+
+local Types = {}
+
+function Types.character(data: any): Character
+	return data
+end
+
+function Types.scenes(data: any): { [string]: Scene }
+	return data
+end
+
+return Types

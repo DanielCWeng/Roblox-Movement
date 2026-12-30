@@ -1,0 +1,160 @@
+--!strict
+--[[
+	FightTypes: the server-side shapes that character plug-ins, FEEL, KIT, MODES and MAP share.
+	docs/v3/ARCHITECTURE.md, sections 4 and 5, explains how they are used.
+]]
+
+local ChessClock = require("@game/ReplicatedStorage/Shared/Core/ChessClock")
+local ComboChain = require("@game/ReplicatedStorage/Shared/Core/ComboChain")
+local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
+local EvalBar = require("@game/ReplicatedStorage/Shared/Core/EvalBar")
+local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
+local Guard = require("@game/ReplicatedStorage/Shared/Core/Guard")
+local Types = require("@game/ReplicatedStorage/Shared/Types")
+
+-- A Trove (shared/Vendor/Trove). Its own type is too clever for the type checker, so this is the part we use.
+export type Maid = {
+	Add: (Maid, thing: any, cleanUpMethod: string?) -> any,
+	Connect: (Maid, signal: any, handler: (...any) -> ()) -> any,
+	Remove: (Maid, thing: any) -> boolean,
+	Clean: (Maid) -> (),
+}
+
+-- One body that can fight: a player, a dummy or a sparring partner. Everything the rules know about it is here.
+export type Fighter = {
+	Id: number, -- unique in this server; the model carries it as the attribute FighterId
+	Name: string, -- what the K.O. feed shows
+	Player: Player?, -- nil for dummies
+	Character: Types.Character,
+	Kit: Kit,
+	Model: Model,
+	Root: BasePart,
+	Humanoid: Humanoid,
+
+	Arena: string, -- "Town", "Duel1" to "Duel4", "Domain1" to "Domain4". Fighters in different arenas can't meet
+	Team: string?, -- same team can't hurt each other
+	Safe: boolean, -- spawn protection, menus, scenes: can't hurt and can't be hurt
+
+	State: FighterState.State, -- health, stuns, i-frames, ragdoll
+	Guard: Guard.State,
+	Chain: ComboChain.Chain, -- the M1 string
+	Clock: ChessClock.Clock,
+	Eval: EvalBar.Eval,
+	Score: number, -- Fischer's pips; 0 for everyone else
+	Cooldowns: Cooldowns.Cooldowns, -- by move id, on this fighter's own time
+	Slots: { string }, -- the four skills on 1 to 4 right now
+	Special: string,
+	Cast: Cast?, -- the move being done
+	Aim: Aim, -- the latest from this fighter
+	Memory: { [string]: any }, -- free for the character plug-in; emptied on a K.O. unless the name starts with "Keep"
+	Maid: Maid, -- cleaned on a K.O. or when the fighter is removed
+}
+
+export type Aim = {
+	Look: Vector3, -- unit, where the camera looks
+	Point: Vector3, -- what is in the middle of the screen
+	Move: Vector3, -- stick direction in the world, zero when standing
+	Locked: boolean, -- shift lock
+	Target: Fighter?, -- the fighter this player had in its sights; already checked for range and arena
+}
+
+-- One use of one move. A behaviour is a function that gets a Cast and runs through it from top to bottom; the runner
+-- stops the thread and cleans the Maid the moment the fighter is interrupted. Every wait follows the fighter's own time.
+export type Cast = {
+	Id: number, -- shared with the clients, so effects know which cast they belong to
+	Fighter: Fighter,
+	MoveId: string,
+	Move: Types.Move,
+	Params: { [string]: any },
+	Aim: Aim, -- as it was when the button was pressed; Fighter.Aim is the live one
+	Air: boolean,
+	Maid: Maid,
+	Landed: { [Fighter]: string }, -- everybody touched so far and the outcome
+
+	Startup: (Cast) -> (), -- waits until the first active frame
+	Wait: (Cast, frames: number) -> (),
+	Recover: (Cast) -> (), -- waits for the end of the active frames, then starts the recovery
+	-- Hits now, once. Without arguments it uses Move.Hit. Returns who was really hit (not blocked, not dodged).
+	Strike: (Cast, hit: Types.Hit?, at: CFrame?) -> { Fighter },
+	-- Hits for this many frames; everyone at most once. Yields.
+	Sweep: (Cast, frames: number, hit: Types.Hit?) -> { Fighter },
+	-- Hits one fighter without a shape test: throws, counters, delayed hits.
+	Give: (Cast, victim: Fighter, hit: Types.Hit?) -> string,
+	Shoot: (Cast, shot: Shot) -> (),
+	-- Tells every client nearby to run the function called `cue` in the character's Effects module.
+	Show: (Cast, cue: string, data: { [string]: any }?) -> (),
+	Say: (Cast, line: string) -> (), -- subtitle, by its name in Character.Lines
+	Again: (Cast) -> boolean, -- has the button been pressed again inside Move.Again's window?
+	Turn: (Cast, moveId: string) -> (), -- go on as another move, without returning; the cooldown stays the first one's
+	Finish: (Cast) -> (), -- end now, without the rest of the recovery
+}
+
+export type Shot = {
+	From: CFrame,
+	Speed: number,
+	Range: number,
+	Radius: number,
+	Hit: Types.Hit?, -- default Move.Hit
+	Gravity: number?,
+	Bounces: number?,
+	SteerDegreesPerSecond: number?, -- follows the owner's camera
+	Pierces: boolean?,
+	Look: string, -- the cue that draws it on clients; it is flown there too
+	Touched: ((victim: Fighter?, at: CFrame, shot: Shot) -> ())?, -- a fighter or, with nil, a wall or the end
+}
+
+-- What a hit is about to do. BeforeHit hooks may change Damage, Outcome and the numbers in Hit (it is a copy).
+export type Blow = {
+	Attacker: Fighter,
+	Victim: Fighter,
+	Cast: Cast?,
+	Move: Types.Move?,
+	MoveId: string,
+	Family: string, -- "Melee", "Projectile", "Grab", "Area", "Summon", "Domain"
+	Hit: Types.Hit,
+	Damage: number,
+	Outcome: string, -- "Hit", "Blocked", "Parried", "GuardBreak", "Dodged", "Countered", "Armoured", "Clashed"
+	FromBehind: boolean,
+	Killed: boolean, -- only true in AfterHit
+}
+
+export type Behaviour = (Cast) -> ()
+
+-- What server/Characters/<Id>/init.luau returns. Everything except Moves is optional.
+export type Kit = {
+	Moves: { [string]: Behaviour }, -- by Move.Kind
+	CanStart: ((Fighter, moveId: string) -> (boolean, string?))?, -- extra conditions; the text goes to the player
+	Spawned: ((Fighter) -> ())?,
+	Step: ((Fighter, dt: number) -> ())?, -- 60 per second on the fighter's own time; keep it cheap
+	BeforeHit: ((Fighter, Blow) -> ())?, -- called for the attacker, then for the victim
+	AfterHit: ((Fighter, Blow) -> ())?, -- the same, once everything has happened
+	Knockout: ((Fighter, victim: Fighter) -> ())?,
+	Awakened: ((Fighter) -> ())?,
+	Calmed: ((Fighter) -> ())?, -- the awakening is over, for whatever reason
+	Domain: DomainRules?,
+}
+
+export type Domain = {
+	Id: string,
+	Slot: number,
+	Owner: Fighter,
+	Inside: { Fighter }, -- without the owner
+	Center: CFrame, -- middle of the floor; the owner's mark is at Center * CFrame.new(0, 0, 8)
+	EndsAt: number, -- owner's fighter time
+	Params: { [string]: any },
+	Memory: { [any]: any },
+	Maid: Maid,
+	Close: (Domain, reason: string) -> (),
+	Show: (Domain, cue: string, data: { [string]: any }?) -> (), -- to the character's World module, everyone inside
+	Affects: (Domain, Fighter) -> number, -- 1 full effect, 0 immune (Fischer), 0.5 afterwards
+}
+
+export type DomainRules = {
+	Opened: ((Domain) -> ())?, -- the moment everybody can move
+	Step: ((Domain, dt: number) -> ())?,
+	Acted: ((Domain, Fighter, what: string) -> ())?, -- "M1", "Dash", "Skill", "Block"
+	Hit: ((Domain, Blow) -> ())?, -- before the kits' own BeforeHit
+	Closed: ((Domain, reason: string) -> ())?,
+}
+
+return {}

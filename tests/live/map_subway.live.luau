@@ -47,6 +47,10 @@ return function(T: any)
 		stage.world.epoch += skip
 		arena:frames(3)
 	end
+	-- Seconds after its start in which the nose of the train is at an x.
+	local function reaches(x: number, direction: number): number
+		return (x * direction + LASTS * PLAN.Speed / 2 - TRAIN.Length / 2) / PLAN.Speed
+	end
 	-- Until the train has gone through.
 	local function through()
 		arena:frames(math.ceil((clockwork.subway(space:GetServerTimeNow()).Until + LASTS + 0.4) * 60))
@@ -72,9 +76,7 @@ return function(T: any)
 		T.it("hits whoever is on the track, once, and throws them onto a platform", function()
 			local spots = {
 				{ -202, 0 },
-				{ 202, 3 },
 				{ -190, 7 },
-				{ 190, -7 },
 				{ -139, 0 },
 				{ -60, 5 },
 				{ -20, -7.3 },
@@ -83,16 +85,20 @@ return function(T: any)
 				{ 60, -3 },
 				{ 110, 2 },
 				{ 168, 0 },
+				{ 190, -7 },
+				{ 202, 3 },
 			}
 			for i = 1, #spots, 2 do
 				for _, direction in { 1, -1 } do
-					before(1.2, direction)
+					local first = if direction > 0 then spots[i][1] else spots[i + 1][1]
+					local gap = math.abs(spots[i + 1][1] - spots[i][1]) / PLAN.Speed
+					before(1.2 - reaches(first, direction), direction)
 					local pair = {
 						stand(ann, spots[i][1], LINE.Bed, LINE.Z + spots[i][2]),
 						stand(ben, spots[i + 1][1], LINE.Bed, LINE.Z + spots[i + 1][2]),
 					}
 					local lost, last = { 0, 0 }, { pair[1].State.hp, pair[2].State.hp }
-					for _ = 1, math.ceil((1.2 + LASTS + 2.5) * 60) do
+					for _ = 1, math.ceil((1.2 + gap + 2.5) * 60) do
 						arena:frames(1)
 						for k, one in pair do
 							lost[k] += math.max(0, last[k] - one.State.hp)
@@ -142,17 +148,17 @@ return function(T: any)
 			ben:release("W")
 			T.eq(b.State.hp, health)
 		end)
-		T.it("can be ridden on its roof, and leaves its riders in the hall", function()
+		T.it("can be ridden on its roof from bridge to bridge, and leaves its riders in the hall", function()
 			for _, one in { { ann, 1 }, { ben, -1 } } do
-				before(0.5, one[2])
-				local from = -120 * one[2]
+				local from = -48 * one[2] -- just past a bridge
+				before(0.5 - reaches(from, one[2]), one[2])
 				local fighter = stand(one[1], from, FLOOR + 40, LINE.Z)
 				local health = fighter.State.hp
 				-- Held over the track until the train is under them.
 				local root = one[1].client:service("Workspace"):FindFirstChild(one[1].name, true)
 				T.truthy(root, "no body")
 				local far = -math.huge
-				for _ = 1, math.ceil((0.5 + LASTS + 2) * 60) do
+				for _ = 1, math.ceil(4.5 * 60) do
 					local train = clockwork.subway(space:GetServerTimeNow())
 					if train.Running and (train.X - from) * one[2] > 0 and far == -math.huge then
 						far = 0
@@ -168,7 +174,7 @@ return function(T: any)
 						far = math.max(far, (where(fighter).X - from) * one[2])
 					end
 				end
-				T.truthy(far > 150, `carried {far} studs`)
+				T.truthy(far > 75, `carried {far} studs`)
 				T.truthy(inRoom(fighter), `left at {where(fighter)}`)
 				T.truthy(health - fighter.State.hp <= Place.WallHit.Damage + 0.1, "the ride hurts")
 			end

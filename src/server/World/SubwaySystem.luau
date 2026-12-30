@@ -26,6 +26,7 @@ local ROOF_SLACK = 1.5 -- studs that feet may be under the roof and still be on 
 local BEHIND = 26 -- studs: so far behind the train its riders may seem to be, with a bad line
 local MOST_LAG = 0.15 -- seconds
 local AT_THE_END = 14 -- studs from the end wall: from there one is thrown back into the hall and not into the wall
+local OUT_OF_THERE = 1.3 -- as much along the track for one to the side: still far enough to land on a platform
 
 -- Somebody's place is as old here as it takes to arrive: they are judged by where they saw the train at that moment.
 local function lagOf(fighter: Fighter): number
@@ -35,7 +36,7 @@ end
 local function thrown(at: Vector3, train: Train): Vector3
 	local side = Underground.sideOf(at)
 	local fromEnd = PLAN.Hall[3] - math.abs(at.X)
-	local along = if fromEnd < AT_THE_END then -math.sign(at.X) * 2 else train.Direction * 0.5
+	local along = if fromEnd < AT_THE_END then -math.sign(at.X) * OUT_OF_THERE else train.Direction * 0.5
 	return Vector3.new(along, 0, side)
 end
 

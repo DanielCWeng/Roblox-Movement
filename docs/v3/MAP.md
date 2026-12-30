@@ -221,7 +221,7 @@ One hall under the whole table, from rim to rim, with a track through the middle
 - Every 64 s, by turns from the west and from the east, 100 studs/s: 5.7 s from tunnel to tunnel. The rest of the time the track is a trench to fight in.
 - 5 s before: three strokes of a bell, two lights far down the tunnel that grow, the rails turn red from that end on, the lamps at the mouths blink, the rails hum, the floor trembles, the clocks say "stand back, it won't".
 - It doesn't stop. Whoever is in its way: 25 damage and a throw onto the nearer platform, once per ride, by the rule of the Express (`server/World/RunOver`). Block doesn't help, i-frames do. Everybody is judged by where they saw the train themselves (half their ping ago), so a jump at the last moment counts with a bad line, too.
-- **Its roof can be ridden**, like that of the Express: it lies 2.6 under the bridges. The gate at the end sweeps riders off, back into the hall.
+- **Its roof can be ridden**, like that of the Express: it lies 2.6 under the bridges, so one steps down onto it. The next bridge sweeps off whoever doesn't jump, and the gate at the end everybody, back into the hall: a ride goes from bridge to bridge, 120 studs in the middle.
 - Nobody gets farther than 5 studs into the tunnels.
 
 **Not drawn, not lit**

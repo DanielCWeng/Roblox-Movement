@@ -128,7 +128,7 @@ local function walled(town: Bench, way: WaysDown.WayDown)
 	local inside = math.abs(wall - flight.Z)
 	Stairs.steps(bench, flight.Steps)
 	Stairs.well(bench, STAIRS.Open)
-	Stairs.tube(bench, STAIRS.Open, inside)
+	Stairs.tube(bench, STAIRS.Open, inside - 0.3) -- not flush with the wall of the hall
 	Stairs.trim(bench, 2, inside)
 	Stairs.dark(bench, DARK_AT, -DARK_AT, PLAN.Ceiling)
 	Stairs.balustrades(bench, inside, flight.Run)

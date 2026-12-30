@@ -99,8 +99,9 @@ local function longWall(hall: Bench, side: number)
 			bench:stand(POST, VAULT.Aisle, 1, x - long / 2, 0, -0.3, "Walnut-", DRAWN)
 		end
 	end)
-	bench:stand((HALL[3] - HALL[1]) / 2, 0.6, 0.8, along(side, -100), Tiles.Low - 0.3, -0.2, "Brass", DRAWN)
-	bench:stand((HALL[3] - HALL[1]) / 2, 0.6, 0.8, along(side, 100), Tiles.Low - 0.3, -0.2, "Brass", DRAWN)
+	for _, piece in Cut.without({ HALL[1], Tiles.Low, HALL[3], Tiles.Low + 0.6 }, holes) do
+		bench:stand(piece[3] - piece[1], 0.6, 0.8, (piece[1] + piece[3]) / 2, Tiles.Low, -0.2, "Brass", DRAWN)
+	end
 end
 
 -- What everybody looks at from the platform: how long until the next train. client/World/SubwaySystem writes on it.

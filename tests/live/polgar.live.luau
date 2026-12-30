@@ -444,7 +444,7 @@ return function(T)
 				b.Held.Block = true
 				b.Guard.blocking = true
 				b.Guard.blockStart = arena.fighters.time(b)
-				b.Guard.parryUntil = math.huge
+				b.Guard.parryEligible = true
 			end)
 			local outcome = deal(a, b, { Damage = 5, Stun = 4 }, "CrownOff")
 			if outcome == "Parried" then

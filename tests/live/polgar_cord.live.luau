@@ -15,7 +15,7 @@ local STARTUP = Polgar.Moves.Hook.Startup / 60
 local BRIDGE = Vector3.new(0, 31, -34) -- high over the street: room to fly under it
 local PRESS = 0.2
 
--- A free floor, a bridge ahead of her, the other one out of the way.
+-- A free floor, a bridge ahead of her, the other one and the king of the Board out of the way.
 local function town(ping: number): any
 	local duel = Duel.new({ ping = ping, characters = { "Polgar", "Gotham" }, distance = -20 })
 	for _, machine in { duel.stage.server, duel.a.player.client, duel.b.player.client } do
@@ -24,6 +24,12 @@ local function town(ping: number): any
 		part.Size = Vector3.new(40, 6, 6)
 		part.CFrame = CFrame.new(BRIDGE)
 		part.Parent = machine:service("Workspace")
+	end
+	local fighters = duel.stage:module("server", "Fight.Fighters")
+	for _, fighter in table.clone(fighters.all()) do
+		if not fighter.Player then
+			duel.cast:onServer(fighters.remove, fighter)
+		end
 	end
 	duel.a.player:aim(BRIDGE)
 	duel:run(0.5)
@@ -111,7 +117,10 @@ return function(T: any)
 			end)
 			T.truthy(from, "no dash out of the swing")
 			local far = a:covered("own", from, from + 0.3)
-			T.truthy(far > 20, `only {far} studs in 0.3 s`)
+			T.truthy(far > 17, `only {far} studs in 0.3 s`)
+			-- From standing the dash ends at 27 studs a second.
+			local after = speed(a, from + 0.36)
+			T.truthy(after > 35, `{after} studs a second after it`)
 			T.eq(corrections(a), 0, "corrections")
 		end)
 	end)

@@ -64,14 +64,9 @@ function Guard.update(g: State, now: number, cfg: BlockConfig)
 	g.meterUpdatedAt = math.max(g.meterUpdatedAt, now)
 end
 
-function Guard.startBlock(g: State, now: number, blockCfg: BlockConfig, parryCfg: ParryConfig, fps: number)
-	Guard.update(g, now, blockCfg)
-	if g.blocking then
-		return
-	end
-	g.blocking = true
-	g.blockStart = now
-	g.parryEligible = (now - g.lastRelease) >= parryCfg.RepressLockoutFrames / fps - 1e-9
+-- Letting go and pressing again at once is no parry: hammering the button would otherwise always be one.
+function Guard.isMash(pressedAt: number, releasedAt: number, parryCfg: ParryConfig, fps: number): boolean
+	return pressedAt - releasedAt < parryCfg.RepressLockoutFrames / fps - 1e-9
 end
 
 -- The arm is free again while the button has been held since `pressedAt`: the guard goes up, and only what is left of the

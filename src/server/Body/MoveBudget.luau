@@ -5,8 +5,7 @@
 	that arrives late has covered no more ground than its allowance. Numbers: Config.Feel.MoveBudget.
 
 	False alarms are worse than cheaters. So the walk always counts as a sprint, whatever was allowed is kept for a while,
-	falling is free, and what happens is mild: the body goes back to its last good place, and only somebody who keeps doing it
-	is held there for a moment. Nobody is ever kicked.
+	falling is free, and what happens is mild: the body goes back to its last good place. Nobody is ever kicked.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

@@ -178,6 +178,7 @@ function Input.listen()
 	setDevice(UserInputService:GetLastInputType())
 	UserInputService.LastInputTypeChanged:Connect(setDevice)
 	UserInputService.InputBegan:Connect(function(input, taken)
+		setDevice(input.UserInputType)
 		-- Space is always "taken": Roblox's own controls listen to it too.
 		local button = buttonOf(input)
 		if button and (not taken or (button == "Jump" and not UserInputService:GetFocusedTextBox())) then

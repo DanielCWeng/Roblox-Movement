@@ -27,6 +27,7 @@ Feel.Walk = {
 	SlowOutSeconds = 0.18, -- and back out of it
 	BodyRadius = 2.2, -- fighters don't collide; closer than this they drift apart
 	MakeRoomSpeed = 14, -- at most this fast
+	PersonalSpace = 3.8, -- steps and slides stop this far from whoever is in front: any closer and two fighters are one blob
 }
 
 Feel.Jump = {
@@ -78,7 +79,15 @@ Feel.M1 = {
 		-- Holding jump when hit 4 starts. You rise with them.
 		Uppercut = { Launch = { Distance = 4, Height = 12 }, Down = 62, Rise = 9 },
 		-- Falling when hit 4 starts. Beats block and reaches fighters on the floor.
-		Downslam = { Launch = { Distance = 2, Height = -1 }, Down = 56, BreaksGuard = true, Grounded = true, Stop = 9 },
+		-- You hang in the air during the wind-up (Hop) and come down with the hit.
+		Downslam = {
+			Launch = { Distance = 2, Height = -1 },
+			Down = 56,
+			BreaksGuard = true,
+			Grounded = true,
+			Stop = 9,
+			Hop = { Frames = 15, Distance = 2, Height = 2 },
+		},
 	},
 	RisingMinSpeed = 1,
 	GroundProbeStuds = 1,
@@ -119,7 +128,7 @@ Feel.Dash = {
 		ExitSpeed = 27,
 		Sharpness = 1,
 		Cooldown = 1.2,
-		StopShort = 3,
+		StopShort = 3.8,
 		ConeDegrees = 15,
 		Range = 60,
 		RunnerSpeed = 8,
@@ -223,8 +232,7 @@ Feel.Network = {
 Feel.MoveBudget = {
 	Slack = 1.15,
 	CapStuds = 30, -- what a body that stood still may cover at once: a second of lag at a sprint
-	DebtStuds = 25, -- this far beyond everything allowed is a teleport
-	DebtSeconds = 0.75, -- or this long a little too fast
+	DebtStuds = 25, -- this far beyond everything allowed is no accident
 	FreeRise = 60, -- studs per second upwards that never count: jumps, steps, ragdolls
 	AfterCorrectionSeconds = 0.6,
 }

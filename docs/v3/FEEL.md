@@ -18,17 +18,24 @@ everybody else asks it.
 
 | Thing | Owner (client) | Everybody else |
 |---|---|---|
-| `Humanoid.WalkSpeed`, jump | `Control/Movement` | `Movement.slow(reason, share)` |
+| The speed of the feet, jump | `Control/Movement`, by the rules of `Core/Gait` | `Movement.slow(reason, share)` |
 | Which way the body points | `Control/Facing` | `Facing.push(reason, rule)` |
-| The body's velocity | `Control/Motion` | `Motion.play(motion, direction)` |
+| The body's velocity | `Control/Motion`, through `shared/Mover` | `Motion.play(motion, direction)` |
 | Camera place, FOV, shake | `View/Camera` | `Camera.shake`, `kick`, `take`, `give` |
-| Joint `Transform` | `Anim/Animator` | `Animator.play(body, pose, layer)` |
+| Joint `Transform` | `Anim/Animator`; right after it `Control/Overlay` for limp bodies, hitstop shake and other people's flights | `Animator.play(body, pose, layer)` |
+| What this client knows about its own fighter | `Control/Own` | read it |
+| What a press would do now | `Control/Tries` | `Predict.canPress(button)` |
 | `Humanoid.AutoRotate` | nobody: always off | |
 | Anchoring a root part | nobody, never | hitstop holds speed near zero instead |
 
-**Order in one drawn frame:** Input (`RenderPriority.Input`) → Movement and Facing (`Character` + 1) → Roblox's camera (`Camera`) →
-our camera (`Camera` + 1) → interface (`Camera` + 2). Physics side: Motion in `PreSimulation`; Animator in `PreSimulation` after Roblox's
-own animation step. Never `RenderStepped` for anything that moves a body.
+**Order in one drawn frame:** Roblox's input and camera (`Camera`) → our camera (`View`, `Camera` + 1): takes over the direction, adds shoulder,
+head, shake and FOV → everything that controls the body (`Control`, `Camera` + 2: lock-on, presses, legs, facing), so that all of it sees
+this frame's camera and not the last one → interface. Physics side, in `PreSimulation`: Motion sets the velocity, Animator writes the
+poses, Overlay goes over them. Nothing that moves a body hangs on the render step alone.
+
+**One mover.** `shared/Mover` holds one `LinearVelocity` per body and drives dashes, steps, throws **and walking** with it. The Humanoid gets the same
+speed, so that its states are right, but left alone it takes its own time to reach a speed, and every handover from a dash to the legs would be
+a jolt. The server moves dummies with the same module.
 
 ## 2. Walking, sprinting, jumping
 
@@ -45,6 +52,7 @@ own animation step. Never `RenderStepped` for anything that moves a body.
 | Forgiveness | 6f after an edge, 8f before landing | |
 | In the air | You keep your speed; the stick changes it by 45 studs/s² | Momentum from a sprint jump is the reward for sprinting |
 | Landing from 14 studs or more | 10f crouch, or a roll without loss if you are moving | |
+| Bodies | Fighters don't collide; closer than 2.2 studs they drift apart. Steps and slides stop 3.8 studs in front of somebody | A solid body in a brawl is a wall you can't see |
 | Vault | A sprint into something up to 4.5 studs goes over it in 16f, up to 8.5 you pull yourself up in 28f | Off in duels and domains, and in the settings |
 
 **Sprint ends** when you attack, block, are hit, or move more than 55° away from forward with the lock on. After an attack it builds up again
@@ -73,7 +81,9 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 
 - **Direction** comes from the stick or keys, seen from the camera: within 50° of forward is front, within 50° of back is back, the rest is
   side. Nothing held: front.
-- **It bends.** The path follows the camera at up to 180° per second (front 120°, chase 200°) during the first three quarters.
+- **It bends.** When the camera turns, the path turns with it, at up to 180° per second (front 120°, chase 200°) during the first three quarters.
+  A strafe stays a strafe: with the camera on an enemy you circle them.
+- **It passes people.** Side and back dashes go through a crowd; front and chase dash stop in front of the first one in their way.
 - **The front dash ends in a strike**: at a fighter in its path it stops 4 studs short and hits (not before frame 6, so it can be seen): 5
   damage, stun 36. Blocked, you are open for 30f; missed, 22f. It is a way in, not a free hit.
 - **The chase dash has no strike.** It exists so that running away is not a plan.
@@ -93,7 +103,7 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 | 3 | 12 / 3 / 12 | 4 | 42 | 4 | |
 | 4 ground | 15 / 4 / 24 | 4 | down 50 | 7 | 14 studs away |
 | 4 holding jump | same | 4 | down 62 | 7 | 12 up, you rise with them |
-| 4 falling | same | 4 | down 56 | 9 | slammed; breaks block, reaches the floor |
+| 4 falling | same | 4 | down 56 | 9 | you hang in the air for the wind-up, then slam; breaks block, reaches the floor |
 
 - **It is a real combo.** From contact to contact the attacker needs 24 to 30f; the stun is always at least 10f longer. That is 160 ms of
   spare for bad connections. A test checks it for every character.
@@ -114,13 +124,16 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
   protection that ends the moment you attack.
 - **Clock escape** (dash while down, from 10f after the hit): up at once, 14f protected, a dash's length in your direction.
 - Hits on a falling body don't lengthen the fall.
-- **Ragdolls** are simulated by the owner of the body, visual only: the server follows one box. Use `Vendor/RagdollService`; it knows
-  both kinds of joints. It stops animation tracks, so the Animator must be told when it ends.
+- **Ragdolls** are a picture, and every client works it out for itself: `Core/Limp` holds thirteen points together with sticks, `Control/LimpBody`
+  bends the joints after them. For the rules, the server and the physics the fighter stays one upright box. So a fall needs no
+  network ownership, looks the same for everybody, works on both kinds of Roblox joints, and getting up is a blend back into the
+  animation in 16f. `Vendor/RagdollService` isn't used.
 
 ## 6. Block and parry
 
 - The guard is up on the frame it arrives and covers the front half, seen from where your **camera** looks.
-- **Parry:** the first 9f after the press **reaches the server**. Your ping never shortens it. Attacker 42f stunned, 8f hitstop, `!` badge. Letting go and pressing
+- **Parry:** the blow lands within 9f of the press, **as you see it on your own screen**. Your ping neither shortens nor stretches it (section 10,
+  late defence). Attacker 42f stunned, 8f hitstop, `!` badge. Letting go and pressing
   again within 24f gives a block without a parry. Projectiles can be blocked, not parried.
 - Skills through a block do 25 %. The meter (100) starts to drain after 1.5 s, 30 per second. Full: 60f open, guard-break crack, `??`.
 - On screen the guard is a thin arc of squares that lose their colour one after another; no bar needed.
@@ -236,15 +249,21 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
 | whole ping later | Real hit: victim reacts, damage number, badge. Nothing there: the small flash stays unanswered | |
 
 - **Rewind** is ping + 0.1 s (how far behind others are drawn), at most 0.35 s. A target counts as hit if the box touches it there **or** now.
-- **Defence counts from arrival.** Parry, perfect dodge and i-frame windows start when the press reaches the server and are never shortened by ping. If a
-  hit and a defence arrive within the attacker's rewind, the defence wins.
+- **Late defence.** The server decides a blow half a ping before the defender sees it, and their button takes the other half to come back. So a press
+  that was in time on their screen comes too late here. Then the blow is taken back (health, stun) and dealt again against the block or
+  the dash, and the usual rules say what it is: `Body/LateDefence`. Up to 0.25 s of ping, 3f of slack, only for plain hits on somebody who was
+  free to act; a throw or a knockdown stays. The defender's client doesn't let the hit interrupt the block or dash until it has the answer.
+  Dash i-frames count from arrival as well, so a dash is never worse at a high ping.
 - **Refused:** the pose fades out in 6f, motion stops, speed comes back. Position is not pulled back unless it is more than 8 studs wrong;
   smaller errors are eased away over 0.12 s.
-- **Knockback** is sent once, with place and time; the victim's client carries it out from the moment of the hit, minus what has passed. Other
-  clients draw the same curve themselves instead of waiting for positions, so nobody sees a stuttering flight. The same for other players' dashes.
+- **Knockback** is sent once, with its starting place. The victim's client flies it from the moment it hears of it, whole: skipping what the message took
+  would be a jump at the hit, which is the moment everybody looks at. It aims at the landing place the server worked out, so all agree on that.
+- **Other people's dashes, steps and knockback** are drawn from the order, not from the positions that follow a tenth of a second later:
+  `Core/FlightView` runs the same path and shifts the picture (the root joint) ahead of the body; when the body has come, the rest is worn off
+  at 5 studs per second or 18 % of its speed, whichever is more.
 - **The movement check** is a bucket of studs that every permitted movement fills (walk, dash, push, scene) and real movement empties, with 15 % slack.
-  Late packets can't empty it. Too fast: put back to the last good place, softly. Nobody is kicked and nobody is punished for lag; only a
-  body that keeps emptying the bucket for 2 s is held in place for a moment.
+  Late packets can't empty it. Too fast: put back to the last good place, softly. It takes 25 studs more than everything allowed, so
+  a burst after lost packets is no reason. Nobody is kicked and nobody is punished for lag.
 
 ## 11. Slow motion
 
@@ -255,11 +274,13 @@ people of a K.O. Moves, stuns, cooldowns, poses and effects of that fighter foll
 ## 12. How it is checked
 
 Automatic (viewer, two clients at 0, 80 and 200 ms, lock on and off):
+`lune run tests/live/run feel_` plays all of this with the real game code; the rules themselves are in `tests/specs/feel_*`.
 - Frame of the first visible reaction after any press: 1. Time from M1 press to the attacker's own hit feedback: 11f at any ping.
 - Dash distance within 0.5 studs, speed never rising inside a dash, final speed equal to walk or sprint.
 - Every direction in the table of section 7, within 5°, including a lock switch in each phase of a move.
-- A string at 200 ms with 40 ms of jitter: hits 2 to 4 can't be blocked. A parry pressed 4f before contact on the victim's screen works at 200 ms.
-- Knockback: landing place within 1 stud on all three machines; no change of speed over 20 % between two drawn frames for spectators.
+- A string at 200 ms with 40 ms of jitter: hits 2 to 4 can't be blocked or dodged. A parry pressed 4f before contact on the victim's screen works at 200 ms.
+- Knockback: landing place within 1 stud on all three machines; for spectators no step more than a third of a stud off the pace
+  between two drawn frames (that one frame is when the late body starts to move under the picture).
 - 60 s of random fighting: no corrections above 2 studs at 80 ms; no movement flags at 200 ms with 5 % loss.
 
 By a person in Studio: whether the sprint feels fast without feeling loose, the weight of hitstop, the strength of shake, whether the

@@ -6,6 +6,7 @@
 ]]
 
 local DashCurve = require("./DashCurve")
+local Feel = require("../Config/Feel")
 local LaunchMath = require("./LaunchMath")
 local Types = require("../Types")
 
@@ -27,7 +28,7 @@ local Paths = {}
 local FPS = 60
 local BODY = 1.2 -- half a body, seen from the side
 local CLEARANCE = 0.5
-local PERSONAL_SPACE = 3 -- nobody steps or slides closer than this to a body in front of them
+local PERSONAL_SPACE = Feel.Walk.PersonalSpace
 
 local function curve(distance: number, frames: number, exit: number, sharpness: number): (number) -> number
 	local dash = { Distance = distance, Frames = frames, ExitSpeed = exit, Sharpness = sharpness }

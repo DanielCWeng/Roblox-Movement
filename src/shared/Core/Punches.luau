@@ -40,7 +40,17 @@ local function build(character: any, style: string?): { [string]: Types.Move }
 				Active = Feel.SpeedDuring.M1,
 				Recovery = Feel.SpeedDuring.Recovery,
 			},
-			Motion = { { Kind = "Step", At = 1, Frames = base.StepFrames, Distance = base.StepStuds } },
+			Motion = {
+				if finish.Hop
+					then {
+						Kind = "Leap",
+						At = 1,
+						Frames = finish.Hop.Frames,
+						Distance = finish.Hop.Distance,
+						Height = finish.Hop.Height,
+					}
+					else { Kind = "Step", At = 1, Frames = base.StepFrames, Distance = base.StepStuds },
+			},
 			Hit = {
 				Damage = numbers.Damage + (change.DamageAdd or 0),
 				Stun = if finisher then nil else numbers.Stun,

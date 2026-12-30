@@ -35,6 +35,7 @@ export type Wish = {
 }
 
 local REVERSE_COS = -0.5 -- the stick has turned by more than 120 degrees
+local CREEP = 1 -- studs per second; slower than this a body has no direction worth keeping
 local STEER_DEGREES = 1440 -- how fast the path of a walking body bends; the speed is kept
 local BACKWARDS_COS = math.cos(math.rad(110))
 
@@ -115,7 +116,7 @@ function Gait.step(state: State, wish: Wish, dt: number): (number, number)
 		end
 	else
 		state.BrakeRate = 0
-		if speed > 1 and (state.X * wx + state.Z * wz) / speed < REVERSE_COS then
+		if speed > CREEP and (state.X * wx + state.Z * wz) / speed < REVERSE_COS then
 			-- Turning round: part of the speed stays, going the old way for a few frames, and is worn off by the feet.
 			if speed > wish.Walk * Walk.ReverseKeep then
 				local keep = wish.Walk * Walk.ReverseKeep / speed
@@ -126,7 +127,7 @@ function Gait.step(state: State, wish: Wish, dt: number): (number, number)
 			state.Z += wz * Walk.Deceleration * dt
 		else
 			local goal = top * push
-			if speed > 0.5 then
+			if speed > CREEP then
 				state.X, state.Z = rotateTowards(state.X / speed, state.Z / speed, wx, wz, math.rad(STEER_DEGREES) * dt)
 			else
 				state.X, state.Z = wx, wz

@@ -1,6 +1,7 @@
 local Config = require("../../src/shared/Config")
 local ComboChain = require("../../src/shared/Core/ComboChain")
 local ComboMeter = require("../../src/shared/Core/ComboMeter")
+local M1Variant = require("../../src/shared/Core/M1Variant")
 
 return function(T)
 	local FPS = Config.Feel.FPS
@@ -73,6 +74,23 @@ return function(T)
 			ComboMeter.record(m, 1, 6, 1.2)
 			T.near(ComboMeter.dps(m, 2, 3), 4)
 			T.near(ComboMeter.dps(m, 3.5, 3), 2)
+		end)
+	end)
+
+	T.describe("which fourth punch", function()
+		local M1 = Config.Feel.M1 :: any
+		local function fourth(airborne: boolean, speed: number, jumpHeld: boolean): string
+			return M1Variant.moveId(4, 4, M1Variant.now(airborne, speed, jumpHeld, M1))
+		end
+		T.it("is decided by the feet and the jump button", function()
+			T.eq(fourth(false, 0, false), "M1_4")
+			T.eq(fourth(false, 0, true), "M1_Uppercut")
+			T.eq(fourth(true, 20, false), "M1_Uppercut")
+			T.eq(fourth(true, -20, false), "M1_Downslam")
+			T.eq(fourth(true, -20, true), "M1_Downslam")
+		end)
+		T.it("the others are the same everywhere", function()
+			T.eq(M1Variant.moveId(2, 4, M1Variant.now(true, -20, false, M1)), "M1_2")
 		end)
 	end)
 end

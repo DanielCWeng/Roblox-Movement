@@ -1,0 +1,115 @@
+--!strict
+--[[
+	OwnCast: the own move as it runs here, before and after the server has named it. Owner: CORE_FEEL. It carries out the motions,
+	looks for the expected hit on the first active frame, and gives a cast up that nobody confirms. Which moves may start is
+	asked in Tries; Predict starts them.
+]]
+
+local Clocks = require("./Clocks")
+local ComboChain = require("@game/ReplicatedStorage/Shared/Core/ComboChain")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Facing = require("./Facing")
+local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
+local Motion = require("./Motion")
+local Own = require("./Own")
+local Players = game:GetService("Players")
+local Tries = require("./Tries")
+
+local Feel = Config.Feel
+local FPS = Feel.FPS
+local ANSWER_SECONDS = 0.5 -- on top of the ping: a cast nobody has confirmed by then is given up
+
+local OwnCast = {}
+
+-- Predict listens here and passes it on to whoever draws.
+OwnCast.Undone = function(_castId: number) end
+OwnCast.Touched = function(_castId: number, _moveId: string, _victim: any, _at: Vector3) end
+
+-- Ends it here and now: refused, interrupted, replaced.
+function OwnCast.drop()
+	local cast = Own.Cast
+	if cast then
+		Own.Cast = nil
+		Motion.stop(cast.Id)
+		if cast.Id < 0 then
+			OwnCast.Undone(cast.Id)
+		end
+	end
+end
+
+-- It has run its course: the body keeps its direction for a moment.
+function OwnCast.finish()
+	Own.Cast = nil
+	Facing.hold()
+end
+
+-- castId: the server's number, or minus the number of the press until it is known.
+function OwnCast.begin(plan: Tries.Plan, seq: number, castId: number)
+	OwnCast.drop()
+	Own.Blocking = false
+	local now, move = Own.time(), plan.Move
+	Own.Cast = {
+		Id = castId,
+		Seq = seq,
+		MoveId = plan.MoveId,
+		Move = move,
+		StartedAt = now,
+		Extra = 0,
+		NextMotion = 1,
+		Struck = false,
+		HasHit = false,
+		Target = plan.Target,
+	}
+	if move.Kind == "M1" then
+		local seconds = MovePhase.length(move) / FPS
+		ComboChain.onSwingStart(Own.Chain, (move.Params :: any).Index, now, seconds, Feel.M1 :: any, FPS)
+	end
+end
+
+local function motions(cast: Own.Cast, frame: number)
+	local list = cast.Move.Motion
+	while list and list[cast.NextMotion] and frame >= list[cast.NextMotion].At do
+		local motion = list[cast.NextMotion]
+		cast.NextMotion += 1
+		if motion.Kind == "Leap" and motion.Side then
+			motion = table.clone(motion)
+			motion.Side = (motion.Side :: number) * Tries.sideOf(cast)
+		end
+		Motion.play(motion, Tries.lookOf(cast), cast.Id)
+	end
+end
+
+-- The first active frame: does it touch somebody on this screen? Then stop for a moment and show a small flash.
+local function strike(cast: Own.Cast)
+	cast.Struck = true
+	local own, victim = Own.Body, Tries.touched(cast)
+	if own and victim then
+		local stop = Tries.stopFrames(cast, victim.Body)
+		Clocks.expectStop(own.Id, stop / FPS)
+		OwnCast.Touched(cast.Id, cast.MoveId, victim.Body, victim.At)
+	elseif cast.Move.Kind == "FrontDash" then
+		cast.Extra = Feel.Dash.Front.Strike.WhiffRecovery - cast.Move.Recovery
+	end
+end
+
+-- Every frame.
+function OwnCast.step()
+	local cast = Own.Cast
+	if not cast then
+		return
+	end
+	local move, frame = cast.Move, Own.castFrame()
+	motions(cast, frame)
+	if frame > move.Startup and not cast.Struck then
+		strike(cast)
+	end
+	if frame > MovePhase.length(move) + cast.Extra then
+		OwnCast.finish()
+	elseif move.Kind == "M1" and Own.Chain.chainDeadline == math.huge and frame > move.Startup + move.Active then
+		ComboChain.onActiveEnd(Own.Chain, Own.time(), Feel.M1 :: any, FPS)
+	elseif cast.Id < 0 and Own.time() - cast.StartedAt > ANSWER_SECONDS + Players.LocalPlayer:GetNetworkPing() then
+		OwnCast.drop()
+	end
+end
+
+return OwnCast

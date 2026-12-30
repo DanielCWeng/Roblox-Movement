@@ -11,6 +11,7 @@ local Camera = require("./Camera")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
+local FirstPerson = require("./FirstPerson")
 local Movement = require("../Control/Movement")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local ShiftLock = require("../Control/ShiftLock")
@@ -28,6 +29,7 @@ local function step(dt: number)
 		offset = Shoulder.step(body, focus, look, Camera.distance(), ShiftLock.isOn(), dt)
 	end
 	Camera.write(offset, Movement.isSprinting(), dt)
+	FirstPerson.step(body, Camera.distance())
 end
 
 local SOFTER = { Tiny = "Tiny", Light = "Light", Medium = "Light", Heavy = "Medium" } -- a blow that was blocked

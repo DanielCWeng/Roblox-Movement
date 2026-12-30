@@ -152,7 +152,7 @@ local function upholdBlock(fighter: Fighter, own: Hands)
 			Fighters.endProtection(fighter)
 			FighterState.clearIFrames(fighter.State, "WakeUp")
 			-- The parry counts from the press, not from when the arm was free: holding the button is not a parry.
-			local mashed = own.BlockedAt - own.BlockReleased < Feel.Parry.RepressLockoutFrames / Feel.FPS
+			local mashed = Guard.isMash(own.BlockedAt, own.BlockReleased, Feel.Parry, Feel.FPS)
 			Guard.raise(guard, now, own.BlockedAt, not mashed, Feel.Block)
 		else
 			fighter.Held.Block = false

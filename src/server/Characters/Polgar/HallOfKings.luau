@@ -112,6 +112,7 @@ return {
 		end
 		Swings.free(owner, params.SwingCooldown)
 		fell(domain, nil)
+		domain.Memory.FellAt = -math.huge -- her first hit always fells one
 		for _, fighter in table.clone(domain.Inside) do
 			Hits.hurt(fighter, params.OpenDamage * domain:Affects(fighter), "Domain", false, owner)
 		end

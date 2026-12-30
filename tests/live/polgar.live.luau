@@ -460,7 +460,7 @@ return function(T)
 				return grips.tagged(a.Arena)
 			end)
 			T.eq(#crowns, 6)
-			throw(a, "Hook", crowns[#crowns].Position, true)
+			throw(a, "WholeStreet", crowns[#crowns].Position, true) -- the hook of her awakening
 			arena:frames(16)
 			T.eq(a.Cast and a.Cast.MoveId, "HookSwing")
 			letGo(a)

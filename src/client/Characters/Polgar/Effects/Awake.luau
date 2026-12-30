@@ -44,7 +44,7 @@ local function goes(cue: Cue)
 end
 
 local function storm(cue: Cue)
-	local at: Vector3 = cue.Data.At
+	local at: Vector3 = cue.Data.At.Position
 	local params = MOVES.ThirteenRounds.Params
 	local each = MOVES.ThirteenRounds.Every
 	local first = Look.flat(cue.Body.Root.CFrame.LookVector)
@@ -71,7 +71,7 @@ local function storm(cue: Cue)
 end
 
 local function lastRound(cue: Cue)
-	local at: Vector3 = cue.Data.At
+	local at: Vector3 = cue.Data.At.Position
 	Look.sound("EveryWallBurst", at)
 	Fx.ring(Fx.down(at - Vector3.new(0, 2, 0)), 16, 0.26, Look.Paper)
 	for i = 0, 5 do
@@ -171,7 +171,7 @@ local function webStarts(cue: Cue)
 end
 
 local function web(cue: Cue)
-	local middle: Vector3, radius: number = cue.Data.At, cue.Data.Radius
+	local middle: Vector3, radius: number = cue.Data.At.Position, cue.Data.Radius
 	local params = MOVES.WebOfThreats.Params
 	Look.sound("Web", middle)
 	local mine = Bodies.mine()
@@ -208,7 +208,7 @@ local function web(cue: Cue)
 end
 
 local function webSnaps(cue: Cue)
-	local middle: Vector3, radius: number = cue.Data.At, cue.Data.Radius
+	local middle: Vector3, radius: number = cue.Data.At.Position, cue.Data.Radius
 	Look.sound("WebSnap", middle)
 	for i, chord in chords(middle, radius) do
 		local up = Vector3.new(0, HIGH * (0.5 + (i % 3) * 0.4), 0)

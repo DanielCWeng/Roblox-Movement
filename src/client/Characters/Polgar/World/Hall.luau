@@ -39,6 +39,7 @@ local MANY = 22 -- parts per frame while building
 local FALLS, RISES = 1.15, 0.7 -- seconds
 local DROP, DROP_SECONDS = 90, 1.3
 local CROWN = RULES.CrownShare * RULES.KingHeight
+local TIED = Vector3.new(0, 0.79 * RULES.KingHeight - CROWN, 0) -- the net hangs under the crowns, so that she stands over it
 local AWAY = CFrame.new(0, -900, 0)
 
 local Hall = {}
@@ -150,7 +151,7 @@ function Hall.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, side
 	for a = 1, RULES.Kings do
 		for b = a + 1, RULES.Kings do
 			if hall.Kings[a] and hall.Kings[b] and (a + b) % 4 ~= 0 then
-				local from, to = hall.Kings[a].Crown, hall.Kings[b].Crown
+				local from, to = hall.Kings[a].Crown + TIED, hall.Kings[b].Crown + TIED
 				local way = to - from
 				local at = CFrame.lookAlong(from + way / 2, way.Unit)
 				table.insert(hall.Threads, {

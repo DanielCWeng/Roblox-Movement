@@ -73,11 +73,13 @@ local function theSheet(stage: Stage)
 			stroke(CFrame.new(x, y, 0.06) * lean, 0.8, 0.13, INK, at, 0.04)
 		else
 			-- One over two, in red.
-			stroke(CFrame.new(x - 0.16, y + 0.24, 0.06), 0.4, 0.09, RED, HALF, 0.03)
-			stroke(CFrame.new(x, y, 0.06) * Build.turn(0, 0, -38), 0.86, 0.07, RED, HALF + 0.03, 0.04)
-			stroke(CFrame.new(x + 0.17, y - 0.1, 0.06) * Build.turn(0, 0, 90), 0.22, 0.08, RED, HALF + 0.07, 0.02)
-			stroke(CFrame.new(x + 0.17, y - 0.25, 0.06) * Build.turn(0, 0, -36), 0.32, 0.08, RED, HALF + 0.08, 0.02)
-			stroke(CFrame.new(x + 0.18, y - 0.4, 0.06) * Build.turn(0, 0, 90), 0.26, 0.08, RED, HALF + 0.1, 0.02)
+			stroke(CFrame.new(x - 0.2, y + 0.27, 0.06), 0.4, 0.08, RED, HALF, 0.03)
+			stroke(CFrame.new(x, y, 0.06) * Build.turn(0, 0, -32), 0.98, 0.05, RED, HALF + 0.03, 0.04)
+			-- The two: across, down, back along the slope, and its foot.
+			stroke(CFrame.new(x + 0.2, y - 0.07, 0.06) * Build.turn(0, 0, 90), 0.24, 0.07, RED, HALF + 0.07, 0.02)
+			stroke(CFrame.new(x + 0.3, y - 0.15, 0.06), 0.2, 0.07, RED, HALF + 0.08, 0.02)
+			stroke(CFrame.new(x + 0.2, y - 0.34, 0.06) * Build.turn(0, 0, -36), 0.36, 0.07, RED, HALF + 0.09, 0.02)
+			stroke(CFrame.new(x + 0.2, y - 0.48, 0.06) * Build.turn(0, 0, 90), 0.3, 0.07, RED, HALF + 0.1, 0.02)
 		end
 	end
 	stage:Each(function(t)

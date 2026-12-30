@@ -109,7 +109,7 @@ local function fromAbove(stage: Stage)
 	stage:Each(function(t)
 		local u = t / stage.Seconds
 		stage:Place(2, THEY)
-		stage:Place(1, CFrame.new(0.4, 44 - 33 * u ^ 1.25, -14 + 1.4 * u) * Props.FACING)
+		stage:Place(1, CFrame.new(0.4, 35 - 27.5 * u ^ 1.5, -14 + 1.4 * u) * Props.FACING)
 	end)
 	stage:After(function()
 		local hand = Props.hand(stage.Cast[1], "Left")

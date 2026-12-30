@@ -125,10 +125,12 @@ end
 ------------------------------------------------------------------------------------------------
 
 -- From where to where she swings across it: a pendulum over the middle.
-local PIVOT, ROPE = Vector3.new(0, 47, -15), 34
+local HANGS, ROPE = 47, 34
 local FROM, TO = math.rad(-58), math.rad(54)
 
-local function swings(stage: Stage, from: number, to: number)
+-- depth: how far away from us, along z.
+local function swings(stage: Stage, from: number, to: number, depth: number)
+	local pivot = Vector3.new(0, HANGS, depth)
 	local cord = Props.cord(stage, 0.24)
 	stage:Pose(1, "HookSwing", { At = from, Speed = 1 / (to - from) })
 	local hangs = true
@@ -139,7 +141,7 @@ local function swings(stage: Stage, from: number, to: number)
 	stage:Each(function(t)
 		local a = angleAt(t)
 		hangs = t < to
-		local at = PIVOT + Vector3.new(math.sin(a), -math.cos(a), 0) * ROPE
+		local at = pivot + Vector3.new(math.sin(a), -math.cos(a), 0) * ROPE
 		if not hangs then
 			local since = t - to
 			at += Vector3.new(30 * since, 14 * since - 30 * since * since, 0)
@@ -150,7 +152,7 @@ local function swings(stage: Stage, from: number, to: number)
 	stage:After(function()
 		local right = Props.hand(stage.Cast[1], "Right")
 		if right and hangs then
-			cord.Place(right, stage.Origin * PIVOT, 0)
+			cord.Place(right, stage.Origin * pivot, 0)
 		else
 			cord.Hide()
 		end
@@ -164,7 +166,8 @@ end
 local function theHall(stage: Stage)
 	stage:Sound("HallOpens")
 	stage:Sound("ScarfFlies", 0.9)
-	swings(stage, 0.1, 2.1)
+	stage:Rim(1, BRASS, { Side = 1, Width = 0.16 })
+	swings(stage, 0.1, 2.1, 3)
 	stage:Grade({ Contrast = 0.12 })
 	Air.motes(
 		stage,
@@ -204,7 +207,7 @@ local function yourFloor(stage: Stage)
 	stage:Sound("ScarfFlies", 0.45)
 	stage:Rim(shown, RED, { Side = 1 })
 	Props.sparks(stage, Vector3.new(0, 8, -16), Vector3.new(1, -1, 1), PAPER)
-	swings(stage, 0.15, 1.3)
+	swings(stage, 0.15, 1.3, -15)
 	stage:Each(function()
 		Props.eachVictim(stage, function(index)
 			if index ~= shown then

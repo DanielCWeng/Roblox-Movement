@@ -1,18 +1,305 @@
 --!strict
--- Movement: the only owner of WalkSpeed, sprint, jump and vault for the local body. Owner: CORE_FEEL.
+--[[
+	Movement: the only owner of WalkSpeed, sprint, jump and vault for the local body. Owner: CORE_FEEL.
+	What the speed should be is Core/Gait; here it meets the stick, the slowdowns and the ground.
+]]
 
-local Movement = {}
+local Camera = require("../View/Camera")
+local ClientTypes = require("../ClientTypes")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Gait = require("@game/ReplicatedStorage/Shared/Core/Gait")
+local Motion = require("./Motion")
+local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
+local Own = require("./Own")
+local Players = game:GetService("Players")
+local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
+local Settings = require("../Modes/Settings")
+local ShiftLock = require("./ShiftLock")
+local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
+local Vault = require("./Vault")
 
--- Several reasons can slow you at once; the product counts. 1 or nil takes the reason away. Eased by Config.Feel.Walk.
-function Movement.slow(_reason: string, _share: number?) end
+type Body = ClientTypes.Body
+
+local Feel = Config.Feel
+local FPS = Feel.FPS
+local DOUBLE_TAP_SECONDS = 0.3
+local FULL_STICK = 0.97
+local STUCK_SHARE = 0.4 -- slower than this share of what the feet want: something is in the way
+
+local Movement = {
+	Landed = Signal.new() :: Signal.Signal<number, boolean>, -- studs fallen; true: rolled
+	Jumped = Signal.new() :: Signal.Signal<>,
+	Halted = false, -- menus: the stick does nothing. Written by Input
+	Device = "Mouse", -- written by Input
+}
+
+local gait = Gait.new()
+local slows: { [string]: number } = {}
+local walking = Vector3.zero -- what the feet want now
+local carried = false -- in the last frame
+local lastGround = -math.huge
+local jumpAsked = -math.huge
+local jumpHeld = false
+local jumping = false -- since the last take-off by our own jump
+local highest = 0 -- of the feet, since they left the ground
+local airborne = false
+local crouchUntil = 0
+local tapAt, tapped, wasForward = -math.huge, false, false
+local controls: any
+
+function Movement.slow(reason: string, share: number?)
+	slows[reason] = (if share and share < 1 then share else nil) :: any
+end
 
 function Movement.isSprinting(): boolean
-	return false
+	return gait.Sprinting
+end
+
+function Movement.isAirborne(): boolean
+	return airborne
+end
+
+-- Studs per second along the floor that the feet want.
+function Movement.walking(): Vector3
+	return walking
+end
+
+-- Roblox's own controls read the keys, the thumbstick and the touch stick; we only turn what they say into the world.
+local function stick(): Vector3
+	if Movement.Halted then
+		return Vector3.zero
+	end
+	if not controls then
+		local scripts = (Players.LocalPlayer :: any).PlayerScripts
+		local module = scripts:FindFirstChild("PlayerModule")
+		if not module then
+			return Vector3.zero
+		end
+		controls = (require :: any)(module):GetControls()
+	end
+	return controls:GetMoveVector()
 end
 
 -- Stick or keys, in the world, length 0 to 1.
 function Movement.wish(): Vector3
-	return Vector3.zero
+	local held = stick()
+	local look = Camera.look()
+	local ahead = Vector3.new(look.X, 0, look.Z)
+	if held.Magnitude < 0.05 or ahead.Magnitude < 0.01 then
+		return Vector3.zero
+	end
+	ahead = ahead.Unit
+	local wish = Vector3.new(-ahead.Z, 0, ahead.X) * held.X - ahead * held.Z
+	return if wish.Magnitude > 1 then wish.Unit else wish
+end
+Motion.Wish = Movement.wish
+
+------------------------------------------------------------------------------------------------
+-- Speed
+------------------------------------------------------------------------------------------------
+
+local function shareNow(): number
+	local share = 1
+	for _, slow in slows do
+		share *= slow
+	end
+	for _, slow in Own.Slows do
+		share *= slow
+	end
+	local can, why = Own.canAct()
+	if not can and why ~= "Blockstun" then
+		return 0
+	elseif Own.time() < crouchUntil then
+		return 0
+	end
+	local cast = Own.Cast
+	if cast then
+		local frames = MovePhase.length(cast.Move)
+		share *= MovePhase.share(cast.Move, math.min(Own.castFrame(), frames))
+	elseif Own.Blocking then
+		share *= Feel.SpeedDuring.Block * (if airborne then 0 else 1)
+	end
+	return share
+end
+
+-- The setting "Sprint by itself" off: push the stick all the way, or tap forward twice.
+local function sprintAsked(held: Vector3): (boolean, boolean)
+	local forward = held.Z < -0.5
+	if forward and not wasForward then
+		tapped = os.clock() - tapAt < DOUBLE_TAP_SECONDS
+		tapAt = os.clock()
+	elseif held.Magnitude < 0.1 then
+		tapped = false
+	end
+	wasForward = forward
+	if Settings.get("AutoSprint") then
+		return true, tapped
+	end
+	local pushed = tapped or (Movement.Device ~= "Mouse" and held.Magnitude >= FULL_STICK)
+	return pushed, pushed
+end
+
+local function walk(body: Body, wish: Vector3, dt: number)
+	local root = body.Root
+	local real = root.AssemblyLinearVelocity
+	local moving = Motion.isCarried()
+	if carried and not moving then
+		Gait.take(gait, real.X, real.Z, Vector3.new(real.X, 0, real.Z).Magnitude > Feel.Walk.Speed + 3)
+	elseif not moving and walking.Magnitude > 4 then
+		-- Running against a wall: don't save up speed for the moment it ends.
+		local got = real:Dot(walking.Unit)
+		if got < walking.Magnitude * STUCK_SHARE and Own.rate() == 1 then
+			Gait.take(gait, gait.X * 0.8, gait.Z * 0.8, false)
+		end
+	end
+	carried = moving
+
+	local allowed, full = sprintAsked(stick())
+	local look = Camera.look()
+	local ahead = Vector3.new(look.X, 0, look.Z)
+	local locked = ShiftLock.facesCamera() and ahead.Magnitude > 0.01
+	ahead = if locked then ahead.Unit else Vector3.zero
+	local character = body.Character
+	local x, z = Gait.step(gait, {
+		X = wish.X,
+		Z = wish.Z,
+		Grounded = not airborne,
+		Share = shareNow(),
+		SprintAllowed = allowed and Own.Cast == nil and not Own.Blocking,
+		FullSprint = full,
+		ForwardX = if locked then ahead.X else nil,
+		ForwardZ = if locked then ahead.Z else nil,
+		Walk = character.Walk or Feel.Walk.Speed,
+		Sprint = character.Sprint or Feel.Walk.SprintSpeed,
+	}, dt)
+	local px, pz = 0, 0
+	if not Own.isDown() then
+		px, pz = RoomAhead.pushOut(Motion.around(), Feel.Walk.BodyRadius, Feel.Walk.MakeRoomSpeed)
+	end
+	walking = Vector3.new(x + px, 0, z + pz)
+	local humanoid = body.Humanoid
+	humanoid.WalkSpeed = walking.Magnitude * Own.rate()
+	humanoid:Move(if walking.Magnitude > 0.05 then walking.Unit else Vector3.zero, false)
+end
+
+------------------------------------------------------------------------------------------------
+-- Jumping and landing
+------------------------------------------------------------------------------------------------
+
+function Movement.jump(down: boolean)
+	jumpHeld = down
+	if down then
+		jumpAsked = os.clock()
+	end
+end
+
+function Movement.isJumpHeld(): boolean
+	return jumpHeld
+end
+
+local function mayJump(): boolean
+	local now = os.clock()
+	if jumping or now - lastGround > Feel.Jump.CoyoteFrames / FPS or not Own.canAct() then
+		return false
+	end
+	-- In the recovery of a punch you may leave; everything else holds you on the ground.
+	local cast = Own.Cast
+	if cast then
+		return cast.Move.Kind == "M1" and MovePhase.at(cast.Move, Own.castFrame()) == "Recovery"
+	end
+	return not Motion.isCarried() and Own.rate() > 0
+end
+
+local function takeOff(body: Body)
+	jumpAsked = -math.huge
+	jumping = true
+	local humanoid, root = body.Humanoid, body.Root
+	-- The state is switched off otherwise, so that Roblox's own jump (and its touch button) stays out of the way.
+	humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
+	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+	local speed = root.AssemblyLinearVelocity
+	root.AssemblyLinearVelocity = Vector3.new(speed.X, Feel.Jump.Power, speed.Z)
+	task.delay(0.1, function()
+		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
+	end)
+	Movement.Jumped:Fire()
+end
+
+local function land(fallen: number)
+	jumping = false
+	if fallen < Feel.Jump.HardLandingStuds or not Own.canAct() then
+		Movement.Landed:Fire(fallen, false)
+		return
+	end
+	local rolls = Feel.Jump.RollKeepsSpeed and Movement.wish().Magnitude > 0.1
+	if not rolls then
+		crouchUntil = Own.time() + Feel.Jump.HardLandingFrames / FPS
+	end
+	Movement.Landed:Fire(fallen, rolls)
+end
+
+local function touchGround(body: Body)
+	local root, humanoid = body.Root, body.Humanoid
+	local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2
+	local rising = root.AssemblyLinearVelocity.Y > 1
+	local onGround = humanoid.FloorMaterial ~= Enum.Material.Air and not (jumping and rising)
+	if onGround then
+		lastGround = os.clock()
+		if airborne then
+			airborne = false
+			land(highest - feet)
+		end
+		highest = feet
+		jumping = false
+	else
+		airborne = true
+		highest = math.max(highest, feet)
+	end
+end
+
+------------------------------------------------------------------------------------------------
+-- Every frame
+------------------------------------------------------------------------------------------------
+
+function Movement.become(body: Body?)
+	gait, walking, carried = Gait.new(), Vector3.zero, false
+	jumping, airborne, jumpHeld, crouchUntil = false, false, false, 0
+	table.clear(slows)
+	if body then
+		local humanoid = body.Humanoid
+		highest = body.Root.Position.Y
+		humanoid.UseJumpPower = true
+		humanoid.JumpPower = Feel.Jump.Power
+		for _, state in
+			{
+				Enum.HumanoidStateType.Jumping,
+				Enum.HumanoidStateType.FallingDown,
+				Enum.HumanoidStateType.Ragdoll,
+				Enum.HumanoidStateType.Seated,
+			}
+		do
+			humanoid:SetStateEnabled(state, false)
+		end
+	end
+end
+
+function Movement.step(dt: number)
+	local body = Own.Body
+	if not body or not body.Root.Parent then
+		return
+	end
+	touchGround(body)
+	local wish = Movement.wish()
+	walk(body, wish, dt * Own.rate())
+	if os.clock() - jumpAsked <= Feel.Jump.BufferFrames / FPS and mayJump() then
+		takeOff(body)
+	end
+	if gait.Sprinting and not airborne and not Own.Cast and not Motion.isMoving() and Settings.get("AutoVault") then
+		local path = Vault.find(body, wish, walking.Magnitude)
+		if path then
+			Motion.carry(path, wish)
+		end
+	end
 end
 
 return Movement

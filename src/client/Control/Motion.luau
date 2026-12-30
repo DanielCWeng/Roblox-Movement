@@ -1,19 +1,212 @@
 --!strict
 --[[
 	Motion: the only owner of the local body's velocity: dashes, move motions, knockback, corrections.
-	Owner: CORE_FEEL. A new motion replaces the old one; there is never more than one.
+	Owner: CORE_FEEL. A new motion replaces the old one; there is never more than one. The work is done by shared/Mover.
 ]]
 
+local Bodies = require("../Bodies")
+local Camera = require("../View/Camera")
+local ClientTypes = require("../ClientTypes")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Mover = require("@game/ReplicatedStorage/Shared/Mover")
+local Net = require("@game/ReplicatedStorage/Shared/Net")
+local Overlay = require("./Overlay")
+local Own = require("./Own")
+local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
+local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
+local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
-local Motion = {}
+type Body = ClientTypes.Body
 
-function Motion.play(_motion: Types.Motion, _direction: Vector3, _castId: number?) end
+local Feel = Config.Feel
+local NEAR = 40
+local SAME_LEVEL = 5
+local AIM_AGAIN = 8 -- a throw may be bent this many studs to end where the server says it ends
 
-function Motion.stop(_castId: number?) end
+local Motion = {
+	Placed = Signal.new() :: Signal.Signal<>, -- the server has put the body somewhere, or let go of it
+}
+
+local mover: Mover.Mover?
+local owner: number? -- the cast that started what is running
+
+-- Somebody one can bump into: alive and on their feet.
+local function stands(body: Body, arena: any): boolean
+	local model = body.Model
+	return model:GetAttribute("Arena") == arena
+		and ((model:GetAttribute("Health") :: number?) or 1) > 0
+		and model:GetAttribute("Downed") ~= true
+end
+
+-- Everybody near on the same level, seen from the own body, as they are drawn.
+function Motion.around(): { { X: number, Z: number } }
+	local list = {}
+	local own = Own.Body
+	if own then
+		local here = own.Root.Position
+		local arena = own.Model:GetAttribute("Arena")
+		for _, body in Bodies.all() do
+			if body ~= own and stands(body, arena) then
+				local way = Overlay.position(body) - here
+				if way.Magnitude < NEAR and math.abs(way.Y) < SAME_LEVEL then
+					table.insert(list, { X = way.X, Z = way.Z })
+				end
+			end
+		end
+	end
+	return list
+end
+
+local function room(direction: Vector3, gap: number?): number
+	return if gap then RoomAhead.studs(direction.X, direction.Z, Motion.around(), gap) else math.huge
+end
+
+local function lookFlat(): Vector3
+	local look = Camera.look()
+	return Vector3.new(look.X, 0, look.Z)
+end
+
+-- Follows a path from now on. options.Ended hears how it ended: "Done", "Landed", "Blocked", "Stopped" or "Replaced".
+function Motion.carry(path: Paths.Path, direction: Vector3, options: Mover.Options?)
+	if mover then
+		local all: Mover.Options = options or {}
+		all.Room = all.Room or room
+		all.Steer = all.Steer or lookFlat
+		owner = all.CastId
+		mover:play(path, direction, all)
+	end
+end
+
+function Motion.play(motion: Types.Motion, direction: Vector3, castId: number?)
+	local path = Paths.of(motion)
+	if path then
+		Motion.carry(path, direction, { CastId = castId })
+	end
+end
+
+-- With a cast: only what that cast has started.
+function Motion.stop(castId: number?)
+	if mover and (castId == nil or castId == owner) then
+		mover:stop()
+	end
+end
+
+-- The server has given a predicted cast its real number.
+function Motion.rename(castId: number, real: number)
+	if owner == castId then
+		owner = real
+	end
+end
 
 function Motion.isMoving(): boolean
-	return false
+	return mover ~= nil and mover.Path ~= nil
+end
+
+-- What is running, if anything: "DashSide", "Step", "Throw", ... See Core/Paths.
+function Motion.kind(): string?
+	return if mover and mover.Path then mover.Path.Kind else nil
+end
+
+-- Is the body carried, so that the feet have no say? A step forward only adds to them.
+function Motion.isCarried(): boolean
+	return mover ~= nil and mover.Path ~= nil and mover.Path.Mode ~= "Add"
+end
+
+function Motion.direction(): Vector3
+	return if mover then mover.Direction else Vector3.new(0, 0, -1)
+end
+
+------------------------------------------------------------------------------------------------
+-- What the server orders
+------------------------------------------------------------------------------------------------
+
+-- Holding a direction moves the landing place, by so many studs in all.
+local function drift(seconds: number, wish: () -> Vector3): () -> Vector3
+	local speed = Feel.Ragdoll.LandingSteerStuds / math.max(seconds, 0.2)
+	return function()
+		return wish() * speed
+	end
+end
+
+Motion.Wish = function(): Vector3 -- written by Movement
+	return Vector3.zero
+end
+
+local function push(order: any)
+	local own = Own.Body
+	if not own then
+		return
+	elseif order.Kind == "Stop" then
+		Motion.stop()
+	elseif order.Kind == "Slide" then
+		Motion.carry(Paths.slide(order.Studs, order.Frames), order.Direction)
+	elseif order.Kind == "Launch" then
+		-- We may stand a little elsewhere than the server thinks. The landing place is what everybody agrees on.
+		local launch: Types.Launch = order.Launch
+		local landing = order.From + order.Direction * launch.Distance
+		local way = landing - own.Root.Position
+		way = Vector3.new(way.X, 0, way.Z)
+		local direction = order.Direction
+		if math.abs(way.Magnitude - launch.Distance) < AIM_AGAIN and way:Dot(direction) > 0 then
+			launch = { Distance = way.Magnitude, Height = launch.Height }
+			direction = way
+		end
+		local path = Paths.throw(launch, workspace.Gravity)
+		Motion.carry(path, direction, { Drift = drift(path.Frames / Feel.FPS, Motion.Wish) })
+	end
+end
+
+local function place(at: CFrame, turned: boolean)
+	local own = Own.Body
+	if not own then
+		return
+	end
+	Motion.stop()
+	local before = own.Root.Position
+	own.Root.CFrame = at
+	own.Root.AssemblyLinearVelocity = Vector3.zero
+	if turned then
+		Camera.turn(at.LookVector)
+		Motion.Placed:Fire()
+	elseif (at.Position - before).Magnitude <= Feel.Network.SnapStuds then
+		Overlay.ease(own, before - at.Position, Feel.Network.CorrectionSeconds)
+	end
+end
+
+-- Called once, by ControlSystem.
+function Motion.listen()
+	Net.listen("Body", function(message: any)
+		if message.Kind == "Push" then
+			push(message.Push)
+		elseif message.Kind == "Place" then
+			place(message.At, true)
+		elseif message.Kind == "Correct" then
+			place(message.At, false)
+		elseif message.Kind == "Held" then
+			Motion.stop()
+			if not message.By then
+				Motion.Placed:Fire()
+			end
+		end
+	end)
+end
+
+function Motion.become(body: Body?)
+	if mover then
+		mover:destroy()
+		mover = nil
+	end
+	if body then
+		mover = Mover.new(body.Root, body.Humanoid)
+	end
+end
+
+-- Before each physics step. walking: the flat velocity the feet want.
+function Motion.step(dt: number, walking: Vector3)
+	if mover and Own.Body and Own.Body.Root.Parent and not Own.Held then
+		mover:step(dt, Own.rate(), walking)
+	end
 end
 
 return Motion

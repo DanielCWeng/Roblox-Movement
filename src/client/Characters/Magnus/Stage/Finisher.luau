@@ -219,7 +219,6 @@ local function sorry(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.leave(stage)
 	Fx.tint("Scene", nil, stage.Seconds * 0.6)
 	local board = stage.Memory.Broken :: Marble.Table?
 	if board then

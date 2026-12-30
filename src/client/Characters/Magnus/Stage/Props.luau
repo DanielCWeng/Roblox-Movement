@@ -1,12 +1,9 @@
 --!strict
 -- What several of his shots use: easing, his own close-up hands, the chair, shadows that are longer than what throws them.
 
-local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
-local Camera = require("../../../View/Camera")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
-local Doubles = require("../../../Scenes/Doubles")
 local HeroHand = require("../../../Model/HeroHand")
 local Marble = require("../Marble")
 local Pool = require("../../../Fx/Pool")
@@ -16,8 +13,6 @@ type Body = ClientTypes.Body
 
 local SLEEVE, SKIN = Color3.fromRGB(38, 40, 48), Color3.fromRGB(236, 198, 170)
 local SHADE = Color3.fromRGB(44, 41, 39)
-local LENS = 3.6 -- studs: closer than this a body is in the way of the camera
-local CUT_FROM = 100 -- degrees: a camera that has to turn this far home doesn't fly, it cuts
 
 local Props = {}
 
@@ -60,72 +55,6 @@ function Props.filmed(stage: Stage): (number, Body?)
 		end)
 	end)
 	return index, stage.Cast[index]
-end
-
--- The camera flies home to behind somebody's back, and that way may lead through their head: until it has passed, they are
--- not there.
-local function keepOffTheLens(stage: Stage)
-	local gone: { [Body]: boolean } = {}
-	stage:Each(function()
-		local eye = workspace.CurrentCamera.CFrame.Position
-		for _, double in stage.Cast :: { [number]: Body } do
-			local body = Bodies.get(double.Id)
-			if not body then
-				continue
-			end
-			local away = eye - body.Root.Position
-			local inTheWay = Vector3.new(away.X, math.max(0, math.abs(away.Y) - 2), away.Z).Magnitude < LENS
-			if inTheWay and not gone[body] then
-				gone[body] = true
-				Doubles.hide(body)
-			elseif gone[body] and not inTheWay then
-				gone[body] = nil
-				Doubles.unhide(body)
-			end
-		end
-	end)
-	stage.Maid:Add(function()
-		for body in gone do
-			Doubles.unhide(body)
-		end
-	end)
-end
-
--- Home is behind one's own back again, looking where one looked before; in the arena, at the other one. The camera's blend
--- forgets that direction as soon as it begins, so it is said again in every frame.
-local function goHome(stage: Stage, inArena: boolean?)
-	local before = Camera.own().LookVector
-	local decided = false
-	stage:Each(function()
-		if Camera.isTaken() then
-			return
-		end
-		local mine = Bodies.mine()
-		local home = if inArena and mine then mine.Root.CFrame.LookVector else before
-		if not decided then
-			decided = true
-			local from = Marble.flat(workspace.CurrentCamera.CFrame.LookVector)
-			if math.deg(from:Angle(Marble.flat(home))) > CUT_FROM then
-				Camera.take("Magnus")
-				Camera.give("Magnus", 0)
-			end
-		end
-		Camera.turn(home)
-	end)
-end
-
--- The real people are back, on the same spots: the doubles have to go, or everybody is there twice.
-function Props.leave(stage: Stage, inArena: boolean?)
-	stage:Pose(1, "Idle")
-	stage:Each(function()
-		for index in stage.Cast :: { [number]: Body } do
-			stage:Place(index, CFrame.new(0, -90, 0))
-		end
-	end)
-	if stage.Close then
-		keepOffTheLens(stage)
-		goHome(stage, inArena)
-	end
 end
 
 function Props.pose(stage: Stage, pose: string, options: ClientTypes.PoseOptions?)

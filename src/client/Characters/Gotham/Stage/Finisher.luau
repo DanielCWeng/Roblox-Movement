@@ -4,6 +4,7 @@
 local ClientTypes = require("../../../ClientTypes")
 local Digits = require("../../../Model/Digits")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Pieces = require("../../../Model/Pieces")
 local Pool = require("../../../Fx/Pool")
 local Props = require("./Props")
@@ -19,6 +20,7 @@ local SPOT = Vector3.new(0, 0, -5) -- where the victim lies, seen from him
 local REVEAL_FOV = { 44, 40 }
 
 local function freeze(stage: Stage)
+	stage:Impact(0.06, Impacts.hit(1, "RightHand"))
 	stage:World("Paper")
 	stage:Pose(1, "M1_4", { From = 0.24, Speed = 0.12, Fade = 0 })
 	stage:Pose(2, "Struck", { From = 0.08, Speed = 0.15, Fade = 0 })

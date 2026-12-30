@@ -51,6 +51,8 @@ local EARLY_PRESS_FRAMES = Config.Feel.Buffer.Frames
 local Casts = {}
 
 local runs: { [Cast]: Run } = {}
+-- Who runs a cast, also after its end: a hit can start a scene, and that ends the cast from inside its own thread.
+local threads: { [Cast]: thread } = setmetatable({}, { __mode = "k" }) :: any
 local lastId = 0
 
 local function flat(v: Vector3, otherwise: Vector3): Vector3
@@ -60,6 +62,9 @@ end
 
 local function runOf(cast: Cast): Run
 	local run = runs[cast]
+	while not run and threads[cast] == coroutine.running() do
+		coroutine.yield() -- for good: nothing of a behaviour runs after the end of its cast
+	end
 	assert(run, "this cast is over")
 	return run
 end
@@ -500,7 +505,8 @@ end
 
 function Casts.run(cast: Cast, behaviour: FightTypes.Behaviour)
 	local run = runOf(cast)
-	run.Thread = coroutine.create(behaviour)
+	local thread = coroutine.create(behaviour)
+	run.Thread, threads[cast] = thread, thread
 	resume(run, cast)
 end
 

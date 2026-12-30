@@ -23,7 +23,10 @@ local taker: string? = nil
 local turned: Vector3? = nil -- somebody wants the camera to look there from now on
 local kicks: { Kick } = {}
 local sprint = 0
+local lastOffset = Vector3.zero -- how far the shoulder had moved the view
 local blend = { From = CFrame.identity, Fov = Rules.FieldOfView, At = 0, Seconds = 0 }
+
+local EYES = Vector3.new(0, 1.5, 0) -- above the middle of the body: what Roblox's camera circles around
 
 -- kind: Tiny, Light, Medium, Heavy (Config.Feel.Shake). at: where it happened; nil = at the player.
 function Camera.shake(kind: string, at: Vector3?, mine: boolean?)
@@ -42,21 +45,44 @@ function Camera.take(owner: string)
 	workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
 end
 
--- Gives it back, easing from where it is now to the player's own view.
-function Camera.give(owner: string, blendSeconds: number?)
+-- The player's own view, as far as it is known before Roblox's camera has worked again.
+local function home(): CFrame
+	local subject = workspace.CurrentCamera.CameraSubject
+	local root = subject and subject:IsA("Humanoid") and subject.RootPart
+	if root then
+		focus = root.Position + EYES
+	end
+	local at = focus + lastOffset - look * distance
+	return CFrame.lookAt(at, at + look)
+end
+
+--[[
+	Gives it back, easing from where it is now to the player's own view: where they looked before, or towards `direction`.
+	A way home that is long or turns far is cut: nobody wants to fly through the sky or be spun around.
+]]
+function Camera.give(owner: string, blendSeconds: number?, direction: Vector3?)
 	if taker ~= owner then
 		return
 	end
 	taker = nil
 	local camera = workspace.CurrentCamera
-	blend = {
-		From = camera.CFrame,
-		Fov = camera.FieldOfView,
-		At = os.clock(),
-		Seconds = blendSeconds or Rules.SceneBlendSeconds,
-	}
+	Camera.turn(direction or look)
+	look = turned or look
+	own = home()
+	local from = camera.CFrame
+	local seconds = blendSeconds or Rules.SceneBlendSeconds
+	if
+		(from.Position - own.Position).Magnitude > Rules.CutHomeStuds
+		or math.deg(from.LookVector:Angle(own.LookVector)) > Rules.CutHomeDegrees
+	then
+		seconds = 0
+	end
+	blend = { From = from, Fov = camera.FieldOfView, At = os.clock(), Seconds = seconds }
+	if seconds <= 0 then
+		camera.CFrame = own -- now, or this frame would show an empty set
+		camera.FieldOfView = Settings.get("FieldOfView")
+	end
 	camera.CameraType = Enum.CameraType.Custom
-	Camera.turn(look)
 end
 
 function Camera.isTaken(): boolean
@@ -125,6 +151,23 @@ local function fieldOfView(sprinting: boolean, dt: number): number
 	return Settings.get("FieldOfView") + math.clamp(add, -Rules.MaxFovAdd, Rules.MaxFovAdd)
 end
 
+-- Just before Roblox's camera, which takes its direction from CurrentCamera: while the view blends home, CurrentCamera holds
+-- a mixture, and the player would end up looking the way the last shot of a scene looked.
+function Camera.before()
+	if not taker and os.clock() - blend.At < blend.Seconds + 0.1 then
+		workspace.CurrentCamera.CFrame = own
+	end
+end
+
+-- The straight way home from in front of somebody leads through their head: go round it.
+local function round(from: Vector3, to: CFrame, u: number): Vector3
+	local way = to.Position - from
+	local along = math.clamp((focus - from):Dot(way) / math.max(way:Dot(way), 0.01), 0, 1)
+	local near = (from + way * along - focus).Magnitude
+	local push = math.clamp(1 - near / Rules.AroundHeadStuds, 0, 1) * 1.4 * Rules.AroundHeadStuds
+	return to.RightVector * push * math.sin(u * math.pi)
+end
+
 -- Reads what Roblox's camera has done. Returns where it looks from and at, or nil while somebody else has the camera.
 function Camera.read(): (Vector3?, Vector3)
 	if taker then
@@ -141,6 +184,9 @@ end
 -- offset: how far the shoulder and the head have moved the view, in the world.
 function Camera.write(offset: Vector3, sprinting: boolean, dt: number)
 	local camera = workspace.CurrentCamera
+	if not taker then
+		lastOffset = offset
+	end
 	local at = focus + offset - look * distance
 	own = CFrame.lookAt(at, at + look)
 	local fov = fieldOfView(sprinting, dt)
@@ -152,7 +198,8 @@ function Camera.write(offset: Vector3, sprinting: boolean, dt: number)
 	if since < blend.Seconds then
 		local u = since / blend.Seconds
 		u = u * u * (3 - 2 * u)
-		view = blend.From:Lerp(view, u)
+		local past = if distance < 1 then Vector3.zero else round(blend.From.Position, view, u)
+		view = blend.From:Lerp(view, u) + past
 		fov = blend.Fov + (fov - blend.Fov) * u
 	end
 	camera.CFrame = view

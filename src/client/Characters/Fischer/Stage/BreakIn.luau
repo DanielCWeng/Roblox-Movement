@@ -184,7 +184,6 @@ end
 
 local function handBack(stage: Stage)
 	stage:Sound("SceneShut")
-	Props.cutHome(stage)
 end
 
 return {

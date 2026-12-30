@@ -242,7 +242,6 @@ local function heNods(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.cutHome(stage)
 	stage:Pose(1, "LooksAtWatch")
 end
 

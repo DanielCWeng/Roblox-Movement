@@ -86,7 +86,6 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.5,
-				Stand = {}, -- the copies are gone, the fighters themselves are back
 				Ease = "InOut",
 				Out = "Blend",
 			},
@@ -138,7 +137,6 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.4,
-				Stand = {}, -- the copies are gone, the fighters themselves are back
 				Ease = "InOut",
 				Out = "Cut",
 			},
@@ -196,7 +194,6 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.6,
-				Stand = {}, -- the copies are gone, the fighters themselves are back
 				Ease = "InOut",
 				Out = "Cut",
 			},
@@ -252,7 +249,6 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.4,
-				Stand = {}, -- the copies are gone, the fighters themselves are back
 				Ease = "InOut",
 				Out = "Cut",
 			},

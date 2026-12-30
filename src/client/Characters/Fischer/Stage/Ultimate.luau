@@ -254,7 +254,6 @@ local function seated(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.cutHome(stage)
 	stage:Sound("SceneLampsBack")
 	stage:Pose(1, "StandsUp")
 	Lamps.on(DARK)

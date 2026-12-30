@@ -238,7 +238,8 @@ end
 
 -- It snaps on round everybody but him.
 local function lifted(stage: Stage)
-	Props.victims(stage, "Held")
+	Props.victims(stage, "LookUp", { From = 0.08, Speed = 0.35, Fade = 0 })
+	Props.victims(stage, "Held", { At = SNAPS_ON + 0.05, Fade = 0.15 })
 	stage:Pose(1, "OpensArms", { From = 0.5 })
 	stage:Impact(SNAPS_ON, Impacts.taken(2))
 	stage:Shake(SNAPS_ON, Vector3.new(0, 0.5, 0), 0.35, 4)
@@ -328,7 +329,8 @@ local function perfect(stage: Stage)
 		stage:Place(1, feet * CFrame.new(0, 4.9, 1.8) * Build.turn(pitch * 0.6, 0, 0))
 		if not burst then
 			burst = true
-			Fx.squares(CFrame.lookAlong(stage.Origin.Position, Vector3.yAxis), 16, 20, Paint.Green)
+			local behind = (stage.Origin * CFrame.new(0, 0, 7)).Position
+			Fx.squares(CFrame.lookAlong(behind, Vector3.yAxis), 14, 20, Paint.Green)
 		end
 	end)
 end

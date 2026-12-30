@@ -28,7 +28,8 @@ export type Booth = {
 	Folder: Folder,
 	Figures: { [string]: Figure },
 	choose: (Booth, character: string, pose: string?) -> (),
-	aim: (Booth, x: number, y: number, distance: number) -> (),
+	-- beside: studs to the right of the figure that should be in the middle of it all, instead of the figure
+	aim: (Booth, x: number, y: number, distance: number, beside: number?) -> (),
 	preview: (Booth, moveId: string) -> (),
 	-- Lets the chosen one do something that goes on until the next thing; nil: stop
 	act: (Booth, begin: ((body: ClientTypes.Body) -> (() -> ())?)?) -> (),
@@ -141,7 +142,7 @@ function Booth.open(characters: { string }, chosen: string): Booth
 		Forward = {},
 		Colors = {},
 		Chosen = chosen,
-		Aim = { X = 0, Y = 0, Distance = 14 },
+		Aim = { X = 0, Y = 0, Distance = 14, Beside = 0 },
 		HasCamera = false,
 		Eye = nil,
 		Order = characters,
@@ -235,8 +236,8 @@ function Booth.preview(self: any, moveId: string)
 end
 
 -- Where in the picture the figure should be, from -1 to 1 each way, and how many studs away.
-function Booth.aim(self: any, x: number, y: number, distance: number)
-	self.Aim = { X = x, Y = y, Distance = distance }
+function Booth.aim(self: any, x: number, y: number, distance: number, beside: number?)
+	self.Aim = { X = x, Y = y, Distance = distance, Beside = beside or 0 }
 end
 
 function Booth._step(self: any, dt: number)
@@ -266,7 +267,7 @@ function Booth._step(self: any, dt: number)
 	local down = math.atan(Look.Booth.Above) + math.atan(aim.Y * half / aim.Distance)
 	local goal = ORIGIN
 		* CFrame.new(
-			self.Places[self.Chosen] - aim.X * half * size.X / math.max(size.Y, 1),
+			self.Places[self.Chosen] + aim.Beside - aim.X * half * size.X / math.max(size.Y, 1),
 			FEET + 0.3 + above,
 			Look.Booth.Forward + aim.Distance
 		)

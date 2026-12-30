@@ -30,6 +30,7 @@ local Write = require("./Kit/Write")
 
 local HIGH, HIGH_COMPACT = 60, 52
 local PRICE = 104
+local PAIR, PAIR_FARTHER = 2, 1.3 -- the middle between the figure and a piece four studs beside it, and more of the shelf
 local SIGNS: { [string]: string } =
 	{ Emote = "Emotes", KnockoutEffect = "Fight", WalkTrail = "Trail", TitleColor = "Titles", CostumeColors = "Color" }
 
@@ -269,7 +270,14 @@ return {
 			end
 		end
 		if booth then
-			booth:aim(at.Aim.X, at.Aim.Y, at.Aim.Distance)
+			-- A K.O. effect happens to somebody: they stand beside the figure.
+			local isPair = chosen.Kind == "KnockoutEffect"
+			booth:aim(
+				at.Aim.X,
+				at.Aim.Y,
+				at.Aim.Distance * (if isPair then PAIR_FARTHER else 1),
+				if isPair then PAIR else 0
+			)
 		end
 		if chosen.Kind == "TitleColor" then
 			plate(page, at, chosen)

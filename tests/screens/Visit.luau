@@ -63,7 +63,7 @@ function Visit:reset()
 		state.Boards = Fake.boards()
 		state.Requests = {}
 		state.Training = {}
-		state.FreeAt, state.Closing, state.Muted, state.Nearby = nil, nil, nil, nil
+		state.FreeAt, state.Closing, state.Muted, state.Nearby = 0, nil, {}, {}
 		state.Knockout, state.Duel, state.Tutorial, state.Watching, state.PrivateServer = nil, nil, nil, nil, nil
 		for _, field in { "Phase", "Profile", "Players", "Tasks", "Boards", "Requests", "Training", "Knockout", "Duel" } do
 			game.ClientState.Changed:Fire(field)

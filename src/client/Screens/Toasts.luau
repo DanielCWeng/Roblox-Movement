@@ -223,8 +223,13 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 				end
 			end
 		end
-		if #shown < most and waiting[1] then
-			draw(table.remove(waiting, 1) :: Toast)
+		-- On a phone it would lie on top of a card or a menu: there good news waits, what went wrong doesn't.
+		local quiet = shape.Compact and (Now.State.Card or Now.State.Page ~= nil)
+		for i, toast in waiting do
+			if #shown < most and (toast.Wraps or not quiet) then
+				draw(table.remove(waiting, i) :: Toast)
+				break
+			end
 		end
 	end
 end

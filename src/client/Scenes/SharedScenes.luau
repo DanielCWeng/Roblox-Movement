@@ -131,7 +131,7 @@ return {
 				Seconds = 1.9,
 				From = { Pos = { 0, 4.4, -8 }, Look = { 0, 4.4, 0 }, Fov = 33 },
 				To = { Pos = { 0, 4.4, -6.4 }, Look = { 0, 4.4, 0 }, Fov = 30 },
-				Stand = { { At = { -1.4, 0, 0 }, Yaw = -90 }, { At = { 1.4, 0, 0 }, Yaw = 90 } },
+				Stand = { { At = { -1.65, 0, 0 }, Yaw = -90 }, { At = { 1.65, 0, 0 }, Yaw = 90 } },
 				Ease = "InOut",
 				Out = "Cut",
 				Title = "DOUBLE KING WALK",

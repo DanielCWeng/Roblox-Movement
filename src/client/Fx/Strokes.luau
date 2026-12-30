@@ -38,14 +38,21 @@ local WEIGHTS: { [string]: Weight } = {
 }
 local NEAR_FLOOR = 5 -- a hit this low also marks the ground
 
+local OUTLINE_FROM = 0.35 -- detail
+
 local Strokes = {}
 
 local function out(t: number): number
 	return 1 - (1 - t) ^ 3
 end
 
+-- The dark edge is the first thing to go when the picture is full.
+local function hasOutline(at: Vector3): boolean
+	return Quality.at(at) >= OUTLINE_FROM
+end
+
 function Strokes.star(at: Vector3, size: number, color: Color3?)
-	local back = Ink.star({ Color = EBONY })
+	local back = if hasOutline(at) then Ink.star({ Color = EBONY }) else nil
 	local front = Ink.star({ Color = color or IVORY, Material = NEON })
 	local roll = random:NextNumber(0, math.pi / 2)
 	local seconds = 5 * FRAME
@@ -63,10 +70,14 @@ function Strokes.star(at: Vector3, size: number, color: Color3?)
 		local radius = size / 2 * (1 + 0.25 * gone)
 		local thick = size * 0.2 * (1 - gone)
 		front.Place(frame, radius, math.max(thick, 0.02))
-		back.Place(frame * CFrame.new(-0.08, 0, 0), radius * 1.14, math.max(thick * 1.55, 0.02))
+		if back then
+			back.Place(frame * CFrame.new(-0.08, 0, 0), radius * 1.14, math.max(thick * 1.55, 0.02))
+		end
 	end, function()
 		Ink.release(front)
-		Ink.release(back)
+		if back then
+			Ink.release(back)
+		end
 	end)
 end
 
@@ -103,16 +114,20 @@ function Strokes.ring(at: CFrame, size: number, seconds: number, color: Color3)
 		return
 	end
 	local front = Ink.frame({ Color = color, Material = NEON })
-	local back = Ink.frame({ Color = EBONY })
+	local back = if hasOutline(at.Position) then Ink.frame({ Color = EBONY }) else nil
 	local frame = at * CFrame.Angles(0, 0, math.pi / 4)
 	Timeline.add(seconds, function(t)
 		local side = size * 0.72 * (0.25 + 0.75 * out(t))
 		local wide = math.max(size * 0.075 * (1 - t), 0.02)
 		front.Place(frame * CFrame.Angles(0, 0, 0.5 * out(t)), side, wide)
-		back.Place(frame * CFrame.Angles(0, 0, 0.5 * out(t)) * CFrame.new(0, 0, 0.05), side + wide, wide * 0.8)
+		if back then
+			back.Place(frame * CFrame.Angles(0, 0, 0.5 * out(t)) * CFrame.new(0, 0, 0.05), side + wide, wide * 0.8)
+		end
 	end, function()
 		Ink.release(front)
-		Ink.release(back)
+		if back then
+			Ink.release(back)
+		end
 	end)
 end
 

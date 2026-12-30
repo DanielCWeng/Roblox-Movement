@@ -12,16 +12,34 @@ local Timeline = require("./Timeline")
 
 local IVORY = Build.rgb(Config.Art.Colors.Ivory)
 
+local SIMPLE_UNDER = 0.5 -- detail: from here on without the small limbs
+local SMALL = { "LowerTorso", "UpperArm", "Hand", "Foot" }
+
 local Ghosts = {}
+
+local function isSmall(limb: BasePart): boolean
+	for _, ending in SMALL do
+		if string.sub(limb.Name, -#ending) == ending then
+			return true
+		end
+	end
+	return false
+end
 
 -- The pose of right now, in one colour, fading. No clothes: it should read as a shape.
 function Ghosts.afterimage(body: ClientTypes.Body, color: Color3, seconds: number?)
-	if Quality.at(body.Root.Position) == 0 then
+	local detail = Quality.at(body.Root.Position)
+	if detail == 0 then
 		return
 	end
 	local parts: { BasePart } = {}
 	for _, limb in body.Model:GetChildren() do
-		if limb:IsA("BasePart") and limb ~= body.Root and limb.Transparency < 1 then
+		if
+			limb:IsA("BasePart")
+			and limb ~= body.Root
+			and limb.Transparency < 1
+			and not (detail < SIMPLE_UNDER and isSmall(limb))
+		then
 			table.insert(
 				parts,
 				Pool.take("Block", limb.Size * 0.96, limb.CFrame, {

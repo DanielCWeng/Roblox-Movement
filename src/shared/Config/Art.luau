@@ -53,9 +53,9 @@ Art.BadgeShow = { PopSeconds = 0.12, HoldSeconds = 0.7, FadeSeconds = 0.2, Heigh
 
 -- How much may be drawn at once, by the Effects setting. Parts: of effects; from there on every new one is drawn small. Auto picks Low on phones and Medium or High elsewhere.
 Art.Limits = {
-	Low = { Emitters = 10, LooseSquares = 120, Parts = 400, Detail = 0.4 },
-	Medium = { Emitters = 18, LooseSquares = 260, Parts = 800, Detail = 0.7 },
-	High = { Emitters = 24, LooseSquares = 400, Parts = 1400, Detail = 1 },
+	Low = { Emitters = 10, LooseSquares = 120, Parts = 300, Detail = 0.4 },
+	Medium = { Emitters = 18, LooseSquares = 260, Parts = 600, Detail = 0.7 },
+	High = { Emitters = 24, LooseSquares = 400, Parts = 1000, Detail = 1 },
 	SmallEffectsWithin = 150, -- studs
 	TinyEffectsWithin = 60,
 	CostumeWithin = 80, -- farther away only the largest parts stay
@@ -65,5 +65,8 @@ Art.Limits = {
 	FlashStrengthReduced = 0.2, -- with "Bright flashes" off
 	Sounds = 24,
 }
+
+-- The town's music gets more instruments with every fighter nearby: at Hat a hi-hat comes in, at Drum the drums.
+Art.Music = { NearStuds = 70, Hat = 3, Drum = 6, LookEverySeconds = 1 }
 
 return Art

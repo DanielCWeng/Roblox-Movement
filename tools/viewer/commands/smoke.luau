@@ -9,7 +9,7 @@ local Smoke = require("../lib/Smoke")
 return function(args: any)
 	local began = os.clock()
 	local seconds = args:number("seconds", 60)
-	local errors, world, seen = Smoke.run({
+	local errors, world, met = Smoke.run({
 		project = args:text("project"),
 		seconds = seconds,
 		seed = args:number("seed", 1),
@@ -37,7 +37,7 @@ return function(args: any)
 			os.clock() - began
 		)
 	)
-	print(`{seen.Knockouts} knockouts; in a scene {seen.Scenes} times, in a domain {seen.Domains} times`)
+	print(`{met.Knockouts} knockouts; in a scene {met.Scenes} times, in a domain {met.Domains} times`)
 	if #world.unmodelledList > 0 then
 		print("used but not modelled: " .. table.concat(world.unmodelledList, "; "))
 	end

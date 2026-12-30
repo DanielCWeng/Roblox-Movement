@@ -176,7 +176,8 @@ return function(T)
 			end
 			print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper`)
 			T.truthy(mostPaper <= limits.LooseSquares, `{mostPaper} squares`)
-			T.truthy(mostParts <= 1500, `{mostParts} parts`)
+			-- Everybody at the same moment: new effects are small by then, the first ones are not.
+			T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)
 			clear()
 			arena.stage:advance(4)
 			T.truthy(pool.used() < 20, `{pool.used()} parts never came back`)

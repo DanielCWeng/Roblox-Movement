@@ -11,6 +11,8 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local Light = require("./Light")
 local PlainWorld = require("./PlainWorld")
+local RunService = game:GetService("RunService")
+local Sounds = require("../Sound/Sounds")
 local TwoShells = require("./TwoShells")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
@@ -25,11 +27,13 @@ type Room = {
 	Sides: { (number) -> () }?, -- a clash: both halves want to know where the seam is
 	Two: TwoShells.Shells?, -- a clash: the roof and the seam
 	Characters: { string }?, -- of a clash, seen from outside
+	Drums: (() -> ())?, -- a clash: ends them
 	Closing: boolean,
 }
 
 local PLAN = Config.Place.DomainSlots
 local RULES = Config.Fight.Domain
+local DRUMS_PRIORITY = 10 -- over the music of the two who are awakened
 
 local Interior = {}
 
@@ -66,6 +70,9 @@ local function destroy(room: Room)
 	if room.Entered then
 		room.Entered = false
 		Light.pop("Domain")
+	end
+	if room.Drums then
+		room.Drums()
 	end
 	if room.Shell then
 		room.Shell.Maid:Clean()
@@ -143,6 +150,9 @@ function Interior.won(slot: number, character: string)
 	if not room or room.Closing then
 		return
 	elseif room.Entered then
+		if room.Drums then
+			room.Drums()
+		end
 		Interior.prepare(slot, character)
 	elseif room.Shell and room.Shell.Two then
 		local isFirst = room.Characters ~= nil and room.Characters[1] == character
@@ -320,6 +330,23 @@ function Interior.clashShell(slot: number, characters: { string }, at: CFrame, s
 	end
 end
 
+-- The last seconds are played twice as fast.
+local function drums(room: Room)
+	local final = Config.Fight.Clash.FinalSeconds
+	Sounds.music("Clash", "Clash", DRUMS_PRIORITY)
+	local link = RunService.Heartbeat:Connect(function()
+		local ends = room.Folder:GetAttribute("EndsAt") :: number?
+		if ends and ends - workspace:GetServerTimeNow() <= final then
+			Sounds.music("Clash", "ClashEnd", DRUMS_PRIORITY)
+		end
+	end)
+	room.Drums = function()
+		room.Drums = nil
+		link:Disconnect()
+		Sounds.music("Clash")
+	end
+end
+
 -- The light of a clash is nobody's: neutral and clear, so that both halves show their own colours.
 function Interior.enterClash(slot: number)
 	local room = rooms[slot]
@@ -333,6 +360,7 @@ function Interior.enterClash(slot: number)
 			Atmosphere = false,
 		})
 		Events.RegionEntered:Fire("Domain")
+		drums(room)
 	end
 end
 

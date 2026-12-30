@@ -94,6 +94,26 @@ return {
 			{ Id = LOW, Volume = 0.5, Pitch = 1.5, Notes = MINOR, Lines = { "1..1..1.3...5...", "6..6..5.3...2..." } },
 		},
 	},
+	-- Two Boards: nothing but drums. One side asks, the other answers.
+	Clash = {
+		Bpm = 120,
+		Tracks = {
+			{ Id = DRUM, Volume = 0.6, Pitch = 1, Lines = { "x...x.x.........", "x...x.xx........" } },
+			{ Id = DRUM, Volume = 0.6, Pitch = 1.35, Lines = { "........x...x.x.", "........x.x.x.xx" } },
+			{ Id = WOOD, Volume = 0.35, Pitch = 0.7, Lines = { "....x.......x..." } },
+			{ Id = LOW, Volume = 0.35, Pitch = 1.1, Notes = MINOR, Lines = { "1...............", "2..............." } },
+		},
+	},
+	-- Its last three seconds: both at once, twice as fast.
+	ClashEnd = {
+		Bpm = 240,
+		Tracks = {
+			{ Id = DRUM, Volume = 0.6, Pitch = 1, Lines = { "x...x.x.x...x.x." } },
+			{ Id = DRUM, Volume = 0.55, Pitch = 1.35, Lines = { "..x...x...x...x." } },
+			{ Id = WOOD, Volume = 0.4, Pitch = 0.9, Lines = { "x...x...x...x..." } },
+			{ Id = LOW, Volume = 0.4, Pitch = 1.4, Notes = MINOR, Lines = { "1.......2.......", "3.......4......." } },
+		},
+	},
 	-- Won.
 	Fanfare = {
 		Bpm = 120,

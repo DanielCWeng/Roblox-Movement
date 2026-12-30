@@ -97,6 +97,16 @@ Guess the Rating: rules in [CHARACTERS.md](../CHARACTERS.md#4-domains-in-play), 
 During the domain every victim has their number over their head in clock type; it falls in steps like a scoreboard. Under 600 all the
 windows show the same face-in-hands silhouette. At 300 he may use the finisher.
 
+- **At 300** his next hit, whichever it is, becomes the reveal: "It's THREE HUNDRED?!", at least 25 damage, a rook topples onto the spot. Once per victim, and it never knocks anybody out: a rule may not end a fight on its own.
+- **A miss** counts when the active frames are over and nobody was touched, not when a move is broken off early.
+
+## Rules the code decides
+
+- **En Passant** on somebody who has dashed a moment ago takes them "in passing": the first hit counts as a Stunner by itself. If nobody is there at all, he doesn't look back and is free sooner.
+- **Pressing again** too early is as good as not pressing; the flash is the only moment.
+- **Discovered Attack**: the line lies where he stood when he pressed and doesn't turn with him. Everybody sees it on the floor for its 18 frames.
+- **THE ROOOOK!** costs 8 % of his health and gives it back when it lands, held or thrown.
+
 ## Win, emotes, first words
 
 - **Win pose:** closes an invisible laptop, points at the camera, then the hands go to the face because he saw the score.

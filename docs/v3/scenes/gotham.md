@@ -56,6 +56,6 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Go
 | 1 | 0 to 0.3 | Freeze | Last hit, held. | Everything grey except the two. | Record stops. |  |
 | 2 | 0.3 to 1.7 | The reveal | Webcam window opens. He leans in to read a number, hands go to his face, then fly up. | Rating rolls down fast and stops on 300. | Counter rattle, stop, half a second of nothing. | "It's THREE HUNDRED?!" |
 | 3 | 1.7 to 2.5 | Look up | Victim looks up. | A shadow grows round them; a rook the size of a house comes down. | Falling whistle. |  |
-| 4 | 2.5 to 3.3 | The rook | Gotham, off to the side, looks away and winces. | Impact at 0.35 s. Square tiles jump in a ring. 0.15 s shake. | One huge wooden knock, all else silent. |  |
+| 4 | 2.5 to 3.3 | The rook | Gotham, off to the side, looks away and winces. The victim stands small in the shadow, looking up, until the rook stands there instead. | Impact at 0.35 s. Square tiles jump in a ring. 0.15 s shake. | One huge wooden knock, all else silent. |  |
 | 5 | 3.3 to 3.9 | Get outta here | Dusts off his hands, thumb over the shoulder. | Rook behind him cracks and drops away in blocks. | Crowd laugh, music tail. | "Go on, get out of here." (real names: "Get outta here.") |
 | 6 | 3.9 to 4.3 | Hand back | Idle. | Live map. | Fight sound returns over 0.2 s. |  |

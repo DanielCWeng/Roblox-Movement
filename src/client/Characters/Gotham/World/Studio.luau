@@ -51,6 +51,7 @@ local WALL_GAP = math.rad(25) -- room for the wall of messages behind the owner
 local CELL = 10 -- side of a floor square
 local LEANS_FROM = 24 -- studs of the floor lost in a clash before his wall begins to tip
 local MANY = 26 -- parts per frame while building
+local DARK_SQUARE = Color3.fromRGB(40, 28, 70)
 
 local Studio = {}
 
@@ -231,6 +232,13 @@ function Studio.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, si
 			)
 		end
 	end
+	-- On small devices only the light squares are pieces of their own; the dark ones are one slab under them.
+	local simple = Quality.limits().Detail < 0.6
+	if simple then
+		local wide = CELL * 15
+		local deep = if side then wide / 2 else wide
+		plain(Vector3.new(wide, 0.4, deep), CFrame.new(0, -0.3, (side or 0) * wide / 4), DARK_SQUARE)
+	end
 	local reach = Config.Fight.Domain.FloorRadius + 4
 	for x = -7, 7 do
 		for z = -7, 7 do
@@ -239,12 +247,15 @@ function Studio.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, si
 				continue
 			end
 			local light = (x + z) % 2 == 0
+			if simple and not light then
+				continue
+			end
 			local here = CFrame.new(at.X, -0.22, at.Z)
 			local part = Build.part(
 				"Block",
 				Vector3.new(CELL - 0.14, 0.4, CELL - 0.14),
 				center * here,
-				if light then PURPLE else Color3.fromRGB(40, 28, 70),
+				if light then PURPLE else DARK_SQUARE,
 				{ Anchored = true, Shadow = false, Reflectance = 0.04 }
 			)
 			part.Parent = folder
@@ -252,7 +263,7 @@ function Studio.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, si
 			rest(1)
 		end
 	end
-	local rings = if Quality.limits().Detail < 0.6 then 2 elseif side then 3 else 5
+	local rings = if simple then 2 elseif side then 3 else 5
 	board(studio, folder, side or 1)
 	local wallAt = if side == -1 then math.pi else 0
 	for ring = 0, rings - 1 do

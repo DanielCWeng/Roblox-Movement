@@ -193,7 +193,7 @@ end
 
 **The world** (`World/init.luau`): `Build` runs during the wind-up, a few parts per frame (yield between groups). `Lighting` is a table; `Shell` what outsiders see, and it may return a function that is told how whole the shell still is;
 `Side` half of the room for a clash, on the side it is told, and it may return a function that is told where the seam is; `Break` 0.6 s at the end; `Cues` answer `domain:Show`. What isn't there is filled in from `PlainWorld` in your colours.
-At most 350 parts in what one sees at once (`Side` less than half of it). Rows of the same thing are cheaper as one long part than as ten.
+Budget: about 400 parts when `Quality.limits().Detail` is under 0.6, up to 1000 above it, `Side` half of that. One long slab is cheaper than ten squares: his dark squares are one slab on phones.
 
 ## 10. Looking and checking
 

@@ -131,6 +131,8 @@ end
 - **Punches are moves too.** `Core/Punches` makes them from `Config.Feel.M1` and the character's `M1`: M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashStrike. `Characters.move(id, moveId)` finds skills and punches alike, on both sides. Fischer's two pieces are `Styles` in his data: his plug-in writes `fighter.Style` and `fighter.Slots`, the ids become `M1_2:Rook`; poses, effects and sounds are looked up with, then without the part after the colon.
 - Statuses `Statuses.give`, minions `Minions.add`, second kit automatic from `Awakening.Slots`, dynamic slots by writing `fighter.Slots` and nothing else (the runner tells the client).
 - Titles: `Events.Deed:Fire(fighter, "RookDonor", 1)`.
+- A blow that lands later, whatever becomes of the fighter (a rook that is already falling): `Fight/Delayed.strike`.
+- Why a press was refused goes to the client as one word: Cooldown, Busy, Stunned, Airborne, Meter, NoTarget, Nothing, NotNow, Locked, Pinned, Zugzwang, Misfire, DomainUsed, NoDomain, and Missing for a Kind that nobody has written yet.
 
 **Order in one blow** (`Fight/Hits.deal`): canHurt → fifty-point rule → `Core/HitResolver` (dodged, blocked, parried, broken) → armour → domain rule → attacker's BeforeHit → victim's BeforeHit → damage → stun or ragdoll → push → hitstop → statuses → eval and clock → AfterHit (both) → `Events.HitLanded` → clients.
 
@@ -140,16 +142,18 @@ end
 
 | File | Returns | Called by |
 |---|---|---|
-| Costume | `Dress(model, maid)` → named parts; `Awaken`, `Calm` | Model/Costumes |
-| Poses | Animations by name (`Core/KeyframeSampler.Anim`). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, Block, Parry, Win, Portrait | Anim/Animator |
-| Effects | Functions by name, `(cue) -> ()`: `<Move>` at the start, `<Move>Hit` at each hit, `<Move>End`, plus any name that the server gives to `cast:Show`, `shot.Look` or a minion's `Look` | Moves/MovePlayer |
+| Costume | `Dress(model, maid, colors)` → named parts; `Skin`; `Piece`, what is left after a K.O.; `Awaken`, `Calm` | Model/Costumes |
+| Poses | Animations by name, written with `Anim/Clip` (time) and `Anim/Posture` (where hands and feet are). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, Block, Parry, Domain, Win, Portrait | Anim/Animator |
+| Effects | Functions by name, `(cue) -> ()`: `<Move>` at the start, `<Move>Hit` at each hit, `<Move>End`, `Block`, `Aura` (while awakened), `Status<Id>`, plus any name that the server gives to `cast:Show`, `shot.Look` or a minion's `Look`, and `<Look>End` | Moves/MovePlayer |
 | Sounds | Names → sound as in Sound/Library. `<Move>` and `<Move>Hit` are played by themselves | Sound/Sounds |
 | Scenes | Camera data (exists already) | Scenes/ScenePlayer |
 | Stage | Functions by scene and name of the shot | Scenes/ScenePlayer |
 | World | The inside of the domain, its shell, its half for the clash | Scenes/ScenePlayer |
-| Emotes | By id: pose, effect, sound | Modes/EmoteSystem |
+| Emotes | By id: pose, effect, sound | Modes/EmoteSystem, through `MovePlayer.emote(body, id, emote?)`, which returns the function that ends it |
 
-**Rules for effects.** They get a `Cue` and never yield except through `cue:Wait(frames)`, which follows the fighter's time. Everything goes into `cue.Maid`. Draw as much as `cue.Detail` allows. Own shapes with `Fx` and `Pieces` as building blocks. An effect never moves a real body, never touches the camera except through `View/Camera`, never decides anything.
+**Step by step:** [HOW_TO_BUILD_A_CHARACTER.md](HOW_TO_BUILD_A_CHARACTER.md).
+
+**Rules for effects.** They get a `Cue` and never yield except through `cue:Wait(frames)`, which follows the fighter's time. Everything goes into `cue.Maid`, which is cleaned with the cast (a cue without a cast: 2 s after its function is done); what should lie about longer goes on a `Fx/Timeline`. A model from `Build.model` has an anchored root and is moved with `PivotTo`; `Build.attach` hangs it on a body. Draw as much as `cue.Detail` allows. Own shapes with `Fx` and `Pieces` as building blocks. An effect never moves a real body, never touches the camera except through `View/Camera`, never decides anything.
 
 **What `Animator` promises.** Writes only `Transform`, on Motor6D and AnimationConstraint alike, never C0 or C1. Layers: Walk < Stance < Action < Reaction < Scene. Action takes only the upper body as long as the fighter walks, unless the move has a `Motion` that isn't a Step or has speed 0. Fades from the current pose, never from rest.
 
@@ -198,7 +202,7 @@ Where the doubles stand is data: `Stand` of each shot, one entry per member of t
 Where the **real** bodies are: in domains on their marks from *Swap* on, 16 studs apart; in finishers, awakenings and on the map exactly where they were, with `Origin` under the caster, turned towards the victim. Only the Double King Walk moves them: at *Hit* both stand `KingWalk.EndApart` from each other, the middle between them stays where it was.
 
 **Stage.** One function per shot name. It gets a `Stage` with cast, folder, length, viewer; builds, then `stage:Each(function(t) ... end)` puts everything where it belongs **at time t**, without memory of the frame before. That's how a late client can join in the middle and the viewer can draw any moment.
-`stage.Memory` is only for handles on things built earlier in the scene.
+`stage.Memory` is only for handles on things built earlier in the scene. `stage:Lens(t)` says where the camera is at that time, `stage:World(name)` moves one shot into a private set (`World.Sets`, or all black), `stage.Close` is false for whoever only watches from outside: no hands in front of a lens then.
 
 **World swap.**
 
@@ -216,7 +220,9 @@ Where the **real** bodies are: in domains on their marks from *Swap* on, 16 stud
 ## 8. Dummies, sparring, minions
 
 - MODES asks for them through `Sparring/Sparring`.
-- Dummies and partners are normal fighters without a `Player`. They press buttons through `InputIntake.press`, so nobody writes special cases. The server moves their bodies (`Push`, `Humanoid:MoveTo`), and Facing has a server version in `Body/`.
+- `setDummy(bay, mode)` (modes: `Config.Practice.Modes`), `setBayPartner(bay, character, difficulty)`, `addPartner({ Character, Difficulty, At, Name?, Arena?, Target?, StaysDown? })` → fighter, `removePartner(fighter)`. A partner that is knocked out comes back as a new fighter (`Events.FighterSpawned`) unless `StaysDown`.
+- Dummies and partners are normal fighters without a `Player`. They press buttons through `InputIntake.press` (`Sparring/Driver`), so nobody writes special cases. What a partner does is decided by `Core/SparringBrain` from what a player could see, late by `Config.Practice.AimLagSeconds`, and from the character's `Sparring` data; how far a move reaches it reads from the move (`Core/MoveReach`).
+- The training dummy is a character too (`shared/Characters/Dummy`), without `Order`, so nobody can choose it. The one on the plaza is the Lone King: the same dummy, called `Config.Practice.KingName`. The server moves their bodies (`Push`, `Humanoid:MoveTo`), and Facing has a server version in `Body/`.
 - Minions are not fighters: a point, a radius, some health. Drawn by clients. They hit through `Hits.deal` in the name of their owner.
 
 ## 9. Data and tests

@@ -78,11 +78,12 @@ Setting **Cutscenes**: *Full* (default) · *Short* · *Off*: your own live camer
 
 - A stage can tell apart `Viewer` = Caster, Victim, Watcher. Only two uses: the victim gets the close-up of their own hands where the notes say so, and subtitles are addressed to the right person.
 - **More than one victim:** the one the caster last hit, otherwise the nearest, plays the victim's role (`Cast[2]`); the others stand in an arc on the same 16-stud circle and are in the wide shots.
+- **`OnVictim`:** a shot about the victim shows each of several victims themselves: for that one shot they change places with `Cast[2]` on their own screen.
 - Costumes, titles and colours are those of the real players.
 
 ## 5. The five insides, and the clash
 
-Every slot: floor of radius 60, wall; server only. The rest is built by `World.luau` on the clients inside, during the wind-up, a few parts per frame. At most 350 parts, 6 emitters, 2 lamps.
+Every slot: floor of radius 60, wall; server only. The rest is built by `World.luau` on the clients inside, during the wind-up, a few parts per frame. Budget: about 400 parts with the Effects setting on Low (phones), up to 1000 above it, half of that for one side of a clash, 6 emitters, 2 lamps. They stand still, are anchored, throw no shadow and nobody else's world is in view, so they cost less than the town outside. The studio has 416 on Low, 953 above, 209 to 309 as half of a clash [measured in the viewer]. Whoever has no World gets a plain one in their colours (`Scenes/PlainWorld`), so every pairing of a clash works.
 
 | World | Built from | Moves during the fight | Leaves by | Outside (shell, 100 health, breakable) |
 |---|---|---|---|---|
@@ -94,8 +95,8 @@ Every slot: floor of radius 60, wall; server only. The rest is built by `World.l
 
 **Fischer inside:** a circle of 4 studs of plain wooden floor goes with him, in which nothing of the domain applies.
 
-**Two Boards.** Both halves side by side, the seam between them is the score: 3.75 studs per hit, 16 hits. At a lead of 8 the loser's landmark leans. Last 3 s: drum in double time, the seam grows wider, not brighter. The winner's world folds the other over (`One Board`), then his domain runs in full. Tie: both halves fall open, **ADJOURNED**.
-Each owner builds only his own half (`World.Side`): five halves make all ten pairings. The seam per owner: window frames · clock marks · a clean cut without an edge · scorched grass · stage lamps.
+**Two Boards.** Both halves side by side, the seam between them is the score: 3.75 studs per hit, 16 hits. At a lead of 8 the loser's landmark leans. Two drums, one side asks, the other answers; last 3 s in double time, and the seam grows wider, not brighter. The winner's world folds the other over (`One Board`), then his domain runs in full. Tie: both halves fall open, **ADJOURNED**.
+Each owner builds only his own half (`World.Side`): five halves make all ten pairings. The seam itself and the two half shells outside belong to the shared layer (`Scenes/TwoShells`): one bright arch in Ivory, the same for everybody, because it is the score and has to be read at a glance. An owner may dress their own edge of it (`Side` is told where it is); the studio puts a row of window frames there.
 
 ## 6. Comfort and phones
 
@@ -141,4 +142,5 @@ Names from the anime appear nowhere, not even in names of files that reach the c
 
 **Machine:** times and marks match the data; each scene ends with a hand-back; short < full; breaking off at any shot, with any participant leaving, leaves nothing behind (camera, lighting, sound, parts, controls compared before and after); flashes per second counted.
 **Viewer:** first, middle and last picture of every shot, with the real costumes and poses, with 1 and with 5 victims, beside a wall; seen by a person or at least by the lane itself and noted in its report.
+**Live test:** `tests/live/scenes.live.luau` does the breaking off, every 0.9 s of a scene, as caster and as victim, and compares camera, light, body, locks and arena.
 **A person in Studio:** rhythm with sound; whether 8 s are right the first time and the short one still pleases the fifth time; FOV above 85; the step back into the shift-lock camera; frame rate on a cheap phone while the world is being built.

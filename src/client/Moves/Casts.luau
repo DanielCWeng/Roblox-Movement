@@ -15,6 +15,7 @@ local Events = require("../Events")
 local Fx = require("../Fx/Fx")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Punches = require("@game/ReplicatedStorage/Shared/Core/Punches")
+local Quality = require("../Fx/Quality")
 local Sounds = require("../Sound/Sounds")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
@@ -206,7 +207,9 @@ function Casts.step()
 		local window = playing.Move.IFrames
 		local frame = if window then Casts.frame(playing) else 0
 		if window and frame >= playing.Ghost then
-			playing.Ghost = if frame + GHOST_EVERY <= window.To then frame + GHOST_EVERY else math.huge
+			-- Fewer when the picture is full, but never none: it's how one sees that somebody can't be hit.
+			local after = frame + GHOST_EVERY / math.clamp(Quality.at(body.Root.Position), 0.34, 1)
+			playing.Ghost = if after <= window.To then after else math.huge
 			Fx.afterimage(body, Build.rgb(body.Character.Colors.Main))
 		end
 	end

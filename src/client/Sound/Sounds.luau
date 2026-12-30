@@ -37,6 +37,8 @@ local random = Random.new()
 local lastOf: { [any]: number } = {} -- layer -> index played last
 local lastAt: { [string]: number } = {}
 local music: { [string]: Music } = {}
+local OVER_AWAKENED = 10 -- priority
+
 local awakened: { [ClientTypes.Body]: Sequencer.Player } = {}
 local intensity = 1
 
@@ -114,7 +116,10 @@ function Sounds.voice(body: ClientTypes.Body, words: string, group: string?)
 	end
 end
 
--- One piece of music at a time per reason; the highest priority is heard, the others wait. nil ends it.
+--[[
+	One piece of music at a time per reason; the highest priority is heard, the others wait. nil ends it.
+	Town 0 (Sound/MusicSystem), character select 2, a duel 5; from 10 on it is heard over the music of awakened fighters.
+]]
 function Sounds.music(reason: string, name: string?, priority: number?)
 	local song = if name then Songs[name] else nil
 	if not (name and song) then
@@ -158,18 +163,16 @@ local function nearestAwakened(): Sequencer.Player?
 end
 
 RunService.Heartbeat:Connect(function()
-	local nearest = nearestAwakened()
-	if nearest then
-		Sequencer.step(nearest)
-		return
-	end
 	local best: Music?
 	for _, one in music do
 		if not best or one.Priority > best.Priority then
 			best = one
 		end
 	end
-	if best then
+	local nearest = nearestAwakened()
+	if nearest and not (best and best.Priority >= OVER_AWAKENED) then
+		Sequencer.step(nearest)
+	elseif best then
 		best.Player.Intensity = intensity
 		Sequencer.step(best.Player)
 	end

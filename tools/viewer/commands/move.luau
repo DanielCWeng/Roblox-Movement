@@ -18,7 +18,8 @@ local SETTLE_SECONDS = 0.3 -- for a new body to reach every screen and be dresse
 
 return function(args: any)
 	local name = args.words[1] or error("which move? e.g. viewer move Rook", 0)
-	local recipe = MOVES[name] or (args.options.emote and { length = 2.5, target = "none" })
+	local recipe = MOVES[name]
+		or (args.options.emote and { length = 2.5, target = "none" })
 		or (
 			if string.match(name, "^%s*[%d%.]+%s")
 				then { script = name }
@@ -45,7 +46,7 @@ return function(args: any)
 		if args.options.meter or recipe.meter then
 			cast:fillMeter(fighter)
 		end
-		if args.options.awake then
+		if args.options.awake or recipe.awake then
 			cast:awaken(fighter)
 		end
 		stage:advance(SETTLE_SECONDS)

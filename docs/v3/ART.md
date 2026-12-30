@@ -120,7 +120,7 @@ colour, then paper squares that fall down.
 | Cold Warrior | A white edge, a door of light, cut-out shadows, flying paper sheets | One frame, then silence | Greys, leather, one white | Lamps go out near him, his shadow becomes longer | Any colour, any glow |
 | Wild Card | Square confetti, bulbs, playing boards that open, spotlights, flashbulbs | Opens like a show: ta-da, held a moment too long | Marquee gold, raspberry, deep violet | A ring of bulbs behind him, running light | Dirt, subtlety |
 
-**Limits** (`Config.Art.Limits`). At most 24 emitters and 400 loose squares in view on a computer, 10 and 120 on a phone. Small effects are dropped beyond 150 studs, all Tiny ones beyond 60.
+**Limits** (`Config.Art.Limits`). At most 24 emitters and 400 loose squares in view on a computer, 10 and 120 on a phone. Effects aim for 1000 parts at once on a computer and 300 on a phone: the closer it gets, the smaller every new effect is drawn (`Fx/Quality`); first the paper goes, then dark edges, then small limbs of afterimages, never the afterimage itself. Twenty people who all use a skill in the same moment reach about 1500 for an instant [measured]. Small effects are dropped beyond 150 studs, all Tiny ones beyond 60.
 Two full-screen flashes per second at most, never over 70 % strength; with "Bright flashes" off: 20 %. Everything pooled. No effect hides a fighter for more than 6 frames
 outside a cutscene. Every effect must work without its texture: the shapes are parts; textures only improve them.
 
@@ -137,7 +137,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
   Beyond 80 studs only its 8 largest parts stay.
 - **The silhouette test:** at 60 studs, all black, everyone must recognise all six. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.
-- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Shout, Hurt, Smug, Shut). Never a likeness.
+- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. Never a likeness.
 - **Hands** matter: closed for blows, open for commands, one finger for Magnus. `HeroHand` is the detailed hand for close-ups.
 - **Movement style.** Strong poses, few in-betweens: anticipation 3 to 6f, one or two frames of smear, held contact, overshoot, settle. Strikes start where the last one ended. A pose must be
   readable as a black shape. The hips lead, the head stays on the opponent.
@@ -202,7 +202,8 @@ Red lines: safe area. M1 is Brass and biggest. The HUD's own information sits in
 - **Signature: the clock click.** Every state change that matters (skill ready, round start, K.O., title in a cutscene) has it. Never louder than the hit.
 - **Hits:** three layers: crack, body, wood. Lower and later the heavier. Parry is the one bright metallic sound in the game.
 - **Silence is a sound.** Before every signature move 4 to 10 frames of nothing (`Sounds.hush`), in domains up to 0.7 s.
-- **Music:** a slow double bass and brushes in the town, quiet enough to hear steps. From the third fighter nearby a hi-hat comes in. Duels: ticking clock, walking bass, last 15 s in double time. Character select: the same tune on a toy piano.
+- **Music:** a slow double bass and brushes in the town, quiet enough to hear steps. From the third fighter within 70 studs a hi-hat comes in, from the sixth a drum (`Sound/MusicSystem`). Duels: ticking clock, walking bass, last 15 s in double time. Character select: the same tune on a toy piano.
+- **Who starts what:** the town, awakenings and the clash start themselves. MODES starts `Duel`, `DuelEnd` and `Fanfare`, INTERFACE starts `Select`, with `Sounds.music(reason, name, priority)` and later `Sounds.music(reason)`.
 - **Awakening music** is played at the fighter, 90 studs, one at a time (the nearest wins). A style per character: Coach marching drums and stream synth; Visitor theremin and tuba; Bored King one cello note and a ticking; Quick Draw
   breakbeat from clock ticks; Cold Warrior a radio through a wall, then nothing; Wild Card game-show brass.
 - **We have no licensed music files yet.** Use only pieces found in Roblox's own free music library with a page we have seen, noted in THIRD_PARTY.md; until then the pieces are made of single sounds in code (a sequencer

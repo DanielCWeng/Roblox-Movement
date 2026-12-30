@@ -101,13 +101,8 @@ local function choose(partner: Partner): Fighter?
 	return nil
 end
 
-local function roleOf(fighter: Fighter, moveId: string): { string }
+local function namedRoles(fighter: Fighter, moveId: string): { string }
 	local data = fighter.Character.Sparring
-	if data.Avoids and table.find(data.Avoids, moveId) then
-		return {}
-	elseif Awakenings.isAwake(fighter) or fighter.Style then
-		return { "Opener", "Punish", "Finisher" } -- the data speaks of the first four only
-	end
 	local roles: { string } = {}
 	for role, list in
 		{ Opener = data.Openers, Punish = data.Punishes, Finisher = data.Finishers } :: { [string]: { string } }
@@ -119,18 +114,31 @@ local function roleOf(fighter: Fighter, moveId: string): { string }
 	return roles
 end
 
+local function roleOf(fighter: Fighter, moveId: string): { string }
+	local avoids = fighter.Character.Sparring.Avoids
+	if avoids and table.find(avoids, moveId) then
+		return {}
+	elseif Awakenings.isAwake(fighter) or fighter.Style then
+		return { "Opener", "Punish", "Finisher" } -- the data names only the skills everybody starts with, and the special
+	end
+	return namedRoles(fighter, moveId)
+end
+
 local function skillsOf(fighter: Fighter): { Skill }
 	local now = Fighters.time(fighter)
 	local skills: { Skill } = {}
-	for i, id in fighter.Slots do
-		local move = Characters.move(fighter.Character.Id, id)
-		local reach = MoveReach.of(move)
+	local function add(button: string, id: string, roles: { string })
+		local reach = MoveReach.of(Characters.move(fighter.Character.Id, id))
 		if reach > 0 and Cooldowns.isReady(fighter.Cooldowns, MoveClass.cooldownKey(fighter.Character, id), now) then
-			for _, role in roleOf(fighter, id) do
-				table.insert(skills, { Button = `Skill{i}`, Role = role :: any, Reach = reach })
+			for _, role in roles do
+				table.insert(skills, { Button = button, Role = role :: any, Reach = reach })
 			end
 		end
 	end
+	for i, id in fighter.Slots do
+		add(`Skill{i}`, id, roleOf(fighter, id))
+	end
+	add("Special", fighter.Special, namedRoles(fighter, fighter.Special))
 	return skills
 end
 
@@ -291,7 +299,9 @@ function Partner.step(partner: Partner, dt: number)
 		end
 		return
 	end
-	partner.Seen = partner.Seen:Lerp(target.Root.Position, 1 - math.exp(-dt / RULES.AimLagSeconds))
+	if target.Model:GetAttribute("Hidden") ~= true then -- otherwise it goes on looking where it saw them last
+		partner.Seen = partner.Seen:Lerp(target.Root.Position, 1 - math.exp(-dt / RULES.AimLagSeconds))
+	end
 	Driver.aim(own, partner.Seen, target)
 	for _, command in SparringBrain.update(partner.Brain, view(partner, target)) do
 		carryOut(partner, target, command)

@@ -123,12 +123,13 @@ end
 -- Answer: next question
 ------------------------------------------------------------------------------------------------
 
-local NEXT_AT = 0.3
+local NEXT_AT, SHRUGS_AT = 0.3, 0.62
 
 local function nextQuestion(stage: Stage)
 	stage:Impact(NEXT_AT, Impacts.photographs(2, "RightHand"))
-	stage:Pose(1, "Block", { Fade = 0 })
-	stage:Pose(1, "Parry", { At = NEXT_AT - 0.05, Fade = 0, Speed = 0.35 })
+	-- He is busy with his collar. The flick at the end of it happens to meet the fist.
+	stage:Strike(1, "Collar", NEXT_AT, { Fade = 0 })
+	stage:Pose(1, "Shrugs", { At = SHRUGS_AT, Fade = 0.08, From = 0.05 })
 	stage:Strike(2, "M1_2", NEXT_AT, { Fade = 0, Speed = 0.8 })
 	stage:Pose(2, "GuardBreak", { At = NEXT_AT + 0.02, Speed = 0.5, Fade = 0.05 })
 	stage:Face(1, "Smug")

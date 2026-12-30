@@ -62,13 +62,4 @@ function Score.knockout(fighter: Fighter)
 	Score.add(fighter, rules(fighter).KnockoutPoints)
 end
 
--- The training room's "full meter" speaks of the evaluation bar, so he looks after his own.
-function Score.step(fighter: Fighter)
-	local most = rules(fighter).PointsToAwaken
-	if fighter.Training.FullMeter and fighter.Score < most and not Awakenings.isAwake(fighter) then
-		fighter.Score = most
-		Tell.vitals(fighter, { Kind = "Meter", Eval = fighter.Eval.value, Score = most })
-	end
-end
-
 return Score

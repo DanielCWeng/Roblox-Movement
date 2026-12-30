@@ -7,8 +7,10 @@
 local Build = require("../Model/Build")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Doubles = require("../Scenes/Doubles")
 local Fx = require("../Fx/Fx")
 local Pieces = require("../Model/Pieces")
+local Pool = require("../Fx/Pool")
 
 type Cue = ClientTypes.Cue
 
@@ -106,7 +108,9 @@ local function mark(color: { number }): ClientTypes.Effect
 			bars[i] = bar
 		end
 		cue.Data.Each(function()
-			local feet = CFrame.new(body.Root.Position - Vector3.new(0, 2.9, 0))
+			-- Not in a cutscene, where somebody else plays the part of this body.
+			local isCovered = Doubles.isCovered(body)
+			local feet = if isCovered then Pool.Away else CFrame.new(body.Root.Position - Vector3.new(0, 2.9, 0))
 			for i, bar in bars do
 				bar.CFrame = feet * CFrame.Angles(0, math.rad(90 * i), 0) * CFrame.new(0, 0, 1.6)
 			end

@@ -283,7 +283,7 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		Position = UDim2.new(0.5, at.Eval.X, 1, at.Eval.Y),
 		Size = UDim2.fromOffset(at.Eval.Width, at.Eval.Height),
 		Parent = cluster,
-	}, { Lying = at.Eval.Lying, TextSize = if at.Eval.Lying then Look.Small else 12 })
+	}, { Lying = at.Eval.Lying, TextSize = if at.Eval.Lying then Look.Small else 13 })
 	local clock = ClockBox.new({
 		Name = "Clock",
 		AnchorPoint = Vector2.new(1, 1),

@@ -12,8 +12,8 @@ local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local Pace = require("../Body/Pace")
 local Projectiles = require("../Fight/Projectiles")
-local Tell = require("../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
 
@@ -99,7 +99,7 @@ function Throwables.near(fighter: Fighter): Throwable?
 end
 
 local function changed(fighter: Fighter, one: Throwable?)
-	Tell.body(fighter, { Kind = "Slow", Reason = "Carry", Share = if one then RULE.CarrySpeed else 1 })
+	Pace.set(fighter, "Carry", if one then RULE.CarrySpeed else 1)
 	if Throwables.Changed then
 		Throwables.Changed(fighter, one)
 	end

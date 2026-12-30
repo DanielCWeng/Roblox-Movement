@@ -10,6 +10,6 @@
 | [ART.md](ART.md) | What does it look and sound like? |
 | [MAP.md](MAP.md) | Where does it take place? |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How is the code cut up, who calls whom? |
-| [PLAN.md](PLAN.md) | Who builds which file, and when is it finished? |
+| [PLAN.md](PLAN.md) | Where do I look for what, and when is something finished? |
 
 Content rules: [guardrails](../guardrails.md). If a page and a data file give different numbers, the data file is right; correct the page.

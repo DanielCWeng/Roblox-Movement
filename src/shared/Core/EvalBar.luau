@@ -36,8 +36,6 @@ export type Eval = {
 	domainRetryAt: number,
 }
 
-export type GPress = "Awaken" | "Domain" | "NotReady" | "NoDomain" | "DomainUsed" | "DomainRetry"
-
 function EvalBar.new(): Eval
 	return { value = 0, awakenedUntil = -math.huge, domainsOpened = 0, domainRetryAt = -math.huge }
 end
@@ -92,24 +90,6 @@ function EvalBar.display(e: Eval, cfg: EvalConfig): string
 	end
 	local pawns = math.floor(EvalBar.fraction(e, cfg) * cfg.DisplayMaxPawns * 10 + 1e-6) / 10
 	return string.format("+%.1f", math.min(pawns, cfg.DisplayMaxPawns))
-end
-
--- What pressing G does right now. `hasDomain`: the character has a domain to open.
-function EvalBar.pressG(e: Eval, now: number, evalCfg: EvalConfig, cfg: AwakeningConfig, hasDomain: boolean): GPress
-	if EvalBar.isAwakened(e, now) then
-		if not hasDomain then
-			return "NoDomain"
-		elseif e.domainsOpened >= cfg.DomainsPerAwakening then
-			return "DomainUsed"
-		elseif now < e.domainRetryAt then
-			return "DomainRetry"
-		end
-		return "Domain"
-	end
-	if EvalBar.isMate(e, evalCfg) then
-		return "Awaken"
-	end
-	return "NotReady"
 end
 
 -- Awaken: the bar is spent, the awakening runs for DurationSeconds.

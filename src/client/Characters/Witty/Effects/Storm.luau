@@ -2,7 +2,6 @@
 -- The pawns: called with a horn, and on somebody's ankles.
 
 local ClientTypes = require("../../../ClientTypes")
-local Company = require("../Company")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Paint = require("../Paint")
@@ -66,7 +65,6 @@ local function stormPawn(cue: Cue)
 	local age, walked, last = 0, random:NextNumber(0, 6), cue.At.Position
 	local leapt, salutes, hurt = -1, false, 0
 	local own = random:NextNumber(0.92, 1.08)
-	local isHere = Company.keep(cue.Body, pawn.Model)
 	Fx.squares(CFrame.lookAlong(cue.At.Position, Vector3.yAxis), 3, 7, Paint.Green)
 	cue.Data.Said(function(name: string)
 		if name == "PawnJump" then
@@ -80,9 +78,6 @@ local function stormPawn(cue: Cue)
 	end)
 	cue.Data.Each(function(at: CFrame, dt: number)
 		age += dt
-		if not isHere(at.Position) then
-			return
-		end
 		local moved = (at.Position - last) * Vector3.new(1, 0, 1)
 		last = at.Position
 		walked += moved.Magnitude * STEP * own

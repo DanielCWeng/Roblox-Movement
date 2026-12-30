@@ -10,6 +10,7 @@ local FightTypes = require("./FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("./Fighters")
 local MoveBudget = require("../Body/MoveBudget")
+local Puppets = require("../Body/Puppets")
 local Push = require("../Body/Push")
 local Tell = require("./Tell")
 
@@ -30,6 +31,7 @@ local function free(victim: Fighter)
 	end
 	held[victim] = nil
 	hold.Weld:Destroy()
+	Puppets.setHeld(victim, false)
 	FighterState.unlock(victim.State)
 	if Fighters.get(victim.Id) ~= victim then
 		return
@@ -67,6 +69,7 @@ function Grabs.hold(cast: Cast, victim: Fighter, offset: CFrame, pose: string?):
 	weld.C0 = offset
 	weld.Parent = holder.Root
 	held[victim] = { Cast = cast, Weld = weld }
+	Puppets.setHeld(victim, true)
 	if holder.Root:CanSetNetworkOwnership() then
 		holder.Root:SetNetworkOwner(holder.Player)
 	end

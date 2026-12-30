@@ -22,13 +22,10 @@ local OWN = { Character = "Magnus" }
 
 local random = Random.new()
 
--- A pose of his for somebody else: the one he holds may be any character, and has no such pose.
+-- A pose of his on whoever he holds.
 local function lend(victim: Body, pose: string, seconds: number)
-	local poses: any = Characters.part("Magnus", "Poses")
-	if poses and poses[pose] then
-		Animator.playAnim(victim, poses[pose], "Reaction", { Hold = true, Seconds = seconds, FadeSeconds = 0.08 })
-		Animator.face(victim, "Shock")
-	end
+	Animator.play(victim, pose, "Reaction", { Of = "Magnus", Hold = true, Seconds = seconds, FadeSeconds = 0.08 })
+	Animator.face(victim, "Shock")
 end
 
 -- The beats of Matter of Principle that go into this skill.

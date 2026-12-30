@@ -98,11 +98,6 @@ function Haste.wear(model: Model, color: Color3, maid: ClientTypes.Maid)
 		local now = os.clock()
 		if (root.Position - was).Magnitude > PLACED then
 			quietUntil = now + QUIET
-			for _, item in model:GetDescendants() do -- also what the aura and his moves drag
-				if item:IsA("Trail") then
-					item:Clear()
-				end
-			end
 		end
 		was = root.Position
 		local speed = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)

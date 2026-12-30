@@ -56,7 +56,7 @@ local Own = {
 	Blocking = false,
 	Held = false, -- somebody has grabbed us
 	Burst = 0, -- own time until which "Simul" is open
-	Slows = {} :: { [string]: number }, -- what the server slows us by, by reason
+	Paces = {} :: { [string]: number }, -- slower or faster than usual, by reason; the server says so
 	Defence = nil :: Defence?,
 }
 
@@ -94,7 +94,7 @@ function Own.become(body: ClientTypes.Body?)
 	Own.Cast, Own.Dash = nil, nil
 	Own.Blocking, Own.Held, Own.Burst, Own.AirDashes = false, false, 0, 0
 	Own.Defence = nil
-	table.clear(Own.Slows)
+	table.clear(Own.Paces)
 	if body then
 		Own.Slots = body.Character.Slots
 		Own.Special = body.Character.Special
@@ -157,8 +157,8 @@ end
 local onBody: { [string]: (any) -> () } = {
 	Stun = stun,
 	Ragdoll = fall,
-	Slow = function(message)
-		Own.Slows[message.Reason] = (if message.Share < 1 then message.Share else nil) :: any
+	Pace = function(message)
+		Own.Paces[message.Reason] = (if message.Share ~= 1 then message.Share else nil) :: any
 	end,
 	Held = function(message)
 		Own.Held = message.By ~= nil

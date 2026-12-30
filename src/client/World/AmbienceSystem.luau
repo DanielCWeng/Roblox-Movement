@@ -18,6 +18,7 @@ local MapVoice = require("./MapVoice")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Quality = require("../Fx/Quality")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
+local Speakers = require("../Sound/Speakers")
 local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")
 
 local LOOK_EVERY = 0.25
@@ -35,11 +36,6 @@ local dust: Part
 local motes: ParticleEmitter
 local lastTick = 0
 
--- The volume group belongs to Sound/Speakers and is there from the first sound on; until then we are silent.
-local function groupOf(): SoundGroup?
-	return SoundService:FindFirstChild("World") :: SoundGroup?
-end
-
 local function bed(name: string, plan: MapSounds.Bed)
 	local sound = Instance.new("Sound")
 	sound.Name = "Bed" .. name
@@ -47,16 +43,12 @@ local function bed(name: string, plan: MapSounds.Bed)
 	sound.Looped = true
 	sound.Volume = 0
 	sound.PlaybackSpeed = plan.Pitch or 1
+	sound.SoundGroup = Speakers.group("World")
 	sound.Parent = SoundService
 	beds[name] = { Plan = plan, Sound = sound, Wanted = 0 }
 end
 
 local function listen(at: Vector3, inTown: boolean)
-	local group = groupOf()
-	if not group then
-		MapVoice.once("Tick", at, 0)
-		return
-	end
 	local height = math.clamp((at.Y - MapSounds.LowAt) / (MapSounds.HighAt - MapSounds.LowAt), 0, 1)
 	for _, one in beds do
 		local plan = one.Plan
@@ -66,7 +58,6 @@ local function listen(at: Vector3, inTown: boolean)
 			continue
 		end
 		one.Wanted = wanted
-		one.Sound.SoundGroup = group
 		if wanted > 0 and not one.Sound.IsPlaying then
 			one.Sound:Play()
 		end

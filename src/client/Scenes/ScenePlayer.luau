@@ -57,6 +57,7 @@ local LONG_FLIGHT = 12 -- studs a camera may travel in a shot with reduced motio
 local CALM_FOV = 10
 local BODY_WIDE = 1.8 -- studs from the middle of somebody to their hands
 local WIDEST = 2.2 -- a phone on its side
+local ELBOW_ROOM = 5 -- studs in front of the lens that are always kept free
 
 local ScenePlayer = {}
 
@@ -154,6 +155,11 @@ local function keepClear(scene: Playing, frame: CFrame?, fov: number, far: numbe
 			end
 		end
 	end
+end
+
+-- During a wind-up nobody knows yet who will be a victim. A shot of it without the caster is about whoever really stands there.
+local function aboutOthers(shot: Types.Shot): boolean
+	return shot.WindUp == true and shot.Stand ~= nil and not shot.Stand[1]
 end
 
 local function handBack(scene: Playing, seconds: number)
@@ -559,7 +565,7 @@ local function step(scene: Playing)
 		if scene.Close and not scene.Given then
 			local frame, fov, far = lens(scene, SceneStage.entry(shot), shot.Tools.inner(t))
 			if frame then
-				keepClear(scene, frame, fov, far)
+				keepClear(scene, frame, fov, if aboutOthers(shot.Entry.Shot) then ELBOW_ROOM else far)
 				camera.CFrame, camera.FieldOfView = shot.Tools.view(t, frame, fov)
 			end
 		end

@@ -135,6 +135,7 @@ return {
 				Ease = "Out",
 				Out = "Cut",
 				Title = "VERSUS THE WORLD",
+				TitleAt = 0.16,
 				Caption = { Parody = "Class is in session!", Real = "Ladies and gentlemen..." },
 			},
 			{

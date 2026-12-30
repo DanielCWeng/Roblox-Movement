@@ -28,6 +28,8 @@ Feel.Walk = {
 	BodyRadius = 2.2, -- fighters don't collide; closer than this they drift apart
 	MakeRoomSpeed = 14, -- at most this fast
 	PersonalSpace = 3.8, -- steps and slides stop this far from whoever is in front: any closer and two fighters are one blob
+	StepUp = 1.4, -- things this high are walked and dashed up; higher ones are hopped over
+	StepDown = 1.3, -- and over an edge no deeper than this the feet stay on the ground
 }
 
 Feel.Jump = {

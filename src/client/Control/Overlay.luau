@@ -39,6 +39,11 @@ local WEAR_SHARE = 0.18 -- of the body's own speed: people don't see that somebo
 local FAR_OFF = 5 -- studs; more than that is worn off quicker, it is wrong anyway
 local SHAKE_HERTZ = 30
 local FLOOR_REACH = 60
+local WALL_REACH = 8
+local BODY = 1 -- half a body, seen from the side: it stops this far from a wall
+local CHEST = { 1, -0.8 } -- heights that a wall can stop, from the middle of the body
+local SLOPE = 0.6 -- the upward part of a floor's normal: what lies flatter is run up, not run into
+local ON_GROUND = 1.5
 
 local Overlay = {}
 
@@ -69,6 +74,19 @@ local function floorUnder(at: Vector3): number?
 	rays.FilterDescendantsInstances = { workspace:FindFirstChild("Fighters") :: Instance }
 	local hit = workspace:Raycast(at, Vector3.new(0, -FLOOR_REACH, 0), rays)
 	return if hit then hit.Position.Y else nil
+end
+
+-- Studs a body can go from here before it stands at a wall.
+local function wallAhead(from: Vector3, direction: Vector3, reach: number): number
+	rays.FilterDescendantsInstances = { workspace:FindFirstChild("Fighters") :: Instance }
+	local room = math.huge
+	for _, height in CHEST do
+		local hit = workspace:Raycast(from + Vector3.new(0, height, 0), direction * (reach + BODY), rays)
+		if hit and hit.Normal.Y < SLOPE then
+			room = math.min(room, math.max(0, hit.Distance - BODY))
+		end
+	end
+	return room
 end
 
 local function feetBelow(body: Body): number
@@ -148,6 +166,18 @@ end
 -- Every frame
 ------------------------------------------------------------------------------------------------
 
+-- On stairs and slopes the picture runs ahead of the body, so its floor is higher or lower than the body's.
+local function overGround(body: Body, now: Vector3, offset: Vector3): number
+	local own = floorUnder(now)
+	local ahead = floorUnder(now + offset + Vector3.new(0, offset.Magnitude, 0))
+	if not own or not ahead or now.Y - feetBelow(body) - own > ON_GROUND then
+		return 0
+	end
+	local most = offset.Magnitude * 1.1
+	local rise = ahead - own
+	return if math.abs(rise) > most + ON_GROUND then 0 else math.clamp(rise, -most, most)
+end
+
 local function flightOffset(body: Body, look: Look, flight: Flight, dt: number): Vector3
 	local now = body.Root.Position
 	local real = now - flight.From
@@ -158,14 +188,23 @@ local function flightOffset(body: Body, look: Look, flight: Flight, dt: number):
 		floor = if below then below + feetBelow(body) - flight.From.Y else -math.huge
 	end
 	local stop = flight.View.Path.StopShort
-	local room = if stop then flight.Room(direction, stop) else math.huge
+	-- From the real body, at the height of the picture: that one may be a little too far already, and inside a wall sees none.
+	local shown = look.Shown:Dot(direction)
+	local wall = wallAhead(now + Vector3.new(0, look.Shown.Y, 0), direction, math.max(0, shown) + WALL_REACH)
+	local room = wall - shown
+	if stop then
+		room = math.min(room, flight.Room(direction, stop))
+	end
 	local ahead, above, arrived =
 		FlightView.step(flight.View, dt, Clocks.rate(body.Id), room, floor, real:Dot(direction), real.Y)
 	local expected = flight.View.Body
 	look.Next = now
 		+ direction * (expected.NextAlong - expected.Along)
 		+ Vector3.new(0, expected.NextUp - expected.Up, 0)
-	local offset = direction * ahead + Vector3.new(0, above, 0)
+	local offset = direction * math.min(ahead, wall) + Vector3.new(0, above, 0)
+	if flight.View.Path.Mode == "Ground" or flight.View.Path.Mode == "Add" then
+		offset += Vector3.new(0, overGround(body, now, offset), 0)
+	end
 	if arrived then
 		look.Flight = nil
 		local old = look.Shift

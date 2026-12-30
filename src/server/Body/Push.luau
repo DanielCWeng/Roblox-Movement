@@ -13,6 +13,7 @@ local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Puppets = require("./Puppets")
 local Tell = require("../Fight/Tell")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
+local WallHits = require("./WallHits")
 
 type Fighter = FightTypes.Fighter
 
@@ -31,6 +32,7 @@ function Push.launch(victim: Fighter, direction: Vector3, launch: Types.Launch, 
 	local path = Paths.throw(launch, workspace.Gravity)
 	MoveBudget.allow(victim, path.Reach + Config.Feel.Ragdoll.LandingSteerStuds)
 	Puppets.play(victim, path, direction)
+	WallHits.expect(victim, path, direction)
 	order(victim, { Kind = "Launch", Direction = direction, Launch = launch, DownFrames = downFrames })
 end
 
@@ -58,6 +60,7 @@ end
 -- Drops everything that is moving this fighter.
 function Push.stop(fighter: Fighter)
 	Puppets.stop(fighter)
+	WallHits.forget(fighter)
 	order(fighter, { Kind = "Stop" })
 end
 

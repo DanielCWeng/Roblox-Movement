@@ -55,6 +55,10 @@ a jolt. The server moves dummies with the same module.
 | Bodies | Fighters don't collide; closer than 2.2 studs they drift apart. Steps and slides stop 3.8 studs in front of somebody | A solid body in a brawl is a wall you can't see |
 | Vault | A sprint into something up to 4.5 studs goes over it in 16f, up to 8.5 you pull yourself up in 28f | Off in duels and domains, and in the settings |
 
+**Stairs and slopes.** Steps up to 1.4 studs are walked, not hopped. Going down, the feet stay on the floor over edges up to 1.3 studs deep and on
+slopes up to 45 degrees; dashes on the ground follow it up and down as well and go as far as on the flat (`shared/Footing`). So a staircase never counts as
+"in the air" and the top of a ramp is no ski jump. Over a real edge you fly on.
+
 **Rolls, hops and climbs** are seen by everybody without a message: each client reads them off the bodies (`Control/Stunts`): a fall that ended,
 a rise faster than a jump with a wall in front. Their animations are in `Control/StuntPoses`; dust and a thud come with a high landing.
 
@@ -125,6 +129,8 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 - **Knockdown.** The body becomes a ragdoll and flies on a plain throw curve that lands exactly where the data says. You can steer the landing by
   up to 5 studs with the stick. On the floor at least 6f before you may act. Then 16f getting up, safe but helpless, and 30f of
   protection that ends the moment you attack.
+- **Walls** stop a throw, on every screen; the rest of it is a fall along the wall. `Body/WallHits` tells the server who hits what, where and when;
+  what that does (cracks, damage, breaking through) is the map's: MAP.md, section 5.
 - **Clock escape** (dash while down, from 10f after the hit): up at once, 14f protected, a dash's length in your direction.
 - Hits on a falling body don't lengthen the fall.
 - **Knocked out:** your body leaves the screen as a chess piece. It stays where it fell, and no button does anything until the next body
@@ -293,6 +299,7 @@ Automatic (viewer, two clients at 0, 80 and 200 ms, lock on and off):
   held and placed by the server; the camera at the shoulder, at a wall and in first person; gamepad, touch, menus.
 - Dashes, the string and its throw between machines with 30 and 144 frames per second; a K.O. in the middle of something and the next
   body; every setting that changes the controls.
+- Sprints and front dashes up and down stairs and ramps, and over an edge.
 - 60 s of random fighting: no corrections above 2 studs at 80 ms; no movement flags at 200 ms with 5 % loss.
 
 By a person in Studio: whether the sprint feels fast without feeling loose, the weight of hitstop, the strength of shake, whether the

@@ -11,7 +11,7 @@ local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Rules = Config.Feel.Vault
 local REACH_SECONDS = 0.1 -- how early it starts: this long before the body would touch
 local BODY = 1.2 -- half a body, seen from the side
-local KNEE = 1.4 -- lower things are walked over
+local KNEE = Config.Feel.Walk.StepUp
 local HEAD_ON = math.cos(math.rad(40))
 
 local Vault = {}
@@ -53,6 +53,11 @@ function Vault.find(body: ClientTypes.Body, wish: Vector3, speed: number): Paths
 	local above = Rules.MaxClimbHeight + 1
 	local top = cast(feet + direction * (toWall + 0.4) + Vector3.new(0, above, 0), Vector3.new(0, -above, 0))
 	if not top or top.Normal.Y < 0.7 then
+		return nil
+	end
+	-- On a staircase the feet are higher by the time they get there: what counts is the last step.
+	local before = cast(feet + direction * (toWall - 0.2) + Vector3.new(0, KNEE, 0), Vector3.new(0, -KNEE, 0))
+	if before and top.Position.Y - before.Position.Y < KNEE then
 		return nil
 	end
 	local height = top.Position.Y - feet.Y

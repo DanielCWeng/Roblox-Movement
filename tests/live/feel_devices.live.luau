@@ -132,9 +132,13 @@ return function(T: any)
 			for _, ping in { 0, 0.2 } do
 				local duel, dummy = withDummy(ping)
 				duel.a:script("0.1 M1:2.2")
-				duel:run(4)
+				local from
+				for _ = 1, 4 * 60 do
+					duel:run(1 / 60)
+					from = from or (dummy.Model:GetAttribute("Downed") and dummy.Root.Position)
+				end
 				T.eq(dummy.State.hp, 86)
-				T.near(dummy.Root.Position.Z, -8 - Feel.M1.Finishers.Launcher.Launch.Distance, 2)
+				T.near(from.Z - dummy.Root.Position.Z, Feel.M1.Finishers.Launcher.Launch.Distance, 0.7)
 				T.falsy(dummy.Model:GetAttribute("Downed"))
 				T.eq(duel:problems(), "")
 			end

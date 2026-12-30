@@ -216,12 +216,11 @@ end
 local function takeOff(body: Body)
 	jumpAsked = -math.huge
 	jumping = true
-	local humanoid, root = body.Humanoid, body.Root
+	local humanoid = body.Humanoid
 	-- The state is switched off otherwise, so that Roblox's own jump (and its touch button) stays out of the way.
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
 	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-	local speed = root.AssemblyLinearVelocity
-	root.AssemblyLinearVelocity = Vector3.new(speed.X, Feel.Jump.Power, speed.Z)
+	Motion.jump(Feel.Jump.Power)
 	task.delay(0.1, function()
 		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
 	end)
@@ -248,7 +247,8 @@ local function touchGround(body: Body)
 	local root, humanoid = body.Root, body.Humanoid
 	local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2
 	local rising = root.AssemblyLinearVelocity.Y > 1
-	local onGround = humanoid.FloorMaterial ~= Enum.Material.Air and not (jumping and rising)
+	local onFloor = humanoid.FloorMaterial ~= Enum.Material.Air or Motion.isGrounded()
+	local onGround = onFloor and not (jumping and rising)
 	if onGround then
 		lastGround = os.clock()
 		if airborne then

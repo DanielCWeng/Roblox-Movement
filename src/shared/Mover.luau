@@ -9,6 +9,7 @@
 ]]
 
 local Config = require("./Config")
+local Footing = require("./Footing")
 local Paths = require("./Core/Paths")
 local Turning = require("./Core/Turning")
 
@@ -27,9 +28,11 @@ export type Mover = {
 	Path: Paths.Path?,
 	Direction: Vector3,
 	Frame: number,
+	Grounded: boolean, -- the feet follow the floor, over steps and down slopes as well
 	step: (Mover, dt: number, rate: number, walking: Vector3) -> (),
 	play: (Mover, path: Paths.Path, direction: Vector3, options: Options?) -> (),
 	stop: (Mover, reason: string?) -> (),
+	jump: (Mover, power: number) -> (),
 	speed: (Mover) -> Vector3,
 	destroy: (Mover) -> (),
 }
@@ -37,14 +40,11 @@ export type Mover = {
 local CARRY_FORCE = 6000 -- per mass: strong enough for any dash
 local WALK_FORCE = 1500 -- strong enough for the sharpest turn, weak enough not to stick to walls
 local FLOOR_REACH = 0.6
+local RIDE_SPEED = 150 -- studs per second: a floor that moves faster than this has been put somewhere else
 local LANDS = 0.15 -- studs over the floor that count as landed: more would shorten a throw at a high frame rate
 
 local Mover = {}
 Mover.__index = Mover
-
-local rays = RaycastParams.new()
-rays.FilterType = Enum.RaycastFilterType.Exclude
-rays.RespectCanCollide = true
 
 function Mover.new(root: BasePart, humanoid: Humanoid): Mover
 	local attachment = Instance.new("Attachment")
@@ -68,6 +68,11 @@ function Mover.new(root: BasePart, humanoid: Humanoid): Mover
 			Path = nil,
 			Direction = Vector3.new(0, 0, -1),
 			Frame = 0,
+			Grounded = false,
+			pulled = false, -- down onto a lower floor in the last step
+			floor = nil :: BasePart?, -- what they stand on, and where that was in the last step
+			floorAt = CFrame.identity,
+			ride = Vector3.zero, -- the speed of a floor that moves; a jump off it keeps it until the next floor
 			bearing = 0, -- from the look to the path when it began, in radians: a strafe stays a strafe
 			options = {} :: Options,
 			held = nil :: Vector3?, -- the speed to give back after a hitstop
@@ -77,13 +82,27 @@ function Mover.new(root: BasePart, humanoid: Humanoid): Mover
 	) :: Mover
 end
 
--- Studs from the feet to the floor, or nil if there is none that near.
-local function floorBelow(self: any, reach: number): number?
-	rays.FilterDescendantsInstances = { workspace:FindFirstChild("Fighters") :: Instance }
-	local root = self.root
-	local feet = self.humanoid.HipHeight + root.Size.Y / 2
-	local hit = workspace:Raycast(root.Position, Vector3.new(0, -(feet + reach), 0), rays)
-	return if hit then root.Position.Y - hit.Position.Y - feet else nil
+-- What it took to follow the floor is no speed to keep: without this the top of a ramp would be a ski jump.
+local function level(self: any)
+	local speed = self.root.AssemblyLinearVelocity
+	self.root.AssemblyLinearVelocity = Vector3.new(speed.X, 0, speed.Z)
+end
+
+-- Walking down steps and slopes: the feet stay on the floor instead of falling after it.
+local function stepDown(self: any, speed: number, dt: number)
+	local below, down = Footing.sink(self.root, self.humanoid, speed, dt)
+	if not self.Grounded then
+		self.Grounded = below ~= nil and below < LANDS and self.root.AssemblyLinearVelocity.Y < 1
+	elseif not below then
+		self.Grounded = false
+	elseif below > 0.1 then
+		local now = self.root.AssemblyLinearVelocity
+		self.root.AssemblyLinearVelocity = Vector3.new(now.X, -down, now.Z)
+		self.pulled = true
+	elseif self.pulled then
+		level(self)
+		self.pulled = false
+	end
 end
 
 local function finish(self: any, reason: string)
@@ -117,9 +136,33 @@ function Mover.stop(self: any, reason: string?)
 	end
 end
 
+function Mover.jump(self: any, power: number)
+	local root = self.root
+	local speed = root.AssemblyLinearVelocity
+	root.AssemblyLinearVelocity = Vector3.new(speed.X, power, speed.Z)
+	self.Grounded, self.pulled = false, false
+end
+
 -- The body's speed; right after a path, the speed that is left of it.
 function Mover.speed(self: any): Vector3
-	return self.left or self.root.AssemblyLinearVelocity
+	return self.left or self.root.AssemblyLinearVelocity - self.ride
+end
+
+-- Roblox carries nobody on parts that are moved by a script. We do: whatever is under the feet takes them along.
+local function board(self: any, dt: number)
+	local floor = Footing.floor(self.root, self.humanoid)
+	if not floor then
+		self.floor = nil
+		return
+	end
+	local at = floor.CFrame
+	if floor == self.floor then
+		local here = self.root.Position
+		local came = (at * self.floorAt:PointToObjectSpace(here) - here) / dt
+		came = Vector3.new(came.X, 0, came.Z)
+		self.ride = if came.Magnitude < RIDE_SPEED then came else Vector3.zero
+	end
+	self.floor, self.floorAt = floor, at
 end
 
 local function drive(self: any, velocity: Vector3, flatOnly: boolean)
@@ -161,7 +204,7 @@ local function follow(self: any, path: Paths.Path, dt: number, rate: number, wal
 		local _, _, down = path.At(to)
 		local _, _, before = path.At(from)
 		if down < before then
-			below = floorBelow(self, before - down + LANDS)
+			below = Footing.below(self.root, self.humanoid, before - down + LANDS)
 		end
 	end
 	-- A blow into the floor starts on it: that one slides a little before it counts as landed.
@@ -193,12 +236,26 @@ local function follow(self: any, path: Paths.Path, dt: number, rate: number, wal
 	if self.options.Drift then
 		velocity += self.options.Drift() * rate
 	end
+	if not falls then
+		velocity += self.ride
+	end
 	if path.Mode == "Add" then
 		velocity += walking
+		stepDown(self, velocity.Magnitude, dt)
 		drive(self, velocity, true)
 	elseif path.Mode == "Ground" then
-		drive(self, velocity, not self.floating)
+		local climb = if self.floating then 0 else Footing.follow(self.root, self.humanoid, velocity, dt)
+		if climb then
+			drive(self, velocity + Vector3.new(0, climb, 0), false)
+		else
+			if self.Grounded then
+				level(self) -- over the edge
+			end
+			drive(self, velocity, true)
+		end
+		self.Grounded = not self.floating and climb ~= nil
 	else
+		self.Grounded = false
 		drive(self, velocity + Vector3.new(0, up / dt, 0), false)
 	end
 	self.Frame = to
@@ -226,12 +283,13 @@ function Mover.step(self: any, dt: number, rate: number, walking: Vector3)
 		self.held = nil
 		root.AssemblyLinearVelocity = held
 	end
+	board(self, dt)
 
 	local path = self.Path
 	if path then
 		if path.Mode == "Ground" and self.Frame == 0 then
 			-- In the air a dash holds its height, on the ground it follows the ground.
-			self.floating = (floorBelow(self, 1.5) == nil)
+			self.floating = (Footing.below(self.root, self.humanoid, 1.5) == nil)
 		end
 		self.fall = nil
 		follow(self, path, dt, rate, walking)
@@ -242,21 +300,26 @@ function Mover.step(self: any, dt: number, rate: number, walking: Vector3)
 	if left then
 		-- The path ended in the last step: hand the body back at the speed it should have now.
 		self.left = nil
-		root.AssemblyLinearVelocity = Vector3.new(left.X, root.AssemblyLinearVelocity.Y, left.Z)
+		root.AssemblyLinearVelocity = Vector3.new(
+			left.X,
+			if self.Grounded then 0 else root.AssemblyLinearVelocity.Y,
+			left.Z
+		) + self.ride
 	end
-	if rate < 1 and not floorBelow(self, FLOOR_REACH) then
+	if rate < 1 and not Footing.below(self.root, self.humanoid, FLOOR_REACH) then
 		-- Falling in slow motion: our own gravity, at the fighter's own pace.
 		local fall = (self.fall or root.AssemblyLinearVelocity.Y) - workspace.Gravity * dt * rate
 		self.fall = fall
-		drive(self, walking * rate + Vector3.new(0, fall * rate, 0), false)
+		drive(self, walking * rate + self.ride + Vector3.new(0, fall * rate, 0), false)
 		return
 	end
 	self.fall = nil
+	stepDown(self, walking.Magnitude * rate, dt)
 	-- The feet. A Humanoid takes its own time to reach a speed; this is the speed Core/Gait has worked out.
 	local force = self.force
 	force.MaxForce = self.mass * WALK_FORCE
 	force.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
-	force.PlaneVelocity = Vector2.new(walking.X, walking.Z) * rate
+	force.PlaneVelocity = Vector2.new(walking.X, walking.Z) * rate + Vector2.new(self.ride.X, self.ride.Z)
 	force.Enabled = true
 end
 

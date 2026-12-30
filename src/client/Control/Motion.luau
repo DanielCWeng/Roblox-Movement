@@ -84,6 +84,17 @@ function Motion.isCarried(): boolean
 	return mover ~= nil and mover.Path ~= nil and mover.Path.Mode ~= "Add"
 end
 
+-- Do the feet follow the floor? Over the steps of a staircase as well, where Roblox says "in the air" now and then.
+function Motion.isGrounded(): boolean
+	return mover ~= nil and mover.Grounded
+end
+
+function Motion.jump(power: number)
+	if mover then
+		mover:jump(power)
+	end
+end
+
 function Motion.speed(): Vector3
 	return if mover then mover:speed() else Vector3.zero
 end

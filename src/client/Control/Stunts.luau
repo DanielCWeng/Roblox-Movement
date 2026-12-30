@@ -25,7 +25,9 @@ local FALLING = 30 -- studs per second downwards: more than a step off a kerb
 local LANDED = 6 -- slower than this again: there is ground
 local RISING = 50 -- no jump is that fast (Feel.Jump.Power)
 local WALL_AHEAD = 4
-local KNEE = 1.4
+local KNEE = Feel.Walk.StepUp
+local SLOPE = 0.6 -- the upward part of a normal: what lies flatter is run up
+local ON_FLOOR = 0.8 -- studs from the feet to the floor
 local MOVING = 6
 local ROLL_FRAMES = 24
 local LAYER = "Action"
@@ -47,13 +49,19 @@ local function ledge(body: Body): number?
 	rays.FilterDescendantsInstances = { body.Model.Parent :: Instance }
 	local feet, ahead = feetOf(body), body.Root.CFrame.LookVector
 	local wall = workspace:Raycast(feet + Vector3.new(0, KNEE, 0), ahead * WALL_AHEAD, rays)
-	if not wall then
+	if not wall or wall.Normal.Y > SLOPE then
 		return nil
 	end
 	local reach = Feel.Vault.MaxClimbHeight + 1
 	local over = feet + ahead * (wall.Distance + 0.4) + Vector3.new(0, reach, 0)
 	local top = workspace:Raycast(over, Vector3.new(0, -reach, 0), rays)
 	return if top then top.Position.Y - feet.Y else nil
+end
+
+local function onFloor(body: Body): boolean
+	rays.FilterDescendantsInstances = { body.Model.Parent :: Instance }
+	local down = body.Humanoid.HipHeight + body.Root.Size.Y / 2 + ON_FLOOR
+	return workspace:Raycast(body.Root.Position, Vector3.new(0, -down, 0), rays) ~= nil
 end
 
 local function busy(body: Body): boolean
@@ -97,9 +105,11 @@ local function look(body: Body)
 	if speed > RISING and Bodies.time(body) > watch.Busy then
 		climbs(body, watch)
 	end
-	if speed < -FALLING then
-		watch.Falling = true
-	elseif math.abs(speed) < LANDED then
+	-- Fast downwards with the floor under the feet is a slope or a staircase, not a fall.
+	local grounded = math.abs(speed) < LANDED or onFloor(body)
+	if not grounded then
+		watch.Falling = watch.Falling or speed < -FALLING
+	else
 		if watch.Falling and Bodies.time(body) > watch.Busy then
 			landed(body, watch.Top - height)
 		end

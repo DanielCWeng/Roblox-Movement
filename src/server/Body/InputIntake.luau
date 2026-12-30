@@ -23,6 +23,7 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Ragdoll = require("./Ragdoll")
 local Statuses = require("../Fight/Statuses")
 local Tell = require("../Fight/Tell")
+local WallHits = require("./WallHits")
 
 type Fighter = FightTypes.Fighter
 type Press = { Button: string, Seq: number?, Until: number, Aim: FightTypes.Aim }
@@ -238,6 +239,7 @@ function InputIntake.step(_dt: number)
 	end
 	Dashes.step()
 	Ragdoll.step()
+	WallHits.step()
 end
 
 local function targetOf(fighter: Fighter, id: number?): Fighter?

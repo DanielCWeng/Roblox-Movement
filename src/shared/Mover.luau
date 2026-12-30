@@ -155,19 +155,23 @@ local function follow(self: any, path: Paths.Path, dt: number, rate: number, wal
 	local from = self.Frame
 	local to = from + dt * rate * Config.Feel.FPS
 	local falls = path.Mode == "Fall"
-	local landed: number? = nil
-	if falls and to >= math.min(path.Frames, 3) then
+	local below: number? = nil
+	if falls then
 		local _, _, down = path.At(to)
 		local _, _, before = path.At(from)
 		if down < before then
-			landed = floorBelow(self, before - down + FLOOR_REACH)
+			below = floorBelow(self, before - down + FLOOR_REACH)
 		end
 	end
-	local over = if falls then landed ~= nil else to >= path.Frames
+	-- A blow into the floor starts on it: that one slides a little before it counts as landed.
+	local over = if falls then below ~= nil and to >= math.min(path.Frames, 3) else to >= path.Frames
 	local till = if falls and over and path.Kind == "Throw" then math.max(from, math.min(to, path.Frames)) else to
 	local a1, s1, u1 = path.At(from)
 	local a2, s2, u2 = path.At(if falls then till else math.min(to, path.Frames))
 	local along, side, up = a2 - a1, s2 - s1, u2 - u1
+	if below then
+		up = math.max(up, -below) -- onto the floor and no further
+	end
 	local reason = if falls then "Landed" else "Done"
 	if not falls and to > path.Frames then
 		-- The rest of this step belongs to the walk after it.

@@ -1,5 +1,5 @@
 --!strict
--- Ground: is there floor under it, and how far down? Owner: CORE_FEEL. Bodies themselves never count as floor.
+-- Ground: is there floor under it, how far down, and does it rise or fall? Owner: CORE_FEEL. Bodies themselves never count as floor.
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("../Fight/FightTypes")
@@ -29,6 +29,14 @@ end
 
 function Ground.isAirborne(fighter: FightTypes.Fighter): boolean
 	return Ground.height(fighter) > Config.Feel.M1.GroundProbeStuds
+end
+
+-- Studs per second upwards. A player's body arrives a moment after their button, so by now it falls faster than we see.
+function Ground.rise(fighter: FightTypes.Fighter): number
+	local seen = fighter.Root.AssemblyLinearVelocity.Y
+	return if fighter.Player and Ground.isAirborne(fighter)
+		then seen - workspace.Gravity * Config.Feel.Network.BodyDelaySeconds
+		else seen
 end
 
 return Ground

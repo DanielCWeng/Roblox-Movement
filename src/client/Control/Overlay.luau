@@ -64,11 +64,6 @@ function Overlay.position(body: Body): Vector3
 	return if look then body.Root.Position + look.Shown else body.Root.Position
 end
 
-function Overlay.offset(body: Body): Vector3
-	local look = looks[body]
-	return if look then look.Shown else Vector3.zero
-end
-
 -- Height of the floor below a place, or nil.
 local function floorUnder(at: Vector3): number?
 	rays.FilterDescendantsInstances = { workspace:FindFirstChild("Fighters") :: Instance }

@@ -29,10 +29,6 @@ function LagComp.push(h: History, t: number, v: any)
 	end
 end
 
-function LagComp.clear(h: History)
-	table.clear(h.samples)
-end
-
 -- Value at time `t`, interpolated. Clamps to the oldest/newest sample.
 function LagComp.sample(h: History, t: number, lerp: (any, any, number) -> any): any?
 	local s = h.samples

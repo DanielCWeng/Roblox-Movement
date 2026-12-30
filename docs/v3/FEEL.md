@@ -80,7 +80,7 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 | Chase (front dash not ready, somebody runs within 60 studs and 15° of your view) | 20 | 18f | 106 | 27 | never | 1.2 s |
 
 - **Direction** comes from the stick or keys, seen from the camera: within 50° of forward is front, within 50° of back is back, the rest is
-  side. Nothing held: front.
+  side. Nothing held: front. What counts is the stick at the press, also when the press has to wait in the buffer: a flick of D and Q is a side dash.
 - **It bends.** When the camera turns, the path turns with it, at up to 180° per second (front 120°, chase 200°) during the first three quarters.
   A strafe stays a strafe: with the camera on an enemy you circle them.
 - **It passes people.** Side and back dashes go through a crowd; front and chase dash stop in front of the first one in their way.
@@ -254,6 +254,8 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
   the dash, and the usual rules say what it is: `Body/LateDefence`. Up to 0.25 s of ping, 3f of slack, only for plain hits on somebody who was
   free to act; a throw or a knockdown stays. The defender's client doesn't let the hit interrupt the block or dash until it has the answer.
   Dash i-frames count from arrival as well, so a dash is never worse at a high ping.
+- **Teleports** (Blinks, scenes) start the server's record of a body afresh: nobody is hit where they stood before, or on a way nobody walked.
+- **Rising or falling** decides hit 4 in the air. A body reaches the server 1 to 3 frames after its button, so the server counts it as 0.03 s further on.
 - **Refused:** the pose fades out in 6f, motion stops, speed comes back. Position is not pulled back unless it is more than 8 studs wrong;
   smaller errors are eased away over 0.12 s.
 - **Knockback** is sent once, with its starting place. The victim's client flies it from the moment it hears of it, whole: skipping what the message took
@@ -281,6 +283,8 @@ Automatic (viewer, two clients at 0, 80 and 200 ms, lock on and off):
 - A string at 200 ms with 40 ms of jitter: hits 2 to 4 can't be blocked or dodged. A parry pressed 4f before contact on the victim's screen works at 200 ms.
 - Knockback: landing place within 1 stud on all three machines; for spectators no step more than a third of a stud off the pace
   between two drawn frames (that one frame is when the late body starts to move under the picture).
+- Front dash hit, blocked and missed; chase; dash cancels; downslam through a block and onto the floor; guard break; Simul burst; buffer;
+  held and placed by the server; the camera at the shoulder, at a wall and in first person; gamepad, touch, menus.
 - 60 s of random fighting: no corrections above 2 studs at 80 ms; no movement flags at 200 ms with 5 % loss.
 
 By a person in Studio: whether the sprint feels fast without feeling loose, the weight of hitstop, the strength of shake, whether the

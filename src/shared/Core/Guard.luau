@@ -44,15 +44,6 @@ function Guard.new(): State
 	}
 end
 
-function Guard.reset(g: State)
-	g.blocking = false
-	g.blockStart = -math.huge
-	g.parryEligible = false
-	g.lastRelease = -math.huge
-	g.meter = 0
-	g.meterUpdatedAt = 0
-end
-
 -- Bring the meter's passive drain up to date.
 function Guard.update(g: State, now: number, cfg: BlockConfig)
 	if not g.blocking and g.meter > 0 then

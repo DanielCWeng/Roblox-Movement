@@ -217,6 +217,7 @@ Feel.Buffer = { Frames = 12 } -- one buffer for everything: move ends, stun ends
 
 Feel.Network = {
 	SmoothingSeconds = 0.1, -- how far behind other players are drawn
+	BodyDelaySeconds = 0.03, -- by how much a body's movement reaches the server later than its player's buttons
 	MaxRewindSeconds = 0.35, -- attacks are judged where the attacker saw the target
 	HistorySeconds = 0.6,
 	AlsoCheckCurrentPosition = true,

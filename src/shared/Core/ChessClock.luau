@@ -74,11 +74,6 @@ function ChessClock.spend(c: Clock, cfg: Config, now: number, seconds: number): 
 	return true
 end
 
--- Time scramble: below LowTimeSeconds.
-function ChessClock.isLow(c: Clock, cfg: Config, now: number): boolean
-	return ChessClock.settle(c, cfg, now) < cfg.LowTimeSeconds - 1e-9
-end
-
 -- Can this fighter ragdoll-escape right now? Returns ok, or false + why
 -- ("NotDown" | "Unescapable" | "TooEarly" | "NoTime").
 function ChessClock.canEscape(c: Clock, cfg: Config, now: number, knock: Knockdown, fps: number): (boolean, string?)

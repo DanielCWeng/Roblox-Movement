@@ -13,6 +13,7 @@ local LagComp = require("@game/ReplicatedStorage/Shared/Core/LagComp")
 type Fighter = FightTypes.Fighter
 
 local Network = Config.Feel.Network
+local PLACED = 12 -- studs in one step: nobody runs that fast, so somebody has put the body there
 
 local History = {}
 
@@ -25,12 +26,14 @@ end
 function History.record()
 	local now = os.clock()
 	for _, fighter in Fighters.all() do
-		local history = histories[fighter]
-		if not history then
+		local history, at = histories[fighter], fighter.Root.CFrame
+		local last = history and history.samples[#history.samples]
+		if not last or (at.Position - last.v.Position).Magnitude > PLACED then
+			-- What was before a teleport must not be hit any more, nor the way in between.
 			history = LagComp.newHistory(Network.HistorySeconds)
 			histories[fighter] = history
 		end
-		LagComp.push(history, now, fighter.Root.CFrame)
+		LagComp.push(history, now, at)
 	end
 end
 
@@ -52,11 +55,6 @@ function History.seenBy(attacker: Fighter, victim: Fighter): CFrame
 		return victim.Root.CFrame
 	end
 	return LagComp.sample(history, os.clock() - rewind, lerp) or victim.Root.CFrame
-end
-
--- We moved this body somewhere else: what was before must not be hit any more.
-function History.forget(fighter: Fighter)
-	histories[fighter] = nil
 end
 
 return History

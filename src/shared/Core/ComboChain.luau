@@ -33,14 +33,6 @@ function ComboChain.new(): Chain
 	}
 end
 
-function ComboChain.reset(c: Chain)
-	c.lastIndex = 0
-	c.chainDeadline = -math.huge
-	c.stringLockedUntil = -math.huge
-	c.hitsLanded = 0
-	c.target = nil
-end
-
 -- Is the string on its post-hit-4 cooldown?
 function ComboChain.isLocked(c: Chain, now: number): boolean
 	return now < c.stringLockedUntil

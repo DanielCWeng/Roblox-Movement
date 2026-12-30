@@ -50,9 +50,4 @@ function MovePhase.facing(move: Types.Move, frame: number): Types.FacingRule?
 	return (move.Facing and (move.Facing :: any)[phase]) or FACING[phase]
 end
 
--- Rooted, leaping or diving: the whole body belongs to the move, not only the upper half.
-function MovePhase.isRooted(move: Types.Move, frame: number): boolean
-	return MovePhase.share(move, frame) == 0
-end
-
 return MovePhase

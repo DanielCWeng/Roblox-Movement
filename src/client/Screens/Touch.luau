@@ -4,6 +4,8 @@
 	Where they are: Shared/TouchPlan. Moving them: the page MoveButtons.
 ]]
 
+local Bodies = require("../Bodies")
+local Carried = require("../World/Carried")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../ClientTypes")
 local Events = require("../Events")
@@ -18,6 +20,7 @@ local TouchButton = require("./Shared/TouchButton")
 local TouchPlan = require("./Shared/TouchPlan")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Vitals = require("../Vitals")
+local Words = require("./Words")
 
 local SKILLS: { [string]: number } = { Skill1 = 1, Skill2 = 2, Skill3 = 3, Skill4 = 4 }
 
@@ -89,6 +92,8 @@ function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 		tiles.Special:show(character, vitals.Special, false)
 		buttons.Awaken.Button.Visible = vitals.Awaken.Ready or vitals.Awaken.DomainReady
 		buttons.Lock:light(ShiftLock.isOn())
+		local own = Bodies.mine()
+		buttons.M1:say(if own and Carried.isBy(own) then Words.ThrowIt else nil)
 	end
 end
 

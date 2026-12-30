@@ -91,6 +91,11 @@ local function next(machine: any, from: any, way: any): any
 	return best
 end
 
+-- Where the D-pad would go from there; nil: nowhere. name: "DPadUp" ...
+function Navigation.next(machine: any, from: any, name: string): any
+	return next(machine, from, WAYS[name])
+end
+
 -- Returns whether the interface took the button.
 function Navigation.input(machine: any, name: string, down: boolean, input: any): boolean
 	local object = selected(machine)

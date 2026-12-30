@@ -44,8 +44,23 @@ local function pick(root: Instance, name: string?): GuiButton?
 	return best
 end
 
+-- The newest claim that can be seen: a card that is only hidden keeps its claim for when it comes back.
+local function topmost(): Claim?
+	for i = #claims, 1, -1 do
+		local layer = claims[i].Root:FindFirstAncestorWhichIsA("ScreenGui")
+		if layer and layer.Enabled then
+			return claims[i]
+		end
+	end
+	return nil
+end
+
 local function select()
-	local top = claims[#claims]
+	local top = topmost()
+	local now = GuiService.SelectedObject
+	if top and now and now:IsDescendantOf(top.Root) and Input.device() == "Gamepad" then
+		return -- somebody is walking through it
+	end
 	local wanted = if top and Input.device() == "Gamepad" then pick(top.Root, top.Last) else nil
 	GuiService.SelectedObject = wanted
 end
@@ -56,7 +71,7 @@ function Focus.claim(root: GuiObject, first: string?)
 	for _, side in { "Up", "Down", "Left", "Right" } do
 		(root :: any)[`SelectionBehavior{side}`] = Enum.SelectionBehavior.Stop
 	end
-	local top = claims[#claims]
+	local top = topmost()
 	if top and GuiService.SelectedObject then
 		top.Last = GuiService.SelectedObject.Name
 	end

@@ -40,6 +40,10 @@ function Fake.profile()
 	return {
 		Pawns = 1240,
 		Xp = 5210,
+		Level = 12,
+		LevelXp = 260,
+		LevelCost = 700,
+		RankName = "Bishop",
 		Knockouts = 212,
 		Falls = 180,
 		Assists = 40,

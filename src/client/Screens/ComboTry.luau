@@ -4,9 +4,11 @@
 	green, and where it broke is red. It stays until one stops it or walks out of the bay.
 ]]
 
+local Answer = require("./Shared/Answer")
 local Bodies = require("../Bodies")
 local ClientTypes = require("../ClientTypes")
 local Events = require("../Events")
+local KeyCap = require("./Kit/KeyCap")
 local Look = require("./Kit/Look")
 local Now = require("./Shared/Now")
 local Practice = require("./Shared/Practice")
@@ -23,7 +25,7 @@ local Write = require("./Kit/Write")
 
 local WIDTH = 620
 local HEAD = 34
-local HIGH = HEAD + RouteSteps.Size + RouteSteps.Below + 12
+local HIGH = HEAD + RouteSteps.Size + 24
 local STOP = 62
 
 local ComboTry = { Order = Look.Layers.Strips, Top = HIGH + 6 }
@@ -80,7 +82,7 @@ local function say(trying: Practice.Trying): (string, string)
 	return `{route.Done}/{#route.Steps}`, "Quiet"
 end
 
-function ComboTry.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
+function ComboTry.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
 	local props, width = TopPlace.of(shape, WIDTH)
 	props.Name = "ComboTry"
 	props.Size = UDim2.fromOffset(width, HIGH)
@@ -101,7 +103,8 @@ function ComboTry.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 		Position = UDim2.fromOffset(12 + room * 0.5, 3),
 		Size = UDim2.fromOffset(room * 0.5, HEAD - 6),
 	})
-	Tile.new({
+	local _, stopKey = Answer.keys()
+	local stop = Tile.new({
 		Parent = face,
 		Text = Words.Stop,
 		Name = "StopCombo",
@@ -111,6 +114,9 @@ function ComboTry.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 		Size = UDim2.fromOffset(STOP, Look.TileHeight),
 		OnPress = Practice.stop,
 	})
+	stop.Button.Selectable = false
+	KeyCap.new(stopKey, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(4, 2), Parent = stop.Face })
+	maid:Add(Answer.listen("ComboTry", root, nil, Practice.stop))
 	local steps: Frame? = nil
 	local drawn: string? = nil
 	return function()

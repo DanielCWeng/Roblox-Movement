@@ -18,14 +18,16 @@ local Combat = require("./Shared/Combat")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Emblem = require("./Shared/Emblem")
 local Events = require("../Events")
+local Hands = require("../World/Hands")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
 local MoveFacts = require("./Shared/MoveFacts")
 local MoveRows = require("./Shared/MoveRows")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Now = require("./Shared/Now")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
-local Progress = require("./Shared/Progress")
 local Scroll = require("./Kit/Scroll")
 local Shape = require("./Kit/Shape")
 local Sign = require("./Kit/Sign")
@@ -36,19 +38,20 @@ local Write = require("./Kit/Write")
 
 local PAGE = "Characters"
 local PAWNS = 5
+local LESSON = -1 -- instead of the seconds a fight still lasts
 local HEAD = 122
 local HEAD_COMPACT = 92
 local HEAD_NARROW = 68
 local NAMED = 76 -- from this width on there is room for a name under the emblem
 local NAME_HIGH = 20
 local STATS_HIGH = 64
-local KIT_COMPACT = 200 -- on a phone held sideways it stands beside the name, or two moves would be all one sees
+local KIT_COMPACT = 180 -- on a phone held sideways it stands beside the name, or two moves would be all one sees
 
 local booth: Booth.Booth? = nil
 local leaving = false
 
 local function openChoosing()
-	if ClientState.State.Phase == "Playing" and Combat.left() == 0 then
+	if ClientState.State.Phase == "Playing" and Combat.left() == 0 and not ClientState.State.Tutorial then
 		ClientState.ask("OpenChoosing")
 	end
 end
@@ -129,7 +132,7 @@ local function header(face: Frame, character: any, width: number, shape: Shape.S
 	})
 	for i = 1, PAWNS do
 		Sign(Signs.button("Pawn"), {
-			Position = UDim2.fromOffset(110 + (i - 1) * 22, if compact then 39 else 59),
+			Position = UDim2.fromOffset(if narrow then 62 + i * 13 else 88 + i * 22, if compact then 39 else 59),
 			Size = 24,
 			Parent = face,
 		}, { Paper = if i <= character.Difficulty then "Ebony" else "Rule" })
@@ -196,7 +199,7 @@ end
 -- Below the moves: what you have done with this one, and their other colours if you own them.
 local function record(scroll: Instance, page: Pages.Page, character: any)
 	local own = Mine.with(character.Id)
-	Write.text(scroll, Words.record(Progress.number(own.Knockouts), Progress.number(own.Falls)), {
+	Write.text(scroll, Words.record(Numbers.spaced(own.Knockouts), Numbers.spaced(own.Falls)), {
 		Name = "Record",
 		TextSize = Look.Small,
 		TextColor3 = "Quiet",
@@ -327,14 +330,16 @@ local function draw(page: Pages.Page)
 			page:close()
 		end,
 	})
-	-- How long a fight still keeps you from changing; after a K.O. nothing does.
+	-- How long a fight still keeps you from changing; after a K.O. nothing does. The lesson is held as one character.
 	local shown = 0
 	page.Maid:Connect(game:GetService("RunService").Heartbeat, function()
 		local free = ClientState.State.Phase == "KnockedOut" or chosen == ClientState.State.Character
-		local left = if free then 0 else math.ceil(Combat.left())
+		local left = if free then 0 elseif ClientState.State.Tutorial then LESSON else math.ceil(Combat.left())
 		if left ~= shown then
 			shown = left
-			if left > 0 then
+			if left == LESSON then
+				fight:set({ Text = Words.LessonFirst, Reason = "" })
+			elseif left > 0 then
 				fight:set({ Text = Words.waitForFight(left), Reason = "" })
 			else
 				fight:set({ Text = Words.Fight })
@@ -362,6 +367,12 @@ return {
 	Kind = "Whole",
 	-- The server opens it as well: at a bust, before a duel. And closes it, when it is time to go.
 	start = function()
+		-- Everybody has a bust somewhere in town.
+		Hands.on("Bust", function(part)
+			if Now.State.Phase == "Playing" then
+				Pages.open(PAGE, part:GetAttribute("Character"))
+			end
+		end)
 		ClientState.Changed:Connect(function(field)
 			if field == "Phase" then
 				local wants = ClientState.State.Phase == "Choosing"

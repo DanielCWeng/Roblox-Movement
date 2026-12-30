@@ -16,19 +16,23 @@ local Answer = {}
 function Answer.keys(): (string, string)
 	local device = Input.device()
 	if device == "Gamepad" then
-		return "←", "→"
+		return "D-pad left", "D-pad right"
 	elseif device == "Touch" then
 		return "", ""
 	end
 	return "Y", "N"
 end
 
--- yes or no may be left out. Returns what takes the keys back.
-function Answer.listen(name: string, yes: (() -> ())?, no: (() -> ())?): () -> ()
+-- card: any part of it; while it can't be seen the keys do what they always do. yes or no may be left out. Returns what
+-- takes the keys back.
+function Answer.listen(name: string, card: GuiObject, yes: (() -> ())?, no: (() -> ())?): () -> ()
 	local function bind(which: string, answer: (() -> ())?, ...: Enum.KeyCode)
 		if answer then
 			ContextActionService:BindActionAtPriority(name .. which, function(_, state)
-				if state == Enum.UserInputState.Begin then
+				local layer = card:FindFirstAncestorWhichIsA("ScreenGui")
+				if not layer or not layer.Enabled then
+					return Enum.ContextActionResult.Pass
+				elseif state == Enum.UserInputState.Begin then
 					answer()
 				end
 				return Enum.ContextActionResult.Sink

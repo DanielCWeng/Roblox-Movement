@@ -144,30 +144,40 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Screen | Opens with | Contains |
 |---|---|---|
 | Loading | by itself | Logo, bar, advice |
-| Title | first visit | Logo, "Press anything" |
+| Title | first visit | Logo, "Press anything". Whoever presses plays at once; the server hears of it meanwhile |
+| Curtain | start and end of a duel | The picture closes square by square and opens again |
 | Hud | Playing | ART.md, section 7 |
 | Touch | device Touch | Buttons, and the editor for moving them |
 | Reticle | lock, gamepad | Reticle, sign over the lock-on target |
-| WorldTags | always | Name plates, health, badges, damage numbers, status signs, edge arrow to the crown |
+| WorldTags | always | Name plates, health, badges, damage numbers, edge arrow to the crown |
+| Nearby | somebody one could ask or join | The key E over them: tap joins the emote, hold asks for a duel. On touch two tiles. With a gamepad one asks in the list of players |
 | Subtitles | always | Lines, scene titles, letterbox bars |
 | Announce | events | Streaks, district names (first time only), Express warning, ends of domains |
 | Toasts | events | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
 | Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
-| Moves | menu, Bays | Every move of the character with numbers in plain words, combos, labels explained, statuses |
+| Moves | menu, Bays | Every move of all six with its numbers, straight from the character files; combos as rows of signs; labels explained; statuses |
+| ComboTry | "Try it" beside a combo, in a bay | The combo as a strip: what comes next has a brass frame, what landed is green, and it says at which step it broke |
 | Players | Tab, menu | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
 | DuelCard | request | Shake hands / Not now |
 | DuelHud | duel | Two health bars at the top, score as squares, big clock, countdown |
 | DuelResult | end | Section 6 |
 | Watch | Watching | Name, vitals small, next/previous, Back in |
-| Training | board in the bay | Section 7; strip with the frame bar |
+| Training | board in the bay, menu | Section 7. FrameBar: the last two moves as strips of wind-up, hits and recovery, and who is free first |
 | Lesson | tutorial | One line, key picture, progress in squares, skip |
-| Tasks, Titles, Shop, Boards | menu | Lists |
-| EmoteWheel | B | 8 fields; from the menu: fill the fields |
+| Tasks, Titles, Boards | menu | Lists |
+| Shop | menu | The shelf with your own figure. Everything can be tried on before buying; one brass button does whatever can be done with the thing now. Prices in Robux appear only for products that have an id |
+| EmoteWheel | B | Nine squares with you as the king in the middle. Hold B, point, let go; or tap and choose in peace |
+| Emotes | menu, wheel | Pick a square, then what goes on it; what isn't yours yet says what it takes |
+| MoveButtons | settings, touch | The touch buttons as they lie, to be dragged; it counts at once |
 | Settings | menu | Four pages from `Config/Settings`; every change works at once; "Back to normal" per page |
 | PrivateServer | menu, owner | `Config.Game.PrivateServer.Options` |
 | Problem | trouble | One sentence and what you can do: profile not loaded ("Nothing will be saved this time"), server closing, lost connection |
+
+**Two kinds of modules.** Pages (`page`) are opened, lie on each other and go one step back; overlays (`build`, `Shows`) come and go by themselves with what is going on (`Shared/Now`). `ScreensSystem` explains both at its top; to add a screen, add a file.
+
+**Nobody waits for the server.** Whoever has a body counts as playing even if the server hasn't said so, and nobody sees the loading screen for more than 8 s. A press that needs the server waits 3 s for the answer, then says "No answer from the server"; after several of those the card "The line went quiet" comes.
 
 **Shapes of screens.** Designed for 1280×720 and 844×390; everything also works on a tablet (1024×768), in **portrait** (390×844) and on a TV (1920×1080, scale 1.5, nothing within 5 % of the edge). In portrait: HUD strip (health, Eval lying down above it, clock) in the middle third above the buttons, buttons as in landscape but M1 at the
 bottom right and skills in a row of four above it, stick bottom left; menus take the full width and become one column, lists scroll, the main action sticks to the bottom; character select shows the figure on top and the text below. Cutscenes in portrait: no bars, the camera's FOV is widened so that the middle 4:3 of the shot fits the width.

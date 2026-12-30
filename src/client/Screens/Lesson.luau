@@ -29,6 +29,7 @@ local Write = require("./Kit/Write")
 local RULES = Config.Game.Tutorial
 local OFFER_WIDTH, STEP_WIDTH = 380, 620
 local OFFER_HIGH, STEP_HIGH = 112, 84
+local PICTURE = 54 -- the key, or how it went
 local DONE_SECONDS = 4
 -- What stands on the picture where the device has no keys: the sign of the button to touch.
 local TOUCH_SIGNS: { [string]: string } = {
@@ -41,6 +42,9 @@ local TOUCH_SIGNS: { [string]: string } = {
 }
 
 local Lesson = { Order = Look.Layers.Strips, Top = OFFER_HIGH + 6 }
+
+-- GaveUp: done without having managed it. Help: they have been at it for a while.
+type Step = { Step: string, Progress: number, Goal: number, Done: boolean?, GaveUp: boolean?, Help: boolean? }
 
 local offeredUntil = 0
 local doneUntil = 0
@@ -98,7 +102,15 @@ local function picture(face: Frame, button: string, size: number)
 		Parent = face,
 	}, { Face = "Maple" })
 	local text = KeyCap.text(button)
-	if text == "" then
+	local drawing = KeyCap.drawing(text)
+	if drawing then
+		Sign(drawing, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = 36,
+			Parent = frame,
+		}, { Paper = "Walnut", Main = "Ivory" })
+	elseif text == "" then
 		local body = Bodies.mine()
 		local number = tonumber(string.match(button, "^Skill(%d)$"))
 		local move = if body and number then body.Character.Slots[number] else nil
@@ -212,16 +224,42 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			}),
 			noKey
 		)
-		stopListening = Answer.listen("Lesson", yes, no)
+		stopListening = Answer.listen("Lesson", root, yes, no)
 	end
 
-	local function drawStep(step: { Step: string, Progress: number, Goal: number })
+	-- Between two steps: how it went.
+	local function drawDone(gaveUp: boolean)
+		local face = sheet(STEP_WIDTH, STEP_HIGH)
+		local frame = Box({
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, 12, 0.5, 0),
+			Size = UDim2.fromOffset(PICTURE, PICTURE),
+			Parent = face,
+		}, { Face = if gaveUp then "Maple" else "Mint" })
+		Sign(Signs.button(if gaveUp then "Lesson" else "Tick"), {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = 36,
+			Parent = frame,
+		})
+		Write.fit(face, if gaveUp then Words.StepGaveUp else Words.StepDone, 12, {
+			Name = "StepLine",
+			TextSize = Look.Big,
+			Position = UDim2.new(0, PICTURE + 26, 0.5, -19),
+			Size = UDim2.new(1, -PICTURE - 40, 0, 38),
+		})
+	end
+
+	local function drawStep(step: Step)
 		local text = Words.LessonSteps[step.Step]
 		if not text then
 			return
+		elseif step.Done then
+			drawDone(step.GaveUp == true)
+			return
 		end
 		local face, width = sheet(STEP_WIDTH, STEP_HIGH)
-		local side = 54
+		local side = PICTURE
 		picture(face, text.Button, side)
 		local tileWidth = if width < 420 then 64 else 88
 		local room = width - side - 26 - tileWidth - 18
@@ -269,13 +307,13 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			}),
 			noKey
 		)
-		stopListening = Answer.listen("Lesson", nil, skip)
+		stopListening = Answer.listen("Lesson", root, nil, skip)
 	end
 
 	return function()
 		local now = what()
-		local step = ClientState.State.Tutorial
-		local id = if step then `{step.Step}{step.Progress}` else now
+		local step: Step? = ClientState.State.Tutorial :: any
+		local id = if step then `{step.Step}{step.Progress}{step.Done}` else now
 		if id ~= known then
 			local other = not (step and known and string.find(known, step.Step, 1, true) == 1)
 			known = id
@@ -285,7 +323,9 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			end
 			if step then
 				drawStep(step)
-				if other and whole then
+				if step.Done then
+					Sounds.play("Choose")
+				elseif other and whole then
 					Sounds.play("Ready")
 					Motion.enter(whole, 0, -STEP_HIGH)
 				end
@@ -302,7 +342,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			end
 		end
 		if help and step then
-			help.Visible = os.clock() - since > RULES.HelpAfterSeconds or (step :: any).Help == true
+			help.Visible = os.clock() - since > RULES.HelpAfterSeconds or step.Help == true
 		end
 	end
 end

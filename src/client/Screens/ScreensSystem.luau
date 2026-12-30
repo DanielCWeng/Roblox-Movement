@@ -8,6 +8,7 @@
 			Order = Look.Layers.Hud,
 			Whole = true,                             -- optional: covers the notch as well
 			Holds = true,                             -- optional: the mouse is free and fighting is off while it shows
+			Focus = "Again",                          -- optional: a gamepad starts on this button when it comes up
 			Top = 64,                                 -- optional: takes this much of Shared/TopPlace
 			Shows = function(now) return now.Phase == "Playing" end,    -- see Shared/Now
 			build = function(root, maid, shape)       -- again for every other size, device or set of colours
@@ -42,6 +43,7 @@ export type Overlay = {
 	Order: number,
 	Whole: boolean?,
 	Holds: boolean?,
+	Focus: string?,
 	Top: number?,
 	Shows: (now: Now.Now) -> boolean,
 	build: (root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape) -> ((dt: number) -> ())?,
@@ -104,6 +106,7 @@ local function erase(name: string)
 	local old = shown[name]
 	if old then
 		shown[name] = nil
+		Focus.release(old.Layer.Root)
 		old.Maid:Clean()
 		old.Layer.Gui:Destroy()
 	end
@@ -170,6 +173,13 @@ local function step(dt: number)
 			if overlay.Holds then
 				Input.hold(name, isOn)
 			end
+			if overlay.Focus and isOn then
+				Focus.claim(one.Layer.Root, overlay.Focus)
+			elseif overlay.Focus then
+				Focus.release(one.Layer.Root)
+			else
+				Focus.refresh()
+			end
 		end
 		if isOn and overlay.Top then
 			top = math.max(top, overlay.Top)
@@ -226,7 +236,7 @@ local function hideJumpButton(gui: Instance)
 end
 
 return {
-	Needs = { "ControlSystem", "VitalsSystem", "ScenesSystem" },
+	Needs = { "ControlSystem", "VitalsSystem", "ScenesSystem", "PromptSystem" },
 	init = function()
 		Events.LetterboxChanged:Connect(function(on)
 			letterbox = on

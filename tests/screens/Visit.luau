@@ -24,6 +24,7 @@ function Visit.new(stage: any, player: any)
 			Input = find("Control.Input"),
 			Pages = find("Kit.Pages"),
 			Now = find("Shared.Now"),
+			Notice = find("Shared.Notice"),
 			Practice = find("Shared.Practice"),
 			Combos = find("Shared.Combos"),
 			Workspace = player.client:service("Workspace"),
@@ -62,7 +63,7 @@ function Visit:reset()
 		state.Boards = Fake.boards()
 		state.Requests = {}
 		state.Training = {}
-		state.FreeAt, state.Closing, state.Muted, state.Nearby = nil, nil, nil, nil
+		state.FreeAt, state.Closing, state.Muted, state.Nearby = 0, nil, {}, {}
 		state.Knockout, state.Duel, state.Tutorial, state.Watching, state.PrivateServer = nil, nil, nil, nil, nil
 		for _, field in { "Phase", "Profile", "Players", "Tasks", "Boards", "Requests", "Training", "Knockout", "Duel" } do
 			game.ClientState.Changed:Fire(field)
@@ -81,9 +82,15 @@ function Visit:set(field: string, value: any)
 	end)
 end
 
--- Presses a button of the interface by its name.
+-- Presses a button of the interface by its name, with what this device has: a finger, a mouse, or A on a gamepad.
 function Visit:click(name: string)
-	self.Player:tap(name)
+	local client = self.Player.client
+	if not client.screen.gamepad then
+		self.Player:tap(name)
+		return
+	end
+	client:service("GuiService").SelectedObject = self.Player:button(name)
+	self.Player:press("ButtonA")
 end
 
 function Visit:vitals(change: { [string]: any }?)
@@ -94,17 +101,18 @@ function Visit:vitals(change: { [string]: any }?)
 	end)
 end
 
-function Visit:show(scene: any)
+-- wait: for how long, instead of what the scene asks for to look its best.
+function Visit:show(scene: any, wait: number?)
 	if self.Undo then
 		self.Undo(self)
 	end
 	self.Undo = scene.Undo
 	self:reset()
 	-- Toasts and subtitles of the scene before run out.
-	self.Stage:advance(if self.Noisy then 7 else 0.3)
+	self.Stage:advance(if self.Noisy then 7 elseif wait then 0.05 else 0.3)
 	self.Noisy = scene.Noisy
 	scene.Do(self)
-	self.Stage:advance(scene.Wait or 0.7)
+	self.Stage:advance(wait or scene.Wait or 0.7)
 end
 
 return Visit

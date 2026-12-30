@@ -13,6 +13,7 @@ Words.Somebody = "Somebody"
 Words.You = "you"
 Words.NoAnswer = "No answer from the server. Try again."
 Words.Keys = { Backspace = "Bksp", M1 = "M1" }
+Words.KeysInTexts = { G = "Awaken", R = "Special" } :: { [string]: string } -- what the character files call them
 Words.Pawns = "Pawns"
 Words.Level = "Level"
 Words.Seconds = "s"
@@ -26,10 +27,10 @@ Words.Logo = { "Chess", "Shenanigans" }
 Words.LoadingTips = {
 	"Blocks only cover the front.",
 	"A parry is a block pressed at the last moment.",
-	"Down on the floor? Q spends clock and gets you up.",
+	"Down on the floor? A dash spends clock and gets you up.",
 	"Hold jump on the last punch and they fly.",
 	"A dash goes through one hit. Pick which.",
-	"M1 on the bar means the board is yours. Press G.",
+	"When the bar says M1, the board is yours. Awaken.",
 	"Skills marked CAN'T BLOCK can still be jumped, dodged or interrupted.",
 	"Healing starts when nobody has hit you for a while.",
 	"Ending a long streak pays by the K.O.",
@@ -70,6 +71,9 @@ Words.Refused = {
 	Missing = "Not on the board",
 	Traded = "Traded off",
 	Block = "Let go of the block first",
+	NoTime = "Not enough on your clock",
+	TooEarly = "Not yet",
+	Unescapable = "No way out of this one",
 } :: { [string]: string }
 Words.Status = {
 	Zugzwang = { Name = "Zugzwang", Hint = "Any move costs you. Stand still, or pay." },
@@ -82,7 +86,7 @@ Words.Status = {
 
 -- Touch
 Words.Touch = {
-	M1 = "M1",
+	M1 = "Punch",
 	Block = "Block",
 	Dash = "Dash",
 	Jump = "Jump",
@@ -94,6 +98,7 @@ Words.Touch = {
 	Special = "Special",
 	Awaken = "Awaken",
 } :: { [string]: string }
+Words.ThrowIt = "Throw it"
 Words.MoveButtons = "Drag a button to where your thumb is."
 Words.ButtonsBack = "All back"
 Words.Done = "Done"
@@ -307,6 +312,10 @@ Words.LessonOffer = "New here? One minute."
 Words.ShowMe = "Show me"
 Words.KnowHow = "I know how this goes"
 Words.Skip = "Skip"
+Words.StepDone = "That's it."
+Words.StepGaveUp = "That comes with time."
+Words.EndLesson = "End lesson"
+Words.LessonFirst = "End the lesson first"
 Words.LessonDone = "That's the rules. There's a whole table out there."
 Words.LessonSteps = {
 	Hit = { Line = "Hit him. Hold it.", Button = "M1" },

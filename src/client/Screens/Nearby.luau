@@ -7,6 +7,7 @@
 local Bodies = require("../Bodies")
 local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
+local Input = require("../Control/Input")
 local KeyCap = require("./Kit/KeyCap")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
@@ -33,11 +34,12 @@ function Nearby.Shows(now: Now.Now): boolean
 		and not now.InScene
 		and not now.InDuel
 		and not now.InBay
+		and (Input.device() == "Touch" or KeyCap.text("Interact") ~= "") -- a gamepad asks in the list of players
 		and now.Page == nil
 end
 
 local function touchTiles(root: Frame, shape: Shape.Shape): (number) -> ()
-	local y = if shape.Portrait then 0.56 else 0.6
+	local y = if shape.Portrait then 0.48 else 0.58
 	local function tile(id: string, text: string, sign: string, side: number, press: () -> ()): Tile.Tile
 		return Tile.new({
 			Parent = root,

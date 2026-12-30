@@ -9,6 +9,7 @@
 
 local SETS: { [string]: { [string]: string } } = {
 	Buttons = require("@self/Buttons"),
+	Pad = require("@self/Pad"),
 	Pieces = require("@self/Pieces"),
 	Statuses = require("@self/Statuses"),
 	Dummy = require("@self/Dummy"),

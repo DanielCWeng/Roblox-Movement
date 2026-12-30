@@ -19,6 +19,7 @@ local Write = require("../Kit/Write")
 
 local HIGH = 50
 local NUMBERS = 146
+local KEYS = 50 -- a column for the keys, where the device has any
 
 type Line = {
 	Id: string,
@@ -114,7 +115,7 @@ local function details(parent: Instance, line: Line, order: number)
 		BackgroundColor3 = "Paper",
 		Parent = parent,
 	}, { Lay.column(6), Lay.pad(12, 8) })
-	Write.text(frame, line.Hint, { TextSize = Look.Small, LayoutOrder = 1 })
+	Write.text(frame, KeyCap.spell(line.Hint), { TextSize = Look.Small, LayoutOrder = 1 })
 	local entry = line.Entry
 	if not entry then
 		return
@@ -129,8 +130,8 @@ local function details(parent: Instance, line: Line, order: number)
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Parent = frame,
 		}, { Lay.row(8, "Center", "Left", true) })
-		chip(row, label, 1)
-		Write.line(row, Labels[label] or "", {
+		chip(row, KeyCap.spell(label), 1)
+		Write.line(row, KeyCap.spell(Labels[label] or ""), {
 			TextSize = Look.Small,
 			TextColor3 = "Quiet",
 			LayoutOrder = 2,
@@ -143,8 +144,12 @@ local function details(parent: Instance, line: Line, order: number)
 		local how = if variant.How == "Air"
 			then Words.InTheAir
 			elseif variant.How == "Again" then Words.PressAgain
-			else `{Words.WithButton} {KeyCap.text(variant.Button :: string)}`
-		Write.text(frame, `{how}: {variant.Name}. {variant.Hint}`, { TextSize = Look.Small, LayoutOrder = at })
+			else `{Words.WithButton} {KeyCap.name(variant.Button :: string)}`
+		Write.text(
+			frame,
+			KeyCap.spell(`{how}: {variant.Name}. {variant.Hint}`),
+			{ TextSize = Look.Small, LayoutOrder = at }
+		)
 	end
 end
 
@@ -159,6 +164,7 @@ export type Options = {
 function MoveRows.fill(scroll: Instance, options: Options, from: number?)
 	local character = options.Character
 	local colors = Theme.character(character)
+	local left = if KeyCap.text("M1") == "" then 12 else 8 + KEYS
 	for i, line in lines(character, options.Awakened) do
 		local order = (from or 0) + i * 2
 		local isOpen = options.Open == line.Id
@@ -176,7 +182,7 @@ function MoveRows.fill(scroll: Instance, options: Options, from: number?)
 		})
 		local inlay = Make("Frame", {
 			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, 22, 0.5, 0),
+			Position = UDim2.new(0, left, 0.5, 0),
 			Size = UDim2.fromOffset(40, 40),
 			BackgroundColor3 = colors.Ink,
 			Parent = row,
@@ -188,24 +194,27 @@ function MoveRows.fill(scroll: Instance, options: Options, from: number?)
 			Parent = inlay,
 		}, { Paper = "Ivory", Main = colors.Main, Accent = colors.Accent })
 		if line.Button then
+			local long = #KeyCap.text(line.Button) > 2
 			KeyCap.of(line.Button, {
-				AnchorPoint = Vector2.new(0, 0.5),
-				Position = UDim2.fromOffset(-12, 0),
-				Parent = inlay,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.new(0, 6 + KEYS / 2, 0.5, 0),
+				Size = UDim2.fromOffset(if long then KEYS - 8 else 26, 24),
+				TextSize = if long then Look.Tiny else Look.Small,
+				Parent = row,
 			})
 		end
 		Write.fit(row, line.Name, 13, {
 			Font = "Display",
 			TextSize = Look.Big - 2,
-			Position = UDim2.new(0, 72, 0.5, if line.Small then -22 else -13),
-			Size = UDim2.new(1, -72 - NUMBERS, 0, 26),
+			Position = UDim2.new(0, left + 50, 0.5, if line.Small then -22 else -13),
+			Size = UDim2.new(1, -left - 50 - NUMBERS, 0, 26),
 		})
 		if line.Small then
 			Write.line(row, line.Small, {
 				TextSize = Look.Tiny,
 				TextColor3 = "Quiet",
-				Position = UDim2.new(0, 72, 0.5, 4),
-				Size = UDim2.new(1, -72 - NUMBERS, 0, 16),
+				Position = UDim2.new(0, left + 50, 0.5, 4),
+				Size = UDim2.new(1, -left - 50 - NUMBERS, 0, 16),
 			})
 		end
 		local function number(text: string, sign: string, right: number)

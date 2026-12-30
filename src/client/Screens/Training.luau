@@ -10,6 +10,7 @@ local Choosers = require("./Kit/Choosers")
 local ClientState = require("../Modes/ClientState")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Emblem = require("./Shared/Emblem")
+local Hands = require("../World/Hands")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
@@ -26,25 +27,17 @@ local ANSWER = { "Training" }
 local OPTIONS = { "NoCooldowns", "FullMeter", "EndlessAwakening" }
 local SHOWS = { "Frames", "Hitboxes", "Numbers" }
 
--- The hooks on the map: client/World/Hands, when the map is there.
-local function listen()
-	local world = script.Parent.Parent:FindFirstChild("World")
-	local hands = world and world:FindFirstChild("Hands")
-	if hands then
-		local Hands = (require :: any)(hands)
-		Hands.on("Bay", function()
-			Pages.open("Training")
-		end)
-		Hands.on("Bust", function(part: BasePart)
-			Pages.open("Characters", part:GetAttribute("Character"))
-		end)
-	end
-end
-
 return {
 	Title = Words.Pages.Training,
 	Kind = "Side",
-	start = listen,
+	start = function()
+		-- The board on the map that stands in every bay.
+		Hands.on("Bay", function()
+			if Now.State.Phase == "Playing" then
+				Pages.open("Training")
+			end
+		end)
+	end,
 	page = function(page: Pages.Page)
 		local training: any = ClientState.State.Training
 		page.Maid:Connect(ClientState.Changed, function(field: string)

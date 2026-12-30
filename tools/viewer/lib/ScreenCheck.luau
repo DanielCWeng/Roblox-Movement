@@ -20,7 +20,8 @@ local READABLE = 10 -- pixels of text height
 local SLACK = 3 -- pixels two things may share before it counts
 local CONTRAST = 2 -- of 21, as web guidelines count it; they ask 3 of large text, but outlines help
 local FAINT = 0.7 -- a background more transparent than this is not a panel
-local COVER = 0.8 -- of the screen's width and height: a flash or a curtain, not a panel
+local THIN = 8 -- pixels; a line or a corner of the reticle is not a panel either
+local COVER = 0.95 -- of the screen's width and height: a flash or a curtain, not a panel
 local WRITES = { TextLabel = true, TextButton = true, TextBox = true }
 local PATTERN = "Pattern" -- a frame of this name holds a background made of many pieces, like a curtain of squares
 local WHOLE = { left = 0, right = 0, top = 0, bottom = 0 }
@@ -141,7 +142,12 @@ local function gather(client: any): ({ any }, { any }, { any })
 		if seen then
 			local item = { object = object, box = node, seen = seen }
 			local curtain = node.w >= screen.width * COVER and node.h >= screen.height * COVER
-			if not panel and not curtain and object.BackgroundTransparency < FAINT then
+			if
+				not panel
+				and not curtain
+				and object.BackgroundTransparency < FAINT
+				and math.min(node.w, node.h) >= THIN
+			then
 				panel = item
 				table.insert(panels, item)
 			end
@@ -225,7 +231,7 @@ function ScreenCheck.run(client: any): { string }
 			report(`text doesn't fit its box: {nameOf(item)}`)
 		end
 		if item.size < READABLE then
-			report(string.format("text only %.0f px high: %s", item.size, nameOf(item)))
+			report(string.format("text only %.1f px high: %s", item.size, nameOf(item)))
 		end
 		local stands = if outlined(item.object) then nil else contrast(item.object)
 		if stands and stands < CONTRAST then
@@ -288,7 +294,8 @@ function ScreenCheck.run(client: any): { string }
 				)
 			)
 		end
-		if screen.gamepad and not item.object.Selectable then
+		-- A tile with its key drawn on it is pressed with that key.
+		if screen.gamepad and not item.object.Selectable and not item.object:FindFirstChild("Key", true) then
 			report(`a gamepad can't reach it (Selectable is off): {nameOf(item)}`)
 		end
 	end

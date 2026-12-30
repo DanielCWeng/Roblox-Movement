@@ -12,8 +12,9 @@ local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
+local Notice = require("./Shared/Notice")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
-local Progress = require("./Shared/Progress")
 local Row = require("./Kit/Row")
 local Scroll = require("./Kit/Scroll")
 local Sign = require("./Kit/Sign")
@@ -28,7 +29,7 @@ local function needs(emote: EmoteList.Emote): string
 	if emote.Knockouts then
 		return Words.emoteNeeds(emote.Knockouts, Names.text(Characters.get(emote.Character :: string).Name))
 	end
-	return `{Progress.number(emote.Price or 0)} {Words.Pawns}`
+	return `{Numbers.spaced(emote.Price or 0)} {Words.Pawns}`
 end
 
 return {
@@ -103,6 +104,8 @@ return {
 						Ask("WheelSet", `{field}:{emote.Id}`, { "Profile" })
 					elseif emote.Price then
 						page:open("Shop", "Emote")
+					else
+						Notice.Said:Fire(needs(emote))
 					end
 				end,
 			})

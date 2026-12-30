@@ -20,6 +20,8 @@ local Vitals = require("../Vitals")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
+local BUTTONS = 316
+
 return {
 	Title = Words.Edit,
 	Kind = "Whole",
@@ -101,11 +103,14 @@ return {
 			end
 		end)
 
-		local width = math.min(shape.Width - 24, 420)
+		local width = math.min(shape.Width - 24, if shape.Compact then 360 else 420)
 		local face = Sheet({
 			Name = "Say",
-			AnchorPoint = Vector2.new(0.5, 0),
-			Position = UDim2.new(0.5, if shape.Portrait then 0 else -shape.Width * 0.12, 0, shape.Top + 14),
+			AnchorPoint = Vector2.new(if shape.Portrait then 0.5 else 1, 0),
+			-- Left of where the buttons lie by themselves.
+			Position = if shape.Portrait
+				then UDim2.new(0.5, 0, 0, shape.Top + 14)
+				else UDim2.new(1, -BUTTONS, 0, shape.Top + 14),
 			Size = UDim2.fromOffset(width, 106),
 			Parent = page.Root,
 		})

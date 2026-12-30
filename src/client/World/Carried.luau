@@ -82,6 +82,15 @@ function Carried.heard(message: any)
 	end
 end
 
+function Carried.isBy(body: Body): boolean
+	for _, one in held do
+		if one.Body == body then
+			return true
+		end
+	end
+	return false
+end
+
 function Carried.step()
 	for id, one in held do
 		if one.Body.Model.Parent then

@@ -25,6 +25,8 @@ Feel.Walk = {
 	BrakeSeconds = 0.1, -- slide after letting go of the stick at a sprint
 	SlowInSeconds = 0.08, -- easing into a slowdown (attack, block)
 	SlowOutSeconds = 0.18, -- and back out of it
+	BodyRadius = 2.2, -- fighters don't collide; closer than this they drift apart
+	MakeRoomSpeed = 14, -- at most this fast
 }
 
 Feel.Jump = {
@@ -97,6 +99,7 @@ Feel.Dash = {
 		Cooldown = 5,
 		MinFrames = 6, -- the strike never comes sooner, so it can be seen
 		StopShort = 4, -- stops this far from the first fighter in its path and strikes there
+		ReachSlack = 1.5, -- the server lets it strike this much earlier: both saw the other a little off
 		Strike = {
 			Active = 4,
 			Recovery = 14,
@@ -110,7 +113,17 @@ Feel.Dash = {
 		},
 	},
 	-- Your front dash is not ready and someone runs from you: Q with W catches up instead. No strike.
-	Chase = { Distance = 20, Frames = 18, ExitSpeed = 27, Sharpness = 1, Cooldown = 1.2, ConeDegrees = 15, Range = 60 },
+	Chase = {
+		Distance = 20,
+		Frames = 18,
+		ExitSpeed = 27,
+		Sharpness = 1,
+		Cooldown = 1.2,
+		StopShort = 3,
+		ConeDegrees = 15,
+		Range = 60,
+		RunnerSpeed = 8,
+	},
 	-- Side and back dash share one cooldown. The front dash has its own.
 	SteerDegreesPerSecond = { Side = 180, Back = 180, Front = 120, Chase = 200 },
 	SteerUntil = 0.75, -- part of the dash during which it can be steered
@@ -160,6 +173,7 @@ Feel.Hitstop = {
 
 Feel.Ragdoll = {
 	DefaultFrames = 45,
+	MinFrames = 12,
 	GetUpFrames = 16, -- cannot be hurt, cannot act
 	WakeUpIFrames = 30, -- cannot be hurt; attacking ends it
 	LandingSteerStuds = 5, -- holding a direction moves where you land
@@ -180,8 +194,15 @@ Feel.Clock = {
 }
 
 -- "Simul": two different enemies hit you within WindowSeconds, so you may burst out even while stunned.
-Feel.Simul =
-	{ WindowSeconds = 1.75, OpenSeconds = 1.5, Heal = 10, RefillClock = true, Radius = 12, CooldownSeconds = 12 }
+Feel.Simul = {
+	WindowSeconds = 1.75,
+	OpenSeconds = 1.5,
+	Heal = 10,
+	RefillClock = true,
+	Radius = 12,
+	PushStuds = 8,
+	CooldownSeconds = 12,
+}
 
 Feel.Buffer = { Frames = 12 } -- one buffer for everything: move ends, stun ends, cooldown ends, get-up ends
 
@@ -195,15 +216,15 @@ Feel.Network = {
 	InputsPerSecond = 25,
 }
 
--- The server's check that a body only moves as fast as it was allowed to.
+-- The server's check that a body only moves as fast as it was allowed to. Walking counts as sprinting; dashes, pushes and
+-- moves add what they cover.
 Feel.MoveBudget = {
-	EverySeconds = 0.1,
 	Slack = 1.15,
-	CapStuds = 30,
-	TeleportStuds = 60,
-	GraceSeconds = 2, -- after spawning, a scene, a grab or a teleport we ordered
-	FlightSeconds = 2,
-	WallSteps = 3,
+	CapStuds = 30, -- what a body that stood still may cover at once: a second of lag at a sprint
+	DebtStuds = 25, -- this far beyond everything allowed is a teleport
+	DebtSeconds = 0.75, -- or this long a little too fast
+	FreeRise = 60, -- studs per second upwards that never count: jumps, steps, ragdolls
+	AfterCorrectionSeconds = 0.6,
 }
 
 Feel.Camera = {

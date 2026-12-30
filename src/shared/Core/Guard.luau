@@ -74,6 +74,17 @@ function Guard.startBlock(g: State, now: number, blockCfg: BlockConfig, parryCfg
 	g.parryEligible = (now - g.lastRelease) >= parryCfg.RepressLockoutFrames / fps - 1e-9
 end
 
+-- The arm is free again while the button has been held since `pressedAt`: the guard goes up, and only what is left of the
+-- parry window from the press counts.
+function Guard.raise(g: State, now: number, pressedAt: number, mayParry: boolean, blockCfg: BlockConfig)
+	Guard.update(g, now, blockCfg)
+	if not g.blocking then
+		g.blocking = true
+		g.blockStart = pressedAt
+		g.parryEligible = mayParry
+	end
+end
+
 function Guard.endBlock(g: State, now: number, blockCfg: BlockConfig)
 	Guard.update(g, now, blockCfg)
 	if not g.blocking then

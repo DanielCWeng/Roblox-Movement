@@ -1,7 +1,7 @@
 --!strict
 --[[
 	M1Variant: which version of an M1 a press becomes.
-	Hit 4 is a ground knockdown (Launcher) on the ground, an Uppercut while jumping (going up), and a Downslam
+	Hit 4 is a ground knockdown (Launcher) on the ground, an Uppercut while going up or holding jump, and a Downslam
 	while falling. Hits 1-3 are the same everywhere.
 	Pure module.
 ]]
@@ -25,6 +25,14 @@ function M1Variant.airState(floorDistance: number, verticalSpeed: number, cfg: A
 		return "Rising"
 	end
 	return "Falling"
+end
+
+-- The same for a body that is known to be off the ground or not. On the ground, holding jump means the uppercut.
+function M1Variant.now(airborne: boolean, verticalSpeed: number, jumpHeld: boolean, cfg: AirConfig): AirState
+	if airborne then
+		return if verticalSpeed > cfg.RisingMinSpeed then "Rising" else "Falling" :: AirState
+	end
+	return if jumpHeld then "Rising" else "Ground" :: AirState
 end
 
 -- The move id for combo hit `index` of `count`, given the air state.

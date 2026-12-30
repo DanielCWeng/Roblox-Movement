@@ -49,7 +49,8 @@ function Emotes.room(fighter: Fighter): number
 	if not own or own.Place ~= 1 then
 		return 0
 	end
-	return (RULES.Joinable[own.Id] or 0) - own.Joined
+	local rule = RULES.Joinable[own.Id]
+	return if rule then rule.Others - own.Joined else 0
 end
 
 -- Puts somebody next to whoever began, facing them or, for a row of bows, looking the same way.
@@ -57,13 +58,13 @@ function Emotes.join(joiner: Fighter, first: Fighter)
 	local own = showing[first] :: Showing
 	own.Joined += 1
 	local feet = Fighters.feet(first)
-	local most = RULES.Joinable[own.Id]
+	local rule = RULES.Joinable[own.Id]
 	local at: CFrame
-	if most == 1 then
-		at = feet * CFrame.new(0, 0, -RULES.JoinApart) * CFrame.Angles(0, math.pi, 0)
+	if rule.Others == 1 then
+		at = feet * CFrame.new(0, 0, -rule.Apart) * CFrame.Angles(0, math.pi, 0)
 	else
 		local side = if own.Joined % 2 == 1 then 1 else -1
-		at = feet * CFrame.new(side * math.ceil(own.Joined / 2) * RULES.JoinApart, 0, 0)
+		at = feet * CFrame.new(side * math.ceil(own.Joined / 2) * rule.Apart, 0, 0)
 	end
 	Fighters.place(joiner, at)
 	put(joiner, own.Id, own.Joined + 1, first)

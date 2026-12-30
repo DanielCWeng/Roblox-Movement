@@ -159,7 +159,7 @@ local function countdown(duel: Duel)
 	for _, side in duel.Sides do
 		local fighter = side.Fighter
 		if fighter and duel.Score.Round == 1 then
-			Emotes.show(fighter, "Handshake")
+			Emotes.show(fighter, "Bow") -- they stand too far apart to shake hands
 		end
 	end
 	local nextHold = 0

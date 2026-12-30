@@ -93,11 +93,13 @@ local ASTRIDE = {
 	LeftLeg = { 64, 0, -34, -70, 0 },
 	RightLeg = { 64, 0, 34, -70, 0 },
 }
+-- Over his shoulder at us, beaming.
+local BEAMS = with(ASTRIDE, { Look = { 0, 58, -6 }, LeftHand = { -1.5, 1.9, -1.5, -0.6, -1, 0.2 } })
 local Rides = clip(48, {
-	{ 0, ASTRIDE, "Spline" },
-	{ 12, with(ASTRIDE, { Root = { 14, 0, 0, 0, 0.12, 0 }, RightArm = { 10, 0, 128, 36 } }), "Spline" },
-	{ 24, ASTRIDE, "Spline" },
-	{ 36, with(ASTRIDE, { Root = { -4, 0, 0, 0, 0.12, 0 }, RightArm = { 10, 0, 160, 6 } }), "Spline" },
+	{ 0, BEAMS, "Spline" },
+	{ 12, with(BEAMS, { Root = { 14, 0, 0, 0, 0.12, 0 }, RightArm = { 10, 0, 128, 36 } }), "Spline" },
+	{ 24, BEAMS, "Spline" },
+	{ 36, with(BEAMS, { Root = { -4, 0, 0, 0, 0.12, 0 }, RightArm = { 10, 0, 160, 6 } }), "Spline" },
 }, { Looped = true, Face = "Grin" })
 -- Up there, side by side in the air. A small wave.
 local WavesFromSaddle = clip(40, {

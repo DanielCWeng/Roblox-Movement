@@ -21,7 +21,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Wi
 | 5 | 2.95 to 4.45 | Mothership | From the grass, looking up past both tiny figures. | The underside of the ship fills the whole sky. Its windows switch on square by square: an 8 by 8 board. This is the scale shot. | Deep brass-like chord, one step per row of lights. | Title **THE MOTHERSHIP** |
 | 6 | 4.45 to 5.45 | Crop circle | Straight down. He spreads his arms on one side, the victim is on the other. | A chessboard burns outward through the grass in pale green, ring by ring. | Crackle running outward, left and right. |  |
 | 7 | 5.45 to 6.5 | Lifted | The beam snaps on. The victim rises three studs, kicks, turns slowly, finds nothing to push against. Knight heads circle in the grass like fins. The snap is the guaranteed hit. | Green beam, dust going up in it. | Beam thump, then muffled as if underwater. | "Come to the middle." |
-| 8 | 6.5 to 7.2 | Perfect | He rides up out of the grass on a ghost knight's neck, delighted. | Ship lights behind him. | Hoof stamp. Giggle is back. | "A full piece down. Perfect!" |
+| 8 | 6.5 to 7.2 | Perfect | He rides up out of the grass on a ghost knight's neck and beams at us over his shoulder. | Ship lights behind him. | Hoof stamp. Giggle is back. | "A full piece down. Perfect!" |
 | 9 | 7.2 to 8 | Hand back | Everyone settles into fighting idle on their marks, 16 studs apart. | World stays as revealed. | Domain music drops on its first bar. |  |
 
 **The world that stays:** silver grass and tufts to the horizon, sky in bands of night blue, the board of 8 by 8 cells of 10 studs burned into the grass
@@ -72,3 +72,4 @@ through it. In a clash his half is the field with his half of the ship.
   scene. While the camera passes through his head on the way back, the head isn't there.
 - **Nobody in the lens:** whoever happens to stand within 7 studs of the camera is left out of the picture for that shot.
 - **Many victims:** in "Lifted" each of them gets a beam of their own, thinner the more there are.
+- **Parts [measured]:** the field and the ship are 984 parts on a computer and 523 on Low, where everything is laid out of fewer, longer pieces.

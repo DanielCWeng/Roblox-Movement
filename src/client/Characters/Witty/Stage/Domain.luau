@@ -248,7 +248,7 @@ local function perfect(stage: Stage)
 		local pitch = 24 * (1 - math.min(1, t / 0.5)) + 4
 		steed:Pose(stage.Origin * feet, { Pitch = pitch, Gallop = t * 7, Reach = 30, Tuck = 0.7 * (1 - up) })
 		-- On its back, just behind the neck.
-		stage:Place(1, feet * CFrame.new(0, 4.3, 1.7) * Build.turn(pitch * 0.6, 0, 0))
+		stage:Place(1, feet * CFrame.new(0, 4.9, 1.8) * Build.turn(pitch * 0.6, 0, 0))
 		if not burst then
 			burst = true
 			Fx.dust(stage.Origin.Position, 6)

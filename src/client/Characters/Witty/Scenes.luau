@@ -75,8 +75,8 @@ return {
 			{
 				Name = "Perfect",
 				Seconds = 0.7,
-				From = { Pos = { 8.4, 2.2, -5.4 }, Look = { 0, 5.4, 0.4 }, Fov = 56, Roll = -4 },
-				To = { Pos = { 7.6, 2, -5.8 }, Look = { 0, 6.4, 0.4 }, Fov = 54, Roll = 2 },
+				From = { Pos = { -10, 3, -3.6 }, Look = { 0, 5.6, 0.4 }, Fov = 52, Roll = -4 },
+				To = { Pos = { -8.2, 6, -4 }, Look = { 0, 8.1, 0.4 }, Fov = 46, Roll = 2 },
 				Stand = { { At = { 0, 4.2, 1.6 } } },
 				Ease = "Out",
 				Out = "Blend",

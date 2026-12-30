@@ -416,7 +416,7 @@ return {
 						Ease = "InOut",
 					},
 				},
-				Stand = { { At = { 0, 0, 0 } }, { At = { 0, 0, -7.5 }, Yaw = 180 } },
+				Stand = { { At = { 0, 0, 0 }, Yaw = 48 }, { At = { 0, 0, -7.5 }, Yaw = 180 } },
 				Out = "Cut",
 			},
 			HAND_BACK,

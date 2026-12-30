@@ -237,14 +237,20 @@ local CAUGHT = with(ELSEWHERE, {
 	RightWrist = { -80, 0, 0 },
 	RightFoot = { 0.6, 0.6, 0, 0, -20 },
 })
+-- The fist is put down like something he doesn't need.
+local PUSHED = with(CAUGHT, {
+	LeftHand = { -0.85, 3.2, -1.2, -1, -0.4, 0.4 },
+	RightHand = { 0.7, 2.7, -1.5, 1, -0.2, 0.4 },
+	RightWrist = { -40, 0, 0 },
+})
 local CatchesFist = clip(66, {
 	{ 0, ELSEWHERE },
 	{ 12, ELSEWHERE, "Linear" },
 	{ 15, CAUGHT, "In" },
 	{ 19, with(CAUGHT, { Root = { 6, -14, 0, 0, -0.1, 0.35 } }), "Out" },
-	{ 38, with(CAUGHT, { LeftHand = { -0.85, 3.4, -1.3, -1, -0.4, 0.4 } }), "InOut" },
-	{ 48, with(CAUGHT, { LeftHand = { -0.85, 3.4, -1.3, -1, -0.4, 0.4 }, Look = { 0, -14, 5 } }), "InOut" },
-	{ 66, with(CAUGHT, { LeftHand = { -0.85, 3.4, -1.3, -1, -0.4, 0.4 }, Look = { 0, -30, 7 } }), "Out" },
+	{ 32, with(PUSHED, { Look = { 6, -40, 0 } }), "InOut" },
+	{ 44, with(PUSHED, { Look = { 0, -26, 5 } }), "InOut" },
+	{ 66, with(PUSHED, { Look = { 0, -34, 8 } }), "Out" },
 }, { Contact = 15, Faces = { { 0, "Shut" }, { 24, "Calm" }, { 46, "Smug" } } })
 
 ------------------------------------------------------------------------------------------------

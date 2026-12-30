@@ -196,7 +196,7 @@ local function windmill(cue: Cue)
 end
 
 local function windmillHit(cue: Cue)
-	Fx.badge(cue.Body, "Check")
+	Fx.badge(cue.Victim or cue.Body, "Check")
 end
 
 local function windmillLast(cue: Cue)

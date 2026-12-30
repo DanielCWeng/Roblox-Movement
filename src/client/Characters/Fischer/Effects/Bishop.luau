@@ -8,17 +8,45 @@ local Cut = require("../Cut")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
+local Own = require("../../../Control/Own")
 local Sounds = require("../../../Sound/Sounds")
 
 type Cue = ClientTypes.Cue
 
 local CHEST = Vector3.new(0, 0.9, 0)
 
+-- The buttons of the other piece count on his own screen from the moment it is in his hand, not a round trip later: otherwise a
+-- quick press after the swap starts the wrong skill here, and he runs off with it before the server's word arrives.
+local function foresee(other: string)
+	local cast = Own.Cast
+	if not cast or cast.MoveId ~= "SwapPiece" then
+		return
+	end
+	task.spawn(function()
+		while Own.Cast == cast and Own.castFrame() <= cast.Move.Startup do
+			task.wait()
+		end
+		local body = Own.Body
+		if Own.Cast ~= cast or not body then
+			return
+		end
+		Own.Style = other
+		if body.Model:GetAttribute("Awake") ~= true then
+			local slots = table.clone(Own.Slots)
+			slots[1], slots[2] = table.unpack((body.Character.Styles :: any)[other].Slots, 1, 2)
+			Own.Slots = slots
+		end
+	end)
+end
+
 -- The other piece lies in the open case until he takes it.
 local function swapPiece(cue: Cue)
 	local body = cue.Body
 	local startup = if cue.Move then cue.Move.Startup else 14
 	local other = if body.Model:GetAttribute("Style") == "Rook" then "Bishop" else "Rook"
+	if cue.Mine then
+		foresee(other)
+	end
 	if startup > 6 then
 		cue.Maid:Add(Case.open(body, 3, startup + 3, other))
 	end

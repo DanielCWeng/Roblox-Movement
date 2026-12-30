@@ -325,7 +325,7 @@ return Types.character({
 				Shape = { Kind = "Box", Size = { 9, 8, 12 }, Offset = { 0, 0, -6 } },
 				Shake = "Heavy",
 			},
-			Motion = { { Kind = "Rush", At = 14, Frames = 14, Distance = 16, Exit = 0 } },
+			Motion = { { Kind = "Rush", At = 14, Frames = 14, Distance = 16, Exit = 0, StopAtTarget = true } },
 			Armour = { From = 10, To = 32, Hits = 2, Damage = 0.7 },
 			Finisher = true,
 			Labels = { "BREAKS BLOCK", "ARMOUR" },

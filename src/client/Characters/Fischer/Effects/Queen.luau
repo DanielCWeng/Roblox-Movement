@@ -12,6 +12,7 @@ local Pieces = require("../../../Model/Pieces")
 local Pool = require("../../../Fx/Pool")
 local Sounds = require("../../../Sound/Sounds")
 local Timeline = require("../../../Fx/Timeline")
+local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 type Cue = ClientTypes.Cue
 type Body = ClientTypes.Body
@@ -142,7 +143,11 @@ local function again(cue: Cue)
 	local frames = if move then move.Active + 12 else 17
 	cue:Wait(startup - 2)
 	local crown = Hands.limb(body, "RightHand")
-	Fx.trail(crown, Vector3.new(0, 0, -1), Vector3.new(0, 0, -3.4), Look.White, 0.16, cue.Maid)
+	local ribbon: ClientTypes.Maid = Trove.new() :: any
+	Fx.trail(crown, Vector3.new(0, 0, -1), Vector3.new(0, 0, -3.4), Look.White, 0.13, ribbon)
+	cue.Maid:Add(Hands.draw(body, 9, function() end, function()
+		ribbon:Clean()
+	end))
 	local middle = Hands.feet(body)
 	local start = body.Root.CFrame.Rotation
 	Fx.ring(Fx.down(middle + Vector3.new(0, 2.6, 0)), SWEEP * 2, 0.26, Look.White)

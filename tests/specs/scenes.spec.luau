@@ -68,7 +68,7 @@ return function(T)
 			T.truthy(at >= (timing.WindUp or 0) - 0.001 and at <= full, `{where} mark {name}`)
 			T.truthy(timing.ShortMarks[name] and timing.ShortMarks[name] <= short, `{where} short mark {name}`)
 		end
-		if timing.Marks.Swap and timing.Marks.Return then
+		if timing.Marks.Swap and timing.Marks.Rule and timing.Marks.Return then
 			T.truthy(
 				timing.Marks.Swap <= timing.Marks.Rule and timing.Marks.Rule <= timing.Marks.Return,
 				`{where} order of marks`
@@ -97,6 +97,50 @@ return function(T)
 			for name, timing in Config.Fight.Scenes.Shared do
 				check(name, timing, SharedScenes[name])
 			end
+		end)
+	end)
+	-- Somebody who sees a scene for the first time has to be able to follow it. docs/v3/CUTSCENES.md, section 1
+	T.describe("The pace of the scenes", function()
+		local LENGTHS = {
+			Domain = { 7, 9 },
+			Ultimate = { 7, 9 },
+			Awakening = { 4, 5 },
+			Finisher = { 4, 5.1 },
+		}
+		local MOST_SHOTS = { Domain = 6, Ultimate = 6, Awakening = 4, Finisher = 4 }
+		local function eachScene(act: (where: string, name: string, timing: any, scene: any) -> ())
+			for id, character in Roster.All do
+				for name, timing in character.Scenes do
+					act(`{id}.{name}`, name, timing, Roster.Scenes[id][name])
+				end
+			end
+			for name, timing in Config.Fight.Scenes.Shared do
+				act(name, name, timing, SharedScenes[name])
+			end
+		end
+		T.it("gives every shot a second or more", function()
+			eachScene(function(where, _, _, scene)
+				for _, shot in scene.Shots do
+					T.truthy(shot.Seconds >= 1 or shot.Name == "Hand back", `{where}: {shot.Name} is gone too soon`)
+				end
+			end)
+		end)
+		T.it("keeps to few shots and to the lengths of the page", function()
+			eachScene(function(where, name, timing, scene)
+				local shots = 0
+				for _, shot in scene.Shots do
+					shots += if shot.Name == "Hand back" then 0 else 1
+				end
+				if timing.Cut then
+					T.eq(shots, 1, where)
+					T.truthy(timing.Full >= 1 and timing.Full <= 1.6, `{where} is {timing.Full} s`)
+				elseif LENGTHS[name] then
+					local least, most = LENGTHS[name][1], LENGTHS[name][2]
+					T.truthy(timing.Full >= least and timing.Full <= most, `{where} is {timing.Full} s`)
+					T.truthy(timing.Short >= 2.4 and timing.Short <= 3.2, `{where} is {timing.Short} s in short`)
+					T.truthy(shots <= MOST_SHOTS[name], `{where} has {shots} shots`)
+				end
+			end)
 		end)
 	end)
 	T.describe("The domain wind-up", function()

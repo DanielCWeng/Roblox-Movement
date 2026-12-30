@@ -90,7 +90,7 @@ function Refusals.awaken(): No?
 	end
 	local meter, character = Vitals.read().Awaken, body.Character
 	if meter.Awake then
-		if not (character.Domain or character.Ultimate) or character.Awakening.Opens == "Domain" then
+		if not (character.Domain or character.Ultimate) then
 			return no("NoDomain")
 		elseif not meter.DomainReady then
 			return no("DomainUsed")

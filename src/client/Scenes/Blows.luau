@@ -65,7 +65,6 @@ function Blows.collide(a: Body?, b: Body?, point: ClientTypes.Spot): { Picture }
 		Ink = EBONY,
 		Edge = IVORY,
 		Point = point,
-		Seconds = 0.1,
 		Draw = Marks.all({
 			function(canvas, x, y)
 				canvas:Block(1, x + 2.6, y, 5.2, 6, -14, mainB)
@@ -114,7 +113,6 @@ function Blows.seam(a: Body?, b: Body?): { Picture }
 				Marks.cracks(IVORY, { Count = 12, Wide = 0.1, Layer = 14 }),
 				Marks.lines(EBONY, { Inner = 0.7, Layer = 8 }),
 			}),
-			Seconds = 0.1,
 		},
 	}
 end

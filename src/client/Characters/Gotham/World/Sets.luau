@@ -59,26 +59,6 @@ return {
 			Atmosphere = false,
 		},
 	},
-	-- The frozen moment: cream paper, and strokes that all point at the hit.
-	Paper = {
-		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
-			local add = adder(folder, origin)
-			add(Vector3.new(400, 1, 400), CFrame.new(0, -0.5, 0), CREAM, true)
-			add(Vector3.new(2, 300, 400), CFrame.new(-26, 0, 0), CREAM, true)
-			local random = Random.new(7)
-			for i = 1, 34 do
-				local turn = i / 34 * math.pi * 2 + random:NextNumber(-0.06, 0.06)
-				local long = random:NextNumber(9, 15)
-				local from = random:NextNumber(8.5, 11)
-				add(
-					Vector3.new(0.2, long, random:NextNumber(0.12, 0.6)),
-					CFrame.new(-24.6, 4, -2.5) * CFrame.Angles(turn, 0, 0) * CFrame.new(0, from + long / 2, 0),
-					if i % 3 == 0 then PURPLE else INK
-				)
-			end
-		end,
-		Lighting = flatLight(Color3.fromRGB(190, 180, 200), 1.4),
-	},
 	-- Where he sits when he streams: shelves, a clock, a lamp.
 	Room = {
 		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)

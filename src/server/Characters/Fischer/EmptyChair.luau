@@ -68,8 +68,11 @@ local function perform(cast: Cast, scene: Scenes.Scene, victim: Fighter)
 			Data = { At = chair },
 		})
 	end
+	scene.Ended = function()
+		Awakenings.release(fighter)
+	end
 	scene:Join({ victim })
-	Awakenings.pause(fighter, scene.EndsAt - Tell.now())
+	Awakenings.hold(fighter)
 	scene:Mark("Hit")
 	local hit = cast.Move.Hit :: any
 	Hits.hurt(victim, hit.Damage, SOURCE, not hit.NonLethal, fighter)

@@ -147,6 +147,14 @@ function Speakers.play(order: Order)
 	end)
 end
 
+function Speakers.cut(group: string)
+	for i = #busy, 1, -1 do
+		if busy[i].Sound.SoundGroup == groups[group] then
+			stop(busy[i])
+		end
+	end
+end
+
 -- Silence for fight, town and music. Several may ask for it; the last one to take it back ends it.
 function Speakers.hush(reason: string, on: boolean)
 	if on then

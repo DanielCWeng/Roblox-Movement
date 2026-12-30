@@ -3,6 +3,9 @@
 	Domains: opens, runs and closes them, and Fischer's way in.
 	The rules of one domain are in the character's Kit.Domain; its looks are in client/Characters/<Id>/World.
 	The solid rooms are in Interiors, two owners at once in Clash.
+
+	Nothing opens without somebody to open it on, and nothing stays: whatever goes wrong on the way, a character's rules
+	included, `close` still takes down the cover, frees the room and brings everybody home.
 ]]
 
 local Awakenings = require("./Awakenings")
@@ -34,7 +37,7 @@ export type Open = {
 	Health: number,
 	EnteredAt: { [Fighter]: number },
 	State: "Scene" | "Live" | "Closing",
-	HadVictims: boolean,
+	Scene: Scenes.Scene?, -- the one that opens it
 	EmptySince: number?,
 }
 
@@ -49,8 +52,17 @@ local open: { [Domain]: Open } = {}
 local releasedAt: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any
 local lastStruck: { [Fighter]: Fighter } = setmetatable({}, { __mode = "k" }) :: any -- by attacker
 
--- Set by Clash: two gestures at once.
-Domains.Meet = nil :: ((a: Fighter, b: Fighter, room: Interiors.Room) -> ())?
+-- Set by Clash: two gestures at once. False if they can't meet.
+Domains.Meet = nil :: ((a: Fighter, b: Fighter, room: Interiors.Room) -> boolean)?
+
+-- The rules of a character may have a mistake in them. It must not keep anybody in a room, or a cover on the map.
+local function try(what: string, f: any, ...: any): boolean
+	local ok, problem = pcall(f, ...)
+	if not ok then
+		warn(`[Domains] {what}: {problem}`)
+	end
+	return ok
+end
 
 ------------------------------------------------------------------------------------------------
 -- Who is where
@@ -65,16 +77,17 @@ function Domains.of(fighter: Fighter): Domain?
 	return nil
 end
 
-local function announce(state: Open, endsAt: number, player: Player?)
+local function announce(state: Open, endsAt: number)
 	local domain = state.Domain
 	local ids = {}
 	for i, fighter in domain.Inside do
 		ids[i] = fighter.Id
 	end
-	Net.tell("Scene", if player then { player } else nil, {
+	Net.tell("Scene", nil, {
 		Kind = "Domain",
 		Slot = domain.Slot,
 		Fighter = domain.Owner.Id,
+		Character = domain.Owner.Character.Id,
 		Center = domain.Center,
 		Shell = state.Shell,
 		Inside = ids,
@@ -126,26 +139,29 @@ local function close(state: Open, reason: string)
 	local domain = state.Domain
 	local wasLive = state.State == "Live"
 	state.State = "Closing"
+	if state.Scene then
+		state.Scene:Stop(reason)
+	end
 	for fighter in state.Homes do
 		Fighters.setSafe(fighter, true)
 	end
 	local rules = domain.Owner.Kit.Domain
 	if rules and rules.Closed then
-		rules.Closed(domain, reason)
+		try(`{domain.Id}.Closed`, rules.Closed, domain, reason)
 	end
-	if wasLive then
-		Awakenings.pause(domain.Owner, -secondsLeft(domain))
+	if not wasLive then
+		EvalBar.domainReturned(domain.Owner.Eval) -- nobody has fought in it
 	end
-	Awakenings.tell(domain.Owner)
 	Net.tell("Scene", nil, { Kind = "DomainEnd", Slot = domain.Slot, Reason = reason })
 	Events.DomainClosed:Fire(domain, reason)
 	task.delay(RULES.CloseSeconds, function()
-		for fighter in table.clone(state.Homes) do
-			sendHome(state, fighter)
-		end
 		open[domain] = nil
-		domain.Maid:Clean()
+		for fighter in table.clone(state.Homes) do
+			try("the way home", sendHome, state, fighter)
+		end
 		Interiors.close(state.Room)
+		Awakenings.release(domain.Owner)
+		try(`{domain.Id}.Maid`, domain.Maid.Clean, domain.Maid)
 	end)
 end
 
@@ -197,11 +213,11 @@ function Domains.create(owner: Fighter, victims: { Fighter }, room: Interiors.Ro
 		Health = RULES.ShellHealth,
 		EnteredAt = {},
 		State = "Scene",
-		HadVictims = #victims > 0,
+		Scene = nil,
 		EmptySince = nil,
 	}
 	open[domain] = state
-	Interiors.shell(maid, shell, arena, owner, function(_, damage)
+	Interiors.cover(room, shell, arena, { owner }, function(_, damage)
 		if state.State ~= "Live" then
 			return
 		end
@@ -226,39 +242,55 @@ function Domains.bringIn(state: Open, fighter: Fighter, feet: CFrame?)
 	end
 end
 
--- Everybody can move, the time runs. The clock of the awakening stands still inside.
+-- Everybody can move, the time runs.
 function Domains.goLive(state: Open)
+	if state.State ~= "Scene" then
+		return -- closed while its scene was still playing
+	end
 	local domain = state.Domain
 	local seconds = (domain.Owner.Character.Domain :: any).Seconds
-	state.State = "Live"
+	state.State, state.Scene = "Live", nil
 	domain.EndsAt = Fighters.time(domain.Owner) + seconds
-	Awakenings.pause(domain.Owner, seconds)
 	announce(state, Tell.now() + seconds)
 	Events.DomainOpened:Fire(domain)
 end
 
 function Domains.startRules(state: Open)
 	local rules = state.Domain.Owner.Kit.Domain
-	if rules and rules.Opened then
-		rules.Opened(state.Domain)
+	if state.State == "Scene" and rules and rules.Opened then
+		try(`{state.Domain.Id}.Opened`, rules.Opened, state.Domain)
 	end
+end
+
+-- A gesture that led to nothing, through no fault of the owner: the domain isn't used, and they may try again.
+-- wait: only after a moment.
+function Domains.callOff(owner: Fighter, room: Interiors.Room, wait: boolean)
+	Interiors.close(room)
+	if wait then
+		EvalBar.domainCancelled(owner.Eval, Fighters.time(owner), Config.Fight.Awakening)
+	end
+	Awakenings.release(owner)
+	Awakenings.tell(owner)
 end
 
 local function expand(windUp: WindUp)
 	local owner, scene = windUp.Owner, windUp.Scene
 	local victims = collect(owner)
-	EvalBar.domainOpened(owner.Eval)
-	if owner.Character.Awakening.Opens == "Domain" then
-		EvalBar.spend(owner.Eval, owner.Eval.value) -- it was paid with the meter itself
+	if #victims == 0 then -- there was somebody when it began, but they got away
+		scene:Stop("NobodyNear")
+		Domains.callOff(owner, windUp.Room, false)
+		Tell.vitals(owner, { Kind = "Refuse", Seq = 0, Button = "Awaken", Reason = "GotAway" })
+		return
 	end
+	EvalBar.domainOpened(owner.Eval)
 	local state = Domains.create(owner, victims, windUp.Room, scene.Origin, owner.Arena)
+	state.Scene = scene
 	scene.Ended = function(reason)
 		if state.State == "Scene" then
 			close(state, reason)
 		end
 	end
 	scene:Join(victims)
-	Awakenings.pause(owner, scene.EndsAt - Tell.now())
 	announce(state, scene.EndsAt + (owner.Character.Domain :: any).Seconds)
 	scene:Mark("Swap")
 	-- The shell grows into whatever stands around the caster.
@@ -288,13 +320,6 @@ local function drop(windUp: WindUp, reason: string)
 	windUp.Scene:Stop(reason)
 end
 
--- A gesture that led to nothing, through no fault of the owner: they may try again soon, and the meter stays.
-local function callOff(owner: Fighter, room: Interiors.Room)
-	Interiors.close(room)
-	EvalBar.domainCancelled(owner.Eval, Fighters.time(owner), Config.Fight.Awakening)
-	Awakenings.tell(owner)
-end
-
 --[[
 	Answered from inside: somebody opened theirs in the domain of somebody else. Nobody can be in two rooms, so the one that
 	stands breaks, everybody is back on the map, and there the two boards meet.
@@ -308,10 +333,8 @@ local function overrule(state: Open, owner: Fighter, against: Fighter, room: Int
 	for _, fighter in { owner, against } do
 		both = both and Fighters.get(fighter.Id) == fighter and not fighter.State.dead and not Domains.of(fighter)
 	end
-	if both and Domains.Meet then
-		Domains.Meet(owner, against, room)
-	else
-		callOff(owner, room)
+	if not (both and Domains.Meet and Domains.Meet(owner, against, room)) then
+		Domains.callOff(owner, room, true)
 	end
 end
 
@@ -334,17 +357,13 @@ function Domains.perform(cast: FightTypes.Cast)
 		end
 		return
 	end
+	Awakenings.hold(owner) -- the clock stands still from the first move of the gesture on
 	local windUp: WindUp = { Owner = owner, Cast = cast, Scene = scene, Room = room }
 	winding[owner] = windUp
 	cast.Maid:Add(function()
 		if winding[owner] == windUp then -- the gesture was broken off
 			drop(windUp, "Broken")
-			Interiors.close(room)
-			EvalBar.domainCancelled(owner.Eval, Fighters.time(owner), Config.Fight.Awakening)
-			if not Awakenings.isAwake(owner) then
-				EvalBar.spend(owner.Eval, owner.Eval.value * (1 - RULES.CancelKeepsEval))
-			end
-			Awakenings.tell(owner)
+			Domains.callOff(owner, room, true)
 		end
 	end)
 	cast:Startup()
@@ -355,18 +374,23 @@ function Domains.perform(cast: FightTypes.Cast)
 		scene:Stop("Clash")
 		if other then
 			drop(other, "Clash")
-			Interiors.close(other.Room)
+			Domains.callOff(other.Owner, other.Room, true)
 		end
 		if state and state.State == "Live" then
 			task.spawn(overrule, state, owner, if other then other.Owner else around.Owner, room)
 		else
-			callOff(owner, room) -- it fell apart around them during the gesture
+			Domains.callOff(owner, room, true) -- it fell apart around them during the gesture
 		end
 	elseif other and Domains.Meet then
 		drop(other, "Clash")
 		scene:Stop("Clash")
 		Interiors.close(other.Room)
-		task.spawn(Domains.Meet, owner, other.Owner, room)
+		task.spawn(function()
+			if not (Domains.Meet and Domains.Meet(owner, other.Owner, room)) then
+				Domains.callOff(owner, room, true)
+				Awakenings.release(other.Owner)
+			end
+		end)
 	else
 		task.spawn(expand, windUp)
 	end
@@ -382,7 +406,10 @@ function Domains.refusal(owner: Fighter): string?
 		return if around.Owner == owner then "DomainUsed" else nil
 	end
 	local victims, spared = collect(owner)
-	return if spared and #victims == 0 then "JustCameBack" else nil
+	if #victims > 0 or rival(owner) then
+		return nil
+	end
+	return if spared then "JustCameBack" else "NobodyNear"
 end
 Awakenings.DomainRefusal = Domains.refusal
 
@@ -393,7 +420,7 @@ Awakenings.DomainRefusal = Domains.refusal
 -- Fischer reached the shell of this domain.
 function Domains.enter(domain: Domain, intruder: Fighter)
 	local state = open[domain]
-	if not state or state.State ~= "Live" then
+	if not state or state.State ~= "Live" or state.EmptySince then
 		return
 	end
 	local owner = domain.Owner
@@ -448,6 +475,40 @@ local function keepInside(state: Open)
 	end
 end
 
+-- Whoever fell, left the game or was taken somewhere else is not inside any more.
+local function count(state: Open)
+	local inside, arena = state.Domain.Inside, `Domain{state.Room.Slot}`
+	for i = #inside, 1, -1 do
+		local fighter = inside[i]
+		if fighter.State.dead or fighter.Arena ~= arena or Fighters.get(fighter.Id) ~= fighter then
+			table.remove(inside, i)
+		end
+	end
+end
+
+-- Nobody is left to fight. True: it has been closed. The end of a fight is still played to its last picture in the room,
+-- but the people outside get their street back at once.
+local function isDeserted(state: Open): boolean
+	local domain = state.Domain
+	if #domain.Inside > 0 then
+		state.EmptySince = nil
+		return false
+	end
+	local since = state.EmptySince or os.clock()
+	state.EmptySince = since
+	if os.clock() - since < RULES.EmptySeconds then
+		return false
+	elseif Scenes.isLocked(domain.Owner) then
+		if state.Room.Cover then
+			Interiors.uncover(state.Room)
+			domain:Show("Uncovered")
+		end
+		return false
+	end
+	close(state, "Empty")
+	return true
+end
+
 local function step(state: Open, dt: number)
 	local domain = state.Domain
 	if domain.Owner.State.dead or Fighters.get(domain.Owner.Id) ~= domain.Owner then
@@ -459,18 +520,17 @@ local function step(state: Open, dt: number)
 		close(state, "TimeUp")
 		return
 	end
-	if state.HadVictims and #domain.Inside == 0 then
-		state.EmptySince = state.EmptySince or os.clock()
-		if os.clock() - state.EmptySince :: number >= RULES.EmptySeconds then
-			close(state, "Empty")
-			return
-		end
+	count(state)
+	if isDeserted(state) then
+		return
 	end
 	keepInside(state)
-	letIn(state)
+	if state.Room.Cover then
+		letIn(state)
+	end
 	local rules = domain.Owner.Kit.Domain
-	if rules and rules.Step then
-		rules.Step(domain, dt)
+	if rules and rules.Step and not try(`{domain.Id}.Step`, rules.Step, domain, dt) then
+		close(state, "Trouble")
 	end
 end
 
@@ -478,15 +538,6 @@ function Domains.step(dt: number)
 	for _, state in table.clone(open) :: { [Domain]: Open } do
 		if state.State ~= "Closing" then
 			step(state, dt)
-		end
-	end
-end
-
-local function leave(fighter: Fighter)
-	for domain in open do
-		local index = table.find(domain.Inside, fighter)
-		if index then
-			table.remove(domain.Inside, index)
 		end
 	end
 end
@@ -512,22 +563,9 @@ Events.HitLanded:Connect(function(blow)
 		lastStruck[blow.Attacker] = blow.Victim
 	end
 end)
-Events.KnockedOut:Connect(leave)
 Events.FighterRemoved:Connect(function(fighter)
-	leave(fighter)
 	for _, state in open do
 		state.Homes[fighter] = nil
 	end
 end)
--- Whoever arrives later has to see the shells that already stand.
-Events.FighterSpawned:Connect(function(fighter)
-	if fighter.Player then
-		for domain, state in open do
-			if state.State == "Live" then
-				announce(state, Tell.now() + secondsLeft(domain), fighter.Player)
-			end
-		end
-	end
-end)
-
 return Domains

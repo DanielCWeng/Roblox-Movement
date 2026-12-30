@@ -20,7 +20,6 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Place = require("../World/Place")
 local Scenes = require("./Scenes")
 local Tell = require("./Tell")
-local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 type Fighter = FightTypes.Fighter
 
@@ -34,7 +33,7 @@ type State = {
 	Seam: number, -- studs from the middle; positive: A has more
 	Running: boolean,
 	EndsAt: number, -- server time
-	Maid: FightTypes.Maid,
+	Scene: Scenes.Scene?, -- the one that opens it
 	Over: boolean,
 }
 
@@ -61,12 +60,12 @@ local function forget(state: State)
 	state.Over = true
 	state.Running = false
 	running[state.A], running[state.B] = nil, nil
-	state.Maid:Clean()
 end
 
 local function refund(fighter: Fighter)
 	local eval = fighter.Eval
 	eval.value = math.max(eval.value, Config.Fight.Eval.Max * RULES.LoserRefund)
+	Awakenings.release(fighter)
 	Awakenings.tell(fighter)
 end
 
@@ -76,6 +75,7 @@ local function adjourn(state: State, reason: string)
 		return
 	end
 	forget(state)
+	Interiors.uncover(state.Room)
 	Net.tell("Scene", nil, { Kind = "DomainEnd", Slot = state.Room.Slot, Reason = reason })
 	for _, fighter in { state.A, state.B } do
 		if Fighters.get(fighter.Id) == fighter then
@@ -84,9 +84,13 @@ local function adjourn(state: State, reason: string)
 		end
 	end
 	task.delay(DOMAIN.CloseSeconds, function()
-		for fighter, home in state.Homes do
+		for _, fighter in { state.A, state.B } do
 			if Fighters.get(fighter.Id) == fighter then
 				Fighters.setSafe(fighter, false)
+				local home = state.Homes[fighter]
+				if not home then
+					continue -- it was over before they had left the map
+				end
 				Fighters.setArena(fighter, state.Arena)
 				if not fighter.State.dead then
 					Fighters.place(fighter, Place.freeSpot(home))
@@ -117,6 +121,7 @@ local function win(state: State, winner: Fighter, loser: Fighter)
 	scene.Returned = function()
 		Domains.goLive(domain)
 	end
+	domain.Scene = scene
 	scene.Ended = function(reason)
 		if reason ~= "Done" then
 			domain.Domain:Close(reason)
@@ -137,7 +142,7 @@ local function decide(state: State)
 	end
 end
 
-Domains.Meet = function(a: Fighter, b: Fighter, room: Interiors.Room)
+Domains.Meet = function(a: Fighter, b: Fighter, room: Interiors.Room): boolean
 	local feet, other = Fighters.feet(a), Fighters.feet(b)
 	local middle = feet.Position:Lerp(other.Position, 0.5)
 	local toward = Vector3.new(other.X, feet.Y, other.Z)
@@ -152,42 +157,57 @@ Domains.Meet = function(a: Fighter, b: Fighter, room: Interiors.Room)
 		Seam = 0,
 		Running = false,
 		EndsAt = Tell.now() + RULES.Seconds,
-		Maid = Trove.new() :: any,
+		Scene = nil,
 		Over = false,
 	}
 	local scene = Scenes.play("Shared", "ClashOpen", { a, b }, origin, { Domain = room.Slot })
 	if not scene then
-		Interiors.close(room)
-		return
+		return false
 	end
 	running[a], running[b] = state, state
 	EvalBar.domainOpened(a.Eval)
 	EvalBar.domainOpened(b.Eval)
 	state.EndsAt = scene.EndsAt + RULES.Seconds
-	Awakenings.pause(a, state.EndsAt - Tell.now())
-	Awakenings.pause(b, state.EndsAt - Tell.now())
-	Interiors.shell(state.Maid, state.Shell, state.Arena, a, function() end)
+	Awakenings.hold(a)
+	Awakenings.hold(b)
+	Interiors.cover(room, state.Shell, state.Arena, { a, b }, function() end)
 	tell(state)
+	state.Scene = scene
 	scene.Returned = function()
 		state.Running = true
 		state.EndsAt = Tell.now() + RULES.Seconds
 		tell(state)
 	end
 	scene.Ended = function(reason)
+		state.Scene = nil
 		if reason ~= "Done" then
 			adjourn(state, reason)
 		end
 	end
-	scene:Mark("Swap")
-	for i, fighter in { a, b } do
-		state.Homes[fighter] = Fighters.feet(fighter)
-		Fighters.setArena(fighter, `Domain{room.Slot}`)
-		Fighters.place(fighter, Interiors.mark(room, i))
-	end
+	task.spawn(function()
+		scene:Mark("Swap")
+		for i, fighter in { a, b } do
+			state.Homes[fighter] = Fighters.feet(fighter)
+			Fighters.setArena(fighter, `Domain{room.Slot}`)
+			Fighters.place(fighter, Interiors.mark(room, i))
+		end
+	end)
+	return true
 end
 
 function Clash.of(fighter: Fighter): boolean
 	return running[fighter] ~= nil
+end
+
+-- For whoever has to have them back on the map now: a duel that is decided.
+function Clash.breakOff(fighter: Fighter, reason: string)
+	local state = running[fighter]
+	if state then
+		if state.Scene then
+			state.Scene:Stop(reason) -- its end adjourns the clash
+		end
+		adjourn(state, reason)
+	end
 end
 
 function Clash.step()
@@ -195,13 +215,12 @@ function Clash.step()
 		if fighter ~= state.A or state.Over then
 			continue
 		end
-		for _, one in { state.A, state.B } do
-			if one.State.dead or Fighters.get(one.Id) ~= one then
-				adjourn(state, "OwnerFell")
-				return
-			end
+		local function isGone(one: Fighter): boolean
+			return one.State.dead or Fighters.get(one.Id) ~= one
 		end
-		if state.Running and Tell.now() >= state.EndsAt then
+		if isGone(state.A) or isGone(state.B) then
+			Clash.breakOff(fighter, "OwnerFell")
+		elseif state.Running and Tell.now() >= state.EndsAt then
 			decide(state)
 		end
 	end

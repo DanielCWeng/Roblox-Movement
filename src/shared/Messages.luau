@@ -131,6 +131,7 @@ export type Scene =
 		Kind: "Domain",
 		Slot: number,
 		Fighter: number,
+		Character: string, -- the owner's
 		Center: CFrame, -- inside
 		Shell: CFrame, -- outside, on the map
 		Inside: { number },

@@ -132,7 +132,7 @@ end
 - Statuses `Statuses.give`, minions `Minions.add`, second kit automatic from `Awakening.Slots`, dynamic slots by writing `fighter.Slots` and nothing else (the runner tells the client).
 - Titles: `Events.Deed:Fire(fighter, "RookDonor", 1)`.
 - A blow that lands later, whatever becomes of the fighter (a rook that is already falling): `Fight/Delayed.strike`.
-- Why a press was refused goes to the client as one word: Cooldown, Busy, Stunned, Airborne, Meter, NoTarget, Nothing, NotNow, Locked, Pinned, Zugzwang, Misfire, DomainUsed, NoDomain, DomainsFull, JustCameBack, FistsOnly, KingTooFar, and Missing for a Kind that nobody has written yet. Each has a sentence in `Words.Refused`. What closes a button for longer than a moment is answered by `Kit.Closed`: the player's screen then knows it before the press (`Vitals: Slots.Locked`) and dims the button. `Kit.CanStart` is for what changes from frame to frame.
+- Why a press was refused goes to the client as one word: Cooldown, Busy, Stunned, Airborne, Meter, NoTarget, Nothing, NotNow, Locked, Pinned, Zugzwang, Misfire, DomainUsed, NoDomain, NobodyNear, GotAway, DomainsFull, JustCameBack, FistsOnly, KingTooFar, and Missing for a Kind that nobody has written yet. Each has a sentence in `Words.Refused`. What closes a button for longer than a moment is answered by `Kit.Closed`: the player's screen then knows it before the press (`Vitals: Slots.Locked`) and dims the button. `Kit.CanStart` is for what changes from frame to frame.
 
 **Order in one blow** (`Fight/Hits.deal`): canHurt → fifty-point rule → `Core/HitResolver` (dodged, blocked, parried, broken) → armour → domain rule → attacker's BeforeHit → victim's BeforeHit → damage → stun or ragdoll → push → hitstop → statuses → eval and clock → AfterHit (both) → `Events.HitLanded` → clients.
 Every loss of health, also from a wall, the Express, a clause or a flag that fell, is `Events.Hurt:Fire(victim, amount, source, by?)`: that is what Modes counts and what the K.O. card tells. A cast that its own blow has ended (a counter, somebody leaving) stops at its next step; its blow may still be dealt again for a block that arrived late.
@@ -215,7 +215,13 @@ Where the **real** bodies are: in domains on their marks from *Swap* on, 16 stud
 | Mark *Swap* | `Fighters.place` on marks, Arena = "DomainN" | `World.Lighting`, own sky; the shell appears for those outside |
 | Mark *Rule* | `Domain` rules begin | |
 | *Return*: start of the hand-back shot | Unlocked, 0.3 s safe; `scene.Returned` | Buttons and camera are the player's again, the blend runs on |
-| End | Back to the old places or `Place.freeSpot` | `World.Break` 0.6 s, everything cleaned |
+| End | Back to the old places or `Place.freeSpot` | The shell falls at once, `World.Break` 0.6 s, everything cleaned |
+
+**No cover without a domain.** Messages get lost and people arrive in the middle, so what stands is not a matter of messages: for every
+slot in use the server keeps a folder `workspace.Interiors.Slot<n>` with the attributes `Cover` (where it stands), `Character` and,
+in a clash, `Against`. Four times a second `client/Scenes/DomainWatch` compares it with what this screen shows. After a second of
+disagreement the server is right: covers and rooms go or appear. On the server a mistake in a character's `Domain` rules is
+caught, reported, and closes the domain; it can't leave the room taken or people inside.
 
 **Letterbox, titles, subtitles** go as `Events.LetterboxChanged`, `Titled`, `Said` to the interface; ScenePlayer draws nothing itself. **Sound:** `Sounds.hush("Scene", true)` for silences. **Restore list:** CUTSCENES.md, section 7.
 **`Scenes.play` on the server** returns at once; `scene:Mark("Hit")` yields until the mark. If the scene is stopped, the waiting thread is cancelled with its Maid. What has to happen when everybody can act again goes into `scene.Returned`, tidying up into `scene.Ended`. `Holds` names the one fighter whose running move the scene only pauses (`SlowMotion.hold`); everybody else's is over.

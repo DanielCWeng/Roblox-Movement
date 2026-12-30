@@ -10,6 +10,7 @@ local ChessClock = require("@game/ReplicatedStorage/Shared/Core/ChessClock")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
+local Domains = require("../Fight/Domains")
 local Driver = require("./Driver")
 local EvalBar = require("@game/ReplicatedStorage/Shared/Core/EvalBar")
 local Events = require("../Events")
@@ -152,9 +153,9 @@ local function awakenWithin(fighter: Fighter): number?
 	local rules = Config.Fight.Awakening
 	local now = Fighters.time(fighter)
 	if Awakenings.isAwake(fighter) then
-		local mayOpen = fighter.Character.Awakening.Opens ~= "Domain"
-			and fighter.Eval.domainsOpened < rules.DomainsPerAwakening
+		local mayOpen = fighter.Eval.domainsOpened < rules.DomainsPerAwakening
 			and now >= fighter.Eval.domainRetryAt
+			and (fighter.Character.Ultimate ~= nil or Domains.refusal(fighter) == nil)
 		return if mayOpen then Config.Fight.Domain.CastRadius * 0.7 else nil
 	end
 	local full = if fighter.Character.Meter == "Score"
@@ -163,7 +164,7 @@ local function awakenWithin(fighter: Fighter): number?
 	if not full then
 		return nil
 	end
-	return if fighter.Character.Awakening.Opens == "Domain" then Config.Fight.Domain.CastRadius * 0.7 else AWAKEN_FROM
+	return AWAKEN_FROM
 end
 
 local function canEscape(fighter: Fighter): boolean

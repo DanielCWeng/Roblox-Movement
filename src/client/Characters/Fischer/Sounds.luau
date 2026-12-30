@@ -175,7 +175,6 @@ return {
 	SceneLamp = scene({ { Ids = click, Pitch = 0.5 }, { Ids = wood, Pitch = 0.5, Volume = 0.5 } }),
 	SceneLampsBack = scene({ { Ids = click, Pitch = 0.75 }, { Ids = low, Pitch = 1.6, Volume = 0.4 } }),
 	SceneTick = scene({ { Ids = click, Pitch = 1.6, Volume = 0.45 } }),
-	SceneTickNear = scene({ { Ids = click, Pitch = 1.5, Volume = 0.9 } }),
 	SceneCreak = scene({ { Ids = swing, Pitch = 0.36, Volume = 0.4 }, { Ids = low, Pitch = 2, Volume = 0.2 } }),
 	SceneFlag = scene({ { Ids = click, Pitch = 0.7 }, { Ids = wood, Pitch = 0.8, Volume = 0.6 } }),
 	SceneOneCrack = scene({
@@ -203,9 +202,4 @@ return {
 	}),
 	SceneClap = scene({ { Ids = wood, Pitch = 1.5, Volume = 0.35 } }),
 	SceneHall = scene({ { Ids = cheer, Pitch = 0.95, Volume = 0.9 } }),
-	SceneHallQuiet = scene({ { Ids = cheer, Pitch = 0.9, Volume = 0.35 } }),
-	SceneKing = scene({
-		{ Ids = wood, Pitch = 1.1, Volume = 0.8 },
-		{ Ids = wood, Pitch = 1.3, Volume = 0.4, Delay = 0.12 },
-	}),
 }

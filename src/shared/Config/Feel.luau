@@ -265,7 +265,7 @@ Feel.Camera = {
 	WallRadius = 0.4,
 	SceneBlendSeconds = 0.35,
 	-- After a scene: a way home longer than this, or a turn wider than this, is a cut and not a flight.
-	CutHomeStuds = 60,
+	CutHomeStuds = 18,
 	CutHomeDegrees = 100,
 	AroundHeadStuds = 3.5, -- the flight home passes the own head at least this far away
 }

@@ -5,11 +5,9 @@ local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Costume = require("../Costume")
-local Eye = require("./Eye")
 local Fx = require("../../../Fx/Fx")
 local Hall = require("../World/Hall")
 local HeroHand = require("../../../Model/HeroHand")
-local Impacts = require("./Impacts")
 local Look = require("../Look")
 local Marks = require("../../../Scenes/Marks")
 local Pictures = require("../../../Scenes/Pictures")
@@ -56,10 +54,15 @@ local function victimIn(stage: Stage, spot: CFrame): number
 	return shown
 end
 
--- The sound of the world goes with the headphones, and the colour with it.
+local PULL = 0.5 -- speed of the gesture
+
+-- The sound of the world goes with the headphones, and the colour with it. Then he looks up.
 local function headphonesOff(stage: Stage)
-	stage:Pose(1, "PhonesOff")
-	stage:Sound("ScenePhones", 0.12)
+	stage:Pose(1, "PhonesOff", { Speed = PULL })
+	stage:Sound("ScenePhones", 0.12 / PULL)
+	if stage.Short then
+		stage:Sound("SceneSlap", stage.Seconds - 0.02) -- the hand itself is only in the full version
+	end
 	stage:Rim(1, MINT, { Side = 1 })
 	stage:Grade({ Contrast = 0.25, Brightness = -0.1 })
 	stage:Focus(3.6, 1.6, 0.6)
@@ -71,12 +74,12 @@ local function headphonesOff(stage: Stage)
 	Props.plain(own)
 	Props.plainEyes(own)
 	Costume.show(own.Costume.Can, false)
-	Fx.tint(DRAIN, { Saturation = -0.75, Brightness = 0.02 }, 0.5)
+	Fx.tint(DRAIN, { Saturation = -0.75, Brightness = 0.02 }, 0.8)
 	stage.SceneMaid:Add(function()
 		Fx.tint(DRAIN, nil, 0.05)
 	end)
 	stage:Each(function(t)
-		Props.phones(own, (t - 0.13) / 0.27) -- as in the pose
+		Props.phones(own, (t * PULL - 0.13) / 0.27) -- as in the pose
 	end)
 end
 
@@ -108,17 +111,78 @@ local function handAt(stage: Stage, high: number, tip: number): CFrame
 		* CFrame.new(0.05, 0, 0.75)
 end
 
-local function theHand(stage: Stage)
+-- The slap as three drawn pictures: light on night, night on paper, night on mint with the dial of the clock.
+type Slap = { Ground: Color3, Hand: Color3, Clock: Color3, Marks: Color3, Rays: Color3, At: number }
+local DEEP = Color3.fromRGB(16, 44, 48)
+local FALLS, HITS = 0.64, 0.78 -- seconds: the hand hangs there until then, and then it doesn't
+local SLAPS: { Slap } = {
+	{ Ground = NIGHT, Hand = MINT, Clock = DEEP, Marks = PAPER, Rays = MINT, At = HITS },
+	{ Ground = PAPER, Hand = NIGHT, Clock = MINT, Marks = NIGHT, Rays = NIGHT, At = HITS + 0.09 },
+	{ Ground = MINT, Hand = NIGHT, Clock = PAPER, Marks = NIGHT, Rays = DEEP, At = HITS + 0.18 }, -- and this one stays
+}
+
+-- Draws the picture with this number over the whole view.
+local function slapPictures(stage: Stage, clock: Model, hand: Model): (index: number) -> ()
+	local middle = stage.Origin * CLOCK_AT * CFrame.new(BUTTON)
+	local ground = Props.bar(NIGHT, stage.Folder, stage.Maid)
+	ground.CFrame = AWAY
+	local random = Random.new(10)
+	local rays: { { Part: BasePart, At: CFrame } } = {}
+	for i = 1, 44 do
+		local turn = i / 44 * math.pi * 2 + random:NextNumber(-0.05, 0.05)
+		local long, from = random:NextNumber(3, 9), random:NextNumber(2.1, 3.4)
+		local ray = Props.bar(MINT, stage.Folder, stage.Maid)
+		ray.Size = Vector3.new(random:NextNumber(0.05, 0.26), long, 0.05)
+		ray.CFrame = AWAY
+		rays[i] = {
+			Part = ray,
+			At = middle * CFrame.new(0, 0, 1.2) * CFrame.Angles(0, 0, turn) * CFrame.new(0, from + long / 2, 0),
+		}
+	end
+	local dial = {}
+	for i = 1, 12 do
+		local mark = Props.bar(AMBER, stage.Folder, stage.Maid)
+		mark.Size = Vector3.new(if i % 3 == 0 then 0.5 else 0.26, 1.1, 0.05)
+		mark.CFrame = AWAY
+		dial[i] = mark
+	end
+	return function(index)
+		local look = SLAPS[index]
+		ground.Size, ground.CFrame = Vector3.new(90, 60, 0.1), middle * CFrame.new(0, 0, 6)
+		ground.Color = look.Ground
+		Props.flat(clock, look.Clock)
+		Props.flat(hand, look.Hand)
+		for _, name in { "Hour1", "Hour-1", "Hand1", "Hand-1", "Button1", "Button-1" } do
+			local part = clock:FindFirstChild(name, true) :: BasePart?
+			if part then
+				part.Color = look.Marks
+			end
+		end
+		for i, ray in rays do
+			ray.Part.CFrame = ray.At
+			ray.Part.Color = if i % 5 == 0 then look.Marks else look.Rays
+		end
+		for i, mark in dial do
+			mark.CFrame = if index == 3
+				then middle * CFrame.new(0, 0, 1) * CFrame.Angles(0, 0, -i * math.pi / 6) * CFrame.new(0, 3.5, 0)
+				else AWAY
+		end
+	end
+end
+
+-- A hand as big as he is hangs over the clock, one tick, and then the only blow of this scene: from here on it is his time.
+local function theSlap(stage: Stage)
 	stage:Pose(1, if stage.Close then "Waits" else "HandFalls")
-	stage:Sound("SceneHeart", 0.05)
-	stage:Sound("SceneTick", 0.42)
+	stage:Swell(0.05, FALLS - 0.04)
+	stage:Sound("SceneTick", FALLS - 0.02)
+	stage:Blow("SceneSlap", HITS)
 	if not stage.Close then
 		return
 	end
 	stage:World("Dark")
-	stage:Twos(0, 0.5)
-	stage:Rim(1, MINT, { Side = -1 })
-	stage:Draw(0.5, 0.15, Marks.streaks(PAPER, -90, { Count = 22, Wide = 0.025, Layer = 0 }))
+	stage:Rim(1, MINT, { Side = -1, To = HITS })
+	stage:Shake(HITS, Vector3.new(0, -0.35, 0), 0.25, 3)
+	stage:Draw(FALLS, HITS - FALLS, Marks.streaks(PAPER, -90, { Count = 22, Wide = 0.025, Layer = 0 }))
 	Air.motes(
 		stage,
 		Vector3.new(0, 4, -3),
@@ -126,7 +190,7 @@ local function theHand(stage: Stage)
 		{ Count = 30, Size = 0.07, Color = MINT, Glow = true }
 	)
 	Fx.tint(DRAIN, nil, 0)
-	local _, hand = clockAndHand(stage)
+	local clock, hand = clockAndHand(stage)
 	local own = stage.Cast[1]
 	if own then
 		Props.plainEyes(own)
@@ -143,83 +207,33 @@ local function theHand(stage: Stage)
 		glow.Parent = stage.Folder
 		stage.Maid:Add(glow)
 	end
+	local draw = slapPictures(stage, clock, hand.Model)
+	local lights, shown = false, 0
 	stage:Each(function(t)
-		if own then
-			Props.phones(own, 1)
+		if t < HITS then
+			if own then
+				Props.phones(own, 1)
+			end
+			local fallen = Props.falls((t - FALLS) / (HITS - FALLS))
+			local breathes = 0.1 * math.sin(t * 6)
+			hand.Model:PivotTo(handAt(stage, (1.9 + breathes) * (1 - fallen) - PRESS * fallen, 16 - 12 * fallen))
+			return
 		end
-		-- Hangs in the air, and then doesn't.
-		local u = math.clamp(t / stage.Seconds, 0, 1)
-		hand.Model:PivotTo(handAt(stage, 1.75 * (1 - u ^ 6) + 0.14 * math.sin(u * 5) + 0.1, 16 - 10 * u))
-	end)
-end
-
--- The slap as three drawn pictures: light on night, night on paper, night on mint with the dial of the clock.
-type Slap = { Ground: Color3, Hand: Color3, Clock: Color3, Marks: Color3, Rays: Color3 }
-local DEEP = Color3.fromRGB(16, 44, 48)
-local SLAPS: { Slap } = {
-	{ Ground = NIGHT, Hand = MINT, Clock = DEEP, Marks = PAPER, Rays = MINT },
-	{ Ground = PAPER, Hand = NIGHT, Clock = MINT, Marks = NIGHT, Rays = NIGHT },
-	{ Ground = MINT, Hand = NIGHT, Clock = PAPER, Marks = NIGHT, Rays = DEEP },
-}
-
-local function theSlap(stage: Stage)
-	stage:Pose(1, "Slapped")
-	stage:Sound("SceneSlap")
-	if not stage.Close then
-		return
-	end
-	stage:World("Void")
-	stage:Shake(0, Vector3.new(0, -0.35, 0), 0.25, 3)
-	local clock, hand = clockAndHand(stage)
-	hand.Model:PivotTo(handAt(stage, -PRESS, 4))
-	local middle = stage.Origin * CLOCK_AT * CFrame.new(BUTTON)
-	local ground = Props.bar(NIGHT, stage.Folder, stage.Maid)
-	ground.Size, ground.CFrame = Vector3.new(90, 60, 0.1), middle * CFrame.new(0, 0, 6)
-	local random = Random.new(10)
-	local rays: { BasePart } = {}
-	for i = 1, 44 do
-		local turn = i / 44 * math.pi * 2 + random:NextNumber(-0.05, 0.05)
-		local long, from = random:NextNumber(3, 9), random:NextNumber(2.1, 3.4)
-		local ray = Props.bar(MINT, stage.Folder, stage.Maid)
-		ray.Size = Vector3.new(random:NextNumber(0.05, 0.26), long, 0.05)
-		ray.CFrame = middle * CFrame.new(0, 0, 1.2) * CFrame.Angles(0, 0, turn) * CFrame.new(0, from + long / 2, 0)
-		rays[i] = ray
-	end
-	local dial = {}
-	for i = 1, 12 do
-		local mark = Props.bar(AMBER, stage.Folder, stage.Maid)
-		mark.Size = Vector3.new(if i % 3 == 0 then 0.5 else 0.26, 1.1, 0.05)
-		dial[i] = mark
-	end
-	local function show(index: number)
-		local look = SLAPS[index]
-		ground.Color = look.Ground
-		Props.flat(clock, look.Clock)
-		Props.flat(hand.Model, look.Hand)
-		for _, name in { "Hour1", "Hour-1", "Hand1", "Hand-1", "Button1", "Button-1" } do
-			local part = clock:FindFirstChild(name, true) :: BasePart?
-			if part then
-				part.Color = look.Marks
+		stage:Place(1, AWAY)
+		if shown == 0 then
+			hand.Model:PivotTo(handAt(stage, -PRESS, 4))
+			-- Light papers count as a flash like any other: whoever wants none keeps the dark one.
+			lights = not Pictures.isCalm() and Screen.mayFlash()
+		end
+		local index = 1
+		for i, slap in SLAPS do
+			if lights and t >= slap.At - 1e-3 then
+				index = i
 			end
 		end
-		for i, ray in rays do
-			ray.Color = if i % 5 == 0 then look.Marks else look.Rays
-		end
-		for i, mark in dial do
-			mark.CFrame = if index == 3
-				then middle * CFrame.new(0, 0, 1) * CFrame.Angles(0, 0, -i * math.pi / 6) * CFrame.new(0, 3.5, 0)
-				else AWAY
-		end
-	end
-	-- Light papers count as a flash like any other: whoever wants none keeps the dark one.
-	local lights = not Pictures.isCalm() and Screen.mayFlash()
-	local shown = 0
-	stage:Each(function(t)
-		stage:Place(1, AWAY)
-		local index = if lights then math.clamp(math.floor(t / stage.Seconds * #SLAPS) + 1, 1, #SLAPS) else 1
 		if index ~= shown then
 			shown = index
-			show(index)
+			draw(index)
 		end
 	end)
 end
@@ -228,31 +242,26 @@ end
 -- Inside
 ------------------------------------------------------------------------------------------------
 
-local function theEye(stage: Stage)
-	stage:World("Dark")
-	stage:Sound("SceneTick", 0.34)
-	if stage.Close then
-		Fx.tint(DRAIN, nil, 0)
-		stage:Shake(0.3, Vector3.new(0, 0.02, 0), 0.2, 1.5)
-		stage:Draw(0.05, 0.12, Marks.lines(MINT, { Inner = 1.25, Wide = 0.05, Count = 44 }))
-		stage:Draw(0.5, 0.1, Marks.lines(PAPER, { Inner = 0.7, Wide = 0.06, Count = 50 }))
-		Eye.open(stage, stage.Origin * CFrame.new(0, 4.6, 1))
-	end
-end
-
 -- They fall into it: away from us, over and over, smaller and smaller.
 local function everyLine(stage: Stage)
 	stage:World("Void")
 	local shown = victimIn(stage, AWAY)
 	stage:Pose(shown, "Held", { Fade = 0 })
 	stage:Face(shown, "Shock")
-	stage:Rim(shown, MINT, { Side = 1, Width = 0.1 })
+	stage:Rim(shown, PAPER, { Side = 1, Width = 0.14 })
+	local body = stage.Cast[shown]
+	if body then
+		local light = Instance.new("PointLight") -- nothing else down here shines on them
+		light.Brightness, light.Range, light.Color, light.Shadows = 3, 12, PAPER, false
+		light.Parent = body.Root
+		stage.Maid:Add(light)
+	end
 	stage:Draw(0, stage.Seconds, Marks.lines(Color3.fromRGB(46, 122, 120), { Inner = 1.15, Wide = 0.03, Count = 42 }))
 	stage:Each(function(t)
 		local u = t / stage.Seconds
 		stage:Place(
 			shown,
-			CFrame.new(0.9 - 1.4 * u, 2.4 + 0.8 * u, -5 - 30 * u ^ 1.7)
+			CFrame.new(0.9 - 1.2 * u, 1.8 + 0.6 * u, -4.5 - 26 * u ^ 2.6)
 				* CFrame.new(0, 3, 0)
 				* CFrame.Angles(math.rad(-40 - 200 * u), math.pi + 0.5 + u, 0.4 * u)
 				* CFrame.new(0, -3, 0)
@@ -265,13 +274,13 @@ local function everyLine(stage: Stage)
 	end
 end
 
-local FLAG_TICKS = 0.6 -- seconds into the hall: the dial moves, and the water with it
+local FLAG_TICKS = 0.9 -- seconds into the hall: the dial moves, and the water with it
 
 -- The trees grow while we move away: it has been this big all the time.
 local function theHall(stage: Stage)
 	everyVictim(stage, "LookUp", { Speed = 0.8 })
 	stage:Sound("SceneOrgan")
-	stage:Sound("SceneTick", FLAG_TICKS)
+	stage:Blow("SceneTick", FLAG_TICKS)
 	local shown = victimIn(stage, ALONE)
 	stage:Rim(shown, MINT, { Side = 1, Width = 0.09 })
 	stage:Shake(FLAG_TICKS, Vector3.new(0, 0.5, 0), 0.5, 1.5)
@@ -291,33 +300,22 @@ local function theHall(stage: Stage)
 		Hall.grow(hall, 1)
 	end)
 	stage:Each(function(t)
-		Hall.grow(hall, Props.over(0.15 + (t - FLAG_TICKS * 0.5) / (stage.Seconds * 0.45)))
+		Hall.grow(hall, Props.over(0.15 + (t - 0.35) / (stage.Seconds * 0.45)))
 	end)
 end
 
--- What they could do: three beginnings, none of which gets anywhere.
+-- What they could do: beginnings, none of which gets anywhere.
 local TRIES = {
-	{ Pose = "Fists", At = Vector3.new(-3.3, 0, 0.8), From = 0.1 },
 	{ Pose = "Escape", At = Vector3.new(3.3, 0, 0.8), From = 0.2 },
 	{ Pose = "ThrowsArms", At = Vector3.new(1.2, 0, 3.4), From = 0.1 },
 }
 local GHOST = Color3.fromRGB(70, 150, 148)
-local BREAKS_AT = 0.66 -- it is too much
 local STREAM = 64 -- arrows into the head
 
-local function tooManyMoves(stage: Stage)
-	local shown = victimIn(stage, ALONE_FACING)
-	stage:Impact(BREAKS_AT, Impacts.overload(shown))
-	everyVictim(stage, "Trapped", { Speed = 0.6 })
-	everyVictim(stage, "Shield", { At = BREAKS_AT, Fade = 0, From = 0.1, Speed = 0.6 })
-	stage:Face(shown, "Shock")
-	stage:Rim(shown, MINT, { Side = -1 })
-	stage:Shake(BREAKS_AT, Vector3.new(0.15, 0.15, 0), 0.35, 5)
-	stage:Grade({ Contrast = 0.15 })
-	stage:Sound("SceneTicks")
-	stage:Sound("SceneSlap", BREAKS_AT)
+-- Draws every move they could make until `t` says that it is over.
+local function everyMove(stage: Stage, shown: number, over: number)
 	local victim = stage.Cast[shown]
-	if not (stage.Close and victim) then
+	if not victim then
 		return
 	end
 	local feet = stage.Origin * ALONE_FACING
@@ -340,6 +338,15 @@ local function tooManyMoves(stage: Stage)
 		arrows[i] = { Arrow = arrow, Way = way, Born = random:NextNumber(-0.2, 1), Long = random:NextNumber(1.6, 3.6) }
 	end
 	stage:Each(function(t)
+		if t >= over then
+			for _, shade in shades do
+				shade.Fade(1)
+			end
+			for _, one in arrows do
+				one.Arrow.Hide()
+			end
+			return
+		end
 		for i, try in TRIES do
 			-- Steps out of them, begins, stops, and begins again.
 			local own = (t * 1.6 + i * 0.31) % 1
@@ -363,27 +370,34 @@ local function tooManyMoves(stage: Stage)
 	end)
 end
 
-local FLICK_AT = 0.75 -- the guaranteed hit (Marks.Rule) is this tick
+local FLICK_AT = 1 -- the guaranteed hit (Marks.Rule) is this tick
 local FLICKS_AFTER = 38 / 60 -- in his pose
 local HANGS_AT = 6.95 -- height of the clock over them
 
+-- They could do anything, and all of it at once. He strolls in, touches a clock, and it is quiet: one move is left.
 local function yourMove(stage: Stage)
 	-- With the hand that is away from the camera, so that we see his face.
 	stage:Pose(1, "FlicksClock", { Speed = FLICKS_AFTER / FLICK_AT, Mirror = true })
-	everyVictim(stage, "Frozen")
-	stage:Impact(FLICK_AT, Impacts.flick())
+	everyVictim(stage, "Trapped", { Speed = 0.6 })
+	everyVictim(stage, "Frozen", { At = FLICK_AT, Fade = 0.06 })
+	local shown = victimIn(stage, ALONE_FACING)
+	stage:Face(shown, "Shock")
+	stage:Slow(FLICK_AT + 0.02, 0.25, 0.15)
 	stage:Rim(1, MINT, { Side = -1 })
 	stage:Shake(FLICK_AT, Vector3.new(0.12, 0.12, 0), 0.3, -4)
 	stage:Smear(1, "LeftHand", FLICK_AT - 0.06, 0.12, MINT)
 	stage:Smear(1, "RightHand", FLICK_AT - 0.06, 0.12, MINT)
 	stage:Sound("SceneStep", 0.1)
-	stage:Sound("SceneStep", 0.42)
-	stage:Sound("SceneTick", FLICK_AT)
-	stage:Sound("SceneBeat", FLICK_AT + 0.05)
+	stage:Sound("SceneStep", 0.5)
+	stage:Sound("SceneTicks")
+	stage:Swell(0.2, FLICK_AT - 0.06) -- and all of it stops
+	stage:Blow("SceneTick", FLICK_AT)
+	stage:Sound("SceneBeat", FLICK_AT + 0.3)
 	if not stage.Close then
 		return
 	end
-	stage:Rim(victimIn(stage, ALONE_FACING), PAPER, { Side = 1 })
+	stage:Rim(shown, PAPER, { Side = 1 })
+	everyMove(stage, shown, FLICK_AT)
 	Air.motes(
 		stage,
 		Vector3.new(0, 5, -16),
@@ -400,7 +414,7 @@ local function yourMove(stage: Stage)
 	end
 	stage:Each(function(t)
 		-- He walks past them and is standing when his finger gets there.
-		local walked = Props.smooth(t / 0.62)
+		local walked = Props.smooth(t / (FLICK_AT - 0.12))
 		stage:Place(1, CFrame.new(5.8 - 3.5 * walked, 0, -13.6 - 1.3 * walked) * Build.turn(0, 78 + 30 * walked, 0))
 		local since = t - FLICK_AT
 		local swing = if since > 0 then math.exp(-6 * since) * math.sin(since * 30) * 0.3 else 0
@@ -420,11 +434,8 @@ end
 
 return {
 	["Headphones off"] = headphonesOff,
-	["The hand"] = theHand,
 	["The slap"] = theSlap,
-	["The eye"] = theEye,
 	["Every line"] = everyLine,
 	["The hall of moves"] = theHall,
-	["Too many moves"] = tooManyMoves,
 	["Your move"] = yourMove,
 }

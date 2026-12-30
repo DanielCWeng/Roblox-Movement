@@ -30,25 +30,29 @@ return Types.character({
 	Special = "NoComment",
 	Awakening = {
 		Name = "Still Leading",
-		Hint = "Three lost and still first. He heals faster than you can hurt him, until the applause runs out.",
+		Hint = "Three lost and still first. He heals until the applause runs out, and every blow puts out lamps behind him.",
 		Slots = { "RapidPawns", "CurtainCall", "Louder", "Rollercoaster" },
 		Special = "Swagger",
-		Opens = "Domain",
-		Seconds = 20,
-		Params = { HealPerSecond = 9, DamageToEnd = 120, Bulbs = 12, HalfSeconds = 10, HalfHeal = 5 },
+		Seconds = 30,
+		Params = {
+			HealPerSecond = 3,
+			DamageToEnd = 120, -- it ends early when so much has got through
+			Bulbs = 12,
+			-- What All the Stars Aligned adds when he comes home from it.
+			Won = { Seconds = 20, HealPerSecond = 9 },
+			Lost = { Seconds = 10, HealPerSecond = 5 },
+		},
 	},
 	Domain = {
 		Id = "StarsAligned",
 		Name = "All the Stars Aligned",
-		Hint = "Four rounds. He wins one by landing two different show moves, you win it by stopping two. The fourth always pays him half.",
+		Hint = "Four rounds. Landing two different skills wins him one, and the show. Stopping two of them wins it for you. Even four lost pay him a little.",
 		Seconds = 40,
 		Params = {
 			Rounds = 4,
 			RoundSeconds = 10,
 			ShowMovesToWin = 2,
 			StopsToWin = 2,
-			FourthPaysHalf = true,
-			NoAudienceRefund = 0.75,
 		},
 	},
 	Moves = {
@@ -334,7 +338,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "All the Stars Aligned",
-			Hint = "Press G with a full bar. The show starts at once.",
+			Hint = "Awakened, press G again. Win a round and the applause starts over.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -343,34 +347,22 @@ return Types.character({
 	},
 	Scenes = {
 		Domain = {
-			Full = 7.45,
-			Short = 2.45,
+			Full = 8.7,
+			Short = 2.9,
 			WindUp = 1.25,
-			Marks = { Swap = 1.25, Rule = 4.2, Return = 6.65 },
-			ShortMarks = { Swap = 1.25, Rule = 2.05, Return = 2.05 },
+			Marks = { Swap = 1.25, Rule = 5.75, Return = 8.2 },
+			ShortMarks = { Swap = 1.25, Rule = 2.55, Return = 2.55 },
 		},
 		-- They end on the board: the camera only comes back when the next round does.
-		Round = { Full = 2.9, Short = 1.2, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.2 } },
-		RoundLost = { Full = 2.9, Short = 1.2, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.2 } },
-		-- Out: the tent opens, and a moment later everybody is back on the map.
-		Awakening = {
-			Full = 4.8,
-			Short = 1.5,
-			Marks = { Out = 3.6, Return = 4.4 },
-			ShortMarks = { Out = 0.55, Return = 1.2 },
-		},
-		AwakeningEarly = {
-			Full = 3.3,
-			Short = 1.5,
-			Marks = { Out = 2.1, Return = 2.9 },
-			ShortMarks = { Out = 0.55, Return = 1.2 },
-		},
-		Finisher = { Full = 3.95, Short = 1.95, Marks = { Hit = 2.45 }, ShortMarks = { Hit = 1.1 } },
-		Strike = { Full = 1.8, Cut = true, Marks = {}, ShortMarks = {} },
-		Answer = { Full = 1.3, Cut = true, Marks = {}, ShortMarks = {} },
-		LastHit = { Full = 2.15, Cut = true, Marks = {}, ShortMarks = {} },
-		Entrance = { Full = 2.25, Cut = true, Marks = {}, ShortMarks = {} },
-		Victory = { Full = 2.4, Cut = true, Marks = {}, ShortMarks = {} },
+		Round = { Full = 2.9, Short = 1.5, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.5 } },
+		RoundLost = { Full = 2.9, Short = 1.5, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.5 } },
+		Awakening = { Full = 4.95, Short = 2.65, Marks = { Return = 4.55 }, ShortMarks = { Return = 2.35 } },
+		Finisher = { Full = 5, Short = 2.7, Marks = { Hit = 3.34 }, ShortMarks = { Hit = 1.54 } },
+		Strike = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
+		Answer = { Full = 1.45, Cut = true, Marks = {}, ShortMarks = {} },
+		LastHit = { Full = 1.55, Cut = true, Marks = {}, ShortMarks = {} },
+		Entrance = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
+		Victory = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
 		Awakening = "Three lost. Still leading.",

@@ -56,9 +56,9 @@ Fight.Domain = {
 	ShellHeight = 18,
 	ShellHealth = 100, -- people outside can break it
 	CloseSeconds = 0.6, -- the world falls apart around them, then they are back
-	EmptySeconds = 1.2, -- it closes when nobody but the owner is left
+	EmptySeconds = 0.7, -- after the last one but the owner has gone; with CloseSeconds never more than 1.5
+	DoubtSeconds = 1, -- a client whose picture disagrees with the server for so long believes the server
 	ShellMapDamageMultiplier = 2,
-	CancelKeepsEval = 0.5,
 	MinSecondsBetweenPerVictim = 20,
 	Slots = 4, -- interiors that can be open at once
 	MaxVictims = 6,
@@ -88,31 +88,29 @@ Fight.KingWalk = {
 
 Fight.Scenes = {
 	MaxSeconds = 9,
-	Setting = { "Full", "Short", "Off" },
 	FullAgainAfterSeconds = 180, -- per caster and scene
-	FullFinisherEverySeconds = 60,
 	WatchdogSeconds = 0.5,
 	LateSkipSeconds = 1,
-	SkipHoldSeconds = 0.4, -- hold jump, when no other player is involved
+	SkipHoldSeconds = 0.4, -- hold jump; with several players involved, all of them have to
 	HandBack = { Full = 0.4, Short = 0.3, Cut = 0.15 }, -- seconds of the last shot; everybody can act from its start on
 	LetterboxHeight = 0.11,
 	LetterboxSeconds = 0.12,
 	-- The scenes that belong to nobody, like Character.Scenes.
 	Shared = {
-		ClashOpen = { Full = 4.22, Short = 1.4, Marks = { Swap = 2.02 }, ShortMarks = { Swap = 0.4 } },
-		ClashEnd = {
-			Full = 1.95,
-			Short = 1.95,
-			Marks = { Rule = 1.2, Return = 1.65 },
-			ShortMarks = { Rule = 1.2, Return = 1.65 },
-		},
-		Collide = { Full = 1.7, Cut = true, Marks = { Return = 1.6 }, ShortMarks = {} }, -- a signature cut, see Fight.Cuts
-		DoubleKingWalk = {
+		ClashOpen = {
 			Full = 5.55,
-			Short = 1.8,
-			Marks = { Hit = 4.2, Return = 5.15 },
-			ShortMarks = { Hit = 0.6, Return = 1.4 },
+			Short = 2.6,
+			Marks = { Swap = 3.35, Return = 5.1 },
+			ShortMarks = { Swap = 0.8, Return = 2.3 },
 		},
+		ClashEnd = {
+			Full = 3.1,
+			Short = 2.55,
+			Marks = { Rule = 1.9, Return = 2.75 },
+			ShortMarks = { Rule = 1.6, Return = 2.25 },
+		},
+		Collide = { Full = 1.5, Cut = true, Marks = { Return = 1.4 }, ShortMarks = {} }, -- a signature cut, see Fight.Cuts
+		DoubleKingWalk = { Full = 6.85, Short = 2.9, Marks = { Hit = 4.85 }, ShortMarks = { Hit = 1.4 } },
 	},
 	BystanderRadius = 60,
 }

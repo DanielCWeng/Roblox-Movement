@@ -56,6 +56,9 @@ local ARC = math.rad(Config.Fight.Domain.ArcDegrees)
 local MARK = Config.Fight.Domain.MarkDistance
 local STILL: Doubles.Beat = { Pose = "Idle", At = 0, Speed = 1, Fade = 0, Mirror = false, From = 0 }
 
+local SWELL_BEATS, SWELL_RUSH = 9, 1.7
+local TAIL_AFTER = 0.05 -- seconds: what still rolls when the blow is over
+
 local SceneStage = {}
 
 -- Where somebody stands if the shot says nothing: the first in the middle, the others opposite on a circle.
@@ -205,6 +208,30 @@ function SceneStage.begin(scene: Scene, entry: ShotList.Entry, lensAt: (number) 
 			})
 		end,
 	} :: any
+	stage.Swell = function(_, from, hush)
+		if not scene.Close then
+			return
+		end
+		for i = 0, SWELL_BEATS - 1 do
+			local u = i / SWELL_BEATS
+			table.insert(waiting, {
+				At = from + (hush - from) * (1 - (1 - u) ^ SWELL_RUSH),
+				Act = function()
+					Sounds.play("SwellBeat", nil, { Volume = 0.25 + 0.75 * u, Pitch = 0.7 + 0.6 * u })
+				end,
+			})
+		end
+		table.insert(waiting, {
+			At = hush,
+			Act = function()
+				Sounds.cut("Scene")
+			end,
+		})
+	end
+	stage.Blow = function(self, name, at)
+		self:Sound(name, at)
+		self:Sound("SceneTail", at + TAIL_AFTER)
+	end
 	running = {
 		Stage = stage,
 		Entry = entry,

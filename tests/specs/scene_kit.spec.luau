@@ -2,6 +2,7 @@
 
 local Flicker = require("../../src/shared/Core/Flicker")
 local ShotList = require("../../src/shared/Core/ShotList")
+local ShotTime = require("../../src/shared/Core/ShotTime")
 
 local function vec(x: number, y: number, z: number)
 	return { x, y, z }
@@ -34,6 +35,32 @@ return function(T)
 			T.near(x(0.6), 8, 1e-6)
 			T.near(x(5), 8, 1e-6)
 			T.near((ShotList.view(entry, 0.9) :: any).Roll, 10, 1e-6)
+		end)
+	end)
+
+	T.describe("the two times of a shot", function()
+		-- Creeps before the blow, then the pictures stop everything.
+		local parts = {}
+		ShotTime.add(parts, { At = 1, Seconds = 0.5, Rate = 0 })
+		ShotTime.add(parts, { At = 0.9, Seconds = 0.4, Rate = 0.25 })
+		T.it("run together until somebody slows one of them", function()
+			T.near(ShotTime.own(parts, 0.6), 0.6, 1e-6)
+			T.near(ShotTime.own(parts, 0.9), 0.9, 1e-6)
+			T.near(ShotTime.own(parts, 1.1), 0.95, 1e-6)
+			T.near(ShotTime.own(parts, 1.3), 1, 1e-6)
+			T.near(ShotTime.own(parts, 1.6), 1, 1e-6)
+			T.near(ShotTime.own(parts, 2), 1.2, 1e-6)
+		end)
+		T.it("can be turned into each other", function()
+			for _, own in { 0, 0.5, 0.9, 0.95, 1, 1.2, 3 } do
+				T.near(ShotTime.own(parts, ShotTime.clock(parts, own)), own, 1e-6)
+			end
+			T.near(ShotTime.clock(parts, 1), 1.3, 1e-6, "a sound at the blow comes with its first picture")
+		end)
+		T.it("say which part is on", function()
+			local _, part, since = ShotTime.own(parts, 1.5)
+			T.eq(part and part.Rate, 0)
+			T.near(since, 0.2, 1e-6)
 		end)
 	end)
 

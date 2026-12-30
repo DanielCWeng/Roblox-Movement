@@ -69,7 +69,7 @@ Gamepad: D-pad left accepts while the card is visible; on touch the card is a bu
 | Waiting | until a board is free | Both go on playing in town: "Board free in about {n}" |
 | Countdown | 1.2 + 3 | A tile curtain closes, both stand 36 studs apart, hands are shaken in the distance (2 poses), 3, 2, 1 on the big clock, **"Start the clocks."** Both can turn, not move |
 | Fighting | ≤ 99 | Full health, cooldowns ready, clocks full. Eval 0 in the first round and carried over later |
-| (time over) | ≤ 20 | **Sudden death:** both lose 5 health per second, blocking doesn't matter |
+| (time over) | ≤ 20 | **Sudden death:** both lose 5 % of their full health per second, blocking doesn't matter |
 | BetweenRounds | 3 | Winner of the round poses, score on the board. Changing character is possible |
 | Result | ≤ 12 | "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
 
@@ -111,7 +111,7 @@ Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Pla
 - **Rank** from K.O.s: Pawn 0, Knight 50, Bishop 200, Rook 500, Queen 1000, King 2500, Grandmaster 10 000. Shown as a piece next to the name.
 - **Level** from XP; each one 100 Pawns. Level n → n + 1 costs 200 + 40 n: level 10 after about an evening. XP per K.O. 50, assist 20, duel 120 / 40, task 150. The same victim counts fully 5 times in 10 minutes, then a tenth.
 - **Three tasks a day**, the same for all, new at 00:00 UTC. 50 Pawns and 150 XP each, counted by the server, paid at once. No streak for coming back daily, no punishment for being away.
-- **Titles:** four per character in their data files, plus the ranks and: *Paper Crown* (streak 5), *Handshake* (first duel won), *Half a Point Each* (Double King Walk), *Looked Under the Table* (all secrets). One is worn over the name, in its colour.
+- **Titles:** four per character in their data files, plus the ranks and the four of `Config.Game.Titles`. One is worn over the name, in its colour.
   A character's plug-in reports with `Events.Deed`; those with `Duel = true` are counted by `server/Modes/Titles`.
 - **Boards in the Playing Hall and in the menu:** K.O.s, longest streak, duel rating, top 50 of all time, refreshed every 90 s; plus "this server".
 - **Roblox badges:** `Config.Game.Badges`, eight. They work without ids as cards of our own; when the owner enters an id, the Roblox badge is given too.

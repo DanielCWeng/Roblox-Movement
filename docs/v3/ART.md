@@ -120,7 +120,7 @@ colour, then paper squares that fall down.
 | Cold Warrior | A white edge, a door of light, cut-out shadows, flying paper sheets | One frame, then silence | Greys, leather, one white | Lamps go out near him, his shadow becomes longer | Any colour, any glow |
 | Wild Card | Square confetti, bulbs, playing boards that open, spotlights, flashbulbs | Opens like a show: ta-da, held a moment too long | Marquee gold, raspberry, deep violet | A ring of bulbs behind him, running light | Dirt, subtlety |
 
-**Limits.** At most 24 emitters and 400 loose squares in view on a computer, 10 and 120 on a phone. Small effects are dropped beyond 150 studs, all Tiny ones beyond 60.
+**Limits** (`Config.Art.Limits`). At most 24 emitters and 400 loose squares in view on a computer, 10 and 120 on a phone. Small effects are dropped beyond 150 studs, all Tiny ones beyond 60.
 Two full-screen flashes per second at most, never over 70 % strength; with "Bright flashes" off: 20 %. Everything pooled. No effect hides a fighter for more than 6 frames
 outside a cutscene. Every effect must work without its texture: the shapes are parts; textures only improve them.
 

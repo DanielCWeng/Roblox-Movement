@@ -50,7 +50,9 @@ Game.Duel = {
 	SafeSecondsAfter = 4,
 	Boards = 4, -- more than this and a duel waits for a free board
 	StartEval = 0, -- both start empty; Eval carries over between rounds
-	SuddenDeathSeconds = 20, -- time ran out: health drains until somebody falls
+	SuddenDeathSeconds = 20, -- time ran out: both lose their whole health over this time, until one falls
+	MaxRematches = 5,
+	DrawnRoundsAreADraw = 2, -- both fell on the same tick this often
 	Rating = { Start = 1000, Floor = 100, K = 32, KAfter = 16, KAfterGames = 30, SamePlayerPerDay = 3 },
 }
 
@@ -118,9 +120,30 @@ Game.Badges = {
 	Secrets = { Id = nil :: number?, Name = "Looked Under the Table", Task = "Find all five secrets" },
 }
 
-Game.Emotes = { WheelSlots = 8, CancelOnMove = true, CooldownSeconds = 1.5 }
+Game.Emotes = {
+	WheelSlots = 8,
+	CancelOnMove = true,
+	CooldownSeconds = 1.5,
+	CharacterUnlocks = { 0, 0, 10, 25 }, -- K.O.s with a character for each of its four own emotes
+	JoinRange = 8,
+}
 
-Game.Tutorial = { OfferAgainNever = true, MaxSecondsPerStep = 40 }
+-- Titles that belong to no character. Ranks are titles too, under their own names.
+Game.Titles = {
+	{ Id = "PaperCrown", Name = "Paper Crown", Task = "Reach a streak of 5" },
+	{ Id = "Handshake", Name = "Handshake", Task = "Win a duel" },
+	{ Id = "HalfPoint", Name = "Half a Point Each", Task = "Be part of a Double King Walk" },
+	{ Id = "UnderTable", Name = "Looked Under the Table", Task = "Find all five secrets" },
+}
+
+-- Full-screen menus protect you, but not as a way out of a fight.
+Game.MenuSafe = { AfterCombatSeconds = 5, MaxSeconds = 30 }
+
+-- Hardly anybody here: partners walk round the Board until enough people have come.
+Game.LonelyServer =
+	{ FewerThan = 3, AfterSeconds = 20, Partners = { "Clockwork Bishop", "Clockwork Rook" }, LeaveAt = 4 }
+
+Game.Tutorial = { OfferSeconds = 12, HelpAfterSeconds = 10, MaxSecondsPerStep = 40 }
 
 Game.Data = {
 	StoreName = "Players",

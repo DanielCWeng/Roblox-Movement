@@ -78,6 +78,7 @@ Fight.Scenes = {
 	FullFinisherEverySeconds = 60,
 	WatchdogSeconds = 0.5,
 	LateSkipSeconds = 1,
+	SkipHoldSeconds = 0.4, -- hold jump, when no other player is involved
 	LetterboxHeight = 0.11,
 	LetterboxSeconds = 0.12,
 	-- The scenes that belong to nobody, like Character.Scenes.

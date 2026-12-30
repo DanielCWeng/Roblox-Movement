@@ -116,6 +116,7 @@ Feel.Dash = {
 	SteerUntil = 0.75, -- part of the dash during which it can be steered
 	FrontConeDegrees = 50, -- stick within this of forward = front dash; within the same of back = back dash
 	NoDirection = "Front",
+	PerJump = 1, -- dashes in the air; they stop a rise, then you fall as usual
 	CancelStartupFrames = 6, -- a side or back dash may cancel the first frames of your own M1 or skill
 }
 

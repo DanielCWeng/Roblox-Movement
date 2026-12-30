@@ -50,6 +50,9 @@ own animation step. Never `RenderStepped` for anything that moves a body.
 **Sprint ends** when you attack, block, are hit, or move more than 55° away from forward with the lock on. After an attack it builds up again
 from the walk, 0.25 s later.
 
+**In the air.** Everything works, with these rules: one dash per jump, it stops a rise and you fall as usual afterwards; the front dash strikes the same way. M1s hit in the air and don't hold you up; hit 4 becomes the uppercut or the downslam (section 4). You can block, but not walk. A skill with an air version
+(`Air` in its data) becomes that one, every other can be used and falls with you. Awakening, domain and King Walks need ground under your feet: pressed in the air they wait in the buffer for the landing.
+
 **Slowdowns** are shares of walking speed, eased in over 0.08 s and out over 0.18 s: M1 55 %, skills 35 % unless the move says otherwise,
 recovery 55 %, block 45 %, hitstun and counters 0. The client applies them at the press; the server only confirms.
 

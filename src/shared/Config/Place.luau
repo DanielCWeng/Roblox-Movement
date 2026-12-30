@@ -78,7 +78,14 @@ Place.DuelBoards = { First = { 1500, 60, 0 }, Apart = 260, Size = 96, WallHeight
 Place.DomainSlots = { First = { -900, 1200, 0 }, Apart = 600, FloorRadius = 60, WallHeight = 80 }
 
 Place.Breakables = { ReturnSeconds = 25, DebrisSeconds = 4, MaxFlyingPieces = 40, WarnBeforeReturnSeconds = 1.5 }
-Place.Throwables = { Damage = 10, Speed = 85, Range = 70, Stun = 40, PickUpRange = 6, Count = 14 }
+Place.Throwables =
+	{ Damage = 10, Speed = 85, Range = 70, Stun = 40, PickUpRange = 6, NoEnemyWithin = 5, CarrySpeed = 0.8, Count = 14 }
+
+-- A launched fighter hits something: once per launch.
+Place.WallHit = { Damage = 3, ExtraDownFrames = 12, ThroughDamage = 4 }
+
+-- In the arch under the Tower.
+Place.Pendulum = { EverySeconds = 4, Damage = 8, Push = 14 }
 
 Place.Secrets = { "UnderTheTable", "TowerWeights", "WrongRook", "ColdLight", "LastPage" }
 

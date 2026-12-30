@@ -1,10 +1,12 @@
 --!strict
 -- Half an Hour Late, shot by shot. The arrows are in the world for everybody.
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Costume = require("../Costume")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Look = require("../Look")
 local Pieces = require("../../../Model/Pieces")
 local Props = require("./Props")
@@ -17,15 +19,27 @@ local ARROWS, EVERY = 15, 0.03 -- one after another
 local FAN = math.rad(150)
 local ARROWS_STAY = 1
 
+local TICKS_AT = 0.3
+-- The light of the windows only; the hall itself lies in the dark.
+local EMPTY_HALL = { Brightness = -0.2, Contrast = 0.55, Saturation = -0.35, TintColor = Color3.fromRGB(196, 222, 228) }
+
 -- Everything waits for him; only his clock doesn't.
 local function noShow(stage: Stage)
 	stage:World("Round")
 	stage:Pose(1, "HereHeComes")
 	stage:Sound("SceneRoom")
-	stage:Sound("SceneTick", 0.4)
+	stage:Sound("SceneTick", TICKS_AT)
 	if not stage.Close then
 		return
 	end
+	stage:Grade(EMPTY_HALL)
+	stage:Shake(TICKS_AT, Vector3.new(0, 0.035, 0), 0.16, 0.6)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, 1),
+		Vector3.new(14, 8, 16),
+		{ Count = 46, Size = 0.06, Color = Color3.new(1, 1, 1), Glow = true }
+	)
 	local function put(size: Vector3, at: CFrame, color: Color3)
 		local part = Build.part("Block", size, stage.Origin * at, color, { Anchored = true })
 		part.Parent = stage.Folder
@@ -63,7 +77,7 @@ local function noShow(stage: Stage)
 	-- It stands beside the board and is turned to us.
 	local at = stage.Origin * CFrame.new(-2.3, 3.32, -1.9) * Build.turn(8, -26, 0)
 	stage:Each(function(t)
-		timer.Show(at, if t < 0.4 then 30 else 29, if t < 0.4 then 0 else 59)
+		timer.Show(at, if t < TICKS_AT then 30 else 29, if t < TICKS_AT then 0 else 59)
 	end)
 end
 
@@ -78,20 +92,34 @@ local function hereHeComes(stage: Stage)
 		return
 	end
 	Props.plain(own)
-	Costume.show(own.Costume.Can, false)
 	Costume.Calm(own)
-	local can = Pieces.prop("Can", 0.62, { Color = AMBER, Trim = PAPER })
-	local hand = own.Model:FindFirstChild("RightHand") :: BasePart?
-	if hand then
-		Build.attach(can, hand, CFrame.new(0, -0.42, -0.3) * Build.turn(-90, 0, 0))
-	end
-	stage.Maid:Add(can)
+	Props.can(own, "Right", stage.Maid)
+	stage:Grade(EMPTY_HALL)
+	stage:Rim(1, PAPER, { Side = 1, Width = 0.09 })
+	stage:Shake(0.22, Vector3.new(0, 0.04, 0), 0.14)
+	stage:Shake(0.67, Vector3.new(0, 0.05, 0), 0.14)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, 5),
+		Vector3.new(14, 8, 16),
+		{ Count = 46, Size = 0.06, Color = PAPER, Glow = true }
+	)
+	Air.dust(stage, 0.22, Vector3.new(0, 0, 11), 2, { Count = 8, Size = 0.4 })
 end
 
 -- They lie on the floor for a second, for everybody: the ways he can go now.
 local function fifteenArrows(stage: Stage)
 	stage:Pose(1, "Sweeps")
 	stage:Sound("SceneSqueaks", 0.08)
+	stage:Smear(1, "RightHand", 0.14, 0.2, MINT)
+	stage:Rim(1, MINT, { Side = -1 })
+	stage:Grade(Props.Dusk)
+	Air.motes(
+		stage,
+		Vector3.new(0, 3, -4),
+		Vector3.new(18, 7, 18),
+		{ Color = MINT, Glow = true, Count = 40, Wind = Vector3.new(0, 1, -7) }
+	)
 	local own = stage.Cast[1]
 	if stage.Close and own then
 		Costume.Calm(own)
@@ -113,21 +141,36 @@ local function fifteenArrows(stage: Stage)
 	end)
 end
 
+local LISTENS_AT = 0.36
+
 -- They run into his eyes, and the headphones go down: from now on he listens.
 local function justWinning(stage: Stage)
-	stage:Pose(1, "PhonesOff", { Speed = 1.15 })
+	stage:Impact(LISTENS_AT, Impacts.awake())
+	stage:Pose(1, "PhonesOff", { Speed = 1.15, Fade = 0 })
+	stage:Face(1, "Fierce", LISTENS_AT)
 	stage:Sound("ScenePhones", 0.05)
-	stage:Sound("SceneBeat", 0.3)
+	stage:Sound("SceneBeat", LISTENS_AT)
+	stage:Sound("SceneSlap", LISTENS_AT)
+	Air.shock(stage, LISTENS_AT, Vector3.new(0, 0.3, 0), 24, MINT, 0.5)
+	Air.shatter(stage, LISTENS_AT, Vector3.zero, 4.5, { Hang = 0.5, Lift = 5 })
+	Air.dust(stage, LISTENS_AT, Vector3.zero, 8, { Count = 20 })
 	local own = stage.Cast[1]
 	if not (stage.Close and own) then
 		return
 	end
 	Costume.Calm(own)
 	Costume.show(own.Costume.Can, false)
-	Fx.tint("Scene", { Brightness = 0.07, Contrast = 0.06 }, 0)
-	stage.Maid:Add(function()
-		Fx.tint("Scene", nil, 0.15)
-	end)
+	stage:Rim(1, MINT, { Side = 1, Width = 0.09 })
+	stage:Grade(Props.Dusk)
+	stage:Shake(LISTENS_AT, Vector3.new(0, 0.3, 0), 0.4, 6)
+	Air.motes(stage, Vector3.new(0, 4, 0), Vector3.new(11, 9, 11), {
+		Color = MINT,
+		Glow = true,
+		Count = 56,
+		Size = 0.14,
+		Wind = Vector3.new(0, 9, 0),
+		At = LISTENS_AT,
+	})
 	local awake = false
 	local arrows = {}
 	for i = 1, ARROWS do
@@ -135,24 +178,22 @@ local function justWinning(stage: Stage)
 		stage.Maid:Add(arrows[i].Give)
 	end
 	stage:Each(function(t)
-		if t > 0.36 and not awake then
+		if t >= LISTENS_AT and not awake then
 			-- His hair stands up and the clocks in his eyes begin.
 			awake = true
 			Costume.Awaken(own)
-			Fx.tint("Scene", { Brightness = 0.16, Saturation = 0.2 }, 0)
-			Fx.tint("Scene", { Brightness = 0.07, Contrast = 0.06 }, 0.2)
 		end
 		Props.phones(own, (t * 1.15 - 0.13) / 0.27)
 		local eyes = stage.Origin * CFrame.new(0, 4.5, -0.7)
 		for i, arrow in arrows do
-			local u = math.clamp((t - i * 0.016) / 0.26, 0, 1)
+			local u = math.clamp((t - i * 0.014) / 0.22, 0, 1)
 			local side = if i % 2 == 0 then 1 else -1
 			local from = eyes * Vector3.new(side * (1.4 + i * 0.22), ((i * 5) % 7 - 3) * 0.5, -5 + i % 3)
 			local to = eyes * Vector3.new(side * 0.28, 0, 0)
 			if u <= 0 or u >= 1 then
 				arrow.Hide()
 			else
-				arrow.Place(from:Lerp(to, u ^ 1.5 * 0.8), from:Lerp(to, math.min(1, u ^ 1.5 + 0.2)), 0.07)
+				arrow.Place(from:Lerp(to, u ^ 1.5 * 0.8), from:Lerp(to, math.min(1, u ^ 1.5 + 0.2)), 0.05)
 			end
 		end
 	end)

@@ -6,11 +6,11 @@ local ClientTypes = require("../../../ClientTypes")
 local Look = require("../Look")
 local Props = require("./Props")
 
-local SKIN, SHADE = Color3.fromRGB(150, 124, 112), Color3.fromRGB(96, 78, 74)
-local WHITE = Color3.fromRGB(206, 226, 226)
+local SKIN, SHADE = Color3.fromRGB(30, 40, 52), Color3.fromRGB(17, 24, 34) -- only the eye itself gives light
+local WHITE = Color3.fromRGB(214, 236, 236)
 local IRIS, PUPIL = Color3.fromRGB(30, 104, 104), Color3.fromRGB(4, 8, 12)
 local IRIS_WIDE = 1.02
-local OPENS, HAND_STARTS = 0.1, 0.34
+local OPENS, HAND_STARTS = 0.05, 0.3
 local COVER = 0.62 -- studs a lid travels
 
 local Eye = {}
@@ -81,6 +81,12 @@ function Eye.open(stage: ClientTypes.Stage, at: CFrame)
 			lid(Vector3.new(1.3, if way > 0 then 0.085 else 0.04, 0.02), lash, PUPIL)
 		end
 	end
+	-- The light of the iris on the edge of the lids and on the bridge of the nose.
+	for side = -1, 1, 2 do
+		local glow = CFrame.new(side * 1.24, -0.31, 0.15) * Build.turn(0, 0, side * 26.5)
+		local part = add("Block", Vector3.new(1.3, 0.035, 0.03), glow, Look.Mint:Lerp(SKIN, 0.35), true)
+		table.insert(lids, { Part = part, At = glow, Way = -1 })
+	end
 	stage:Each(function(t)
 		local open = Props.over((t - OPENS) / 0.16)
 		if t < OPENS then
@@ -92,7 +98,7 @@ function Eye.open(stage: ClientTypes.Stage, at: CFrame)
 			local reach = if lid.Way > 0 then COVER * 0.72 else COVER * 0.55
 			lid.Part.CFrame = at * CFrame.new(0, lid.Way * reach * open, 0) * lid.At
 		end
-		local turn = if t < HAND_STARTS then 0 else math.floor((t - HAND_STARTS) / 0.065 + 1) * 30
+		local turn = if t < HAND_STARTS then 0 else math.floor((t - HAND_STARTS) / 0.05 + 1) * 30
 		hand.CFrame = at * CFrame.new(0, 0, 0.075) * Build.turn(0, 0, -turn) * CFrame.new(0, 0.17, 0)
 		hour.CFrame = at * CFrame.new(0, 0, 0.065) * Build.turn(0, 0, 62) * CFrame.new(0, 0.08, 0)
 	end)

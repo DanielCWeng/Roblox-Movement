@@ -29,6 +29,30 @@ function Props.over(t: number): number
 	return 1 + 2.7 * t * t * t + 1.7 * t * t
 end
 
+-- The colours of his shots on the map: daylight held down to a cold evening, so that mint can glow.
+Props.Dusk = {
+	Brightness = -0.13,
+	Contrast = 0.3,
+	Saturation = -0.2,
+	TintColor = Color3.fromRGB(158, 208, 220),
+}
+
+-- Speeds up all the way, for what is thrown or falls.
+function Props.falls(t: number): number
+	return math.clamp(t, 0, 1) ^ 2.4
+end
+
+-- The can of TEMPO in one of his hands instead of on his chest.
+function Props.can(body: Body, side: string, maid: Maid)
+	Costume.show(body.Costume.Can, false)
+	local hand = body.Model:FindFirstChild(`{side}Hand`) :: BasePart?
+	if hand then
+		local can = Pieces.prop("Can", 0.62, { Color = Look.Amber, Trim = Look.Paper })
+		Build.attach(can, hand, CFrame.new(0, -0.42, -0.3) * Build.turn(-90, 0, 0))
+		maid:Add(can)
+	end
+end
+
 -- A double brings the ribbons of the awakened body along; where doubles jump from mark to mark they would draw long lines.
 function Props.plain(body: Body)
 	for _, item in body.Model:GetDescendants() do

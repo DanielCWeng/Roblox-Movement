@@ -65,12 +65,12 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Go
 
 ## Answer: The snap
 
-**1.25 s.** When he parries (caster and attacker only). Colours: violet, cream, brass.
+**1.45 s.** When he parries (caster and attacker only). Colours: violet, cream, brass.
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.1 | The snap | A rolled-up sheet of notes, and their fist is stopped in the air. |  | Snap. |  |
-| 2 | 1.1 to 1.25 | Hand back |  |  |  |  |
+| 1 | 0 to 1.3 | The snap | A rolled-up sheet of notes, and their fist is stopped in the air. |  | Snap. |  |
+| 2 | 1.3 to 1.45 | Hand back |  |  |  |  |
 
 ## Last hit: The last move
 

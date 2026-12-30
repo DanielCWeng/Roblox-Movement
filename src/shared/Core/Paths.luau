@@ -23,11 +23,12 @@ export type Path = {
 	Reach: number, -- studs it can cover, for the movement check
 }
 
-local Paths = {}
+local Paths = {
+	CLEARANCE = 0.5, -- how much higher than the edge the feet go
+}
 
 local FPS = 60
 local BODY = 1.2 -- half a body, seen from the side
-local CLEARANCE = 0.5
 local PERSONAL_SPACE = Feel.Walk.PersonalSpace
 
 local CARRIES = 0.9 -- share of its own middle speed that a dash can still have at its end
@@ -95,7 +96,7 @@ end
 
 -- Over an edge `height` studs up and `toWall` studs ahead. ends: how much higher than here the feet are afterwards.
 function Paths.climb(toWall: number, distance: number, height: number, ends: number, frames: number, exit: number): Path
-	local peak = height + CLEARANCE
+	local peak = height + Paths.CLEARANCE
 	local wallAt = math.clamp((toWall - BODY) / distance, 0.05, 0.6)
 	-- Up first: the body may only pass the edge once its feet are above it.
 	local rise = math.clamp(height / 14, 0.25, 0.6)

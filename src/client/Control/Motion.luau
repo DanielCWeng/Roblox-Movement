@@ -169,6 +169,18 @@ local function push(order: any)
 	end
 end
 
+-- A few studs aside at once, for a body that nothing else gets out of where it is. On screen it glides there.
+function Motion.put(at: CFrame)
+	local own = Own.Body
+	if own then
+		local before = own.Root.Position
+		Motion.stop()
+		own.Root.CFrame = at
+		own.Root.AssemblyLinearVelocity = Vector3.zero
+		Overlay.ease(own, before - at.Position, Feel.Network.CorrectionSeconds)
+	end
+end
+
 local function place(at: CFrame, turned: boolean)
 	local own = Own.Body
 	if not own then

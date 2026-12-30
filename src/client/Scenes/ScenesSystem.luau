@@ -1,0 +1,94 @@
+--!strict
+--[[
+	ScenesSystem: brings the messages about cutscenes and domains to ScenePlayer and Interior, and steps them. Owner: CORE_KIT.
+	Holding jump skips a scene that no other player has to watch.
+]]
+
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local Bodies = require("../Bodies")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Events = require("../Events")
+local Interior = require("./Interior")
+local Net = require("@game/ReplicatedStorage/Shared/Net")
+local ScenePlayer = require("./ScenePlayer")
+
+local HOLD = Config.Fight.Scenes.SkipHoldSeconds
+
+local heldFor = 0
+local fingers = 0
+
+local on: { [string]: (any) -> () } = {
+	Play = ScenePlayer.play,
+	Stop = function(message)
+		ScenePlayer.stop(message.Scene)
+	end,
+	Domain = function(message)
+		Interior.opened(message)
+		if ScenePlayer.slot() ~= message.Slot then
+			Interior.live(message) -- no scene that would take us there at its own moment
+		end
+	end,
+	DomainShow = Interior.show,
+	DomainEnd = Interior.ended,
+	Clash = function(message)
+		local characters = {}
+		local own = Bodies.mine()
+		for i, id in message.Fighters do
+			local body = Bodies.get(id)
+			characters[i] = if body then body.Character.Id else "Gotham"
+		end
+		if own and table.find(message.Fighters, own.Id) then
+			Interior.clash(message.Slot, characters, message.Seam)
+			if not ScenePlayer.isPlaying() then
+				Interior.enterClash(message.Slot)
+			end
+		end
+	end,
+}
+
+local function skip(dt: number)
+	local holds = UserInputService:IsKeyDown(Enum.KeyCode.Space)
+		or UserInputService:IsGamepadButtonDown(Enum.UserInputType.Gamepad1, Enum.KeyCode.ButtonA)
+		or fingers > 0
+	if not holds or not ScenePlayer.canSkip() then
+		heldFor = 0
+		return
+	end
+	local before = heldFor
+	heldFor += dt
+	if before < HOLD and heldFor >= HOLD then
+		Net.ask("Ask", { Name = "SkipScene" })
+	end
+end
+
+return {
+	Needs = { "ControlSystem", "MovesSystem" },
+	init = function()
+		Net.listen("Scene", function(message: any)
+			local handler = on[message.Kind]
+			if handler then
+				handler(message)
+			end
+		end)
+		UserInputService.TouchStarted:Connect(function()
+			fingers += 1
+		end)
+		UserInputService.TouchEnded:Connect(function()
+			fingers = math.max(0, fingers - 1)
+		end)
+		-- A new body, or none: whatever was running is not ours any more.
+		Events.LocalBodyChanged:Connect(function()
+			ScenePlayer.stopAll()
+			Interior.leaveAll()
+		end)
+	end,
+	start = function()
+		RunService:BindToRenderStep("Scenes", Enum.RenderPriority.Camera.Value + 1, function(dt)
+			skip(dt)
+			ScenePlayer.step()
+		end)
+		RunService.Heartbeat:Connect(ScenePlayer.watchdog)
+	end,
+}

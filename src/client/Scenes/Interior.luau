@@ -1,0 +1,274 @@
+--!strict
+--[[
+	Interior: what a domain looks like, from inside and from outside: builds the owner's World where the server has put its
+	invisible room, lights it, and takes it down again. Owner: CORE_KIT.
+]]
+
+local Bodies = require("../Bodies")
+local Characters = require("../Characters")
+local ClientTypes = require("../ClientTypes")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Events = require("../Events")
+local Light = require("./Light")
+local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
+
+type World = ClientTypes.World
+type Room = {
+	Slot: number,
+	Character: string?, -- whose world is built here
+	Folder: Folder,
+	Maid: ClientTypes.Maid,
+	Entered: boolean,
+	Shell: { Maid: ClientTypes.Maid, Struck: ((number) -> ())? }?,
+	Sides: { (number) -> () }?, -- a clash: both halves want to know where the seam is
+	Closing: boolean,
+}
+
+local PLAN = Config.Place.DomainSlots
+local RULES = Config.Fight.Domain
+
+local Interior = {}
+
+local rooms: { [number]: Room } = {}
+
+local home = Instance.new("Folder")
+home.Name = "Domains"
+home.Parent = workspace
+
+function Interior.center(slot: number): CFrame
+	return CFrame.new(PLAN.First[1] + PLAN.Apart * (slot - 1), PLAN.First[2], PLAN.First[3])
+end
+
+-- Where the owner's feet are: the origin of every scene that plays inside.
+function Interior.origin(slot: number): CFrame
+	return Interior.center(slot) * CFrame.new(0, 0, RULES.MarkDistance / 2)
+end
+
+local function worldOf(character: string?): World?
+	return if character then Characters.part(character, "World") else nil
+end
+
+-- One plug-in's mistake must not leave somebody in the dark: warn and go on.
+local function try(what: string, f: any, ...: any): any
+	local ok, result = pcall(f, ...)
+	if not ok then
+		warn(`[Domains] {what}: {result}`)
+		return nil
+	end
+	return result
+end
+
+local function destroy(room: Room)
+	if room.Entered then
+		room.Entered = false
+		Light.pop("Domain")
+	end
+	if room.Shell then
+		room.Shell.Maid:Clean()
+	end
+	room.Maid:Clean()
+	room.Folder:Destroy()
+	if rooms[room.Slot] == room then
+		rooms[room.Slot] = nil
+	end
+end
+
+local function roomOf(slot: number): Room
+	local room = rooms[slot]
+	if room and room.Closing then
+		destroy(room)
+		room = nil :: any
+	end
+	if not room then
+		local folder = Instance.new("Folder")
+		folder.Name = `Room{slot}`
+		folder.Parent = home
+		room = {
+			Slot = slot,
+			Character = nil,
+			Folder = folder,
+			Maid = Trove.new() :: any,
+			Entered = false,
+			Shell = nil,
+			Sides = nil,
+			Closing = false,
+		}
+		rooms[slot] = room
+	end
+	return room
+end
+
+-- Starts building the owner's world, a few parts per frame, while the gesture still runs.
+function Interior.prepare(slot: number, character: string)
+	local room = roomOf(slot)
+	if room.Character == character then
+		return
+	end
+	room.Maid:Clean()
+	room.Folder:ClearAllChildren()
+	room.Character, room.Sides = character, nil
+	local world = worldOf(character)
+	if world then
+		task.spawn(try, `{character}.World.Build`, world.Build, room.Folder, Interior.center(slot), room.Maid)
+	end
+end
+
+-- The local player is in there from now on.
+function Interior.enter(slot: number)
+	local room = rooms[slot]
+	if room and not room.Entered then
+		room.Entered = true
+		local world = worldOf(room.Character)
+		if world then
+			Light.push("Domain", world.Lighting)
+		end
+		if room.Shell then
+			room.Shell.Maid:Clean()
+			room.Shell = nil
+		end
+		Events.RegionEntered:Fire("Domain")
+	end
+end
+
+-- A gesture that came to nothing.
+function Interior.drop(slot: number)
+	if rooms[slot] and not rooms[slot].Entered then
+		destroy(rooms[slot])
+	end
+end
+
+local function isIn(message: any): boolean
+	local own = Bodies.mine()
+	return own ~= nil and (message.Fighter == own.Id or table.find(message.Inside, own.Id) ~= nil)
+end
+
+-- The server says that a domain stands, and who is inside.
+function Interior.opened(message: any)
+	local owner = Bodies.get(message.Fighter)
+	if not owner then
+		return
+	end
+	local character = owner.Character.Id
+	if isIn(message) then
+		Interior.prepare(message.Slot, character)
+		return
+	end
+	local room = roomOf(message.Slot)
+	local world = worldOf(character)
+	if not room.Shell and world then
+		local maid = Trove.new() :: any
+		local folder = Instance.new("Folder")
+		folder.Name = `Shell{message.Slot}`
+		folder.Parent = home
+		maid:Add(folder)
+		local struck = try(`{character}.World.Shell`, world.Shell, folder, message.Shell, RULES.ShellRadius, maid)
+		room.Shell = { Maid = maid, Struck = struck }
+	end
+end
+
+-- Whoever is inside when the domain is live, however they got there: with a scene or without.
+function Interior.live(message: any)
+	if isIn(message) and rooms[message.Slot] then
+		Interior.enter(message.Slot)
+	end
+end
+
+function Interior.show(message: any)
+	local room = rooms[message.Slot]
+	if not room then
+		return
+	end
+	if message.Cue == "ShellHit" and room.Shell and room.Shell.Struck then
+		try("Shell", room.Shell.Struck, message.Data.Share)
+	end
+	local world = worldOf(room.Character)
+	local cue = world and world.Cues[message.Cue]
+	if cue and room.Entered then
+		task.spawn(
+			try,
+			`{room.Character}.World.{message.Cue}`,
+			cue,
+			Interior.center(room.Slot),
+			room.Folder,
+			message.Data or {}
+		)
+	end
+end
+
+function Interior.ended(message: any)
+	local room = rooms[message.Slot]
+	if not room or room.Closing then
+		return
+	end
+	room.Closing = true
+	local world = worldOf(room.Character)
+	if room.Entered and world and world.Break then
+		task.spawn(try, `{room.Character}.World.Break`, world.Break, room.Folder)
+	end
+	task.delay(RULES.CloseSeconds, function()
+		if rooms[room.Slot] == room then
+			destroy(room)
+		end
+	end)
+end
+
+-- Two worlds in one room, each behind its owner. seam: studs from the middle towards the second owner.
+function Interior.clash(slot: number, characters: { string }, seam: number)
+	local room = roomOf(slot)
+	if not room.Sides then
+		room.Maid:Clean()
+		room.Folder:ClearAllChildren()
+		room.Character = nil
+		local sides: { (number) -> () } = {}
+		room.Sides = sides
+		for i, character in characters do
+			local world = worldOf(character)
+			if world and world.Side then
+				task.spawn(function()
+					local moved = try(
+						`{character}.World.Side`,
+						world.Side,
+						room.Folder,
+						Interior.center(slot),
+						if i == 1 then 1 else -1,
+						room.Maid
+					)
+					if moved then
+						table.insert(sides, moved)
+						moved(-seam)
+					end
+				end)
+			end
+		end
+	end
+	for _, moved in room.Sides :: { (number) -> () } do
+		try("Side", moved, -seam) -- the second owner stands towards -z
+	end
+end
+
+-- The light of a clash is nobody's: neutral and clear, so that both halves show their own colours.
+function Interior.enterClash(slot: number)
+	local room = rooms[slot]
+	if room and not room.Entered then
+		room.Entered = true
+		Light.push("Domain", {
+			Ambient = Color3.fromRGB(120, 116, 126),
+			OutdoorAmbient = Color3.fromRGB(120, 116, 126),
+			Brightness = 1.6,
+			ClockTime = 14,
+			Atmosphere = false,
+		})
+		Events.RegionEntered:Fire("Domain")
+	end
+end
+
+-- Everything of ours goes, whatever has happened. For the watchdog and for a new body.
+function Interior.leaveAll()
+	for _, room in table.clone(rooms) do
+		if room.Entered then
+			destroy(room)
+		end
+	end
+end
+
+return Interior

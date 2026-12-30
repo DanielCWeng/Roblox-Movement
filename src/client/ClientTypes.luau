@@ -64,23 +64,31 @@ export type Poses = { [string]: KeyframeSampler.Anim }
 -- What a scene's stage gets, once per shot. Everything put in Maid disappears when the shot ends; SceneMaid lasts longer.
 export type Stage = {
 	-- Doubles of the cast, made for this scene and already where the shot's Stand puts them: move, pose or undress them freely.
-	-- nil if that player left. Never assume somebody is there
+	-- nil if that player left. Never assume somebody is there. For whoever only watches: the real bodies, that stay put
 	Cast: { Body? },
 	Origin: CFrame, -- shot positions are relative to this
 	Folder: Folder, -- put scenery here
 	Seconds: number, -- length of this shot
 	Short: boolean,
 	Viewer: "Caster" | "Victim" | "Watcher",
+	-- The scene has the camera. false: somebody watches from outside, or has cutscenes switched off. Then draw only what belongs
+	-- in the open: no hands in front of the lens, no backdrops
+	Close: boolean,
 	Maid: Maid,
 	SceneMaid: Maid,
 	Memory: { [string]: any }, -- shared by the shots of one playing
 	-- Runs every frame of this shot with the time in seconds. Must draw the same picture for the same time.
 	Each: (Stage, (t: number) -> ()) -> (),
-	Pose: (Stage, index: number, pose: string) -> (),
+	Pose: (Stage, index: number, pose: string, options: PoseOptions?) -> (),
+	Face: (Stage, index: number, face: string, at: number?) -> (),
 	Place: (Stage, index: number, feet: CFrame) -> (), -- in scene coordinates; only for paths that Stand can't describe
-	World: (Stage, name: string?) -> (), -- swaps to a world of this character, nil: back to the map
+	Lens: (Stage, t: number) -> CFrame, -- where the camera is at this time of the shot, for things that hang in front of it
+	World: (Stage, name: string?) -> (), -- for this shot: a set of this character's World module, or "Void", all black
 	Sound: (Stage, name: string, at: number?) -> (),
 }
+
+-- At: seconds into the shot, default 0. Several poses in one shot follow each other.
+export type PoseOptions = { At: number?, Speed: number?, Fade: number?, Mirror: boolean?, From: number? }
 
 -- client/Characters/<Id>/Stage.luau: by scene, then by the Name of the shot. A shot without an entry just plays its camera.
 export type Stages = { [string]: { [string]: (Stage) -> () } }
@@ -89,11 +97,15 @@ export type Stages = { [string]: { [string]: (Stage) -> () } }
 export type World = {
 	-- Builds a few parts per frame while the wind-up runs. Origin is the middle of the floor, y = 0 its top.
 	Build: (folder: Folder, origin: CFrame, maid: Maid) -> (),
-	Lighting: { [string]: any }, -- Lighting properties, plus ColorCorrection = {...}, Atmosphere = {...}, Sky = {...}
+	Lighting: { [string]: any }, -- Lighting properties, plus tables ColorCorrection, Atmosphere, Bloom, Sky; false: none
 	Cues: { [string]: (origin: CFrame, folder: Folder, data: { [string]: any }) -> () }, -- Domain.Show on the server
-	Shell: (folder: Folder, at: CFrame, radius: number, maid: Maid) -> (), -- what people outside see
+	-- What people outside see. May return a function that is told how whole it still is (1 to 0) when somebody strikes it.
+	Shell: (folder: Folder, at: CFrame, radius: number, maid: Maid) -> ((share: number) -> ())?,
 	Break: ((folder: Folder) -> ())?, -- 0.6 s
-	Side: ((folder: Folder, origin: CFrame, side: number, maid: Maid) -> ())?, -- half of it, for a clash
+	-- Half of it, for a clash: the half behind +z for side 1, behind -z for side -1. May return a function that is told
+	-- where the seam is (studs from the middle, along z), whenever it moves.
+	Side: ((folder: Folder, origin: CFrame, side: number, maid: Maid) -> ((seam: number) -> ())?)?,
+	Sets: { [string]: { Build: (folder: Folder, origin: CFrame, maid: Maid) -> (), Lighting: { [string]: any } } }?, -- for Stage.World
 }
 
 -- client/Characters/<Id>/Emotes.luau, by the emote's Id

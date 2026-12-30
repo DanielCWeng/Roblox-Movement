@@ -99,8 +99,12 @@ function Cast:play(
 	local began = self.stage:now()
 	if not scene.direct then
 		if scene.Name == "Domain" then
-			self:onServer(self.stage:module("server", "Fight.Awakenings").give, caster)
-			self:onServer(self.stage:module("server", "Fight.Domains").open, caster)
+			local awakenings = self.stage:module("server", "Fight.Awakenings")
+			self:fillMeter(caster)
+			if caster.Character.Awakening.Opens ~= "Domain" then
+				self:onServer(awakenings.give, caster)
+			end
+			self:onServer(awakenings.press, caster)
 		elseif scene.Name == "Awakening" then
 			self:fillMeter(caster)
 			self:onServer(self.stage:module("server", "Fight.Awakenings").press, caster)

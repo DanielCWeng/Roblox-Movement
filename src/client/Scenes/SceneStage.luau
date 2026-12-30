@@ -1,0 +1,250 @@
+--!strict
+--[[
+	SceneStage: what the stage function of a shot gets to work with (ClientTypes.Stage). Owner: CORE_KIT.
+	One is made for each shot. It draws nothing itself: `step` puts figures, poses and everything registered with Each where
+	they belong at a time of the shot.
+]]
+
+local Animator = require("../Anim/Animator")
+local Characters = require("../Characters")
+local ClientTypes = require("../ClientTypes")
+local Doubles = require("./Doubles")
+local Light = require("./Light")
+local ShotList = require("@game/ReplicatedStorage/Shared/Core/ShotList")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Sounds = require("../Sound/Sounds")
+local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
+
+type Body = ClientTypes.Body
+type Stage = ClientTypes.Stage
+
+-- The parts of a playing scene that a shot needs. ScenePlayer has more.
+export type Scene = {
+	Owner: string,
+	Cast: { Body? },
+	Folder: Folder,
+	Maid: ClientTypes.Maid,
+	Memory: { [string]: any },
+	Short: boolean,
+	Viewer: string,
+	Close: boolean,
+	Origin: () -> CFrame, -- depends on the moment: the map, or the inside of a domain
+}
+
+export type Running = {
+	Stage: Stage,
+	Entry: ShotList.Entry,
+	Maid: ClientTypes.Maid,
+	Draws: { (number) -> () },
+	Beats: { [number]: { Doubles.Beat } },
+	Faces: { [number]: { { At: number, Face: string } } },
+	Placed: { [number]: CFrame },
+	Set: CFrame?, -- the shot plays in a set of its own, here
+	LensAt: (number) -> CFrame,
+}
+
+-- Far from the map and from every domain; only this client has anything there.
+local PRIVATE = CFrame.new(0, 2600, 2400)
+local VOID = 320 -- studs from wall to wall
+local ARC = math.rad(Config.Fight.Domain.ArcDegrees)
+local MARK = Config.Fight.Domain.MarkDistance
+local STILL: Doubles.Beat = { Pose = "Idle", At = 0, Speed = 1, Fade = 0, Mirror = false, From = 0 }
+
+local SceneStage = {}
+
+-- Where somebody stands if the shot says nothing: the first in the middle, the others opposite on a circle.
+local function mark(index: number): CFrame
+	if index == 1 then
+		return CFrame.identity
+	end
+	local step = math.ceil((index - 2) / 2) * (if index % 2 == 1 then 1 else -1)
+	return CFrame.Angles(0, step * ARC, 0) * CFrame.new(0, 0, -MARK) * CFrame.Angles(0, math.pi, 0)
+end
+
+local function void(folder: Folder, origin: CFrame)
+	for _, axis in { Vector3.xAxis, Vector3.yAxis, Vector3.zAxis } do
+		for _, side in { -1, 1 } do
+			local wall = Instance.new("Part")
+			wall.Anchored, wall.CanCollide, wall.CanQuery, wall.CanTouch = true, false, false, false
+			wall.CastShadow = false
+			wall.Color = Color3.new(0, 0, 0)
+			wall.Material = Enum.Material.SmoothPlastic
+			wall.Reflectance = 0
+			wall.Size = Vector3.one * VOID - axis * (VOID - 2)
+			wall.CFrame = origin + axis * side * VOID / 2
+			wall.Parent = folder
+		end
+	end
+end
+
+local VOID_LIGHT = {
+	Ambient = Color3.fromRGB(58, 56, 66),
+	OutdoorAmbient = Color3.fromRGB(58, 56, 66),
+	Brightness = 0.6,
+	EnvironmentDiffuseScale = 0,
+	EnvironmentSpecularScale = 0,
+	Atmosphere = false,
+}
+
+local function openSet(running: Running, owner: string, name: string)
+	local folder = Instance.new("Folder")
+	folder.Name = name
+	folder.Parent = running.Stage.Folder
+	running.Maid:Add(folder)
+	running.Set = PRIVATE
+	running.Stage.Origin = PRIVATE
+	if name == "Void" then
+		void(folder, PRIVATE)
+		Light.push("Set", VOID_LIGHT)
+	else
+		local world: ClientTypes.World? = Characters.part(owner, "World")
+		local set = world and world.Sets and world.Sets[name]
+		assert(set, `{owner} has no set called {name}`)
+		set.Build(folder, PRIVATE, running.Maid)
+		Light.push("Set", set.Lighting)
+	end
+	running.Maid:Add(function()
+		Light.pop("Set")
+	end)
+end
+
+function SceneStage.begin(scene: Scene, entry: ShotList.Entry, lensAt: (number) -> CFrame, passed: number): Running
+	local maid = Trove.new() :: any
+	local running: Running
+	local stage: Stage = {
+		Cast = scene.Cast,
+		Origin = scene.Origin(),
+		Folder = scene.Folder,
+		Seconds = entry.Seconds,
+		Short = scene.Short,
+		Viewer = scene.Viewer :: any,
+		Close = scene.Close,
+		Maid = maid,
+		SceneMaid = scene.Maid,
+		Memory = scene.Memory,
+		Each = function(_, draw)
+			table.insert(running.Draws, draw)
+		end,
+		Pose = function(_, index, pose, options)
+			local body = scene.Cast[index]
+			local o: ClientTypes.PoseOptions = options or {}
+			if not body then
+				return
+			elseif not scene.Close then
+				-- A real body, seen from outside: played like any other animation.
+				local play = task.delay(math.max(0, (o.At or 0) - passed), function()
+					Animator.play(body, pose, "Scene", { Speed = o.Speed, Mirror = o.Mirror, Hold = true })
+				end)
+				maid:Add(function()
+					pcall(task.cancel, play)
+				end)
+				return
+			end
+			local beats = running.Beats[index] or {}
+			running.Beats[index] = beats
+			table.insert(beats, {
+				Pose = pose,
+				At = o.At or 0,
+				Speed = o.Speed or 1,
+				Fade = o.Fade or 0.12,
+				Mirror = o.Mirror == true,
+				From = o.From or 0,
+			})
+		end,
+		Face = function(_, index, face, at)
+			local faces = running.Faces[index] or {}
+			running.Faces[index] = faces
+			table.insert(faces, { At = at or 0, Face = face })
+		end,
+		Place = function(_, index, feet)
+			running.Placed[index] = feet
+		end,
+		Lens = function(_, t)
+			return lensAt(t)
+		end,
+		World = function(_, name)
+			if name and scene.Close and not running.Set then
+				openSet(running, scene.Owner, name)
+			end
+		end,
+		Sound = function(_, name, at)
+			local wait = (at or 0) - passed
+			if wait > -0.1 then
+				local thread = task.delay(math.max(0, wait), function()
+					Sounds.play(name, if scene.Close then nil else (scene.Origin() :: CFrame).Position, {
+						Character = scene.Owner,
+						Group = "Scene",
+						Volume = if scene.Close then 1 else 0.5,
+					})
+				end)
+				maid:Add(function()
+					pcall(task.cancel, thread)
+				end)
+			end
+		end,
+	}
+	running = {
+		Stage = stage,
+		Entry = entry,
+		Maid = maid,
+		Draws = {},
+		Beats = {},
+		Faces = {},
+		Placed = {},
+		Set = nil,
+		LensAt = lensAt,
+	}
+	return running
+end
+
+local function faceAt(list: { { At: number, Face: string } }?, t: number): string?
+	local face: string?
+	for _, one in list or {} :: { { At: number, Face: string } } do
+		if t >= one.At then
+			face = one.Face
+		end
+	end
+	return face
+end
+
+-- Puts everything where it is at t seconds of the shot. Returns the first problem of the plug-in's drawing, if any.
+function SceneStage.step(running: Running, t: number): string?
+	local stage, entry = running.Stage, running.Entry
+	local problem: string?
+	table.clear(running.Placed)
+	for i = #running.Draws, 1, -1 do
+		local ok, message: any = pcall(running.Draws[i], t)
+		if not ok then
+			problem = problem or tostring(message)
+			table.remove(running.Draws, i) -- the rest of the shot goes on without it
+		end
+	end
+	if not stage.Close then
+		return problem
+	end
+	for index, body in stage.Cast :: { [number]: Body } do
+		local at, yaw = ShotList.stand(entry, index, t)
+		local feet: CFrame? = running.Placed[index]
+		if not feet and at then
+			feet = if at == "Mark"
+				then mark(index)
+				else CFrame.new((at :: any)[1], (at :: any)[2], (at :: any)[3]) * CFrame.Angles(
+					0,
+					math.rad(yaw),
+					0
+				)
+		end
+		Doubles.place(body, if feet then stage.Origin * feet else nil)
+		if feet then
+			local beats = running.Beats[index]
+			Doubles.pose(body, beats or { STILL }, t, faceAt(running.Faces[index], t))
+		end
+	end
+	return problem
+end
+
+function SceneStage.finish(running: Running)
+	running.Maid:Clean()
+end
+
+return SceneStage

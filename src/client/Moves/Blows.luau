@@ -2,16 +2,17 @@
 --[[
 	Blows: what everybody sees, hears and feels when a move meets somebody. Owner: CORE_KIT.
 	The own punch already flashes when it touches somebody on this screen (expected); the server's word then adds the rest.
+	Shake and push of the camera belong to View/CameraSystem.
 ]]
 
 local Animator = require("../Anim/Animator")
 local Bodies = require("../Bodies")
 local Build = require("../Model/Build")
-local Camera = require("../View/Camera")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cues = require("./Cues")
 local Casts = require("./Casts")
+local Doubles = require("../Scenes/Doubles")
 local Events = require("../Events")
 local Fx = require("../Fx/Fx")
 local Punches = require("@game/ReplicatedStorage/Shared/Core/Punches")
@@ -86,10 +87,6 @@ local function landed(message: any, attacker: Body?, victim: Body, at: CFrame, i
 		end
 	end
 	Fx.impact(at, weight, mainOf(attacker))
-	Camera.shake(weight, at.Position, isMine)
-	if isMine and weight == "Heavy" then
-		Camera.kick(Config.Feel.Camera.HeavyHitFov, Config.Feel.Camera.HitFovSeconds)
-	end
 end
 
 onOutcome.Hit = landed
@@ -98,7 +95,6 @@ function onOutcome.Armoured(message, _attacker, victim, at, isMine)
 	Animator.flinch(victim, message.Direction, 0.4)
 	Fx.blocked(CFrame.lookAlong(at.Position, -at.LookVector), Build.rgb(Config.Art.Colors.Maple))
 	Sounds.play("Blocked", at.Position, { Pitch = 0.8 })
-	Camera.shake("Light", at.Position, isMine)
 end
 
 function onOutcome.Blocked(message, _attacker, victim, at, isMine)
@@ -106,7 +102,6 @@ function onOutcome.Blocked(message, _attacker, victim, at, isMine)
 	Animator.flinch(victim, message.Direction, 0.25)
 	Fx.blocked(CFrame.lookAlong(at.Position, -at.LookVector))
 	Sounds.play("Blocked", at.Position)
-	Camera.shake("Light", at.Position, isMine)
 end
 
 function onOutcome.Parried(message, attacker, victim, at, isMine)
@@ -125,7 +120,6 @@ function onOutcome.Parried(message, attacker, victim, at, isMine)
 	Fx.squares(at, 10, 16, MINT)
 	Fx.badge(victim, "Sharp")
 	Sounds.play("Parry", at.Position)
-	Camera.shake("Light", at.Position, isMine)
 	if message.Victim == (Bodies.mine() or victim).Id and isMine then
 		Fx.flash(MINT, 0.25, 0.12)
 	end
@@ -149,7 +143,6 @@ function onOutcome.Countered(_message, attacker, victim, at, isMine)
 	Fx.ring(at, 10, 0.2, mainOf(victim))
 	Fx.star(at.Position, 5)
 	Sounds.play("Parry", at.Position, { Pitch = 0.85 })
-	Camera.shake("Light", at.Position, isMine)
 end
 
 function onOutcome.Dodged(message, _attacker, victim, _at, isMine)
@@ -194,6 +187,9 @@ end
 function Blows.seen(message: any)
 	local attacker, victim = Bodies.get(message.Attacker), Bodies.get(message.Victim)
 	if not victim then
+		return
+	elseif Doubles.isCovered(victim) then
+		Events.HitSeen:Fire(message) -- a scene shows it in its own way
 		return
 	end
 	local direction = if message.Direction.Magnitude > 0.1 then message.Direction.Unit else Vector3.zAxis

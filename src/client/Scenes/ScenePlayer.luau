@@ -2,17 +2,554 @@
 --[[
 	ScenePlayer: shows cutscenes: camera, letterbox, titles, stages, worlds. Owner: CORE_KIT.
 	Follows the server's start time, joins late scenes in the middle, always gives the camera back. docs/v3/CUTSCENES.md
+
+	The caster and the victims see the scene through its camera, with doubles. Everybody else keeps their own view and sees the
+	real figures do it, with the same stage functions (Stage.Close is false for them).
 ]]
+
+local Animator = require("../Anim/Animator")
+local Bodies = require("../Bodies")
+local Build = require("../Model/Build")
+local Camera = require("../View/Camera")
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
+local ClientTypes = require("../ClientTypes")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Doubles = require("./Doubles")
+local Events = require("../Events")
+local Fx = require("../Fx/Fx")
+local Input = require("../Control/Input")
+local Interior = require("./Interior")
+local Names = require("@game/ReplicatedStorage/Shared/Names")
+local PlugIns = require("../Characters")
+local SceneStage = require("./SceneStage")
+local Settings = require("../Modes/Settings")
+local SharedScenes = require("./SharedScenes")
+local SharedStage = require("./SharedStage")
+local ShotList = require("@game/ReplicatedStorage/Shared/Core/ShotList")
+local Sounds = require("../Sound/Sounds")
+local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
+local Types = require("@game/ReplicatedStorage/Shared/Types")
+
+type Body = ClientTypes.Body
+type Playing = SceneStage.Scene & {
+	Id: number,
+	Name: string,
+	List: { ShotList.Entry },
+	Timing: Types.SceneTiming,
+	Ids: { number },
+	StartedAt: number, -- server time
+	Slot: number?, -- of the domain it opens
+	Place: CFrame, -- the origin on the map
+	Shot: SceneStage.Running?,
+	ShotIndex: number,
+	Mirrored: boolean, -- something is in the way of this shot's camera
+	Reach: number, -- 1, or less: how far from what it looks at the camera may be
+	Entered: boolean, -- the world has changed
+	Free: boolean, -- the controls are back
+	Given: boolean, -- the camera is back
+}
+
+local RULES = Config.Fight.Scenes
+local HEARD_WITHIN = 80 -- studs at which outsiders read the lines
+local LONG_FLIGHT = 12 -- studs a camera may travel in a shot with reduced motion
+local CALM_FOV = 10
 
 local ScenePlayer = {}
 
--- Also used by tools/viewer: the camera of any moment, without playing anything. fov in degrees.
-function ScenePlayer.cameraAt(_owner: string, _scene: string, _seconds: number, _short: boolean?): (CFrame, number)
-	return CFrame.identity, 70
+local playing: { [number]: Playing } = {}
+local own: Playing? -- the one that has this player's camera
+local warned: { [string]: boolean } = {}
+
+local function warnOnce(key: string, message: string)
+	if not warned[key] then
+		warned[key] = true
+		warn(`[Scenes] {key}: {message}`)
+	end
+end
+
+------------------------------------------------------------------------------------------------
+-- Finding things
+------------------------------------------------------------------------------------------------
+
+local function sceneOf(owner: string, name: string): Types.Scene?
+	local scenes = if owner == "Shared" then SharedScenes :: any else PlugIns.part(owner, "Scenes") :: any
+	return scenes and scenes[name]
+end
+
+local function stagesOf(owner: string, name: string): { [string]: (ClientTypes.Stage) -> () }
+	local stages = if owner == "Shared" then SharedStage :: any else PlugIns.part(owner, "Stage") :: any
+	return (stages and stages[name]) or {}
+end
+
+local function timingOf(owner: string, name: string): Types.SceneTiming
+	return if owner == "Shared" then (RULES.Shared :: any)[name] else Characters.get(owner).Scenes[name]
+end
+
+local function markOf(scene: Playing, name: string): number?
+	local marks = if scene.Short then scene.Timing.ShortMarks else scene.Timing.Marks
+	return marks[name]
+end
+
+local function vector(v: Types.Vec): Vector3
+	return Vector3.new(v[1], v[2], v[3])
+end
+
+local function frameOf(view: ShotList.View, mirrored: boolean?, reach: number?, noRoll: boolean?): CFrame
+	local pos, look = vector(view.Pos), vector(view.Look)
+	local roll = if noRoll then 0 else view.Roll
+	if mirrored then
+		pos, look, roll = Vector3.new(-pos.X, pos.Y, pos.Z), Vector3.new(-look.X, look.Y, look.Z), -roll
+	end
+	pos = look + (pos - look) * (reach or 1)
+	return CFrame.lookAt(pos, look) * CFrame.Angles(0, 0, math.rad(roll))
+end
+
+-- The camera of any moment, in the scene's own coordinates, without playing anything. For a hand-back: the last one before.
+function ScenePlayer.cameraAt(owner: string, name: string, seconds: number, short: boolean?): (CFrame, number)
+	local scene = sceneOf(owner, name)
+	if not scene then
+		return CFrame.identity, 70
+	end
+	local list = ShotList.of(scene, short == true)
+	local index, t = ShotList.at(list, seconds)
+	local view = ShotList.view(list[index], t)
+	while not view and index > 1 do
+		index -= 1
+		view = ShotList.view(list[index], list[index].Seconds)
+	end
+	if not view then
+		return CFrame.identity, 70
+	end
+	return frameOf(view), view.Fov
+end
+
+------------------------------------------------------------------------------------------------
+-- Beginning and ending
+------------------------------------------------------------------------------------------------
+
+local function handBack(scene: Playing, seconds: number)
+	if scene.Close and not scene.Given then
+		scene.Given = true
+		for _, id in scene.Ids do
+			local body = Bodies.get(id)
+			if body then
+				Doubles.unhide(body)
+			end
+		end
+		for _, double in scene.Cast :: { [number]: Body } do
+			Doubles.place(double, nil)
+		end
+		local mine = Bodies.mine()
+		Camera.give("Scene", seconds)
+		if mine and scene.Entered then
+			Camera.turn(mine.Root.CFrame.LookVector)
+		end
+		Events.LetterboxChanged:Fire(false)
+		Sounds.hush("Scene", false)
+	end
+end
+
+local function free(scene: Playing)
+	if own == scene and not scene.Free then
+		scene.Free = true
+		Input.hold("Scene", false)
+	end
+end
+
+-- The only way out, for every reason there is. Safe to call twice.
+local function finish(scene: Playing)
+	if playing[scene.Id] ~= scene then
+		return
+	end
+	playing[scene.Id] = nil
+	if scene.Shot then
+		SceneStage.finish(scene.Shot)
+	end
+	handBack(scene, Config.Feel.Camera.SceneBlendSeconds)
+	free(scene)
+	if own == scene then
+		own = nil
+	end
+	if not scene.Close then
+		for _, body in scene.Cast :: { [number]: Body } do
+			Animator.stop(body, "Scene", 0.2)
+		end
+	end
+	Fx.tint("Scene", nil, 0.2)
+	scene.Maid:Clean()
+end
+
+local function gather(scene: Playing)
+	for i, id in scene.Ids do
+		local body = Bodies.get(id)
+		if not body then
+			scene.Cast[i] = nil
+		elseif scene.Close then
+			local double = scene.Cast[i]
+			if not double or double.Id ~= id then
+				scene.Cast[i] = Doubles.make(body, scene.Folder, scene.Maid)
+				Doubles.hide(body)
+			end
+		else
+			scene.Cast[i] = body
+		end
+	end
+end
+
+local function open(message: any): Playing?
+	local data = sceneOf(message.Owner, message.Name)
+	if not data then
+		return nil
+	end
+	local viewer = message.Viewer
+	local late = workspace:GetServerTimeNow() - message.At
+	local timing = timingOf(message.Owner, message.Name)
+	local involved = viewer ~= "Watcher"
+	local close = involved
+		and Settings.get("Scenes") ~= "Off"
+		and late < (timing.WindUp or 0) + RULES.LateSkipSeconds
+		and not Camera.isTaken()
+	local maid = Trove.new() :: any
+	local folder = Instance.new("Folder")
+	folder.Name = `{message.Owner}{message.Name}`
+	folder.Parent = workspace:FindFirstChild("Scenes") or workspace
+	maid:Add(folder)
+	local scene: Playing
+	scene = {
+		Id = message.Scene,
+		Owner = message.Owner,
+		Name = message.Name,
+		Cast = {},
+		Folder = folder,
+		Maid = maid,
+		Memory = {},
+		Short = message.Short,
+		Viewer = viewer,
+		Close = close,
+		Origin = function()
+			return if scene.Slot and scene.Entered then Interior.origin(scene.Slot) else scene.Place
+		end,
+		List = ShotList.of(data, message.Short),
+		Timing = timing,
+		Ids = message.Cast,
+		StartedAt = message.At,
+		Slot = message.Domain,
+		Place = message.Origin,
+		Shot = nil,
+		ShotIndex = 0,
+		Mirrored = false,
+		Reach = 1,
+		Entered = false,
+		Free = not involved,
+		Given = false,
+	}
+	playing[scene.Id] = scene
+	gather(scene)
+	if involved then
+		own = scene
+		Input.hold("Scene", true)
+	end
+	if close then
+		Camera.take("Scene")
+		Events.LetterboxChanged:Fire(true)
+		Sounds.hush("Scene", true)
+	end
+	return scene
+end
+
+-- Other people's domains: the floor shows how far one has to run, and for how long one may.
+local function warnAround(scene: Playing)
+	local caster = scene.Cast[1]
+	local mine = Bodies.mine()
+	if not (caster and mine and scene.Timing.WindUp and scene.Slot) then
+		return
+	end
+	local reach = Config.Fight.Domain.CastRadius
+	local away = (mine.Root.Position - caster.Root.Position).Magnitude
+	scene.Maid:Add(
+		Fx.square(
+			scene.Place,
+			reach * 2,
+			scene.Timing.WindUp,
+			Build.rgb(caster.Character.Colors.Main),
+			{ Danger = away <= reach and caster ~= mine }
+		)
+	)
+end
+
+function ScenePlayer.play(message: any)
+	local known: Playing? = playing[message.Scene]
+	if known and known.Viewer ~= message.Viewer then
+		finish(known) -- was only watching the gesture, is a victim now
+		known = nil
+	end
+	local scene: Playing
+	if not known then
+		for _, other in playing do
+			if message.Viewer ~= "Watcher" and other == own then
+				finish(other)
+			end
+		end
+		local made = open(message)
+		if not made then
+			return
+		end
+		scene = made
+		if scene.Viewer == "Watcher" then
+			warnAround(scene)
+		end
+	else
+		scene = known
+		-- More people are in it now, it became the short version, or it was skipped forward.
+		scene.Ids, scene.Short, scene.StartedAt = message.Cast, message.Short, message.At
+		scene.List = ShotList.of(sceneOf(scene.Owner, scene.Name) :: Types.Scene, scene.Short)
+		gather(scene)
+	end
+	if scene.Slot and scene.Owner ~= "Shared" then
+		local caster = scene.Cast[1]
+		local eye = workspace.CurrentCamera.CFrame.Position
+		if caster and (scene.Close or (scene.Place.Position - eye).Magnitude < Config.Fight.Domain.CastRadius * 2) then
+			Interior.prepare(scene.Slot, caster.Character.Id)
+		end
+	end
+end
+
+function ScenePlayer.stop(id: number)
+	local scene = playing[id]
+	if scene then
+		if scene.Slot and not scene.Entered then
+			Interior.drop(scene.Slot)
+		end
+		finish(scene)
+	end
+end
+
+function ScenePlayer.stopAll()
+	for _, scene in table.clone(playing) do
+		finish(scene)
+	end
 end
 
 function ScenePlayer.isPlaying(): boolean
-	return false
+	return own ~= nil
+end
+
+-- The slot of the domain that the running scene opens.
+function ScenePlayer.slot(): number?
+	return if own then own.Slot else nil
+end
+
+-- May holding jump skip it? Only if no other player has to sit through it.
+function ScenePlayer.canSkip(): boolean
+	if not (own and own.Close) or own.Given then
+		return false
+	end
+	for _, id in own.Ids do
+		local body = Bodies.get(id)
+		if body and body.Player and not body.IsLocal then
+			return false
+		end
+	end
+	return true
+end
+
+------------------------------------------------------------------------------------------------
+-- One frame
+------------------------------------------------------------------------------------------------
+
+local sight = RaycastParams.new()
+sight.FilterType = Enum.RaycastFilterType.Exclude
+
+local function blocked(from: Vector3, to: Vector3): number
+	local out: { Instance } = {}
+	for _, name in { "Fighters", "Effects", "Scenes", "Domains", "Interiors" } do
+		local folder = workspace:FindFirstChild(name)
+		if folder then
+			table.insert(out, folder)
+		end
+	end
+	sight.FilterDescendantsInstances = out
+	local way = to - from
+	local hit = workspace:Raycast(from, way, sight)
+	return if hit then math.max(0.25, ((hit.Position - from).Magnitude - 0.6) / way.Magnitude) else 1
+end
+
+-- Scenes on the map: if something stands between the camera and what it looks at, film from the other side, or closer.
+local function clearView(scene: Playing, entry: ShotList.Entry)
+	scene.Mirrored, scene.Reach = false, 1
+	local shot = entry.Shot
+	if not shot.From or (scene.Slot and scene.Entered) then
+		return
+	end
+	local function worst(mirrored: boolean): number
+		local least = 1
+		for _, t in { 0, entry.Seconds } do
+			local view = ShotList.view(entry, t) :: ShotList.View
+			local frame = scene.Place * frameOf(view, mirrored)
+			local look = vector(view.Look) * Vector3.new(if mirrored then -1 else 1, 1, 1)
+			least = math.min(least, blocked(scene.Place * look, frame.Position))
+		end
+		return least
+	end
+	local straight = worst(false)
+	if straight < 1 then
+		local other = worst(true)
+		scene.Mirrored = other > straight
+		scene.Reach = math.max(other, straight)
+	end
+end
+
+local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?, number)
+	local view = ShotList.view(entry, t)
+	if not view then
+		return nil, 70
+	end
+	local calm = Settings.get("Shake") <= 0
+	if calm and entry.Shot.From and entry.Shot.To then
+		local from, to = entry.Shot.From, entry.Shot.To
+		if (vector(from.Pos) - vector(to.Pos)).Magnitude > LONG_FLIGHT then
+			view = ShotList.view(entry, entry.Seconds) :: ShotList.View
+		else
+			view.Fov = from.Fov + math.clamp(view.Fov - from.Fov, -CALM_FOV, CALM_FOV)
+		end
+	end
+	local origin = if scene.Shot and scene.Shot.Set then scene.Shot.Set else scene.Origin()
+	return origin * frameOf(view, scene.Mirrored, scene.Reach, calm), view.Fov
+end
+
+local function speakerOf(scene: Playing, shot: Types.Shot): Body?
+	if shot.By then
+		for _, body in scene.Cast :: { [number]: Body } do
+			if body.Character.Id == shot.By then
+				return body
+			end
+		end
+	end
+	return scene.Cast[1]
+end
+
+local function announce(scene: Playing, shot: Types.Shot, seconds: number)
+	local caster = scene.Cast[1]
+	local eye = workspace.CurrentCamera.CFrame.Position
+	local near = scene.Free == false or (caster ~= nil and (caster.Root.Position - eye).Magnitude < HEARD_WITHIN)
+	if not near then
+		return
+	end
+	if shot.Caption then
+		local speaker = speakerOf(scene, shot)
+		local words = Names.text(shot.Caption)
+		Events.Said:Fire(speaker, words, seconds)
+		if speaker then
+			Sounds.voice(speaker, words, if scene.Close then "Scene" else nil)
+		end
+	end
+	if shot.Title and scene.Viewer ~= "Watcher" then
+		Events.Titled:Fire(shot.Title, nil)
+	end
+end
+
+local function enterShot(scene: Playing, index: number, t: number)
+	if scene.Shot then
+		SceneStage.finish(scene.Shot)
+	end
+	scene.ShotIndex = index
+	local entry = scene.List[index]
+	local shot = entry.Shot
+	if scene.Close then
+		clearView(scene, entry)
+	end
+	local running = SceneStage.begin(scene, entry, function(at)
+		local frame = lens(scene, entry, at)
+		return frame or workspace.CurrentCamera.CFrame
+	end, t)
+	scene.Shot = running
+	local stage = stagesOf(scene.Owner, scene.Name)[shot.Name]
+	if stage then
+		local ok, problem: any = pcall(stage :: any, running.Stage)
+		if not ok then
+			warnOnce(`{scene.Owner}.{scene.Name}/{shot.Name}`, tostring(problem))
+		end
+	end
+	if t < 0.5 then
+		announce(scene, shot, entry.Seconds)
+	end
+	if not shot.From then
+		handBack(scene, entry.Seconds - t)
+	end
+end
+
+local function step(scene: Playing)
+	local passed = workspace:GetServerTimeNow() - scene.StartedAt
+	local length = ShotList.length(scene.List)
+	if passed >= length then
+		finish(scene)
+		return
+	end
+	local involved = scene.Viewer ~= "Watcher"
+	local swap = markOf(scene, "Swap") or (if scene.Owner == "Shared" and scene.Slot then 0 else nil)
+	if swap and passed >= swap and not scene.Entered then
+		if not involved then
+			finish(scene) -- what follows happens somewhere else
+			return
+		end
+		scene.Entered = true
+		if scene.Slot then
+			ScenePlayer.WorldChanged(scene)
+		end
+	end
+	local back = markOf(scene, "Return")
+	if back and passed >= back then
+		free(scene)
+	end
+	local index, t = ShotList.at(scene.List, passed)
+	if index ~= scene.ShotIndex then
+		enterShot(scene, index, t)
+	end
+	local shot = scene.Shot
+	if shot then
+		local problem = SceneStage.step(shot, t)
+		if problem then
+			warnOnce(`{scene.Owner}.{scene.Name}/{shot.Entry.Shot.Name}`, problem)
+		end
+		if scene.Close and not scene.Given then
+			local frame, fov = lens(scene, shot.Entry, t)
+			if frame then
+				workspace.CurrentCamera.CFrame = frame
+				workspace.CurrentCamera.FieldOfView = fov
+			end
+		end
+	end
+end
+
+-- The room of a domain becomes the place where the scene plays.
+function ScenePlayer.WorldChanged(scene: any)
+	if scene.Name == "ClashOpen" then
+		Interior.enterClash(scene.Slot)
+	else
+		Interior.enter(scene.Slot)
+	end
+end
+
+-- Every frame, by ScenesSystem, once Roblox's camera is done.
+function ScenePlayer.step()
+	Doubles.step()
+	for _, scene in table.clone(playing) do
+		local ok, problem: any = pcall(step, scene)
+		if not ok then
+			warnOnce(`{scene.Owner}.{scene.Name}`, tostring(problem))
+			finish(scene)
+		end
+	end
+end
+
+-- Not part of `step`, so that it works when step doesn't: half a second after the planned end everything is given back.
+function ScenePlayer.watchdog()
+	local now = workspace:GetServerTimeNow()
+	for _, scene in table.clone(playing) do
+		if now > scene.StartedAt + ShotList.length(scene.List) + RULES.WatchdogSeconds then
+			finish(scene)
+		end
+	end
 end
 
 return ScenePlayer

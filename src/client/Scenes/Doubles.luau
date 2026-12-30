@@ -1,0 +1,122 @@
+--!strict
+--[[
+	Doubles: the figures of a scene. Owner: CORE_KIT. Whoever is in a scene sees copies of everybody in it, which can be put
+	anywhere without asking who controls their physics; the real bodies are invisible meanwhile, on this client only.
+]]
+
+local Animator = require("../Anim/Animator")
+local Bodies = require("../Bodies")
+local ClientTypes = require("../ClientTypes")
+local KeyframeSampler = require("@game/ReplicatedStorage/Shared/Core/KeyframeSampler")
+local PoseLayers = require("@game/ReplicatedStorage/Shared/Core/PoseLayers")
+local Rig = require("../Anim/Rig")
+
+type Body = ClientTypes.Body
+type Pose = KeyframeSampler.Pose
+
+export type Beat = { Pose: string, At: number, Speed: number, Fade: number, Mirror: boolean, From: number }
+
+local AWAY = CFrame.new(0, -3500, 0)
+
+local Doubles = {}
+
+local hidden: { [Body]: { any } } = {} -- parts and decals
+local quiet: { [Body]: { any } } = {} -- emitters that were on
+local rigs: { [Model]: Rig.Rig } = setmetatable({}, { __mode = "k" }) :: any
+
+-- Is this body part of a scene that is on this screen? Then nothing of the fight is drawn for it.
+function Doubles.isCovered(body: Body): boolean
+	return hidden[body] ~= nil
+end
+
+function Doubles.hide(body: Body)
+	if hidden[body] then
+		return
+	end
+	local parts: { any } = {}
+	local silenced: { any } = {}
+	for _, item in body.Model:GetDescendants() do
+		if item:IsA("BasePart") or item:IsA("Decal") then
+			table.insert(parts, item)
+		elseif
+			(item:IsA("ParticleEmitter") or item:IsA("Trail") or item:IsA("Beam") or item:IsA("BillboardGui"))
+			and (item :: any).Enabled
+		then
+			(item :: any).Enabled = false
+			table.insert(silenced, item)
+		end
+	end
+	hidden[body], quiet[body] = parts, silenced
+end
+
+function Doubles.unhide(body: Body)
+	for _, part in (hidden[body] or {}) :: { any } do
+		part.LocalTransparencyModifier = 0
+	end
+	for _, item in (quiet[body] or {}) :: { any } do
+		item.Enabled = true
+	end
+	hidden[body], quiet[body] = nil, nil
+end
+
+-- Every frame: Roblox sets the local character's transparency itself, so it has to be said again each time.
+function Doubles.step()
+	for _, parts in hidden do
+		for _, part in parts do
+			part.LocalTransparencyModifier = 1
+		end
+	end
+end
+
+function Doubles.make(body: Body, folder: Instance, maid: ClientTypes.Maid): Body
+	local double = Bodies.double(body, folder, maid)
+	for _, item in double.Model:GetDescendants() do
+		if item:IsA("BasePart") or item:IsA("Decal") then
+			(item :: any).LocalTransparencyModifier = 0
+		elseif item:IsA("BillboardGui") then
+			item:Destroy()
+		end
+	end
+	return double
+end
+
+function Doubles.feet(body: Body): number
+	return body.Humanoid.HipHeight + body.Root.Size.Y / 2
+end
+
+function Doubles.place(double: Body, feet: CFrame?)
+	double.Root.CFrame = if feet then feet * CFrame.new(0, Doubles.feet(double), 0) else AWAY
+end
+
+local function sample(character: string, beat: Beat, t: number): (Pose, string?)
+	local anim = Animator.find(character, beat.Pose) or Animator.find(character, "Idle")
+	assert(anim)
+	local shown = if beat.Mirror then Animator.mirrored(anim) else anim
+	return Animator.sample(shown, math.max(0, t - beat.At) * beat.Speed + beat.From)
+end
+
+-- What these beats show at t: the last one that has begun, faded over the one before. The same for the same t.
+function Doubles.pose(double: Body, beats: { Beat }, t: number, face: string?)
+	local index = 1
+	for i, beat in beats do
+		if t >= beat.At then
+			index = i
+		end
+	end
+	local beat = beats[index]
+	local pose, wanted = sample(double.Character.Id, beat, t)
+	if index > 1 and t < beat.At + beat.Fade then
+		local before = sample(double.Character.Id, beats[index - 1], t)
+		local u = (t - beat.At) / beat.Fade
+		u = u * u * (3 - 2 * u)
+		pose = PoseLayers.cover(before, pose, u, u)
+	end
+	local rig = rigs[double.Model]
+	if not rig then
+		rig = Rig.find(double.Model)
+		rigs[double.Model] = rig
+	end
+	Animator.applyPose(rig, pose, face or wanted)
+end
+
+return Doubles

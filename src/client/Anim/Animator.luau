@@ -104,7 +104,8 @@ local function uploaded(body: Body, name: string): AnimationTrack?
 	return nil
 end
 
-local function mirror(anim: Anim): Anim
+-- The same animation left for right.
+function Animator.mirrored(anim: Anim): Anim
 	if not mirrored[anim] then
 		local other = table.clone(anim)
 		other.Keyframes = KeyframeSampler.mirror(anim, anim.Name).Keyframes
@@ -143,7 +144,7 @@ local function begin(state: State, layer: string, anim: Anim, options: Options, 
 		old.Uploaded:Stop(fade)
 	end
 	state.Layers[layer] = {
-		Anim = if options.Mirror then mirror(anim) else anim,
+		Anim = if options.Mirror then Animator.mirrored(anim) else anim,
 		StartedAt = now - (options.From or 0),
 		Options = options,
 		From = if old then state.Shown[layer] else nil,

@@ -99,7 +99,7 @@ local function decideShort(owner: string, name: string, cast: { Fighter }): bool
 	end
 	local isFinisher = name == "Finisher"
 	local victim = cast[2]
-	local full = SceneRules.isFull({
+	return not SceneRules.isFull({
 		Settings = settings,
 		Victims = #cast - 1,
 		NewToSomebody = new,
@@ -109,16 +109,18 @@ local function decideShort(owner: string, name: string, cast: { Fighter }): bool
 		InDuel = string.sub(caster.Arena, 1, 4) == "Duel",
 		DecidesDuel = victim ~= nil and Rules.DecidesDuel ~= nil and Rules.DecidesDuel(victim),
 	}, RULES)
-	if full then
-		mine[key] = now
-		if isFinisher then
-			mine.AnyFinisher = now
-		end
-	end
-	return not full
 end
 
-local function remember(owner: string, name: string, cast: { Fighter })
+-- Once it is certain that they all see it. A gesture that is broken off must not cost somebody the full version.
+local function remember(owner: string, name: string, cast: { Fighter }, short: boolean)
+	local caster = cast[1]
+	if not short then
+		local mine = lastFull[(caster.Player or caster) :: any]
+		mine[`{owner}.{name}`] = os.clock()
+		if name == "Finisher" then
+			mine.AnyFinisher = os.clock()
+		end
+	end
 	for _, fighter in cast do
 		if fighter.Player then
 			local own: { [string]: boolean } = seen[fighter.Player] or {}
@@ -263,7 +265,7 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 			for _, fighter in self.Cast do
 				lock(state, fighter)
 			end
-			remember(owner, name, self.Cast)
+			remember(owner, name, self.Cast, self.Short)
 			tellPlay(state, self.Cast)
 			Events.SceneStarted:Fire(name, self.Cast)
 		end,
@@ -287,7 +289,7 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 		for _, fighter in involved do
 			lock(state, fighter)
 		end
-		remember(owner, name, involved)
+		remember(owner, name, involved, short)
 		Events.SceneStarted:Fire(name, scene.Cast)
 	end
 	tellPlay(state, involved)

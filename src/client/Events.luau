@@ -15,7 +15,7 @@ return {
 	-- A blow as the server decided it: { Attacker, Victim, MoveId, Outcome, Damage, Badge, At, Killed }
 	HitSeen = Signal.new() :: Signal.Signal<{ [string]: any }>,
 	Refused = Signal.new() :: Signal.Signal<string, string>, -- button, reason code: the interface shakes the tile
-	Said = Signal.new() :: Signal.Signal<Body?, string>, -- a subtitle, already in the right version of the names
+	Said = Signal.new() :: Signal.Signal<Body?, string, number?>, -- a subtitle, already in the right version of the names; seconds
 	Titled = Signal.new() :: Signal.Signal<string, string?>, -- big scene title, small line under it
 	LetterboxChanged = Signal.new() :: Signal.Signal<boolean>,
 	KnockoutSeen = Signal.new() :: Signal.Signal<{ [string]: any }>, -- { Victim, By, Assists, MoveId, Mine }

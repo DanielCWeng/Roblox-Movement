@@ -9,6 +9,7 @@ local Build = require("../Model/Build")
 local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Doubles = require("../Scenes/Doubles")
 local Events = require("../Events")
 local Fx = require("../Fx/Fx")
 local Paper = require("../Fx/Paper")
@@ -108,7 +109,15 @@ function Knockouts.seen(message: any)
 	local victim = Bodies.get(message.Victim)
 	local by = if message.By then Bodies.get(message.By) else nil
 	if victim then
-		Knockouts.show(victim, by)
+		task.spawn(function()
+			-- Knocked out in a scene that is on this screen: it tips over once everybody is back on the map.
+			while Doubles.isCovered(victim) and victim.Model.Parent do
+				task.wait()
+			end
+			if victim.Model.Parent then
+				Knockouts.show(victim, by)
+			end
+		end)
 	end
 	local own = Bodies.mine()
 	Events.KnockoutSeen:Fire({

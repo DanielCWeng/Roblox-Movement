@@ -12,6 +12,7 @@ local Bodies = require("../Bodies")
 local Casts = require("./Casts")
 local ClientTypes = require("../ClientTypes")
 local Cues = require("./Cues")
+local Doubles = require("../Scenes/Doubles")
 local Events = require("../Events")
 local Flights = require("./Flights")
 local HitboxView = require("./HitboxView")
@@ -38,6 +39,9 @@ local function start(body: Body, message: any)
 end
 
 local function show(body: Body, message: any)
+	if Doubles.isCovered(body) then
+		return -- a scene is showing what it does
+	end
 	local playing = Casts.get(message.Cast)
 	local data = message.Data or {}
 	Cues.run({

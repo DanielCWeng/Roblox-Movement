@@ -150,7 +150,7 @@ function Screen.tint(reason: string, properties: { [string]: any }?, fadeSeconds
 			return
 		end
 		local effect = Instance.new("ColorCorrectionEffect")
-		effect.Name = reason
+		effect.Name = "FxTint" -- by this name Scenes/Light leaves it alone
 		effect.Parent = Lighting
 		tint = { Effect = effect, Stop = nil }
 		tints[reason] = tint

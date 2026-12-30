@@ -19,6 +19,10 @@ return function(T)
 	local watcher = arena.stage:player()
 	local screen = arena.stage:module(watcher, "ScenePlayer")
 	local lighting = watcher.client:service("Lighting")
+	-- Past the title, which has the camera first: seen from there a costume is only its large parts.
+	arena.stage:advance(1)
+	watcher:fire("Ask", { Name = "Begin" })
+	arena.stage:advance(2)
 
 	local function own(): any
 		for _, fighter in arena.fighters.all() do
@@ -55,11 +59,6 @@ return function(T)
 
 	-- What a scene changes on the screen of whoever is in it.
 	local function look(): { [string]: any }
-		-- Roblox keeps the camera with its player; here nobody does. From far away a costume has only its large parts.
-		local root = watcher:character().HumanoidRootPart
-		watcher.client:service("Workspace").CurrentCamera.CFrame =
-			CFrame.lookAt(root.Position + Vector3.new(0, 6, 14), root.Position)
-		arena:frames(40)
 		local seen: { [string]: any } = {
 			ClockTime = lighting.ClockTime,
 			Brightness = lighting.Brightness,

@@ -283,7 +283,7 @@ local function theLaw(stage: Stage)
 	stage:Sound("ScenePop", 0.5)
 	local studio = Studio.at(stage.Origin.Position)
 	if studio then
-		Studio.say(studio, "EVERY MISTAKE COSTS YOU", 3)
+		Studio.say(studio, "EVERY\nMISTAKE\nCOSTS YOU", 3)
 	end
 	if not stage.Close then
 		return

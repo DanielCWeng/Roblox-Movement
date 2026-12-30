@@ -358,12 +358,15 @@ function Studio.mood(studio: Studio, calm: boolean)
 	end
 end
 
--- One word on the whole wall for a while; without words the messages go on.
+-- One word on the whole wall for a while; without words the messages go on. Several lines
+-- stand at the left edge, so that the numbers over somebody's head never cover their ends.
 function Studio.say(studio: Studio, words: string?, seconds: number?)
 	local wall = studio.Board
 	if wall then
 		wall.Until = if words then os.clock() + (seconds or 2) else 0
+		local lines = words ~= nil and words:find("\n") ~= nil
 		wall.Rule.Text = words or ""
+		wall.Rule.TextXAlignment = if lines then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center
 		wall.Rule.Visible = words ~= nil
 		for _, line in wall.Lines do
 			line.Visible = words == nil

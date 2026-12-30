@@ -1,0 +1,115 @@
+# Niemann: Wild Card
+
+*Lost three in a row. Still first.* The showman. Everything he does is a number, and the audience decides how it went.
+
+> Read [guardrails](../../guardrails.md), section 2, before touching this page. He is a confident young showman who lets his moves do the
+> talking. Nothing in his kit, words, props or badges may hint at an accusation, at devices, or at gambling: no reels, coins, chips, dice or odds.
+
+## Who he is
+
+He enters like someone whose music is already playing. He answers no questions. He is loud with everything except his voice, and the more
+people are against him the better his evening gets. Funny because he means it.
+
+- **Lore we use:** a post-game interview of one sentence, walking off from questions, big fashion at the board, playing the crowd against
+  him, winning the standings after losing games.
+- **What we don't:** see the box above. No first words between him and Magnus, no shared scene, no item that could be read as a hint.
+
+## Look
+
+| | |
+|---|---|
+| Clothes | Violet velvet blazer, open ivory collar, white trousers, black boots with brass tips |
+| Props | Sunglasses pushed up into the hair, a gold lanyard that says WILD CARD, folding demonstration boards, a stand microphone that is always where he needs it |
+| Hair and face | A lot of dark curls, half a smile |
+| Colours | Marquee gold and raspberry on deep violet |
+| Silhouette | Curls, wide collar, one hand out as if presenting something. The most open pose of the six |
+| Awakened | Blazer over the shoulders like a cape, a ring of marquee bulbs behind him, gold rim light wherever he goes |
+
+## Body language
+
+- **Idle:** adjusts a cuff, checks who is watching, one shoulder forward. If nobody is within 40 studs he yawns and practises his bow.
+- **Walk and sprint:** a runway walk, heel first. Sprinting is the entrance run, blazer flying.
+- **Dashes:** forward a slide on his knees; sideways a full turn; back a moonwalk. A trail of square gold confetti.
+- **M1:** 1 finger flick, 2 back of the hand, 3 a spin with the elbow, 4 a bow into a head butt. Uppercut: tosses an invisible hat. Downslam: a stage dive.
+- **Block:** a folding board, held like a menu. Parry: snaps it shut, a flashbulb goes off.
+
+## Numbers
+
+<!-- numbers -->
+**100 health, walks 17, sprints 27, difficulty 3 of 5.** Frames at 60 per second.
+
+M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 4 · 15/4/24, 4
+
+| Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
+|---|---|---|---|---|---|---|---|
+| 1 | **Flicked Pawn** `FlickedPawn` | 14 / 1 / 14 | 9 | stun 48, pushed 4 | block, guard 18, no parry | 11 s | - |
+| 2 | **Folding Boards** `FoldingBoards` | 20 / 6 / 14 | 9 | stun 50 | block, guard 30, no parry | 15 s | - |
+| 3 | **Speaks for Itself** `SpeaksForItself` | 22 / 4 / 16 | 11 | down 52, 16 away, 6 up | can't block | 15 s | finisher |
+| 4 | **Grand Entrance** `GrandEntrance` | 14 / 14 / 18 | 11 | down 48, 18 away, 5 up | block, guard 35 | 16 s | moves 30; finisher |
+| R | **No Comment** `NoComment` | 4 / 36 / 20 | - | - | - | 15 s | catches melee, projectile, summon |
+| awake 1 | **Rapid Fire** `RapidPawns` | 12 / 25 / 10 | 5 × 3.4 | stun 34, pushed 2 | block, guard 60, no parry | 9 s | - |
+| awake 2 | **Curtain Call** `CurtainCall` | 20 / 30 / 12 | 5 + 11 | down 54, 12 away, 9 up | block, guard 70, no parry | 13 s | - |
+| awake 3 | **Louder** `Louder` | 20 / 4 / 14 | 18 | down 60, 20 away, 9 up | can't block | 14 s | finisher |
+| awake 4 | **Rollercoaster** `Rollercoaster` | 24 / 32 / 14 | 17 | down 56, 20 away, 10 up | block, guard 60, no parry | 15 s | armour 20 to 56 (9 hits); finisher |
+| awake R | **Swagger** `Swagger` | 4 / 40 / 4 | - | - | - | 7 s | - |
+| follow-up | **Mic Drop** `MicDrop` | 12 / 6 / 20 | 9 | down 46, 6 away, 5 up | block, guard 35 | - | - |
+| follow-up | **Next Question** `NextQuestion` | 6 / 4 / 14 | 7 | down 44, 22 away, 4 up | can't block | - | i-frames 1 to 10 |
+
+| Combo | Steps | Damage | Spare frames | Note |
+|---|---|---|---|---|
+| Through the boards | Folding Boards > Grand Entrance | 20 | 4 | Boards at 20 studs, then kick through them: 27 in all with the bonus. |
+| Long distance | Flicked Pawn > Grand Entrance | 20 | 5 | Only when the pawn hits from more than 12 studs. |
+| Say it | M1 > M1 > M1 > Speaks for Itself | 21 | 5 | Then walk away. The bonus is for not attacking. |
+<!-- /numbers -->
+
+## The moves
+
+| Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
+|---|---|---|---|---|
+| **Flicked Pawn** | Pawn on the thumb, one eye closed | It flies in straight lines, off walls up to three times, +1.5 damage per bounce | A bright ping per bounce, each a bit higher | The pawn spins like a top |
+| **Folding Boards** | Claps his hands over his head | Two demonstration boards stand up 25 studs out and shut on them | CLAP. Two halves of a square meet | Missed: they stand for 7 s. A pawn bounces off them at any angle, he bounces off them too |
+| **Speaks for Itself** | Raises one finger, long enough to see | One tap on the chest. **Nothing happens.** He turns round and walks | 44 frames of silence, then the hit lands where they stand, `!!`. If he didn't attack in between: +3 | He is adjusting his cuff |
+| **Mic Drop** (air) | Holds the microphone out | Lands with it | Feedback squeal, square dust. From high up much harder | The microphone rolls |
+| **Grand Entrance** | Two steps back, points at the ground: there | A flying kick, 30 studs | Spotlight switches on where he lands. Through the boards they burst into gold squares: +7, breaks block | Holds the landing pose for 8 frames |
+| **No Comment** | Holds a board up in front of him: it says "?" | Whatever hits it goes back | Camera-shutter noise. Shots return with his colour | The board now says "Next." |
+
+**Awakened, Still Leading** (after winning a round of the show: 20 s, or 10 s and half the healing after the fourth round)
+
+| Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
+|---|---|---|---|---|
+| **Rapid Fire** | A hand full of pawns | Five in a fan, four bounces each | Pinball-like pings, no two alike | |
+| **Curtain Call** | Pulls a rope that isn't there | Four boards make a box round them; the box bows and bursts upwards | Curtain swish, drum | Four boards lying open like petals |
+| **Louder** | The finger again, and two speakers rise from the floor | The tap; then everybody within 14 studs gets it too | Bass drop of one note, square rings | The speakers sink with a whine |
+| **Rollercoaster** | A bar comes down over his lap | The car from the show climbs 14 studs, stops, and runs 60 studs through whatever is there | Chain clicks, a breath of silence, wheels | He steps out as it falls apart |
+| **Swagger** (R) | Three steps with nowhere to be | | The next two skills wind up a quarter faster | Bulbs brighter |
+
+## Passive: Wild Card
+
+When he appears and after every K.O. he draws a card: Big Entrance (10 % faster), Louder (10 % harder), Encore (cooldowns 15 % faster),
+Thick Skin (12 more health), Comeback (1 health back per hit). All five come up once before any repeats, in an order the
+server shuffles: variety, not luck. The card is stuck in his lanyard, everyone can read it.
+
+## The show instead of an awakening
+
+G with a full bar goes straight to the domain, All the Stars Aligned; the awakening is what he wins in it. Rules in
+[CHARACTERS.md](../CHARACTERS.md#4-domains-in-play), staging in [scenes/niemann.md](../scenes/niemann.md).
+
+- Four rounds of ten seconds. He wins one by landing **two different** show moves (his four skills). Someone inside wins it by stopping two:
+  block, parry, counter, or hit him out of the wind-up.
+- One won round pays the whole awakening, at once. Three lost and the fourth runs: it pays half even if he loses it. He always
+  gets something; the enemies decide how much.
+- Nobody inside after the wind-up: "No audience." The lamps go off, 75 % of the bar comes back.
+- In Still Leading he heals 9 a second; 120 damage taken in total ends it early, whoever deals it. Its bar is shown to
+  everyone: a row of twelve bulbs going out.
+
+## Win, emotes, first words
+
+- **Win pose:** a bow that is longer than the applause; one eye opens to check whether it is still going.
+- **Emotes:** Is This On, Long Bow, Autograph (another player can take it with E), Collar Flick.
+
+## Playing him, playing against him
+
+- **With him:** stay at the length of a kick. Boards first, then through them. In the show use the two moves they aren't looking at.
+- **Against him:** the finger means: get away or hit him now, not later. In his domain don't fight, **interrupt**. While he glows, two of you
+  together get through 120 faster than he likes; alone, leave.
+- **Shift lock:** boards appear where the middle of the screen meets the ground, at most 25 studs out. The pawn goes exactly to the reticle.

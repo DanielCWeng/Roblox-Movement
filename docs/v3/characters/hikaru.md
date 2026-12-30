@@ -1,0 +1,108 @@
+# Hikaru: Quick Draw
+
+*Already moved. Three times.* Speed. The fewest health points, the most answers, and nothing that wins by itself.
+
+## Who he is
+
+Plays faster than people can watch and talks while he does it. He is streaming, obviously. He isn't arrogant, he is simply already
+three moves further and slightly surprised that you aren't. Loves arrows, hates waiting, will take your pieces in the middle of a
+sentence to somebody else.
+
+- **Lore we use:** bullet chess, premoves, "takes, takes, takes", arrows all over the board, joining half an hour late and still winning,
+  putting a captured king into the crowd, "and that's just winning".
+- **What we don't:** his face, team or drink sponsors, investments, anything about other streamers.
+
+## Look
+
+| | |
+|---|---|
+| Clothes | Black zip hoodie with mint seams that light up when Time Edge is ready, grey joggers, white high-tops |
+| Props | Big headphones; a can of TEMPO in the hoodie pocket; chewing gum |
+| Hair and face | Neat black hair, sharp brows, eyes always slightly to the side as if reading a second screen |
+| Colours | Mint on near-black blue; amber for the clock |
+| Silhouette | Round headphones, narrow body, weight on the front foot. The slimmest of the six |
+| Awakened | Headphones round the neck, hair lifted, pupils like clock hands. Mint lines trail from hands and feet |
+
+## Body language
+
+- **Idle:** taps one foot in double time, one finger clicking an invisible mouse. Looks at you, looks at the other screen, looks at you.
+- **Walk and sprint:** quick short steps, hands low. Sprinting he drags three thin mint lines.
+- **Dashes:** he doesn't seem to move: he is a thin line and then he is there. The afterimage goes **ahead** of him.
+- **M1:** 1 flick, 2 flick, 3 elbow, 4 a spinning heel. Uppercut: a knee. Downslam: a drop kick with both heels. All smaller than the others', all sooner.
+- **Block:** one hand, the other one still clicking. Parry: he taps the clock.
+
+## Numbers
+
+<!-- numbers -->
+**90 health, walks 18, sprints 29, difficulty 5 of 5.** Frames at 60 per second.
+
+M1 string (startup/active/recovery, damage): 9/3/10, 3 · 9/3/10, 3 · 10/3/12, 3 · 14/4/24, 4
+
+| Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
+|---|---|---|---|---|---|---|---|
+| 1 | **Takes** `Takes` | 16 / 20 / 12 | 4 + 7 | down 44, 3 away, 9 up | block, guard 30, no parry | 13 s | - |
+| 2 | **King Toss** `KingToss` | 16 / 4 / 20 | 13 | down 52, 38 away, 10 up | can't block | 17 s | finisher |
+| 3 | **Bullet Brawl** `BulletBrawl` | 14 / 78 / 16 | 52 × 0.25 + 3 | down 44, 14 away, 4 up | block, guard 83.2 | 16 s | - |
+| 4 | **Increment** `Increment` | 13 / 26 / 12 | 4 + 6 | stun 42 | block, guard 35 | 14 s | moves 9 |
+| R | **Premove** `Premove` | 8 / 4 / 6 | - | - | - | 9 s | i-frames 7 to 13 |
+| awake 1 | **Fifteen Arrows** `ArrowStorm` | 18 / 36 / 14 | 16 | down 48, 10 away, 6 up | block, guard 40, no parry | 13 s | - |
+| awake 2 | **King, Launched** `KingLaunch` | 22 / 1 / 18 | 19 | down 56, 14 away, 8 up | block, guard 55, no parry | 16 s | finisher |
+| awake 3 | **Hyperbullet** `Hyperbullet` | 16 / 72 / 18 | 18 × 0.8 + 6 | down 52, 18 away, 6 up | block, guard 72 | 17 s | i-frames 20 to 84; finisher |
+| awake 4 | **Mouse Slip** `MouseSlip` | 6 / 20 / 6 | 11 | stun 40 | block, guard 30, no parry | 11 s | i-frames 4 to 14; moves 20 |
+| follow-up | **King Walk** `KingWalk` | 6 / 30 / 6 | - | - | - | - | i-frames 8 to 14 |
+| follow-up | **Premove (in the air)** `PremoveKick` | 6 / 4 / 14 | 7 | down 46, slammed down | block, guard 20 | - | - |
+| follow-up | **Takes, Takes** `TakesBehind` | 10 / 4 / 14 | 9 | down 42, 10 away, 6 up | block, guard 25 | - | blinks behind |
+
+| Combo | Steps | Damage | Spare frames | Note |
+|---|---|---|---|---|
+| Blitz | Increment > M1 > M1 > M1 > Bullet Brawl | 35 | 12 | And two seconds back on the clock. |
+| Into the crowd | M1 > M1 > M1 > King Toss | 22 | 10 | Aim the camera at their friends. |
+<!-- /numbers -->
+
+## The moves
+
+| Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
+|---|---|---|---|---|
+| **Takes** | Points two fingers like a mouse pointer; a square lights up under them | They are dragged to him over the floor, he kicks them up without looking | The line of the drag stays as an arrow. "Takes, takes, takes." Three clicks | The square under them goes dark |
+| **Takes, Takes** (with R) | The same, but he smiles | He is there instead | The arrow points the other way | |
+| **King Toss** | Open hand at their collar | Lifts them, one turn, throws | Camera follows the throw for 10 frames, then snaps back. Whoever they hit gets hurt too | Dusts his hands off |
+| **thrown spare king** | Reaches into the pocket | A brass king spins through the air | Coin sound | It rolls in a circle and falls |
+| **Bullet Brawl** | Cracks his neck; a counter 0/52 appears over his head | Fists as a fan of mint lines, the body still | A tick per hit going up in pitch; the counter runs; the last one a full kick | Smoke from one knuckle |
+| **Increment** | A small hop | Kick, a beat of nothing, kick | `+2` in clock type flies to his own clock | Lands on the front foot, string goes on |
+| **Premove** | None. His ghost stands beside them for 8 frames: that is the tell | He steps into the ghost | Two clicks 8 frames apart, no whoosh | Where he was, a mint outline in a pose of thinking |
+| **in the air** | Same ghost above them | An axe kick down | | |
+| **King Walk** | Hands in pockets, small crown | Three tiny blinks of six studs, a smug look between each | Lounge waltz, one bar | If someone else is King Walking: see Double King Walk |
+
+**Awakened, Half an Hour Late.** Everyone's attacks are drawn on the floor for him as thin arrows 24 frames before they land.
+
+| Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
+|---|---|---|---|---|
+| **Fifteen Arrows** | Draws in the air with both hands, faster and faster | Fifteen arrows fan over the floor for 24 frames, then go off one after another | Scribble sound, then a zip per arrow | The arrows fade like chalk |
+| **King, Launched** | The biggest throw he has, one leg up | A king that glows amber, steered with the camera, bursts | Whistling that follows the turn. Everyone near ducks | King's cross stuck in the ground |
+| **Hyperbullet** | Is gone | Blows from six sides; only the arrows between the places are visible | A clock at double speed, then silence, then one kick | He stands where he started, chewing |
+| **Mouse Slip** | "Oh no." | He is 20 studs over there | The ghost he left goes off with an embarrassed pop | He looks at his hand |
+
+## Passive: Time Edge
+
+He has already moved. The first punch of an enemy's string misses him: a ghost takes one step, he is half a step to the side, the
+attacker isn't punished except for the miss. Then 12 s until the seams of the hoodie light up again. Doesn't work against skills, grabs or
+throws, so the answer to it is: open with something else, or waste it with a quick jab.
+
+## Domain, scenes
+
+One Plus Zero: rules in [CHARACTERS.md](../CHARACTERS.md#4-domains-in-play), staging in [scenes/hikaru.md](../scenes/hikaru.md). Everybody inside has a clock over
+their head. The big dial always shows the lower one. For the length of the domain his own wind-ups are 40 % shorter.
+
+## Win, emotes, first words
+
+- **Win pose:** already looking at the other screen; says something to it; notices the camera; two fingers to the brow.
+- **Emotes:** Just One Arrow (it ends as fifteen), Sip, Two Screens (two small boards float up and he plays both), King Flip.
+
+## Playing him, playing against him
+
+- **With him:** 90 health. Never trade blow for blow. Premove is your way in and your way out, and you only have one. King Toss wants
+  friends of theirs behind them.
+- **Against him:** wait for the ghost and hit **it**. Throw a cheap jab to use up Time Edge. When the hoodie is dark, go in. Dash out of
+  Bullet Brawl's cone rather than blocking it.
+- **Shift lock:** Premove comes out on the side the camera swings to during the 8 frames: left of them or right of them, or
+  behind with S held.

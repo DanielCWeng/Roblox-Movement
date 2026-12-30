@@ -1,0 +1,146 @@
+# Characters: the rules all six share
+
+One page per character, with its look, its moves shot by shot and its numbers:
+[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md)
+
+The numbers live in `src/shared/Characters/<Id>.luau`. The tables on the pages are written from them by
+`lune run scripts/kit_tables`; never edit a table by hand. Rules shared by everybody are in `Config/Fight.luau` and
+`Config/Feel.luau`. Tests check every kit: combos connect, nothing unblockable comes out too fast, no real names in the
+public version, all six within 12 % of each other on paper.
+
+## 1. The cast
+
+| Id in code | Public name | Real name (switched off) | Role | Archetype it follows | Difficulty |
+|---|---|---|---|---|---|
+| Gotham | **Rookie Coach** | GothamChess | Brawler | The straightforward fighter with timing rewards | 1 |
+| Magnus | **Bored King** | Magnus Carlsen | Boss | The final boss: slow, heavy, takes things away | 2 |
+| Witty | **Knight Visitor** | Witty Alien | Summoner | Shadow summoner with one giant summon | 3 |
+| Niemann | **Wild Card** | Hans Niemann | Showman | The gambler who can't be killed when it pays out | 3 |
+| Fischer | **Cold Warrior** | Bobby Fischer | Assassin | The man without a power who walks into domains | 4 |
+| Hikaru | **Quick Draw** | Hikaru Nakamura | Speed | The untouchable one | 5 |
+
+- **Names.** `Names.Mode` in `shared/Names.luau` is `"Parody"`. Nothing shown to a player may contain an id or a real name
+  while it is. Text with two versions is written `{ Parody = "...", Real = "..." }` and goes through `Names.text`.
+- **Likeness.** We suggest a person through clothes, props, posture and attitude. Never a copy of a face, never a real
+  logo, brand, channel name or club badge. Faces are three painted marks: brows, eyes, mouth.
+- **One body.** Everybody is a standard blocky R15 body built by the game with the same proportions; only Magnus is 8 %
+  bigger. Costumes are parts welded on by each client. Hit checks use one box for all, so costumes never change a fight.
+- **"Wear my own hair and face"** is a setting. It swaps the head's hair, face and hat only; clothes and colours stay,
+  because the others have to recognise the character.
+
+## 2. The same controls for everybody
+
+| Button | What it does |
+|---|---|
+| M1 | Four punches. Hit 4 on the ground sends them flying, holding jump turns it into an uppercut, falling into a downslam |
+| F | Block. The first 9 frames are a parry |
+| Q | Dash: forward ends in a strike, sideways and back dodge. While knocked down it is the clock escape |
+| 1 to 4 | Skills. 1 is what you open with, 2 is the big one, 3 gets you to them or them to you, 4 is the clever one |
+| R | The special: a tool that belongs to nobody else |
+| G | Awaken when the meter is full. Awakened, G again opens the domain or the ultimate |
+
+The layout per slot is loose on purpose where the archetype demands it (Gotham's timing move is on 3, his counter on 4).
+What must not change is the input a player expects from the archetype: which button pulls, which one is held, which one
+is pressed twice.
+
+## 3. Rules of the fight
+
+**Damage and combos**
+- M1s do 3 or 4 each. A string is about 14, a skill 8 to 16, an awakened skill up to 23. A clean fight lasts 20 to 40 s.
+- **The fifty-point rule.** A combo that has done 50 damage ends itself: the victim drops and can't be hurt until they
+  stand. The combo counter turns into a small flag when it happens, so it reads as a rule and not as a bug.
+- A blocked M1 does nothing and makes the attacker recover twice as slowly: the blocker gets a turn.
+- Blocked skills do a quarter of their damage and fill the guard meter. At 100 it breaks: 60 frames open.
+- Someone on the floor can only be hit by moves with HITS FLOOR, once per fall.
+
+**Getting out**
+- **The chess clock** shows ten seconds. Pressing dash while knocked down costs six and gets you up with protection. It
+  refills at 0.3 s per second and half a second for every move you land. THE ROOOOK! can't be escaped.
+- **Simul burst.** Two different enemies hit you within 1.75 s: for 1.5 s you may press dash even while stunned. You are
+  up, healed by 10, your clock is full and everybody within 12 studs is pushed back. Once per 12 s. This is what
+  keeps free-roam fair.
+
+**The Eval bar**
+- 0.625 for each point of damage you do, 0.25 for each you take. It stays after a K.O.
+- Shown as an evaluation from `0.0` to `+9.9`; full is **M1**, mate in one. Fischer has six score pips instead.
+
+**Awakening** (G, 40 s, heals 20): four other skills, 25 % shorter cooldowns, a new look, own music in the world. No meter
+is gained while it runs. **Domain** (G again): once per awakening; the awakening's clock stands still inside.
+
+**Statuses.** A small drawing over the fighter, and a line in the HUD of whoever has it.
+
+| Status | What it does | Drawn as |
+|---|---|---|
+| Zugzwang | For 3 s, attacking, dashing or blocking costs 10 health and a stagger. Walking and waiting are free | A question mark that ticks |
+| Pinned | 1.2 s: no dashes, half speed | A brass pin through the shadow |
+| Tilted | 5 s: 20 % less damage | A crooked little crown |
+| Slowed | 2 s: 30 % slower | Pawns hanging on the ankles |
+| Misfire | Your next skill slips out of your hands and is on cooldown for 3 s | A cracked `?!` tile |
+| Traded | 5 s: one skill slot is gone. Never M1, block or dash | The slot tile lies in a box |
+
+**Labels on buttons.** Only exceptions are labelled (`shared/Core/Labels.luau`). A move without a label can be blocked, does
+not reach the floor and ends your string. If a skill can't be blocked its button must say so; a test checks.
+
+**Outnumbered, assists, regeneration.** A K.O. belongs to whoever did the most damage in the last 15 s; 20 damage is an
+assist. After 8 s without a fight you regain 2 health a second; a K.O. heals 25.
+
+## 4. Domains in play
+
+Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
+
+1. G while awakened: a wind-up of 1.25 s with the character's gesture and the call **"Set the board."** A ring of 40 studs
+   shows who is in reach. A hit on the caster cancels it: half the meter stays, retry after 4 s.
+2. Everyone still inside the ring is taken along, at most six. Nobody else on the map is locked.
+3. The scene plays, full or short. Then everybody can move on the same tick, 0.3 s protected.
+4. **The guaranteed effect** is the domain's own rule and never a plain death. Every domain gives the victim something to do.
+5. It ends with its time, when the owner falls, or when people outside break the shell (100 health).
+6. A victim can't be taken into another domain for 20 s.
+
+| Domain | Owner | Time | The rule | What the victim can do |
+|---|---|---|---|---|
+| Guess the Rating | Gotham | 20 s | Everyone starts at 2000. Whiffs, eaten strings and broken guards cost points. Below 1500 you take 15 % more, below 1000 30 %, below 500 50 %. The owner's finisher at 300 does 25 | Play clean: parries give 120 back, blocks 25 |
+| The Mothership | Witty | 16 s | A beam wanders, lifts and burns; knights fall where it was. Every knight given up counts towards a finisher | Read the glowing squares, knock him into the beam |
+| The Endgame | Magnus | 20 s | Every 4 s a skill is traded off; the floor shrinks from 60 to 35 studs | Hit him with a finisher, a skill or a parry to win one back; use a skill before it is taken |
+| One Plus Zero | Hikaru | 12 s | Everybody has a one-minute clock running six times too fast. Acting stops yours and starts theirs. At zero you freeze for 1.5 s and lose 12, once | Act, always. Standing still for 1.5 s freezes you for half a second |
+| All the Stars Aligned | Niemann | 40 s | Four rounds of 10 s. Two different show moves win him one, two stops win you one. The fourth always pays him half | Stop his show moves: block, parry, hit him out of them |
+| (none) | Fischer | | He walks into other people's | |
+
+**Two Boards, the clash.** Two owners finish a cast within 1.25 s and 40 studs of each other. 15 s, fists only, no
+effects. The seam between the two worlds is the score: 3.75 studs per hit, 16 hits clear the loser's half. The winner's
+domain then runs its normal time, the loser gets 75 % of the meter back. A tie: both halves fall open, **ADJOURNED**.
+
+**Fischer against all of it.** The effect of a domain ignores him for 12 s after he enters and works at half strength after
+that. He may walk through a shell from outside. A clash can't be cast by him, only visited.
+
+## 5. The Double King Walk
+
+If Magnus's King Walk and Hikaru's King Walk (or two of the same) run into each other within 20 studs and 1.5 s, neither
+bumps. The scene *Double King Walk* plays: the most serious stand-off in the game until it can't be. Result **½ - ½**: both
+heal 15, neither can hurt the other for 3 s, people within 14 studs are knocked over without damage. It is a badge, and
+the reason two people who don't know each other will start walking at each other with their hands in their pockets.
+
+## 6. How a move has to look
+
+Every move has four readable moments. A lane isn't done with a move until all four can be told apart in a still picture,
+in black, from 60 studs.
+
+1. **Wind-up.** One pose held long enough to be read; the weight goes away from the target. The slower the move, the bigger
+   the pose. Unblockable moves show their **tell**: a brass outline that closes in on the hand that will hit.
+2. **Contact.** The body at full reach, on the frame of the hit. Hitstop holds this one, so it is the pose people
+   will remember. Draw it first.
+3. **Follow-through.** Past the target, off balance, then back. Never stop at the contact pose.
+4. **Aftermath.** Something stays for a second or two: a rook lying on its side, cracked squares, a chair still turning.
+
+No two moves of one character may share a wind-up silhouette, and no two characters an idle. Signature moves say their
+line in a subtitle; there are no imitated voices.
+
+## 7. Balance
+
+- Aim: everybody wins 45 to 55 % against the field with equal players; no pairing worse than 40 to 60.
+- Easy characters win by being reliable, hard ones by having answers. Difficulty never buys more damage.
+- On paper (`tests/specs/balance.spec.luau`) all six are within 12 % of the middle: today -5 % to +6 % [measured from the
+  data, with the worth of pulls and dodges estimated]. The integration lane replaces the estimate by simulated fights.
+- What to turn first if somebody is too strong: cooldown, then recovery, then damage. Startup last, because
+  people learn it by heart.
+- Known tensions to watch: Magnus in free-roam (armour against crowds), Hikaru's Time Edge against Fischer's
+  single hard hits, Witty's Big King in small duels, Niemann healing through two attackers (the 120 damage cap is there for that).

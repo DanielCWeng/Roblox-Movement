@@ -11,9 +11,8 @@ local Furniture = require("../Furniture")
 local Fx = require("../../../Fx/Fx")
 local Lamps = require("../Lamps")
 local Look = require("../Look")
-local Pool = require("../../../Fx/Pool")
-local Build = require("../../../Model/Build")
 local Props = require("./Props")
+local Silhouettes = require("./Silhouettes")
 local Spot = require("./Spot")
 local Vanish = require("../Vanish")
 
@@ -182,48 +181,6 @@ end
 
 local INVERTED = 3 / 60 -- seconds in which black is white
 
--- Paper behind them, and both of them cut out of black.
-local function silhouettes(stage: Stage): (on: boolean) -> ()
-	local sheets = {}
-	for _, one in
-		{
-			{ Size = Vector3.new(0.4, 60, 90), At = CFrame.new(-7, 10, -14) },
-			{ Size = Vector3.new(60, 0.4, 90), At = CFrame.new(20, -0.05, -14) },
-		}
-	do
-		local sheet = Build.part("Block", one.Size, Pool.Away, Look.White, {
-			Material = Enum.Material.Neon,
-			Anchored = true,
-			Shadow = false,
-		})
-		sheet.Parent = stage.Folder
-		stage.Maid:Add(sheet)
-		table.insert(sheets, { Part = sheet, At = stage.Origin * one.At })
-	end
-	local painted: { { Part: BasePart, Color: Color3, Material: Enum.Material } } = {}
-	for _, body in stage.Cast :: { [number]: Body } do
-		for _, part in body.Model:GetDescendants() do
-			if part:IsA("BasePart") then
-				table.insert(painted, { Part = part, Color = part.Color, Material = part.Material })
-			end
-		end
-	end
-	local was: boolean?
-	return function(on)
-		if on == was then
-			return
-		end
-		was = on
-		for _, sheet in sheets do
-			sheet.Part.CFrame = if on then sheet.At else Pool.Away
-		end
-		for _, one in painted do
-			one.Part.Color = if on then Color3.new() else one.Color
-			one.Part.Material = if on then Enum.Material.SmoothPlastic else one.Material
-		end
-	end
-end
-
 local function theHit(stage: Stage)
 	stage:Sound("SceneOneCrack")
 	stage:Pose(2, "Struck", { Fade = 0 })
@@ -246,7 +203,7 @@ local function theHit(stage: Stage)
 	stage:Pose(1, "BestByTest", { From = 15 / 60, Speed = 0.25, Fade = 0 })
 	Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 5, NoShaft = true })(stage.Origin * VICTIM, 1)
 	Spot.fill(stage, Vector3.new(9, 7, -13), 0.8)
-	local invert = silhouettes(stage)
+	local invert = Silhouettes.new(stage)
 	local line = Cut.line()
 	stage.Maid:Add(line.Release)
 	local from, to = stage.Origin * (Vector3.new(0, 0, -30) + CHEST), stage.Origin * (Vector3.new(0, 0, 6) + CHEST)

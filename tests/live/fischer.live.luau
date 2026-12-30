@@ -340,10 +340,20 @@ return function(T)
 				end
 			end
 			assert(domain, "no domain")
+			local net = arena:get("Shared.Net")
+			local tell, door = net.tell, nil :: any
+			net.tell = function(name, to, message)
+				if message.Cue == "DoorInTheWall" then
+					door = message.Data.At
+				end
+				return tell(name, to, message)
+			end
 			arena:run(function()
 				domains.enter(domain, a)
 			end)
 			arena:frames(320)
+			net.tell = tell
+			T.truthy(door and (door.Position - Vector3.new(0, 0, 60)).Magnitude < 1, "a door where he went in")
 			T.eq(domains.of(a), domain)
 			T.eq(deeds.BackRoomTitle, before + 1)
 			T.eq(domain:Affects(a), 0)

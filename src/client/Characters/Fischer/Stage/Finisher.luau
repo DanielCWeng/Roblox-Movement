@@ -86,7 +86,7 @@ local function theQueen(stage: Stage)
 		if t < LEAVES then
 			-- Over his shoulder, point first.
 			local hand = if thrower then thrower.Model:FindFirstChild("RightHand") :: BasePart? else nil
-			queen:PivotTo(if hand then flying(hand.Position, (to - from).Unit) else Pool.Away)
+			queen:PivotTo(if hand then flying(hand.Position + Vector3.new(0, 0.6, 0), (to - from).Unit) else Pool.Away)
 		elseif u < 1 then
 			local at = from:Lerp(to, u) + Vector3.new(0, 1.6 * u * (1 - u), 0)
 			queen:PivotTo(flying(at, (to - from).Unit + Vector3.new(0, -0.35 * u ^ 3, 0)))
@@ -136,6 +136,7 @@ local ONE_STANDS, ONE_CLAPS, ALL_STAND = 0.12, 0.36, 0.56 -- seconds
 local function onePersonStands(stage: Stage)
 	photograph(stage)
 	stage:World("Hall")
+	stage:Pose(1, "Waits")
 	stage:Pose(2, "GuardBreak", { From = 0.55, Speed = 0.25 })
 	Spot.fill(stage, Vector3.new(-2, 7, -1), 0.8)
 	if not stage.Close then
@@ -166,6 +167,7 @@ local TIPS, LIES, LETS_GO = 0.16, 0.4, 0.46
 local function theKing(stage: Stage)
 	photograph(stage)
 	stage:World("Black")
+	stage:Pose(1, "Waits")
 	stage:Pose(2, "GuardBreak", { From = 0.7, Speed = 0.1 })
 	if not stage.Close then
 		return

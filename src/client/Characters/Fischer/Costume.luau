@@ -71,12 +71,12 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	local cloth, tie, leather = Build.darker(colors.Main, WOOL), colors.Ink, colors.Accent
 	local trousers = Build.darker(cloth, 0.2)
 	local remembered = Instance.new("Color3Value") -- for when the jacket comes back on
-	remembered.Name, remembered.Value, remembered.Parent = "Cloth", cloth, model
+	remembered.Value, remembered.Parent = cloth, model
 	pieces.Cloth = remembered
 	local groups: { [string]: Folder } = {}
 	for _, name in { "Jacket", "Shirt" } do
 		local folder = Instance.new("Folder")
-		folder.Name, folder.Parent = name, model
+		folder.Parent = model
 		groups[name], pieces[name] = folder, folder
 	end
 
@@ -172,6 +172,15 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			at(0.46 * side, 0, 0.53) * turn(0, 0, 14 * side),
 			leather
 		)
+		-- The loose loop of the tie, from the collar down to its knot.
+		add(
+			"Shirt",
+			"UpperTorso",
+			"Block",
+			Vector3.new(0.09, 0.36, 0.06),
+			at(0.11 * side, 0.64, -0.56) * turn(0, 0, -32 * side),
+			tie
+		)
 	end
 	add("Shirt", "LowerTorso", "Block", Vector3.new(2.04, 0.18, 1.06), at(0, 0.16, 0), leather)
 	add("Shirt", "LowerTorso", "Block", Vector3.new(0.26, 0.2, 0.06), at(0, 0.16, -0.55), BRASS, METAL)
@@ -245,14 +254,18 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	for hand, limb in { Right = limbs.RightHand, Left = limbs.LeftHand } :: { [string]: BasePart } do
 		for kind, make in { Bishop = Weapons.bishop, Rook = Weapons.rook } :: { [string]: () -> Model } do
 			local piece = make()
-			piece.Name = hand .. kind
 			Build.attach(piece, limb, Weapons.Grip)
-			pieces[piece.Name] = piece
+			pieces[hand .. kind] = piece
 		end
 	end
 	local case = Pieces.prop("Briefcase", 2, { Color = leather, Trim = BRASS })
-	case.Name, pieces.Case = "Case", case
+	pieces.Case = case
 	Build.attach(case, limbs.LeftHand, CASE)
+
+	-- The copies in scenes find their pieces by name.
+	for name, piece in pieces do
+		piece.Name = name
+	end
 
 	Presence.begin(model, maid)
 	arrange(pieces, model)
@@ -267,8 +280,11 @@ local function change(body: ClientTypes.Body, awake: boolean)
 	paintSleeves(body.Model, pieces.Cloth.Value, awake)
 	arrange(pieces, body.Model)
 	if pieces.Tie then
-		Build.move(pieces.Tie, at(0.05, -0.1, -0.555) * turn(0, 0, if awake then 9 else 0) * at(-0.05, 0.1, 0))
-		Build.move(pieces.Knot, at(0, if awake then 0.46 else 0.62, -0.55))
+		-- Loosened, it hangs a little lower and a little crooked from its knot.
+		local knot = at(0, if awake then 0.5 else 0.62, -0.555)
+		local slant = if awake then 5 else 0
+		Build.move(pieces.Knot, knot * turn(0, 0, slant * 2))
+		Build.move(pieces.Tie, knot * turn(0, 0, slant) * at(0, -0.6, 0))
 	end
 end
 

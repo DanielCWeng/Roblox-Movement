@@ -60,7 +60,7 @@ local Waits = clip(120, {
 local Looms = clip(30, {
 	{ 0, with(BEHIND, { Root = { -4, 0, 0, 0, -0.03, 0 }, Look = { -10, 0, 0 } }) },
 	{ 30, with(BEHIND, { Root = { -7, 0, 0, 0, -0.03, -0.05 }, Look = { -14, 0, 0 } }), "Linear" },
-}, { Face = "Shut" })
+}, { Faces = { { 0, "Shut" }, { 15, "Calm" } } })
 
 -- In the chair: one leg over the other, one arm on the rest, two fingers at his chin.
 local SITS = Plain.Sits

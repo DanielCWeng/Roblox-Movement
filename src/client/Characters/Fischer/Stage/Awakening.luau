@@ -112,7 +112,7 @@ local function jacket(stage: Stage)
 	Chair.new(stage.Folder, stage.Maid).Place(stage.Origin * seat, 0)
 	local cloth = (double.Costume :: any).Cloth.Value :: Color3
 	local coat = Props.jacket(stage.Folder, stage.Maid, cloth)
-	local rest = stage.Origin * seat * CFrame.new(0, 4.4, 1.12) * Build.turn(-9, 0, 0)
+	local rest = stage.Origin * seat * CFrame.new(0, 4.5, 0.58) * Build.turn(-9, 0, 0)
 	local hand = double.Model:FindFirstChild("RightHand") :: BasePart
 	local wears = true
 	stage:Each(function(t)

@@ -6,9 +6,9 @@
 	  before   Poses + Library + AnimPlayer, moves built by MoveDefs, matched by their Animation field.
 
 	Posing.find(stage, player, character?) -> {
-	  names       every still pose (empty in v3, where a pose is an animation)
+	  names       every still pose (in v3, where every pose is an animation, the same names as clips)
 	  clips       name -> { Length }
-	  hold(model, name, seconds)
+	  hold(model, name, seconds)   without seconds: the still pose, or the middle of the animation in v3
 	  hit(name, frame) -> phase ("startup", "ACTIVE", "recovery" or ""), hitbox { Size, Offset } or nil
 	  reach(name) -> how far in front of the body the move's hitbox extends
 	}
@@ -90,8 +90,10 @@ local function before(stage: any, player: any, poses: any, anim: any): any
 	return {
 		names = names,
 		clips = anim.library,
-		hold = function(model: any, name: string, t: number)
-			local clip = anim.library[name] or { Length = 0, Keyframes = { { T = 0, Pose = poses[name] } } }
+		hold = function(model: any, name: string, seconds: number?)
+			-- A pose and an animation may share a name.
+			local clip = seconds and anim.library[name] or { Length = 0, Keyframes = { { T = 0, Pose = poses[name] } } }
+			local t = seconds or 0
 			anim.library[TEMPORARY] =
 				{ Name = TEMPORARY, Length = clip.Length + HOLD_SECONDS, Looped = false, Keyframes = clip.Keyframes }
 			player.client.scheduler:spawn(function()
@@ -159,6 +161,11 @@ local function v3(stage: any, player: any, animator: any, character: string?): a
 			end
 		end
 	end
+	local names = {}
+	for full in clips do
+		table.insert(names, full)
+	end
+	table.sort(names)
 	local data = {}
 	for _, module in modulesNamed(machine, "ReplicatedStorage", "Characters") do
 		for _, child in module:GetChildren() do
@@ -171,10 +178,11 @@ local function v3(stage: any, player: any, animator: any, character: string?): a
 		return kit and kit.Moves and kit.Moves[owner.name]
 	end
 	return {
-		names = {},
+		names = names,
 		clips = clips,
-		hold = function(model: any, name: string, t: number)
+		hold = function(model: any, name: string, seconds: number?)
 			local owner = owners[name]
+			local t = seconds or clips[name].Length / 2
 			local id = if owner.id == "Shared" then character or next(data) else owner.id
 			machine.scheduler:spawn(animator.apply, model, id, owner.name, t)
 			stage:advance(1 / 60)

@@ -118,17 +118,14 @@ function Stage.new(options: { [string]: any }?): any
 	world:loadProject(o.project or ".")
 	local unused = tune(world, o.set or {})
 	world:start()
-	local self = setmetatable(
-		{
-			world = world,
-			server = world.server,
-			players = {},
-			renderer = Renderer.new(),
-			assets = o.assets,
-			tracks = {},
-		},
-		Stage
-	)
+	local self = setmetatable({
+		world = world,
+		server = world.server,
+		players = {},
+		renderer = Renderer.new(),
+		assets = o.assets,
+		tracks = {},
+	}, Stage)
 	for _, settings in o.players or { "Alice" } do
 		if type(settings) == "string" then
 			settings = { name = settings }

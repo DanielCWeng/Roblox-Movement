@@ -14,6 +14,7 @@ local Stage = require("../lib/Stage")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local FPS = 60 -- the game counts moves in frames of this length
+local STILL = 0.5 -- studs; when no limb ever gets further than this from hanging down, the animation code isn't reaching the joints
 
 local CAMERAS: { [string]: any } = {
 	quarter = CFrame.lookAt(Vector3.new(5.6, 2.2, -7.4), Vector3.new(0, -0.6, -0.2)),
@@ -61,6 +62,17 @@ local function bodyFor(stage: any, player: any, on: string?, character: string?)
 	return plain
 end
 
+-- Where every limb is, seen from the root.
+local function limbs(model: any): { [string]: any }
+	local out = {}
+	for _, part in model:GetChildren() do
+		if Instances.isA(part, "BasePart") then
+			out[part.Name] = model.HumanoidRootPart.CFrame:PointToObjectSpace(part.Position)
+		end
+	end
+	return out
+end
+
 return function(args: any)
 	local name = args.words[1] or error("which pose? e.g. viewer pose JabHit, or: viewer pose all", 0)
 	local stage = Stage.new(args:stage())
@@ -70,6 +82,14 @@ return function(args: any)
 	local model = bodyFor(stage, player, args.options.on, character)
 	local root = model.HumanoidRootPart
 	local cells = {}
+	local hanging, furthest = limbs(Rig.build(player.client, "Hanging", Rig.PlayerLook)), 0
+
+	local function hold(which: string, seconds: number?)
+		posing.hold(model, which, seconds)
+		for limb, at in limbs(model) do
+			furthest = math.max(furthest, (at - (hanging[limb] or at)).Magnitude)
+		end
+	end
 
 	-- reach: studs the move's hitbox extends in front, so that the camera steps back far enough to show all of it.
 	local function picture(view: string, label: string, hitbox: any, reach: number)
@@ -102,7 +122,7 @@ return function(args: any)
 		for i = 0, frames - 1 do
 			local t = length * i / math.max(1, frames - 1)
 			local frame = math.floor(t * FPS + 0.5)
-			posing.hold(model, clipName, t)
+			hold(clipName, t)
 			local phase, box = posing.hit(clipName, frame)
 			picture(view, `{clipName}  f{frame}  {phase}`, box, posing.reach(clipName))
 		end
@@ -118,13 +138,13 @@ return function(args: any)
 	if name == "all" then
 		local views = args:list("views", { "quarter", "side" })
 		for _, n in posing.names do
-			posing.hold(model, n, 0)
+			hold(n)
 			for _, v in views do
 				picture(v, n, nil, 0)
 			end
 		end
 		columns = #views * 3
-		title = `Every still pose ({#posing.names})`
+		title = `Every pose ({#posing.names})`
 	elseif name == "animations" then
 		for _, n in sortedKeys(posing.clips) do
 			strip(n, args:list("views", { "quarter" })[1], columns)
@@ -135,7 +155,7 @@ return function(args: any)
 			strip(clip, v, columns)
 		end
 	elseif table.find(posing.names, name) then
-		posing.hold(model, name, 0)
+		hold(name)
 		local views = args:list("views", { "quarter", "front", "side", "left", "back" })
 		for _, v in views do
 			picture(v, v, nil, 0)
@@ -153,5 +173,11 @@ return function(args: any)
 		{ columns = args:number("columns", columns), cellWidth = args:number("width", 240), title = title }
 	)
 	stage:draw()
+	if furthest < STILL then
+		print(
+			"no limb moved to speak of: does the game's animation code find the joints? Players have AnimationConstraints now;"
+		)
+		print("--joints motor6d shows what the poses look like on the Motor6Ds from before May 2026")
+	end
 	stage:report()
 end

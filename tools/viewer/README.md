@@ -33,19 +33,19 @@ A still takes 2 to 5 seconds, a 16-frame strip 10 to 20, `--quick` strips a thir
 ```
 viewer model Player                          the character a joining player gets
 viewer model Rook --turn 8                   an entry of scenes/models.luau, from 8 angles round
-viewer model Arena.Sign --views front,top    anything in Workspace
+viewer model Arena.RookTower --views front,top   anything in Workspace
 viewer model Gotham                          a character id, once Costumes.mannequin exists
 viewer model any --call Pieces.rook --args "2, Color3.new(1, 0, 0), Enum.Material.Neon"
 ```
 
-`--call Module.function` draws whatever a function returns. `--size 768` for bigger pictures, `--fit 0.6` to go closer.
+`--call Module.function` draws whatever a function returns, so a new prop or piece can be seen before anything uses it. `--size 768` for bigger pictures, `--fit 0.6` to go closer.
 
 ### pose
 
 ```
 viewer pose Stance                     a still pose
 viewer pose M1_1 --frames 10           an animation; the hitbox is drawn on its active frames
-viewer pose all                        every pose on one sheet
+viewer pose all                        every pose on one sheet (in v3 each at the middle of its animation)
 viewer pose animations                 every animation, one row each
 viewer pose KnightFork --character Gotham --on TrainingDummy
 ```
@@ -163,7 +163,7 @@ end
 
 If a script uses something the stand-in lacks, the run ends with `used but not modelled: Class.Member` and carried on
 with an empty value there. Add it in `lib/Services.luau` or its neighbours; `lib/ClassDb.luau` explains how members are declared.
-Check with `lune run tools/viewer/tests/run`.
+Check with `lune run tools/viewer/tests/run` (half a minute).
 
 ## How it works
 

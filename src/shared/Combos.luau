@@ -60,6 +60,16 @@ local Combos: { [string]: { Route } } = {
 			Steps = { "P1", "P2", "P3", "KingToss" },
 			Note = "Aim the camera at their friends.",
 		},
+		{
+			Name = "Not coming down",
+			Steps = { "P1", "P2", "P3", "Takes" },
+			Note = "They fly. Press R now: the Premove comes out above them, heel first, for 7 more.",
+		},
+		{
+			Name = "Awakened",
+			Steps = { "P1", "P2", "P3", "Hyperbullet" },
+			Note = "The string holds them until he is gone.",
+		},
 	},
 	Fischer = {
 		{ Name = "Correct", Steps = { "BestByTest", "P1", "P2", "P3", "LongDiagonal" }, Note = "Bishop all the way." },

@@ -321,6 +321,11 @@ local function applyMovers(
 					then Parts.attachmentWorld(m.Attachment1).Rotation
 					else m.CFrame.Rotation
 				rate = if m.RigidityEnabled then 1 / dt else m.Responsiveness
+				-- It turns the part it sits on; whatever that part is welded to comes along.
+				local part = m.Attachment0 and m.Attachment0[PARENT]
+				if part and part ~= root and Instances.isA(part, "BasePart") then
+					goal = goal * part[PROPS].CFrame.Rotation:Inverse() * root[PROPS].CFrame.Rotation
+				end
 			end
 			out.turn = { goal = goal, alpha = math.min(1, rate * dt) }
 		elseif class == "AngularVelocity" or class == "BodyAngularVelocity" then
@@ -682,12 +687,21 @@ function Humanoids.step(machine: any, dt: number, owns: (any) -> boolean)
 	local gravity = machine:service("Workspace").Gravity
 	local none = { gravity = true, horizontal = false, vertical = false }
 	local done = {}
+	local roots = {}
+	for humanoid in machine.humanoids do
+		local root = rootOf(humanoid)
+		if root then
+			roots[root] = true
+		end
+	end
 	for humanoid in machine.humanoids do
 		local root = rootOf(humanoid)
 		if root and root[ZONE] then
 			local assembly = Parts.assembly(root)
 			done[assembly] = true
-			if owns(root) then
+			-- One body holding another is one assembly: it moves once, by whoever is its root.
+			local carried = root ~= assembly.root and roots[assembly.root]
+			if owns(root) and not carried then
 				local anchored = false
 				for _, p in assembly.parts do
 					anchored = anchored or p[PROPS].Anchored == true

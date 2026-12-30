@@ -42,8 +42,8 @@ return {
 			{
 				Name = "The shadow",
 				Seconds = 1.35,
-				From = { Pos = { 2.8, 2.4, -8.6 }, Look = { 0.2, 4, -16 }, Fov = 52, Roll = -6 },
-				To = { Pos = { 1.6, 1.1, -10.8 }, Look = { 0.2, 4.4, -16 }, Fov = 50, Roll = -3 },
+				From = { Pos = { 15, 17, 1 }, Look = { -1, 1, -17 }, Fov = 54, Roll = -5 },
+				To = { Pos = { 8.4, 8.6, -5.4 }, Look = { 0, 2.6, -16 }, Fov = 46, Roll = -2 },
 				Ease = "InOut",
 				Out = "Cut",
 			},

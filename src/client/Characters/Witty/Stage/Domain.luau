@@ -99,7 +99,7 @@ local function itFallsUp(stage: Stage)
 	Props.floats(stage, Vector3.new(0, 0, -1), 5, 24, 6, LET_GO)
 end
 
--- A round edge comes over the field, and over whoever stands in it.
+-- From above: a round edge comes over the field, and over whoever stands in it. What throws it is the next picture.
 local function theShadow(stage: Stage)
 	stage:World("Field")
 	Props.victims(stage, "LookUp", { Speed = 0.7 })
@@ -118,20 +118,6 @@ local function theShadow(stage: Stage)
 	})
 	shade.Parent = stage.Folder
 	stage.Maid:Add(shade)
-	-- What throws it: the dark underside of something, with a green edge, sliding over the sky behind the victim.
-	local hull = Build.part("Cylinder", Vector3.new(4, 150, 150), CFrame.identity, Paint.Night, {
-		Anchored = true,
-		Shadow = false,
-	})
-	local edge = Build.part("Cylinder", Vector3.new(0.8, 153, 153), CFrame.identity, Paint.Green, {
-		Material = Enum.Material.Neon,
-		Anchored = true,
-		Shadow = false,
-	})
-	for _, part in { hull, edge } do
-		part.Parent = stage.Folder
-		stage.Maid:Add(part)
-	end
 	stage.Maid:Add(function()
 		Fx.tint("Scene", nil, 0.1)
 	end)
@@ -141,9 +127,6 @@ local function theShadow(stage: Stage)
 		local u = Paint.smooth((t + 0.2) / 1.5)
 		shade.Size = Vector3.new(0.1, 150, 150)
 		shade.CFrame = stage.Origin * CFrame.new(-150 + 146 * u, 0.12, -50 + 42 * u) * Build.turn(0, 0, 90)
-		local over = Paint.smooth(t / stage.Seconds)
-		hull.CFrame = stage.Origin * CFrame.new(-120 + 70 * over, 46, -120 + 40 * over) * Build.turn(0, 0, 90)
-		edge.CFrame = hull.CFrame * CFrame.new(1.8, 0, 0)
 		if u > 0.55 and not dark then
 			dark = true
 			Fx.tint("Scene", { Brightness = -0.16, Contrast = 0.1, Saturation = -0.1 }, 0.25)

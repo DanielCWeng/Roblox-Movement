@@ -14,9 +14,9 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Wi
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.25 (wind-up) | A gift | Close to his face. A tiny glass ship lands on his palm; he is delighted, and holds it out to us. | The street at dusk. | A small bell, a giggle. | "Set the board." |
-| 2 | 1.25 to 2.6 | It falls up | He lets go of it. It falls upwards, and he waves after it. | Dust, leaves and small stones go up with it. | The lift: everything gets lighter. |  |
-| 3 | 2.6 to 3.95 | The shadow | The victim stands in a field and looks at the ground. | Silver grass to the horizon. A shadow slides over it, over them, and doesn't end. | The wind stops. A note so low that you feel it. |  |
+| 1 | 0 to 1.25 (wind-up) | A gift | He is bent over, and laughs. Then he holds out his palm to us, and on it stands a white knight. A present. | Night. | A small bell, a giggle. | "Set the board." |
+| 2 | 1.25 to 2.6 | It falls up | He lets go of it. It drops a thumb's width, thinks about it, and falls upwards. | Dust, leaves and small stones go up with it. | The lift: everything gets lighter. |  |
+| 3 | 2.6 to 3.95 | The shadow | From above: the victim, alone in a field. They look up before we do. | Silver grass. A round shadow slides over it, over them, and doesn't end. | The wind stops. A note so low that you feel it. |  |
 | 4 | 3.95 to 6.25 | Mothership | The camera sinks into the grass and looks up past the two of them. | The ship: a disc with 8 by 8 lamps, wider than the picture, slowly turning, and it is still coming. | An organ as big as the sky. | THE MOTHERSHIP |
 | 5 | 6.25 to 8 | Lifted | They look up in the dark. A light snaps on round them, and they lose the ground. | From where it hits the grass a chessboard burns outwards. | Swell, silence, beam. | "Come to the middle." |
 | 6 | 8 to 8.65 | Hand back | Both stand on the board. | Ghost knights circle under the grass, the ship hangs over everything. | Music of the domain. |  |

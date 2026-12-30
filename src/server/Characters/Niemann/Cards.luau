@@ -13,6 +13,7 @@ local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Hits = require("../../Fight/Hits")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
+local Paced = require("@game/ReplicatedStorage/Shared/Core/Paced")
 local Tell = require("../../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
@@ -41,20 +42,6 @@ end
 local random = Random.new()
 local bags: { [any]: CardBag.Bag } = setmetatable({}, { __mode = "k" }) :: any -- by player, or by dummy
 
--- The movement check and the feet of dummies ask the character how fast somebody may be. One quick copy for all of them.
-local quick: { [number]: any } = {}
-local function paced(share: number): any
-	if share == 1 then
-		return SELF
-	elseif not quick[share] then
-		local copy = table.clone(SELF)
-		copy.Walk = (SELF.Walk or WALK.Speed) * share
-		copy.Sprint = (SELF.Sprint or WALK.SprintSpeed) * share
-		quick[share] = copy
-	end
-	return quick[share]
-end
-
 function Cards.of(fighter: Fighter): Card?
 	return byId[fighter.Memory.Card]
 end
@@ -73,7 +60,7 @@ end
 function Cards.give(fighter: Fighter, id: string)
 	local card = byId[id]
 	fighter.Memory.Card = id
-	fighter.Character = paced(card.Speed or 1)
+	fighter.Character = Paced.of(SELF, card.Speed or 1, WALK.Speed, WALK.SprintSpeed)
 	setHealth(fighter, card.Health or 0)
 	fighter.Model:SetAttribute("Card", id)
 	Tell.vitals(fighter, { Kind = "Passive", Data = { Card = id, Name = card.Name } })

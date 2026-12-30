@@ -11,6 +11,7 @@ local Build = require("../Model/Build")
 local Camera = require("../View/Camera")
 local Carried = require("./Carried")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Events = require("../Events")
 local Fx = require("../Fx/Fx")
 local LastPage = require("./LastPage")
 local MapVoice = require("./MapVoice")
@@ -39,6 +40,15 @@ local cues: { [string]: (any) -> () } = {
 			Fx.squares(CFrame.new(at) * UP, 22, 20, BRASS)
 			Fx.squares(CFrame.new(at) * UP, 12, 26, IVORY)
 			Fx.ring(CFrame.new(at) * UP, 12, 0.5, BRASS)
+		end
+	end,
+	Sock = function()
+		local body = Bodies.mine()
+		if body then
+			Sounds.play("TaDa", body.Root, { Group = "World" })
+			MapVoice.once("Shimmer", body.Root)
+			Fx.squares(CFrame.new(body.Root.Position) * UP, 14, 18, Build.rgb(Config.Art.Colors.Flag))
+			Events.Said:Fire(nil, "The other sock! It will want to go back in its drawer.", 4)
 		end
 	end,
 	LastPage = function(data)

@@ -4,6 +4,7 @@
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Sock = require("../Sock")
 local Standing = require("../Standing")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
@@ -32,12 +33,11 @@ return function(folder: Instance, at: CFrame)
 		bench:stand(2, high, z + 4, side * (x / 2 + 1), 0, 0, "Maple-")
 		bench:stand(x, high, 2, 0, 0, side * (z / 2 + 1), "Maple--")
 	end
-	-- One sock.
-	local sock = bench:at(-6, 0, -4, 25)
-	sock:stand(3, 6, 2.2, 0, 0, 1, "Flag-", { Material = Enum.Material.Fabric })
-	sock:stand(3, 2.4, 6, 0, 0, -1.4, "Flag-", { Material = Enum.Material.Fabric })
-	sock:stand(3.1, 1.2, 2.3, 0, 4.6, 1, "Ivory", { Drawn = true, Material = Enum.Material.Fabric })
-	sock:stand(3.1, 2.44, 1.6, 0, 0, -3.8, "Ivory", { Drawn = true, Material = Enum.Material.Fabric })
+	-- One sock. The other one is brought back now and then (SecretSystem).
+	Sock(bench:at(-6, 0, -4, 25), 1)
+	local other = bench:at(-2, 0, -5, 12):model("SecondSock")
+	Sock(other, 1)
+	other.Folder:AddTag("SecondSock")
 	-- And everything that was ever missing when a set was packed up.
 	for i, piece in LOST do
 		local lies = i % 2 == 0

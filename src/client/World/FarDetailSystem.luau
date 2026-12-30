@@ -1,7 +1,8 @@
 --!strict
 --[[
 	FarDetailSystem: what is too small to be missed from here isn't drawn. Owner: MAP. From a corner of the table one looks
-	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Parts are switched in groups: those of
+	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Nor what is under the table when one stands
+	on it, or the other way round. Parts are switched in groups: those of
 	one cube of the room that are about as large.
 ]]
 
@@ -11,10 +12,11 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Hidden = require("./Hidden")
 local Quality = require("../Fx/Quality")
 
-type Group = { Middle: Vector3, Reach: number, Away: boolean, Parts: { [BasePart]: true } }
+type Group = { Middle: Vector3, Reach: number, Below: boolean, Away: boolean, Parts: { [BasePart]: true } }
 
 local RULE = Config.Place.FarDetail
 local WHY = "Far"
+local TABLE = -Config.Place.Table.Depth
 
 local groups: { [string]: Group } = {}
 local groupOf: { [BasePart]: Group } = {}
@@ -41,7 +43,9 @@ local function add(item: Instance, detail: number)
 	if not item:IsA("BasePart") or groupOf[item] or item.Transparency >= 1 then
 		return
 	end
-	local reach = reachOf(item, detail)
+	-- What belongs to the subway is never seen from everywhere, however large it is.
+	local below = item.Position.Y + item.Size.Y / 2 < 0.2 and item.Position.Y < TABLE
+	local reach = reachOf(item, detail) or if below then RULE.Always else nil
 	local model = item:FindFirstAncestorWhichIsA("Model")
 	if not reach or (model and CollectionService:HasTag(model, "Throwable")) then
 		return
@@ -49,10 +53,10 @@ local function add(item: Instance, detail: number)
 	local cell = RULE.Cell
 	local at = item.Position / cell
 	local x, y, z = math.round(at.X), math.round(at.Y), math.round(at.Z)
-	local key = `{x} {y} {z} {reach}`
+	local key = `{x} {y} {z} {reach} {below}`
 	local group = groups[key]
 	if not group then
-		group = { Middle = Vector3.new(x, y, z) * cell, Reach = reach, Away = false, Parts = {} }
+		group = { Middle = Vector3.new(x, y, z) * cell, Reach = reach, Below = below, Away = false, Parts = {} }
 		groups[key] = group
 	end
 	group.Parts[item], groupOf[item] = true, group
@@ -81,9 +85,11 @@ end
 -- Switches what has come near or gone far, but only so much in one frame.
 local function look(eye: Vector3)
 	local switched = 0
+	local isBelow = eye.Y < TABLE
 	for _, group in groups do
 		local far = (eye - group.Middle).Magnitude - RULE.Cell * 0.75
-		local away = far > group.Reach + (if group.Away then 0 else RULE.Slack)
+		local reach = if group.Below == isBelow then group.Reach else math.min(group.Reach, RULE.Below)
+		local away = far > reach + (if group.Away then 0 else RULE.Slack)
 		if away ~= group.Away then
 			group.Away = away
 			for part in group.Parts do

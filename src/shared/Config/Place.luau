@@ -77,6 +77,65 @@ Place.Express = {
 	Stations = { { 62, 34 }, { 62, -52 } },
 }
 
+-- The Bishop Line: a subway under the table, along x at z = Line.Z. Its two stations, the halls and stairs that lead to
+-- them, and the carriage: while the train is on its way its riders stay in a room that stands still, and the tunnel is
+-- drawn moving past its windows (docs/v3/MAP.md, section 4). Boxes are { from x, from z, to x, to z }.
+Place.Subway = {
+	Name = "The Bishop Line",
+	Floor = -26, -- of the platforms, the halls and the train
+	Ceiling = -6.5, -- the underside of the table, plastered
+	Line = { Z = 92, HalfWidth = 7.8, Bed = -29.6, TunnelCeiling = -12.8, From = -172, To = 188 },
+	-- Going from the first to the second and back, for ever.
+	Stations = {
+		{ Name = "Zugzwang", X = -117, Box = { -172, 64, -62, 120 }, Platforms = { -1, 1 } },
+		{ Name = "En Passant", X = 153, Box = { 118, 66, 188, 99.8 }, Platforms = { -1 } },
+	},
+	-- Stairs go down along x from the edge of a street, 18 wide; Hall is what lies between them and the platform.
+	Entrances = {
+		{ Street = { -76, 29 }, Way = -1, Station = 1, Hall = { -133, 20, -115, 64 }, Platform = -1 },
+		{ Street = { -100, 169 }, Way = -1, Station = 1, Hall = { -157, 120, -139, 178 }, Platform = 1 },
+		{ Street = { 105, 33 }, Way = 1, Station = 2, Hall = { 144, 24, 162, 66 }, Platform = -1 },
+	},
+	Stairs = { Width = 18, Apron = 3, Steps = 25, Run = 36, Open = 27, Wall = 1 }, -- Open: how much of the run has sky over it
+	-- Where somebody in the tunnel can stand while the train passes: x, and the side (z).
+	Niches = {
+		{ X = -36, Side = -1 },
+		{ X = -10, Side = 1 },
+		{ X = 16, Side = -1 },
+		{ X = 42, Side = 1 },
+		{ X = 68, Side = -1 },
+		{ X = 94, Side = 1 },
+	},
+	NicheSize = { 9, 6.5 },
+	-- Behind the loose boards of the third niche.
+	LostProperty = { Niche = 3, Size = { 16, 14 } },
+	Train = {
+		Length = 56,
+		Width = 15,
+		Height = 12.4, -- over the platform
+		Room = 10.6, -- from its floor to its ceiling
+		Doors = { -18, 0, 18 }, -- their middles, from the middle of the train
+		DoorWidth = 8,
+		DoorHeight = 9,
+		Wall = 0.6,
+	},
+	-- One leg of the trip: doors open, wait, close; the way; then the other station does the same.
+	Timetable = {
+		StandSeconds = 12, -- from stopping to starting again
+		OpenAfter = 0.7, -- seconds after stopping; first everybody has to be out of the carriage
+		CloseBefore = 1.4, -- seconds before starting; then everybody has to be in it
+		RideSeconds = 11,
+		RampSeconds = 3, -- to full speed, and from it to a stand
+		WarnSeconds = 4, -- before it stops: light in the tunnel, rail hum, bell
+	},
+	Carriage = { 18, 0 }, -- the middle of the room that stands still, x and z
+	Damage = 25,
+	Launch = { Distance = 16, Height = 9 },
+	Lamps = { Brightness = 1.1, Range = 46 },
+	-- The light for whoever is down there, from one height of the camera to another. See client/World/Gloom.
+	Gloom = { From = -5, To = -17, Steps = 10, Ambient = { 118, 98, 84 }, Air = { 40, 34, 40 }, Density = 0.2 },
+}
+
 -- Feet of the spawn points, all looking at the middle.
 Place.Spawns = {
 	{ -40, -180 },
@@ -110,7 +169,8 @@ Place.DuelBoards = { First = { 1500, 60, 0 }, Apart = 260, Size = 96, WallHeight
 Place.DomainSlots = { First = { -900, 1200, 0 }, Apart = 600, FloorRadius = 60, WallHeight = 80 }
 
 Place.Breakables = { ReturnSeconds = 25, DebrisSeconds = 4, MaxFlyingPieces = 40, WarnBeforeReturnSeconds = 1.5 }
--- Pawns that stand about to be thrown. Eight guard the streets to the Board.
+-- Pawns that stand about to be thrown. Eight guard the streets to the Board, three wait for a train.
+-- x, z, and the height of the floor if it isn't the table.
 Place.Throwables = {
 	Damage = 10,
 	Speed = 85,
@@ -135,6 +195,9 @@ Place.Throwables = {
 		{ -106, 116 },
 		{ -60, 78 },
 		{ 84, 120 },
+		{ -166, 70, -26 },
+		{ -68, 114, -26 },
+		{ 183, 71, -26 },
 	},
 }
 
@@ -159,7 +222,14 @@ Place.Pendulum = {
 Place.TowerWeights =
 	{ Size = { 5.6, 1, 3.4 }, At = { 0, 5.6 }, Low = 0.5, High = 18.5, UpSeconds = 5, StaySeconds = 8, DownSeconds = 5 }
 
-Place.Rescue = { EverySeconds = 0.5, SearchStep = 6, SearchRings = 9 }
+Place.Rescue = {
+	EverySeconds = 0.5,
+	SearchStep = 6,
+	SearchRings = 9,
+	Slack = 2.5, -- studs outside the rooms under the table that are still inside
+	RoomWithin = 24, -- whoever falls this near to one of them comes back into it, others onto the table
+	FromWall = 3,
+}
 
 Place.CrookedRook = { Hits = 4, StraightSeconds = 60 }
 Place.ColdLight = { ReadSeconds = 6 } -- how long one has to look at the writing: long enough to have come for it
@@ -176,6 +246,7 @@ Place.FarDetail = {
 	Always = 420, -- what may be seen from farther than this is never switched
 	Cell = 32, -- studs: the cubes whose parts come and go together
 	Slack = 10,
+	Below = 60, -- studs from which the subway isn't drawn from above, nor the town from below
 	EverySeconds = 0.15,
 	PerFrame = 250, -- parts
 }

@@ -13,6 +13,8 @@ type Kick = { Degrees: number, At: number, Seconds: number }
 
 local Rules = Config.Feel.Camera
 
+local ROOM_EASE = 2.5 -- per second: how quickly it goes back out behind the player
+
 local Camera = {}
 
 local look = Vector3.new(0, 0, -1) -- the player's own direction, also while a scene has the camera
@@ -23,6 +25,8 @@ local taker: string? = nil
 local turned: Vector3? = nil -- somebody wants the camera to look there from now on
 local kicks: { Kick } = {}
 local sprint = 0
+local room: { At: CFrame, Half: Vector3 }? = nil -- the camera stays in there with the player
+local pulled = 1 -- share of the wanted distance the room leaves
 local blend = { From = CFrame.identity, Fov = Rules.FieldOfView, At = 0, Seconds = 0 }
 
 -- kind: Tiny, Light, Medium, Heavy (Config.Feel.Shake). at: where it happened; nil = at the player.
@@ -61,6 +65,11 @@ end
 
 function Camera.isTaken(): boolean
 	return taker ~= nil
+end
+
+-- A small room whose windows wouldn't stop the camera: it stays inside, as long as the player is. nil: no room.
+function Camera.within(at: CFrame?, half: Vector3)
+	room = if at then { At = at, Half = half } else nil
 end
 
 -- Where the player's own camera would be now, also while somebody else has it.
@@ -138,10 +147,28 @@ function Camera.read(): (Vector3?, Vector3)
 	return focus, look
 end
 
+-- The part of the way from the point it circles around to the camera that stays inside the room.
+local function roomFor(from: Vector3, way: Vector3): number
+	if not room then
+		return 1
+	end
+	local start, own = room.At:PointToObjectSpace(from), room.At:VectorToObjectSpace(way)
+	local share = 1
+	for _, axis in { "X", "Y", "Z" } do
+		local at, go, half = (start :: any)[axis], (own :: any)[axis], (room.Half :: any)[axis]
+		if math.abs(go) > 0.01 then
+			share = math.min(share, math.max(0, ((if go > 0 then half else -half) - at) / go))
+		end
+	end
+	return share
+end
+
 -- offset: how far the shoulder and the head have moved the view, in the world.
 function Camera.write(offset: Vector3, sprinting: boolean, dt: number)
 	local camera = workspace.CurrentCamera
-	local at = focus + offset - look * distance
+	local share = roomFor(focus + offset, -look * distance)
+	pulled = if share < pulled then share else math.min(share, pulled + dt * ROOM_EASE)
+	local at = focus + offset - look * distance * pulled
 	own = CFrame.lookAt(at, at + look)
 	local fov = fieldOfView(sprinting, dt)
 	if taker then

@@ -25,21 +25,30 @@ local MapSounds = {
 		Birds = { -- outside the study's window
 			Id = 9112749254,
 			Usual = 0.09,
-			In = { Park = 0.2, TournamentHall = 0.03, ColdHall = 0, StudioRow = 0.05 },
+			In = { Park = 0.2, TournamentHall = 0.03, ColdHall = 0, StudioRow = 0.05, Subway = 0 },
 			High = 0.12,
 		},
-		Wind = { Id = 9112777807, Usual = 0.04, In = { TournamentHall = 0.02, ColdHall = 0 }, High = 0.32 },
+		Wind = {
+			Id = 9112777807,
+			Usual = 0.04,
+			In = { TournamentHall = 0.02, ColdHall = 0, Subway = 0.1 },
+			High = 0.32,
+		},
 		Coughs = { Id = 9114011338, Usual = 0, In = { TournamentHall = 0.22, TrophyHall = 0.05 } }, -- a hall that thinks
 		Cafe = { Id = 9112862744, Usual = 0, In = { StudioRow = 0.16 } },
 		Fan = { Id = 9125446564, Usual = 0, In = { ColdHall = 0.4 }, Pitch = 0.9 },
+		Depths = { Id = 9125446564, Usual = 0, In = { Subway = 0.22 }, Pitch = 0.5 }, -- the same fan, very far down
 	} :: { [string]: Bed },
 
+	Subway = { Id = 9112879154, Volume = 0.85, Range = 170 }, -- on the train under the table: the same rails, lower
 	Rails = { Id = 9112879154, Volume = 0.7, Range = 190 }, -- on the tram itself
 
 	-- Single sounds. Range in studs.
 	Once = {
 		Tick = { Id = 9119717523, Volume = 0.16, Pitch = 0.62, Range = 60 },
 		TramBell = { Id = 9125390319, Volume = 0.7, Pitch = 0.8, Range = 150 },
+		SubwayBell = { Id = 9125390319, Volume = 0.6, Pitch = 1.25, Range = 130 },
+		SubwayDoors = { Id = 9118835414, Volume = 0.7, Pitch = 0.55, Range = 60 },
 		TowerBell = { Id = 9113803913, Volume = 1, Pitch = 0.85, Range = 600 },
 		Scribble = { Id = 9117277530, Volume = 0.6, Pitch = 1, Range = 50 },
 		Sketch = { Id = 9116493294, Volume = 0.35, Pitch = 1, Range = 40 },

@@ -339,7 +339,6 @@ return Types.character({
 				NeedsKingWithin = 60,
 				PickAt = 10,
 				HandStuds = 5,
-				ThrowHeight = 5,
 				BumpWithin = 5,
 			},
 		},

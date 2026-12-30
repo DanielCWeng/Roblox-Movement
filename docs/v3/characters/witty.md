@@ -48,7 +48,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | R | **Bonjour** `Bonjour` | 6 / 72 / 8 | - | - | - | 10 s | - |
 | awake 1 | **Stomp!** `BigStomp` | 26 / 6 / 6 | 16 | down 55, 10 away, 6 up | block, guard 60, no parry | 9 s | finisher |
 | awake 2 | **Sweep!** `BigSweep` | 30 / 10 / 10 | 14 | down 50, 24 away, 6 up | block, guard 50, no parry | 12 s | - |
-| awake 3 | **Throw Me!** `Catch` | 24 / 24 / 14 | 15 | down 50, 12 away, 5 up | block, guard 45 | 12 s | i-frames 10 to 24; finisher |
+| awake 3 | **Throw Me!** `Catch` | 24 / 24 / 14 | 15 | down 50, 12 away, 5 up | block, guard 45 | 12 s | i-frames 10 to 24; finisher. The flight comes down on the floor exactly as the active frames end, and the hit is where the flight has got to, not where the server last heard he was |
 | awake 4 | **Castling** `Castling` | 8 / 1 / 8 | - | - | - | 8 s | i-frames 6 to 14 |
 | follow-up | **Bonjour (behind you)** `ComeUp` | 1 / 1 / 8 | - | - | - | - | - |
 | follow-up | **Martian Gambit** `MartianGambit` | 14 / 24 / 18 | 14 | down 52, 12 away, 9 up | breaks block, no parry | - | finisher |

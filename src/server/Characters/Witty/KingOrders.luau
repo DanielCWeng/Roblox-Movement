@@ -11,14 +11,18 @@ local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Hitbox = require("../../Fight/Hitbox")
 local Minions = require("../../Fight/Minions")
+local MoveBudget = require("../../Body/MoveBudget")
 local Push = require("../../Body/Push")
 local Summons = require("./Summons")
+local Types = require("@game/ReplicatedStorage/Shared/Types")
 
 type Fighter = FightTypes.Fighter
 type Cast = FightTypes.Cast
 type Minion = Minions.Minion
 
 local SWEEP_HEIGHT = Vector3.new(0, 1, 0)
+local MIDDLE = Vector3.new(0, 3, 0) -- of a body, above its feet
+local SLOWEST_THROW = 8 -- studs per second up, however far below him they stand
 
 local KingOrders = {}
 
@@ -116,20 +120,29 @@ end
 -- Throw Me! and Castling
 ------------------------------------------------------------------------------------------------
 
-local function arcHeight(frames: number): number
+-- How far a body rises that reaches its highest point after so many frames.
+local function rise(frames: number): number
 	local seconds = frames / 60
-	return workspace.Gravity * seconds * seconds / 8
+	return workspace.Gravity * seconds * seconds / 2
 end
 
--- Close enough to somebody to go off, or already at the end of the flight.
-local function flight(cast: Cast)
-	local fighter, params = cast.Fighter, cast.Params
-	for _ = 1, cast.Move.Active do
-		if Aiming.nearest(fighter, fighter.Root.Position, params.BumpWithin) then
-			return
-		end
-		cast:Wait(1)
-	end
+type Flight = { Launch: Types.Launch, Studs: number, At: (frame: number) -> Vector3 }
+
+-- Thrown from high up, and down on the floor after exactly so many frames. A Launch is written from floor to floor, so only
+-- its first part belongs to the climb out of the hand.
+local function flight(hand: Vector3, to: Vector3, frames: number): Flight
+	local gravity, seconds = workspace.Gravity, frames / 60
+	local up = math.max(gravity * seconds / 2 - (hand.Y - to.Y) / seconds, SLOWEST_THROW)
+	local studs = Vector3.new(to.X - hand.X, 0, to.Z - hand.Z).Magnitude
+	return {
+		Launch = { Distance = studs * (2 * up / gravity) / seconds, Height = up * up / (2 * gravity) },
+		Studs = studs + math.abs(hand.Y - to.Y),
+		At = function(frame)
+			local t = frame / 60
+			local level = hand:Lerp(to, frame / frames)
+			return Vector3.new(level.X, math.max(hand.Y + up * t - gravity * t * t / 2, to.Y), level.Z)
+		end,
+	}
 end
 
 function KingOrders.throwMe(cast: Cast)
@@ -143,22 +156,29 @@ function KingOrders.throwMe(cast: Cast)
 	king:Say("KingPicksUp", { Frames = params.PickAt, Throw = move.Startup, Look = cast:Here().LookVector })
 	cast:Wait(params.PickAt)
 	-- Up on an arc whose highest point, in the hand, comes exactly when he is thrown.
-	local up = move.Startup - params.PickAt
-	local toHand = king.At.Position - Fighters.feet(fighter).Position
-	Push.launch(fighter, Aiming.flat(toHand), { Distance = params.HandStuds, Height = arcHeight(up * 2) }, 0)
-	cast:Startup()
+	local height = rise(move.Startup - params.PickAt)
 	local from = Fighters.feet(fighter).Position
+	local toHand = Aiming.flat(king.At.Position - from)
+	Push.launch(fighter, toHand, { Distance = params.HandStuds, Height = height }, 0)
+	cast:Startup()
+	-- Where he is by now is reckoned, not looked up: what the server sees of a player is as old as their ping.
+	local hand = from + toHand * (params.HandStuds / 2) + Vector3.new(0, height, 0)
 	local to = Aiming.spot(cast, params.Range)
-	local way = Vector3.new(to.X - from.X, 0, to.Z - from.Z)
+	local thrown = flight(hand, to, move.Active)
 	cast:Show("ThrowMeGo", { At = CFrame.new(to), Frames = move.Active })
-	Push.launch(fighter, Aiming.flat(way), {
-		Distance = way.Magnitude,
-		Height = params.ThrowHeight,
-	}, 0)
-	flight(cast)
+	MoveBudget.allow(fighter, thrown.Studs)
+	Push.launch(fighter, Aiming.flat(to - hand), thrown.Launch, 0)
+	local at = hand
+	for frame = 1, move.Active do
+		cast:Wait(1)
+		at = thrown.At(frame)
+		if Aiming.nearest(fighter, at + MIDDLE, params.BumpWithin) then
+			break
+		end
+	end
 	Push.stop(fighter)
-	cast:Show("ThrowMeLands", { At = Fighters.feet(fighter) })
-	cast:Strike()
+	cast:Show("ThrowMeLands", { At = CFrame.new(at) })
+	cast:Strike(nil, CFrame.new(at + MIDDLE))
 	cast:Wait(move.Recovery)
 end
 

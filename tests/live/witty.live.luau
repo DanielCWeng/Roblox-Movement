@@ -461,15 +461,32 @@ return function(T)
 			T.eq(b.State.hp, full)
 		end)
 
-		T.it("Throw Me! gets there and hits", function()
-			for _, distance in { 20, 60 } do
+		T.it("Throw Me! gets there and hits, coming down on them", function()
+			for _, distance in { 8, 24, 60 } do
 				local a, b = giant(distance)
 				local full = b.State.hp
 				T.eq((arena:cast(a, "Catch", b)), true)
-				arena:finish(a, 200)
+				for _ = 1, 60 do
+					arena:frames(1)
+					if b.State.hp < full then
+						break
+					end
+				end
 				T.near(b.State.hp, full - 15, 0.1, `{distance} studs`)
-				assert(flat(a.Root.Position, b.Root.Position) < 25, "he flew along")
+				local apart = a.Root.Position - b.Root.Position
+				assert(apart.Magnitude < 7, `{distance} studs: {apart} away when it hits`)
 			end
+		end)
+
+		T.it("Throw Me! with nobody there ends on the floor", function()
+			local a, b = giant(20)
+			arena:run(function()
+				b.Root.CFrame += Vector3.new(80, 0, 0)
+			end)
+			local floor = a.Root.Position.Y
+			arena:cast(a, "Catch")
+			arena:frames(50)
+			assert(a.Root.Position.Y - floor < 1.5, `{a.Root.Position.Y - floor} studs up`)
 		end)
 
 		T.it("Castling swaps them", function()

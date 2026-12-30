@@ -10,6 +10,7 @@ return {
 	CooldownRate = 1, -- 3: cooldowns pass three times as fast
 	EvalRate = 1,
 	HealthShare = 1, -- applied when a fighter is spawned
+	ThingsBreak = true, -- crates, tables, lamps; read by World/Breaks
 
 	-- Asked last by Fighters.canHurt. Modes says no for people in the lesson and for strangers in the practice bays.
 	MayFight = nil :: ((attacker: FightTypes.Fighter, victim: FightTypes.Fighter) -> boolean)?,

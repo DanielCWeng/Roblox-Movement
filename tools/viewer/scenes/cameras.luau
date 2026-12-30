@@ -55,6 +55,19 @@ local cameras: { any } = {
 	{ name = "west", from = { -110, 7, 60 }, to = { -196, 4, 66 }, fov = 80 },
 	{ name = "east", from = { 118, 7, 44 }, to = { 196, 4, 20 }, fov = 80 },
 
+	-- The subway. stand: where the player is meanwhile, x, y, z; the light down there and the train depend on it.
+	{ name = "subway-west", from = { -52, 7, 36 }, to = { -92, 4, 28 }, fov = 75 },
+	{ name = "subway-southwest", from = { -74, 7, 160 }, to = { -112, 4, 170 }, fov = 75 },
+	{ name = "subway-east", from = { 80, 7, 42 }, to = { 120, 4, 33 }, fov = 75 },
+	{ name = "subway-down", from = { -74, 8, 29 }, to = { -108, -16, 29 }, stand = { -80, 0, 29 }, fov = 75 },
+	{ name = "subway-up", from = { -128, -19, 29 }, to = { -90, -4, 29 }, stand = { -120, -26, 29 }, fov = 75 },
+	{ name = "subway-hall", from = { -124, -18, 22 }, to = { -124, -21, 70 }, stand = { -124, -26, 28 }, fov = 75 },
+	{ name = "subway-north", from = { -168, -17, 70 }, to = { -100, -22, 88 }, stand = { -160, -26, 76 }, fov = 75 },
+	{ name = "subway-south", from = { -150, -18, 116 }, to = { -110, -22, 90 }, stand = { -140, -26, 110 }, fov = 75 },
+	{ name = "subway-second", from = { 121, -17, 69 }, to = { 170, -22, 88 }, stand = { 126, -26, 74 }, fov = 75 },
+	{ name = "subway-tunnel", from = { -56, -22, 92 }, to = { 40, -26, 92 }, stand = { -50, -29.6, 92 }, fov = 75 },
+	{ name = "subway-lost", from = { 21.5, -22, 76 }, to = { 12, -26, 63 }, stand = { 13, -29.6, 73 }, fov = 80 },
+
 	-- From above
 	{ name = "above", from = { 0, 250, 190 }, to = { 0, 0, 14 }, fov = 62 },
 	{ name = "outside", from = { 250, 120, 250 }, to = { 0, 0, 0 }, fov = 62 },

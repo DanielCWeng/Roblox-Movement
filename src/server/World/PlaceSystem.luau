@@ -7,10 +7,10 @@
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 
 -- In view from everywhere, so they never stream out.
-local ALWAYS_THERE = { Board = true, ClockTower = true, Tracks = true }
+local ALWAYS_THERE = { Board = true, ClockTower = true, Tracks = true, Subway = true }
 local EMPTY = { Ground = true, Rim = true, Board = true }
 -- Not districts, but built the same way, around the middle of the table.
-local EVERYWHERE = { "Ground", "Rim", "Tracks", "Fill", "Drawer" }
+local EVERYWHERE = { "Ground", "Rim", "Tracks", "Fill", "Drawer", "Riddles", "Subway" }
 
 local function build(place: Instance, name: string, at: CFrame)
 	if Config.Place.Empty and not EMPTY[name] then

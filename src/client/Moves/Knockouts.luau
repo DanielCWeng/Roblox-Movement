@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Knockouts: whoever is knocked out turns into a wooden chess piece of their character's kind, tips over and falls apart
-	into squares. Owner: CORE_KIT. K.O. effects somebody has bought are drawn on top by client/Modes/Cosmetics.
+	into squares. Owner: CORE_KIT. Whoever did it may have bought another ending; client/Modes puts those into Endings.
 ]]
 
 local Bodies = require("../Bodies")
@@ -23,7 +23,19 @@ local HEIGHT = 5
 local STAND, TIP, LIE = 0.16, 0.42, 0.55 -- seconds
 local MAPLE = Build.rgb(Config.Art.Colors.Maple)
 
-local Knockouts = {}
+-- What an ending gets. The piece is its own from then on: it has to destroy it.
+export type Plan = {
+	Piece: Model, -- stands on Foot
+	Foot: CFrame, -- on the floor, looking the way it falls
+	Height: number,
+	Color: Color3, -- of whoever was knocked out
+	By: Body,
+}
+
+local Knockouts = {
+	Endings = {} :: { [string]: (Plan) -> () }, -- by the attribute KnockoutEffect of the winner
+	MayShow = nil :: ((Body) -> boolean)?, -- somebody may not want to see them
+}
 
 -- Hides a body on this client only; whoever comes back is a new model.
 local function hide(model: Model)
@@ -64,24 +76,10 @@ local function fallApart(at: CFrame, color: Color3)
 	end
 end
 
-function Knockouts.show(body: Body, by: Body?)
-	local costume = Characters.part(body.Character.Id, "Costume")
-	local color = Build.rgb(body.Character.Colors.Main)
-	local place = body.Root.CFrame
-	local height = Paper.floor(place.Position, 40) or place.Y - 3
-	local away = if by then place.Position - by.Root.Position else place.LookVector
-	away = Vector3.new(away.X, 0, away.Z)
-	away = if away.Magnitude > 0.1 then away.Unit else Vector3.zAxis
-	local foot = CFrame.lookAlong(Vector3.new(place.X, height, place.Z), away)
-
-	hide(body.Model)
-	local piece = Pieces.piece((costume and costume.Piece) or "Pawn", HEIGHT, { Color = MAPLE, Trim = color })
-	piece.Parent = workspace:FindFirstChild("Effects")
-	piece:PivotTo(foot)
-	Fx.squares(CFrame.lookAlong(place.Position, Vector3.yAxis), 8, 10, color)
-	Fx.badge(body, "Mate")
-	Sounds.play("KnockOut", foot.Position)
-
+-- The usual one.
+function Knockouts.topple(plan: Plan)
+	local piece, foot, color = plan.Piece, plan.Foot, plan.Color
+	local away = foot.LookVector
 	local radius = HEIGHT * 0.24
 	local lying = foot
 	Timeline.add(STAND + TIP + LIE, function(t)
@@ -103,6 +101,34 @@ function Knockouts.show(body: Body, by: Body?)
 		Sounds.play("WoodFall", foot.Position + away * HEIGHT / 2)
 		Fx.dust(foot.Position + away * HEIGHT * 0.6, 3.5)
 	end)
+end
+
+function Knockouts.show(body: Body, by: Body?)
+	local costume = Characters.part(body.Character.Id, "Costume")
+	local color = Build.rgb(body.Character.Colors.Main)
+	local place = body.Root.CFrame
+	local height = Paper.floor(place.Position, 40) or place.Y - 3
+	local away = if by then place.Position - by.Root.Position else place.LookVector
+	away = Vector3.new(away.X, 0, away.Z)
+	away = if away.Magnitude > 0.1 then away.Unit else Vector3.zAxis
+	local foot = CFrame.lookAlong(Vector3.new(place.X, height, place.Z), away)
+
+	hide(body.Model)
+	local piece = Pieces.piece((costume and costume.Piece) or "Pawn", HEIGHT, { Color = MAPLE, Trim = color })
+	piece.Parent = workspace:FindFirstChild("Effects")
+	piece:PivotTo(foot)
+	Fx.squares(CFrame.lookAlong(place.Position, Vector3.yAxis), 8, 10, color)
+	Fx.badge(body, "Mate")
+	Sounds.play("KnockOut", foot.Position)
+
+	local id = if by then by.Model:GetAttribute("KnockoutEffect") else nil
+	local ending = if type(id) == "string" then Knockouts.Endings[id] else nil
+	local plan = { Piece = piece, Foot = foot, Height = HEIGHT, Color = color, By = by :: Body }
+	if by and ending and (not Knockouts.MayShow or Knockouts.MayShow(by)) then
+		ending(plan)
+	else
+		Knockouts.topple(plan)
+	end
 end
 
 function Knockouts.seen(message: any)

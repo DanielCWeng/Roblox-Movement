@@ -53,7 +53,10 @@ local function floor(bench: Bench)
 	end
 end
 
-local function ring(bench: Bench)
+local STONE: Bench.Brittle = { Look = "Stone" }
+
+local function ring(hall: Bench)
+	local bench = hall:brittle(STONE)
 	for i = 0, 11 do
 		local own = bench:on(around(15 + i * 30))
 		Carpentry.column(own:at(0, 0, -25), 2.4, RING - 2, "Ivory", "Brass")
@@ -152,10 +155,12 @@ local MARKS: { [string]: (Bench) -> () } = {
 }
 
 local function niches(bench: Bench)
+	local walls = bench:brittle(STONE)
 	for _, plan in BUSTS do
 		local own = bench:on(around(plan.Angle)):at(0, 0, -25, 180)
-		own:stand(9.4, 12, 1, 0, 0, 1.8, "Ivory-", { Material = MARBLE })
-		own:stand(10, 0.8, 1.6, 0, 12, 1.8, "Brass", DRAWN)
+		local wall = walls:on(around(plan.Angle)):at(0, 0, -25, 180)
+		wall:stand(9.4, 12, 1, 0, 0, 1.8, "Ivory-", { Material = MARBLE })
+		wall:stand(10, 0.8, 1.6, 0, 12, 1.8, "Brass", DRAWN)
 		own:stand(4.6, 3, 4, 0, 0, -0.6, "Walnut")
 		own:stand(5.2, 0.5, 4.6, 0, 3, -0.6, "Maple", { Shadow = false })
 		local bust = own:at(0, 3.5, -0.6)
@@ -175,8 +180,8 @@ local function niches(bench: Bench)
 		plate:SetAttribute("Character", plan.Id)
 		-- The same figure half sunk into the back of the niche, for those who come from outside.
 		own:stand(5.4, 1.6, 2.2, 0, 0, 3.1, "Walnut", { Shadow = false })
-		Standing.piece(own, plan.Piece, 7.6, CFrame.new(0, 1.6, 2.5), plan.Paint, { Solid = false, Detail = 0.3 })
-		local name = own:block(Vector3.new(7, 1.3, 0.3), CFrame.new(0, 10.4, 2.4), "Brass", DRAWN)
+		Standing.piece(wall, plan.Piece, 7.6, CFrame.new(0, 1.6, 2.5), plan.Paint, { Solid = false, Detail = 0.3 })
+		local name = wall:block(Vector3.new(7, 1.3, 0.3), CFrame.new(0, 10.4, 2.4), "Brass", DRAWN)
 		Signs.write(name, Enum.NormalId.Back, Characters.get(plan.Id).Name :: any, { Fill = 0.76 })
 	end
 end

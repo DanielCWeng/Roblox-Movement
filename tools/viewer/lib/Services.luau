@@ -46,13 +46,22 @@ ClassDb.methods("DataModel", {
 	IsLoaded = function()
 		return true
 	end,
-	BindToClose = function() end,
+	BindToClose = function(self, fn)
+		table.insert(self[MACHINE].closers, fn)
+	end,
 	GetJobsInfo = function()
 		return {}
 	end,
 })
 ClassDb.getter("DataModel", "PlaceId", function(self)
 	return self[MACHINE].world.options.placeId or 0
+end)
+-- options.privateOwner: the user id of whoever has this server to themselves
+ClassDb.getter("DataModel", "PrivateServerOwnerId", function(self)
+	return self[MACHINE].world.options.privateOwner or 0
+end)
+ClassDb.getter("DataModel", "PrivateServerId", function(self)
+	return if self[MACHINE].world.options.privateOwner then "private" else ""
 end)
 
 ClassDb.methods("RunService", {
@@ -306,7 +315,16 @@ ClassDb.methods("Player", {
 	LoadCharacterAsync = loadCharacter,
 	LoadCharacterWithHumanoidDescription = loadCharacter,
 	Kick = function(self, message)
-		self[MACHINE]:log("warn", `{self.Name} was kicked: {message or ""}`)
+		local machine = self[MACHINE]
+		machine:log("warn", `{self.Name} was kicked: {message or ""}`)
+		machine.scheduler:defer(function()
+			for _, client in machine.world.clients do
+				if client.serverPlayer == self then
+					machine.world:leave(client)
+					return
+				end
+			end
+		end)
 	end,
 	GetMouse = function(self)
 		return self[MACHINE]:mouse()
@@ -372,7 +390,7 @@ ClassDb.methods("UserInputService", {
 	GetKeysPressed = function(self)
 		local out = {}
 		for name in self[MACHINE].keys do
-			table.insert(out, self[MACHINE]:inputObject(name, "Begin"))
+			table.insert(out, (self[MACHINE]:inputObject(name, "Begin")))
 		end
 		return out
 	end,
@@ -839,7 +857,7 @@ local function store(self: any, name: string, scope: any): any
 	local key = name .. "/" .. (if type(scope) == "string" then scope else "global")
 	if not all[key] then
 		local s = Instances.create(self[MACHINE], "DataStore")
-		s[DATA] = { values = {} }
+		s[DATA] = { values = {}, notes = {} }
 		s.Name = name
 		all[key] = s
 	end
@@ -878,20 +896,53 @@ ClassDb.methods("MessagingService", {
 	end,
 })
 
+-- What Roblox hands back beside every value: whose data it is and what was noted with it.
+local function keyInfo(data: any, key: string): any
+	if data.values[key] == nil then
+		return nil
+	end
+	local note = data.notes[key] or {}
+	return Types.record("DataStoreKeyInfo", {
+		Version = "1",
+		CreatedTime = 0,
+		UpdatedTime = 0,
+		GetUserIds = function()
+			return plain(note.userIds or {})
+		end,
+		GetMetadata = function()
+			return plain(note.metadata or {})
+		end,
+	})
+end
+
+-- world.dataStoresDown = true: Roblox has one of its bad days, and every call fails.
+local function answer(self: any)
+	if self[MACHINE].world.dataStoresDown then
+		error("502: API Services rejected request with error. HTTP 502 (Bad Gateway)", 0)
+	end
+end
+
 ClassDb.methods("GlobalDataStore", {
 	GetAsync = function(self, key)
-		return plain(self[DATA].values[key])
+		answer(self)
+		return plain(self[DATA].values[key]), keyInfo(self[DATA], key)
 	end,
-	SetAsync = function(self, key, value)
+	SetAsync = function(self, key, value, userIds)
+		answer(self)
 		self[DATA].values[key] = plain(value)
+		self[DATA].notes[key] = { userIds = userIds }
 		return "1"
 	end,
 	UpdateAsync = function(self, key, fn)
-		local new = fn(plain(self[DATA].values[key]), nil)
-		if new ~= nil then
-			self[DATA].values[key] = plain(new)
+		answer(self)
+		local data = self[DATA]
+		local new, userIds, metadata = fn(plain(data.values[key]), keyInfo(data, key))
+		if new == nil then
+			return nil
 		end
-		return new
+		data.values[key] = plain(new)
+		data.notes[key] = { userIds = userIds, metadata = metadata }
+		return plain(new), keyInfo(data, key)
 	end,
 	IncrementAsync = function(self, key, delta)
 		local values = self[DATA].values
@@ -899,6 +950,7 @@ ClassDb.methods("GlobalDataStore", {
 		return values[key]
 	end,
 	RemoveAsync = function(self, key)
+		answer(self)
 		local old = self[DATA].values[key]
 		self[DATA].values[key] = nil
 		return old
@@ -906,6 +958,7 @@ ClassDb.methods("GlobalDataStore", {
 })
 ClassDb.methods("OrderedDataStore", {
 	GetSortedAsync = function(self, ascending, pageSize)
+		answer(self)
 		local list = {}
 		for key, value in self[DATA].values do
 			table.insert(list, { key = key, value = value })

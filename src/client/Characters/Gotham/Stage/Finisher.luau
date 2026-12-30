@@ -139,7 +139,7 @@ local function theRook(stage: Stage)
 	stage:Rim(1, BRASS, { Side = 1, Width = 0.1 })
 	stage:Grade({ Contrast = 0.24, Saturation = -0.05, Brightness = -0.07 })
 	Air.shatter(stage, HIT_AT, SPOT, 5.6)
-	Air.dust(stage, HIT_AT, SPOT, 17, { Count = 30, Size = 4.4, Seconds = 1.4 })
+	Air.dust(stage, HIT_AT, SPOT, 17, { Count = 34, Size = 2.6, Seconds = 1.4 })
 	Air.shock(stage, HIT_AT, SPOT, 30, IVORY)
 	stage:Sound("SceneHouse", HIT_AT)
 	local spot = stage.Origin * CFrame.new(SPOT)
@@ -192,7 +192,7 @@ end
 local function breakRook(rook: Model, at: CFrame)
 	rook:PivotTo(Pool.Away)
 	Rook.shatter(at, HOUSE, 60, IVORY)
-	Fx.dust(at.Position, 16)
+	Fx.dust(at.Position, 9)
 	Fx.debris(at.Position, 20, 24)
 end
 

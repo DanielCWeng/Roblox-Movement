@@ -100,9 +100,9 @@ Until MODES is there: a `Screens/Fake` in the tests that fills `ClientState` wit
 ### MODES: the game around the fight
 | Files | |
 |---|---|
-| `shared/Config/` Game, Goods, Settings; `shared/Core/KOVerdict` | new pure modules: `Core/Rating`, `Core/Levels`, `Core/Tasks`, `Core/DuelRules`, `Core/Tips` |
-| `server/Modes/*`, `server/Vendor/ProfileStore` | Profiles, Duels, JoinSystem exist; new: AskSystem, DuelSystem, Progress, Titles, TaskSystem, Shop, Purchases, EmoteSystem, TutorialSystem, TrainingSystem, BoardsSystem, PrivateSystem, Watch |
-| `client/Modes/*` | ClientState, Settings exist; new: ModesSystem (listens to `Mode`, fills ClientState), EmoteSystem, SharedEmotes, Cosmetics, Watch |
+| `shared/Config/` Game, Goods, Settings; `shared/Core/` Rating, Levels, Tasks, DuelRules, Tips, Blame | pure |
+| `server/Modes/*`, `server/Vendor/ProfileStore` | One module per subject; each says in its first lines what it does. `*System` answers what clients ask (`Asks.on`) and listens to the fight, the others hold the rules |
+| `client/Modes/*` | ClientState and Settings are what screens read; ModesSystem fills them. Emotes, Cosmetics, WatchCamera, Nearby, DuelMusic |
 | `docs/v3/GAME.md` except section 11; specs goods, `modes_*` | |
 
 **Calls** `Fighters.spawn/remove/place/setArena/setSafe`, `Place.*`, `Sparring/Sparring`; **writes** `Fight/Rules` (private server rates; `MayFight` for lesson and bays) and `fighter.Training`. **Listens to** `Events`. **Checked by** GAME.md, section 16, plus simulated servers with 2 to 20 players and hostile clients.

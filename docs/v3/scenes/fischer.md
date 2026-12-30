@@ -131,7 +131,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1 | Time's up | Close, from a little below: he looks at his watch. | Colours down, dust in the light. | A clock, very near. |  |
+| 1 | 0 to 1 | Time's up | Close, a little from above, over his wrist: he looks at his watch. | Colours down, dust in the light. | A clock, very near. |  |
 | 2 | 1 to 2.1 | Next | He walks away from us, briefcase in his hand, through a door that wasn't there before. | White light behind the door, a white strip on the floor. It shuts behind him. **One impact frame**: the gap of light, just before it is gone. | Footsteps, a latch. |  |
 | 3 | 2.1 to 2.25 | Hand back |  |  |  |  |
 

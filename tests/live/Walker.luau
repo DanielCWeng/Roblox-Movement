@@ -15,6 +15,8 @@ local DATA = Instances.Fields.data
 local STEP = 3 -- studs between two points of the grid
 local HALF = 198
 local SKY = 150
+local DEEP = -33 -- under the bed of the subway
+local GROUND = -1 -- what is lower is under the table
 local CLIMB = 8.5
 local STAIR = 1.4
 local LEAP = { Cells = 4, Up = 4, Down = 30 } -- a jump from a sprint: 12 studs
@@ -83,7 +85,7 @@ function Walker:free(x: number, y: number, z: number): boolean
 end
 
 function Walker:floor(x: number, top: number, z: number): any
-	return self.space:Raycast(Vector3.new(x, top, z), Vector3.new(0, -top - 5, 0), self.rays)
+	return self.space:Raycast(Vector3.new(x, top, z), Vector3.new(0, DEEP - top, 0), self.rays)
 end
 
 function Walker:survey()
@@ -92,7 +94,7 @@ function Walker:survey()
 		for k = -count, count do
 			local x, z = i * STEP, k * STEP
 			local column, top = {}, SKY
-			while top > 0.05 do
+			while top > DEEP + 1 do
 				local hit = self:floor(x, top, z)
 				if not hit then
 					break
@@ -106,7 +108,7 @@ function Walker:survey()
 				-- Down through whatever that was.
 				top = y - 0.3
 				while
-					top > 0
+					top > DEEP
 					and #self.space:GetPartBoundsInBox(CFrame.new(x, top, z), Vector3.one * 0.1, self.boxes) > 0
 				do
 					top -= 0.5
@@ -126,6 +128,12 @@ local function link(a: Spot, b: Spot)
 	table.insert(b.Into, a)
 end
 
+-- Does one land on this spot when one falls from so high, or is there a floor in between?
+function Walker:falls(high: number, spot: Spot): boolean
+	local hit = self:floor(spot.X, high + 0.5, spot.Z)
+	return hit ~= nil and hit.Position.Y < spot.Y + 0.6
+end
+
 function Walker:passes(a: Spot, b: Spot): boolean
 	local up = b.Y - a.Y
 	local high = math.max(a.Y, b.Y)
@@ -133,7 +141,7 @@ function Walker:passes(a: Spot, b: Spot): boolean
 		return false
 	elseif up > STAIR and not self:free(a.X, high, a.Z) then
 		return false
-	elseif up < -STAIR and not self:free(b.X, high, b.Z) then
+	elseif up < -STAIR and not (self:free(b.X, high, b.Z) and self:falls(high, b)) then
 		return false
 	end
 	return self:free((a.X + b.X) / 2, high, (a.Z + b.Z) / 2)
@@ -155,11 +163,11 @@ function Walker:join()
 	end
 end
 
--- The lowest floor at the grid point nearest to this place.
+-- The lowest floor on the table at the grid point nearest to this place.
 function Walker:at(x: number, z: number): Spot?
 	local lowest: Spot? = nil
 	for _, spot in self:column(math.round(x / STEP), math.round(z / STEP)) do
-		if not lowest or spot.Y < lowest.Y then
+		if spot.Y > GROUND and (not lowest or spot.Y < lowest.Y) then
 			lowest = spot
 		end
 	end
@@ -190,6 +198,9 @@ function Walker:leaps(a: Spot, b: Spot): boolean
 		return false
 	end
 	local high = math.max(a.Y, b.Y)
+	if up < -STAIR and not self:falls(high, b) then
+		return false
+	end
 	for f = 0, 5 do
 		local share = f / 6
 		local y = high + 0.3 + math.sin(share * math.pi)

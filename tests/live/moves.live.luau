@@ -72,6 +72,44 @@ return function(T)
 			T.eq(a.State.hp, a.State.maxHp, "the hit he caught")
 		end)
 
+		T.it("a move that its own blow has ended doesn't go on", function()
+			local a, b = pair(5)
+			local ended = 0
+			local listener = arena:run(function()
+				return arena:get("Server.Events").HitLanded:Connect(function(blow)
+					if blow.Attacker == a and a.Cast then
+						ended += 1
+						a.Cast:Stop("Test")
+					end
+				end)
+			end)
+			arena:cast(a, "TheRook", b)
+			arena:frames(120)
+			arena:run(function()
+				listener:Disconnect()
+			end)
+			T.eq(ended, 1)
+			T.eq(a.Cast, nil)
+		end)
+
+		T.it("a blow can still be dealt again when its move is over", function()
+			local a, b = pair(5)
+			local blow: any
+			local listener = arena:run(function()
+				return arena:get("Server.Events").HitLanded:Connect(function(landed)
+					blow = blow or landed
+				end)
+			end)
+			arena:cast(a, "TheRook", b)
+			arena:frames(200)
+			T.eq(a.Cast, nil)
+			local outcome = arena:run(function()
+				listener:Disconnect()
+				return arena:get("Server.Fight.Hits").deal(a, b, blow.Hit, { Cast = blow.Cast, MoveId = blow.MoveId })
+			end)
+			T.truthy(outcome)
+		end)
+
 		T.it("a barrage hits again and again", function()
 			local a, b = pair(8)
 			local full = b.State.hp

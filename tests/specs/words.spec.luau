@@ -4,8 +4,10 @@
 ]]
 
 local Config = require("../../src/shared/Config")
+local Labels = require("../../src/shared/Core/Labels")
 local Roster = require("../Roster")
 local SharedScenes = require("../../src/client/Scenes/SharedScenes")
+local Words = require("../../src/client/Screens/Words")
 
 -- Whole words, lower case. Only the Real version of a text may use the first list.
 local REAL_NAMES = {
@@ -125,6 +127,44 @@ return function(T)
 				end
 			end)
 		end
+		T.it("nor does the interface", function()
+			local function walk(where: string, value: any)
+				if type(value) == "string" then
+					look(where, value)
+				elseif type(value) == "table" then
+					for key, one in value do
+						walk(`{where}.{key}`, one)
+					end
+				elseif type(value) == "function" then
+					local ok, made = pcall(value, 2, 3)
+					look(where, if ok and type(made) == "string" then made else "")
+				end
+			end
+			for name, value in Words do
+				walk(name, value)
+			end
+		end)
+		T.it("a key named in a move's text is one the interface can translate", function()
+			-- Phones and gamepads have no G. Kit/KeyCap puts in what this device has.
+			local function keys(where: string, said: string)
+				for key in string.gmatch(said, "[Pp]ress (%u)%f[%W]") do
+					T.truthy(Words.KeysInTexts[key], `{where} names the key {key}`)
+				end
+			end
+			for id, character in Roster.All do
+				keys(id, character.Awakening.Hint)
+				keys(id, if character.Domain then character.Domain.Hint else "")
+				for name, move in character.Moves do
+					keys(`{id}.{name}`, move.Hint)
+				end
+			end
+			for name, hint in Labels :: any do
+				keys(name, hint)
+			end
+			for _, tip in Words.LoadingTips do
+				T.falsy(string.find(tip, "[Pp]ress %u%f[%W]"), `"{tip}" names a key`)
+			end
+		end)
 		T.it("nor does anything shared", function()
 			for name, scene in SharedScenes do
 				for _, shot in scene.Shots do

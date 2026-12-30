@@ -13,7 +13,11 @@ local PLANS: { [string]: Plan } = {
 	Telescope = { Action = "Look", Object = "Telescope", Distance = 7 },
 	Hatch = { Action = "Crawl under", Object = "Something is loose here", Distance = 7 },
 	Ladder = { Action = "Climb out", Object = "Ladder", Distance = 9 },
+	Sock = { Action = "Take", Object = "A sock", Distance = 7 },
 	LastPage = { Action = "Turn the page", Object = "The Last Page", Hold = 3, Distance = 7 },
+	MateInOne = { Action = "Play the move", Object = "White to move", Distance = 9 },
+	Stalemate = { Action = "Shake hands", Object = "Black can't move", Distance = 9 },
+	Resigned = { Action = "Stand him up", Object = "He gave up too early", Hold = 1.5, Distance = 10 },
 	Bust = { Action = "Meet", Object = "", Distance = 9 },
 	Bay = { Action = "Set up", Object = "", Distance = 8 },
 }

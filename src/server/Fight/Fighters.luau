@@ -270,6 +270,17 @@ function Fighters.place(fighter: Fighter, at: CFrame)
 	Tell.body(fighter, { Kind = "Place", At = fighter.Root.CFrame })
 end
 
+-- Moves a fighter by so much without anybody noticing: speed, dash, camera and pose go on as they were. For rooms that look
+-- the same (the subway). A player's own client does it, so that nothing jumps twice.
+function Fighters.shift(fighter: Fighter, by: Vector3)
+	MoveBudget.forgive(fighter, 1)
+	if fighter.Player then
+		Tell.body(fighter, { Kind = "Shift", By = by, From = fighter.Root.Position })
+	else
+		fighter.Root.CFrame += by
+	end
+end
+
 function Fighters.setArena(fighter: Fighter, arena: string)
 	fighter.Arena = arena
 	fighter.Model:SetAttribute("Arena", arena)

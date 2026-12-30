@@ -7,7 +7,6 @@
 
 local CollectionService = game:GetService("CollectionService")
 
-local Breaks = require("./Breaks")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
@@ -38,6 +37,7 @@ local HIT = {
 }
 local MOVE = { Name = "Pawn", Kind = "Shot", Family = "Projectile", Startup = 0, Active = 1, Recovery = 0, Hit = HIT }
 local HAND = Vector3.new(0, 2.2, 0)
+local SAME_FLOOR = 8 -- studs
 
 local Throwables = {
 	Changed = nil :: ((Fighter, Throwable?) -> ())?, -- set by ThrowSystem: somebody has picked one up, or no longer has it
@@ -54,7 +54,7 @@ function Throwables.gather()
 			Id = model.Name,
 			Model = model,
 			Home = model.Parent :: Instance,
-			Foot = model:GetPivot().Position * Vector3.new(1, 0, 1),
+			Foot = model:GetPivot().Position,
 		}
 	end
 end
@@ -86,11 +86,12 @@ function Throwables.near(fighter: Fighter): Throwable?
 	if not mayTake(fighter) then
 		return nil
 	end
-	local feet = fighter.Root.Position * Vector3.new(1, 0, 1)
+	local here = fighter.Root.Position
 	local best: Throwable?, distance = nil, RULE.PickUpRange
 	for _, one in all do
-		local away = (one.Foot - feet).Magnitude
-		if not one.BackAt and away <= distance and math.abs(fighter.Root.Position.Y) < 8 then
+		local way = one.Foot - here
+		local away = Vector3.new(way.X, 0, way.Z).Magnitude
+		if not one.BackAt and away <= distance and math.abs(way.Y) < SAME_FLOOR then
 			best, distance = one, away
 		end
 	end
@@ -128,13 +129,6 @@ function Throwables.drop(fighter: Fighter): Throwable?
 	return one
 end
 
-local function landed(_victim: Fighter?, at: CFrame)
-	local found = Breaks.near(at.Position, 2, 1)
-	if #found > 0 then
-		Breaks.smash(found, at.Position - at.LookVector * 3, 1)
-	end
-end
-
 function Throwables.throw(fighter: Fighter): boolean
 	if not Throwables.drop(fighter) then
 		return false
@@ -163,7 +157,6 @@ function Throwables.throw(fighter: Fighter): boolean
 		Hit = HIT :: any,
 		Gravity = 12,
 		Look = MOVE_ID,
-		Touched = landed,
 	})
 	return true
 end

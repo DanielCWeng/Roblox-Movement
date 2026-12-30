@@ -20,7 +20,7 @@ Fight.Combo = { DamageCap = 50, FreeFramesToReset = 40 }
 -- The Eval bar. Kept on a K.O.; emptied by awakening.
 Fight.Eval = {
 	Max = 100,
-	PerDamageDealt = 0.625,
+	PerDamageDealt = 0.625, -- a whole K.O. is about two thirds of the bar
 	PerDamageTaken = 0.25,
 	DisplayMaxPawns = 9.9,
 	MateText = "M1",
@@ -122,7 +122,6 @@ Fight.Knockout = {
 	AssistDamage = 20,
 	CreditSeconds = 15, -- the K.O. goes to whoever did the most damage in this time
 	CombatTagSeconds = 10,
-	StalemateWindowSeconds = 0.5,
 	ToppleSeconds = 0.8,
 	ShowSeconds = 2.2,
 	SlowRate = 0.45,

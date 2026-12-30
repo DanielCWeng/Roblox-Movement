@@ -9,7 +9,7 @@ Unchanged copies unless noted. The full licence texts are in [licences/](licence
 | ProfileStore | `src/server/Vendor/ProfileStore.luau` | [MadStudioRoblox/ProfileStore](https://github.com/MadStudioRoblox/ProfileStore) | commit 45c9847cbc | Apache-2.0 |
 
 **Sounds.** `src/client/Sound/Library.luau` plays sounds by *Pro Sound Effects* (Roblox user 7462895450) from the Creator Store, by id. Nothing is copied into this repository. Pages: `create.roblox.com/store/asset/<id>`.
-The sounds of the map (`src/client/World/MapSounds.luau`) are by the same maker, found by title in the public Creator Store search on 30 December 2026.
+The sounds of the map (`src/client/World/MapSounds.luau`, `BreakSounds.luau`) are by the same maker, found by title in the public Creator Store search on 30 December 2026.
 
 **Built into Roblox**, used by path or name: particle textures under `rbxasset://textures/particles/`, the fonts Denk One, Titillium Web and Roboto Mono.
 

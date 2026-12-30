@@ -150,11 +150,13 @@ function Costumes.simplify(eye: Vector3)
 end
 
 -- A standard body with a costume and no fighter behind it: character select, scenes, shop. Stands anchored at the origin.
-function Costumes.mannequin(character: string): Model
+-- colors: id of bought colours in Config.Goods.
+function Costumes.mannequin(character: string, colors: string?): Model
 	local plain = Instance.new("HumanoidDescription")
 	local model = Players:CreateHumanoidModelFromDescription(plain, Enum.HumanoidRigType.R15)
 	model.Name = character
 	model:SetAttribute("Character", character)
+	model:SetAttribute("CostumeColors", colors)
 	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart
 	local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 	root.Anchored = true

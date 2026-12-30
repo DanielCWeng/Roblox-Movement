@@ -16,6 +16,7 @@ local Gui = require("./Gui")
 local InputActions = require("./InputActions")
 local Humanoids = require("./Humanoids")
 local Instances = require("./Instances")
+local Navigation = require("./Navigation")
 local Locomotion = require("./Locomotion")
 local Parts = require("./Parts")
 local Scheduler = require("./Scheduler")
@@ -79,12 +80,14 @@ function Machine.new(world: any, kind: string, name: string, screen: any?): any
 	self.tracks = {}
 	self.sounds = {}
 	self.keys = {}
+	self.held = {} -- name of a key -> its InputObject while it is down
 	self.inputContexts, self.bindingKeys, self.pressedButtons = {}, {}, {}
 	self.mousePosition = Vector2.new(self.screen.width / 2, self.screen.height / 2)
 	self.mouseDelta = Vector2.zero
 	self.lastInput = if self.screen.touch then Enum.UserInputType.Touch else Enum.UserInputType.Keyboard
 	self.random = Types.Random.new(if kind == "server" then 7 else 11 + #world.clients)
 	self.modules = {}
+	self.closers = {} -- what the game bound with BindToClose
 	self.touching = {}
 	self.emitters = Fx.newState()
 	self.frameCount = 0
@@ -455,7 +458,7 @@ function Machine:inputObject(name: string, state: string, position: any?): any
 	fields.GetPropertyChangedSignal = function()
 		return changed
 	end
-	return Types.record("Instance", fields)
+	return Types.record("Instance", fields), fields
 end
 
 local function bindingMatches(input: any, bound: any): boolean
@@ -500,7 +503,14 @@ function Machine:input(name: string, down: boolean, position: any?)
 	if self.onInput then
 		self.onInput(name, down)
 	end
-	local input = self:inputObject(name, if down then "Begin" else "End", position)
+	local input, fields = self:inputObject(name, if down then "Begin" else "End", position)
+	-- One finger or button is one InputObject from the moment it goes down until it comes up again.
+	local held = self.held[name]
+	if held and not down then
+		held.fields.UserInputState, held.fields.Position = fields.UserInputState, fields.Position
+		input = held.input
+	end
+	self.held[name] = if down then { input = input, fields = fields } else nil
 	self.keys[name] = if down then true else nil
 	self.lastInput = input.UserInputType
 	local processed = false
@@ -532,7 +542,10 @@ function Machine:input(name: string, down: boolean, position: any?)
 			end
 		end
 	end
-	local onButton = self:pointer(name, down, position or self.mousePosition, input)
+	local onButton = not processed
+			and self.player ~= nil
+			and Navigation.input(self, name, down, input)
+		or self:pointer(name, down, position or self.mousePosition, input)
 	if not onButton then
 		InputActions.key(self, name, down)
 	end

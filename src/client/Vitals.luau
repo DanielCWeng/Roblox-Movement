@@ -4,7 +4,7 @@
 ]]
 
 export type Slot = {
-	Move: string,
+	Move: string, -- what a press would start now, by Core/Buttons: air version, second press and all
 	Name: string,
 	Labels: { string },
 	ReadyIn: number, -- seconds; 0 = ready

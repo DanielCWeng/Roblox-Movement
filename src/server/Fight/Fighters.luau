@@ -102,6 +102,7 @@ function Fighters.spawn(spawn: Spawn): Fighter
 		Cooldowns = Cooldowns.new(),
 		Slots = table.clone(character.Slots),
 		Special = character.Special,
+		Style = nil,
 		Cast = nil,
 		Aim = {
 			Look = spawn.At.LookVector,
@@ -206,7 +207,7 @@ function Fighters.near(arena: string, at: Vector3, radius: number): { Fighter }
 	return found
 end
 
--- Same arena, not the same team, neither of them safe, both alive.
+-- Same arena, not the same team, neither of them safe, both alive, and Modes has nothing against it.
 function Fighters.canHurt(attacker: Fighter, victim: Fighter): boolean
 	return attacker ~= victim
 		and attacker.Arena == victim.Arena
@@ -215,6 +216,7 @@ function Fighters.canHurt(attacker: Fighter, victim: Fighter): boolean
 		and not victim.Safe
 		and not attacker.State.dead
 		and not victim.State.dead
+		and (Rules.MayFight == nil or Rules.MayFight(attacker, victim))
 end
 
 -- Moves a fighter for good (duels, domains, getting up from a scene) and tells the movement check that it was us.

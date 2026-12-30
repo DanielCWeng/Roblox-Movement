@@ -1,6 +1,7 @@
 local Config = require("../../src/shared/Config")
 local DashCurve = require("../../src/shared/Core/DashCurve")
 local LaunchMath = require("../../src/shared/Core/LaunchMath")
+local Punches = require("../../src/shared/Core/Punches")
 local Roster = require("../Roster")
 
 local Feel = Config.Feel
@@ -22,8 +23,19 @@ return function(T)
 			end)
 		end
 		T.it("Fischer's Rook string is too", function()
-			local rook = Roster.All.Fischer.Moves.SwapPiece.Params.Pieces.Rook.M1
-			checkString("Rook", Roster.string(Roster.All.Fischer, rook.StartupAdd, rook.DamageAdd))
+			checkString("Rook", Roster.string(Roster.All.Fischer, "Rook"))
+			checkString("Bishop", Roster.string(Roster.All.Fischer, "Bishop"))
+		end)
+		T.it("a punch can be looked up like a skill, with and without a style", function()
+			local fischer = Roster.All.Fischer
+			local plain, rook = Punches.get(fischer, "M1_4"), Punches.get(fischer, "M1_4:Rook")
+			T.eq(rook.Startup, plain.Startup + fischer.Styles.Rook.M1.StartupAdd)
+			T.eq(rook.Hit.Down, Feel.M1.Finishers.Launcher.Down)
+			T.eq(Punches.get(fischer, "M1_4:Queen"), nil)
+			T.eq(Punches.get(Roster.All.Magnus, "TableSlam"), nil)
+			T.eq(Punches.plain("M1_4:Rook"), "M1_4")
+			T.truthy(Punches.get(Roster.All.Magnus, "M1_Downslam").Hit.BreaksGuard)
+			T.truthy(Punches.get(Roster.All.Magnus, "DashStrike").Hit.Damage > 0)
 		end)
 		T.it("a full string does 13 to 18 damage", function()
 			for id, character in Roster.All do

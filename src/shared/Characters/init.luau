@@ -4,6 +4,7 @@
 	no list has to be edited. A character without Order stays out of the character select.
 ]]
 
+local Punches = require("./Core/Punches")
 local Types = require("./Types")
 
 type Character = Types.Character
@@ -39,8 +40,10 @@ function Characters.all(): { Character }
 	return ordered
 end
 
+-- Skills by their id in the data file, punches by the ids of Core/Punches.
 function Characters.move(id: string, move: string): Types.Move
-	local found = Characters.get(id).Moves[move]
+	local character = Characters.get(id)
+	local found = character.Moves[move] or Punches.get(character, move)
 	assert(found, `{id} has no move called {move}`)
 	return found
 end

@@ -97,7 +97,7 @@ export type Body =
 
 -- Channel "Vitals": to the player whose numbers they are. Only what changed.
 export type Vitals =
-	{ Kind: "Slots", Slots: { string }, Special: string, Locked: { [string]: string } } -- reason by move id
+	{ Kind: "Slots", Slots: { string }, Special: string, Style: string?, Locked: { [string]: string } } -- reason by move id
 	| { Kind: "Cooldown", Move: string, EndsAt: number, Seconds: number } -- also "Dash" and "FrontDash"; 0 seconds: ready
 	| { Kind: "Clock", Seconds: number, At: number, PerSecond: number } -- the chess clock and how it is changing
 	| { Kind: "Meter", Eval: number, Score: number }

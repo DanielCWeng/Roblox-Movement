@@ -119,7 +119,7 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 
 - **Duel boards** (4, far east at y = 60): a floor of 96 × 96 squares in the colours of the two characters, frame, invisible walls 60 high which show cracks of light when hit; round it stands of dark wood with paper spectators (6 repeated silhouettes that cheer at K.O.s), one big clock over it with the round time. Two starting marks 36 apart. No breakables, no Express, no vaulting.
   Same light as the town. ≤ 350 parts, built when a duel starts, reused.
-- **Domain slots** (4, y = 1200): the server has only floor (radius 60) and walls. Everything visible is built by `World.luau` of the character on the clients of those inside.
+- **Domain slots** (4, y = 1200) are not built by this lane: `Fight/Domains` makes them. The server has only floor (radius 60) and walls. Everything visible is built by `World.luau` of the character on the clients of those inside.
 
 ## 8. Building it
 
@@ -135,7 +135,7 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 - Floors overlap by nothing and differ in height by at least 0.05: no flickering surfaces. One collision group `Place`; decoration doesn't collide.
 - Everything is deterministic: fixed seed 64. Same place on each server.
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
-- `Place.spawnPoint`, `freeSpot`, `breakAt`, `throwableNear`, `districtAt`, `duelStarts` keep their form; other lanes call them.
+- `Place.spawnPoint`, `freeSpot`, `breakAt`, `throwableNear`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
 
 **Budget by district (parts on the server):** Board 180, Tower 420, Hall 700, Studio Row 750, Rotunda 420, Opening Theory 520, Cold Room 160, Park 600, Bays 260, streets, rim and fill 700, Express 60, duel boards 4 × 150. Sum 5370 of 6000.
 

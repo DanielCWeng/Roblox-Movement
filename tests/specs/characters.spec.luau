@@ -7,7 +7,7 @@ local MOVE = "Name Hint Kind Startup Active Recovery Cooldown Hit Hits Every Fac
 	.. " Again With Chain Cost Labels Finisher Counter Family Params"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded KeepsString"
 	.. " NonLethal Status Shake Badge"
-local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive M1 Slots Special Awakening"
+local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive M1 Styles Slots Special Awakening"
 	.. " Domain Ultimate Moves Scenes Lines Meets Emotes Titles Sparring"
 local FAMILIES = "Melee Projectile Grab Area Summon Domain"
 local MOTIONS = {
@@ -86,7 +86,7 @@ return function(T)
 					end
 				end
 				if character.Id == "Fischer" then
-					for _, piece in moves.SwapPiece.Params.Pieces do
+					for _, piece in character.Styles do
 						for _, name in piece.Slots do
 							T.truthy(moves[name].Cooldown, name)
 						end

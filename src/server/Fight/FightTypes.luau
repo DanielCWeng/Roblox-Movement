@@ -44,6 +44,7 @@ export type Fighter = {
 	Cooldowns: Cooldowns.Cooldowns, -- by move id, on this fighter's own time
 	Slots: { string }, -- the four skills on 1 to 4 right now
 	Special: string,
+	Style: string?, -- one of Character.Styles; changes the punches. Written by the plug-in together with Slots
 	Cast: Cast?, -- the move being done
 	Aim: Aim, -- the latest from this fighter
 	Training: { [string]: boolean }, -- NoCooldowns, FullMeter, EndlessAwakening; set by Modes, only in the bays
@@ -147,6 +148,7 @@ export type Domain = {
 	Maid: Maid,
 	Close: (Domain, reason: string) -> (),
 	Show: (Domain, cue: string, data: { [string]: any }?) -> (), -- to the character's World module, everyone inside
+	SetFloor: (Domain, radius: number) -> (), -- the walls follow; whoever is outside is pushed in
 	Affects: (Domain, Fighter) -> number, -- 1 full effect, 0 immune (Fischer), 0.5 afterwards
 }
 

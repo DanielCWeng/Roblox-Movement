@@ -11,7 +11,7 @@ type Cast = FightTypes.Cast
 
 local Moves = {}
 
--- Slot buttons to move ids for this fighter now: awakening kits, Fischer's two pieces and air versions included.
+-- What this button means for this fighter now. Skills: Core/Buttons. Punches: Core/ComboChain and M1Variant.
 function Moves.onButton(_fighter: Fighter, _button: string): string?
 	return nil
 end

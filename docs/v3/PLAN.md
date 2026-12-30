@@ -23,7 +23,7 @@ Between CORE_FEEL and CORE_KIT: pull before each push, small commits, own files 
 | Files | |
 |---|---|
 | `shared/Config/Feel` | |
-| `shared/Core/` DashCurve, LaunchMath, LagComp, M1Variant, ComboChain, Guard, ChessClock, HitResolver | pure, exist |
+| `shared/Core/` DashCurve, LaunchMath, LagComp, M1Variant, Punches, ComboChain, Guard, ChessClock, HitResolver | pure, exist |
 | `server/Body/*` | InputIntake, History, Push, Ragdoll, SlowMotion, MoveBudget exist; new: `Moves/M1`, `Moves/FrontDash`, `MeleeSystem` (registers them), `Dashes`, `DummyFacing` |
 | `client/Control/*` | Input, Movement, Motion, Facing, ShiftLock, Predict exist; new: `ControlSystem`, `OthersSystem`, `Vault`, `Vibration` |
 | `client/View/*` | Camera exists; new: `CameraSystem`, `Shoulder`, `Shake` |
@@ -37,7 +37,7 @@ Between CORE_FEEL and CORE_KIT: pull before each push, small commits, own files 
 |---|---|
 | `shared/` Types, Messages, Net, Check, Boot, Names, Combos, `Characters/init` | shapes: change only with CORE_FEEL's knowledge |
 | `shared/Config/` init, Fight, Practice, Art | |
-| `shared/Core/` FighterState, EvalBar, Cooldowns, MoveTimeline, KeyframeSampler, SparringBrain, ComboMeter, Labels, Frames, TokenBucket | |
+| `shared/Core/` FighterState, EvalBar, Cooldowns, MoveTimeline, KeyframeSampler, SparringBrain, Buttons, ComboMeter, Labels, Frames, TokenBucket | |
 | `server/` Main, Events, `Fight/*`, `Sparring/*`, `Characters/init` | Fighters already builds bodies; new: `Behaviours/` Barrage, Grab, Counter, Projectile, Domain; `Clash`; what is behind `Sparring/Sparring` |
 | `client/` Main, Events, ClientTypes, Bodies, BodiesSystem, Vitals, `Anim/*`, `Fx/*`, `Sound/*`, `Model/*`, `Moves/*`, `Scenes/*`, `Characters/init` | new: `Anim/SharedPoses`, `Anim/AnimatorSystem`, `Moves/MovesSystem`, `VitalsSystem`, `Scenes/ScenesSystem`, `Scenes/SharedStage`, `Sound/Sequencer`, `Moves/HitboxView` |
 | Gotham: `shared/Characters/Gotham`, `server/Characters/Gotham/*`, `client/Characters/Gotham/*`, `docs/v3/characters/gotham.md`, `docs/v3/scenes/{gotham,shared}.md` | |
@@ -105,7 +105,7 @@ Until MODES is there: a `Screens/Fake` in the tests that fills `ClientState` wit
 | `client/Modes/*` | ClientState, Settings exist; new: ModesSystem (listens to `Mode`, fills ClientState), EmoteSystem, SharedEmotes, Cosmetics, Watch |
 | `docs/v3/GAME.md` except section 11; specs goods, `modes_*` | |
 
-**Calls** `Fighters.spawn/remove/place/setArena/setSafe`, `Place.*`, `Sparring/Sparring`; **writes** `Fight/Rules` and `fighter.Training`. **Listens to** `Events`. **Checked by** GAME.md, section 16, plus simulated servers with 2 to 20 players and hostile clients.
+**Calls** `Fighters.spawn/remove/place/setArena/setSafe`, `Place.*`, `Sparring/Sparring`; **writes** `Fight/Rules` (private server rates; `MayFight` for lesson and bays) and `fighter.Training`. **Listens to** `Events`. **Checked by** GAME.md, section 16, plus simulated servers with 2 to 20 players and hostile clients.
 
 ### INTEGRATE
 All files. `README.md`, `ChessShenanigans.rbxl` (only this lane builds it), all `KITREQ_*`, balance after simulated fights, performance, first five minutes. Takes the place of the estimate in `tests/specs/balance.spec.luau`.

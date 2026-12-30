@@ -126,6 +126,7 @@ end
 - `fighter.Memory` is free for the plug-in, and only for the plug-in of that character. A key beginning with "Keep" survives a K.O.
 - `BeforeHit` may change the numbers of the blow; it's called for the attacker's kit, then for the victim's. `AfterHit` may start things. `Step` runs 60 times per second per fighter: compare a time, leave.
 - **Shared behaviours** in `Fight/Behaviours` (CORE_KIT): `Strike`, `Barrage`, `Grab`, `Counter`, `Projectile`, `Domain`; by CORE_FEEL through `Moves.register`: `M1`, `FrontDash`. They read everything from the data (`Every`, `Counter`, `Params.Hold` ...). Every other `Kind` in a data file is written by that character's lane in its own folder; a Kind there overrides a shared one of the same name.
+- **Punches are moves too.** `Core/Punches` makes them from `Config.Feel.M1` and the character's `M1`: M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashStrike. `Characters.move(id, moveId)` finds skills and punches alike, on both sides. Fischer's two pieces are `Styles` in his data: his plug-in writes `fighter.Style` and `fighter.Slots`, the ids become `M1_2:Rook`; poses, effects and sounds are looked up with, then without the part after the colon.
 - Statuses `Statuses.give`, minions `Minions.add`, second kit automatic from `Awakening.Slots`, dynamic slots by writing `fighter.Slots` and nothing else (the runner tells the client).
 - Titles: `Events.Deed:Fire(fighter, "RookDonor", 1)`.
 
@@ -138,7 +139,7 @@ end
 | File | Returns | Called by |
 |---|---|---|
 | Costume | `Dress(model, maid)` → named parts; `Awaken`, `Calm` | Model/Costumes |
-| Poses | Animations by name (`Core/KeyframeSampler.Anim`). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, Uppercut, Downslam, DashFront, DashBack, DashSide, Block, Parry, Win, Portrait | Anim/Animator |
+| Poses | Animations by name (`Core/KeyframeSampler.Anim`). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, Block, Parry, Win, Portrait | Anim/Animator |
 | Effects | Functions by name, `(cue) -> ()`: `<Move>` at the start, `<Move>Hit` at each hit, `<Move>End`, plus any name that the server gives to `cast:Show`, `shot.Look` or a minion's `Look` | Moves/MovePlayer |
 | Sounds | Names → sound as in Sound/Library. `<Move>` and `<Move>Hit` are played by themselves | Sound/Sounds |
 | Scenes | Camera data (exists already) | Scenes/ScenePlayer |
@@ -150,7 +151,7 @@ end
 
 **What `Animator` promises.** Writes only `Transform`, on Motor6D and AnimationConstraint alike, never C0 or C1. Layers: Walk < Stance < Action < Reaction < Scene. Action takes only the upper body as long as the fighter walks, unless the move has a `Motion` that isn't a Step or has speed 0. Fades from the current pose, never from rest.
 
-**Prediction** (`Control/Predict` ↔ `Moves/MovePlayer`): on the press Predict calls `Start(moveId, -seq)`. The server's `Start` with the same `Seq` renames this cast to the real id and changes nothing visible if they're less than 4 frames apart; otherwise it eases to the server's time.
+**Prediction** (`Control/Predict` ↔ `Moves/MovePlayer`): which move a button means is decided by the same pure function on both sides (`Core/Buttons.meaning`, punches by `Core/ComboChain` and `M1Variant`). On the press Predict calls `Start(moveId, -seq)`. The server's `Start` with the same `Seq` renames this cast to the real id and changes nothing visible if they're less than 4 frames apart; otherwise it eases to the server's time.
 `Refuse` with this `Seq` calls `Undo(-seq)`: 6 frames fade.
 
 ## 6. Messages

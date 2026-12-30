@@ -53,8 +53,8 @@ export type Costume = {
 	Calm: ((body: Body) -> ())?,
 }
 
--- client/Characters/<Id>/Poses.luau. The names Idle, Walk, Sprint, M1_1 to M1_4, Uppercut, Downslam, DashFront, DashBack,
--- DashSide, Block, Win and Portrait replace the shared pose; every other name is free.
+-- client/Characters/<Id>/Poses.luau. The names Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike,
+-- DashBack, DashSide, Block, Win and Portrait replace the shared pose; every other name is free.
 export type Poses = { [string]: KeyframeSampler.Anim }
 
 -- What a scene's stage gets, once per shot. Everything put in Maid disappears when the shot ends; SceneMaid lasts longer.

@@ -1,11 +1,16 @@
 --!strict
 --[[
-	Rules: switches for the whole server, set by a private server's owner. Owner: CORE_KIT, which reads them;
-	Modes/PrivateSystem writes them. Everywhere else they stay at 1.
+	Rules: switches for the whole server. Owner: CORE_KIT, which reads them; server/Modes writes them.
+	The rates belong to a private server's owner; everywhere else they stay at 1.
 ]]
+
+local FightTypes = require("./FightTypes")
 
 return {
 	CooldownRate = 1, -- 3: cooldowns pass three times as fast
 	EvalRate = 1,
 	HealthShare = 1, -- applied when a fighter is spawned
+
+	-- Asked last by Fighters.canHurt. Modes says no for people in the lesson and for strangers in the practice bays.
+	MayFight = nil :: ((attacker: FightTypes.Fighter, victim: FightTypes.Fighter) -> boolean)?,
 }

@@ -37,6 +37,10 @@ function Place.duelStarts(board: number): (CFrame, CFrame)
 	return CFrame.lookAt(middle + half, middle), CFrame.lookAt(middle - half, middle)
 end
 
+-- Builds or repaints a duel board in the colours of the two characters, and takes it down again.
+function Place.openDuelBoard(_board: number, _characterA: string, _characterB: string) end
+function Place.closeDuelBoard(_board: number) end
+
 -- The nearest place where a body fits, for putting people back after scenes and domains.
 function Place.freeSpot(near: CFrame): CFrame
 	return near

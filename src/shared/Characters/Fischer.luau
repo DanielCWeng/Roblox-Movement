@@ -38,6 +38,21 @@ return Types.character({
 			[4] = { Damage = 4 },
 		},
 	},
+	Styles = { -- what SwapPiece switches between; he starts with the Bishop
+		Bishop = {
+			Slots = { "BestByTest", "LongDiagonal", "TheQueen", "BackRoom" },
+			M1 = { Shape = { Kind = "Box", Size = { 7, 7, 9 }, Offset = { 0, 0, -5 } }, Guard = 8 },
+		},
+		Rook = {
+			Slots = { "BackRank", "CrushTheMind", "TheQueen", "BackRoom" },
+			M1 = {
+				Shape = { Kind = "Box", Size = { 7, 7, 6.5 }, Offset = { 0, 0, -3.7 } },
+				Guard = 18,
+				DamageAdd = 1,
+				StartupAdd = 2,
+			},
+		},
+	},
 	Slots = { "BestByTest", "LongDiagonal", "TheQueen", "BackRoom" },
 	Special = "SwapPiece",
 	Awakening = {
@@ -64,21 +79,6 @@ return Types.character({
 				QuickStartup = 2,
 				QuickCooldown = 1.5,
 				CooldownCut = 1.5,
-				Pieces = {
-					Bishop = {
-						Slots = { "BestByTest", "LongDiagonal", "TheQueen", "BackRoom" },
-						M1 = { Shape = { Kind = "Box", Size = { 7, 7, 9 }, Offset = { 0, 0, -5 } }, Guard = 8 },
-					},
-					Rook = {
-						Slots = { "BackRank", "CrushTheMind", "TheQueen", "BackRoom" },
-						M1 = {
-							Shape = { Kind = "Box", Size = { 7, 7, 6.5 }, Offset = { 0, 0, -3.7 } },
-							Guard = 18,
-							DamageAdd = 1,
-							StartupAdd = 2,
-						},
-					},
-				},
 			},
 		},
 		BestByTest = {

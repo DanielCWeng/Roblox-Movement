@@ -4,6 +4,7 @@
 ]]
 
 local Config = require("../src/shared/Config")
+local Punches = require("../src/shared/Core/Punches")
 
 local Roster = {}
 
@@ -59,17 +60,19 @@ function Roster.damage(move): number
 	return sum
 end
 
--- The M1 string of a character: the shared one with the character's changes.
-function Roster.string(character, addStartup: number?, addDamage: number?): { any }
+-- The numbers of the four punches on the ground.
+function Roster.string(character, style: string?): { any }
+	local moves = Punches.of(character, style)
 	local string = {}
-	for i, base in Config.Feel.M1.Hits do
-		local hit = table.clone(base)
-		for key, value in (character.M1 and character.M1.Hits and character.M1.Hits[i]) or {} do
-			hit[key] = value
-		end
-		hit.Startup += addStartup or 0
-		hit.Damage += addDamage or 0
-		string[i] = hit
+	for i = 1, #Config.Feel.M1.Hits do
+		local move = moves[`M1_{i}{if style then ":" .. style else ""}`]
+		string[i] = {
+			Startup = move.Startup,
+			Active = move.Active,
+			Recovery = move.Recovery,
+			Damage = move.Hit.Damage,
+			Stun = move.Hit.Stun or 0,
+		}
 	end
 	return string
 end

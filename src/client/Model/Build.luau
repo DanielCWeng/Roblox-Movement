@@ -89,13 +89,19 @@ end
 
 --[[
 	Collects parts around a point into one model. Its PrimaryPart "Root" is a small invisible block at that point, so the
-	model can be placed with PivotTo and welded by its root.
+	model can be placed with PivotTo. The root is anchored: a loose one would fall a little further between any two frames.
+	Whoever hangs it on a body uses Build.attach.
 ]]
 function Build.model(name: string, parts: { BasePart }): Model
 	local model = Instance.new("Model")
 	model.Name = name
-	local root =
-		Build.part("Block", Vector3.one * 0.1, CFrame.identity, Color3.new(), { Name = "Root", Transparency = 1 })
+	local root = Build.part(
+		"Block",
+		Vector3.one * 0.1,
+		CFrame.identity,
+		Color3.new(),
+		{ Name = "Root", Transparency = 1, Anchored = true }
+	)
 	root.Parent = model
 	model.PrimaryPart = root
 	for _, part in parts do
@@ -111,6 +117,7 @@ function Build.attach(model: Model, limb: BasePart, at: CFrame)
 	model:PivotTo(limb.CFrame * at)
 	model.Parent = limb.Parent
 	Build.weld(limb, root)
+	root.Anchored = false
 end
 
 function Build.rgb(color: { number }): Color3

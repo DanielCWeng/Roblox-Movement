@@ -177,7 +177,7 @@ return {
 				Seconds = 0.8,
 				From = { Pos = { 17, 6, -30 }, Look = { 3, 8, -5 }, Fov = 62 },
 				To = { Pos = { 16, 6, -29 }, Look = { 3, 8, -5 }, Fov = 60 },
-				Stand = { { At = { 15.5, 0, -12 }, Yaw = 90 } },
+				Stand = { { At = { 15.5, 0, -12 }, Yaw = 90 }, { At = { 0, 0, -5 }, Yaw = 150 } },
 				Ease = "Out",
 				Out = "Cut",
 			},

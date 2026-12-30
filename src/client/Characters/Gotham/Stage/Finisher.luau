@@ -91,9 +91,11 @@ end
 
 local function theRook(stage: Stage)
 	stage:Pose(1, "Winces")
+	stage:Pose(2, "LookUp", { From = 0.6 })
 	stage:Sound("SceneHouse", HIT_AT)
 	local spot = stage.Origin * CFrame.new(SPOT)
 	local rook = house(stage)
+	stage.Maid:Add(Fx.square(spot * CFrame.new(0, 0.1, 0), HOUSE * 0.56, HIT_AT, INK, { Hold = 0.05 }))
 	stage.Memory.House = rook
 	stage.SceneMaid:Add(rook)
 	-- The floor jumps in a ring, square by square.
@@ -122,6 +124,7 @@ local function theRook(stage: Stage)
 		rook:PivotTo(spot * CFrame.new(0, 60 * (1 - u ^ 1.6), 0) * CFrame.Angles(0, 0.4, 0))
 		if u >= 1 and not hit then
 			hit = true
+			stage:Place(2, CFrame.new(0, -60, 0)) -- the rook stands there now
 			impact(spot)
 		end
 		for _, tile in tiles do

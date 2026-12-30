@@ -15,6 +15,7 @@ Trace.__index = Trace
 
 local JUMP_STUDS = 1.2 -- further than this in one frame, beyond what the speed explains, is a correction
 local STEP_SECONDS = 1 / 60
+local HEALTH = { HP = true, Health = true } -- the fighter's own attributes, before v3 and since
 
 -- models: { name = server model }
 function Trace.start(stage: any, models: { [string]: any }): any
@@ -60,17 +61,14 @@ function Trace:step(machine: any)
 			local dt = math.max(t - last.movedAt, STEP_SECONDS)
 			local explained = math.max(velocity.Magnitude, last.speed) * dt
 			if moved > explained + JUMP_STUDS then
-				table.insert(
-					self.events,
-					{
-						t = t,
-						view = machine.name,
-						who = name,
-						kind = "jump",
-						text = string.format("put %.2f studs away at once (its speed explains %.2f)", moved, explained),
-						size = moved - explained,
-					}
-				)
+				table.insert(self.events, {
+					t = t,
+					view = machine.name,
+					who = name,
+					kind = "jump",
+					text = string.format("put %.2f studs away at once (its speed explains %.2f)", moved, explained),
+					size = moved - explained,
+				})
 			end
 			if state ~= last.state then
 				table.insert(
@@ -82,17 +80,14 @@ function Trace:step(machine: any)
 				for attribute, value in copy[ATTRIBUTES] do
 					local before = last.attributes[attribute]
 					if before ~= value and type(value) ~= "number" then
-						table.insert(
-							self.events,
-							{
-								t = t,
-								view = "server",
-								who = name,
-								kind = "attribute",
-								text = `{attribute}: {before} -> {value}`,
-							}
-						)
-					elseif attribute == "HP" and before ~= value then
+						table.insert(self.events, {
+							t = t,
+							view = "server",
+							who = name,
+							kind = "attribute",
+							text = `{attribute}: {before} -> {value}`,
+						})
+					elseif HEALTH[attribute] and before ~= value then
 						table.insert(
 							self.events,
 							{ t = t, view = "server", who = name, kind = "damage", text = `HP {before} -> {value}` }

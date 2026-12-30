@@ -777,11 +777,6 @@ function World:spawnCharacter(player: any)
 		child:Clone().Parent = character
 	end
 	character:PivotTo(spawnPoint(server, table.find(self.clients, client) :: number))
-	for _, part in character[CHILDREN] do
-		if Instances.isA(part, "BasePart") then
-			part[DATA].owner = player
-		end
-	end
 	humanoid.Died:Connect(function()
 		server.scheduler:delay(server:service("Players").RespawnTime, function()
 			if player.Parent and player.Character == character and server:service("Players").CharacterAutoLoads then

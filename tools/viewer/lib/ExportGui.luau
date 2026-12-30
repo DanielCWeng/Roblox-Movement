@@ -170,28 +170,20 @@ local function drawText(context: Context, state: State, self: any, node: any)
 		return
 	end
 	if self.TextStrokeTransparency < 1 then
-		emit(
-			context,
-			state,
-			{
-				k = "text",
-				runs = runs,
-				st = { w = 1, c = ink(self.TextStrokeColor3, (1 - self.TextStrokeTransparency) * alpha) },
-			}
-		)
+		emit(context, state, {
+			k = "text",
+			runs = runs,
+			st = { w = 1, c = ink(self.TextStrokeColor3, (1 - self.TextStrokeTransparency) * alpha) },
+		})
 		context.ops[#context.ops].only = true
 	end
 	for _, s in inlineStrokes do
-		emit(
-			context,
-			state,
-			{
-				k = "text",
-				runs = s.runs,
-				st = { w = s.stroke.width, c = ink(s.stroke.color or color, s.stroke.alpha * alpha) },
-				only = true,
-			}
-		)
+		emit(context, state, {
+			k = "text",
+			runs = s.runs,
+			st = { w = s.stroke.width, c = ink(s.stroke.color or color, s.stroke.alpha * alpha) },
+			only = true,
+		})
 	end
 	for _, stroke in self[CHILDREN] do
 		if
@@ -231,20 +223,16 @@ local function drawOne(context: Context, state: State, self: any, node: any)
 	local solid = 1 - self.BackgroundTransparency
 	if solid > 0 and class.name ~= "CanvasGroup" then
 		if self.BorderSizePixel > 0 and not r then
-			emit(
-				context,
-				state,
-				{
-					k = "stroke",
-					x = x0,
-					y = y0,
-					w = w,
-					h = h,
-					thick = self.BorderSizePixel,
-					join = "Miter",
-					c = ink(self.BorderColor3, solid),
-				}
-			)
+			emit(context, state, {
+				k = "stroke",
+				x = x0,
+				y = y0,
+				w = w,
+				h = h,
+				thick = self.BorderSizePixel,
+				join = "Miter",
+				c = ink(self.BorderColor3, solid),
+			})
 		end
 		emit(
 			context,
@@ -288,20 +276,16 @@ local function drawOne(context: Context, state: State, self: any, node: any)
 	elseif class.name == "ViewportFrame" then
 		local index = context.viewport(self, math.max(1, math.round(w)), math.max(1, math.round(h)))
 		if index then
-			emit(
-				context,
-				state,
-				{
-					k = "view",
-					x = x0,
-					y = y0,
-					w = w,
-					h = h,
-					r = r,
-					frame = index,
-					c = ink(self.ImageColor3, 1 - self.ImageTransparency),
-				}
-			)
+			emit(context, state, {
+				k = "view",
+				x = x0,
+				y = y0,
+				w = w,
+				h = h,
+				r = r,
+				frame = index,
+				c = ink(self.ImageColor3, 1 - self.ImageTransparency),
+			})
 		end
 	end
 	for _, stroke in self[CHILDREN] do
@@ -358,36 +342,28 @@ local function drawScrollBars(context: Context, state: State, self: any, node: a
 	if canvas.needsY then
 		local size = math.max(bar * 2, node.h * node.h / canvas.h)
 		local at = math.clamp(self.CanvasPosition.Y / math.max(1, canvas.h - node.h), 0, 1)
-		emit(
-			context,
-			state,
-			{
-				k = "rect",
-				x = node.x + node.w - bar,
-				y = node.y + (node.h - size) * at,
-				w = bar,
-				h = size,
-				r = round2,
-				c = c,
-			}
-		)
+		emit(context, state, {
+			k = "rect",
+			x = node.x + node.w - bar,
+			y = node.y + (node.h - size) * at,
+			w = bar,
+			h = size,
+			r = round2,
+			c = c,
+		})
 	end
 	if canvas.needsX then
 		local size = math.max(bar * 2, node.w * node.w / canvas.w)
 		local at = math.clamp(self.CanvasPosition.X / math.max(1, canvas.w - node.w), 0, 1)
-		emit(
-			context,
-			state,
-			{
-				k = "rect",
-				x = node.x + (node.w - size) * at,
-				y = node.y + node.h - bar,
-				w = size,
-				h = bar,
-				r = round2,
-				c = c,
-			}
-		)
+		emit(context, state, {
+			k = "rect",
+			x = node.x + (node.w - size) * at,
+			y = node.y + node.h - bar,
+			w = size,
+			h = bar,
+			r = round2,
+			c = c,
+		})
 	end
 end
 

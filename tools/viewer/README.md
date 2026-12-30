@@ -21,6 +21,7 @@ you make**: the commands only fail when a script fails, never because something 
 | `map` | The arena from named cameras | `viewer map spawn above` |
 | `screen` | The whole screen on a device | `viewer screen --device phone --core` |
 | `fight` | Two clients fighting over a network, with a trace | `viewer fight trade --ping 120` |
+| `scene` | Every shot of a cutscene, first, middle and last picture | `viewer scene Gotham.Finisher` |
 | `run` | Your own scene script | `viewer run my_scene.luau` |
 | `smoke` | Players mashing every key; lists every script error | `viewer smoke --seconds 60` |
 | `list` | Every name the other commands accept | `viewer list` |
@@ -62,6 +63,13 @@ viewer move "0 One, 0.5 Q+D" --distance 12                any keys
 viewer move Block --hitboxes                              with the game's own hitbox display
 ```
 
+In a game with several characters (v3) say who does it to whom; the opponent is built through `Fighters.spawn`:
+
+```
+viewer move "0 One" --character Witty --against Magnus --distance 10
+viewer move "0 G" --character Hikaru --meter            with a full Eval bar
+```
+
 Views: `player` (what they see, HUD included), `side`, `front`, `close`, `top` and others in `viewer list`.
 `--target none`, `--distance 8`, `--ping 120`, `--device phone`, `--lock` (shift lock), `--core` (Roblox's own
 buttons).
@@ -100,9 +108,23 @@ viewer fight trade --ping 80
 viewer fight --a "0 W:0.5, 0.6 M1:1" --b "0.4 F:0.8" --distance 12 --pingA 40 --pingB 200 --jitter 20
 ```
 
-Writes `fight-….png` (what each player saw at the same moments), `-chart.png` (positions, speeds, states),
+`--characterA Gotham --characterB Hikaru` choose who they are. Writes `fight-….png` (what each player saw at the same moments), `-chart.png` (positions, speeds, states),
 `-trace.csv` (every frame) and `-summary.txt` (hits, dashes, corrections, how far screens disagree). The same command
 always gives the same fight.
+
+### scene
+
+```
+viewer scene Gotham.Domain                                 three pictures of every shot, as the caster sees it
+viewer scene Gotham.Domain --as Victim --victims 5         through a victim's eyes, with four more beside them
+viewer scene Witty.Finisher --shots "The seat" --frames 16 one shot, closely
+viewer scene Shared.ClashOpen --short --quick
+```
+
+For the cutscenes of v3. Names of shots and their lengths come from `client/Characters/<Id>/Scenes`. The scene is
+started the way the game does it (`Domains.open`, `Awakenings.press` or `Scenes.play`). If the server doesn't start it,
+or with `--short` or `--direct`, the player gets only the message on the `Scene` channel: then the pictures are right
+but nobody is moved to their marks. `--against Magnus` chooses the victims, `--device phone` the screen.
 
 ### run
 

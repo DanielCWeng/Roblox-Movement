@@ -80,15 +80,12 @@ ClassDb.methods("RunService", {
 			error("BindToRenderStep can only be called from a LocalScript", 2)
 		end
 		machine.renderOrder += 1
-		table.insert(
-			machine.renderSteps,
-			{
-				name = name,
-				priority = if type(priority) == "number" then priority else priority.Value,
-				order = machine.renderOrder,
-				fn = fn,
-			}
-		)
+		table.insert(machine.renderSteps, {
+			name = name,
+			priority = if type(priority) == "number" then priority else priority.Value,
+			order = machine.renderOrder,
+			fn = fn,
+		})
 		table.sort(machine.renderSteps, function(a, b)
 			if a.priority ~= b.priority then
 				return a.priority < b.priority
@@ -283,6 +280,14 @@ ClassDb.onChange("Player", "Character", function(self, character, old)
 	end
 	if character then
 		local machine = self[MACHINE]
+		if machine.kind == "server" then
+			-- Whoever a character belongs to simulates it.
+			for _, part in character:GetDescendants() do
+				if Instances.isA(part, "BasePart") then
+					part[DATA].owner = self
+				end
+			end
+		end
 		Instances.fire(self, "CharacterAdded", character)
 		machine.scheduler:defer(function()
 			Instances.fire(self, "CharacterAppearanceLoaded", character)
@@ -957,18 +962,15 @@ local function stopSound(self: any)
 		Instances.fire(self, "Stopped", self.SoundId)
 	end
 end
-ClassDb.methods(
-	"Sound",
-	{
-		Play = playSound,
-		play = playSound,
-		Stop = stopSound,
-		stop = stopSound,
-		Pause = stopSound,
-		pause = stopSound,
-		Resume = playSound,
-	}
-)
+ClassDb.methods("Sound", {
+	Play = playSound,
+	play = playSound,
+	Stop = stopSound,
+	stop = stopSound,
+	Pause = stopSound,
+	pause = stopSound,
+	Resume = playSound,
+})
 for _, name in { "Playing", "IsPlaying" } do
 	ClassDb.getter("Sound", name, function(self)
 		return self[DATA].playing

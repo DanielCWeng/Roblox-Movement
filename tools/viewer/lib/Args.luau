@@ -12,6 +12,9 @@ local SWITCHES = {
 	still = true,
 	lock = true,
 	quick = true,
+	short = true,
+	direct = true,
+	meter = true,
 }
 
 function Args.parse(list: { string }): any

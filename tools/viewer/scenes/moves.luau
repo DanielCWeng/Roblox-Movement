@@ -7,6 +7,7 @@
 	length    seconds to show, frames = how many pictures
 	studio    true when the set-up needs the game's developer tools
 	set       config values to change first (as --set)
+	character, against   who does it to whom (v3), meter = true for a full Eval bar
 ]]
 local QUIET = "0 M" -- closes the training menu that covers the left of the screen
 local STUDIO = "0 M, 0 P" -- and the developer overlay

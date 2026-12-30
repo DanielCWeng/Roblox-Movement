@@ -318,6 +318,27 @@ T.describe("network", function()
 	end)
 end)
 
+T.describe("a character the game builds itself", function()
+	T.it("belongs to its player once it is set as Player.Character", function()
+		local world = empty()
+		world.server:service("Players").CharacterAutoLoads = false
+		world:start()
+		local client = world:join({ name = "Alice" })
+		world:advance(0.5)
+		T.eq(client.player.Character, nil)
+		local description = world.server.Instance.new("HumanoidDescription")
+		local players = world.server:service("Players")
+		local model = players:CreateHumanoidModelFromDescription(description, Enum.HumanoidRigType.R15)
+		model.HumanoidRootPart.CFrame = CFrame.new(0, 3, 0)
+		client.serverPlayer.Character = model
+		model.Parent = world.server:service("Workspace")
+		world:advance(0.5)
+		client:input("W", true)
+		world:advance(1)
+		T.truthy(model.HumanoidRootPart.Position.Magnitude > 8, "it walked, and the server saw it")
+	end)
+end)
+
 T.describe("interface layout", function()
 	local world, clients = joined(nil, { "Reader" })
 	local new = clients[1].Instance.new

@@ -157,15 +157,11 @@ return function(args: any)
 		table.insert(cells, { frame = frame, label = v.label })
 	end
 	local path = args:text("out", `out/model-{name}.png`)
-	stage:sheet(
-		path,
-		cells,
-		{
-			columns = args:number("columns", 3),
-			cellWidth = side,
-			title = string.format("%s   %.1f x %.1f x %.1f studs", name, size.X, size.Y, size.Z),
-		}
-	)
+	stage:sheet(path, cells, {
+		columns = args:number("columns", 3),
+		cellWidth = side,
+		title = string.format("%s   %.1f x %.1f x %.1f studs", name, size.X, size.Y, size.Z),
+	})
 	stage:draw()
 	stage:report()
 end

@@ -119,7 +119,14 @@ function Stage.new(options: { [string]: any }?): any
 	local unused = tune(world, o.set or {})
 	world:start()
 	local self = setmetatable(
-		{ world = world, server = world.server, players = {}, renderer = Renderer.new(), assets = o.assets, tracks = {} },
+		{
+			world = world,
+			server = world.server,
+			players = {},
+			renderer = Renderer.new(),
+			assets = o.assets,
+			tracks = {},
+		},
 		Stage
 	)
 	for _, settings in o.players or { "Alice" } do
@@ -201,6 +208,19 @@ function Stage:module(where: any, name: string): any
 		end
 	end
 	return nil
+end
+
+-- Names of everything directly inside a place on the server, such as "ReplicatedStorage.Shared.Characters".
+function Stage:children(path: string): { string }
+	local node = self.server.game
+	for piece in string.gmatch(path, "[^%.]+") do
+		node = node and node:FindFirstChild(piece)
+	end
+	local names = {}
+	for _, child in if node then node:GetChildren() else {} do
+		table.insert(names, child.Name)
+	end
+	return names
 end
 
 -- Moves something the server controls, such as a dummy.

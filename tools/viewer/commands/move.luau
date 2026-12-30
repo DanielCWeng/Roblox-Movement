@@ -1,14 +1,18 @@
 --[[
 	viewer move <name>          a move or cutscene from scenes/moves.luau, as frame strips from one or more cameras
 	viewer move "0 One, 0.5 Q+D"   or any timed key presses
+	--character Witty --against Magnus   who does it to whom, in a game with several characters;  --meter   Eval bar full
 ]]
 local roblox = require("@lune/roblox")
 
 local MOVES = require("../scenes/moves")
+local Cast = require("../lib/Cast")
 local DEVICES = require("../scenes/devices")
 local Stage = require("../lib/Stage")
 
 local Vector3 = roblox.Vector3
+
+local SETTLE_SECONDS = 0.3 -- for a new body to reach every screen and be dressed
 
 return function(args: any)
 	local name = args.words[1] or error("which move? e.g. viewer move Rook", 0)
@@ -26,13 +30,26 @@ return function(args: any)
 		set = args:list("set", recipe.set),
 	}))
 	local player = stage:player()
+	local distance = args:number("distance", recipe.distance or 8)
 	local targetName = args:text("target", recipe.target or "TrainingDummy")
 	local target = if targetName ~= "none" then stage:model(targetName) else nil
-	local distance = args:number("distance", recipe.distance or 8)
+	local cast = Cast.find(stage)
+	if cast then
+		local fighter = cast:become(player, args:text("character", recipe.character))
+		if not target and targetName ~= "none" then
+			local who = args:text("against", recipe.against or fighter.Character.Id)
+			target = cast:opponent(cast:feet(fighter), distance, who).Model
+		end
+		if args.options.meter or recipe.meter then
+			cast:fillMeter(fighter)
+		end
+		stage:advance(SETTLE_SECONDS)
+	end
 	local function place()
 		if target then
-			local at = target.HumanoidRootPart.Position
-			player:stand(at + Vector3.new(0, 0, distance), target)
+			local root = target.HumanoidRootPart
+			local side = if cast then root.CFrame.LookVector else Vector3.zAxis
+			player:stand(root.Position + side * distance, target)
 		end
 	end
 	place()
@@ -60,19 +77,16 @@ return function(args: any)
 	local strips = {}
 	local views = args:list("views", { "player", "side" })
 	for _, v in views do
-		table.insert(
-			strips,
-			{
+		table.insert(strips, {
+			view = v,
+			cells = player:strip(times, {
 				view = v,
-				cells = player:strip(times, {
-					view = v,
-					target = target,
-					core = args.options.core,
-					quick = args.options.quick,
-					samples = args:number("samples", if args.options.still then 2 else 1),
-				}),
-			}
-		)
+				target = target,
+				core = args.options.core,
+				quick = args.options.quick,
+				samples = args:number("samples", if args.options.still then 2 else 1),
+			}),
+		})
 	end
 	stage:advance(times[#times] + 0.05)
 	for _, s in strips do
@@ -83,15 +97,11 @@ return function(args: any)
 		if args.options.still or #times == 1 then
 			stage:still(path, s.cells[1])
 		else
-			stage:sheet(
-				path,
-				s.cells,
-				{
-					columns = args:number("columns", 4),
-					cellWidth = args:number("width", 480),
-					title = `{name}   ({s.view} view)`,
-				}
-			)
+			stage:sheet(path, s.cells, {
+				columns = args:number("columns", 4),
+				cellWidth = args:number("width", 480),
+				title = `{name}   ({s.view} view)`,
+			})
 		end
 	end
 	stage:draw()

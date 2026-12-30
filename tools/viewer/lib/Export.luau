@@ -371,15 +371,12 @@ local function beam(state: any, item: any)
 			local up = f0.UpVector:Lerp(f1.UpVector, t)
 			side = if up.Magnitude > 1e-4 then up.Unit else f0.UpVector
 		end
-		table.insert(
-			points,
-			{
-				position = position,
-				side = side * ((item.Width0 + (item.Width1 - item.Width0) * t) / 2),
-				t = t,
-				length = length,
-			}
-		)
+		table.insert(points, {
+			position = position,
+			side = side * ((item.Width0 + (item.Width1 - item.Width0) * t) / 2),
+			t = t,
+			length = length,
+		})
 	end
 	ribbon(state, points, item, -(state.time * item.TextureSpeed) % 1)
 end
@@ -441,17 +438,14 @@ local function overlay(
 	onTop: boolean
 )
 	if #parts > 0 and (fillAlpha > 0 or outlineAlpha > 0) then
-		table.insert(
-			state.out.overlays,
-			{
-				parts = parts,
-				fill = color(fill),
-				fa = round(fillAlpha),
-				outline = color(outline),
-				oa = round(outlineAlpha),
-				top = onTop,
-			}
-		)
+		table.insert(state.out.overlays, {
+			parts = parts,
+			fill = color(fill),
+			fa = round(fillAlpha),
+			outline = color(outline),
+			oa = round(outlineAlpha),
+			top = onTop,
+		})
 	end
 end
 
@@ -503,17 +497,14 @@ function Export.wireBox(frame: any, cf: any, size: any, tint: any, options: any?
 	end
 	local top = o.onTop ~= false
 	if (o.fill or 0.16) > 0 then
-		table.insert(
-			frame.overlays,
-			{
-				parts = { { s = "Box", z = vector(size), f = frameOf(cf) } },
-				fill = color(tint),
-				fa = o.fill or 0.16,
-				outline = { 1, 1, 1 },
-				oa = 0,
-				top = top,
-			}
-		)
+		table.insert(frame.overlays, {
+			parts = { { s = "Box", z = vector(size), f = frameOf(cf) } },
+			fill = color(tint),
+			fa = o.fill or 0.16,
+			outline = { 1, 1, 1 },
+			oa = 0,
+			top = top,
+		})
 	end
 	table.insert(
 		frame.overlays,
@@ -541,18 +532,12 @@ local function adornment(state: any, item: any)
 	end
 	local class = item[INFO].name
 	if class == "SelectionBox" then
-		Export.wireBox(
-			state.out,
-			base,
-			extent,
-			item.Color3,
-			{
-				thickness = item.LineThickness,
-				fill = 1 - item.SurfaceTransparency,
-				edge = 1 - item.Transparency,
-				onTop = false,
-			}
-		)
+		Export.wireBox(state.out, base, extent, item.Color3, {
+			thickness = item.LineThickness,
+			fill = 1 - item.SurfaceTransparency,
+			edge = 1 - item.Transparency,
+			onTop = false,
+		})
 		return
 	elseif class == "SelectionSphere" then
 		overlay(
@@ -639,17 +624,14 @@ local function postEffects(world: any, lighting: any, camera: any): any
 			if e[INFO].isA.PostEffect and e.Enabled then
 				if class == "ColorCorrectionEffect" then
 					local t = e.TintColor
-					table.insert(
-						post.grades,
-						{
-							round(e.Brightness),
-							round(e.Contrast),
-							round(e.Saturation),
-							round(t.R),
-							round(t.G),
-							round(t.B),
-						}
-					)
+					table.insert(post.grades, {
+						round(e.Brightness),
+						round(e.Contrast),
+						round(e.Saturation),
+						round(t.R),
+						round(t.G),
+						round(t.B),
+					})
 				elseif class == "BloomEffect" then
 					post.bloom = { e.Intensity, e.Size, e.Threshold }
 				elseif class == "BlurEffect" then
@@ -732,18 +714,15 @@ local function nameTag(state: any, humanoid: any, list: { any })
 		and (health == "AlwaysOn" or humanoid.Health < humanoid.MaxHealth)
 	local named = distance < humanoid.NameDisplayDistance and name ~= ""
 	if bar or named then
-		table.insert(
-			list,
-			{
-				depth = distance,
-				x = x,
-				y = y,
-				w = 1,
-				h = 1,
-				name = if named then name else nil,
-				health = if bar then humanoid.Health / math.max(1, humanoid.MaxHealth) else nil,
-			}
-		)
+		table.insert(list, {
+			depth = distance,
+			x = x,
+			y = y,
+			w = 1,
+			h = 1,
+			name = if named then name else nil,
+			health = if bar then humanoid.Health / math.max(1, humanoid.MaxHealth) else nil,
+		})
 	end
 end
 

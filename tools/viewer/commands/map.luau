@@ -22,15 +22,12 @@ return function(args: any)
 	end
 	local wanted = {}
 	if args.options.from then
-		table.insert(
-			wanted,
-			{
-				name = "custom",
-				from = args:list("from"),
-				to = args:list("to", { "0", "0", "0" }),
-				fov = args:number("fov", 70),
-			}
-		)
+		table.insert(wanted, {
+			name = "custom",
+			from = args:list("from"),
+			to = args:list("to", { "0", "0", "0" }),
+			fov = args:number("fov", 70),
+		})
 	end
 	local all = #args.words == 0 and #wanted == 0
 	for _, c in CAMERAS do
@@ -45,16 +42,12 @@ return function(args: any)
 	local cells = {}
 	for _, c in wanted do
 		local cf = CFrame.lookAt(point(c.from), point(c.to))
-		local frame = Export.frame(
-			stage.renderer,
-			client,
-			{
-				camera = { cf = cf, fov = c.fov or 70 },
-				gui = if args.options.gui then "world" else false,
-				width = width,
-				height = math.round(width * 9 / 16),
-			}
-		)
+		local frame = Export.frame(stage.renderer, client, {
+			camera = { cf = cf, fov = c.fov or 70 },
+			gui = if args.options.gui then "world" else false,
+			width = width,
+			height = math.round(width * 9 / 16),
+		})
 		table.insert(cells, { frame = frame, label = c.name })
 		if #wanted <= 3 then
 			stage:still(args:text("out", `out/map-{c.name}.png`), cells[#cells])

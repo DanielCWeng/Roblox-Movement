@@ -22,4 +22,18 @@ return function(args: any)
 	local posing = Posing.find(stage, stage:player())
 	print("poses:      " .. table.concat(posing.names, ", "))
 	print("animations: " .. names(posing.clips))
+	local scenes = {}
+	local shared = stage:module(stage:player(), "SharedScenes")
+	for name in shared or {} do
+		table.insert(scenes, `Shared.{name}`)
+	end
+	for _, character in stage:children("ReplicatedStorage.Shared.Characters") do
+		for name in stage:module(stage:player(), `{character}.Scenes`) or {} do
+			table.insert(scenes, `{character}.{name}`)
+		end
+	end
+	if #scenes > 0 then
+		table.sort(scenes)
+		print("scenes:     " .. table.concat(scenes, ", "))
+	end
 end

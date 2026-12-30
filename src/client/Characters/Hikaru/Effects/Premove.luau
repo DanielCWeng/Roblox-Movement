@@ -8,6 +8,7 @@ local Hands = require("../../../Moves/Hands")
 local Ink = require("../../../Fx/Ink")
 local Look = require("../Look")
 local Movement = require("../../../Control/Movement")
+local Overlay = require("../../../Control/Overlay")
 local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
 local PremoveSide = require("@game/ReplicatedStorage/Shared/Core/PremoveSide")
@@ -38,13 +39,14 @@ local function drop(body: Body)
 end
 
 local function isFlying(victim: Body): boolean
-	local floor = Paper.floor(victim.Root.Position, 40)
-	return floor == nil or victim.Root.Position.Y - floor > AIRBORNE
+	local at = Overlay.position(victim)
+	local floor = Paper.floor(at, 40)
+	return floor == nil or at.Y - floor > AIRBORNE
 end
 
 -- Beside them, or above them with the heel up if they fly.
 local function place(ghost: Ghost, body: Body, victim: Body)
-	local at = victim.Root.Position
+	local at = Overlay.position(victim) -- where they are on this screen: somebody who flies is drawn ahead of the server's word
 	if isFlying(victim) then
 		local over = at + Vector3.new(0, PARAMS.KickHeight, 0)
 		ghost.Shade.Show(CFrame.lookAlong(over, ghost.Ahead), "PremoveKick", 0.05)

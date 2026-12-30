@@ -9,6 +9,7 @@ local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Ink = require("../../../Fx/Ink")
 local Look = require("../Look")
+local Overlay = require("../../../Control/Overlay")
 local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
 local Poses = require("../Poses")
@@ -28,6 +29,7 @@ local random = Random.new()
 ------------------------------------------------------------------------------------------------
 
 local SQUARE = 5 -- studs: as wide as one of the board
+local WAKE, WAKE_STUDS = { 1.3, 0, -1.6 }, 2 -- heights over the middle of the body; how long a piece of line is
 local CLICKS = { 1, 7, 13 } -- frames: with each of them another ring of the square lights up
 
 -- The square under them closes in, and a line runs from his fingers to it, like a mouse that picks up a piece.
@@ -74,6 +76,23 @@ local function takes(cue: Cue)
 	Look.ribbon(cue, { "RightFoot" }, 1.3, MINT)
 end
 
+-- What somebody leaves behind who is pulled or thrown: thin lines at the height of the shoulders, the hips and the knees.
+local function wake(victim: Body, seconds: number, weight: number)
+	local was = Overlay.position(victim)
+	Timeline.add(seconds, function()
+		local now = Overlay.position(victim)
+		if (now - was).Magnitude < WAKE_STUDS then
+			return
+		end
+		for i, up in WAKE do
+			local lift = Vector3.new(0, up, 0)
+			local width = weight * (if i == 2 then 0.18 else 0.09)
+			Look.line(was + lift, now + lift, width, 0.3, if i == 2 then PAPER else MINT)
+		end
+		was = now
+	end)
+end
+
 -- Dragged over the floor. The way they came stays as an arrow, the square they were on goes dark.
 local function takesPull(cue: Cue)
 	local victim, from: Vector3 = cue.Victim, cue.Data.From
@@ -87,9 +106,9 @@ local function takesPull(cue: Cue)
 	Fx.square(CFrame.lookAlong(feet + way * 5, way), SQUARE, 0.2, MINT, { Hold = 0.25 })
 	Fx.arrow(from + lift, feet + way * 4 + lift, 0.9, 0.85, MINT)
 	Look.sound("TakesPull", from)
+	Fx.afterimage(victim, MINT, 0.14) -- one, where they were: several in a row would be a cloud
+	wake(victim, 0.25, 1)
 	for _ = 1, 4 do
-		Fx.afterimage(victim, MINT, 0.2)
-		Fx.streaks(CFrame.lookAlong(victim.Root.Position, way), 3, 7, MINT)
 		Fx.dust(Hands.feet(victim), 2)
 		cue:Wait(3)
 	end
@@ -160,12 +179,8 @@ local function kingTossThrow(cue: Cue)
 	if cue.Mine then
 		Fx.speedLines(0.5, 0.2)
 	end
-	if not victim then
-		return
-	end
-	for _ = 1, 8 do
-		cue:Wait(3)
-		Fx.afterimage(victim, MINT, 0.22)
+	if victim then
+		wake(victim, 0.6, 2.4)
 	end
 end
 

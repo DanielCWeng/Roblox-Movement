@@ -1,0 +1,119 @@
+--!strict
+--[[
+	FarDetailSystem: what is too small to be missed from here isn't drawn. Owner: MAP. From a corner of the table one looks
+	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Parts are switched in groups: those of
+	one cube of the room that are about as large.
+]]
+
+local CollectionService = game:GetService("CollectionService")
+
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Hidden = require("./Hidden")
+local Quality = require("../Fx/Quality")
+
+type Group = { Middle: Vector3, Reach: number, Away: boolean, Parts: { [BasePart]: true } }
+
+local RULE = Config.Place.FarDetail
+local WHY = "Far"
+
+local groups: { [string]: Group } = {}
+local groupOf: { [BasePart]: Group } = {}
+
+-- How far away a part of this size is drawn, in steps, so that groups stay few. nil: always.
+local function reachOf(part: BasePart, detail: number): number?
+	-- By its largest face: a rail 30 long and 0.2 thick is as easily missed as a cube of 2.4.
+	local x, y, z = part.Size.X, part.Size.Y, part.Size.Z
+	local side = math.sqrt(x * y * z / math.min(x, y, z))
+	local wanted = side * RULE.StudsPerSide * detail
+	if wanted > RULE.Always then
+		return nil
+	end
+	local reach = RULE.Steps[1]
+	for _, step in RULE.Steps do
+		if step <= wanted then
+			reach = step
+		end
+	end
+	return reach
+end
+
+local function add(item: Instance, detail: number)
+	if not item:IsA("BasePart") or groupOf[item] or item.Transparency >= 1 then
+		return
+	end
+	local reach = reachOf(item, detail)
+	local model = item:FindFirstAncestorWhichIsA("Model")
+	if not reach or (model and CollectionService:HasTag(model, "Throwable")) then
+		return
+	end
+	local cell = RULE.Cell
+	local at = item.Position / cell
+	local x, y, z = math.round(at.X), math.round(at.Y), math.round(at.Z)
+	local key = `{x} {y} {z} {reach}`
+	local group = groups[key]
+	if not group then
+		group = { Middle = Vector3.new(x, y, z) * cell, Reach = reach, Away = false, Parts = {} }
+		groups[key] = group
+	end
+	group.Parts[item], groupOf[item] = true, group
+	Hidden.set(item, WHY, group.Away)
+end
+
+local function remove(item: Instance)
+	local group = groupOf[item :: BasePart]
+	if group then
+		groupOf[item :: BasePart] = nil
+		group.Parts[item :: BasePart] = nil
+	end
+end
+
+local function sortAll(place: Instance, detail: number)
+	for part in groupOf do
+		Hidden.set(part, WHY, false)
+	end
+	table.clear(groups)
+	table.clear(groupOf)
+	for _, item in place:GetDescendants() do
+		add(item, detail)
+	end
+end
+
+-- Switches what has come near or gone far, but only so much in one frame.
+local function look(eye: Vector3)
+	local switched = 0
+	for _, group in groups do
+		local far = (eye - group.Middle).Magnitude - RULE.Cell * 0.75
+		local away = far > group.Reach + (if group.Away then 0 else RULE.Slack)
+		if away ~= group.Away then
+			group.Away = away
+			for part in group.Parts do
+				Hidden.set(part, WHY, away)
+				switched += 1
+			end
+			if switched > RULE.PerFrame then
+				return
+			end
+		end
+	end
+end
+
+return {
+	start = function()
+		local place = workspace:WaitForChild("Place")
+		local detail = Quality.limits().Detail
+		sortAll(place, detail)
+		place.DescendantAdded:Connect(function(item)
+			add(item, detail)
+		end)
+		place.DescendantRemoving:Connect(remove)
+		while true do
+			task.wait(RULE.EverySeconds)
+			local now = Quality.limits().Detail
+			if now ~= detail then
+				detail = now
+				sortAll(place, detail)
+			end
+			look(workspace.CurrentCamera.CFrame.Position)
+		end
+	end,
+}

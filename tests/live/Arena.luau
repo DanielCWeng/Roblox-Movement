@@ -1,6 +1,6 @@
 --[[
 	A fight without players, for the live tests: the real server and one watching client, run by tools/viewer.
-	Fighters stand on the empty map; the test starts their moves itself.
+	Fighters stand on the empty map; the test starts their moves itself. map = true builds the whole town, which takes longer.
 ]]
 
 local roblox = require("@lune/roblox")
@@ -13,7 +13,9 @@ local Arena = {}
 Arena.__index = Arena
 
 function Arena.new(options: { [string]: any }?): any
-	local stage = Stage.new(options or { players = { "Watcher" }, ping = 0.05 })
+	local o = table.clone(options or { players = { "Watcher" }, ping = 0.05 })
+	o.set = o.set or if o.map then {} else { "Place.Empty=true" }
+	local stage = Stage.new(o)
 	local self = setmetatable({ stage = stage, server = stage.server }, Arena)
 	self.fighters = self:get("Fight.Fighters")
 	self.moves = self:get("Fight.Moves")
@@ -48,6 +50,9 @@ end
 function Arena:fighter(character: string, x: number, z: number, toward: any?): any
 	local at = Vector3.new(x, self.floor or 0, z)
 	local look = toward or at - Vector3.zAxis
+	if toward and Vector3.new(toward.X - x, 0, toward.Z - z).Magnitude < 1 then
+		look = Vector3.new(toward.X, at.Y, toward.Z) -- looking up at somebody this close means lying in the floor
+	end
 	return self:run(function()
 		return self.fighters.spawn({ Character = character, At = CFrame.lookAt(at, look), Name = "Test" })
 	end)

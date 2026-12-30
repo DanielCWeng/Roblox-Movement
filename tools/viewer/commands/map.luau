@@ -15,7 +15,11 @@ local function point(list: any): any
 end
 
 return function(args: any)
-	local stage = Stage.new(args:stage())
+	local options = args:stage()
+	options.set = options.set or {}
+	-- These cameras are nobody's eyes: what is small and far from the player is drawn all the same.
+	table.insert(options.set, "Place.FarDetail.StudsPerSide=100000")
+	local stage = Stage.new(options)
 	local client = stage:player().client
 	if args.options.clock then
 		client:service("Lighting").ClockTime = args:number("clock")

@@ -6,11 +6,34 @@
 
 local Place = {}
 
+Place.Empty = false -- for tests of the fight: true builds nothing but the table and the Board
+Place.Seed = 64 -- everything that looks thrown together is thrown the same way on every server
+
+-- Colours only the map has. The others are those of Config.Art; how they are shaded: shared/MapKit/Paint.
+Place.Paints = {
+	Plaster = { 226, 232, 236 }, -- the Cold Room
+	Lamp = { 255, 218, 158 }, -- warm light
+	ColdLamp = { 214, 234, 255 },
+	Vary = 0.08, -- how far neighbouring boards may differ, as a share towards Ivory or Ink
+}
+
+-- Where the dots of a domino are, from the middle of its half: -1 to 1.
+Place.Pips = {
+	[0] = {},
+	{ { 0, 0 } },
+	{ { -1, -1 }, { 1, 1 } },
+	{ { -1, -1 }, { 0, 0 }, { 1, 1 } },
+	{ { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } },
+	{ { -1, -1 }, { 1, -1 }, { 0, 0 }, { -1, 1 }, { 1, 1 } },
+	{ { -1, -1 }, { 1, -1 }, { -1, 0 }, { 1, 0 }, { -1, 1 }, { 1, 1 } },
+}
+
 Place.Table = {
 	HalfSize = 204, -- middle to the rim; the table is a square
 	RimHeight = 6,
 	RimWidth = 8,
 	WallHeight = 160, -- the invisible wall stands on the rim
+	Depth = 6, -- under all the thin squares and mats, so that nobody falls through a floor of half a stud
 	FallY = -40, -- below this you are put back on the table
 }
 
@@ -18,7 +41,7 @@ Place.Table = {
 export type District = { Name: string, At: { number }, Size: { number }, Top: number }
 Place.Districts = {
 	Board = { Name = "The Board", At = { 0, 0 }, Size = { 112, 112 }, Top = 0 },
-	ClockTower = { Name = "Flagfall Tower", At = { 0, -96 }, Size = { 26, 26 }, Top = 62 },
+	ClockTower = { Name = "Flagfall Tower", At = { 0, -96 }, Size = { 26, 26 }, Top = 56 },
 	TournamentHall = { Name = "The Playing Hall", At = { -118, -116 }, Size = { 80, 60 }, Top = 22 },
 	StudioRow = { Name = "Studio Row", At = { 142, -118 }, Size = { 104, 44 }, Top = 30 },
 	TrophyHall = { Name = "The Trophy Rotunda", At = { 146, -14 }, Size = { 56, 56 }, Top = 18 },
@@ -30,10 +53,20 @@ Place.Districts = {
 
 Place.Board = { Squares = 8, SquareSize = 12, FrameWidth = 8 }
 
+-- Flagfall Tower: a terrace around the clock, its roof, the dials. The pendulum hangs in the gate below.
+Place.Tower = { Terrace = 40, Roof = 56, DialWidth = 12.6 }
+Place.Ribbon = { Height = 26 } -- from the highest book towards the roof of the Playing Hall
+
+-- The secret room under the largest stone table: middle of its floor, inner size.
+Place.Drawer = { At = { -51, -18, 147 }, Size = { 22, 11, 16 } }
+
 -- The Rook Express: a tram shaped like a rook on a straight line along z. Its line is the one dangerous street.
 Place.Express = {
 	X = 74,
 	HalfWidth = 6,
+	Height = 14,
+	Length = 30,
+	Tunnel = 40, -- how far it goes on behind the rim
 	FromZ = -204,
 	ToZ = 204,
 	EverySeconds = 45,
@@ -41,7 +74,6 @@ Place.Express = {
 	Speed = 90,
 	Damage = 25,
 	Launch = { Distance = 40, Height = 14 },
-	CreditSeconds = 5, -- whoever hit you last this recently gets the K.O.
 	Stations = { { 62, 34 }, { 62, -52 } },
 }
 
@@ -78,18 +110,75 @@ Place.DuelBoards = { First = { 1500, 60, 0 }, Apart = 260, Size = 96, WallHeight
 Place.DomainSlots = { First = { -900, 1200, 0 }, Apart = 600, FloorRadius = 60, WallHeight = 80 }
 
 Place.Breakables = { ReturnSeconds = 25, DebrisSeconds = 4, MaxFlyingPieces = 40, WarnBeforeReturnSeconds = 1.5 }
-Place.Throwables =
-	{ Damage = 10, Speed = 85, Range = 70, Stun = 40, PickUpRange = 6, NoEnemyWithin = 5, CarrySpeed = 0.8, Count = 14 }
+-- Pawns that stand about to be thrown. Eight guard the streets to the Board.
+Place.Throwables = {
+	Damage = 10,
+	Speed = 85,
+	Range = 70,
+	Stun = 40,
+	PickUpRange = 6,
+	NoEnemyWithin = 5,
+	CarrySpeed = 0.5, -- of the usual: a slow walk, no sprint
+	Height = 4,
+	At = {
+		{ -14, -61 },
+		{ 14, -61 },
+		{ -14, 61 },
+		{ 14, 61 },
+		{ -61, -14 },
+		{ -61, 14 },
+		{ 61, -14 },
+		{ 61, 14 },
+		{ -80, -90 },
+		{ 86, -98 },
+		{ 113, 2 },
+		{ -106, 116 },
+		{ -60, 78 },
+		{ 84, 120 },
+	},
+}
 
 -- A launched fighter hits something: once per launch.
 Place.WallHit = { Damage = 3, ExtraDownFrames = 12, ThroughDamage = 4 }
+Place.PunchThrough = { Reach = 3, Radius = 2 } -- studs in front of the body where a fist breaks what is flimsy
+Place.DashThrough = { Speed = 45, Reach = 2.6 } -- studs per second from which flimsy things give way
 
--- In the arch under the Tower.
-Place.Pendulum = { EverySeconds = 4, Damage = 8, Push = 14 }
+-- In the arch under the Tower. Pivot and Length: studs above the street; Reach: of the bob, from its middle.
+Place.Pendulum = {
+	EverySeconds = 4,
+	Degrees = 8.6,
+	Pivot = 38,
+	Length = 33.4,
+	Reach = 3,
+	Damage = 8,
+	Push = { Distance = 14, Frames = 22 },
+	AgainSeconds = 1,
+}
+
+-- The weights of the clock. Every Express sets one going: whoever stands on it rides up into the tower.
+Place.TowerWeights =
+	{ Size = { 5.6, 1, 3.4 }, At = { 0, 5.6 }, Low = 0.5, High = 18.5, UpSeconds = 5, StaySeconds = 8, DownSeconds = 5 }
+
+Place.Rescue = { EverySeconds = 0.5, SearchStep = 6, SearchRings = 9 }
+
+Place.CrookedRook = { Hits = 4, StraightSeconds = 60 }
+Place.ColdLight = { ReadSeconds = 6 } -- how long one has to look at the writing: long enough to have come for it
 
 Place.Secrets = { "UnderTheTable", "TowerWeights", "WrongRook", "ColdLight", "LastPage" }
 
 Place.Budget = { Parts = 6000, InView = 2500, Lights = 24, ShadowLights = 2, Emitters = 30 }
+
+-- What is too small to be missed isn't drawn from afar: at Effects "High" a cube is drawn up to StudsPerSide studs away
+-- for each stud of its side, on "Low" (phones) four tenths of that (Art.Limits, Detail).
+Place.FarDetail = {
+	StudsPerSide = 125,
+	Steps = { 40, 55, 75, 100, 135, 180, 240, 320 },
+	Always = 420, -- what may be seen from farther than this is never switched
+	Cell = 32, -- studs: the cubes whose parts come and go together
+	Slack = 10,
+	EverySeconds = 0.15,
+	PerFrame = 250, -- parts
+}
 
 Place.Streaming = { MinRadius = 192, TargetRadius = 640 }
 

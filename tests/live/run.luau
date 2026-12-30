@@ -34,6 +34,9 @@ function T.it(name: string, fn: () -> ())
 	it(name, fn)
 	local seconds = math.round(os.clock() - started)
 	print(`  {if T.failed == failed then "ok  " else "FAIL"} {name} ({seconds} s)`)
+	if T.failed > failed then
+		print(`       {T.failures[#T.failures]}`)
+	end
 end
 
 for _, name in names do

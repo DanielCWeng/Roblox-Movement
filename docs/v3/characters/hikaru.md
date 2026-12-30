@@ -88,7 +88,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12,
 ## Passive: Time Edge
 
 He has already moved. The first punch of an enemy's string misses him: a ghost takes one step, he is half a step to the side, the
-attacker isn't punished except for the miss. Then 12 s until the seams of the hoodie light up again. Doesn't work against skills, grabs or
+attacker isn't punished except for the miss. Then 15 s until the seams of the hoodie light up again. Doesn't work against skills, grabs or
 throws, so the answer to it is: open with something else, or waste it with a quick jab.
 
 ## Domain, scenes

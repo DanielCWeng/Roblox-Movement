@@ -210,9 +210,6 @@ Words.Stats = { Health = "Health", Speed = "Speed", Punches = "4 punches", Skill
 Words.ChooseHint = "Changes at once. Your things stay yours."
 Words.Domain = "Inside"
 Words.FirstAwakening = "Set the board"
-function Words.perHit(amount: number): string
-	return `{amount} per hit`
-end
 Words.Kits = { "Normal", "Awakened" }
 Words.Passive = "Always on"
 Words.PunchesName = "Punches"

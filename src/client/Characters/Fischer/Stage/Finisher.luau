@@ -69,6 +69,9 @@ local function opening(stage: Stage)
 	stage:Smear(1, "RightHand", LAST_AT - 0.07, 0.13, Look.White)
 	stage:Shake(LAST_AT, Vector3.new(0.45, 0.1, 0), 0.25, 4)
 	stage:Sound("SceneStop", LAST_AT)
+	stage:Each(function(t)
+		stage:Place(2, CFrame.new(0, 0, -5.6 - 2.2 * Look.smooth((t - LAST_AT) / 0.2)) * CFrame.Angles(0, math.pi, 0))
+	end)
 	Air.motes(
 		stage,
 		Vector3.new(0, 4, -2),

@@ -94,7 +94,7 @@ local function alreadyKnown(stage: Stage)
 	stage:Sound("SceneFlag", KNEW_AT)
 	photograph(stage, Vector3.new(0, 4, -2))
 	stage:Each(function(t)
-		stage:Place(2, CFrame.new(0, 0, -4.4 - 1.4 * Look.smooth((t - KNEW_AT) / 0.6)) * TURNED)
+		stage:Place(2, CFrame.new(0, 0, -4.8 - 1.4 * Look.smooth((t - KNEW_AT) / 0.6)) * TURNED)
 	end)
 end
 
@@ -115,6 +115,9 @@ local function theLastMove(stage: Stage)
 	stage:Rim(2, Look.Grey, { Side = 1 })
 	stage:Shake(LAST_AT, Vector3.new(-0.5, 0, 0), 0.25, 4)
 	stage:Sound("SceneOneCrack", LAST_AT)
+	stage:Each(function(t)
+		stage:Place(2, CFrame.new(0, 0, -5.6 - 2.2 * Look.smooth((t - LAST_AT) / 0.2)) * TURNED)
+	end)
 	photograph(stage, Vector3.new(0, 4, -2))
 end
 

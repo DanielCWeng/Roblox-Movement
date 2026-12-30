@@ -10,6 +10,7 @@ local Props = require("./Props")
 type Stage = ClientTypes.Stage
 
 local IVORY, GOLD = Color3.fromRGB(238, 230, 212), Color3.fromRGB(214, 178, 92)
+local SLAB = Color3.fromRGB(158, 150, 138) -- marble in the shade
 
 -- How all of them look: colours almost gone, dust that hardly moves.
 local function dim(stage: Stage, middle: Vector3)
@@ -39,7 +40,7 @@ local function bothFists(stage: Stage)
 	stage:Shake(DOWN_AT, Vector3.new(0, 0.7, 0), 0.3, 2)
 	stage:Sound("SceneSlam", DOWN_AT)
 	dim(stage, Vector3.new(0, 4, -2))
-	Air.dust(stage, DOWN_AT, Vector3.new(0, 0, -2), 6, { Color = IVORY })
+	Air.dust(stage, DOWN_AT, Vector3.new(0, 0, -2), 6, { Color = SLAB, Count = 10, Size = 1.2, Up = 0.5 })
 end
 
 -- It runs to them in a straight line, and the floor they stand on is no longer a floor.
@@ -49,8 +50,14 @@ local function theFloor(stage: Stage)
 	stage:Rim(2, GOLD, { Side = -1 })
 	stage:Shake(0, Vector3.new(0, 0.35, 0), 0.4, 2)
 	dim(stage, Vector3.new(0, 4, -6))
-	Air.shatter(stage, 0.02, Vector3.new(0, 0, -6), 5.5, { Lift = 6, Hang = 0.5, Color = IVORY })
-	Air.dust(stage, 0, Vector3.new(0, 0, -3), 7, { Way = Vector3.new(0, 0, -1), Color = IVORY })
+	Air.shatter(stage, 0.02, Vector3.new(0, 0, -6), 5.5, { Lift = 6, Hang = 0.5, Color = SLAB })
+	Air.dust(
+		stage,
+		0,
+		Vector3.new(0, 0, -3),
+		6,
+		{ Way = Vector3.new(0, 0, -1), Color = SLAB, Count = 9, Seconds = 0.7 }
+	)
 	stage:Once(0, function()
 		for side = -1, 1 do
 			local from = stage.Origin * Vector3.new(side * 0.6, 0.06, -2)
@@ -59,7 +66,10 @@ local function theFloor(stage: Stage)
 	end)
 	stage:Each(function(t)
 		local u = Props.out(t / 0.45)
-		stage:Place(2, CFrame.new(0.3, 3 * u, -6 - u) * CFrame.Angles(math.rad(12 * u), math.pi, math.rad(16 * u)))
+		stage:Place(
+			2,
+			CFrame.new(0.3, 4.4 * u, -6 - 1.6 * u) * CFrame.Angles(math.rad(12 * u), math.pi, math.rad(16 * u))
+		)
 	end)
 end
 
@@ -83,7 +93,7 @@ local function notToday(stage: Stage)
 	stage:Sound("SceneTok", STOPS_AT)
 	dim(stage, Vector3.new(0, 4, -2))
 	stage:Each(function(t)
-		stage:Place(2, CFrame.new(0, 0, -4.4 - 1.2 * Props.out((t - STOPS_AT) / 0.7)) * CFrame.Angles(0, math.pi, 0))
+		stage:Place(2, CFrame.new(0, 0, -4.8 - 1.2 * Props.out((t - STOPS_AT) / 0.7)) * CFrame.Angles(0, math.pi, 0))
 	end)
 end
 
@@ -106,11 +116,14 @@ local function theLastMove(stage: Stage)
 	stage:Rim(2, GOLD, { Side = 1 })
 	stage:Shake(LAST_AT, Vector3.new(0.5, 0, 0), 0.25, 3)
 	stage:Sound("SceneSlam", LAST_AT)
+	stage:Each(function(t)
+		stage:Place(2, CFrame.new(0, 0, -5.6 - 2 * Props.out((t - LAST_AT) / 0.3)) * CFrame.Angles(0, math.pi, 0))
+	end)
 	dim(stage, Vector3.new(0, 4, -2))
 end
 
 -- He has already turned round. Behind him, out of focus, somebody comes down.
-local function handsInPockets(stage: Stage)
+local function turnedRound(stage: Stage)
 	stage:Pose(1, "Idle", { Fade = 0 })
 	stage:Face(1, "Smug")
 	stage:Pose(2, "Struck", { From = 0.18, Speed = 0.3, Fade = 0 })
@@ -118,12 +131,12 @@ local function handsInPockets(stage: Stage)
 	stage:Rim(1, IVORY, { Side = 1 })
 	stage:Sound("SceneThump", 0.62)
 	dim(stage, Vector3.new(0, 4, 0))
-	Air.dust(stage, 0.62, Vector3.new(-2.6, 0, -13), 7, { Color = IVORY })
+	Air.dust(stage, 0.62, Vector3.new(-6, 0, -13), 7, { Color = IVORY })
 	stage:Each(function(t)
 		local u = math.clamp(t / 0.62, 0, 1)
 		stage:Place(
 			2,
-			CFrame.new(-2.6, 0.9 + 5 * (1 - u * u), -9 - 4 * u)
+			CFrame.new(-6, 0.9 + 5 * (1 - u * u), -9 - 4 * u)
 				* CFrame.Angles(0, math.pi, 0)
 				* CFrame.Angles(math.rad(25 + 60 * u), 0, 0)
 		)
@@ -203,7 +216,7 @@ end
 return {
 	Strike = { ["Both fists"] = bothFists, ["The floor"] = theFloor },
 	Answer = { ["Not today"] = notToday },
-	LastHit = { ["The last move"] = theLastMove, ["Hands in pockets"] = handsInPockets },
+	LastHit = { ["The last move"] = theLastMove, ["Turned round"] = turnedRound },
 	Entrance = { ["Still sitting"] = stillSitting, ["The other one"] = theOtherOne },
 	Victory = { ["The king"] = theKing, ["Stands again"] = andUp },
 }

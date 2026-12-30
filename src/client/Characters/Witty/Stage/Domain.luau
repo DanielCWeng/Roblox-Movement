@@ -1,7 +1,6 @@
 --!strict
 -- The Mothership, shot by shot. docs/v3/scenes/witty.md
 
-local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local Carried = require("../Carried")
@@ -34,7 +33,6 @@ local function hidesKnight(stage: Stage)
 end
 
 local function laughing(stage: Stage)
-	Bystanders.clear(stage)
 	stage:Pose(1, "HeLaughs")
 	stage:Twos(0, LOOKS_UP)
 	stage:Face(1, "Grin", LOOKS_UP)

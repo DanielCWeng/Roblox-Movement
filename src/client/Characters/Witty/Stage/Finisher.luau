@@ -1,7 +1,6 @@
 --!strict
 -- My Gambit, shot by shot. docs/v3/scenes/witty.md. Beam and drop are in the world for everybody.
 
-local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Carried = require("../Carried")
 local ClientTypes = require("../../../ClientTypes")
@@ -56,7 +55,6 @@ local function carries(stage: Stage, taken: (t: number) -> number)
 end
 
 local function aPresent(stage: Stage)
-	Bystanders.clear(stage)
 	stage:Pose(1, "Offers", { From = 0.05 })
 	stage:Pose(2, "Stare")
 	stage:Pose(2, "Trapped", { At = stage.Seconds * 0.4, Fade = 0.1 })
@@ -78,7 +76,6 @@ local function aPresent(stage: Stage)
 end
 
 local function up(stage: Stage)
-	Bystanders.clear(stage)
 	stage:Pose(1, "Admires", { From = 0.2 })
 	stage:Pose(2, "Stare", { Fade = 0 })
 	stage:Pose(2, "Held", { At = BEAM_AT, Fade = 0.06 })
@@ -150,7 +147,6 @@ end
 
 -- The light goes out. The rest is gravity.
 local function drop(stage: Stage)
-	Bystanders.clear(stage)
 	stage:Pose(1, "OpensArms", { From = 0.12 })
 	stage:Pose(2, "ThrowsArms", { From = 0.4, Speed = 0.1, Fade = 0 })
 	stage:Hold(FALL_SECONDS, LANDED)

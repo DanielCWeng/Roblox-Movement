@@ -1,7 +1,6 @@
 --!strict
 -- One Plus Zero, shot by shot. docs/v3/scenes/hikaru.md
 
-local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
@@ -59,7 +58,6 @@ end
 
 -- The sound of the world goes with the headphones, and the colour with it.
 local function headphonesOff(stage: Stage)
-	Bystanders.clear(stage)
 	stage:Pose(1, "PhonesOff")
 	stage:Sound("ScenePhones", 0.12)
 	stage:Rim(1, MINT, { Side = 1 })

@@ -1,7 +1,6 @@
 --!strict
 -- His signature cuts, a second or two each. When they play: server/Fight/Cuts. docs/v3/scenes/niemann.md
 
-local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
@@ -127,7 +126,6 @@ end
 local NEXT_AT = 0.3
 
 local function nextQuestion(stage: Stage)
-	Bystanders.clear(stage)
 	stage:Impact(NEXT_AT, Impacts.photographs(2, "RightHand"))
 	stage:Pose(1, "Block", { Fade = 0 })
 	stage:Pose(1, "Parry", { At = NEXT_AT - 0.05, Fade = 0, Speed = 0.35 })
@@ -283,7 +281,6 @@ local function inPerson(stage: Stage)
 end
 
 local function theOtherOne(stage: Stage)
-	Bystanders.clear(stage)
 	stage:Pose(1, "HearsIt", { From = 0.1 })
 	stage:Pose(2, "Stand")
 	stage:Rim(1, GOLD, { Side = -1 })

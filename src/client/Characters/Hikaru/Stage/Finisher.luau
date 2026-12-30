@@ -1,7 +1,6 @@
 --!strict
 -- King Toss, shot by shot. The king flies through the world for everybody.
 
-local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Animator = require("../../../Anim/Animator")
 local Build = require("../../../Model/Build")
@@ -53,7 +52,6 @@ local KICKS_AT = 0.24
 
 -- The last kick: into the steps of the wind-up, three pictures, and the body gives way.
 local function mate(stage: Stage)
-	Bystanders.clear(stage)
 	invite(stage)
 	stage:Impact(KICKS_AT, Impacts.kick(1, "LeftFoot", 14))
 	stage:Strike(1, "Increment", KICKS_AT, { Fade = 0 })

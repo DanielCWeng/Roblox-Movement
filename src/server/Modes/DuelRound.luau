@@ -14,6 +14,7 @@ local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
 local Figures = require("./Figures")
 local Health = require("../Fight/Health")
+local Pace = require("../Body/Pace")
 local Place = require("../World/Place")
 local Scenes = require("../Fight/Scenes")
 local Sessions = require("./Sessions")
@@ -46,7 +47,7 @@ function DuelRound.hold(duel: Duel, seconds: number)
 		if fighter then
 			FighterState.lock(fighter.State, Fighters.time(fighter), seconds)
 			Fighters.setSafe(fighter, true)
-			Tell.body(fighter, { Kind = "Slow", Reason = "Duel", Share = 0 })
+			Pace.set(fighter, "Duel", 0)
 		end
 	end
 end
@@ -58,7 +59,7 @@ function DuelRound.letGo(duel: Duel)
 			FighterState.unlock(fighter.State)
 			Fighters.setSafe(fighter, false)
 			Emotes.stop(fighter)
-			Tell.body(fighter, { Kind = "Slow", Reason = "Duel", Share = 1 })
+			Pace.set(fighter, "Duel", 1)
 		end
 	end
 end

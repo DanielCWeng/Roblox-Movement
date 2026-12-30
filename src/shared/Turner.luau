@@ -6,6 +6,7 @@
 
 export type Turner = {
 	point: (Turner, yaw: number) -> (),
+	rest: (Turner, resting: boolean) -> (), -- while somebody else turns the body
 	destroy: (Turner) -> (),
 }
 
@@ -31,6 +32,10 @@ end
 
 function Turner.point(self: any, yaw: number)
 	self.align.CFrame = CFrame.Angles(0, yaw, 0)
+end
+
+function Turner.rest(self: any, resting: boolean)
+	self.align.Enabled = not resting
 end
 
 function Turner.destroy(self: any)

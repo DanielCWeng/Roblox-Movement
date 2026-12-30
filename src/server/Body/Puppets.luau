@@ -14,6 +14,7 @@ local Gait = require("@game/ReplicatedStorage/Shared/Core/Gait")
 local Ground = require("./Ground")
 local Mover = require("@game/ReplicatedStorage/Shared/Mover")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
+local Pace = require("./Pace")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local SlowMotion = require("./SlowMotion")
@@ -28,6 +29,7 @@ type Puppet = {
 	Turn: Turning.State,
 	Moved: boolean, -- carried in the last step: the gait has to pick up the real speed
 	HoldUntil: number, -- own time until which it keeps looking where it attacked
+	Held: boolean, -- in somebody's hands: whoever holds it moves and turns it
 }
 
 local Feel = Config.Feel
@@ -45,6 +47,7 @@ function Puppets.add(fighter: Fighter)
 		Turn = Turning.new(Turning.of(look.X, look.Z)),
 		Moved = false,
 		HoldUntil = 0,
+		Held = false,
 	}
 end
 
@@ -83,6 +86,21 @@ function Puppets.stop(fighter: Fighter)
 	end
 end
 
+function Puppets.setHeld(fighter: Fighter, held: boolean)
+	local puppet = puppets[fighter]
+	if puppet and puppet.Held ~= held then
+		puppet.Held = held
+		puppet.Turner:rest(held)
+		if held then
+			puppet.Mover:stop()
+			fighter.Humanoid:Move(Vector3.zero, false)
+		else
+			local look = fighter.Root.CFrame.LookVector
+			puppet.Turn = Turning.new(Turning.of(look.X, look.Z))
+		end
+	end
+end
+
 -- Points it somewhere at once: grabs, scenes, teleports.
 function Puppets.face(fighter: Fighter, direction: Vector3)
 	local puppet = puppets[fighter]
@@ -92,11 +110,12 @@ function Puppets.face(fighter: Fighter, direction: Vector3)
 end
 
 local function shareOf(fighter: Fighter): number
-	if fighter.Guard.blocking then
-		return Feel.SpeedDuring.Block
-	end
 	local cast = fighter.Cast
-	return if cast then MovePhase.share(cast.Move, cast:Frame()) else 1
+	local doing = if fighter.Guard.blocking
+		then Feel.SpeedDuring.Block
+		elseif cast then MovePhase.share(cast.Move, cast:Frame())
+		else 1
+	return doing * Pace.of(fighter)
 end
 
 local function turn(fighter: Fighter, puppet: Puppet, wish: Vector3, free: boolean, dt: number)
@@ -120,7 +139,7 @@ end
 function Puppets.step(dt: number)
 	for fighter, puppet in puppets do
 		local root, humanoid = fighter.Root, fighter.Humanoid
-		if not root.Parent then
+		if not root.Parent or puppet.Held then
 			continue
 		end
 		local rate = SlowMotion.rateOf(fighter)

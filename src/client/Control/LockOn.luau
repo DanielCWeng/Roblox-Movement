@@ -100,7 +100,7 @@ function LockOn.step(dt: number)
 	local target, own = Aim.LockedOn, Own.Body
 	if not target then
 		return
-	elseif not own or not target.Model.Parent or not Aim.mayHurt(target) then
+	elseif not own or not target.Model.Parent or not Aim.mayHurt(target) or Aim.isHidden(target) then
 		LockOn.release()
 		return
 	end

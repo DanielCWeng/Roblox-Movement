@@ -158,7 +158,11 @@ function Flights.endMinion(m: any)
 	local minion = minions[m.Minion]
 	if minion then
 		minions[m.Minion] = nil
-		over(minion, "ShotEnd", nil, { Reason = m.Reason })
+		if m.Reason == "Left" then -- gone with its owner, out of our sight
+			minion.Maid:Clean()
+		else
+			over(minion, "ShotEnd", nil, { Reason = m.Reason })
+		end
 	end
 end
 

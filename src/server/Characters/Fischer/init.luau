@@ -45,7 +45,6 @@ local Kit: FightTypes.Kit = {
 		Pieces.hold(fighter)
 	end,
 	Step = function(fighter, dt)
-		Score.step(fighter)
 		Queen.step(fighter)
 		Unseen.step(fighter)
 		Visitor.step(fighter)

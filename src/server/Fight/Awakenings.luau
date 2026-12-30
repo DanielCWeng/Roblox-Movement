@@ -128,11 +128,13 @@ local function awaken(fighter: Fighter)
 end
 
 local function meterFull(fighter: Fighter): boolean
-	if fighter.Character.Meter == "Score" then
+	if fighter.Training.FullMeter then
+		return true
+	elseif fighter.Character.Meter == "Score" then
 		local needed = fighter.Character.Passive.Params.PointsToAwaken or math.huge
 		return fighter.Score >= needed
 	end
-	return fighter.Training.FullMeter or EvalBar.isMate(fighter.Eval, EVAL)
+	return EvalBar.isMate(fighter.Eval, EVAL)
 end
 
 -- G was pressed. Decides between awakening, domain, ultimate and "not yet". False and why, if nothing happens.

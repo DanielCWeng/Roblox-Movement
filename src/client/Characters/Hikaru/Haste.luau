@@ -1,0 +1,103 @@
+--!strict
+--[[
+	Haste: how one sees that he is fast. Sprinting he drags three thin lines; in a dash a shape of him is already standing
+	where he is going to be. Belongs to the clothes, so it works for whatever body wears them.
+]]
+
+local ClientTypes = require("../../ClientTypes")
+local Pool = require("../../Fx/Pool")
+local Quality = require("../../Fx/Quality")
+local RunService = game:GetService("RunService")
+local Timeline = require("../../Fx/Timeline")
+
+local SPRINTS = 24 -- studs per second: from here on it is no walk
+local DASHES = 44
+local BLINKS = 200 -- nobody runs like this: he has been put somewhere else
+local AHEAD_SECONDS = 0.09 -- how far ahead of him the shape stands
+local GHOST_EVERY = 0.5 -- seconds: one for each dash
+local LINES = {
+	{ Limb = "UpperTorso", Up = 0.5, Across = -0.7 },
+	{ Limb = "LowerTorso", Up = 0, Across = 0.75 },
+	{ Limb = "LeftLowerLeg", Up = 0, Across = 0 },
+}
+
+local Haste = {}
+
+local function line(part: BasePart, up: number, across: number, color: Color3): Trail
+	local a, b = Instance.new("Attachment"), Instance.new("Attachment")
+	a.Position, b.Position = Vector3.new(across, up + 0.06, 0.4), Vector3.new(across, up - 0.06, 0.4)
+	a.Parent, b.Parent = part, part
+	local trail = Instance.new("Trail")
+	trail.Attachment0, trail.Attachment1 = a, b
+	trail.Color = ColorSequence.new(color)
+	trail.Lifetime = 0.22
+	trail.MinLength = 0.1
+	trail.LightEmission, trail.LightInfluence = 0.4, 0
+	trail.WidthScale = NumberSequence.new(1, 0)
+	trail.Enabled = false
+	trail.Parent = part
+	return trail
+end
+
+local function ghostAhead(model: Model, shift: Vector3, color: Color3)
+	local parts: { BasePart } = {}
+	for _, limb in model:GetChildren() do
+		if
+			limb:IsA("BasePart")
+			and limb.Name ~= "HumanoidRootPart"
+			and limb.Size.Magnitude > 1.4
+			and limb.Transparency < 1
+		then
+			local part = Pool.take("Block", limb.Size * 0.94, limb.CFrame + shift, {
+				Color = color,
+				Material = Enum.Material.Neon,
+				Transparency = 0.5,
+			})
+			table.insert(parts, part)
+		end
+	end
+	Timeline.add(0.14, function(t)
+		for _, part in parts do
+			part.Transparency = if t < 0.5 then 0.5 else 0.75
+		end
+	end, function()
+		for _, part in parts do
+			Pool.give(part)
+		end
+	end)
+end
+
+function Haste.wear(model: Model, color: Color3, maid: ClientTypes.Maid)
+	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if not root then
+		return
+	end
+	local trails: { Trail } = {}
+	for _, one in LINES do
+		local limb = model:FindFirstChild(one.Limb) :: BasePart?
+		if limb then
+			table.insert(trails, line(limb, one.Up, one.Across, color))
+		end
+	end
+	local drags, nextGhost = false, 0
+	maid:Connect(RunService.Heartbeat, function()
+		local speed = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
+		local fast = speed.Magnitude
+		local wanted = fast > SPRINTS and fast < BLINKS
+		if wanted ~= drags then
+			drags = wanted
+			for _, trail in trails do
+				trail.Enabled = wanted
+			end
+		end
+		local now = os.clock()
+		if fast > DASHES and fast < BLINKS and now > nextGhost and model:GetAttribute("Downed") ~= true then
+			nextGhost = now + GHOST_EVERY
+			if Quality.at(root.Position) > 0 then
+				ghostAhead(model, speed * AHEAD_SECONDS, color)
+			end
+		end
+	end)
+end
+
+return Haste

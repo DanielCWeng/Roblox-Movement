@@ -136,6 +136,18 @@ return function(T: any)
 				clean(duel)
 			end
 		end)
+		T.it("drives people onto the floor, not into it", function()
+			for _, ping in { 0, 0.2 } do
+				local duel = Duel.new({ ping = ping, distance = 5 })
+				duel.a:script("0.1 M1:1.35, 1.32 Space, 1.66 M1")
+				duel:run(3.6)
+				T.eq(outcome(duel.a, "M1_Downslam"), "Hit", `at {ping} s`)
+				for _, one in duel.b.own do
+					T.truthy(one.at.Y > 2.9, `B is {3 - one.at.Y} studs in the floor at {one.t}`)
+				end
+				clean(duel)
+			end
+		end)
 	end)
 
 	T.it("a full guard breaks", function()

@@ -124,6 +124,17 @@ Words.Secret = "Secret"
 function Words.secretOf(found: number, of: number): string
 	return `{found} of {of} found`
 end
+Words.Secrets = {
+	UnderTheTable = "Lost pieces",
+	TowerWeights = "Dead weight",
+	WrongRook = "J'adoube",
+	ColdLight = "Now we can play",
+	LastPage = "The last page",
+	Promotion = "Pawn no more",
+	MateInOne = "Back-rank mate",
+	Stalemate = "Half a point each",
+	Resigned = "Never resign",
+} :: { [string]: string }
 Words.Reasons = {
 	Knockout = "K.O.",
 	Assist = "Assist",
@@ -152,7 +163,7 @@ Words.Watch = "Watch"
 Words.Menu = {
 	Fight = "Fight on",
 	Players = "Players",
-	Characters = "Characters",
+	Characters = "Change character",
 	Moves = "Moves",
 	Tasks = "Tasks",
 	Titles = "Titles",
@@ -187,6 +198,10 @@ function Words.waitForFight(seconds: number): string
 	return `In a fight. {seconds} s`
 end
 Words.Difficulty = "Hard to play"
+Words.ChangeCharacter = "Change character"
+Words.PressToAwaken = "Awaken!"
+Words.PressForDomain = "Domain!"
+Words.Stats = { Health = "Health", Speed = "Speed", Punches = "4 punches", Skills = "4 skills" }
 Words.ChooseHint = "Changes at once. Your things stay yours."
 Words.Domain = "Inside"
 Words.FirstAwakening = "Set the board"

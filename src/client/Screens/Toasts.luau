@@ -52,8 +52,8 @@ local READ: { [string]: (data: any) -> Toast } = {
 	end,
 	Secret = function(data)
 		return {
-			Big = Words.Secret,
-			Small = Words.secretOf(data.Found, data.Of),
+			Big = Words.Secrets[data.Id] or Words.Secret,
+			Small = `{Words.Secret}: {Words.secretOf(data.Found, data.Of)}`,
 			Sign = "Eye",
 			Ink = "Walnut",
 			Seconds = NEWS_SECONDS,

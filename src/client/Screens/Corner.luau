@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Corner: top right, small and always there: players, menu, emotes. Below them today's tasks, which fold away after a few
+	Corner: top right, small and always there: changing character (the brass one, with words), players, menu, emotes. Below them today's tasks, which fold away after a few
 	seconds or with the first blow, and the Pawns whenever their number changes.
 ]]
 
@@ -27,11 +27,13 @@ local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
-local BUTTONS = {
+local BUTTONS: { { Button: string, Page: string, Sign: string, Text: string? } } = {
+	{ Button = "Characters", Page = "Characters", Sign = "Characters", Text = Words.ChangeCharacter },
 	{ Button = "Players", Page = "Players", Sign = "Players" },
 	{ Button = "Menu", Page = "Menu", Sign = "Menu" },
 	{ Button = "Emotes", Page = "EmoteWheel", Sign = "Emotes" },
 }
+local TEXT_WIDTH = 176 -- of the button that says what it is for
 local TODAY_SECONDS = 6
 local PAWNS_SECONDS = 3
 local AWAY = 340 -- where folded things wait, outside the screen
@@ -87,13 +89,18 @@ local function buttons(root: Frame, shape: Shape.Shape): number
 		if key == "" and not shape.Touch then
 			continue -- no button for it on this device; it is in the menu
 		end
+		local text = if shape.Compact or shape.Portrait then nil else one.Text
+		local width = if text then TEXT_WIDTH else size
 		local tile = Tile.new({
 			Parent = root,
 			Name = `Open{one.Page}`,
 			Sign = one.Sign,
+			Text = text,
+			TextSize = if text then Look.Small else nil,
+			Color = if one.Text then "Brass" else nil,
 			AnchorPoint = Vector2.new(1, 0),
 			Position = UDim2.new(1, -Look.Margin / 2 - Look.Shadow - x, 0, if shape.Compact then 6 else 12),
-			Size = UDim2.fromOffset(size, size),
+			Size = UDim2.fromOffset(width, size),
 			OnPress = function()
 				Pages.toggle(one.Page)
 			end,
@@ -104,7 +111,7 @@ local function buttons(root: Frame, shape: Shape.Shape): number
 			Position = UDim2.new(0.5, 0, 1, 9),
 			Parent = tile.Face,
 		})
-		x += size + Look.Gap + 2
+		x += width + Look.Gap + 2
 	end
 	return x
 end

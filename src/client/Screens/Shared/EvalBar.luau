@@ -11,6 +11,7 @@ local Look = require("../Kit/Look")
 local Make = require("../Kit/Make")
 local Theme = require("../Kit/Theme")
 local Vitals = require("../../Vitals")
+local Words = require("../Words")
 
 export type EvalBar = { Whole: Frame, show: (EvalBar, vitals: Vitals.Vitals, longest: number) -> () }
 
@@ -69,6 +70,20 @@ function EvalBar.new(props: { [string]: any }, options: { Lying: boolean?, TextS
 		TextSize = Look.Body,
 		Parent = key,
 	})
+	-- What the key does, or a full bar looks like one that is stuck.
+	local caption = Make("TextLabel", {
+		Name = "Caption",
+		Text = Words.PressToAwaken,
+		TextSize = Look.Small,
+		TextColor3 = "Ivory",
+		BackgroundColor3 = "Ebony",
+		AnchorPoint = if lying then Vector2.new(1, 0.5) else Vector2.new(0.5, 1),
+		Position = if lying then UDim2.new(0, -8, 0.5, 0) else UDim2.new(0.5, 0, 0, -8),
+		Size = UDim2.fromOffset(60, 22),
+		Visible = false,
+		ZIndex = 4,
+		Parent = key,
+	})
 	local squares: { Frame } = {}
 	for i = 1, POINTS do
 		local from = (i - 1) / POINTS
@@ -89,6 +104,7 @@ function EvalBar.new(props: { [string]: any }, options: { Lying: boolean?, TextS
 		Middle = middle,
 		Text = text,
 		Key = key,
+		Caption = caption,
 		Squares = squares,
 		Lying = lying,
 		Kind = "",
@@ -107,10 +123,12 @@ function EvalBar.show(self: any, vitals: Vitals.Vitals, longest: number)
 		self.Fill.BackgroundColor3 = Theme.color(if ready or awaken.Awake then "Brass" else "Ivory")
 		self.Text.BackgroundColor3 = self.Fill.BackgroundColor3
 		self.Key.Visible = ready
+		self.Caption.Visible = ready and KeyCap.text("Awaken") ~= "" -- on touch the button says it
 		self.Middle.Visible = not points and not awaken.Awake
 		self.Fill.Visible = not points
 		self.Text.Visible = not points
 	end
+	self.Caption.Text = if awaken.Awake then Words.PressForDomain else Words.PressToAwaken
 	if points then
 		for i, square in self.Squares do
 			square.Visible = i <= vitals.Score

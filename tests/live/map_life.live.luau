@@ -24,6 +24,7 @@ return function(T: any)
 		set = {
 			`Place.Breakables.ReturnSeconds={RETURN}`,
 			"Place.Express.EverySeconds=20",
+			"Place.Riddles.BackSeconds=3",
 		},
 	})
 	arena:frames(40)
@@ -241,6 +242,42 @@ return function(T: any)
 			T.near(fighter.Root.Position.Y, plan.High + 3, 1.2)
 			T.truthy(found["Ann TowerWeights"])
 		end)
+		T.it("the riddles in the corners: a piece moves, and later all is as it was", function()
+			for _, id in { "MateInOne", "Stalemate", "Resigned" } do
+				local at = Place.Riddles[id]
+				stand(ann, at[1], at[2] + 9)
+				local before = {}
+				for _, item in server:service("CollectionService"):GetTagged("Riddle") do
+					if item:GetAttribute("Riddle") == id then
+						before[item] = item:GetPivot()
+					end
+				end
+				use(ann, id)
+				arena:frames(20)
+				T.truthy(found[`Ann {id}`], id)
+				for item, pivot in before do
+					T.truthy((item:GetPivot().Position - pivot.Position).Magnitude > 0.5, `{id}: nothing moved`)
+				end
+				arena:frames(60 * 3 + 30)
+				for item, pivot in before do
+					T.near((item:GetPivot().Position - pivot.Position).Magnitude, 0, 0.01, id)
+				end
+			end
+		end)
+		T.it("a pawn's walk over the Board, but not a sprint", function()
+			local size = Place.Board.SquareSize
+			local function walk(seconds: number)
+				for rank = 8, 1, -1 do
+					stand(ann, size * 1.5, (rank - 4.5) * size)
+					arena:frames(math.max(1, math.floor(seconds * 60 / 7) - 34))
+				end
+				arena:frames(40)
+			end
+			walk(4.2)
+			T.falsy(found["Ann Promotion"], "too fast for a pawn")
+			walk(12)
+			T.truthy(found["Ann Promotion"])
+		end)
 		T.it("the last page", function()
 			local book = Place.Districts.BookStacks.At
 			stand(ann, book[1] - 18, book[2] - 34, 26)
@@ -253,12 +290,31 @@ return function(T: any)
 		end)
 	end)
 
-	T.it("whoever falls off the table is put back on it", function()
-		local fighter = stand(ann, 0, 0)
+	T.it("a player who is off the map is knocked out at once, wherever that is; the edge and the drawer are fine", function()
+		for _, at in { { 230, 5, 20 }, { 20, 5, -217 }, { 30, -14, 40 }, { 74, 5, 230 } } do
+			local fighter = stand(ann, 0, 0)
+			arena:run(function()
+				fighters.place(fighter, CFrame.new(at[1], at[2], at[3]))
+			end)
+			arena:frames(20)
+			T.truthy(fighter.State.dead, `still alive at {at[1]}, {at[2]}, {at[3]}`)
+		end
+		local fighter = stand(ann, 208, 30, Place.Table.RimHeight)
+		arena:frames(30)
+		T.falsy(fighter.State.dead, "on the rim")
+	end)
+
+	T.it("a dummy that falls off the table is put back on it", function()
+		local fighter = nil
+		for _, one in fighters.all() do
+			if not one.Player and one.Arena == "Town" and one.Character.Id == "Dummy" then
+				fighter = one
+			end
+		end
 		arena:run(function()
 			fighters.place(fighter, CFrame.new(230, -60, 20))
 		end)
-		arena:frames(90)
+		arena:frames(20)
 		T.truthy(math.abs(fighter.Root.Position.Y - 3) < 1.5, `at {fighter.Root.Position}`)
 		T.truthy(math.abs(fighter.Root.Position.X) < Place.Table.HalfSize)
 		T.falsy(fighter.State.dead)

@@ -103,6 +103,25 @@ function Blows.lastBy(victim: Fighter, seconds: number): Fighter?
 	return nil
 end
 
+-- Has given damage to another player, or taken some from one, within the time. Clockwork doesn't count.
+function Blows.withPlayers(fighter: Fighter, seconds: number): boolean
+	for _, person in Blows.people(fighter, seconds) do
+		if person.By.Player and person.By ~= fighter then
+			return true
+		end
+	end
+	for victim in notes do
+		if victim.Player and victim ~= fighter then
+			for _, person in Blows.people(victim, seconds) do
+				if person.By == fighter then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
 -- The lines of the K.O. card: what hurt most, and how much it was all together.
 function Blows.lines(victim: Fighter, by: Fighter?): ({ { Name: string, Damage: number } }, number)
 	local lines, sum = {}, 0

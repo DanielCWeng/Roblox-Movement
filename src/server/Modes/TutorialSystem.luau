@@ -5,6 +5,7 @@ local RunService = game:GetService("RunService")
 
 local Asks = require("./Asks")
 local Badges = require("./Badges")
+local Blows = require("./Blows")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local Fighters = require("../Fight/Fighters")
@@ -19,7 +20,8 @@ local function start(session: Sessions.Session)
 	local fighter = Fighters.ofPlayer(player)
 	if session.Phase ~= "Playing" or not fighter or Town.isBusy(player) then
 		return
-	elseif not Town.isFree(fighter) then
+	elseif not Town.isCalm(fighter) or Blows.withPlayers(fighter, Config.Game.Spawn.ChangeOutOfCombatSeconds) then
+		-- A fight with clockwork may be left for the lesson: nobody is cheated of anything.
 		Publish.refuse(player, "Not in the middle of a fight.")
 	elseif not Lesson.start(session) then
 		Publish.refuse(player, "All the kings are busy. Try again in a minute.")
@@ -53,6 +55,8 @@ return {
 				if Lesson.next(lesson) then
 					finish(session.Player)
 				end
+			elseif wish == "Skip" then
+				session.OfferedUntil = 0 -- "I know how this goes"
 			elseif wish == "Stop" and lesson then
 				Lesson.stop(session.Player)
 			end
@@ -66,6 +70,7 @@ return {
 					finish(player)
 				elseif state == "Lost" then
 					Lesson.stop(player)
+					Publish.refuse(player, "The lesson is over. It's in the menu whenever you want it.")
 				end
 			end
 		end)

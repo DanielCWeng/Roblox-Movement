@@ -174,6 +174,59 @@ return function(T)
 			assert(not b.State.dead, "nobody dies of a clash")
 		end)
 
+		T.it("a domain opened inside another breaks it: a clash, then everybody is back on the map", function()
+			clear()
+			local a = arena:fighter("Gotham", 0, 0)
+			local b = arena:fighter("Gotham", 0, -12, a.Root.Position)
+			local third = arena:fighter("Witty", 12, -12)
+			awake(a)
+			awake(b)
+			arena:cast(a, "Domain", b)
+			untilTrue("the first domain", 12, function()
+				local domain = domains.of(b)
+				return domain ~= nil and domain.Owner == a and not scenes.isLocked(b) and not scenes.isLocked(a)
+			end)
+			local ok, why = arena:cast(b, "Domain", a)
+			T.eq(ok, true, tostring(why))
+			untilTrue("the clash", 12, function()
+				return arena:get("Fight.Clash").of(a) and a.Arena == b.Arena and a.Arena ~= "Town" and not scenes.isLocked(b)
+			end)
+			T.eq(third.Arena, "Town", "the third one is out of it")
+			T.eq(domains.of(b), nil, "still a guest of the first")
+			arena:frames(30) -- until it runs
+			local from = b.Root.Position
+			for _ = 1, 16 do
+				arena:run(function()
+					arena:get("Fight.Hits").deal(b, a, { Damage = 1, Stun = 10 }, { MoveId = "M1_1" })
+				end)
+				arena:frames(12)
+			end
+			T.near((b.Root.Position - from).Magnitude, 0, 20, "torn between two rooms")
+			untilTrue("the winner's domain", 6, function()
+				local domain = domains.of(a)
+				return domain ~= nil and domain.Owner == b and not scenes.isLocked(a)
+			end)
+			untilTrue("the end", 30, function()
+				return a.Arena == "Town" and b.Arena == "Town"
+			end)
+			arena:frames(30)
+			T.near(b.Root.Position.Z, -12, 6, "back where he was")
+			T.near(b.Root.Position.Y, 3, 1.5, "on the map")
+			for slot = 1, 4 do
+				local room = arena:run(function()
+					return interiors.open()
+				end)
+				assert(room, `room {slot} is still taken`)
+				arena.keep = arena.keep or {}
+				table.insert(arena.keep, room)
+			end
+			arena:run(function()
+				for _, room in arena.keep do
+					interiors.close(room)
+				end
+			end)
+		end)
+
 		T.it("a clash without a winner is adjourned", function()
 			clear()
 			local a = arena:fighter("Gotham", 0, 0)

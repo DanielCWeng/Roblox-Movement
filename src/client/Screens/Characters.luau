@@ -19,7 +19,9 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Emblem = require("./Shared/Emblem")
 local Events = require("../Events")
 local Look = require("./Kit/Look")
+local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
+local MoveFacts = require("./Shared/MoveFacts")
 local MoveRows = require("./Shared/MoveRows")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Pages = require("./Kit/Pages")
@@ -37,6 +39,9 @@ local PAWNS = 5
 local HEAD = 122
 local HEAD_COMPACT = 92
 local HEAD_NARROW = 68
+local NAMED = 76 -- from this width on there is room for a name under the emblem
+local NAME_HIGH = 20
+local STATS_HIGH = 64
 local KIT_COMPACT = 200 -- on a phone held sideways it stands beside the name, or two moves would be all one sees
 
 local booth: Booth.Booth? = nil
@@ -62,9 +67,11 @@ end
 local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pick: (string) -> ())
 	local all = CharacterData.all()
 	local gap = if page.Shape.Compact then 6 else 10
-	local size = math.min((at.Free.Width - (#all - 1) * gap) / #all, if page.Shape.Compact then 52 else 68)
+	local size = math.min((at.Free.Width - (#all - 1) * gap) / #all, if page.Shape.Compact then 52 else 104)
 	size = math.floor(size)
 	local whole = #all * size + (#all - 1) * gap
+	local named = size >= NAMED
+	local high = if named then 68 + NAME_HIGH else math.min(size, 68)
 	for i, character in all do
 		local isChosen = character.Id == chosen
 		local tile = Tile.new({
@@ -73,7 +80,7 @@ local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pic
 			Chosen = isChosen,
 			AnchorPoint = Vector2.new(0, 1),
 			Position = UDim2.fromOffset(at.Free.X - whole / 2 + (i - 1) * (size + gap), at.Free.Y),
-			Size = UDim2.fromOffset(size, size),
+			Size = UDim2.fromOffset(size, high),
 			OnPress = function()
 				pick(character.Id)
 			end,
@@ -84,12 +91,22 @@ local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pic
 				end
 			end,
 		})
-		local inner = size - 6 - 8
+		local inner = (if named then 68 else high) - 6 - 8
 		Emblem(character.Id, inner, {
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.5),
+			AnchorPoint = Vector2.new(0.5, if named then 0 else 0.5),
+			Position = if named then UDim2.new(0.5, 0, 0, 4) else UDim2.fromScale(0.5, 0.5),
 			Parent = tile.Face,
 		})
+		if named then
+			Write.fit(tile.Face, Names.text(character.Name), 10, {
+				Name = "Who",
+				TextSize = Look.Tiny,
+				TextXAlignment = Enum.TextXAlignment.Center,
+				AnchorPoint = Vector2.new(0, 1),
+				Position = UDim2.new(0, 2, 1, -1),
+				Size = UDim2.new(1, -4, 0, NAME_HIGH),
+			})
+		end
 	end
 end
 
@@ -135,6 +152,45 @@ local function header(face: Frame, character: any, width: number, shape: Shape.S
 		Position = UDim2.fromOffset(16, if compact then 64 else 88),
 		Size = UDim2.new(1, -32, 0, 24),
 	})
+end
+
+-- Four numbers to compare them by, all from the data files.
+local function stats(scroll: Instance, character: any)
+	local skills = 0
+	for _, entry in MoveFacts.skills(character, false) do
+		if entry.Button ~= "Special" then
+			skills += entry.Damage or 0
+		end
+	end
+	local row = Make("Frame", {
+		Name = "Stats",
+		LayoutOrder = 0,
+		Size = UDim2.new(1, 0, 0, STATS_HIGH),
+		Parent = scroll,
+	})
+	local list = {
+		{ Words.Stats.Health, character.Health },
+		{ Words.Stats.Speed, character.Walk or Config.Feel.Walk.Speed },
+		{ Words.Stats.Punches, MoveFacts.punches(character).Damage },
+		{ Words.Stats.Skills, skills },
+	}
+	for i, stat in list do
+		local left = UDim2.fromScale((i - 1) / #list, 0)
+		Write.line(row, tostring(math.floor((stat[2] :: number) + 0.5)), {
+			Font = "Clock",
+			TextSize = Look.Big,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			Position = left + UDim2.fromOffset(0, 2),
+			Size = UDim2.new(1 / #list, 0, 0, 28),
+		})
+		Write.fit(row, stat[1] :: string, 10, {
+			TextSize = Look.Tiny,
+			TextColor3 = "Quiet",
+			TextXAlignment = Enum.TextXAlignment.Center,
+			Position = left + UDim2.fromOffset(0, 29),
+			Size = UDim2.new(1 / #list, 0, 0, 18),
+		})
+	end
 end
 
 -- Below the moves: what you have done with this one, and their other colours if you own them.
@@ -246,6 +302,7 @@ local function draw(page: Pages.Page)
 		Gap = 0,
 		Parent = face,
 	}, page.Keep)
+	stats(scroll, character)
 	MoveRows.fill(scroll, {
 		Character = character,
 		Awakened = page.Keep.Awakened == true,

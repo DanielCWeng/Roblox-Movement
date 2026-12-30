@@ -34,6 +34,7 @@ local KEYS: { [Enum.KeyCode]: Key } = {
 	[K.B] = { Button = "Emotes", Label = "B" },
 	[K.Tab] = { Button = "Players", Label = "Tab" },
 	[K.M] = { Button = "Menu", Label = "M" },
+	[K.C] = { Button = "Characters", Label = "C" },
 	[K.E] = { Button = "Interact", Label = "E" },
 }
 

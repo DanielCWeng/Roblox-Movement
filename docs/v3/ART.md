@@ -147,7 +147,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 
 **Everything is on the table:** panels are scoresheets, buttons are wooden tiles, counters are chess clocks, choices are squares. No floating glass.
 
-- **Fonts:** Denk One for names of moves, titles and results (from 18 px, never whole sentences). Titillium Web Bold for everything one reads (from 14 px, 16 on phones). Roboto Mono Bold for everything that counts.
+- **Fonts:** Denk One for names of moves, titles and results (from 18 px, never whole sentences). Titillium Web Bold for everything one reads (from 14 px, 16 on phones). Roboto Mono Bold for everything that counts. Builder Sans ExtraBold, Roblox's own, for everything written on the map, as large as the sign allows.
   `Config.Art.Fonts`. Text over the world: Ivory with an Ebony edge of 2 px.
 - **Panel:** Ivory, 3 px Ebony line, corners square, hard shadow 4 px down right in Ebony at 25 %, thin ruled lines like a scoresheet. Title top left in Denk One, close tile top right.
 - **Tile (button):** Maple with a lighter upper edge. Pointed at: rises 2 px. Pressed: sinks 3 px, shadow gone, click. Chosen: Brass and a second line around it. Not possible: flat, no shadow, reason in one line below.

@@ -52,6 +52,7 @@ Game.KnockoutCard = {
 		Flagfall = "Flag fell",
 		DoubleKingWalk = "Double King Walk",
 		Reset = "Resigned",
+		OffTheMap = "Fell off the table",
 		Left = "Left the board",
 		Other = "The table itself",
 	} :: { [string]: string },
@@ -173,7 +174,7 @@ Game.Badges = {
 	Crown = { Id = nil :: number?, Name = "Paper Crown", Task = "Reach a streak of 5" },
 	DoubleKingWalk = { Id = nil :: number?, Name = "Half a Point Each", Task = "Be part of a Double King Walk" },
 	FullBoard = { Id = nil :: number?, Name = "All Six", Task = "Score a K.O. with every character" },
-	Secrets = { Id = nil :: number?, Name = "Looked Under the Table", Task = "Find all five secrets" },
+	Secrets = { Id = nil :: number?, Name = "Looked Under the Table", Task = "Find all nine secrets" },
 }
 
 Game.Emotes = {
@@ -194,7 +195,7 @@ Game.Titles = {
 	{ Id = "PaperCrown", Name = "Paper Crown", Task = "Reach a streak of 5" },
 	{ Id = "Handshake", Name = "Handshake", Task = "Win a duel" },
 	{ Id = "HalfPoint", Name = "Half a Point Each", Task = "Be part of a Double King Walk" },
-	{ Id = "UnderTable", Name = "Looked Under the Table", Task = "Find all five secrets" },
+	{ Id = "UnderTable", Name = "Looked Under the Table", Task = "Find all nine secrets" },
 }
 
 -- Full-screen menus protect you, but not as a way out of a fight.

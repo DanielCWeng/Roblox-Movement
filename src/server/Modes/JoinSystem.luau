@@ -49,6 +49,7 @@ local function play(session: Session)
 		Fighters.protect(fighter, Game.Spawn.SafeSeconds)
 	end
 	if session.First then
+		session.OfferedUntil = os.clock() + Game.Tutorial.OfferSeconds
 		Publish.toast(session.Player, "Offer", {})
 	end
 end

@@ -181,8 +181,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			Size = UDim2.new(1, -16, 0, 34),
 		})
 		local function yes()
-			Sounds.play("Choose")
-			offeredUntil = 0
+			Sounds.play("Choose") -- the card stays until the lesson begins: the server may say "not now"
 			ClientState.ask("Lesson", "Start")
 		end
 		local function no()

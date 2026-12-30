@@ -72,7 +72,7 @@ return function(T: any)
 		for _, part in parts do
 			T.truthy(part.Anchored, part:GetFullName())
 			local at = part.Position
-			T.truthy(at.Y > Place.Table.FallY - 5, `{part:GetFullName()} at {at}`)
+			T.truthy(at.Y > Place.Drawer.At[2] - Place.Rescue.DrawerSlack, `{part:GetFullName()} at {at}`)
 			T.truthy(
 				math.max(math.abs(at.X), math.abs(at.Z)) < Place.Table.HalfSize + 60,
 				`{part:GetFullName()} at {at}`

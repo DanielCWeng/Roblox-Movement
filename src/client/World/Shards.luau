@@ -147,6 +147,20 @@ function Shards.burst(model: Model, from: Vector3, power: number)
 	Fx.dust(middle, math.clamp(model:GetExtentsSize().Magnitude * 0.4, 2, 6))
 end
 
+-- Somebody hits something that holds. at: on the wall, looking out of it.
+function Shards.impact(at: CFrame, power: number)
+	local weight = if power > 1 then "Heavy" else "Medium"
+	Sounds.play("Wall", at.Position)
+	Camera.shake(weight, at.Position, false)
+	Fx.debris(at.Position, 5 * power, 14)
+	Fx.squares(at, 4 * power, 12, Build.rgb(Config.Art.Colors.Ivory))
+	Fx.ring(at, 5 + 3 * power, 0.2, Build.rgb(Config.Art.Colors.Ivory))
+	if at.LookVector.Y < 0.6 then
+		-- What can't break shows it on the floor below: those walls keep their paint.
+		Fx.crack(at.Position + at.LookVector * 1.5, 2.5 + power)
+	end
+end
+
 -- Crumbs that trickle out of something that is about to give.
 function Shards.trickle(panel: Panel)
 	if Quality.at(panel.At.Position) == 0 then

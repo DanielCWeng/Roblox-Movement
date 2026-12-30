@@ -8,6 +8,7 @@
 local Breaks = require("./Breaks")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local WallBook = require("./WallBook")
 local Walls = require("./Walls")
 
 type Section = { Name: string, Least: number, Supports: { Walls.Wall }, Load: { Walls.Wall }, FallsAt: number? }
@@ -49,9 +50,30 @@ function Collapse.mayGrow(wall: Walls.Wall): boolean
 	return wall.Role ~= "Load" or carried(sections[wall.Section :: string])
 end
 
+-- What only the load above still held: the upper end of a broken column.
+local function hanging(wall: Walls.Wall): { number }
+	local lowest = math.huge
+	for panel in wall.Gone do
+		lowest = math.min(lowest, WallBook.placeOf(wall, panel).Position.Y)
+	end
+	local list = {}
+	for panel in wall.Cut.Panels do
+		if not wall.Gone[panel] and WallBook.placeOf(wall, panel).Position.Y > lowest + 0.5 then
+			table.insert(list, panel)
+		end
+	end
+	return if Walls.holds(wall) then {} else list
+end
+
 local function fall(section: Section)
 	local struck: { Walls.Struck } = {}
 	local from = Vector3.zero
+	for _, wall in section.Supports do
+		local panels = hanging(wall)
+		if #panels > 0 then
+			table.insert(struck, { Wall = wall, Panels = panels })
+		end
+	end
 	for _, wall in section.Load do
 		local panels = {}
 		for panel in wall.Cut.Panels do

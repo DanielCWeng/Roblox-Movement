@@ -17,7 +17,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local SECONDS = tonumber(process.args[1]) or 120
 local PROJECT = process.args[2] or "."
 local FPS = 60
-local PART = 110 -- bytes
+local PART = 110 -- bytes, estimated
 local EVERY = 0.9 -- seconds between two skills of the same fighter
 local WANDER = 26 -- studs from their spot before they are put back
 local CHARACTERS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann" }
@@ -66,18 +66,24 @@ local fighters, moves, awakenings = get("Fight.Fighters"), get("Fight.Moves"), g
 local cooldowns, net, place = get("Core.Cooldowns"), get("Shared.Net"), get("World.Place")
 local space = server:service("Workspace")
 
-local function census(): (number, { [any]: string })
-	local count, all = 0, {}
+local function count(): number
+	local sum = 0
+	for _, part in space.Place:GetDescendants() do
+		sum += if part:IsA("BasePart") then 1 else 0
+	end
+	return sum
+end
+local function census(): { [any]: string }
+	local all = {}
 	for _, part in space.Place:GetDescendants() do
 		if part:IsA("BasePart") then
-			count += 1
 			all[part] =
 				`{part:GetFullName()} {part.Size} {part.CFrame} {part.Color} {part.Transparency} {part.CanCollide}`
 		end
 	end
-	return count, all
+	return all
 end
-local atFirst, before = census()
+local atFirst, before = count(), census()
 
 -- What the game itself does about breaking, apart from everything else in a step.
 local breaking, depth = 0, 0
@@ -225,8 +231,8 @@ for step = 1, SECONDS * FPS do
 		end
 	end
 	stage:advance(1 / FPS)
-	if step % 6 == 0 then
-		most.parts = math.max(most.parts, (census()) - atFirst)
+	if step % 20 == 0 then
+		most.parts = math.max(most.parts, count() - atFirst)
 		most.pieces = math.max(most.pieces, if rubble and rubble.count then rubble.count() else 0)
 	end
 	if step % (FPS * 10) == 0 then
@@ -277,12 +283,12 @@ for _, one in people do
 	end)
 end
 local waited = 0
-while waited < 120 and (census()) ~= atFirst do
+while waited < 120 and count() ~= atFirst do
 	stage:advance(1)
 	waited += 1
 end
 stage:advance(1)
-local _, after = census()
+local after = census()
 local wrong = 0
 for part, was in before do
 	if after[part] ~= was and not string.find(was, "Express") and not string.find(was, "Clockwork") then

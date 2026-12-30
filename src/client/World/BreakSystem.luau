@@ -10,13 +10,11 @@ local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
 
 local Bodies = require("../Bodies")
-local Build = require("../Model/Build")
 local Camera = require("../View/Camera")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
-local Fx = require("../Fx/Fx")
 local Hidden = require("./Hidden")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Motion = require("../Control/Motion")
@@ -24,9 +22,9 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local BreakSounds = require("./BreakSounds")
 local Own = require("../Control/Own")
 local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")
+local Rubble = require("./Rubble")
 local Scars = require("./Scars")
 local Shards = require("./Shards")
-local Sounds = require("../Sound/Sounds")
 local Walls = require("./Walls")
 
 type Known = {
@@ -114,7 +112,30 @@ local function thingsBroken(blow: any)
 	end
 end
 
+-- All that the message is about, as it still stands here.
+local function leaving(message: any): { Instance }
+	local list: { Instance } = {}
+	for _, blow in message.Blows do
+		for _, id in blow.Things or {} do
+			local one = known[id]
+			if one then
+				table.insert(list, one.Model)
+			end
+		end
+		local walls = blow.Walls or {}
+		for i = 1, #walls, 2 do
+			local wall = Walls.get(walls[i])
+			local carrier = wall and wall.Carrier
+			if carrier then
+				table.insert(list, carrier)
+			end
+		end
+	end
+	return list
+end
+
 local function broken(message: any)
+	Rubble.Leaving = leaving(message)
 	for _, blow in message.Blows do
 		if blow.Things then
 			thingsBroken(blow)
@@ -125,6 +146,7 @@ local function broken(message: any)
 			Walls.broken(walls[i], Panels.read(walls[i + 1]), blow.From, blow.Power)
 		end
 	end
+	Rubble.Leaving = {}
 end
 
 local function goesThrough(message: any)
@@ -155,26 +177,14 @@ local function back(message: any)
 	end
 end
 
-local function wallHit(message: any)
-	local at: CFrame = message.At
-	local weight = if message.Power > 1 then "Heavy" else "Medium"
-	Sounds.play("Wall", at.Position)
-	Camera.shake(weight, at.Position, false)
-	Fx.debris(at.Position, 5 * message.Power, 14)
-	Fx.squares(at, 4 * message.Power, 12, Build.rgb(Config.Art.Colors.Ivory))
-	Fx.ring(at, 5 + 3 * message.Power, 0.2, Build.rgb(Config.Art.Colors.Ivory))
-	if at.LookVector.Y < 0.6 then
-		-- What can't break shows it on the floor below: those walls keep their paint.
-		Fx.crack(at.Position + at.LookVector * 1.5, 2.5 + message.Power)
-	end
-end
-
 local handlers: { [string]: (any) -> () } = {
 	Break = broken,
 	Ahead = goesThrough,
 	Creak = creaks,
 	Return = back,
-	Wall = wallHit,
+	Wall = function(message)
+		Shards.impact(message.At, message.Power)
+	end,
 }
 
 local function gap(one: Known, at: Vector3): number
@@ -243,7 +253,7 @@ local function openWalls(at: Vector3, from: Vector3)
 	end
 end
 
-local function ahead()
+local function ahead(dt: number)
 	local body = Bodies.mine()
 	Walls.step(if body then body.Root.Position else nil)
 	if not body then
@@ -251,14 +261,17 @@ local function ahead()
 	end
 	local speed = Motion.speed()
 	local flat = Vector3.new(speed.X, 0, speed.Z)
-	local thrown = Own.isDown() and flat.Magnitude > THROWN_SPEED
-	if not thrown and flat.Magnitude < DASH.Speed then
+	if flat.Magnitude < 1 then
 		return
 	end
 	local here = body.Root.Position
 	local at = here + flat * LOOK_AHEAD
-	if thrown and next(expected) then
-		openWalls(at + flat.Unit * BODY, here - flat.Unit * 2)
+	if next(expected) then
+		openWalls(here + flat * dt * 2, here - flat.Unit * 2) -- no sooner than it must: one sees it
+	end
+	local thrown = Own.isDown() and flat.Magnitude > THROWN_SPEED
+	if not thrown and flat.Magnitude < DASH.Speed then
+		return
 	end
 	for _, one in known do
 		if not one.Here or one.Solid or not (one.Flimsy or (thrown and one.Strength <= 1)) then

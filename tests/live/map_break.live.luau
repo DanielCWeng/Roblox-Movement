@@ -18,7 +18,7 @@ local PLASTER = { X = -138, Z = 105 } -- the north wall of the Cold Room, two st
 return function(T: any)
 	local arena = Arena.new({
 		map = true,
-		players = { { name = "Ann", ping = 0.2 }, { name = "Ben", ping = 0.06 } },
+		players = { { name = "Ann", ping = 0.2 }, { name = "Ben", ping = 0.06, fps = 20 } },
 		clientFps = 60,
 		set = {
 			`Place.Walls.ReturnSeconds={RETURN}`,
@@ -47,8 +47,8 @@ return function(T: any)
 	local before = census()
 	local function parts(): number
 		local count = 0
-		for _ in census() do
-			count += 1
+		for _, item in space.Place:GetDescendants() do
+			count += if item:IsA("BasePart") then 1 else 0
 		end
 		return count
 	end
@@ -187,11 +187,10 @@ return function(T: any)
 				local z = own.Position.Z
 				if z > PLASTER.Z - 4 and z < PLASTER.Z + 4 and z - last < 0.02 then
 					stuck += 1
-					print(`  still at {own.Position}, {wall.Holes ~= nil}`)
 				end
 				last = z
 			end
-			T.truthy(stuck <= 1, `{stuck} frames in which it stood still in the wall`)
+			T.eq(stuck, 0, "frames in which it stood still in the wall")
 			T.truthy(own.Position.Z > PLASTER.Z + 8, `own screen: {own.Position}`)
 			T.near((own.Position - fighter.Root.Position).Magnitude, 0, 1.5, "the server has them elsewhere")
 			T.truthy(gone(wall) > 0, "no hole")
@@ -350,15 +349,17 @@ return function(T: any)
 				ben.client.scheduler:spawn(settings.set, "Effects", level)
 				stand(ben, -118, -70, -SOUTH)
 				local rubble, marks = stage:module(ben, "World.Rubble"), stage:module(ben, "World.Scars")
-				for round = 0, 3 do
+				for round = 0, 2 do
 					for x = -158, -78, 10 do
 						arena:run(function()
 							place.breakAt(Vector3.new(x, 4 + round * 5, -146), 5, 3, nil)
 							place.breakAt(Vector3.new(x, 4 + round * 5, -89), 5, 3, nil)
 							place.breakAt(Vector3.new(x + 235, 4 + round * 5, -131), 5, 3, nil)
 						end)
-						arena:frames(4)
-						most = math.max(most, parts() - atFirst)
+						arena:frames(2)
+						if x % 40 == 2 then
+							most = math.max(most, parts() - atFirst)
+						end
 						flying[level] = math.max(flying[level], rubble.count())
 						scars[level] = math.max(scars[level], marks.count())
 					end

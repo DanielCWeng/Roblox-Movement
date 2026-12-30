@@ -13,7 +13,7 @@ local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")
 export type Trim = {
 	Part: BasePart,
 	Home: Instance,
-	Panels: { number }, -- of its wall, that it hangs on
+	On: { { Wall: Wall, Panels: { number } } }, -- what it hangs on: a strip often runs along several walls
 	Long: Vector3?, -- a strip: its long axis. It loses only the piece in front of the hole
 	Pieces: { BasePart },
 	Whole: boolean,
@@ -45,7 +45,8 @@ export type Wall = {
 export type Struck = { Wall: Wall, Panels: { number }, Firm: boolean? }
 
 local FIRM = { "Board", "Screen", "Dial", "Interest", "Weight" } -- what must keep the wall it hangs on
-local TOUCH = 0.35 -- studs between a wall and what still belongs to it
+local TOUCH = 0.35 -- studs between a wall and one of those
+local HANGS = 0.6 -- studs between a wall and what decorates it
 local STRIP = 6 -- a decoration longer than this is cut, not taken away
 local OVERLAP = 0.3 -- a panel only counts as touched when this much of it is inside
 
@@ -126,25 +127,33 @@ local function enter(part: BasePart, group: Instance)
 	index:add(wall, wall.At, wall.Half)
 end
 
--- What only decorates hangs on the wall it touches most.
+-- What only decorates hangs on the wall it touches most, a strip on all that it touches.
 local function hang(part: BasePart)
-	local best: Wall?, own = nil, {}
-	local half = part.Size / 2 + Vector3.one * TOUCH
+	local half = part.Size / 2 + Vector3.one * HANGS
+	local on: { { Wall: Wall, Panels: { number } } } = {}
 	for _, wall: Wall in index:find(part.Position, half.Magnitude) do
 		local list = reached(wall, part.CFrame, half, 0)
-		if #list > #own then
-			best, own = wall, list
+		if #list > 0 then
+			table.insert(on, { Wall = wall, Panels = list })
 		end
 	end
-	if best then
-		table.insert(best.Trims, {
-			Part = part,
-			Home = part.Parent :: Instance,
-			Panels = own,
-			Long = longAxis(part),
-			Pieces = {},
-			Whole = true,
-		})
+	if #on == 0 then
+		return
+	end
+	table.sort(on, function(a, b)
+		return if #a.Panels == #b.Panels then a.Wall.Id < b.Wall.Id else #a.Panels > #b.Panels
+	end)
+	local long = longAxis(part)
+	local trim: Trim = {
+		Part = part,
+		Home = part.Parent :: Instance,
+		On = if long then on else { on[1] },
+		Long = long,
+		Pieces = {},
+		Whole = true,
+	}
+	for _, one in trim.On do
+		table.insert(one.Wall.Trims, trim)
 	end
 end
 

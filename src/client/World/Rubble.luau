@@ -51,7 +51,9 @@ local STILL = 15 -- studs per second: whatever meets the floor slower than this 
 local DEEP = 70 -- studs down to which a floor is looked for
 local LONGEST = 9 -- seconds in the air, then it has fallen off the world
 
-local Rubble = {}
+local Rubble = {
+	Leaving = {} :: { Instance }, -- what is about to go is still there, but nothing comes to rest on it
+}
 
 local pieces: { Piece } = {} -- oldest first
 local parts: { BasePart } = {}
@@ -63,7 +65,7 @@ ground.FilterType = Enum.RaycastFilterType.Exclude
 ground.RespectCanCollide = true
 
 local function ignore()
-	local out: { Instance } = {}
+	local out = table.clone(Rubble.Leaving)
 	for _, name in { "Fighters", "Effects", "Scenes" } do
 		local folder = workspace:FindFirstChild(name)
 		if folder then

@@ -35,42 +35,47 @@ local function copy(part: BasePart, at: CFrame, size: Vector3): BasePart
 	return piece
 end
 
-local function dressTrim(trim: Trim, wall: Wall)
-	local lost = 0
-	for _, panel in trim.Panels do
-		lost += if wall.Gone[panel] then 1 else 0
+local function dressTrim(trim: Trim)
+	local lost, all = 0, 0
+	for _, one in trim.On do
+		all += #one.Panels
+		for _, panel in one.Panels do
+			lost += if one.Wall.Gone[panel] then 1 else 0
+		end
 	end
 	for _, piece in trim.Pieces do
 		piece:Destroy()
 	end
 	WallDress.Extra -= #trim.Pieces
 	table.clear(trim.Pieces)
-	local whole = lost == 0 or (trim.Long == nil and lost * 2 < #trim.Panels)
+	local long = trim.Long
+	local whole = lost == 0 or (long == nil and lost * 2 < all)
 	if whole ~= trim.Whole then
 		trim.Whole = whole
 		trim.Part.Parent = if whole then trim.Home else nil
 		WallDress.Extra += if whole then 1 else -1
 	end
-	local long = trim.Long
-	if whole or not long or lost == #trim.Panels then
+	if whole or not long or lost == all then
 		return
 	end
 	-- The holes as seen along the strip.
 	local part = trim.Part
 	local holes = {}
-	for _, panel in trim.Panels do
-		if wall.Gone[panel] then
-			local at, half = WallBook.placeOf(wall, panel)
-			local own = part.CFrame:ToObjectSpace(at)
-			local middle, reach = own.Position:Dot(long), Nearby.reach(own, half):Dot(long)
-			table.insert(holes, { middle - reach, middle + reach })
+	for _, one in trim.On do
+		for _, panel in one.Panels do
+			if one.Wall.Gone[panel] then
+				local at, half = WallBook.placeOf(one.Wall, panel)
+				local own = part.CFrame:ToObjectSpace(at)
+				local middle, reach = own.Position:Dot(long), Nearby.reach(own, half):Dot(long)
+				table.insert(holes, { middle - reach, middle + reach })
+			end
 		end
 	end
 	local length = part.Size:Dot(long)
 	for _, rest in Panels.rest(-length / 2, length / 2, holes, SCRAP) do
 		local size = part.Size + long * (rest[2] - rest[1] - length)
 		local piece = copy(part, part.CFrame * CFrame.new(long * (rest[1] + rest[2]) / 2), size)
-		piece.Parent = wall.Holes or wall.Home
+		piece.Parent = trim.Home
 		table.insert(trim.Pieces, piece)
 	end
 	WallDress.Extra += #trim.Pieces
@@ -115,7 +120,7 @@ local function becomeWhole(wall: Wall, holes: Model)
 	end
 	table.clear(wall.Pieces)
 	for _, trim in wall.Trims do
-		dressTrim(trim, wall)
+		dressTrim(trim)
 	end
 	wall.Part.Parent = wall.Home
 	holes:Destroy()
@@ -166,7 +171,7 @@ function WallDress.dress(wall: Wall)
 	wall.Pieces = fresh
 	WallDress.Extra += #fresh
 	for _, trim in wall.Trims do
-		dressTrim(trim, wall)
+		dressTrim(trim)
 	end
 	WallDress.tellState(wall)
 	if not holes.Parent then

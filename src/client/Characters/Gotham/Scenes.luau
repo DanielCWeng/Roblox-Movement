@@ -147,11 +147,11 @@ return {
 			{
 				Name = "Freeze",
 				Seconds = 0.95,
-				From = { Pos = { 2.5, 3, -9.4 }, Look = { -0.3, 4.3, -1 }, Fov = 44, Roll = -5 },
+				From = { Pos = { 6.4, 2.2, -8.6 }, Look = { 0, 4, -2.6 }, Fov = 44, Roll = -5 },
 				Keys = {
-					{ At = 0.32, Pos = { 2.2, 2.8, -9 }, Look = { -0.3, 4.3, -1 }, Fov = 42, Roll = -5, Ease = "Out" },
-					{ At = 0.4, Pos = { 2.3, 3.3, -8 }, Look = { -0.2, 4.5, -2 }, Fov = 32, Roll = 4, Ease = "In" },
-					{ At = 0.71, Pos = { 2.9, 3.4, -9.4 }, Look = { -0.2, 4.2, -3 }, Fov = 42, Roll = 2, Ease = "Out" },
+					{ At = 0.32, Pos = { 6, 2.1, -8.4 }, Look = { 0, 4.1, -2.4 }, Fov = 42, Roll = -5, Ease = "Out" },
+					{ At = 0.4, Pos = { 5.2, 3.2, -7 }, Look = { 0, 4.3, -3 }, Fov = 40, Roll = 4, Ease = "In" },
+					{ At = 0.71, Pos = { 6.4, 3.3, -8.4 }, Look = { 0, 4, -3.6 }, Fov = 44, Roll = 2, Ease = "Out" },
 				},
 				Stand = { { At = { 0, 0, -1 } }, { At = { 0, 0, -5 }, Yaw = 180 } },
 				Out = "Cut",
@@ -162,8 +162,8 @@ return {
 				From = { Pos = { 0, 4.5, -7 }, Look = { 0, 4.4, 0 }, Fov = 44 },
 				Keys = {
 					{ At = 0.72, Pos = { 0, 4.6, -5.8 }, Look = { 0, 4.6, 0 }, Fov = 42, Ease = "Linear" },
-					{ At = 0.86, Pos = { 0.5, 4.5, -4.6 }, Look = { 0, 4.9, 0 }, Fov = 34, Roll = -4, Ease = "Over" },
-					{ At = 1.41, Pos = { 0.5, 4.5, -4.4 }, Look = { 0, 4.9, 0 }, Fov = 33, Roll = -5, Ease = "Linear" },
+					{ At = 0.86, Pos = { 0.6, 4.4, -5.9 }, Look = { 0, 4.6, 0 }, Fov = 37, Roll = -4, Ease = "Over" },
+					{ At = 1.41, Pos = { 0.6, 4.4, -5.6 }, Look = { 0, 4.6, 0 }, Fov = 36, Roll = -5, Ease = "Linear" },
 				},
 				Stand = { { At = { 0, 0, 0 } } },
 				Out = "Cut",
@@ -175,8 +175,8 @@ return {
 				From = { Pos = { 1.7, 3.4, -4.6 }, Look = { 0, 4.5, 0 }, Fov = 40 },
 				Keys = {
 					{ At = 0.34, Pos = { 1.6, 3, -4.6 }, Look = { 0, 4.7, 0 }, Fov = 40, Ease = "Linear" },
-					{ At = 0.62, Pos = { 2.6, 0.9, -6.4 }, Look = { 0, 13, 0 }, Fov = 84, Roll = 9, Ease = "InOut" },
-					{ At = 1, Pos = { 2.4, 0.9, -5.6 }, Look = { 0, 15, 0.5 }, Fov = 90, Roll = 13, Ease = "In" },
+					{ At = 0.62, Pos = { 2.6, 0.8, -6.4 }, Look = { 0, 8.4, 0 }, Fov = 84, Roll = 9, Ease = "InOut" },
+					{ At = 1, Pos = { 2.2, 0.7, -5.4 }, Look = { 0, 8.8, 0.5 }, Fov = 92, Roll = 13, Ease = "In" },
 				},
 				Stand = { false, { At = { 0, 0, 0 } } },
 				Out = "Cut",
@@ -187,8 +187,8 @@ return {
 				From = { Pos = { 21, 3, -23 }, Look = { 3, 8, -6 }, Fov = 58 },
 				Keys = {
 					{ At = 0.3, Pos = { 20.4, 2.8, -22.4 }, Look = { 3, 7.5, -6 }, Fov = 56, Ease = "Linear" },
-					{ At = 0.42, Pos = { 22, 3.4, -25 }, Look = { 3, 8.5, -6 }, Fov = 64, Ease = "Out" },
-					{ At = 1.09, Pos = { 22.6, 3.6, -26 }, Look = { 3, 9, -6 }, Fov = 63, Ease = "Out" },
+					{ At = 0.42, Pos = { 22, 5.6, -25 }, Look = { 3, 8, -6 }, Fov = 62, Ease = "Out" },
+					{ At = 1.09, Pos = { 22.8, 6.4, -26 }, Look = { 3, 8.4, -6 }, Fov = 61, Ease = "Out" },
 				},
 				Stand = { { At = { 15.5, 0, -14 }, Yaw = 90 }, { At = { 0, 0, -5 }, Yaw = 150 } },
 				Out = "Cut",

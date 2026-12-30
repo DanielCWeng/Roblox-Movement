@@ -97,7 +97,17 @@ export type Picture = {
 	Point: Spot?, -- of contact: what the drawing is about; default: the middle of the picture
 	Draw: Drawing?, -- see Scenes/Marks
 	-- A camera of its own, for close-ups: this far from that part; Side 0 is in front of the body, 90 on its right, Up above
-	Close: { Of: number, Part: string, Studs: number, Fov: number, Side: number?, Up: number?, Roll: number? }?,
+	-- Only what lies within Around (1.7) studs of the part is drawn, so that no hand hides a face
+	Close: {
+		Of: number,
+		Part: string,
+		Studs: number,
+		Fov: number,
+		Side: number?,
+		Up: number?,
+		Roll: number?,
+		Around: number?,
+	}?,
 	Roll: number?,
 	Zoom: number?, -- 1.2: a fifth closer than the shot
 }

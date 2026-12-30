@@ -36,6 +36,7 @@ export type Sheet = {
 
 local BRIGHT = 0.35 -- a paper at least this bright counts as a flash
 local FIGURES_AT, FIGURES_DEEP = Canvas.depth(Canvas.BEHIND + 4), 1.08 -- the farthest limb; the edge lies this much deeper
+local AROUND = 1.7 -- studs: what a close-up shows around its part
 local EDGE = 0.12
 local EBONY = Color3.fromRGB(30, 27, 34)
 
@@ -147,12 +148,16 @@ function Pictures.sheet(
 				end
 			end
 		end
+		local close = picture.Close
+		local body = close and cast[close.Of]
+		local part = body and body.Model:FindFirstChild((close :: any).Part, true) :: BasePart?
+		local keep = if close and part then { At = part.Position, Studs = close.Around or AROUND } else nil
 		for index, figure in there do
 			local share = FIGURES_AT / FIGURES_DEEP / far
-			Figures.flat(figure, lens, share, { Body = ink, Mark = eyes, Ink = ink })
+			Figures.flat(figure, lens, share, { Body = ink, Mark = eyes, Ink = ink }, nil, nil, keep)
 			if edge then
 				local outline = figureOf(edges, index, figure.Body, false)
-				Figures.flat(outline, lens, share, { Body = edge }, picture.EdgeWidth or EDGE, FIGURES_DEEP)
+				Figures.flat(outline, lens, share, { Body = edge }, picture.EdgeWidth or EDGE, FIGURES_DEEP, keep)
 			end
 		end
 	end

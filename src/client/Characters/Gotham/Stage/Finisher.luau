@@ -114,7 +114,7 @@ local function lookUp(stage: Stage)
 	stage.Maid:Add(rook)
 	stage:Each(function(t)
 		local u = math.min(1, t / stage.Seconds)
-		rook:PivotTo(spot * CFrame.new(0, 150 * (1 - u) ^ 1.25 + 5.6, 0) * CFrame.Angles(0, u * 0.7, 0))
+		rook:PivotTo(spot * CFrame.new(0, 150 * (1 - u) ^ 1.35 + 3.4, 0) * CFrame.Angles(0, u * 0.7, 0))
 		dark.Brightness = -0.16 * Props.smooth(u * 1.6)
 		dark.Contrast = 0.2 * u
 		dark.Saturation = -0.4 * u
@@ -137,8 +137,8 @@ local function theRook(stage: Stage)
 	stage:Pose(2, "LookUp", { From = 0.6 })
 	stage:Shake(HIT_AT, Vector3.new(0, 1.1, 0), 0.6, 2)
 	stage:Rim(1, BRASS, { Side = 1, Width = 0.1 })
-	stage:Grade({ Contrast = 0.16, Saturation = 0.05 })
-	Air.shatter(stage, HIT_AT, SPOT, 9)
+	stage:Grade({ Contrast = 0.24, Saturation = -0.05, Brightness = -0.07 })
+	Air.shatter(stage, HIT_AT, SPOT, 5.6)
 	Air.dust(stage, HIT_AT, SPOT, 17, { Count = 30, Size = 4.4, Seconds = 1.4 })
 	Air.shock(stage, HIT_AT, SPOT, 30, IVORY)
 	stage:Sound("SceneHouse", HIT_AT)
@@ -199,7 +199,7 @@ end
 local BREAKS_AT = 0.16
 
 local function getOuttaHere(stage: Stage)
-	stage:Pose(1, "GetOut")
+	stage:Pose(1, "GetOut", { From = 0.12 })
 	stage:Rim(1, BRASS, { Side = -1 })
 	stage:Focus(7, 4, 0.35)
 	stage:Shake(BREAKS_AT, Vector3.new(0, 0.12, 0), 0.4, 1)

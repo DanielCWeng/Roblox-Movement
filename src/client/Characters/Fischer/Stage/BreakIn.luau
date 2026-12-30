@@ -4,11 +4,13 @@
 	second. Whoever stands outside sees only the door in the wall (Effects/Rooms).
 ]]
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Door = require("../Door")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Look = require("../Look")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Props = require("./Props")
@@ -60,7 +62,15 @@ local SEEN = 0.55 -- how far the door must be open for him to stand behind it
 
 local function theDoor(stage: Stage)
 	Props.dress(stage, 2, true)
+	stage:Impact(CLICK, { Impacts.gap(Vector3.new(0, 3.6, -33)) })
 	stage:Pose(2, "Doorway", { Speed = 1.2 })
+	stage:Rim(2, Look.White, { Side = 1, Width = 0.1 })
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, -28),
+		Vector3.new(6, 7, 14),
+		{ Color = Look.White, Size = 0.1, Wind = Vector3.new(0, 0.1, 3), At = CLICK }
+	)
 	stage:Sound("SceneLatch", CLICK)
 	stage:Sound("SceneHum", CLICK + 0.05)
 	if not stage.Close then
@@ -87,7 +97,10 @@ local function shoes(stage: Stage)
 	stage:Pose(2, "Walk")
 	for _, step in STEPS do
 		stage:Sound("SceneStep", step.At)
+		stage:Shake(step.At, Vector3.new(0, 0.05, 0), 0.15, 0.3)
+		Air.dust(stage, step.At, Vector3.new(step.X, 0, step.Z), 1.3, { Count = 10, Color = Look.Lamp, Seconds = 0.6 })
 	end
+	stage:Focus(6.5, 2, 0.8)
 	if not stage.Close then
 		return
 	end
@@ -159,6 +172,8 @@ local function theOwner(stage: Stage)
 		return
 	end
 	Spot.fill(stage, Vector3.new(-1, 7, -13), 0.7)
+	stage:Rim(1, Look.Lamp, { Side = -1 })
+	stage:Focus(8, 4, 0.4)
 	local show = sign(stage, string.upper(Names.text(domain.Name)))
 	for i = 0, 4 do
 		stage:Sound("ScenePop", GOES_OUT + i * 0.09)
@@ -172,6 +187,13 @@ local function notMyBoard(stage: Stage)
 	Props.dress(stage, 2, true)
 	stage:World("Black")
 	stage:Pose(2, "Buttons", { Speed = 1.1 })
+	stage:Rim(2, Look.White, { Side = 1 })
+	Air.motes(
+		stage,
+		Vector3.new(0, 5, -16),
+		Vector3.new(7, 9, 7),
+		{ Color = Look.White, Size = 0.06, Wind = Vector3.new(0.1, -0.2, 0) }
+	)
 	stage:Sound("SceneRoom")
 	if not stage.Close then
 		return

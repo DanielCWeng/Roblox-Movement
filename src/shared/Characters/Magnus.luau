@@ -209,6 +209,7 @@ return Types.character({
 			Startup = 24,
 			Active = 12,
 			Recovery = 20,
+			Cut = true,
 			Cooldown = 13,
 			Family = "Area",
 			Hit = {
@@ -309,7 +310,12 @@ return Types.character({
 			ShortMarks = { Swap = 1.75, Rule = 2.45, Return = 2.45 },
 		},
 		Awakening = { Full = 3.5, Short = 1.7, Marks = {}, ShortMarks = {} },
-		Finisher = { Full = 3.6, Short = 1.6, Marks = { Hit = 0.5 }, ShortMarks = { Hit = 0.4 } },
+		Finisher = { Full = 5, Short = 1.9, Marks = { Hit = 1.22 }, ShortMarks = { Hit = 0.42 } },
+		Strike = { Full = 1.85, Cut = true, Marks = {}, ShortMarks = {} },
+		Answer = { Full = 1.2, Cut = true, Marks = {}, ShortMarks = {} },
+		LastHit = { Full = 2.35, Cut = true, Marks = {}, ShortMarks = {} },
+		Entrance = { Full = 2.25, Cut = true, Marks = {}, ShortMarks = {} },
+		Victory = { Full = 2.25, Cut = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
 		Awakening = "Fine. I'll play.",

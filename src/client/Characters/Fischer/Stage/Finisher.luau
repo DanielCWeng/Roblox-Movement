@@ -1,11 +1,13 @@
 --!strict
 -- Standing Ovation, shot by shot. docs/v3/scenes/fischer.md. The thrown queen is in the world; the hall is only on the photograph.
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
 local Furniture = require("../Furniture")
 local HeroHand = require("../../../Model/HeroHand")
+local Impacts = require("./Impacts")
 local Look = require("../Look")
 local People = require("./People")
 local Pieces = require("../../../Model/Pieces")
@@ -52,20 +54,42 @@ local function flying(at: Vector3, way: Vector3): CFrame
 	return CFrame.lookAlong(at, way) * CFrame.Angles(-math.pi / 2, 0, 0) * CFrame.new(0, -QUEEN * 0.5, 0)
 end
 
+local LAST_AT = 0.32
+
+-- His last blow: over in a third of a second, and then three pictures of it.
 local function opening(stage: Stage)
 	photograph(stage)
-	stage:Pose(1, "M1_4", { From = 0.24, Speed = 0.1, Fade = 0 })
-	stage:Pose(2, "Struck", { From = 0.08, Speed = 0.12, Fade = 0 })
-	stage:Sound("SceneStop")
+	stage:Impact(LAST_AT, Impacts.hit(1, "RightHand"))
+	stage:Strike(1, "M1_4", LAST_AT, { Fade = 0, Speed = 0.8 })
+	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.25 })
+	stage:Pose(2, "Struck", { At = LAST_AT, Fade = 0, Speed = 0.7 })
+	stage:Twos(0, LAST_AT - 0.06)
+	stage:Rim(1, Look.White, { Side = -1 })
+	stage:Rim(2, Look.Grey, { Side = 1 })
+	stage:Smear(1, "RightHand", LAST_AT - 0.07, 0.13, Look.White)
+	stage:Shake(LAST_AT, Vector3.new(0.45, 0.1, 0), 0.25, 4)
+	stage:Sound("SceneStop", LAST_AT)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, -2),
+		Vector3.new(10, 7, 10),
+		{ Color = Look.Paper, Size = 0.08, Wind = Vector3.new(0.2, -0.3, 0) }
+	)
+	Air.dust(stage, LAST_AT, Vector3.new(0, 0, -5), 3.4, { Color = Look.Grey, Count = 12 })
 end
 
 local LEAVES = 0.2 -- seconds into the shot: contact of the pose
 
 local function theQueen(stage: Stage)
 	photograph(stage)
+	stage:Impact(stage.Seconds - 0.19, Impacts.queen(Vector3.new(1.9, 1, -TARGET)))
 	Props.dress(stage, 1, stage.Cast[1] ~= nil and not (stage.Cast[1] :: Body).Model:GetAttribute("Awake"))
 	stage:World("Hall")
 	stage:Pose(1, "SpearThrow")
+	stage:Rim(1, Look.White, { Side = 1, To = 0.4 })
+	stage:Rim(2, Look.White, { Side = 1, At = 0.4 })
+	stage:Whip(LEAVES, 0.22, 0)
+	stage:Shake(stage.Seconds, Vector3.new(0, 0.6, 0), 0.3, 3)
 	Spot.fill(stage, Vector3.new(6, 8, -4), 1)
 	Spot.fill(stage, Vector3.new(4, 8, -16), 1)
 	stage:Pose(2, "Stare", { Speed = 0.5 })
@@ -139,6 +163,13 @@ local function onePersonStands(stage: Stage)
 	stage:Pose(1, "Waits")
 	stage:Pose(2, "GuardBreak", { From = 0.55, Speed = 0.25 })
 	Spot.fill(stage, Vector3.new(-2, 7, -1), 0.8)
+	stage:Rim(2, Look.White, { Side = -1 })
+	Air.motes(
+		stage,
+		Vector3.new(0, 5, -8),
+		Vector3.new(16, 9, 18),
+		{ Color = Look.Paper, Size = 0.1, Count = 50, Wind = Vector3.new(0.3, -0.2, 0.2) }
+	)
 	if not stage.Close then
 		return
 	end
@@ -172,6 +203,14 @@ local function theKing(stage: Stage)
 	if not stage.Close then
 		return
 	end
+	stage:Focus(6.4, 2, 0.7)
+	stage:Shake(LIES, Vector3.new(0, 0.05, 0), 0.15, 0.6)
+	Air.motes(
+		stage,
+		Vector3.new(0.4, 3.5, 0),
+		Vector3.new(5, 5, 5),
+		{ Color = Look.Paper, Size = 0.05, Wind = Vector3.new(0.1, -0.15, 0) }
+	)
 	stage:Sound("SceneHallQuiet")
 	stage:Sound("SceneKing", LIES - 0.03)
 	Spot.fill(stage, Vector3.new(4, 6, -6), 1)
@@ -228,6 +267,14 @@ local function heNods(stage: Stage)
 	stage:World("Hall")
 	stage:Pose(1, "Nods", { Speed = 1.15 })
 	Spot.fill(stage, Vector3.new(-3, 6.5, -6), 1)
+	stage:Rim(1, Look.White, { Side = 1 })
+	stage:Focus(6, 3, 0.55)
+	Air.motes(
+		stage,
+		Vector3.new(0, 5, 2),
+		Vector3.new(12, 8, 12),
+		{ Color = Look.Paper, Size = 0.09, Wind = Vector3.new(0.3, -0.4, 0) }
+	)
 	if not stage.Close then
 		return
 	end

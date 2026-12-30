@@ -196,7 +196,7 @@ end
 { Paper = CREAM, Ink = INK, Edge = BRASS, Point = { Of = 1, Part = "RightHand" }, Zoom = 1.2, Roll = -6, Seconds = 0.07,
 	Draw = Marks.all({ Marks.lines(INK), Marks.burst({ INK, BRASS, CREAM }, 0.8) }) }
 ```
-- `Close = { Of = 1, Part = "Head", Studs = 2, Fov = 34, Side = 20 }` gives a picture its own camera: an eye, a fist. The same faces and hands as always, only huge and flat.
+- `Close = { Of = 1, Part = "Head", Studs = 2, Fov = 34, Side = 20 }` gives a picture its own camera: an eye, a fist. The same faces and hands as always, only huge and flat. Only parts within `Around` studs (default 1.2) of that part are drawn, so that a raised hand can't cover an eye.
 - Marks: `lines`, `burst`, `cracks`, `streaks`, `squares` (our halftone is a chessboard), `slash`, `slit`. Your own shapes: a function `(canvas, x, y, random, u)` with `Spike`, `Block` and `Disc`; `Gotham/Stage/Impacts.luau` draws a "!!" and an analysis arrow.
 - **Rules.** Two to four pictures, each clearly different: light, then dark, then your colour. 0.05 to 0.1 s each. One sequence per shot, and not in every shot: two or three in a full scene, one in a cut. The pose under it must be the contact, not the way there. Each character has their own shapes and colours; `Scenes/Blows` makes a plain set from the data's colours.
 - **Light-sensitive people:** a bright picture counts as a flash. The two per second are shared with `Fx.flash`; one more is shown as its negative. Reds are toned down. With "Bright flashes" off, shake at 0, effects on Low or Roblox's reduced motion, the whole sequence is one soft dark still.

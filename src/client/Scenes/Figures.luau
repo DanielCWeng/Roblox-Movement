@@ -45,6 +45,7 @@ local function copy(part: BasePart, parent: Instance): BasePart
 	made.CanCollide, made.CanQuery, made.CanTouch, made.CastShadow = false, false, false, false
 	made.Material = NEON
 	made.Reflectance = 0
+	made.LocalTransparencyModifier = 0 -- the original may be out of the picture right now
 	made.CFrame = Pool.Away
 	made.Parent = parent
 	return made

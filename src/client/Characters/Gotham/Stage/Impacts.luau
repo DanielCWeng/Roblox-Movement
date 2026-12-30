@@ -164,7 +164,7 @@ function Impacts.blunder(of: number): { Picture }
 			Ink = BRASS,
 			Edge = INK,
 			Eyes = INK,
-			Close = { Of = of, Part = "Head", Studs = 2.1, Fov = 40, Side = -14, Up = 0.1, Roll = 9 },
+			Close = { Of = of, Part = "Head", Studs = 2.1, Fov = 40, Side = -14, Up = 0.1, Roll = 9, Around = 0.9 },
 			Point = { Of = of, Part = "Head" },
 			Draw = Marks.all({
 				Marks.lines(VIOLET, { Inner = 0.85, Wide = 0.16, Count = 30 }),

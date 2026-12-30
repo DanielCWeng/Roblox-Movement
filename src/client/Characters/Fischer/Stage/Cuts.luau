@@ -3,6 +3,7 @@
 -- docs/v3/scenes/fischer.md
 
 local Air = require("../../../Scenes/Air")
+local Case = require("../Case")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local Door = require("../Door")
@@ -57,7 +58,13 @@ local function theDoor(stage: Stage)
 	stage:Rim(2, Look.White, { Side = -1 })
 	stage:Sound("SceneLatch", 0.04)
 	photograph(stage, Vector3.new(0, 4, -8))
-	Air.dust(stage, 0, Vector3.new(0, 0, -6), 5, { Way = Vector3.new(0, 0, -1), Color = Look.Grey })
+	Air.dust(
+		stage,
+		0,
+		Vector3.new(0, 0, -6),
+		4,
+		{ Way = Vector3.new(0, 0, -1), Color = Look.Grey, Count = 8, Size = 0.9 }
+	)
 	if stage.Close then
 		local door = Door.new(stage.Folder, stage.Maid, 14)
 		stage:Each(function(t)
@@ -123,11 +130,18 @@ end
 
 local FALLS, LANDS = 0.06, 0.5
 
+local function emptyHands(stage: Stage)
+	local own = stage.Cast[1]
+	Props.dress(stage, 1, own ~= nil and not own.Model:GetAttribute("Awake"))
+end
+
 local function hasSatDown(stage: Stage)
+	emptyHands(stage)
 	stage:World("Black")
 	stage:Pose(1, "Seated", { From = 0.05, Speed = 1.1 })
 	stage:Pose(2, "Stagger", { From = 0.1, Speed = 0.35 })
 	stage:Rim(1, Look.White, { Side = 1 })
+	stage:Rim(2, Look.White, { Side = -1 })
 	stage:Shake(LANDS, Vector3.new(0, 0.08, 0), 0.2, 0.5)
 	stage:Sound("SceneCreak", 0.02)
 	stage:Sound("SceneFalls", LANDS - 0.05)
@@ -135,6 +149,7 @@ local function hasSatDown(stage: Stage)
 	if stage.Close then
 		Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 4.4 })(stage.Origin, 1)
 		Spot.fill(stage, Vector3.new(-3, 6, -7), 0.9)
+		Spot.fill(stage, Vector3.new(-3, 7, 3), 1.2) -- on the one who falls
 		Chair.new(stage.Folder, stage.Maid).Place(stage.Origin, 0)
 	end
 	stage:Each(function(t)
@@ -155,6 +170,7 @@ end
 local APPEARS = 0.5
 
 local function theEmptyChair(stage: Stage)
+	emptyHands(stage)
 	stage:World("Black")
 	stage:Impact(APPEARS, { Impacts.eyes(1, 0.1) })
 	stage:Pose(1, "Seated", { From = 0.1, Speed = 1.1 })
@@ -178,6 +194,7 @@ local function theEmptyChair(stage: Stage)
 end
 
 local function theOtherSide(stage: Stage)
+	emptyHands(stage)
 	stage:Pose(1, "Waits")
 	stage:Pose(2, "Stand")
 	stage:Rim(1, Look.White, { Side = -1 })
@@ -187,6 +204,7 @@ local function theOtherSide(stage: Stage)
 end
 
 local function timesUp(stage: Stage)
+	emptyHands(stage)
 	stage:Pose(1, "LooksAtWatch", { From = 0.1, Speed = 0.8 })
 	stage:Rim(1, Look.White, { Side = 1 })
 	stage:Focus(5, 3, 0.5)
@@ -199,6 +217,10 @@ end
 local LEAVES_BY = CFrame.new(0, 0, 9)
 
 local function next(stage: Stage)
+	local own = stage.Cast[1]
+	if own and own.Character.Id == "Fischer" then
+		Case.empty(own, stage.Maid, true) -- he takes the briefcase with him, nothing else
+	end
 	stage:Pose(1, "Walk", { Fade = 0 })
 	stage:Rim(1, Look.White, { Side = -1 })
 	stage:Sound("SceneStep", 0.12)

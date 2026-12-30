@@ -8,7 +8,7 @@ local ClientTypes = require("../../ClientTypes")
 type Stage = ClientTypes.Stage
 
 local CONTACT = 0.38
-local MIDDLE = Vector3.new(0, 4.1, -2.2)
+local MIDDLE = Vector3.new(0, 4.1, -3.2)
 
 local function rims(stage: Stage)
 	-- Each is lit by the colour of the other one.
@@ -27,7 +27,7 @@ local function bothStrike(stage: Stage)
 	stage:Shake(CONTACT, Vector3.new(0.5, 0.3, 0), 0.25, 4)
 	stage:Grade({ Saturation = -0.25, Contrast = 0.2 })
 	rims(stage)
-	Air.dust(stage, CONTACT, Vector3.new(0, 0.2, -2.2), 7)
+	Air.dust(stage, CONTACT, Vector3.new(0, 0.2, -3.2), 7)
 	Air.shock(stage, CONTACT, MIDDLE, 9, Color3.fromRGB(246, 238, 220), 0.3, CFrame.Angles(math.pi / 2, 0, 0))
 	stage:Sound("HitHeavy", CONTACT)
 end
@@ -57,9 +57,9 @@ local function apart(stage: Stage)
 	stage:Pose(1, "SlidesBack")
 	stage:Pose(2, "SlidesBack")
 	stage:Shake(0, Vector3.new(0, 0.5, 0), 0.3, 2)
-	Air.shatter(stage, 0, Vector3.new(0, 0, -2.2), 4.5, { Hang = 0.1 })
+	Air.shatter(stage, 0, Vector3.new(0, 0, -3.2), 4.5, { Hang = 0.1 })
 	Air.dust(stage, 0, Vector3.new(0, 0.2, 1), 6, { Way = Vector3.new(0, 0, 1) })
-	Air.dust(stage, 0, Vector3.new(0, 0.2, -5.4), 6, { Way = Vector3.new(0, 0, -1) })
+	Air.dust(stage, 0, Vector3.new(0, 0.2, -7.4), 6, { Way = Vector3.new(0, 0, -1) })
 	stage:Sound("Rumble")
 end
 

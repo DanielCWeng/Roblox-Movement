@@ -25,6 +25,17 @@ local Awakenings = {}
 
 local awake: { [Fighter]: boolean } = {}
 
+-- Set by Domains: why this fighter can't open one now.
+Awakenings.DomainRefusal = nil :: ((Fighter) -> string?)?
+
+local function openDomain(fighter: Fighter, moveId: string): (boolean, string?)
+	local reason = if moveId == "Domain" and Awakenings.DomainRefusal then Awakenings.DomainRefusal(fighter) else nil
+	if reason then
+		return false, reason
+	end
+	return Moves.start(fighter, moveId, fighter.Aim)
+end
+
 function Awakenings.isAwake(fighter: Fighter): boolean
 	return awake[fighter] == true
 end
@@ -142,14 +153,14 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 		elseif now < fighter.Eval.domainRetryAt then
 			return false, "Cooldown"
 		end
-		return Moves.start(fighter, move, fighter.Aim)
+		return openDomain(fighter, move)
 	elseif not meterFull(fighter) then
 		return false, "Meter"
 	elseif character.Awakening.Opens == "Domain" then
 		if now < fighter.Eval.domainRetryAt then
 			return false, "Cooldown"
 		end
-		return Moves.start(fighter, "Domain", fighter.Aim)
+		return openDomain(fighter, "Domain")
 	end
 	local can, why = Moves.canAct(fighter)
 	if not can then

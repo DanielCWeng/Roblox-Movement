@@ -6,6 +6,7 @@
 
 local RunService = game:GetService("RunService")
 
+local Clash = require("./Clash")
 local Domains = require("./Domains")
 local Fighters = require("./Fighters")
 local History = require("../Body/History")
@@ -31,6 +32,7 @@ local function step(dt: number)
 	Minions.step(dt)
 	Scenes.step() -- marks and ends
 	Domains.step(dt)
+	Clash.step()
 	History.record() -- where everybody is, for the next attacks
 	MoveBudget.step(dt)
 end

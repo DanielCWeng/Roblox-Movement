@@ -50,8 +50,13 @@ Fight.Domain = {
 	CastRadius = 40,
 	FloorRadius = 60,
 	MarkDistance = 16, -- where caster and victims stand when the world has changed
+	ArcDegrees = 28, -- between two victims, on the circle around the caster
 	SafeSecondsAfter = 0.3,
+	ShellRadius = 18, -- what it looks like from outside
+	ShellHeight = 18,
 	ShellHealth = 100, -- people outside can break it
+	CloseSeconds = 0.6, -- the world falls apart around them, then they are back
+	EmptySeconds = 1.2, -- it closes when nobody but the owner is left
 	ShellMapDamageMultiplier = 2,
 	CancelKeepsEval = 0.5,
 	MinSecondsBetweenPerVictim = 20,
@@ -66,11 +71,20 @@ Fight.Clash = {
 	HitsToWin = 16, -- the seam moves 60 / 16 studs per hit
 	WarnLead = 8,
 	LoserRefund = 0.75,
+	DamageShare = 0.4, -- of a punch; it never kills
 	FinalSeconds = 3,
 }
 
-Fight.KingWalk =
-	{ ClashWindowSeconds = 1.5, ClashRange = 20, Heal = 15, TruceSeconds = 3, BurstRadius = 14, EndApart = 18 }
+Fight.KingWalk = {
+	ClashWindowSeconds = 1.5,
+	ClashRange = 20,
+	Heal = 15,
+	TruceSeconds = 3,
+	BurstRadius = 14,
+	EndApart = 18,
+	-- What the laughter does to whoever stands too close.
+	Burst = { Damage = 5, Down = 45, Stop = 6, Launch = { Distance = 14, Height = 5 }, Shake = "Medium" },
+}
 
 Fight.Scenes = {
 	MaxSeconds = 9,

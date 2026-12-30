@@ -169,8 +169,8 @@ export type Domain = {
 }
 
 export type DomainRules = {
-	Opened: ((Domain) -> ())?, -- the moment everybody can move
-	Step: ((Domain, dt: number) -> ())?,
+	Opened: ((Domain) -> ())?, -- the mark "Rule": the guaranteed effect. Everybody is still locked in the scene
+	Step: ((Domain, dt: number) -> ())?, -- from the moment everybody can move
 	Acted: ((Domain, Fighter, what: string) -> ())?, -- "M1", "Dash", "Skill", "Block"
 	Hit: ((Domain, Blow) -> ())?, -- before the kits' own BeforeHit
 	Closed: ((Domain, reason: string) -> ())?,

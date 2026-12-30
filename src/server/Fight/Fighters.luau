@@ -43,6 +43,7 @@ local Fighters = {}
 local byId = Tell.Everybody
 local times = Tell.Times
 local protectedUntil: { [Fighter]: number } = {} -- os.clock
+local truces: { [Fighter]: { With: Fighter, EndsAt: number } } = setmetatable({}, { __mode = "k" }) :: any
 local lastId = 0
 
 local folder = Instance.new("Folder")
@@ -235,6 +236,18 @@ function Fighters.near(arena: string, at: Vector3, radius: number): { Fighter }
 	return found
 end
 
+-- These two can't hurt each other for so long.
+function Fighters.truce(a: Fighter, b: Fighter, seconds: number)
+	local ends = os.clock() + seconds
+	truces[a] = { With = b, EndsAt = ends }
+	truces[b] = { With = a, EndsAt = ends }
+end
+
+local function haveTruce(a: Fighter, b: Fighter): boolean
+	local truce = truces[a]
+	return truce ~= nil and truce.With == b and os.clock() < truce.EndsAt
+end
+
 -- Same arena, not the same team, neither of them safe, both alive, and Modes has nothing against it.
 function Fighters.canHurt(attacker: Fighter, victim: Fighter): boolean
 	return attacker ~= victim
@@ -244,6 +257,7 @@ function Fighters.canHurt(attacker: Fighter, victim: Fighter): boolean
 		and not victim.Safe
 		and not attacker.State.dead
 		and not victim.State.dead
+		and not haveTruce(attacker, victim)
 		and (Rules.MayFight == nil or Rules.MayFight(attacker, victim))
 end
 

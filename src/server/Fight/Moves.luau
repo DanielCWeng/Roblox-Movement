@@ -34,6 +34,9 @@ local Moves = {}
 
 local shared: { [string]: FightTypes.Behaviour } = {}
 
+-- Set by Clash: a reason, if this fighter may not use this move where they are now.
+Moves.Forbidden = nil :: ((fighter: Fighter, moveId: string) -> string?)?
+
 -- Adds a shared behaviour. Body/ uses it for the M1s and the front dash strike.
 function Moves.register(kind: string, behaviour: FightTypes.Behaviour)
 	shared[kind] = behaviour
@@ -176,6 +179,10 @@ local function refusal(fighter: Fighter, moveId: string, move: Types.Move): stri
 		return "Cooldown"
 	elseif MoveClass.of(moveId) == "M1" and ComboChain.isLocked(fighter.Chain, now) then
 		return "Cooldown"
+	end
+	local forbidden = Moves.Forbidden and Moves.Forbidden(fighter, moveId)
+	if forbidden then
+		return forbidden
 	end
 	if fighter.Kit.CanStart then
 		local ok, reason = fighter.Kit.CanStart(fighter, moveId)

@@ -34,12 +34,14 @@ export type Scene = {
 	-- After a wind-up: these are taken along, and from now on everybody in it is locked and safe.
 	Join: (Scene, victims: { Fighter }) -> (),
 	Stop: (Scene, reason: string) -> (),
+	Ended: ((reason: string) -> ())?, -- set by whoever plays it: "Done", "CasterLeft", "NobodyLeft" or what Stop was given
 }
 
 export type Options = {
 	Domain: number?, -- the slot whose world it opens
 	WindUp: boolean?, -- starts with the caster alone, who can still be hit; Join takes the others in
 	Short: boolean?, -- decided by somebody else
+	ShortLocks: { Fighter }?, -- in the short version only these are locked and shown it
 }
 
 type Waiting = { At: number, Thread: thread }
@@ -205,6 +207,9 @@ local function finish(state: State, reason: string)
 	if reason ~= "Done" then
 		Net.tell("Scene", nil, { Kind = "Stop", Scene = state.Scene.Id, Reason = reason })
 	end
+	if state.Scene.Ended then
+		state.Scene.Ended(reason)
+	end
 	Events.SceneEnded:Fire(state.Scene.Name, state.Scene.Cast)
 end
 
@@ -277,14 +282,15 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 	}
 	scene.EndsAt = state.StartedAt + lengthOf(state)
 	running[scene] = state
+	local involved: { Fighter } = if short and how.ShortLocks then how.ShortLocks :: any else cast
 	if not how.WindUp then
-		for _, fighter in cast do
+		for _, fighter in involved do
 			lock(state, fighter)
 		end
-		remember(owner, name, cast)
+		remember(owner, name, involved)
 		Events.SceneStarted:Fire(name, scene.Cast)
 	end
-	tellPlay(state, cast)
+	tellPlay(state, involved)
 	return scene
 end
 

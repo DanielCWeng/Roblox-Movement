@@ -41,16 +41,15 @@ local function run(fn: () -> ())
 	server.scheduler:spawn(fn)
 end
 
-local fighters, scenes, domains = get("Fight.Fighters"), get("Fight.Scenes"), get("Fight.Domains")
-local sparring, events, awakenings = get("Sparring.Sparring"), get("Server.Events"), get("Fight.Awakenings")
+local fighters, scenes = get("Fight.Fighters"), get("Fight.Scenes")
+local sparring, partners, events = get("Sparring.Sparring"), get("Sparring.Partner"), get("Server.Events")
 local config, state = get("Shared.Config"), get("Core.FighterState")
 
 local random = Types.Random.new(SEED)
--- The brains roll their dice with math.random of the game; another seed is another evening.
+for _ = 1, SEED * 7 do
+	server.random:NextNumber() -- the brains roll their dice with it: another seed is another evening
+end
 run(function()
-	for _ = 1, SEED * 7 do
-		server.env.math.random()
-	end
 	for _, fighter in table.clone(fighters.all()) do
 		sparring.removePartner(fighter)
 	end
@@ -59,6 +58,7 @@ end)
 type Side = {
 	Id: string,
 	Fighter: any,
+	Partner: any, -- server/Sparring/Partner: the brain and its hands
 	Dealt: number,
 	Combo: { Damage: number, From: number, Moves: { string } }?,
 	FreeSince: number?,
@@ -169,17 +169,12 @@ local function begin(spot: number, pair: { string })
 	local x, z = ((spot - 1) % 3 - 1) * APART * 2, (math.floor((spot - 1) / 3) - 0.5) * APART * 2
 	local function add(index: number): Side
 		local at = CFrame.lookAt(Vector3.new(x, 0, z + (if index == 1 then 9 else -9)), Vector3.new(x, 0, z))
-		local fighter = sparring.addPartner({
-			Character = pair[index],
-			Difficulty = DIFFICULTY,
-			At = at,
-			Arena = `Bench{spot}`,
-			StaysDown = true,
-		})
+		local fighter = fighters.spawn({ Character = pair[index], At = at, Arena = `Bench{spot}` })
 		fighter.Eval.value = config.Fight.Eval.Max * METER
 		return {
 			Id = pair[index],
 			Fighter = fighter,
+			Partner = partners.new(fighter, DIFFICULTY, at),
 			Dealt = 0,
 			Combo = nil,
 			FreeSince = nil,
@@ -191,6 +186,7 @@ local function begin(spot: number, pair: { string })
 	end
 	run(function()
 		local a, b = add(1), add(2)
+		a.Partner.Rival, b.Partner.Rival = b.Fighter, a.Fighter
 		fights[spot] = { Spot = spot, Sides = { a, b }, Began = stage:now(), Winner = nil, EndedAt = nil, Told = false }
 	end)
 end
@@ -267,10 +263,20 @@ local function finish(fight: Fight)
 	end
 	fights[fight.Spot] = nil
 	run(function()
-		sparring.removePartner(a.Fighter)
-		sparring.removePartner(b.Fighter)
+		fighters.remove(a.Fighter)
+		fighters.remove(b.Fighter)
 	end)
 end
+
+run(function()
+	server:service("RunService").Heartbeat:Connect(function(dt)
+		for _, fight in fights do
+			for _, side in fight.Sides do
+				partners.step(side.Partner, dt)
+			end
+		end
+	end)
+end)
 
 local began, done = os.clock(), 0
 while #waiting > 0 or next(fights) do

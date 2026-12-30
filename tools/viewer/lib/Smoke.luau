@@ -18,29 +18,20 @@ local KEYS = {
 	"MouseButton1",
 	"MouseButton1",
 	"MouseButton1",
-	"MouseButton2",
 	"F",
 	"Q",
 	"One",
 	"Two",
 	"Three",
 	"Four",
-	"Five",
 	"R",
 	"G",
 	"E",
-	"T",
-	"Z",
-	"X",
-	"C",
-	"V",
 	"Space",
 	"LeftShift",
-	"LeftControl",
-	"M",
-	"P",
-	"Tab",
 }
+local PAGES = { "M", "C", "B", "Tab" } -- they stop the fight, so whoever opens one closes it again
+local OPENS, READS = 0.03, 0.8 -- how likely with each press; for how many seconds
 local DIRECTIONS = { "W", "A", "S", "D" }
 
 local REFEREE_EVERY = 1.2 -- seconds
@@ -115,7 +106,7 @@ function Smoke.run(options: any): { string }
 	world:advance(1)
 	local seen = { Knockouts = 0, Scenes = 0, Domains = 0 }
 	local whistle, nextWhistle = referee(world, random, options.characters or { "Gotham" }, seen), 0
-	local held = {}
+	local held, pages = {}, {}
 	local finish = world.time + (options.seconds or 20)
 	while world.time < finish do
 		if world.time >= nextWhistle then
@@ -137,6 +128,15 @@ function Smoke.run(options: any): { string }
 					list[key] = world.time + seconds
 					c:input(key, true)
 				end
+			end
+			local page = pages[i]
+			if page and world.time >= page.Until then
+				press(page.Key, 0.05)
+				pages[i] = nil
+			elseif not page and random:NextNumber() < OPENS then
+				local key = PAGES[random:NextInteger(1, #PAGES)]
+				pages[i] = { Key = key, Until = world.time + READS }
+				press(key, 0.05)
 			end
 			press(DIRECTIONS[random:NextInteger(1, 4)], random:NextNumber(0.1, 0.6))
 			press(KEYS[random:NextInteger(1, #KEYS)], random:NextNumber(0.05, 0.5))

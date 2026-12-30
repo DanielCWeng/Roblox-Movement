@@ -28,6 +28,7 @@ function Crowd.new(options: { [string]: any }?): any
 	local o = table.clone(options or {})
 	local guests = o.guests or 1
 	o.players = {}
+	o.title = o.title ~= false
 	o.set = table.clone(o.set or {})
 	if not o.map then
 		table.insert(o.set, "Place.Empty=true")

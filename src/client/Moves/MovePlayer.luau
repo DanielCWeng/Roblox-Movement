@@ -10,4 +10,7 @@ local MovePlayer = {}
 -- For the move list and tests: play a move on a mannequin, without a server.
 function MovePlayer.preview(_model: Model, _character: string, _moveId: string) end
 
+-- Training: draws the shapes of all hits near the player while they are active.
+function MovePlayer.showHitboxes(_on: boolean) end
+
 return MovePlayer

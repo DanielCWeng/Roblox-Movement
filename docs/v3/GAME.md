@@ -84,7 +84,7 @@ Gamepad: D-pad left accepts while the card is visible; on touch the card is a bu
 ## 7. Training
 
 The place is described in MAP.md. Rules here:
-- Board at each bay, hold E: *Dummy does:* Stand, Block, Block after first hit, Hit back, Dash, Throw, Jump. *Partner:* Easy, Normal, Hard, any character. *For me:* no cooldowns, full meter, endless awakening. *Show:* frame bar, hit boxes, damage and stun numbers. All only valid inside the bay and only for you.
+- Board at each bay, hold E: *Dummy does:* Stand, Block, Block after first hit, Hit back, Dash, Throw, Jump. *Partner:* Easy, Normal, Hard, any character. *For me:* no cooldowns, full meter, endless awakening. *Show:* frame bar (client `Events.CastSeen`, `CastOver`, `HitSeen`), hit boxes (`MovePlayer.showHitboxes`), damage and stun numbers. All only valid inside the bay and only for you.
 - Frame bar: the last two moves as coloured strips (wind-up, active, recovery), with "you're free {n} frames earlier/later".
 - **Combo lessons:** the verified routes of each character (`shared/Combos.luau`; also on the move page). Each shows the buttons, lights them up when it's time, and says at which step it broke. No reward except a tick.
 - Dummies heal when left alone for 5 s. K.O.s here count for nothing.
@@ -158,6 +158,10 @@ Each is one module in `client/Screens/`; the frame of the interface (`Screens/Ki
 | Settings | menu | Four pages from `Config/Settings`; every change works at once; "Back to normal" per page |
 | PrivateServer | menu, owner | `Config.Game.PrivateServer.Options` |
 | Problem | trouble | One sentence and what you can do: profile not loaded ("Nothing will be saved this time"), server closing, lost connection |
+
+**Shapes of screens.** Designed for 1280×720 and 844×390; everything also works on a tablet (1024×768), in **portrait** (390×844) and on a TV (1920×1080, scale 1.5, nothing within 5 % of the edge). In portrait: HUD strip (health, Eval lying down above it, clock) in the middle third above the buttons, buttons as in landscape but M1 at the
+bottom right and skills in a row of four above it, stick bottom left; menus take the full width and become one column, lists scroll, the main action sticks to the bottom; character select shows the figure on top and the text below. Cutscenes in portrait: no bars, the camera's FOV is widened so that the middle 4:3 of the shot fits the width.
+Nothing may need a mouse: with a gamepad alone every screen can be opened, used and left.
 
 **Rule for menus in a running fight:** the menu covers the right 60 % at most; you keep standing there and can be hit within 5 s of the last blow. Characters, Shop, Settings protect you after that, for 30 s at most.
 
@@ -248,5 +252,5 @@ Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?
 ## 16. How it's checked
 
 1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune.
-2. **Viewer:** every screen at 1280×720, 844×390 and 1024×768 (tablet) with the longest names and in the setting for colour blindness; no overlap, nothing under 48 px on touch, everything reachable by gamepad focus.
+2. **Viewer:** every screen at 1280×720, 844×390, 390×844, 1024×768 and 1920×1080 with the longest names and in the setting for colour blindness; no overlap, nothing under 48 px on touch, everything reachable by gamepad focus.
 3. **By a person in Studio:** the first five minutes as a stranger; a duel with a friend; buying with test products as soon as ids exist.

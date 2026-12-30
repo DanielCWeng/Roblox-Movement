@@ -40,6 +40,8 @@ src/client/      -> StarterPlayerScripts.Client
   Screens/ Modes/ World/
 ```
 
+**Shared Kinds that take parameters** (data file → behaviour): `Barrage`: `Every`. `Grab`: `Params.HoldFrames`. `Counter`: `Counter`, `Params.CooldownWhenItLands`, `ProjectileDodge`, `SendsProjectilesBack`. `Projectile`: `Params.Speed`, `Range`, `Radius`, `Gravity`. `Strike`: `Hit` or `Hits`.
+
 **Require** by path: `./Sibling`, `../Folder/Module`, `@game/ReplicatedStorage/Shared/...`. In an `init.luau`, `./` is the folder that contains the module's folder, `@self/` its own.
 What a Lune test loads (`shared/Core`, `shared/Config`, `shared/Characters`, `Scenes.luau`) must not use `@game/` or Roblox globals.
 
@@ -206,6 +208,7 @@ On the clash and the break-in the same coordinates hold: `Cast[1]` is the first 
 
 ## 8. Dummies, sparring, minions
 
+- MODES asks for them through `Sparring/Sparring`.
 - Dummies and partners are normal fighters without a `Player`. They press buttons through `InputIntake.press`, so nobody writes special cases. The server moves their bodies (`Push`, `Humanoid:MoveTo`), and Facing has a server version in `Body/`.
 - Minions are not fighters: a point, a radius, some health. Drawn by clients. They hit through `Hits.deal` in the name of their owner.
 

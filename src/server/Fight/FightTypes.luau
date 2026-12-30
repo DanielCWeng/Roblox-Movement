@@ -46,6 +46,7 @@ export type Fighter = {
 	Special: string,
 	Cast: Cast?, -- the move being done
 	Aim: Aim, -- the latest from this fighter
+	Training: { [string]: boolean }, -- NoCooldowns, FullMeter, EndlessAwakening; set by Modes, only in the bays
 	Memory: { [string]: any }, -- free for the character plug-in; emptied on a K.O. unless the name starts with "Keep"
 	Maid: Maid, -- cleaned on a K.O. or when the fighter is removed
 }

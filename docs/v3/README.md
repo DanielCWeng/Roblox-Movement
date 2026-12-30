@@ -1,0 +1,14 @@
+# Design of Chess Shenanigans, version 3
+
+| Page | Answers |
+|---|---|
+| [GAME.md](GAME.md) | What happens from joining to leaving? Screens, duels, progression, saved data |
+| [FEEL.md](FEEL.md) | How does it react? Movement, dashes, hits, facing with and without shift lock, camera, input |
+| [CHARACTERS.md](CHARACTERS.md) | Rules all six share; one page per character |
+| [CUTSCENES.md](CUTSCENES.md) | Domains, awakenings, finishers; shot lists in [scenes/](scenes) |
+| [ART.md](ART.md) | What does it look and sound like? |
+| [MAP.md](MAP.md) | Where does it take place? |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How is the code cut up, who calls whom? |
+| [PLAN.md](PLAN.md) | Who builds which file, and when is it finished? |
+
+Content rules: [guardrails](../guardrails.md). If a page and a data file give different numbers, the data file is right; correct the page.

@@ -19,6 +19,7 @@ local Write = require("../Kit/Write")
 
 local HIGH = 50
 local NUMBERS = 146
+local KEYS = 50 -- a column for the keys, where the device has any
 
 type Line = {
 	Id: string,
@@ -159,6 +160,7 @@ export type Options = {
 function MoveRows.fill(scroll: Instance, options: Options, from: number?)
 	local character = options.Character
 	local colors = Theme.character(character)
+	local left = if KeyCap.text("M1") == "" then 12 else 8 + KEYS
 	for i, line in lines(character, options.Awakened) do
 		local order = (from or 0) + i * 2
 		local isOpen = options.Open == line.Id
@@ -176,7 +178,7 @@ function MoveRows.fill(scroll: Instance, options: Options, from: number?)
 		})
 		local inlay = Make("Frame", {
 			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, 22, 0.5, 0),
+			Position = UDim2.new(0, left, 0.5, 0),
 			Size = UDim2.fromOffset(40, 40),
 			BackgroundColor3 = colors.Ink,
 			Parent = row,
@@ -188,24 +190,27 @@ function MoveRows.fill(scroll: Instance, options: Options, from: number?)
 			Parent = inlay,
 		}, { Paper = "Ivory", Main = colors.Main, Accent = colors.Accent })
 		if line.Button then
+			local long = #KeyCap.text(line.Button) > 2
 			KeyCap.of(line.Button, {
-				AnchorPoint = Vector2.new(0, 0.5),
-				Position = UDim2.fromOffset(-12, 0),
-				Parent = inlay,
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.new(0, 6 + KEYS / 2, 0.5, 0),
+				Size = UDim2.fromOffset(if long then KEYS - 8 else 26, 24),
+				TextSize = if long then Look.Tiny else Look.Small,
+				Parent = row,
 			})
 		end
 		Write.fit(row, line.Name, 13, {
 			Font = "Display",
 			TextSize = Look.Big - 2,
-			Position = UDim2.new(0, 72, 0.5, if line.Small then -22 else -13),
-			Size = UDim2.new(1, -72 - NUMBERS, 0, 26),
+			Position = UDim2.new(0, left + 50, 0.5, if line.Small then -22 else -13),
+			Size = UDim2.new(1, -left - 50 - NUMBERS, 0, 26),
 		})
 		if line.Small then
 			Write.line(row, line.Small, {
 				TextSize = Look.Tiny,
 				TextColor3 = "Quiet",
-				Position = UDim2.new(0, 72, 0.5, 4),
-				Size = UDim2.new(1, -72 - NUMBERS, 0, 16),
+				Position = UDim2.new(0, left + 50, 0.5, 4),
+				Size = UDim2.new(1, -left - 50 - NUMBERS, 0, 16),
 			})
 		end
 		local function number(text: string, sign: string, right: number)

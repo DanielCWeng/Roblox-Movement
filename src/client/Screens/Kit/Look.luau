@@ -54,7 +54,7 @@ return {
 	FadeSeconds = 0.1,
 
 	-- The shelf with the figures, in studs
-	Booth = { Between = 5.5, Forward = 4, Fov = 32 },
+	Booth = { Between = 5.5, Forward = 4, Fov = 32, Above = 0.08 },
 
 	-- Answers of the server
 	AnswerSeconds = 3,

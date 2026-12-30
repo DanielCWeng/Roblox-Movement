@@ -8,7 +8,6 @@ local Bodies = require("../Bodies")
 local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
 local Emblem = require("./Shared/Emblem")
-local Focus = require("./Kit/Focus")
 local HealthBar = require("./Kit/HealthBar")
 local Look = require("./Kit/Look")
 local Motion = require("./Kit/Motion")
@@ -24,13 +23,13 @@ local Write = require("./Kit/Write")
 local WIDTH = 600
 local HIGH = 78
 
-local Watch = { Order = Look.Layers.Strips, Holds = true }
+local Watch = { Order = Look.Layers.Strips, Holds = true, Focus = Words.BackIn }
 
 function Watch.Shows(now: Now.Now): boolean
 	return now.Phase == "Watching" and not now.InScene and now.Page == nil
 end
 
-function Watch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
+function Watch.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
 	local width = math.min(WIDTH, shape.Width - 24)
 	local tall = width < 560 -- names above, tiles below
 	local face, whole = Sheet({
@@ -97,10 +96,6 @@ function Watch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 	local emblem: Frame? = nil
 	local known: ClientTypes.Body? = nil
 	Motion.enter(whole, 0, Look.SlideFrom)
-	Focus.claim(root, Words.BackIn)
-	maid:Add(function()
-		Focus.release(root)
-	end)
 	return function(dt)
 		local id = ClientState.State.Watching
 		local body = if id then Bodies.get(id) else nil

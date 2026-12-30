@@ -37,7 +37,7 @@ local PAWNS = 5
 local HEAD = 122
 local HEAD_COMPACT = 92
 local HEAD_NARROW = 68
-local KIT_COMPACT = 200 -- on a phone held sideways it stands beside the name, or two moves would be all one sees
+local KIT_COMPACT = 180 -- on a phone held sideways it stands beside the name, or two moves would be all one sees
 
 local booth: Booth.Booth? = nil
 local leaving = false
@@ -112,7 +112,7 @@ local function header(face: Frame, character: any, width: number, shape: Shape.S
 	})
 	for i = 1, PAWNS do
 		Sign(Signs.button("Pawn"), {
-			Position = UDim2.fromOffset(110 + (i - 1) * 22, if compact then 39 else 59),
+			Position = UDim2.fromOffset(if narrow then 62 + i * 13 else 88 + i * 22, if compact then 39 else 59),
 			Size = 24,
 			Parent = face,
 		}, { Paper = if i <= character.Difficulty then "Ebony" else "Rule" })

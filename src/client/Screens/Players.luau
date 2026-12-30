@@ -176,10 +176,13 @@ return {
 				Index = i,
 				Mine = isMine,
 				Chosen = isOpen,
-				OnPress = function()
-					page.Keep.Open = if isOpen then nil else one.UserId
-					page:redraw()
-				end,
+				Walkable = true,
+				OnPress = if isMine
+					then nil
+					else function()
+						page.Keep.Open = if isOpen then nil else one.UserId
+						page:redraw()
+					end,
 			})
 			Sign(Signs.button(one.Rank), {
 				AnchorPoint = Vector2.new(0, 0.5),

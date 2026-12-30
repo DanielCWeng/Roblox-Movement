@@ -45,7 +45,7 @@ function EvalBar.new(props: { [string]: any }, options: { Lying: boolean?, TextS
 	local text = Make("TextLabel", {
 		Name = "Value",
 		Font = "Clock",
-		TextSize = options.TextSize or Look.Tiny,
+		TextSize = options.TextSize or Look.Tiny + 1,
 		AnchorPoint = Vector2.new(0, 1),
 		Position = UDim2.fromScale(0, 1),
 		Size = if lying then UDim2.new(0, foot, 1, 0) else UDim2.new(1, 0, 0, foot),

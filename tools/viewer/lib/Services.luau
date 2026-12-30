@@ -372,7 +372,7 @@ ClassDb.methods("UserInputService", {
 	GetKeysPressed = function(self)
 		local out = {}
 		for name in self[MACHINE].keys do
-			table.insert(out, self[MACHINE]:inputObject(name, "Begin"))
+			table.insert(out, (self[MACHINE]:inputObject(name, "Begin")))
 		end
 		return out
 	end,

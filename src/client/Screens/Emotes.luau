@@ -12,6 +12,7 @@ local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
+local Notice = require("./Shared/Notice")
 local Pages = require("./Kit/Pages")
 local Progress = require("./Shared/Progress")
 local Row = require("./Kit/Row")
@@ -103,6 +104,8 @@ return {
 						Ask("WheelSet", `{field}:{emote.Id}`, { "Profile" })
 					elseif emote.Price then
 						page:open("Shop", "Emote")
+					else
+						Notice.Said:Fire(needs(emote))
 					end
 				end,
 			})

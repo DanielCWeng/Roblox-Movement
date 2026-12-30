@@ -176,6 +176,9 @@ end
 -- Called once, by ControlSystem.
 function Input.listen()
 	setDevice(UserInputService:GetLastInputType())
+	if UserInputService.GamepadEnabled and not UserInputService.KeyboardEnabled and not UserInputService.TouchEnabled then
+		setDevice(I.Gamepad1) -- a console, before the first button
+	end
 	UserInputService.LastInputTypeChanged:Connect(setDevice)
 	UserInputService.InputBegan:Connect(function(input, taken)
 		setDevice(input.UserInputType)

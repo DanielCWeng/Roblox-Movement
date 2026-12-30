@@ -24,6 +24,7 @@ function Visit.new(stage: any, player: any)
 			Input = find("Control.Input"),
 			Pages = find("Kit.Pages"),
 			Now = find("Shared.Now"),
+			Notice = find("Shared.Notice"),
 			Practice = find("Shared.Practice"),
 			Combos = find("Shared.Combos"),
 			Workspace = player.client:service("Workspace"),
@@ -94,17 +95,18 @@ function Visit:vitals(change: { [string]: any }?)
 	end)
 end
 
-function Visit:show(scene: any)
+-- wait: for how long, instead of what the scene asks for to look its best.
+function Visit:show(scene: any, wait: number?)
 	if self.Undo then
 		self.Undo(self)
 	end
 	self.Undo = scene.Undo
 	self:reset()
 	-- Toasts and subtitles of the scene before run out.
-	self.Stage:advance(if self.Noisy then 7 else 0.3)
+	self.Stage:advance(if self.Noisy then 7 elseif wait then 0.05 else 0.3)
 	self.Noisy = scene.Noisy
 	scene.Do(self)
-	self.Stage:advance(scene.Wait or 0.7)
+	self.Stage:advance(wait or scene.Wait or 0.7)
 end
 
 return Visit

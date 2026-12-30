@@ -323,14 +323,24 @@ return {
 			visit:vitals()
 			visit:run(function(game)
 				for id, body in game.Bodies.all() do
-					if id > 0 and body ~= game.Bodies.mine() and body.Player then
-						game.ClientState.State.Nearby = { Duel = body.Player.UserId, Join = id }
+					if id > 0 and body ~= game.Bodies.mine() then
+						game.ClientState.State.Nearby = { Duel = 101, Join = id }
 					end
 				end
 			end)
 		end,
 	},
-	page("MoveButtons"),
+	{
+		Name = "MoveButtons",
+		Skip = function(visit)
+			return not visit.Player.client.screen.touch
+		end,
+		Do = function(visit)
+			visit:run(function(game)
+				game.Pages.open("MoveButtons")
+			end)
+		end,
+	},
 	page("Players"),
 	page("Settings"),
 	page("Tasks"),

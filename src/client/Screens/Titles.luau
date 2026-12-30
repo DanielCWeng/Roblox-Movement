@@ -77,7 +77,8 @@ return {
 			}, {
 				Index = order,
 				Mine = isWorn,
-				OnPress = if earned
+				Walkable = true,
+				OnPress = if earned and not isWorn
 					then function()
 						wear(id)
 					end

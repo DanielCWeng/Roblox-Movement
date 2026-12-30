@@ -70,6 +70,9 @@ Words.Refused = {
 	Missing = "Not on the board",
 	Traded = "Traded off",
 	Block = "Let go of the block first",
+	NoTime = "Not enough on your clock",
+	TooEarly = "Not yet",
+	Unescapable = "No way out of this one",
 } :: { [string]: string }
 Words.Status = {
 	Zugzwang = { Name = "Zugzwang", Hint = "Any move costs you. Stand still, or pay." },

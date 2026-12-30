@@ -225,7 +225,7 @@ function ScreenCheck.run(client: any): { string }
 			report(`text doesn't fit its box: {nameOf(item)}`)
 		end
 		if item.size < READABLE then
-			report(string.format("text only %.0f px high: %s", item.size, nameOf(item)))
+			report(string.format("text only %.1f px high: %s", item.size, nameOf(item)))
 		end
 		local stands = if outlined(item.object) then nil else contrast(item.object)
 		if stands and stands < CONTRAST then
@@ -288,7 +288,8 @@ function ScreenCheck.run(client: any): { string }
 				)
 			)
 		end
-		if screen.gamepad and not item.object.Selectable then
+		-- A tile with its key drawn on it is pressed with that key.
+		if screen.gamepad and not item.object.Selectable and not item.object:FindFirstChild("Key", true) then
 			report(`a gamepad can't reach it (Selectable is off): {nameOf(item)}`)
 		end
 	end

@@ -27,6 +27,7 @@ local Tile = require("./Kit/Tile")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
+local AWAKENED = 100
 local TABS = { "Moves", "Combos", "Words", "Effects" }
 
 -- The six, to look something up about anybody. Returns how high it is.
@@ -72,7 +73,7 @@ local function combos(page: Pages.Page, scroll: Instance, character: any)
 		local steps = Make("Frame", {
 			Name = "Route",
 			LayoutOrder = 2,
-			Size = UDim2.new(1, 0, 0, RouteSteps.Size + RouteSteps.Below),
+			Size = UDim2.new(1, 0, 0, RouteSteps.height()),
 			Parent = row,
 		})
 		RouteSteps.draw(steps, character, route.Steps, UDim2.new(), page.Width - 40)
@@ -190,27 +191,40 @@ return {
 		if isMoves or tab == "Combos" then
 			-- Emblems and kit side by side where there is room for both.
 			local oneRow = page.Width > 500
-			local width = if oneRow and isMoves then page.Width * 0.56 else page.Width
+			-- A phone held sideways has room for one line only: there the second kit is a single tile.
+			local short = page.Shape.Compact and not page.Shape.Portrait
+			local width = if not isMoves
+				then page.Width
+				elseif oneRow then page.Width * 0.6
+				elseif short then page.Width - AWAKENED - 10
+				else page.Width
 			local high = who(page, character.Id, top, width)
-			if isMoves then
-				Choosers.choice(
-					{
-						Name = "Kit",
-						Position = if oneRow then UDim2.new(0.58, 0, 0, top) else UDim2.fromOffset(0, top + high + 10),
-						Size = UDim2.new(if oneRow then 0.42 else 1, -4, 0, Look.TileHeight),
-						Parent = page.Body,
-					},
-					{ false, true },
-					page.Keep.Awakened == true,
-					function(awakened)
-						page.Keep.Awakened = awakened
-						page.Keep.Open = nil
-						page:redraw()
-					end,
-					Words.Kits
-				)
+			local function show(awakened: boolean)
+				page.Keep.Awakened = awakened
+				page.Keep.Open = nil
+				page:redraw()
 			end
-			top += high + 10 + (if isMoves and not oneRow then Look.TileHeight + 10 else 0)
+			if isMoves and short then
+				Tile.new({
+					Parent = page.Body,
+					Text = Words.Kits[2],
+					TextSize = Look.Small,
+					Chosen = page.Keep.Awakened == true,
+					Position = UDim2.new(1, -AWAKENED - 6, 0, top),
+					Size = UDim2.fromOffset(AWAKENED, Look.TileHeight),
+					OnPress = function()
+						show(not page.Keep.Awakened)
+					end,
+				})
+			elseif isMoves then
+				Choosers.choice({
+					Name = "Kit",
+					Position = if oneRow then UDim2.new(0.62, 0, 0, top) else UDim2.fromOffset(0, top + high + 10),
+					Size = UDim2.new(if oneRow then 0.38 else 1, -4, 0, Look.TileHeight),
+					Parent = page.Body,
+				}, { false, true }, page.Keep.Awakened == true, show, Words.Kits)
+			end
+			top += high + 10 + (if isMoves and not oneRow and not short then Look.TileHeight + 10 else 0)
 		end
 		local scroll = Scroll({
 			Position = UDim2.fromOffset(0, top),
@@ -219,12 +233,14 @@ return {
 			Parent = page.Body,
 		}, page.Keep)
 		if isMoves then
-			Write.line(scroll, Names.text(character.Name), {
-				Font = "Display",
-				TextSize = Look.Big,
-				LayoutOrder = 0,
-				Size = UDim2.new(1, 0, 0, 34),
-			})
+			if not page.Shape.Compact or page.Shape.Portrait then
+				Write.line(scroll, Names.text(character.Name), {
+					Font = "Display",
+					TextSize = Look.Big,
+					LayoutOrder = 0,
+					Size = UDim2.new(1, 0, 0, 38),
+				})
+			end
 			MoveRows.fill(scroll, {
 				Character = character,
 				Awakened = page.Keep.Awakened == true,

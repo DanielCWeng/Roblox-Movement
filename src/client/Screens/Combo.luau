@@ -28,7 +28,7 @@ function Combo.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): 
 		Position = if shape.Portrait
 			then UDim2.fromScale(0.82, 0.36)
 			elseif shape.Compact then UDim2.fromScale(0.26, 0.42)
-			else UDim2.fromScale(0.74, 0.44),
+			else UDim2.fromScale(0.68, 0.3),
 		Size = UDim2.fromOffset(150, 90),
 		Rotation = -5,
 		Visible = false,

@@ -81,11 +81,11 @@ function Choosers.slider(
 	props.Name = props.Name or "Slider"
 	local frame = Make("Frame", props)
 	local side = Look.TileHeight
-	local track = Make("TextButton", {
+	local track = Make("Frame", {
 		Name = "Track",
 		Position = UDim2.new(0, side + 14, 0.5, -Look.TileHeight / 2),
 		Size = UDim2.new(1, -2 * side - 28 - 56, 0, Look.TileHeight),
-		Selectable = false,
+		Active = true, -- a finger on it moves the pawn, not the list
 		Parent = frame,
 	})
 	local ruler = Box({

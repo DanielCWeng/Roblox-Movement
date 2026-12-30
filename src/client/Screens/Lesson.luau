@@ -213,7 +213,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			}),
 			noKey
 		)
-		stopListening = Answer.listen("Lesson", yes, no)
+		stopListening = Answer.listen("Lesson", root, yes, no)
 	end
 
 	local function drawStep(step: { Step: string, Progress: number, Goal: number })
@@ -270,7 +270,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			}),
 			noKey
 		)
-		stopListening = Answer.listen("Lesson", nil, skip)
+		stopListening = Answer.listen("Lesson", root, nil, skip)
 	end
 
 	return function()

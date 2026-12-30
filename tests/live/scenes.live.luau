@@ -3,12 +3,15 @@
 	there must get everything back: camera, light, body, hands. Then a full server, all fighting at once.
 ]]
 
+local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
+local Cast = require("../../tools/viewer/lib/Cast")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local STEP = 0.9 -- seconds between two places to break it off
+local ONLY = process.env.SCENE_OWNER -- one character at a time: the whole file takes over an hour
 
 return function(T)
 	local arena = Arena.new()
@@ -24,6 +27,11 @@ return function(T)
 			end
 		end
 		error("nobody has joined")
+	end
+
+	local function become(character: string)
+		Cast.find(arena.stage):become(watcher, character)
+		arena:frames(30)
 	end
 
 	local function remove(fighter: any)
@@ -78,7 +86,17 @@ return function(T)
 	end
 
 	local function start(scene: any, caster: any, victim: any)
-		if scene.Name == "Domain" then
+		if scene.Name == "Domain" and caster.Character.Awakening.Opens == "Domain" then
+			while arena:get("Fight.Domains").refusal(caster) do
+				arena.stage:advance(1)
+			end
+			arena:run(function()
+				caster.Eval.value = arena:get("Shared.Config").Fight.Eval.Max
+				caster.Eval.domainRetryAt = 0
+				assert(arena:get("Fight.Awakenings").press(caster))
+			end)
+			return
+		elseif scene.Name == "Domain" then
 			arena:run(function()
 				arena:get("Fight.Awakenings").give(caster)
 			end)
@@ -99,9 +117,31 @@ return function(T)
 				{ Owner = "Gotham", Name = "Awakening", Seconds = 3.4, Alone = true },
 				{ Owner = "Shared", Name = "DoubleKingWalk", Seconds = 5.3 },
 				{ Owner = "Gotham", Name = "Domain", Seconds = 8 },
+				{ Owner = "Fischer", Name = "Ultimate", Seconds = 5.2 },
+				{ Owner = "Fischer", Name = "Awakening", Seconds = 3.1, Alone = true },
+				{ Owner = "Fischer", Name = "BreakIn", Seconds = 4.8 },
+				{ Owner = "Fischer", Name = "Finisher", Seconds = 3.7 },
+				{ Owner = "Hikaru", Name = "Finisher", Seconds = 3.4 },
+				{ Owner = "Hikaru", Name = "Awakening", Seconds = 3.4, Alone = true },
+				{ Owner = "Hikaru", Name = "Domain", Seconds = 8.4 },
+				{ Owner = "Witty", Name = "Finisher", Seconds = 3.6 },
+				{ Owner = "Witty", Name = "Awakening", Seconds = 3.8, Alone = true },
+				{ Owner = "Witty", Name = "Domain", Seconds = 8 },
+				{ Owner = "Niemann", Name = "Finisher", Seconds = 3.4 },
+				{ Owner = "Niemann", Name = "Round", Seconds = 2.6 },
+				{ Owner = "Niemann", Name = "Awakening", Seconds = 4.3 },
+				{ Owner = "Niemann", Name = "Domain", Seconds = 6.55 },
+				{ Owner = "Magnus", Name = "Finisher", Seconds = 3.6 },
+				{ Owner = "Magnus", Name = "Awakening", Seconds = 3.5, Alone = true },
+				{ Owner = "Magnus", Name = "Domain", Seconds = 8 },
 			} :: { any }
 		do
+			if ONLY and scene.Owner ~= ONLY then
+				continue
+			end
 			T.it(`{scene.Owner}'s {scene.Name} can be broken off anywhere`, function()
+				local character = if scene.Owner == "Shared" then "Gotham" else scene.Owner
+				become(character)
 				clear()
 				local before = look()
 				local round = 0
@@ -109,7 +149,7 @@ return function(T)
 				while at < scene.Seconds do
 					for _, role in if scene.Alone then { "Watcher" } else { "Caster", "Victim" } do
 						round += 1
-						local other = arena:fighter("Gotham", 100, 92, Vector3.new(100, 0, 100))
+						local other = arena:fighter(character, 100, 92, Vector3.new(100, 0, 100))
 						arena:frames(20)
 						local caster, victim = own(), other
 						if role ~= "Caster" then
@@ -147,41 +187,47 @@ return function(T)
 			end)
 		end
 
-		T.it("twenty people fighting stay inside the limits for effects", function()
-			clear()
-			local limits = arena:get("Shared.Config").Art.Limits.High
-			local pool, paper = arena.stage:module(watcher, "Fx.Pool"), arena.stage:module(watcher, "Fx.Paper")
-			local all = {}
-			for i = 1, 20 do
-				local angle = i / 20 * math.pi * 2
-				local at = Vector3.new(100 + math.cos(angle) * 14, 0, 100 + math.sin(angle) * 14)
-				all[i] = arena:fighter("Gotham", at.X, at.Z, Vector3.new(100, 0, 100))
+		for _, character in { "Gotham", "Fischer", "Hikaru", "Magnus", "Niemann", "Witty" } do
+			if ONLY and character ~= ONLY then
+				continue
 			end
-			arena:frames(30)
-			local mostParts, mostPaper = 0, 0
-			for round = 1, 12 do
-				for i, fighter in all do
-					arena:run(function()
-						fighter.State.hp = fighter.State.maxHp
-					end)
-					if not fighter.Cast then
-						arena:cast(fighter, fighter.Slots[(i + round) % 4 + 1], all[(i + 9) % 20 + 1])
+			T.it(`twenty of {character} fighting stay inside the limits for effects`, function()
+				become(character)
+				clear()
+				local limits = arena:get("Shared.Config").Art.Limits.High
+				local pool, paper = arena.stage:module(watcher, "Fx.Pool"), arena.stage:module(watcher, "Fx.Paper")
+				local all = {}
+				for i = 1, 20 do
+					local angle = i / 20 * math.pi * 2
+					local at = Vector3.new(100 + math.cos(angle) * 14, 0, 100 + math.sin(angle) * 14)
+					all[i] = arena:fighter(character, at.X, at.Z, Vector3.new(100, 0, 100))
+				end
+				arena:frames(30)
+				local mostParts, mostPaper = 0, 0
+				for round = 1, 12 do
+					for i, fighter in all do
+						arena:run(function()
+							fighter.State.hp = fighter.State.maxHp
+						end)
+						if not fighter.Cast then
+							arena:cast(fighter, fighter.Slots[(i + round) % 4 + 1], all[(i + 9) % 20 + 1])
+						end
+					end
+					for _ = 1, 10 do
+						arena:frames(3)
+						mostParts = math.max(mostParts, pool.used())
+						mostPaper = math.max(mostPaper, paper.count())
 					end
 				end
-				for _ = 1, 10 do
-					arena:frames(3)
-					mostParts = math.max(mostParts, pool.used())
-					mostPaper = math.max(mostPaper, paper.count())
-				end
-			end
-			print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper`)
-			T.truthy(mostPaper <= limits.LooseSquares, `{mostPaper} squares`)
-			-- Everybody at the same moment: new effects are small by then, the first ones are not.
-			T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)
-			clear()
-			arena.stage:advance(4)
-			T.truthy(pool.used() < 20, `{pool.used()} parts never came back`)
-		end)
+				print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper`)
+				T.truthy(mostPaper <= limits.LooseSquares, `{mostPaper} squares`)
+				-- Everybody at the same moment: new effects are small by then, the first ones are not.
+				T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)
+				clear()
+				arena.stage:advance(4)
+				T.truthy(pool.used() < 20, `{pool.used()} parts never came back`)
+			end)
+		end
 
 		T.it("nothing went wrong on the way", function()
 			T.eq(table.concat(arena:errors(), "\n"), "")

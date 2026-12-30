@@ -196,11 +196,11 @@ Red lines: safe area. M1 is Brass and biggest. The HUD's own information sits in
 
 ## 8. Light and picture
 
-- **Golden hour, always.** Sun from the west, low: `ClockTime 17.4`, latitude 35, brightness 2.4, warm `ColorShift_Top`, ambient lifted towards Ink so shadows are blue, never black. `Lighting.Technology` is
-  set by hand to Future in the place file; ShadowMap must look good too.
-- **Atmosphere:** density 0.28, colour warm Ivory, haze 1.2, so the giant study behind the table is only a silhouette in warm dust.
-- **Post effects:** Bloom 0.25 / threshold 1.6; colour correction contrast +0.06, saturation +0.05; no depth of field while playing; sun rays 0.05.
-- **Lights:** at most 24 in the entire place, two with shadows (study lamp, tower clock).
+- **Golden hour, always.** Sun from the west, through the window of the study: `ClockTime 16.3` (24° high; lower, and the walls of the houses put every street in the shade), latitude 35, brightness 2.6, warm `ColorShift_Top`, ambient lifted towards Ink so shadows are blue, never black. `LightingStyle`
+  is Realistic, set in `default.project.json`; on weak devices Roblox falls back by itself, and it must look good then, too.
+- **Atmosphere:** density 0.24, colour warm Ivory, haze 1, so the giant study behind the table is only a silhouette in warm dust.
+- **Post effects:** Bloom 0.25 / threshold 1.6; colour correction contrast +0.1, saturation +0.1; no depth of field while playing; sun rays 0.05.
+- **Lights:** at most 24 in the entire place, two with shadows (reading lamp over the books, Cold Room).
 - A district may only change local lamps, never the global light. Global tint belongs to `Fx.tint` and the scenes and always goes back.
 - In every picture of a fight the fighter is the brightest **or** the darkest thing, never in the middle of it.
 

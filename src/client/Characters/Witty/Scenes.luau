@@ -10,8 +10,8 @@ return {
 			{
 				Name = "He's laughing",
 				Seconds = 0.7,
-				From = { Pos = { 0.9, 3.6, -6 }, Look = { 0, 3.6, 0 }, Fov = 40, Roll = -4 },
-				To = { Pos = { 0.6, 4.2, -5 }, Look = { 0, 4.4, 0 }, Fov = 36, Roll = 3 },
+				From = { Pos = { 1.2, 1.5, -6.4 }, Look = { 0, 3.1, -1 }, Fov = 44, Roll = -5 },
+				To = { Pos = { 0.6, 2.2, -5.4 }, Look = { 0, 3.9, -0.6 }, Fov = 40, Roll = 3 },
 				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "InOut",
 				Out = "Cut",
@@ -20,9 +20,9 @@ return {
 			{
 				Name = "A gift",
 				Seconds = 0.55,
-				From = { Pos = { 0, 5.6, 6.4 }, Look = { 0, 4.2, 0 }, Fov = 42 },
-				To = { Pos = { 0, 5, 5.6 }, Look = { 0, 4.4, 0 }, Fov = 38 },
-				Stand = {},
+				From = { Pos = { -0.9, 4.1, -6.6 }, Look = { 0.1, 4, 0 }, Fov = 44, Roll = 3 },
+				To = { Pos = { -0.8, 4.2, -5.9 }, Look = { 0.1, 4.2, 0 }, Fov = 40 },
+				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "Out",
 				Out = "Cut",
 				WindUp = true,
@@ -57,8 +57,8 @@ return {
 			{
 				Name = "Crop circle",
 				Seconds = 1,
-				From = { Pos = { 0, 60, -14.9 }, Look = { 0, 0, -15 }, Fov = 52 },
-				To = { Pos = { 0, 74, -14.9 }, Look = { 0, 0, -15 }, Fov = 52 },
+				From = { Pos = { 0, 24, -7.9 }, Look = { 0, 0, -8 }, Fov = 74, Roll = -14 },
+				To = { Pos = { 0, 47, -7.9 }, Look = { 0, 0, -8 }, Fov = 86, Roll = 4 },
 				Ease = "Out",
 				Out = "Cut",
 			},
@@ -75,8 +75,8 @@ return {
 			{
 				Name = "Perfect",
 				Seconds = 0.7,
-				From = { Pos = { 3.2, 3.4, -10 }, Look = { 0, 6.8, 0 }, Fov = 50 },
-				To = { Pos = { 2.8, 3.4, -9.2 }, Look = { 0, 7.2, 0 }, Fov = 48 },
+				From = { Pos = { -10, 3, -3.6 }, Look = { 0, 5.6, 0.4 }, Fov = 52, Roll = -4 },
+				To = { Pos = { -8.2, 6, -4 }, Look = { 0, 8.1, 0.4 }, Fov = 46, Roll = 2 },
 				Stand = { { At = { 0, 4.2, 1.6 } } },
 				Ease = "Out",
 				Out = "Blend",
@@ -85,6 +85,7 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.8,
+				Stand = {}, -- the fighters themselves are there again
 				Ease = "InOut",
 				Out = "Blend",
 			},
@@ -135,8 +136,8 @@ return {
 			{
 				Name = "Isn't he great",
 				Seconds = 0.5,
-				From = { Pos = { 0, 3.6, -6.5 }, Look = { 0, 5, 0 }, Fov = 52 },
-				To = { Pos = { 0, 3.6, -6 }, Look = { 0, 5.2, 0 }, Fov = 50 },
+				From = { Pos = { 0.6, 1.8, -8 }, Look = { 0, 5.2, 0 }, Fov = 60 },
+				To = { Pos = { 0.4, 1.6, -7.2 }, Look = { 0, 5.6, 0 }, Fov = 62 },
 				Ease = "Out",
 				Out = "Cut",
 				Title = "THE BIG KING",
@@ -145,6 +146,7 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.4,
+				Stand = {}, -- the fighters themselves are there again
 				Ease = "InOut",
 				Out = "Blend",
 			},
@@ -175,28 +177,29 @@ return {
 			{
 				Name = "Up there",
 				Seconds = 0.9,
-				From = { Pos = { -5, 29, -16 }, Look = { 1.4, 33, -6 }, Fov = 56 },
-				To = { Pos = { -4.6, 37, -16 }, Look = { 1.4, 40, -6 }, Fov = 54 },
+				From = { Pos = { -1.8, 27.6, 3.6 }, Look = { 1.7, 31, -6 }, Fov = 58, Roll = 3 },
+				To = { Pos = { -1.4, 35, 3 }, Look = { 1.7, 38.6, -6 }, Fov = 56, Roll = -3 },
 				Stand = {
 					{ At = { 3.4, 27, -6 }, Yaw = 180, To = { 3.4, 35, -6 } },
 					{ At = { 0, 26, -6 }, Yaw = 180, To = { 0, 34, -6 } },
 				},
 				Ease = "Linear",
 				Out = "Cut",
-				Caption = "My gambit... my legacy.",
+				Caption = { Parody = "My gambit... my rules.", Real = "My gambit... my legacy." },
 			},
 			{
 				Name = "Drop",
 				Seconds = 0.9,
 				From = { Pos = { 12, 4, -14 }, Look = { 1, 4, -4 }, Fov = 54 },
 				To = { Pos = { 11, 4, -13 }, Look = { 1, 3.4, -4 }, Fov = 52 },
-				Stand = { { At = { 3.6, 0, -2 }, Yaw = 140 }, { At = { 0, 14, -6 }, Yaw = 180, To = { 0, 0, -6 } } },
+				Stand = { { At = { 3.6, 0, -2 }, Yaw = -35 }, { At = { 0, 14, -6 }, Yaw = 180, To = { 0, 0, -6 } } },
 				Ease = "In",
 				Out = "Cut",
 			},
 			{
 				Name = "Hand back",
 				Seconds = 0.4,
+				Stand = {}, -- the fighters themselves are there again
 				Ease = "InOut",
 				Out = "Blend",
 			},

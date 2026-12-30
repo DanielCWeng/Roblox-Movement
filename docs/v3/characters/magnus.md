@@ -23,15 +23,15 @@ in the room does too.
 | Hair and face | Side-swept light brown hair, half-closed eyes, one brow permanently up |
 | Colours | Old ivory and dull gold on lacquer black. **No red** |
 | Silhouette | Hands in pockets, weight on one leg, one shoulder lower. 8 % bigger than the rest |
-| Awakened | Nothing glows. He stands straight, the blazer is buttoned, the eyes are open. The tint of the world around him goes cold |
+| Awakened | He stands straight and the eyes are open. Over his head a thin crown, drawn as if with a ruler; it doesn't shine. Whoever stands within 14 studs of him sees the world go pale |
 
 ## Body language
 
 - **Idle:** slouches, looks away, rolls the king over his knuckles. Looks at his watch.
 - **Walk and sprint:** hands in pockets, always. Sprinting is a long, annoyed stride, still one hand in the pocket.
 - **Dashes:** forward two huge steps and a shoulder; sideways he simply leans and is elsewhere; back one step, as if letting somebody pass.
-- **M1:** one hand, the other stays in the pocket. 1 back of the hand, 2 palm, 3 the same palm again without looking, 4 a push with one finger that
-  sends them flying. Uppercut: lifts them by the collar. Downslam: a flat hand from above.
+- **M1:** one hand, the other stays in the pocket. 1 back of the hand, 2 palm, 3 the same palm again without looking, 4 one finger, a pause, and
+  they fly. Uppercut: lifts them by the collar. Downslam: a flat hand from above.
 - **Block:** raises the free forearm, looks at his nails. Parry: catches it between two fingers.
 
 ## Numbers
@@ -65,21 +65,21 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Table Slam** | A plain wooden table is suddenly in front of him. The fist goes up slowly | One fist. Everything on the table jumps | The shock runs out along the floor as squares tipping up and falling back, 26 studs; jump it. Low wood boom, then glasses | The table is split; "...sorry." |
-| **Trade** | A hand reaches out, unhurried | Rests on their shoulder; with the other he lifts something out of their chest: a small carved piece, their skill | No impact flash: a soft click, `×` badge, the slot on their HUD drops into a box | He pockets it. After 5 s it hops back |
+| **Table Slam** | A plain wooden table is suddenly in front of him. The fist goes up slowly | One fist. Everything on the table jumps | The shock runs out along the floor as squares tipping up and falling back, 26 studs; jump it. Low wood boom, then the pieces come down | The table lies there in two halves; "...sorry." |
+| **Trade** | A hand reaches out, unhurried | Rests on their shoulder; with the other he lifts something out of their chest: a small carved piece in their colour, on a gold thread that snaps | No impact flash: a soft click, `×` badge, and the piece of that slot (knight, bishop, rook, queen) falls over beside them | He pockets it. After 5 s they have the skill back |
 | **from above** | Falls feet first, bored | Lands standing on their back | Dust square, heavy thud | Steps off |
-| **King Walk** | Hands in pockets, chin up, a small crown of light over him with four points | Walks at them through four hits; each hit puts out one point of the crown | Slow footsteps with a waltz under them. Bump: chest to chest, they fly | Doesn't look back |
-| **Squeeze** | One finger draws a line towards them | Four tiny pushes, each one square further | Every push is a small ivory arrow; pitch goes down | Their guard hangs lower |
-| **Matter of Principle** | Plants both feet, folds his arms | Hits land and nothing happens | Each hit rings like a fingertip on glass; a brass line round his outline gets thicker per beat | The next skill is visibly bigger |
+| **King Walk** | Hands in pockets, chin up, a small gold crown over him with four points | Walks at them through four hits; each hit takes one point off the crown | Every step lays one marble square; the steps count a waltz. Bump: chest to chest, they fly, and an arrow says where to | Doesn't look back |
+| **Squeeze** | One finger draws a line towards them | Four tiny pushes, each one square further | Every push is a pair of small ivory arrows, each pair a little longer, the last one gold; pitch goes down | He can go straight on with M1 |
+| **Matter of Principle** | Plants both feet, arms crossed, chin down | Hits land and nothing happens | Each hit rings like a fingertip on glass; every beat draws a larger gold square around him, and a thin one stays at his height for each beat he has in hand | The next skill is visibly bigger |
 
 **Awakened, Sits Up Straight**
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Every Table** | Both fists this time | Tables stand up in all four directions and split together | A square wave all round, one beat of silence before | Four halves rocking |
-| **Simplify** | Lines five small pieces up in the air | He flicks them off, one after another, straight ahead | Five clicks, each cuts a slice of the picture to grey for two frames | Five bases on the ground |
-| **Queen Trade** | Puts his own queen on the floor | He is across the board, lifts them by the collar, sets them down hard, exactly on a square | Camera goes low as he lifts | Two queens lying side by side |
-| **Zugzwang** | Takes his hand off, leans back, waits | A quiet ring goes out 20 studs. Nothing else | Everything around goes a shade darker; a clock ticks for the ones inside | Whoever acts gets a `??` and a sting |
+| **Every Table** | Four tables, one after the other, as a waiter sets them | Both fists; all four split together | The wave runs all round, 20 studs; jump it | Eight halves sink away |
+| **Simplify** | Five small pieces stand on his open hand | He flicks them off, one after another, straight ahead | Each lands at full size on its own square with a click, each click higher, and falls over | Five feet of pieces on the ground |
+| **Queen Trade** | Puts his own queen on the floor | He is across the board, lifts them by the collar, sets them down hard, exactly on a square | A gold square shows where they will land | Two queens lie there, his and theirs |
+| **Zugzwang** | A chair and a chess clock are there; he sits down. Three ticks | A quiet square goes out 20 studs. Nothing else | For a moment there is little colour left. Around everybody inside stand eight arrows, and each one is blocked | Whoever attacks, dashes or blocks is hurt; whoever waits is not |
 
 ## Passive: Ten Threats
 
@@ -94,14 +94,33 @@ dome: from outside you see a bare board spread over the ground and the tower of 
 
 ## Win, emotes, first words
 
-- **Win pose:** already walking away; stops, comes back, straightens the fallen king, leaves again.
-- **Emotes:** Yawn (whoever stands near yawns too), Board Game Night (loses at a children's game and flips it), Quiet Please, King Shuffle
-  (for two: one step forward, one step back, until one of them laughs).
+- **Win pose:** already walking away; stops, comes back, straightens the fallen king, leaves again. It is played like an emote
+  (`Emotes.Win`), because the king belongs to it; it is not sold and not in the wheel.
+- **Yawn:** whoever stands within 14 studs yawns a moment later.
+- **Board Game Night:** a children's board on a crate. He slides, thinks, and flips it.
+- **Quiet, Please:** finger to the lips; bars of noise around him go flat.
+- **King Shuffle:** for two, one step forward, one step back. Alone he does it with an ivory king.
+
+## Decided while building
+
+- **The wave** of Table Slam and Every Table starts 8 studs out (nobody can react to the fist itself) and runs at 120 studs a second.
+  Whoever has their feet off the floor when it passes is safe. For players the server waits up to 0.25 s, so that a jump
+  made in time on a slow line counts.
+- **The tables are his**, not the map's: one is simply there, as if it had been all the time.
+- **Trade** takes the skill they are using at that moment, otherwise the ready one with the longest cooldown.
+- **King Walk** bumps by itself when somebody in front is within 4.5 studs; the second press does it earlier. The sparring partner
+  starts it from up to 24 studs.
+- **Squeeze** counts as six threats: one for each hit, two more on the last. Squeeze and four punches are exactly ten.
+- **Awakened skills** wear armour for one hit at half damage. Punches don't.
+- **Matter of Principle:** three beats of 40 frames. Each beat gives the next skill 2 damage and 15 % size, for five seconds, once.
+- **Own chair** (`Chair.luau`): the shared one is as high as a bar stool. **Clothes and face** grow with him (`Costume.sizeOf`),
+  because he is 8 % larger than what the shared builder expects.
+- **Two of him:** the second one's pawns stand in a wider circle, and each counts his own threats.
 
 ## Playing him, playing against him
 
 - **With him:** you will not catch anybody. Make them come: King Walk eats four hits, Principle eats three and makes the next slam 30 %
   larger. Trade the skill they need, not the one they have just used.
-- **Against him:** he is late, always. Jump the slam, dash when the crown appears, keep moving so that the ten threats
+- **Against him:** he is late, always. Jump the slam, walk round him when the crown appears, keep moving so that the ten threats
   run out. Throws don't work while he stands on principle, waiting does.
 - **Shift lock:** King Walk turns at 90 degrees per second with the camera; circle him close and he can't follow.

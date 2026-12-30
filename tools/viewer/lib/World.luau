@@ -682,7 +682,7 @@ function World:join(settings: { [string]: any }): any
 	local player = Instances.create(self.server, "Player")
 	player[PROPS].Name = settings.name
 	player[PROPS].DisplayName = settings.displayName or settings.name
-	self.lastUserId = (self.lastUserId or 1000) + 1
+	self.lastUserId = (self.lastUserId or 7_000_000_000) + 1 -- as long as they are nowadays
 	player[PROPS].UserId = settings.userId or self.lastUserId
 	player[PROPS].AccountAge = 400
 	for _, key in { "CameraMaxZoomDistance", "CameraMinZoomDistance", "CameraMode" } do

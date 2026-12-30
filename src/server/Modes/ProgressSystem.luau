@@ -4,7 +4,6 @@
 
 local Bays = require("./Bays")
 local Blows = require("./Blows")
-local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Daily = require("./Daily")
 local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
@@ -15,7 +14,6 @@ local Titles = require("./Titles")
 
 type Fighter = FightTypes.Fighter
 
-local EXPRESS = Config.Place.Express.Damage
 local SENT_SECONDS = 3 -- a push onto the rails counts this long
 local FIRST_PUNCHES = "^M1_[123]" -- whatever else begins with M1_ ends a string
 
@@ -47,19 +45,14 @@ local function landed(blow: FightTypes.Blow)
 	end
 end
 
--- The tram takes exactly so much, on its rails, and nobody's blow did it: then it was the tram.
-local function watchTracks(fighter: Fighter)
-	local before = fighter.State.hp
-	fighter.Maid:Connect(fighter.Model:GetAttributeChangedSignal("Health"), function()
-		local lost = before - fighter.State.hp
-		before = fighter.State.hp
-		if (lost == EXPRESS or (lost > 0 and before <= 0)) and Blows.onTracks(fighter) then
-			local by = Blows.lastBy(fighter, SENT_SECONDS)
-			if by and by.Player and not Blows.isFresh(fighter) then
-				Daily.count(by.Player, "Express", 1)
-			end
+-- Whoever had just pushed them onto the rails has sent them there.
+local function hurt(victim: Fighter, _: number, source: string)
+	if source == "RookExpress" then
+		local by = Blows.lastBy(victim, SENT_SECONDS)
+		if by and by.Player then
+			Daily.count(by.Player, "Express", 1)
 		end
-	end)
+	end
 end
 
 return {
@@ -68,7 +61,7 @@ return {
 		Titles.watch()
 		Progress.watch()
 		Events.HitLanded:Connect(landed)
-		Events.FighterSpawned:Connect(watchTracks)
+		Events.Hurt:Connect(hurt)
 		Events.Awakened:Connect(function(fighter)
 			if fighter.Player and next(fighter.Training) == nil then
 				Daily.count(fighter.Player, "Awakenings", 1)

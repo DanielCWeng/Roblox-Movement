@@ -64,7 +64,7 @@ local CHANNELS: { [string]: Channel } = {
 			Check = Check.fields({
 				Name = Check.text(32),
 				Text = Check.optional(Check.text(64)),
-				Number = Check.optional(Check.number(-1e6, 1e6)),
+				Number = Check.optional(Check.id),
 				Flag = Check.optional(Check.boolean),
 			}),
 		},

@@ -28,9 +28,9 @@ type Notes = {
 
 local CARD = Config.Game.KnockoutCard
 local KEEP_SECONDS = Config.Fight.Knockout.CreditSeconds
-local PUNCH = "^M1_"
+local PUNCH, ANY_PUNCH = "^M1_", "M1_" -- all four are written down as one
+local GAVE_UP = "Reset"
 local BIG_COOLDOWN = 6 -- a move with at least this much is one people wait for
-local SAME_MOMENT = 0.05
 local TOGETHER_SECONDS = 5 -- two people inside this time are two at once
 
 local Blows = {}
@@ -47,12 +47,25 @@ local function notesOf(fighter: Fighter): Notes
 end
 
 -- The words for the K.O. card. Punches are one line, whichever of the four it was.
-local function nameOf(by: Fighter, move: string): string
+local function nameOf(by: Fighter?, move: string): string
 	if string.find(move, PUNCH) then
 		return CARD.Punches
 	end
-	local data = by.Character.Moves[move]
+	local character = by and by.Character
+	local data: { Name: any }? = if character then character.Moves[move] else nil
+	if character and not data and character.Domain and character.Domain.Id == move then
+		data = character.Domain :: any
+	end
 	return if data then Names.text(data.Name) else CARD.Sources[move] or CARD.Sources.Other
+end
+
+local function hurt(victim: Fighter, amount: number, source: string, by: Fighter?)
+	Town.fought(victim)
+	if by then
+		Town.fought(by)
+	end
+	local move = if string.find(source, PUNCH) then ANY_PUNCH else source
+	Blame.note(notesOf(victim).Ledger, by, move, amount, os.clock(), KEEP_SECONDS)
 end
 
 local function landed(blow: FightTypes.Blow)
@@ -62,10 +75,6 @@ local function landed(blow: FightTypes.Blow)
 	local own = notesOf(victim)
 	if blow.Outcome == "Dodged" or blow.Outcome == "Parried" or blow.Outcome == "Countered" then
 		return
-	end
-	if blow.Damage > 0 then
-		local move = if string.find(blow.MoveId, PUNCH) then "M1_" else blow.MoveId
-		Blame.note(own.Ledger, blow.Attacker, move, blow.Damage, now, KEEP_SECONDS)
 	end
 	if blow.Outcome == "GuardBreak" then
 		own.GuardBrokenAt = now
@@ -84,21 +93,23 @@ end
 -- Whoever touched them last, if that was within the time.
 function Blows.lastBy(victim: Fighter, seconds: number): Fighter?
 	local ledger = notesOf(victim).Ledger
-	local last = ledger[#ledger]
-	return if last and os.clock() - last.At <= seconds then last.By else nil
-end
-
--- Was somebody's own blow the last thing that happened to them, just now?
-function Blows.isFresh(victim: Fighter): boolean
-	local ledger = notesOf(victim).Ledger
-	local last = ledger[#ledger]
-	return last ~= nil and os.clock() - last.At < SAME_MOMENT
+	for i = #ledger, 1, -1 do
+		if os.clock() - ledger[i].At > seconds then
+			break
+		elseif ledger[i].By then
+			return ledger[i].By
+		end
+	end
+	return nil
 end
 
 -- The lines of the K.O. card: what hurt most, and how much it was all together.
 function Blows.lines(victim: Fighter, by: Fighter?): ({ { Name: string, Damage: number } }, number)
 	local lines, sum = {}, 0
 	for _, line in Blame.moves(notesOf(victim).Ledger, by, os.clock(), KEEP_SECONDS) do
+		if line.Move == GAVE_UP then
+			continue
+		end
 		sum += line.Amount
 		if #lines < CARD.Lines then
 			table.insert(lines, { Name = nameOf(line.By, line.Move), Damage = math.round(line.Amount) })
@@ -107,19 +118,11 @@ function Blows.lines(victim: Fighter, by: Fighter?): ({ { Name: string, Damage: 
 	return lines, math.round(sum)
 end
 
--- What it was in the end. Damage that is no blow (the Express, a wall) isn't in the ledger, so the place says it.
+-- What it was in the end.
 function Blows.last(victim: Fighter): string
 	local ledger = notesOf(victim).Ledger
 	local last = ledger[#ledger]
-	if Blows.isFresh(victim) then
-		return nameOf(last.By, last.Move)
-	end
-	return if Blows.onTracks(victim) then CARD.Sources.RookExpress else CARD.Sources.Other
-end
-
-function Blows.onTracks(fighter: Fighter): boolean
-	local plan, at = Config.Place.Express, fighter.Root.Position
-	return fighter.Arena == "Town" and math.abs(at.X - plan.X) <= plan.HalfWidth + CARD.TracksMargin
+	return if last then nameOf(last.By, last.Move) else CARD.Sources.Other
 end
 
 -- One useful sentence, or nil. last: the rule that was used the time before.
@@ -146,6 +149,7 @@ end
 
 -- Called once, by KnockoutSystem.
 function Blows.watch()
+	Events.Hurt:Connect(hurt)
 	Events.HitLanded:Connect(landed)
 	Events.MoveStarted:Connect(function(cast)
 		if (cast.Move.Cooldown or 0) >= BIG_COOLDOWN and cast.Fighter.Player and cast.Move.Hit then

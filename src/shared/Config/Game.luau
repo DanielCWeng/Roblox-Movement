@@ -42,11 +42,14 @@ Game.KnockoutCard = {
 	WhiffSeconds = 1.5, -- a big move that hit nothing this long before
 	GuardBreakSeconds = 4,
 	QuietAfterFalls = 50, -- with this character
-	TracksMargin = 4, -- studs beside the rails that still are the Express's
 	Punches = "Punches",
 	-- What isn't a move of anybody, by the word the fight uses for it.
 	Sources = {
 		RookExpress = "The Rook Express",
+		Pendulum = "The pendulum",
+		Wall = "A wall",
+		Zugzwang = "Zugzwang",
+		Flagfall = "Flag fell",
 		DoubleKingWalk = "Double King Walk",
 		Reset = "Resigned",
 		Left = "Left the board",

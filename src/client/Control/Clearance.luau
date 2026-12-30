@@ -7,10 +7,12 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 
 local HALF_BODY = 0.9 -- a little less than half a body: whoever stands at a wall may go along it
 local MIDDLES = { 2, 4.4 } -- of the hips and the head, above the feet; what is lower than the hips is stepped over
 local NARROW = Config.Feel.Walk.StepUp -- hips that rest so much higher than the floor below them are caught between two things
+local LEAST = 0.1 -- under a low ceiling the feet pass at least so far above an edge
 local UP = Vector3.yAxis
 local SIDES = { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis }
 
@@ -74,12 +76,19 @@ function Clearance.lands(feet: Vector3, reach: number, rays: RaycastParams): boo
 	return slips(hips - UP * (rest.Distance - 0.05), reach, rays)
 end
 
--- Up by `peak`, then `studs` ahead, then down onto whatever is there.
-function Clearance.over(feet: Vector3, direction: Vector3, peak: number, studs: number, rays: RaycastParams): boolean
+-- Up over an edge `height` studs higher, then `studs` ahead, then down onto whatever is there.
+-- How far above the edge the feet can pass; nil if a body doesn't fit through somewhere.
+function Clearance.over(feet: Vector3, direction: Vector3, height: number, studs: number, rays: RaycastParams): number?
+	local peak = height + Paths.CLEARANCE
+	peak = math.min(peak, Clearance.along(feet, UP * peak, rays) - 0.05)
+	if peak < height + LEAST then
+		return nil
+	end
 	local top = feet + UP * peak
-	return Clearance.along(feet, UP * peak, rays) == math.huge
-		and Clearance.along(top, direction * studs, rays) == math.huge
-		and Clearance.lands(top + direction * studs, peak + NARROW, rays)
+	if Clearance.along(top, direction * studs, rays) < math.huge then
+		return nil
+	end
+	return if Clearance.lands(top + direction * studs, peak + NARROW, rays) then peak - height else nil
 end
 
 return Clearance

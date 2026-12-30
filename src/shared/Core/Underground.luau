@@ -1,100 +1,56 @@
 --!strict
 --[[
 	Underground: which room under the table a point is in. For the server and the clients.
-	The rooms are those of Config.Place: stations, halls, stairs, tunnel, niches, the carriage, and the secret drawer.
+	The rooms are those of Config.Place and Core/WaysDown: the hall of the subway with its stairs, and the secret drawer.
 ]]
 
 local Place = require("../Config/Place")
+local WaysDown = require("./WaysDown")
 
 export type Room = {
-	Kind: string, -- "Station", "Hall", "Stairs", "Tunnel", "Niche", "Lost", "Carriage", "Drawer"
-	Station: number?, -- the one it belongs to
+	Kind: string, -- "Hall", "Tunnel", "Stairs", "Landing", "Corridor", "Lost", "Drawer"
 	Low: Vector3,
 	High: Vector3,
 }
 
 local PLAN = Place.Subway
-local LINE, STAIRS, TRAIN = PLAN.Line, PLAN.Stairs, PLAN.Train
+local LINE, HALL = PLAN.Line, PLAN.Hall
 local TABLE_TOP = -1 -- whoever is higher stands on the table
 
 local Underground = {}
 
 local rooms: { Room } = {}
 
-local function add(
-	kind: string,
-	station: number?,
-	x0: number,
-	z0: number,
-	x1: number,
-	z1: number,
-	low: number,
-	high: number
-)
+local function add(kind: string, box: WaysDown.Box, low: number, high: number)
 	table.insert(rooms, {
 		Kind = kind,
-		Station = station,
-		Low = Vector3.new(math.min(x0, x1), low, math.min(z0, z1)),
-		High = Vector3.new(math.max(x0, x1), high, math.max(z0, z1)),
+		Low = Vector3.new(box[1], low, box[2]),
+		High = Vector3.new(box[3], high, box[4]),
 	})
 end
 
-for index, station in PLAN.Stations do
-	local box = station.Box
-	add("Station", index, box[1], box[2], box[3], box[4], LINE.Bed, PLAN.Ceiling)
+add("Hall", HALL, LINE.Bed, PLAN.Ceiling)
+for _, box in { { HALL[1] - PLAN.Tunnel.Open, HALL[1] }, { HALL[3], HALL[3] + PLAN.Tunnel.Open } } do
+	local z0, z1 = LINE.Z - LINE.HalfWidth, LINE.Z + LINE.HalfWidth
+	add("Tunnel", { box[1], z0, box[2], z1 }, LINE.Bed, PLAN.Floor + PLAN.Tunnel.Height)
 end
-for _, entrance in PLAN.Entrances do
-	local hall = entrance.Hall
-	add("Hall", entrance.Station, hall[1], hall[2], hall[3], hall[4], PLAN.Floor, PLAN.Ceiling)
-	local top = entrance.Street[1] + entrance.Way * STAIRS.Apron
-	local half = STAIRS.Width / 2
-	local z = entrance.Street[2]
-	add("Stairs", entrance.Station, top, z - half, top + entrance.Way * STAIRS.Run, z + half, PLAN.Floor, 0)
-end
-add("Tunnel", nil, LINE.From, LINE.Z - LINE.HalfWidth, LINE.To, LINE.Z + LINE.HalfWidth, LINE.Bed, LINE.TunnelCeiling)
-for index, niche in PLAN.Niches do
-	local edge = LINE.Z + niche.Side * LINE.HalfWidth
-	local wide, deep = PLAN.NicheSize[1], PLAN.NicheSize[2]
-	add(
-		"Niche",
-		nil,
-		niche.X - wide / 2,
-		edge,
-		niche.X + wide / 2,
-		edge + niche.Side * deep,
-		LINE.Bed,
-		LINE.Bed + PLAN.NicheHeight
-	)
-	if index == PLAN.LostProperty.Niche then
-		local size = PLAN.LostProperty.Size
-		local from = edge + niche.Side * deep
-		add(
-			"Lost",
-			nil,
-			niche.X - size[1] / 2,
-			from,
-			niche.X + size[1] / 2,
-			from + niche.Side * size[2],
-			LINE.Bed,
-			LINE.Bed + PLAN.NicheHeight
-		)
+for _, way in WaysDown.all() do
+	for _, flight in way.Flights do
+		add("Stairs", WaysDown.boxOf(flight), flight.Y - flight.Drop, math.min(0, flight.Y + PLAN.Stairs.Headroom))
+	end
+	for _, floor in way.Floors do
+		add(floor.Kind, floor.Box, floor.Y, floor.Y + PLAN.Stairs.Headroom)
 	end
 end
 do
-	local x, z = PLAN.Carriage[1], PLAN.Carriage[2]
-	local long, wide = TRAIN.Length / 2, TRAIN.Width / 2
-	add("Carriage", nil, x - long, z - wide, x + long, z + wide, PLAN.Floor, PLAN.Floor + TRAIN.Height)
+	local lost = PLAN.LostProperty
+	local door, room = lost.Door[1] / 2, lost.Size[1] / 2
+	local from = HALL[4] + lost.Deep
+	add("Lost", { lost.X - door, HALL[4], lost.X + door, from }, PLAN.Floor, PLAN.Floor + lost.Door[2])
+	add("Lost", { lost.X - room, from, lost.X + room, from + lost.Size[2] }, PLAN.Floor, PLAN.Floor + lost.Door[2])
 	local at, size = Place.Drawer.At, Place.Drawer.Size
-	add(
-		"Drawer",
-		nil,
-		at[1] - size[1] / 2,
-		at[3] - size[3] / 2,
-		at[1] + size[1] / 2,
-		at[3] + size[3] / 2,
-		at[2],
-		at[2] + size[2]
-	)
+	local half, deep = size[1] / 2, size[3] / 2
+	add("Drawer", { at[1] - half, at[3] - deep, at[1] + half, at[3] + deep }, at[2], at[2] + size[2])
 end
 
 function Underground.rooms(): { Room }
@@ -105,22 +61,27 @@ local function nearestPoint(room: Room, at: Vector3): Vector3
 	return at:Max(room.Low):Min(room.High)
 end
 
--- The room this point is in, `margin` studs beyond its walls included. nil: on the table, or in the wood of it.
+-- margin: studs around the rooms that still count.
 function Underground.at(at: Vector3, margin: number?): Room?
 	if at.Y > TABLE_TOP then
 		return nil
 	end
-	local reach = margin or 0
+	local slack = margin or 0
 	for _, room in rooms do
-		if (nearestPoint(room, at) - at).Magnitude <= reach then
+		if (nearestPoint(room, at) - at).Magnitude <= slack then
 			return room
 		end
 	end
 	return nil
 end
 
+-- -1 north or 1 south: the side of the track somebody is on, or nearer to.
+function Underground.sideOf(at: Vector3): number
+	return if at.Z < LINE.Z then -1 else 1
+end
+
 -- The room nearest to a point that is in none, and the point on its floor to come back to, `inside` studs from the walls.
--- Never on the track: from the tunnel one comes into a niche, in a station onto a platform.
+-- Never on the track or in its tunnels, but on the platform beside it.
 function Underground.wayBack(at: Vector3, inside: number): (Room, Vector3)
 	local best, distance = rooms[1], math.huge
 	for _, room in rooms do
@@ -131,21 +92,17 @@ function Underground.wayBack(at: Vector3, inside: number): (Room, Vector3)
 	end
 	local margin = Vector3.new(inside, 0, inside)
 	local point = at:Max(best.Low + margin):Min(best.High - margin)
-	if best.Station and best.Kind == "Station" then
-		local own = point.Z - LINE.Z
-		local platforms = PLAN.Stations[best.Station].Platforms
-		local side = if table.find(platforms, math.sign(own)) then math.sign(own) else platforms[1]
-		local z = LINE.Z + side * math.max(math.abs(own), LINE.HalfWidth + inside)
-		return best, Vector3.new(point.X, PLAN.Floor, z)
+	if best.Kind == "Hall" then
+		local away = math.max(math.abs(point.Z - LINE.Z), LINE.HalfWidth + inside)
+		return best, Vector3.new(point.X, PLAN.Floor, LINE.Z + Underground.sideOf(point) * away)
 	end
 	return best, Vector3.new(point.X, best.Low.Y, point.Z)
 end
 
--- On the line, where the train drives?
+-- Down on the bed, where the train drives? at: the feet.
 function Underground.onTrack(at: Vector3, margin: number): boolean
 	return at.Y < PLAN.Floor - 0.5
-		and at.X > LINE.From
-		and at.X < LINE.To
+		and math.abs(at.X) < HALL[3] + PLAN.Tunnel.Deep
 		and math.abs(at.Z - LINE.Z) < LINE.HalfWidth + margin
 end
 

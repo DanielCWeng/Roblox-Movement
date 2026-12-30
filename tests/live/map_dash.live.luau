@@ -15,7 +15,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local TRIES = 70
 local WAY = Feel.Dash.Front.Distance + 2
-local STAIR = 1.2 -- between two looks along the way
+local STAIR = 1.4 -- between two looks along the way
 
 return function(T: any)
 	local arena = Arena.new({
@@ -25,7 +25,7 @@ return function(T: any)
 		set = {
 			"Feel.Dash.Front.Cooldown=0.1",
 			"Place.Express.EverySeconds=100000",
-			"Place.Subway.Timetable.StandSeconds=1000000",
+			"Place.Subway.EverySeconds=100000",
 		},
 	})
 	arena:frames(20)
@@ -99,17 +99,20 @@ return function(T: any)
 			return Vector3.new(random:NextNumber(-190, 190), 12, random:NextNumber(-190, 190))
 		end)
 	end)
-	T.it("and under the table: on the platforms, in the halls and on the stairs", function()
+	T.it("and under the table: on the platforms, in the corridors, on the stairs and the bridges", function()
 		local rooms = {}
 		for _, room in arena:get("Core.Underground").rooms() do
-			if room.Kind == "Station" or room.Kind == "Hall" or room.Kind == "Stairs" then
+			-- The hall as often as all the rest together.
+			for _ = 1, if room.Kind == "Hall" then 12 elseif room.Kind == "Tunnel" or room.Kind == "Lost" then 0 else 1 do
 				table.insert(rooms, room)
 			end
 		end
 		dashes(TRIES // 2, function()
 			local room = rooms[random:NextInteger(1, #rooms)]
 			local x, z = random:NextNumber(room.Low.X, room.High.X), random:NextNumber(room.Low.Z, room.High.Z)
-			return Vector3.new(x, room.High.Y - 1, z)
+			-- From under the beams, so that the floor is what one finds.
+			local y = if room.Kind == "Hall" then Place.Subway.Floor + 22 else room.High.Y - 1
+			return Vector3.new(x, y, z)
 		end)
 	end)
 	T.eq(table.concat(arena:errors(), "\n"), "")

@@ -19,7 +19,7 @@ local Quality = require("../../../Fx/Quality")
 type Stage = ClientTypes.Stage
 
 local MINT, AMBER, PAPER = Look.Mint, Look.Amber, Look.Paper
-local SKIN, SLEEVE = Color3.fromRGB(236, 196, 160), Color3.fromRGB(24, 28, 38)
+local SKIN = Color3.fromRGB(236, 196, 160)
 local LANDS = CFrame.new(0, 0, -24) -- where the king comes down
 local CROWD, APART, ROW = 7, 3.4, -28 -- how many watch, and where they stand
 local TALL = 10 -- it has grown on the way: nobody can miss where it comes down
@@ -95,7 +95,7 @@ local function heTakesIt(stage: Stage)
 	end
 	local king = Kings.of(stage, KING)
 	stage.Maid:Add(king)
-	local hand = HeroHand.new(SKIN, SLEEVE)
+	local hand = HeroHand.new(SKIN, SKIN) -- short sleeves: a bare arm
 	hand.Model:ScaleTo(1.25)
 	hand.Model.Parent = stage.Folder
 	stage.Maid:Add(hand.Model)

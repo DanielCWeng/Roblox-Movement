@@ -6,7 +6,11 @@ Read this before adding a character, a move, a line, a scene or a sign. These ru
 Every character is inspired by a real person. Using their names and faces without permission can get the game removed.
 - **Decided for now:** parody names that never state the real one. `Names.Mode = "Parody"` in `src/shared/Names.luau`. Nothing a player can see may contain a real name, a channel name, a logo or an id from the code; a test checks the texts.
 - If the creators agree to a collaboration, the same file switches to the real names. That is Daniel's decision and needs their written permission.
-- No copy of a face, no imitated or recorded voice. Clothes, props, posture, attitude.
+- **A friendly caricature** (decided by Daniel, 30-12): one may recognise who is meant by hair, glasses, beard, clothes, build, posture and manner, and by the one thing
+  everybody remembers. Faces stay simple painted marks: no photo, no texture made from one, no imitated or recorded voice.
+- No logos, sponsors, channel names or club badges: a headset, not a maker's headset; a blazer, not a brand's.
+- Every feature must be true in at least two public pictures (who wears glasses, and which). The character pages say what we saw.
+- Nothing that mocks a body, an illness or a private matter, and no picture that hints at an accusation (section 2).
 
 ## 2. No cheating accusations
 Never build a move, taunt, emote, name or Easter egg that implies a real person cheated. That includes coded or "for no reason" references. Players will decode them, and that's the point of the joke.

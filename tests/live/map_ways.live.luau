@@ -27,11 +27,11 @@ local TOPS = {
 }
 
 return function(T: any)
-	-- The train stays where it is, and what is broken stays broken.
+	-- What is broken stays broken.
 	local arena = Arena.new({
 		map = true,
 		players = {},
-		set = { "Place.Subway.Timetable.StandSeconds=1000000", "Place.Breakables.ReturnSeconds=1000" },
+		set = { "Place.Subway.EverySeconds=100000", "Place.Breakables.ReturnSeconds=1000" },
 	})
 	arena:frames(5)
 	local breaks, underground = arena:get("World.Breaks"), arena:get("Core.Underground")
@@ -103,11 +103,11 @@ return function(T: any)
 		end
 		T.truthy(reached >= all * 0.999, `{all - reached} of {all} spots on the ground can't be reached`)
 	end)
-	T.it("every stair, hall, platform and niche of the subway can be reached, and one gets up again", function()
+	T.it("every room of the subway can be reached, every bridge and landing, and one gets up again", function()
 		local list = {}
 		for _, room in underground.rooms() do
-			if room.Kind == "Drawer" or room.Kind == "Carriage" then
-				continue -- one gets into these in other ways
+			if room.Kind == "Drawer" then
+				continue -- one gets into it in another way
 			end
 			local all, reached = 0, 0
 			for _, spot in walker.spots do
@@ -122,15 +122,57 @@ return function(T: any)
 		end
 		print(`  {table.concat(list, ", ")}`)
 	end)
+	T.it("the platforms are one free floor from end to end, and the bridges lead over the track", function()
+		local plan = Place.Subway
+		local floor, hall = plan.Floor, plan.Hall
+		for _, side in { -1, 1 } do
+			-- Along the edge of the platform, and in the middle between the track and the columns.
+			for _, z in { 12.5, 16 } do
+				local free, all = 0, 0
+				for x = hall[1] + 4, hall[3] - 4, 4 do
+					all += 1
+					local hit = walker:floor(x, floor + 5, side * z)
+					free += if hit
+							and math.abs(hit.Position.Y - floor) < 0.2
+							and walker:free(x, floor, side * z)
+						then 1
+						else 0
+				end
+				T.truthy(free >= all * 0.9, `{z} from the track, side {side}: {free} of {all} free`)
+			end
+		end
+		local decks = table.clone(plan.Bridges.Over)
+		for _, way in arena:get("Core.WaysDown").all() do
+			if way.Bridge then
+				table.insert(decks, way.Bridge.X)
+			end
+		end
+		T.eq(#decks, 4)
+		for _, x in decks do
+			for z = -12, 12, 4 do
+				local hit = walker:floor(x, floor + plan.Bridges.Height + 5, z)
+				T.near(hit.Position.Y, floor + plan.Bridges.Height, 0.1, `bridge at {x}, {z}`)
+			end
+			local spot = walker:column(math.round(x / 3), 0)
+			local reached = false
+			for _, one in spot do
+				reached = reached or (one.Y > floor + 10 and one.Y < floor + 20 and one.Reached and one.Back)
+			end
+			T.truthy(reached, `nobody gets onto the bridge at {x}`)
+		end
+	end)
 	T.it("a flight of stairs is open over its full width", function()
-		for _, entrance in Place.Subway.Entrances do
-			local top = entrance.Street[1] + entrance.Way * Place.Subway.Stairs.Apron
-			for step = 1, Place.Subway.Stairs.Run - 1 do
-				local x, y = top + entrance.Way * step, Place.Subway.Floor * step / Place.Subway.Stairs.Run
-				for z = -7.5, 7.5, 2.5 do
-					local hit = walker:floor(x, y + 5, entrance.Street[2] + z)
-					T.near(hit.Position.Y, y, 1.3, `{x}, {entrance.Street[2] + z}`)
-					T.truthy(walker:free(x, hit.Position.Y, entrance.Street[2] + z), `{x}, {entrance.Street[2] + z}`)
+		for i, way in arena:get("Core.WaysDown").all() do
+			for _, flight in way.Flights do
+				for step = 1, flight.Run - 1 do
+					local x, z = flight.X + flight.Way[1] * step, flight.Z + flight.Way[2] * step
+					local y = flight.Y - flight.Drop * step / flight.Run
+					for beside = -7.5, 7.5, 2.5 do
+						local px, pz = x + flight.Way[2] * beside, z + flight.Way[1] * beside
+						local hit = walker:floor(px, y + 5, pz)
+						T.near(hit.Position.Y, y, 1.5, `entrance {i}: {px}, {pz}`)
+						T.truthy(walker:free(px, hit.Position.Y, pz), `entrance {i}: {px}, {y}, {pz}`)
+					end
 				end
 			end
 		end

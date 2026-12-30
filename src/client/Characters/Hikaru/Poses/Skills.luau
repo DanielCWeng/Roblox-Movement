@@ -186,7 +186,7 @@ for frame = 0, HOLD_FRAMES do
 end
 local KingTossHeld = clip(HOLD_FRAMES, round, { Face = "Shock" })
 
--- Out of the pouch, and away like a coin.
+-- Out of the pocket, and away like a coin.
 local SpareKing = clip(25, {
 	{
 		0,
@@ -360,7 +360,7 @@ local PremoveKick = clip(24, {
 	{ 24, READY, "InOut" },
 }, { Contact = 6, Faces = { { 0, "Fierce" }, { 16, "Smug" } } })
 
--- Hands in the pouch, chin up. A step for every blink.
+-- Hands in front of him, chin up. A step for every blink.
 local POCKETS = {
 	Root = { 5, 0, 0, 0, -0.02, 0 },
 	Waist = { 5, 0, 0 },

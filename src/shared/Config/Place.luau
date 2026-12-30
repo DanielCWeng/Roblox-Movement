@@ -77,64 +77,68 @@ Place.Express = {
 	Stations = { { 62, 34 }, { 62, -52 } },
 }
 
--- The Bishop Line: a subway under the table, along x at z = Line.Z. Its two stations, the halls and stairs that lead to
--- them, and the carriage: while the train is on its way its riders stay in a room that stands still, and the tunnel is
--- drawn moving past its windows (docs/v3/MAP.md, section 10). Boxes are { from x, from z, to x, to z }.
+-- The Bishop Line: one hall under the whole table, from rim to rim, with a track along x through its middle and one train that
+-- comes through every once in a while (docs/v3/MAP.md, section 10). Boxes are { from x, from z, to x, to z }. How the
+-- stairs run is worked out in Core/WaysDown.
+export type Entrance = {
+	Street: { number },
+	Way: { number },
+	Leads: string,
+	Bridge: boolean?,
+	Walled: boolean?,
+	Turn: { number }?,
+}
 Place.Subway = {
 	Name = "The Bishop Line",
-	Floor = -26, -- of the platforms, the halls and the train
-	Ceiling = -6.5, -- the underside of the table, plastered
-	Line = { Z = 92, HalfWidth = 7.8, Bed = -29.6, TunnelCeiling = -12.8, From = -172, To = 188 },
-	-- Going from the first to the second and back, for ever.
-	Stations = {
-		{ Name = "Zugzwang", X = -117, Box = { -172, 64, -62, 120 }, Platforms = { -1, 1 } },
-		{ Name = "En Passant", X = 153, Box = { 118, 66, 188, 99.8 }, Platforms = { -1 } },
-	},
-	-- Stairs go down along x from the edge of a street, 18 wide; Hall is what lies between them and the platform.
+	Floor = -60, -- of the platforms
+	Ceiling = -6.5, -- the underside of the table
+	Hall = { -200, -86, 200, 86 },
+	Bay = 40, -- from column to column; walls, vault and floor are cut the same way
+	Columns = { Z = 44, Width = 7, Height = 37 }, -- one row on each side of the track, Z from its middle
+	-- Of the vault, over the platforms: flat over the track (Crown, from -CrownHalf to CrownHalf), then down to the columns
+	-- (Spring); flat again between the columns and the walls (Aisle).
+	Vault = { Crown = 51.5, CrownHalf = 18, Spring = 43, Aisle = 46 },
+	Line = { Z = 0, HalfWidth = 8.4, Bed = -64 },
+	-- The hole in both end walls that the train comes out of. Deep: how far it goes on; Open: how far somebody gets into it.
+	Tunnel = { Deep = 58, Open = 5, Height = 15 },
+	-- Down from a street, Way: { x, z }. Bridge: a landing on the way, as high as the bridges, from which one leads over the
+	-- track. Walled: the stairs come through the wall of the hall. Turn: the second half goes that way, and on to the hall.
 	Entrances = {
-		{ Street = { -76, 29 }, Way = -1, Station = 1, Hall = { -133, 20, -115, 64 }, Platform = -1 },
-		{ Street = { -100, 169 }, Way = -1, Station = 1, Hall = { -157, 120, -139, 178 }, Platform = 1 },
-		{ Street = { 105, 33 }, Way = 1, Station = 2, Hall = { 144, 24, 162, 66 }, Platform = -1 },
+		{ Street = { -76, 29 }, Way = { -1, 0 }, Bridge = true, Leads = "Opening Theory" },
+		{ Street = { 105, 29 }, Way = { 1, 0 }, Bridge = true, Leads = "The Rotunda" },
+		{ Street = { -36, -152 }, Way = { 0, 1 }, Walled = true, Leads = "Playing Hall, Flagfall" },
+		{ Street = { 172, -70 }, Way = { -1, 0 }, Leads = "Studio Row" },
+		{ Street = { -100, 169 }, Way = { -1, 0 }, Turn = { 0, -1 }, Leads = "The Cold Room" },
+		{ Street = { 92, 181 }, Way = { 1, 0 }, Turn = { 0, -1 }, Leads = "Park, Practice Bays" },
+	} :: { Entrance },
+	-- Rise and Tread of one step. Open: how much of the run has sky over it; Covered: how far the walls go down with it where
+	-- the stairs hang in the hall; Headroom: over the steps, where they run through the table.
+	Stairs = {
+		Width = 18,
+		Apron = 3,
+		Wall = 1,
+		Rise = 1.25,
+		Tread = 1.5,
+		Open = 27,
+		Covered = 45,
+		Headroom = 16,
+		Landing = 12,
 	},
-	Stairs = { Width = 18, Apron = 3, Steps = 25, Run = 36, Open = 27, Wall = 1 }, -- Open: how much of the run has sky over it
-	-- Where somebody in the tunnel can stand while the train passes: x, and the side (z).
-	Niches = {
-		{ X = -36, Side = -1 },
-		{ X = -10, Side = 1 },
-		{ X = 16, Side = -1 },
-		{ X = 42, Side = 1 },
-		{ X = 68, Side = -1 },
-		{ X = 94, Side = 1 },
-	},
-	NicheSize = { 9, 6.5 },
-	NicheHeight = 11,
-	-- Behind the loose boards of the third niche.
-	LostProperty = { Niche = 3, Size = { 16, 14 } },
-	Train = {
-		Length = 56,
-		Width = 15,
-		Height = 12.4, -- over the platform
-		Room = 10.6, -- from its floor to its ceiling
-		Doors = { -18, 0, 18 }, -- their middles, from the middle of the train
-		DoorWidth = 8,
-		DoorHeight = 9,
-		Wall = 0.6,
-	},
-	-- One leg of the trip: doors open, wait, close; the way; then the other station does the same.
-	Timetable = {
-		StandSeconds = 12, -- from stopping to starting again
-		OpenAfter = 0.7, -- seconds after stopping; first everybody has to be out of the carriage
-		CloseBefore = 1.4, -- seconds before starting; then everybody has to be in it
-		RideSeconds = 11,
-		RampSeconds = 3, -- to full speed, and from it to a stand
-		WarnSeconds = 4, -- before it stops: light in the tunnel, rail hum, bell
-	},
-	Carriage = { 18, 0 }, -- the middle of the room that stands still, x and z
+	-- Over the track, high enough for the train and low enough to drop onto it. Over: x of those that go from platform to
+	-- platform; the others begin at the landings of the stairs.
+	Bridges = { Height = 15, Width = 12, Half = 13, Over = { -60, 60 } },
+	-- Behind the loose boards of a doorway in the southern wall: { wide, high } of the door, then the room.
+	LostProperty = { X = 20, Door = { 9, 11 }, Deep = 6.5, Size = { 16, 14 } },
+	Train = { Length = 56, Width = 15, Height = 12.4 },
+	EverySeconds = 64, -- not a multiple of the Express: they rarely come together
+	WarnSeconds = 5, -- light in the tunnel, bell, rumble, red rails
+	Speed = 100,
 	Damage = 25,
-	Launch = { Distance = 16, Height = 9 },
-	Lamps = { Brightness = 1.1, Range = 46 },
+	Launch = { Distance = 18, Height = 11 },
+	-- Real light goes along with whoever is down there: the lamps nearest to the eye shine, the others only glow.
+	Lamps = { Most = 7, MostLow = 4, FadeSeconds = 0.35, Brightness = 1.5, Range = 60 },
 	-- The light for whoever is down there, from one height of the camera to another. See client/World/Gloom.
-	Gloom = { From = -5, To = -17, Steps = 10, Ambient = { 118, 98, 84 }, Air = { 40, 34, 40 }, Density = 0.2 },
+	Gloom = { From = -5, To = -26, Steps = 10, Ambient = { 134, 118, 106 }, Air = { 58, 48, 52 }, Density = 0.16 },
 }
 
 -- Feet of the spawn points, all looking at the middle.
@@ -197,7 +201,7 @@ Place.Sections = {
 	CreakSeconds = 0.8,
 } :: { [string]: any }
 Place.Craters = { Seconds = 16, Most = 14, Apart = 5, Radius = { 3.2, 5.5, 9 } }
--- Pawns that stand about to be thrown. Eight guard the streets to the Board, three wait for a train.
+-- Pawns that stand about to be thrown. Eight guard the streets to the Board, three stand on the platforms of the subway.
 -- x, z, and the height of the floor if it isn't the table.
 Place.Throwables = {
 	Damage = 10,
@@ -223,9 +227,9 @@ Place.Throwables = {
 		{ -106, 116 },
 		{ -60, 78 },
 		{ 84, 120 },
-		{ -166, 70, -26 },
-		{ -68, 114, -26 },
-		{ 183, 71, -26 },
+		{ -100, -26, -60 },
+		{ 20, 27, -60 },
+		{ 120, -26, -60 },
 	},
 }
 

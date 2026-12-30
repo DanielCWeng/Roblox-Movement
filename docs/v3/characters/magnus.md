@@ -20,9 +20,9 @@ in the room does too.
 |---|---|
 | Clothes | Dark blazer over an open ivory shirt, plain blue jeans, brown shoes. The jeans are the point: they must read as jeans |
 | Props | A captured black king in the right hand, turned between the fingers. Later the whole tower of them |
-| Hair and face | Side-swept light brown hair, half-closed eyes, one brow permanently up |
+| Hair and face | **A big tousled wave** of light brown hair that rises from a side parting, darker and close at the sides; heavy brows, half-closed eyes, a square jaw. No glasses |
 | Colours | Old ivory and dull gold on lacquer black. **No red** |
-| Silhouette | Hands in pockets, weight on one leg, one shoulder lower. 8 % bigger than the rest |
+| Silhouette | The wave over the forehead, hands in pockets, weight on one leg, one shoulder lower. 8 % bigger than the rest |
 | Awakened | He stands straight and the eyes are open. Over his head a thin crown, drawn as if with a ruler; it doesn't shine. Whoever stands within 14 studs of him sees the world go pale |
 
 ## Body language

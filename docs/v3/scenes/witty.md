@@ -134,7 +134,7 @@ Seen in the strips of 28-12: daylight in most shots, the figure in the middle, c
 ## Notes on the cut
 
 - **Many victims:** in "Lifted" each of them gets a beam of their own, thinner the more there are. The first of them is in the pictures.
-- **Nobody in the lens:** in the awakening whoever happens to stand within 7 studs of the camera is left out of the picture for that shot.
+- **Nobody in the lens:** whoever isn't in the scene and stands between the camera and its subject is left out of the picture (scene kit, `keepClear`).
 - **One giant:** the Big King of the fight is invisible while his friend is in a scene, so that the one in the cut is the only one.
 - **Light on the map:** his shots there are held down to a blue evening (`Props.Dusk`), so that green can glow in daylight.
 - **Parts [measured]:** the field and the ship are 984 parts on a computer and 523 on Low, where everything is laid out of fewer, longer pieces.

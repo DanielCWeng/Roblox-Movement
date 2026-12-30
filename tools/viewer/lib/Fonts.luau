@@ -118,7 +118,8 @@ local ENUM_FAMILY: { [string]: { any } } = {
 
 local metrics: any = nil
 
-local function load(): any
+-- Before the game starts. Reading a file yields, and a game asking for AbsoluteSize can't wait for that.
+function Fonts.load()
 	if not metrics then
 		local path = HERE .. "/../.build/fonts.json"
 		if not fs.isFile(path) then
@@ -126,7 +127,6 @@ local function load(): any
 		end
 		metrics = serde.decode("json", fs.readFile(path))
 	end
-	return metrics
 end
 
 local function nearest(family: string, weight: number): string
@@ -190,16 +190,16 @@ end
 
 -- Text width at a pixel size, and the font's ascent as a share of the line height.
 function Fonts.width(file: string, size: number, text: string): number
-	local m = load().fonts[file]
+	local m = metrics.fonts[file]
 	local total = 0
 	for _, code in utf8.codes(text) do
-		total += m.advance[tostring(code)] or load().fallback[tostring(code)] or 0.62
+		total += m.advance[tostring(code)] or metrics.fallback[tostring(code)] or 0.62
 	end
 	return total * size
 end
 
 function Fonts.ascent(file: string): number
-	return load().fonts[file].ascent
+	return metrics.fonts[file].ascent
 end
 
 return Fonts

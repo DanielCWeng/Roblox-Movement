@@ -215,7 +215,12 @@ return function(T)
 					crowd:wait(1.6)
 					picture(`16-after{round}`)
 				end
-				T.eq(state.Duel.Stage, "Result")
+				T.truthy(
+					crowd:waitFor(6, function() -- the winner's own cut comes first
+						return state.Duel.Stage == "Result"
+					end),
+					"the card with the result"
+				)
 				T.eq(state.Duel.Result, "Won")
 				press("Back to town", 2)
 				T.eq(state.Duel, nil)

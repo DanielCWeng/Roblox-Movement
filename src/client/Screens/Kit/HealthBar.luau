@@ -101,8 +101,4 @@ function HealthBar.show(self: any, health: number, max: number, dt: number)
 	end
 end
 
-function HealthBar.isLow(health: number, max: number): boolean
-	return health > 0 and health / math.max(max, 1) < LOW
-end
-
 return HealthBar

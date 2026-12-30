@@ -63,7 +63,7 @@ return {
 					WOOD:Lerp(LIGHT, 0.42)
 				)
 				-- Tables with a board and a clock, chairs pushed in: everybody has got up to watch.
-				local at = CFrame.new(13, 0, z)
+				local at = CFrame.new(15.4, 0, z)
 				add(Vector3.new(3.4, 0.3, 5.6), at * CFrame.new(0, 2.9, 0), CLOTH)
 				add(Vector3.new(3, 2.7, 5), at * CFrame.new(0, 1.4, 0), CLOTH:Lerp(NIGHT, 0.3))
 				add(Vector3.new(2.2, 0.12, 2.2), at * CFrame.new(0, 3.1, 0), Look.Paper)

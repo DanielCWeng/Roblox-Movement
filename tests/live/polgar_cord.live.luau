@@ -12,20 +12,20 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local ROPE = Polgar.Moves.Hook.Params.Rope
 local STARTUP = Polgar.Moves.Hook.Startup / 60
-local WALL = -60
+local BRIDGE = Vector3.new(0, 31, -34) -- high over the street: room to fly under it
 local PRESS = 0.2
 
--- A free floor, a wall as high as a house ahead of her, the other one out of the way.
+-- A free floor, a bridge ahead of her, the other one out of the way.
 local function town(ping: number): any
 	local duel = Duel.new({ ping = ping, characters = { "Polgar", "Gotham" }, distance = -20 })
 	for _, machine in { duel.stage.server, duel.a.player.client, duel.b.player.client } do
 		local part = machine.globals.Instance.new("Part")
 		part.Anchored = true
-		part.Size = Vector3.new(40, 46, 6)
-		part.CFrame = CFrame.new(0, 23, WALL)
+		part.Size = Vector3.new(40, 6, 6)
+		part.CFrame = CFrame.new(BRIDGE)
 		part.Parent = machine:service("Workspace")
 	end
-	duel.a.player:aim(Vector3.new(0, 30, WALL + 3))
+	duel.a.player:aim(BRIDGE)
 	duel:run(0.5)
 	duel:watch()
 	return duel

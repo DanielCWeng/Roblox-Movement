@@ -12,8 +12,8 @@ local GOLD = Look.Brass
 
 local Crown = {}
 
--- width: across, in studs.
-function Crown.model(width: number, color: Color3?): Model
+-- width: across, in studs. open: without the bottom, to look or fly through.
+function Crown.model(width: number, color: Color3?, open: boolean?): Model
 	local parts: { BasePart } = {}
 	local radius, band = width / 2, width * 0.24
 	local side = 2 * radius * math.tan(math.pi / POINTS) * 1.02
@@ -45,7 +45,10 @@ function Crown.model(width: number, color: Color3?): Model
 			)
 		)
 	end
-	table.insert(parts, Build.disc(width * 0.98, band * 0.3, CFrame.new(0, -band * 0.4, 0), Build.darker(main, 0.18)))
+	if not open then
+		local bottom = CFrame.new(0, -band * 0.4, 0)
+		table.insert(parts, Build.disc(width * 0.98, band * 0.3, bottom, Build.darker(main, 0.18)))
+	end
 	return Build.model("Crown", parts)
 end
 

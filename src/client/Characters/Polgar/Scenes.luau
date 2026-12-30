@@ -82,8 +82,8 @@ return {
 			{
 				Name = "Thirteen",
 				Seconds = 1.4,
-				From = { Pos = { 3.4, 1.3, 5.6 }, Look = { -0.4, 3.9, -12 }, Fov = 50, Roll = 3 },
-				To = { Pos = { 2.5, 1.5, 4.6 }, Look = { -0.3, 3.9, -12 }, Fov = 46, Roll = 2 },
+				From = { Pos = { 2.9, 1.1, 8.2 }, Look = { 0.3, 3.7, -14 }, Fov = 54, Roll = 3 },
+				To = { Pos = { 2.2, 1.3, 6.8 }, Look = { 0.2, 3.7, -14 }, Fov = 50, Roll = 2 },
 				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "InOut",
 				Out = "Cut",

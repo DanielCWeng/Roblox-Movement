@@ -19,6 +19,7 @@ local KINGS, TALL = 13, 5.8
 local FIRST, APART = -9, 2.1 -- studs: where the row begins, and from one to the next
 local ROW, LANE = -1.7, 0.9 -- x of the kings, x of her
 local CUT = 0.53 -- of their height
+local WALL = -14 -- where they stand before she starts
 
 local function kingAt(i: number): number
 	return FIRST - (i - 1) * APART
@@ -87,9 +88,10 @@ local function thirteen(stage: Stage)
 		hide(stage, kings)
 	end)
 	stage:Each(function()
-		for _, king in kings do
-			-- They stand in her way here, and beside it when she runs: nobody sees the difference.
-			local at = CFrame.new(-0.2, 0, king.At.Position.Z)
+		for i, king in kings do
+			-- Side by side in her way, like a wall. When she runs she takes them from its end.
+			local aside = i - (KINGS + 1) / 2
+			local at = CFrame.new(aside * 2.35, 0, WALL + math.abs(aside) * 0.35)
 			put(stage, king.Low, at)
 			put(stage, king.High, at)
 		end
@@ -194,7 +196,7 @@ local function gold(stage: Stage)
 				return
 			end
 			-- Out of the ground round her feet, up past her, and tight.
-			local turn = i / 7 * math.pi * 2
+			local turn = i / 8 * math.pi -- behind her: nothing in front of her face
 			local way = Vector3.new(math.cos(turn), 0, math.sin(turn))
 			local foot = way * 3.2
 			local out = Props.out(since / 0.2)

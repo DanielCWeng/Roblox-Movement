@@ -25,7 +25,7 @@ local function make(body: Body, folder: Instance, factor: number): Mark
 		Name = "Giant",
 		Size = UDim2.fromOffset(74 * factor, 26 * factor),
 		StudsOffsetWorldSpace = Vector3.new(0, 1.9, 0),
-		SizeOffset = Vector2.new(0, 1.9), -- over the name and the health
+		SizeOffset = Vector2.new(0, 1.5), -- over the name and the health
 		LightInfluence = 0,
 		AlwaysOnTop = true,
 		Adornee = body.Model:FindFirstChild("Head") or body.Root,

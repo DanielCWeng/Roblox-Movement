@@ -33,9 +33,9 @@ Colours in all of them: wine-dark ink, thread red, brass, ivory. Red is thread a
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.4 | Thirteen | From behind her knee: she stands before a row of paper kings as tall as she is and bends into the first step. | A tournament hall, lamps in rows. | Room tone; one pencil. |  |
+| 1 | 0 to 1.4 | Thirteen | From behind and below: she stands alone before a wall of thirteen paper kings, taller than she is, and bends into the first step. | A tournament hall, lamps in rows. | Room tone; one pencil. |  |
 | 2 | 1.4 to 2.9 | And a half | One long run from the side. Twelve kings come apart behind her along clean lines. In the thirteenth her blade stops. **Two impact frames**: `12½`. | Paper halves hang in the air. | Twelve cuts going up in pitch, then half of one. |  |
-| 3 | 2.9 to 4 | Gold | Close: she catches a crown without looking, and the smile is there. The scarf is longer. | The street again; brass squares sink. | The first bar of her music. | "Twelve and a half would do." |
+| 3 | 2.9 to 4 | Gold | Close: she gets up out of the last cut, one blade over her shoulder, and the smile is there. The scarf is longer. | The street again; brass squares sink. | The first bar of her music. | "Twelve and a half would do." |
 | 4 | 4 to 4.4 | Hand back | Fighting stance. | Live map. | Fight sound returns. |  |
 
 ## Finisher: Check

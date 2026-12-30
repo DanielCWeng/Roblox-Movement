@@ -36,7 +36,7 @@ return Types.character({
 		Params = {
 			PerHealth = 0.004, -- more damage for every point they are ahead of her
 			Most = 0.2,
-			ShowFrom = 0.02, -- less than this isn't worth a sign
+			ShowFrom = 0.04, -- less than this isn't worth a sign
 			ShowWithin = 60, -- studs
 		},
 	},

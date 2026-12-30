@@ -148,7 +148,7 @@ Feel.Dash = {
 Feel.Cord = {
 	-- Lines felt from the body when the middle of the screen has nothing to swing from: degrees over the horizon, one row a
 	-- frame, and degrees to the sides of where the camera looks.
-	Rises = { 24, 38, 52, 66 },
+	Rises = { 14, 26, 40, 54, 68 },
 	Asides = { -32, -16, 0, 16, 32 },
 	BestRise = 42, -- the angle that makes the best swing; looking higher asks for a higher place
 	RiseWeight = 0.5, -- degrees too high or too low count half as much as degrees to the side

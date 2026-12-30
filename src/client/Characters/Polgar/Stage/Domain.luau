@@ -84,7 +84,7 @@ local function straightUp(stage: Stage)
 	Props.eachVictim(stage, function(index)
 		stage:Place(index, Props.AWAY)
 	end)
-	local crown = Crown.model(WIDE)
+	local crown = Crown.model(WIDE, nil, true)
 	for _, part in crown:GetChildren() do
 		if part:IsA("BasePart") then
 			part.Anchored, part.Material = true, NEON

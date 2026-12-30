@@ -15,7 +15,7 @@ local Timeline = require("../../Fx/Timeline")
 type Maid = ClientTypes.Maid
 
 local NEON = Enum.Material.Neon
-local ARC_PIECES = 8
+local PIECE, MOST_PIECES = 27, 13 -- degrees of a crescent for each piece of it
 local CORE_FROM, CORE = 1.2, 0.36 -- crescents this wide have a light core, so much of their width
 
 local Look = {}
@@ -72,22 +72,23 @@ function Look.crescent(
 	color: Color3?,
 	delay: number?
 ): () -> ()
+	local pieces = math.clamp(math.ceil(math.abs(to - from) / PIECE), 5, MOST_PIECES)
 	local parts: { BasePart } = {}
 	local layers = if width >= CORE_FROM and color ~= Look.Paper then 2 else 1
-	for i = 1, ARC_PIECES * layers do
+	for i = 1, pieces * layers do
 		parts[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, {
-			Color = if i > ARC_PIECES then Look.Paper else color or Look.Red,
+			Color = if i > pieces then Look.Paper else color or Look.Red,
 			Material = NEON,
 		})
 	end
 	local sweep = math.rad(to - from)
-	local long = math.abs(sweep) * radius / ARC_PIECES * 1.12
+	local long = math.abs(sweep) * radius / pieces * 1.12
 	return Timeline.add(seconds, function(t)
 		local head = math.min(1, t * 3.2)
 		local tail = math.clamp((t - 0.3) / 0.7, 0, 1) ^ 1.6
 		for i, part in parts do
-			local isCore = i > ARC_PIECES
-			local share = ((i - 1) % ARC_PIECES + 0.5) / ARC_PIECES
+			local isCore = i > pieces
+			local share = ((i - 1) % pieces + 0.5) / pieces
 			local thick = width * math.sin(share * math.pi) ^ 0.7 * (1 - tail) * (if isCore then CORE else 1)
 			if share > head or share < tail * 0.8 or thick < 0.03 then
 				part.CFrame = Pool.Away

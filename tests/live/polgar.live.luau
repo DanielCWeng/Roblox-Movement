@@ -397,6 +397,7 @@ return function(T)
 				end
 				arena:frames(1)
 			end
+			arena:frames(20) -- nobody can be hurt in the first moment after a scene
 			return a, b
 		end
 

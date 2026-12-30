@@ -153,6 +153,37 @@ return function(T)
 			T.near(b.State.hp, full - 22, 0.6, "and the second")
 		end)
 
+		-- The rook that is already in the sky (Fight/Delayed), after something has become of him.
+		local function rookInTheSky(whatHappens: (a: any, c: any) -> ()): number
+			local a, b = pair(20)
+			local c = arena:fighter("Witty", 0, 4, a.Root.Position)
+			awake(a)
+			local full = b.State.hp
+			arena:cast(a, "DoubleRook", b)
+			arena:frames(36)
+			T.near(b.State.hp, full - 9, 0.6, "the first")
+			whatHappens(a, c)
+			arena:frames(40)
+			return full - b.State.hp
+		end
+
+		T.it("the falling rook lands although he was knocked down meanwhile", function()
+			local lost = rookInTheSky(function(a, c)
+				T.eq(deal(c, a, { Damage = 5, Down = 60, Launch = { Distance = 6, Height = 6 } }, "M1_4"), "Hit")
+				T.eq(a.Cast, nil, "his move is over")
+			end)
+			T.near(lost, 22, 0.6)
+		end)
+
+		T.it("the falling rook is gone when he is", function()
+			local lost = rookInTheSky(function(a)
+				arena:run(function()
+					arena.fighters.remove(a)
+				end)
+			end)
+			T.near(lost, 9, 0.6)
+		end)
+
 		T.it("Discovered Attack goes through everybody on the line where he stood", function()
 			local a, b = pair(12)
 			local c = arena:fighter("Witty", 0, -40)

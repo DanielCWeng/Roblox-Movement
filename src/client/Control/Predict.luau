@@ -226,12 +226,15 @@ local onFight: { [string]: (any) -> () } = {
 
 local function onHit(message: any)
 	local own, cast = Own.Body, Own.Cast
+	local landed = message.Outcome == "Hit" or message.Outcome == "GuardBreak"
 	if not own then
 		return
 	elseif message.Victim == own.Id then
-		ShiftLock.wasHit()
+		if landed then
+			ShiftLock.wasHit()
+		end
 	elseif message.Attacker == own.Id and cast and cast.Id == message.Cast then
-		if message.Outcome == "Hit" or message.Outcome == "GuardBreak" then
+		if landed then
 			cast.HasHit = true
 			cast.Extra = 0
 		elseif message.Outcome == "Blocked" then

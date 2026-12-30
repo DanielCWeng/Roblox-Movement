@@ -19,6 +19,7 @@ type Body = ClientTypes.Body
 
 local MINT, AMBER, PAPER = Look.Mint, Look.Amber, Look.Paper
 local PARAMS = (Characters.move("Hikaru", "Premove") :: any).Params
+local LATEST, ARRIVED = 0.45, 2 -- seconds the ghost waits for him at most; studs that mean he has moved
 local AIRBORNE = 5 -- studs between the root and the floor from which somebody counts as flying
 
 ------------------------------------------------------------------------------------------------
@@ -75,6 +76,16 @@ local function ownInput(before: Vector3): PremoveSide.Input
 	}
 end
 
+local function arrive(body: Body, left: CFrame)
+	local from, to = left.Position, body.Root.Position
+	Shades.leave(body, left, MINT, 0.6, "Premove", 0)
+	for i = -1, 1, 2 do
+		local up = Vector3.new(0, i * 0.8, 0)
+		Look.line(from + up, to + up, 0.12, 0.12, MINT)
+	end
+	Fx.square(CFrame.lookAlong(Hands.feet(body), Look.flat(to - from)), 4, 0.03, MINT, { Hold = 0.16 })
+end
+
 local function premove(cue: Cue)
 	local body, victim = cue.Body, Look.target(cue)
 	local startup = if cue.Move then cue.Move.Startup else 8
@@ -97,17 +108,23 @@ local function premove(cue: Cue)
 		place(ghost, body, victim)
 	end))
 	cue:Wait(startup + 1)
-	drop(body)
-	local from, to = left.Position, body.Root.Position
-	if (to - from).Magnitude < 2 then
-		return
-	end
-	Shades.leave(body, left, MINT, 0.6, "Premove", 0)
-	for i = -1, 1, 2 do
-		local up = Vector3.new(0, i * 0.8, 0)
-		Look.line(from + up, to + up, 0.12, 0.12, MINT)
-	end
-	Fx.square(CFrame.lookAlong(Hands.feet(body), Look.flat(to - from)), 4, 0.03, MINT, { Hold = 0.16 })
+	-- The server puts him there, so with a slow connection he comes later: until then the ghost keeps his place.
+	local ghost = ghosts[body]
+	ghosts[body] = nil
+	local came = false
+	Timeline.add(LATEST, function()
+		if not came and (body.Root.Position - left.Position).Magnitude > ARRIVED then
+			came = true
+			if ghost then
+				ghost.Shade.Give()
+			end
+			arrive(body, left)
+		end
+	end, function()
+		if ghost then
+			ghost.Shade.Give()
+		end
+	end)
 end
 
 local function premoveGhost(cue: Cue)

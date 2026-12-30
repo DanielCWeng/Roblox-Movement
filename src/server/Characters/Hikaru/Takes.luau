@@ -10,6 +10,7 @@ local Fighters = require("../../Fight/Fighters")
 local Hitbox = require("../../Fight/Hitbox")
 local Moves = require("../../Fight/Moves")
 local Push = require("../../Body/Push")
+local Sights = require("./Sights")
 
 type Cast = FightTypes.Cast
 type Fighter = FightTypes.Fighter
@@ -36,7 +37,7 @@ local function pull(cast: Cast, victim: Fighter)
 end
 
 function Takes.run(cast: Cast)
-	local hits, victim = cast.Move.Hits :: any, cast.Target
+	local hits, victim = cast.Move.Hits :: any, Sights(cast)
 	cast:Say("Takes")
 	cast:Startup()
 	if victim and inReach(cast, victim) then

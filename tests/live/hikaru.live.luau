@@ -220,6 +220,19 @@ return function(T)
 			end
 		end)
 
+		T.it("Premove finds whoever his own kick has sent up, with the camera level", function()
+			local a, b = pair(5)
+			lift(b, 14)
+			arena:run(function()
+				local look = Vector3.new(0, 0, -1)
+				a.Aim = { Look = look, Point = look * 60, Move = Vector3.zero, Locked = false }
+				arena.moves.start(a, "Premove", a.Aim)
+			end)
+			arena:frames(9)
+			T.eq(a.Cast and a.Cast.MoveId, "PremoveKick")
+			arena:finish(a, 120)
+		end)
+
 		T.it("Premove with nobody in sight is a King Walk of three blinks", function()
 			clear()
 			local a = arena:fighter("Hikaru", 0, 0)

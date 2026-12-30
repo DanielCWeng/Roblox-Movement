@@ -22,6 +22,7 @@ export type Shade = {
 	Give: () -> (),
 }
 
+local NEAR_EYE = 10 -- studs
 local SIMPLE_UNDER = 0.5 -- detail: from here on without the small limbs
 local SMALL = { "LowerTorso", "UpperArm", "Hand", "Foot" }
 -- What makes the shape his: two cups over the ears and the band.
@@ -162,7 +163,11 @@ function Shades.leave(
 	local shade = Shades.take(body, color, 0.35)
 	shade.Show(root, pose, poseSeconds)
 	return Timeline.add(seconds, function(t)
-		shade.Fade(if t < 0.6 then 0.35 elseif t < 0.8 then 0.65 else 0.85)
+		local share = if t < 0.6 then 0.35 elseif t < 0.8 then 0.65 else 0.85
+		-- What he leaves behind himself stands right before his own camera.
+		local isInTheWay = body.IsLocal
+			and (workspace.CurrentCamera.CFrame.Position - root.Position).Magnitude < NEAR_EYE
+		shade.Fade(if isInTheWay then math.max(share, 0.86) else share)
 	end, shade.Give)
 end
 

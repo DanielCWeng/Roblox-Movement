@@ -47,19 +47,7 @@ end
 -- Strike: Louder
 ------------------------------------------------------------------------------------------------
 
-local function testing(stage: Stage)
-	stage:World("Spot")
-	stage:Pose(1, "Pokes", { Fade = 0, From = 0.11, Speed = 0.3 })
-	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.1 })
-	stage:Face(1, "Smug")
-	stage:Rim(1, GOLD, { Side = 1 })
-	stage:Rim(2, ROSE, { Side = -1 })
-	stage:Focus(5, 2, 0.6)
-	stage:Sound("SceneBreath", 0.05)
-	haze(stage, Vector3.new(0, 4, -2))
-end
-
-local TURNED_UP_AT = 0.4
+local TURNED_UP_AT = 0.42
 local STACK = 11 -- studs of loudspeaker
 
 -- Two towers of loudspeakers have always been standing there.
@@ -123,7 +111,7 @@ end
 -- Answer: next question
 ------------------------------------------------------------------------------------------------
 
-local NEXT_AT, SHRUGS_AT = 0.3, 0.62
+local NEXT_AT, SHRUGS_AT = 0.4, 0.66
 
 local function nextQuestion(stage: Stage)
 	stage:Impact(NEXT_AT, Impacts.photographs(2, "RightHand"))
@@ -155,11 +143,13 @@ local function nextQuestion(stage: Stage)
 end
 
 ------------------------------------------------------------------------------------------------
--- LastHit: the curtain
+-- LastHit: the last act
 ------------------------------------------------------------------------------------------------
 
-local LAST_AT = 0.36
+local LAST_AT = 0.4
+local FOLDS, SHUTS = 9, { From = 0.44, At = 0.68 } -- of velvet on each side; seconds
 
+-- One blow, and they leave the show upwards. The curtain is shut before they come down.
 local function lastAct(stage: Stage)
 	stage:World("Spot")
 	stage:Hold(LAST_AT - 0.03, 0.1)
@@ -172,8 +162,10 @@ local function lastAct(stage: Stage)
 	stage:Rim(1, GOLD, { Side = 1 })
 	stage:Rim(2, ROSE, { Side = -1 })
 	stage:Shake(LAST_AT, Vector3.new(0.1, 0.7, 0), 0.35, -6)
+	stage:Swell(0, LAST_AT - 0.04)
 	stage:Sound("SceneThud", LAST_AT)
-	stage:Sound("SceneRoll")
+	stage:Sound("SceneTent", SHUTS.From)
+	stage:Sound("SceneApplause", SHUTS.At)
 	Air.dust(stage, LAST_AT, Vector3.new(0, 0, -5), 5, { Count = 18, Size = 0.9, Up = 0.6 })
 	haze(stage, Vector3.new(0, 4, -3))
 	stage:Each(function(t)
@@ -181,28 +173,13 @@ local function lastAct(stage: Stage)
 		local since = math.max(0, t - LAST_AT)
 		stage:Place(2, CFrame.new(0, 15 * since, -4.2 - 3 * since) * FACING * CFrame.Angles(since * 3.2, 0, 0))
 	end)
-end
-
-local FOLDS, SHUTS_AT = 9, 0.3 -- of velvet on each side; seconds
-
--- He is out in front of it already when it shuts.
-local function curtain(stage: Stage)
-	stage:World("Spot")
-	stage:Pose(1, "Bow", { From = 0.25, Fade = 0 })
-	stage:Pose(2, "Struck", { From = 0.3, Speed = 0.2, Fade = 0 })
-	stage:Rim(1, GOLD, { Side = 1, Width = 0.09 })
-	stage:Shake(SHUTS_AT, Vector3.new(0, 0.25, 0), 0.25, 2)
-	stage:Sound("SceneTent")
-	stage:Sound("SceneApplause", SHUTS_AT)
-	haze(stage, Vector3.new(0, 4, -2))
-	Air.dust(stage, SHUTS_AT, Vector3.new(0, 0, 3), 5, { Count = 14, Size = 0.8 })
-	stage:Once(SHUTS_AT, function()
+	stage:Once(SHUTS.At, function()
 		for side = -1, 1, 2 do
 			local at = stage.Origin * CFrame.new(6 * side, 0, -1) * CFrame.Angles(math.pi / 2, 0, -0.25 * side)
 			Glitter.confetti(at, 22, 36, 0.4)
 		end
 	end)
-	press(stage, SHUTS_AT + 0.1, 0.13, { Vector3.new(-5, 3, 1), Vector3.new(5, 5, 1), Vector3.new(-6, 6, 0) })
+	press(stage, SHUTS.At, 0.07, { Vector3.new(-5, 3, 1), Vector3.new(5, 5, 1), Vector3.new(-6, 6, 0) })
 	if not stage.Close then
 		return
 	end
@@ -224,8 +201,8 @@ local function curtain(stage: Stage)
 		end
 	end
 	stage:Each(function(t)
-		local shut = Props.part(t, 0, SHUTS_AT) ^ 2
-		local sway = 0.3 * math.exp(-5 * math.max(0, t - SHUTS_AT)) * math.sin(math.max(0, t - SHUTS_AT) * 20)
+		local shut = Props.part(t, SHUTS.From, SHUTS.At) ^ 2
+		local sway = 0.3 * math.exp(-5 * math.max(0, t - SHUTS.At)) * math.sin(math.max(0, t - SHUTS.At) * 20)
 		for _, fold in folds do
 			-- Gathered at the sides, then drawn out over the stage.
 			local x = fold.Side * ((fold.Place - 0.5) * (0.8 + 1.1 * shut) + 9 * (1 - shut) + sway)
@@ -281,26 +258,16 @@ local function inPerson(stage: Stage)
 	end)
 end
 
-local function theOtherOne(stage: Stage)
-	stage:Pose(1, "HearsIt", { From = 0.1 })
-	stage:Pose(2, "Stand")
-	stage:Rim(1, GOLD, { Side = -1 })
-	stage:Rim(2, ROSE, { Side = 1 })
-	stage:Whip(0, 0.18, 0)
-	stage:Grade(Props.Dusk)
-	stage:Sound("SceneDing", 0.2)
-	haze(stage, Vector3.new(0, 4, -8))
-end
+local PUSHED_AT = 0.7
 
-local FALLS_AT = 0.72
-
+-- He leans in, he takes a breath. That was the comment.
 local function anyComment(stage: Stage)
 	stage:World("Spot")
-	stage:Pose(1, "LeansToMic", { Fade = 0 })
+	stage:Pose(1, "LeansToMic", { Fade = 0, Speed = 0.95 })
 	stage:Rim(1, GOLD, { Side = 1 })
 	stage:Focus(6, 3, 0.5)
 	stage:Sound("SceneBreath", 0.18)
-	stage:Sound("SceneMicFalls", FALLS_AT)
+	stage:Sound("SceneMicFalls", PUSHED_AT + 0.08)
 	haze(stage, Vector3.new(0, 4, 0))
 	press(
 		stage,
@@ -309,49 +276,14 @@ local function anyComment(stage: Stage)
 		{ Vector3.new(-6, 4, 5), Vector3.new(6, 5, 6), Vector3.new(-7, 6, 4), Vector3.new(5, 3, 4) }
 	)
 	if stage.Close then
-		Props.micStand(stage, CFrame.new(0.12, 0, -2.35), 0.66)
+		Props.micStand(stage, CFrame.new(0.12, 0, -2.35), PUSHED_AT)
 	end
 end
 
-local OPENS_AT = 0.16
-
--- That was the comment.
-local function thatsAll(stage: Stage)
-	stage:World("Spot")
-	stage:Impact(OPENS_AT, Impacts.crowned())
-	stage:Pose(1, "Runway")
-	stage:Face(1, "Smug")
-	stage:Rim(1, GOLD, { Side = 1, Width = 0.09 })
-	stage:Shake(OPENS_AT, Vector3.new(0, 0.3, 0), 0.3, 4)
-	stage:Sound("SceneApplause")
-	stage:Sound("SceneBand", OPENS_AT)
-	haze(stage, Vector3.new(0, 4, 0))
-	stage:Once(OPENS_AT, function()
-		for side = -1, 1, 2 do
-			local at = stage.Origin * CFrame.new(6 * side, 0, 1) * CFrame.Angles(math.pi / 2, 0, -0.2 * side)
-			Glitter.confetti(at, 26, 44, 0.4)
-		end
-	end)
-	press(stage, OPENS_AT + 0.05, 0.13, {
-		Vector3.new(-7, 4, 4),
-		Vector3.new(6, 6, 5),
-		Vector3.new(-5, 7, 6),
-		Vector3.new(7, 3, 2),
-		Vector3.new(-8, 3, 0),
-	})
-	local place, off = Glitter.spotlight(stage.Origin, 7, if stage.Close then 0 else 14)
-	stage.Maid:Add(off)
-	stage:Each(function(t)
-		local feet = CFrame.new(0, 0, 2 - 3.2 * t)
-		stage:Place(1, feet)
-		place(stage.Origin * Props.feet(stage, 1, feet), 1)
-	end)
-end
-
 return {
-	Strike = { Testing = testing, ["Turn it up"] = turnItUp },
+	Strike = { ["Turn it up"] = turnItUp },
 	Answer = { ["Next question"] = nextQuestion },
-	LastHit = { ["Last act"] = lastAct, Curtain = curtain },
-	Entrance = { ["In person"] = inPerson, ["The other one"] = theOtherOne },
-	Victory = { ["Any comment"] = anyComment, ["That is all"] = thatsAll },
+	LastHit = { ["Last act"] = lastAct },
+	Entrance = { ["In person"] = inPerson },
+	Victory = { ["Any comment"] = anyComment },
 }

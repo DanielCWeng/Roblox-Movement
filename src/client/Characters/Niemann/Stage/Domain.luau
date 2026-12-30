@@ -4,10 +4,8 @@
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
-local Costume = require("../Costume")
 local Fx = require("../../../Fx/Fx")
 local Glitter = require("../Glitter")
-local HeroHand = require("../../../Model/HeroHand")
 local Impacts = require("./Impacts")
 local Lamps = require("../World/Lamps")
 local Props = require("./Props")
@@ -15,25 +13,28 @@ local Results = require("../World/Results")
 local Ride = require("../World/Ride")
 local SceneStage = require("../../../Scenes/SceneStage")
 local Show = require("../World/Show")
-local Sign = require("../Sign")
 local Spots = require("../World/Spots")
 
 type Stage = ClientTypes.Stage
 type Body = ClientTypes.Body
 
-local SNAP_AT = 0.36
-local ARRIVES = 0.03 -- into "Snap": the pictures
+local SNAP_AT = 1.02
+local COLLAR = { Waits = 12 / 60, Speed = 0.24 } -- of his pose: where the flick begins, and how slowly he gets there
+local LIGHTS_AT = 0.18 -- share of "The show" in which the place is only stars
 local RULES = { "FOUR ROUNDS", "HE LANDS TWO SKILLS", "   HE WINS THE ROUND", "YOU STOP TWO", "   YOU WIN THE ROUND" }
 
+-- Two fingers at his collar, for as long as it takes. A flick, a snap. No travelling: with the next picture it is just there.
 local function collar(stage: Stage)
-	stage:Pose(1, "Collar", { Speed = 0.72 })
+	local flick = SNAP_AT - 0.05
+	stage:Pose(1, "Collar", { Speed = COLLAR.Speed })
+	stage:Pose(1, "Collar", { At = flick, From = COLLAR.Waits, Fade = 0.03 })
 	Props.everyVictim(stage, "Stand")
 	stage:Rim(1, Glitter.Gold, { Side = 1 })
-	stage:Twos(0, SNAP_AT - 0.04)
-	stage:Smear(1, "RightHand", SNAP_AT - 0.05, 0.12, Glitter.Gold)
+	stage:Smear(1, "RightHand", flick, 0.12, Glitter.Gold)
 	stage:Shake(SNAP_AT, Vector3.new(0, 0.05, 0), 0.14, 3)
 	stage:Focus(6, 2.4, 0.5)
 	stage:Grade(Props.Dusk)
+	stage:Swell(0.1, flick)
 	stage:Sound("SceneSnap", SNAP_AT)
 	Air.motes(stage, Vector3.new(0, 4, -1), Vector3.new(9, 6, 9), {
 		Color = Color3.fromRGB(255, 232, 170),
@@ -43,166 +44,98 @@ local function collar(stage: Stage)
 	})
 	local own = stage.Cast[1]
 	local hand = own and own.Model:FindFirstChild("RightHand") :: BasePart?
-	local snapped = false
-	stage:Each(function(t)
-		if hand and not snapped and t >= SNAP_AT then
-			snapped = true
+	if hand then
+		stage:Once(SNAP_AT, function()
 			Fx.star(hand.Position + Vector3.new(0, 0.4, 0), 2.2, Glitter.Gold)
-		end
-	end)
-end
-
--- The plate is blank, twice; then it isn't. Each turn takes longer than the one before.
-local TURNS = { { 0.04, 0.12 }, { 0.14, 0.26 }, { 0.3, 0.52 } } -- seconds from and to
-
-local function namePlate(stage: Stage)
-	stage:World("Table")
-	stage:Sound("ScenePlate", 0.04)
-	stage:Shake(TURNS[3][2], Vector3.new(0, 0.06, 0), 0.18, 2)
-	stage:Focus(6, 2, 0.5)
-	Air.motes(stage, Vector3.new(0, 4, 0), Vector3.new(8, 4, 8), {
-		Color = Color3.fromRGB(255, 232, 170),
-		Glow = true,
-		Count = 26,
-		Size = 0.035,
-	})
-	if not stage.Close then
-		return
-	end
-	local plate = Build.part("Block", Vector3.new(4.3, 1.5, 0.16), CFrame.identity, Glitter.Ivory, { Anchored = true })
-	local trim = Build.part("Block", Vector3.new(4.5, 1.7, 0.1), CFrame.identity, Glitter.Gold, {
-		Anchored = true,
-		Material = Enum.Material.Metal,
-	})
-	plate.Parent, trim.Parent = stage.Folder, stage.Folder
-	stage.Maid:Add(plate)
-	stage.Maid:Add(trim)
-	Sign.write(plate, "WILD CARD", Glitter.Raspberry, { Fill = UDim2.fromScale(0.9, 0.66) })
-	for side = -1, 1, 2 do
-		local post = Build.part(
-			"Block",
-			Vector3.new(0.16, 2, 0.3),
-			stage.Origin * CFrame.new(2.4 * side, 3.1, 0),
-			Glitter.Gold,
-			{ Anchored = true, Material = Enum.Material.Metal }
-		)
-		post.Parent = stage.Folder
-		stage.Maid:Add(post)
-	end
-	local own = stage.Cast[1] :: Body?
-	local cuff = if own then own.Costume.CuffRight :: any else nil
-	local hand = HeroHand.new(Build.rgb(Costume.Skin), if cuff then cuff.Color else Glitter.Raspberry, false)
-	hand.Model:ScaleTo(0.9)
-	hand.Model.Parent = stage.Folder
-	stage.Maid:Add(hand.Model)
-	hand:Pose("Pinch", 1)
-	-- The three half turns end with the written side towards us.
-	local at = stage.Origin * CFrame.new(0, 3.35, 0)
-	stage:Each(function(t)
-		local turned, push = 0, 0
-		for _, turn in TURNS do
-			local u = Props.part(t, turn[1], turn[2])
-			turned += 1 - (1 - u) ^ 2.2
-			push = math.max(push, math.sin(math.min(u * 1.6, 1) * math.pi))
-		end
-		plate.CFrame = at * CFrame.Angles(turned * math.pi, 0, math.pi)
-		trim.CFrame = plate.CFrame
-		local leaves = Props.smooth(Props.part(t, 0.42, 0.62))
-		hand.Model:PivotTo(
-			at
-				* CFrame.new(2.5 + leaves * 3, 0.1 + push * 0.6 + leaves * 0.6, 1.9 + leaves * 1.4)
-				* Build.turn(18 - push * 26, 42, 10)
-		)
-	end)
-end
-
--- No travelling. It is just there.
-local function snap(stage: Stage)
-	stage:Pose(1, "Collar", { From = 0.36, Speed = 0.3 })
-	stage:Impact(ARRIVES, Impacts.show())
-	stage:Rim(1, Glitter.Gold, { Side = 1 })
-	stage:Shake(ARRIVES, Vector3.new(0, 0.3, 0), 0.25, -4)
-	Props.everyVictim(stage, "Stand")
-	stage:Sound("SceneBand")
-	local show = Props.show(stage)
-	if show then
-		Lamps.show(show.Results.Lamps, "----")
-		Results.say(show.Results, "ALL THE STARS ALIGNED")
-		Ride.put(show.Ride, Ride.Crest - 14)
-		Show.cheer(show, 1.4, 6)
+		end)
 	end
 end
 
 local RIDE = { From = -6, To = 236 } -- studs after the top of the hill
 
+-- A man under the stars, and nothing else. Then every bulb of the place at once, and a train over the top.
 local function theShow(stage: Stage)
-	stage:Pose(1, "Welcomes", { From = 0.15 })
+	local lights = stage.Seconds * LIGHTS_AT
+	stage:Pose(1, "Welcomes", { From = 0.1, At = lights - 0.1 })
 	Props.everyVictim(stage, "LookAround")
-	stage:Sound("SceneShow")
+	stage:Sound("SceneBand", lights)
+	stage:Sound("SceneShow", lights + 0.1)
 	stage:Rim(1, Glitter.Gold, { Side = 1 })
-	stage:Whip(stage.Seconds * 0.24, 0.2, 180)
+	stage:Shake(lights, Vector3.new(0, 0.3, 0), 0.3, -3)
 	local show = Props.show(stage)
 	if not show then
 		return
 	end
-	Show.cheer(show, 1.6, 6)
-	local thrown = 0
+	Show.light(show, 0)
+	Lamps.show(show.Results.Lamps, "----")
+	Results.say(show.Results, "ALL THE STARS ALIGNED")
+	stage:Once(lights, function()
+		Show.light(show, 1)
+		Results.light(show.Results, 1)
+	end)
+	for i = 0, 2 do
+		stage:Once(lights + 0.05 + i * 0.4, function()
+			Show.cheer(show, 1.6, 5)
+			for side = -1, 1, 2 do
+				local at = show.Center * CFrame.new(side * (24 + i * 7), 1, 26)
+				Glitter.confetti(at * CFrame.Angles(math.pi / 2, 0, 0), 22, 60, 0.4)
+			end
+		end)
+	end
 	stage:Each(function(t)
 		-- Slowly over the top, then all at once.
 		local u = t / stage.Seconds
 		Ride.put(show.Ride, Ride.Crest + RIDE.From + (RIDE.To - RIDE.From) * u ^ 1.8)
-		if stage.Close and thrown < 2 and t > 0.3 + thrown * 0.4 then
-			thrown += 1
-			for side = -1, 1, 2 do
-				local at = show.Center * CFrame.new(side * (24 + thrown * 8), 1, 26)
-				Glitter.confetti(at * CFrame.Angles(math.pi / 2, 0, 0), 26, 60, 0.4)
-			end
-			Show.cheer(show, 1.6, 4)
-		end
 	end)
 end
 
 -- Nobody is here. The lamps count to four, the flaps say what counts, and his name stays where it is: last.
 local function theRules(stage: Stage)
 	stage:Sound("SceneHost")
-	stage:Sound("SceneDing", 0.76)
+	stage:Sound("SceneDing", 0.9)
 	local show = Props.show(stage)
 	if not show then
 		return
 	end
 	Results.say(show.Results, "THE RULES")
 	stage:Each(function(t)
-		Results.write(show.Results, RULES, Props.part(t, 0.04, 0.62))
-		local count = math.floor(Props.part(t, 0.08, 0.6) * 4.99)
+		Results.write(show.Results, RULES, Props.part(t, 0.04, 0.6))
+		local count = math.floor(Props.part(t, 0.1, 0.85) * 4.99)
 		Lamps.show(
 			show.Results.Lamps,
-			if t > 0.72 then "----" else string.rep("-", math.max(0, count - 1)) .. (if count > 0 then "R" else "")
+			if t > 0.95 then "----" else string.rep("-", math.max(0, count - 1)) .. (if count > 0 then "R" else "")
 		)
 	end)
 end
 
 local MARK = CFrame.new(0, 0, -16) * CFrame.Angles(0, math.pi, 0)
-local LIFTS, BOLTS = 0.18, 0.34 -- seconds
+local FOUND, LIFTS, BOLTS = 0.22, 0.62, 0.85 -- seconds: the light, the podium, its bolts
 
--- A podium comes up under everybody but him, and shuts round their shoes.
+-- They stand in the dark. A light looks for them and finds them, a podium comes up, and it shuts round their shoes.
 local function inTheSpotlight(stage: Stage)
-	stage:Sound("SceneApplause", 0.1)
-	stage:Sound("SceneLight", 0)
-	stage:Sound("SceneThud", BOLTS)
+	stage:Sound("SceneLight", FOUND)
+	stage:Swell(FOUND, BOLTS - 0.06)
+	stage:Slow(BOLTS - 0.06, 0.2, 0.12)
+	stage:Blow("SceneThud", BOLTS)
+	stage:Sound("SceneApplause", BOLTS + 0.12)
 	stage:Impact(BOLTS, Impacts.caught(2))
 	stage:Shake(BOLTS, Vector3.new(0, 0.6, 0), 0.35, 4)
-	Props.everyVictim(stage, "Shield", { At = BOLTS + 0.1, Fade = 0.12 })
 	for index in stage.Cast :: { [number]: Body } do
 		if index > 1 then
-			stage:Rim(index, Glitter.Gold, { Side = 1, At = LIFTS })
+			stage:Rim(index, Glitter.Gold, { Side = 1, At = FOUND })
 			stage:Face(index, "Shock", BOLTS)
 		end
 	end
 	Air.dust(stage, BOLTS, Vector3.new(0, 0, -16), 7, { Count = 16, Size = 0.9 })
-	Props.everyVictim(stage, "Trapped", { From = 0.1 })
+	Props.everyVictim(stage, "LookAround", { From = 0.2 })
+	Props.everyVictim(stage, "Trapped", { At = LIFTS, From = 0.1 })
 	local show = Props.show(stage)
 	if show then
-		Show.cheer(show, 1, 5)
+		Show.light(show, 0)
+		stage:Once(BOLTS, function()
+			Show.light(show, 1)
+			Show.cheer(show, 1.4, 6)
+		end)
 	end
 	local list: { { Index: number, Parts: { BasePart }, Bolts: { BasePart }, Feet: CFrame } } = {}
 	for index in stage.Cast :: { [number]: Body } do
@@ -230,9 +163,14 @@ local function inTheSpotlight(stage: Stage)
 			})
 		end
 	end
-	local shut = false
+	stage:Once(BOLTS, function()
+		for _, one in list do
+			local waist = stage.Origin * one.Feet * CFrame.new(0, 1.6, 0) * CFrame.Angles(math.pi / 2, 0, 0)
+			Fx.squares(waist, 8, 10, Glitter.Gold)
+		end
+	end)
 	stage:Each(function(t)
-		local up = Props.over(Props.part(t, 0.02, LIFTS))
+		local up = Props.over(Props.part(t, LIFTS - 0.2, LIFTS))
 		local closed = Props.part(t, LIFTS, BOLTS) ^ 2
 		for _, one in list do
 			local top = one.Feet * CFrame.new(0, up * 1.2, 0)
@@ -247,26 +185,15 @@ local function inTheSpotlight(stage: Stage)
 		end
 		if show and show.Spots and list[1] then
 			local feet = stage.Origin * list[1].Feet
-			Spots.point(show.Spots, feet.Position + Vector3.new(0, 1.2 * up, 0), math.min(1, t * 14))
-		end
-		if t >= BOLTS and not shut then
-			shut = true
-			for _, one in list do
-				Fx.squares(
-					stage.Origin * one.Feet * CFrame.new(0, 1.6, 0) * CFrame.Angles(math.pi / 2, 0, 0),
-					8,
-					10,
-					Glitter.Gold
-				)
-			end
+			Spots.point(show.Spots, feet.Position + Vector3.new(0, 1.2 * up, 0), Props.part(t, FOUND, FOUND + 0.06))
 		end
 	end)
 end
 
-local PUSH_AT = 0.66 -- he pushes the microphone over
+local PUSH_AT = 0.78 -- he pushes the microphone over
 
 local function noComment(stage: Stage)
-	stage:Pose(1, "LeansToMic")
+	stage:Pose(1, "LeansToMic", { Speed = 0.85 })
 	stage:Rim(1, Glitter.Gold, { Side = 1 })
 	stage:Shake(PUSH_AT + 0.3, Vector3.new(0, 0.12, 0), 0.2, 2)
 	stage:Sound("SceneBreath", 0.18)
@@ -284,8 +211,6 @@ end
 
 return {
 	Collar = collar,
-	["Name plate"] = namePlate,
-	Snap = snap,
 	["The show"] = theShow,
 	["The rules"] = theRules,
 	["In the spotlight"] = inTheSpotlight,

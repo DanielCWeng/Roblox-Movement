@@ -27,7 +27,7 @@ local COATS = {
 	Color3.fromRGB(44, 42, 42),
 	Color3.fromRGB(74, 66, 58),
 }
-local LIGHT_COAT = Color3.fromRGB(176, 162, 142) -- the one who gets up first
+local LIGHT_COAT = Color3.fromRGB(226, 212, 188) -- the one who gets up first
 
 local function photograph(stage: Stage)
 	if stage.Close and not stage.Memory.Photo then
@@ -137,6 +137,7 @@ local function onePersonStands(stage: Stage)
 	stage:Pose(1, "Waits")
 	stage:Pose(2, "GuardBreak", { From = 0.55, Speed = 0.25 })
 	Spot.fill(stage, Vector3.new(-2, 7, -1), 0.8)
+	Spot.fill(stage, Vector3.new(0, 7, -13), 1)
 	stage:Rim(2, Look.White, { Side = -1 })
 	Air.motes(
 		stage,
@@ -152,8 +153,8 @@ local function onePersonStands(stage: Stage)
 	stage:Sound("SceneClap", ONE_CLAPS + 0.36)
 	stage:Sound("SceneHall", ALL_STAND + 0.1)
 	local queen = makeQueen(stage, stage.Maid)
-	queen:PivotTo(stage.Origin * CFrame.new(5, -0.9, -8.6) * STUCK)
-	Fx.crack(stage.Origin * Vector3.new(5, 0, -8.6), 6)
+	queen:PivotTo(stage.Origin * CFrame.new(7, -0.9, -10.4) * STUCK)
+	Fx.crack(stage.Origin * Vector3.new(7, 0, -10.4), 6)
 	-- They look at him, and he is where the camera is.
 	local seats = audience(stage, stage.Origin * CFrame.new(0, 0, -17) * CFrame.Angles(0, math.pi, 0))
 	stage:Each(function(t)

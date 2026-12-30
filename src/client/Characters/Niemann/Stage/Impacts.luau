@@ -101,22 +101,7 @@ function Impacts.sound(color: Color3, way: number): Drawing
 	end
 end
 
--- Boop. Nearly nothing in the picture: that is what makes it funny, and then frightening.
-function Impacts.boop(of: number): { Picture }
-	return {
-		{
-			Paper = IVORY,
-			Ink = INK,
-			Edge = IVORY,
-			Eyes = IVORY,
-			Point = { Of = of, Part = "RightHand" },
-			Zoom = 1.15,
-			Draw = Impacts.star(GOLD, 0.24, 12, FRONT),
-		},
-	}
-end
-
--- The new place is there at once, like a slide that has been pushed in.
+-- The attraction of the evening, in person.
 function Impacts.show(): { Picture }
 	local middle = { Of = 1, Part = "UpperTorso" }
 	return {
@@ -208,22 +193,6 @@ function Impacts.loud(of: number, way: number): { Picture }
 				Impacts.star(IVORY, 0.95, 14),
 				Impacts.bulbs(GOLD, IVORY),
 			}),
-		},
-	}
-end
-
--- In the dark somebody grins.
-function Impacts.grin(): { Picture }
-	return {
-		{
-			Paper = INK,
-			Ink = INK,
-			Edge = ROSE,
-			EdgeWidth = 0.035,
-			Eyes = GOLD,
-			Close = { Of = 1, Part = "Head", Studs = 4.4, Fov = 38, Side = 14, Up = -14, Roll = 8, Around = 2 },
-			Point = { Of = 1, Part = "Head" },
-			Draw = Impacts.cone(VIOLET, 0.5, 1.9, 2),
 		},
 	}
 end

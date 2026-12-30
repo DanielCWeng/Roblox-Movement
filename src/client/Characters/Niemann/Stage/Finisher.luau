@@ -12,9 +12,9 @@ local Props = require("./Props")
 type Stage = ClientTypes.Stage
 type Body = ClientTypes.Body
 
-local HIT_AT = 0.35 -- into "Behind him": thud and damage are one
-local TAPS_AT = 0.11
-local SILENCE = 0.08 -- the microphone lies there, and nothing happens. Then it does
+local TAPS_AT = 0.42
+local LETS_GO, LANDS_AT = 0.2, 0.78 -- into "Behind him": the fingers, the floor
+local SILENCE = 0.16 -- the microphone lies there, and nothing happens. Then it does
 local GOLD = Glitter.Gold
 
 -- What hangs in the light of an empty theatre.
@@ -39,9 +39,9 @@ end
 
 local function tap(stage: Stage)
 	stage:World("Spot")
-	stage:Pose(1, "Pokes")
-	Props.lend(stage, 2, "Tapped", "Stand")
-	stage:Impact(TAPS_AT, Impacts.boop(1))
+	stage:Strike(1, "Pokes", TAPS_AT, { Speed = 0.3 })
+	Props.lend(stage, 2, "Tapped", "Stand", { At = TAPS_AT - 0.1, Speed = 0.7 })
+	stage:Face(2, "Shock", TAPS_AT + 0.25)
 	stage:Face(1, "Smug")
 	stage:Rim(1, GOLD, { Side = -1 })
 	stage:Rim(2, Glitter.Raspberry, { Side = 1 })
@@ -51,22 +51,22 @@ local function tap(stage: Stage)
 	stage:Sound("SceneLight")
 	local light = spotlight(stage, 9)
 	local own = stage.Cast[1] :: Body?
-	local touched = false
 	stage:Each(function(t)
 		light(CFrame.new(0, 0, -1.8), math.min(1, t * 20))
-		if own and t >= TAPS_AT and not touched then
-			touched = true
+	end)
+	if own then
+		stage:Once(TAPS_AT, function()
 			local finger = Hands.at(own, "Right")
 			Fx.star(finger, 1.6, GOLD)
 			Fx.ring(CFrame.lookAlong(finger, stage.Origin.LookVector), 2.2, 0.18, GOLD)
-		end
-	end)
+		end)
+	end
 end
 
 local LEAVES = { From = Vector3.new(0.6, 0, 0), To = Vector3.new(2, 0, 5) } -- as in Scenes.luau
 
--- He leaves. The other one looks for the wound.
-local function heGoes(stage: Stage)
+-- He leaves, straight at us. Behind him the other one looks for the wound.
+local function heWalks(stage: Stage)
 	stage:World("Spot")
 	stage:Pose(1, "WalksOff")
 	Props.lend(stage, 2, "ChecksChest", "LookAround")
@@ -80,67 +80,48 @@ local function heGoes(stage: Stage)
 	end)
 end
 
-local OPENS = 0.16 -- the fingers
-
-local function theMic(stage: Stage)
-	stage:World("Spot")
-	stage:Pose(1, "LetsGo")
-	stage:Rim(1, GOLD, { Side = 1 })
-	stage:Sound("SceneAir", 0.1)
-	dust(stage, Vector3.new(1, 3, -1))
-	local own = stage.Cast[1] :: Body?
-	if not own then
-		return
-	end
-	local mic = Props.microphone(stage.Folder, stage.Maid, 1.9)
-	local light = spotlight(stage, 7)
-	local from: Vector3? = nil
-	stage:Each(function(t)
-		light(Props.feet(stage, 1, CFrame.new(0, 0, 0.9)), 0.8)
-		local hand = Hands.at(own, "Right")
-		if t < OPENS or not from then
-			from = hand + Vector3.new(0, -0.5, 0)
-		end
-		-- Slower than anything falls.
-		local u = Props.part(t, OPENS, stage.Seconds)
-		local where = (from :: Vector3) - Vector3.new(0, 2.1 * u ^ 1.6, 0)
-		mic:PivotTo(CFrame.new(where) * stage.Origin.Rotation * CFrame.Angles(math.pi + u * 0.9, 0, u * 1.3))
-	end)
-end
-
+-- He holds out a microphone and lets go. It falls slower than anything falls, and lies there, and nothing happens. Then it does.
 local function behindHim(stage: Stage)
 	stage:World("Spot")
-	stage:Pose(1, "HearsIt")
-	Props.lend(stage, 2, "ChecksChest", "LookAround", { From = 0.7 })
-	Props.lend(stage, 2, "Flies", "Struck", { At = HIT_AT, Fade = 0.03 })
-	stage:Hold(HIT_AT, SILENCE)
-	stage:Impact(HIT_AT + 0.01, Impacts.loud(2, 0))
+	stage:Strike(1, "LetsGo", LETS_GO)
+	stage:Pose(1, "HearsIt", { At = LANDS_AT - 0.1, From = 0.25 })
+	Props.lend(stage, 2, "ChecksChest", "LookAround", { From = 0.5, Speed = 0.6 })
+	Props.lend(stage, 2, "Flies", "Struck", { At = LANDS_AT, Fade = 0.03 })
+	stage:Swell(0, LANDS_AT - 0.04)
+	stage:Hold(LANDS_AT, SILENCE)
+	stage:Impact(LANDS_AT + 0.01, Impacts.loud(2, 0))
 	stage:Face(1, "Smug")
 	stage:Rim(1, GOLD, { Side = 1 })
 	stage:Rim(2, Glitter.Raspberry, { Side = 1 })
-	stage:Shake(HIT_AT, Vector3.new(0.6, 0.5, 0), 0.5, -6)
-	stage:Sound("SceneThud", HIT_AT)
+	stage:Shake(LANDS_AT, Vector3.new(0.6, 0.5, 0), 0.5, -6)
+	stage:Sound("SceneMicFalls", LANDS_AT - 0.03)
+	stage:Blow("SceneThud", LANDS_AT + 0.01)
 	dust(stage, Vector3.new(-2, 4, 4))
 	local own, victim = stage.Cast[1] :: Body?, stage.Cast[2] :: Body?
 	local light = spotlight(stage, 7)
 	local mic = Props.microphone(stage.Folder, stage.Maid, 1.7)
+	local hand: Vector3? = nil
 	local lands = stage.Origin * CFrame.new(2.4, 0, 2.4)
 	local feet = Props.feet(stage, 2, CFrame.new(-9, 0, 14) * CFrame.Angles(0, math.pi, 0))
 	local floor = (stage.Origin * feet).Position
 	if victim then
-		Air.dust(stage, HIT_AT, feet.Position, 14, { Count = 26, Size = 1.4 })
-		Air.shatter(stage, HIT_AT, feet.Position, 9, { Hang = 0.35 })
+		Air.dust(stage, LANDS_AT, feet.Position, 14, { Count = 26, Size = 1.4 })
+		Air.shatter(stage, LANDS_AT, feet.Position, 9, { Hang = 0.35 })
 	end
 	local thrown = false
 	stage:Each(function(t)
 		light(Props.feet(stage, 1, CFrame.new(0, 0, 3)), 0.9)
-		local falls = Props.part(t, 0, HIT_AT)
-		local since = t - HIT_AT
+		if own and (t < LETS_GO or not hand) then
+			hand = Hands.at(own, "Right") - Vector3.new(0, 0.5, 0)
+		end
+		local falls = Props.part(t, LETS_GO, LANDS_AT)
+		local since = t - LANDS_AT
 		local jump = if since > 0 and since < 0.3 then math.sin(since / 0.3 * math.pi) * 0.9 else 0
+		local rests = lands.Position + Vector3.new(0, 0.25 + jump, 0) + lands.RightVector * math.max(0, since) * 0.6
 		mic:PivotTo(
-			lands
-				* CFrame.new(math.max(0, since) * 0.6, 0.25 + 1.8 * (1 - falls * falls) + jump, 0)
-				* CFrame.Angles(math.pi * (0.8 - falls * 0.3) + math.max(0, since) * 4, 0.6, 0)
+			CFrame.new((hand or rests):Lerp(rests, falls ^ 1.7))
+				* stage.Origin.Rotation
+				* CFrame.Angles(math.pi * (1 - falls * 0.5) + math.max(0, since) * 4, 0.6 * falls, 0)
 		)
 		if not victim then
 			return
@@ -186,8 +167,7 @@ end
 
 return {
 	Tap = tap,
-	["He goes"] = heGoes,
-	["The mic"] = theMic,
+	["He walks"] = heWalks,
 	["Behind him"] = behindHim,
 	["Hand back"] = handBack,
 }

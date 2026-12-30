@@ -115,11 +115,9 @@ end
 -- The awakening is what the show pays, so its scene begins on the stage and ends on the map.
 local function finale(domain: Domain)
 	local night = nightOf(domain)
-	local allLost = #night.Show.Results >= domain.Params.Rounds
-	local name = if allLost then "Awakening" else "AwakeningEarly"
 	-- With nobody left inside the shared rules close the room soon: then only the short version fits.
 	local options = if #domain.Inside == 0 then { Short = true } else nil
-	local scene = Scenes.play("Niemann", name, cast(domain), origin(domain), options)
+	local scene = Scenes.play("Niemann", "Awakening", cast(domain), origin(domain), options)
 	if not scene then
 		pay(domain, 0)
 		return
@@ -129,7 +127,7 @@ local function finale(domain: Domain)
 		pay(domain, 0)
 	end
 	task.spawn(function()
-		scene:Mark("Out")
+		scene:Mark("Return")
 		pay(domain, scene.EndsAt - Tell.now())
 	end)
 end

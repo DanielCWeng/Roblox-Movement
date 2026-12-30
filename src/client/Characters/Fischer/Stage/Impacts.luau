@@ -85,17 +85,15 @@ local function queen(tall: number, turn: number, color: Color3, under: Color3): 
 	end
 end
 
--- Only his eyes, in the slit of a shutter that closes.
+-- A face that is only an outline and two eyes.
 function Impacts.eyes(of: number): Picture
 	return {
 		Paper = INK,
-		Ink = WHITE,
-		Edge = INK,
-		EdgeWidth = 0.035, -- this close, a wider line of brows and hair would cover the face
-		Eyes = INK,
-		Close = { Of = of, Part = "Head", Studs = 1.8, Fov = 40, Side = 6, Around = 0.78 },
+		Ink = INK,
+		Edge = WHITE,
+		EdgeWidth = 0.05,
+		Eyes = WHITE,
 		Point = { Of = of, Part = "Head" },
-		Draw = Marks.slit(INK, 0.3),
 	}
 end
 

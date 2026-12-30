@@ -98,10 +98,10 @@ Fight.Scenes = {
 	LetterboxSeconds = 0.12,
 	-- The scenes that belong to nobody, like Character.Scenes.
 	Shared = {
-		ClashOpen = { Full = 4.22, Short = 1.4, Marks = { Swap = 2.02 }, ShortMarks = { Swap = 0.4 } },
-		ClashEnd = { Full = 1.95, Short = 1.95, Marks = { Rule = 1.2 }, ShortMarks = { Rule = 1.2 } },
-		Collide = { Full = 1.7, Cut = true, Marks = {}, ShortMarks = {} }, -- a signature cut, see Fight.Cuts
-		DoubleKingWalk = { Full = 5.55, Short = 1.8, Marks = { Hit = 4.2 }, ShortMarks = { Hit = 0.6 } },
+		ClashOpen = { Full = 5.55, Short = 2.6, Marks = { Swap = 3.35 }, ShortMarks = { Swap = 0.8 } },
+		ClashEnd = { Full = 3.1, Short = 2.55, Marks = { Rule = 1.9 }, ShortMarks = { Rule = 1.6 } },
+		Collide = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} }, -- a signature cut, see Fight.Cuts
+		DoubleKingWalk = { Full = 6.85, Short = 2.9, Marks = { Hit = 4.85 }, ShortMarks = { Hit = 1.4 } },
 	},
 	BystanderRadius = 60,
 }

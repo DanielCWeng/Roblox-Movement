@@ -7,6 +7,7 @@ local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 
 local T = require("../../../tests/T")
+local Gui = require("../lib/Gui")
 local Instances = require("../lib/Instances")
 local Parts = require("../lib/Parts")
 local Rig = require("../lib/Rig")
@@ -333,6 +334,16 @@ T.describe("interface layout", function()
 		T.near(cells[3].AbsolutePosition.X, 0)
 		T.near(cells[3].AbsolutePosition.Y - holder.AbsolutePosition.Y, 60)
 	end)
+	T.it("tells listeners when a layout changes a size", function()
+		local f = frame(gui, UDim2.fromScale(0.5, 0.5))
+		local holder = frame(gui, UDim2.fromOffset(100, 100))
+		f.Parent = holder
+		local seen
+		f:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() seen = f.AbsoluteSize.X end)
+		holder.Size = UDim2.fromOffset(300, 100)
+		world:advance(0.1)
+		T.near(seen, 150)
+	end)
 	T.it("keeps aspect ratios and scales", function()
 		local f = frame(gui, UDim2.fromOffset(200, 200))
 		local ratio = new("UIAspectRatioConstraint")
@@ -343,6 +354,92 @@ T.describe("interface layout", function()
 		scale.Scale = 0.5
 		scale.Parent = f
 		T.near(f.AbsoluteSize.X, 100)
+	end)
+end)
+
+T.describe("input", function()
+	local function action(client: any, context: any, kind: string, bindings: { any }): any
+		local a = client.Instance.new("InputAction")
+		a.Type = (Enum :: any).InputActionType[kind]
+		for _, properties in bindings do
+			local binding = client.Instance.new("InputBinding")
+			for key, value in properties do
+				binding[key] = value
+			end
+			binding.Parent = a
+		end
+		a.Parent = context
+		return a
+	end
+	local function context(client: any, priority: number, sink: boolean): any
+		local c = client.Instance.new("InputContext")
+		c.Priority, c.Sink, c.Parent = priority, sink, client.player.PlayerGui
+		return c
+	end
+	local KeyCode = Types.globals.Enum.KeyCode
+
+	T.it("an InputAction follows its key, and a sinking context keeps it from lower ones", function()
+		local _, clients = joined(nil, { "A" })
+		local client = clients[1]
+		local menu, play = context(client, 2000, true), context(client, 1000, false)
+		local close = action(client, menu, "Bool", { { KeyCode = KeyCode.E } })
+		local punch = action(client, play, "Bool", { { KeyCode = KeyCode.E }, { KeyCode = KeyCode.MouseLeftButton } })
+		local log = {}
+		for name, a in { close = close, punch = punch } do
+			a.Pressed:Connect(function() table.insert(log, name .. " down") end)
+			a.Released:Connect(function() table.insert(log, name .. " up") end)
+		end
+		client:input("E", true)
+		T.eq(close:GetState(), true)
+		menu.Enabled = false
+		client:input("E", false)
+		client:input("E", true)
+		client:input("MouseButton1", true)
+		client:input("E", false)
+		client:input("MouseButton1", false)
+		T.eq(table.concat(log, ", "), "close down, close up, punch down, punch up")
+	end)
+	T.it("four keys make a direction no longer than one", function()
+		local _, clients = joined(nil, { "A" })
+		local client = clients[1]
+		local move = action(client, context(client, 1000, false), "Direction2D", {
+			{ Up = KeyCode.W, Down = KeyCode.S, Left = KeyCode.A, Right = KeyCode.D },
+		})
+		client:input("D", true)
+		T.near(move:GetState().X, 1)
+		client:input("W", true)
+		T.near(move:GetState().Magnitude, 1)
+		T.near(move:GetState().Y, math.sqrt(0.5))
+	end)
+	T.it("a modifier has to be down first", function()
+		local _, clients = joined(nil, { "A" })
+		local client = clients[1]
+		local a = action(client, context(client, 1000, false), "Bool", { { KeyCode = KeyCode.Q, PrimaryModifier = KeyCode.LeftShift } })
+		client:input("Q", true)
+		T.eq(a:GetState(), false)
+		client:input("Q", false)
+		client:input("LeftShift", true)
+		client:input("Q", true)
+		T.eq(a:GetState(), true)
+	end)
+	T.it("a click reaches the button under it and the action bound to that button", function()
+		local _, clients = joined(nil, { "A" })
+		local client = clients[1]
+		local gui = client.Instance.new("ScreenGui")
+		gui.Parent = client.player.PlayerGui
+		local button = client.Instance.new("TextButton")
+		button.Position, button.Size, button.Parent = UDim2.fromOffset(100, 100), UDim2.fromOffset(80, 40), gui
+		local dash = action(client, context(client, 1000, false), "Bool", { { UIButton = button } })
+		local clicks, processed = 0, nil
+		button.Activated:Connect(function() clicks += 1 end)
+		client:service("UserInputService").InputBegan:Connect(function(_, p) processed = p end)
+		local at = Gui.centerOf(button)
+		client:input("Touch", true, at)
+		T.eq(dash:GetState(), true)
+		T.eq(processed, true)
+		client:input("Touch", false, at)
+		T.eq(dash:GetState(), false)
+		T.eq(clicks, 1)
 	end)
 end)
 

@@ -508,6 +508,12 @@ function Gui.surfaceSize(layer: any): (number, number)
 	return size.X * ppu, size.Z * ppu
 end
 
+-- The middle of an object, in the screen coordinates input uses.
+function Gui.centerOf(self: any): any
+	local n = nodeOf(self)
+	return Vector2.new(n.x + n.w / 2, n.y + n.h / 2)
+end
+
 -- The topmost visible GuiButton under a screen position.
 function Gui.buttonAt(machine: any, position: any): any
 	local gui = machine.player and machine.player:FindFirstChildOfClass("PlayerGui")

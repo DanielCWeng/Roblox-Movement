@@ -13,6 +13,7 @@ local ClassDb = require("./ClassDb")
 local CoreClient = require("./CoreClient")
 local Fx = require("./Fx")
 local Gui = require("./Gui")
+local InputActions = require("./InputActions")
 local Humanoids = require("./Humanoids")
 local Instances = require("./Instances")
 local Locomotion = require("./Locomotion")
@@ -65,6 +66,7 @@ function Machine.new(world: any, kind: string, name: string, screen: any?): any
 	self.tracks = {}
 	self.sounds = {}
 	self.keys = {}
+	self.inputContexts, self.bindingKeys, self.pressedButtons = {}, {}, {}
 	self.mousePosition = Vector2.new(self.screen.width / 2, self.screen.height / 2)
 	self.mouseDelta = Vector2.zero
 	self.lastInput = if self.screen.touch then Enum.UserInputType.Touch else Enum.UserInputType.Keyboard
@@ -73,7 +75,7 @@ function Machine.new(world: any, kind: string, name: string, screen: any?): any
 	self.touching = {}
 	self.emitters = Fx.newState()
 	self.frameCount = 0
-	self.guiVersion = 0
+	self.guiVersion, self.laidOutVersion, self.laidOut = 0, 0, setmetatable({}, { __mode = "k" })
 	self.Instance = Instances.library(self)
 
 	self.game = Instances.create(self, "DataModel")
@@ -398,6 +400,7 @@ end
 -- Input
 ------------------------------------------------------------------------------------------------
 
+local LAYOUT_PASSES = 3
 local MOUSE = { MouseButton1 = true, MouseButton2 = true, MouseButton3 = true }
 
 function Machine:inputObject(name: string, state: string, position: any?): any
@@ -413,7 +416,8 @@ function Machine:inputObject(name: string, state: string, position: any?): any
 		KeyCode = if isMouse or name == "Touch" then Types.UnknownKey else (Enum.KeyCode :: any)[name],
 		UserInputType = kind,
 		UserInputState = (Enum.UserInputState :: any)[state],
-		Position = roblox.Vector3.new(at.X, at.Y, 0),
+		-- Input positions are measured from below the top bar, unlike GetMouseLocation.
+		Position = roblox.Vector3.new(at.X, at.Y - self.screen.topInset, 0),
 		Delta = roblox.Vector3.zero,
 		ClassName = "InputObject",
 	}
@@ -436,6 +440,36 @@ local function bindingMatches(input: any, bound: any): boolean
 		return input.KeyCode == bound
 	end
 	return input.UserInputType == bound
+end
+
+-- Clicks and taps on GuiButtons. Returns whether a button took the press.
+function Machine:pointer(name: string, down: boolean, position: any, input: any): boolean
+	if not (MOUSE[name] or name == "Touch") then
+		return false
+	end
+	local pressed = self.pressedButtons[name]
+	if down then
+		pressed = Gui.buttonAt(self, position)
+		self.pressedButtons[name] = pressed
+	else
+		self.pressedButtons[name] = nil
+	end
+	if not pressed then
+		return false
+	end
+	local events = if name == "MouseButton2" then "MouseButton2" else "MouseButton1"
+	Instances.fire(pressed, if down then "InputBegan" else "InputEnded", input)
+	Instances.fire(pressed, events .. (if down then "Down" else "Up"), input.Position.X, input.Position.Y)
+	InputActions.button(self, pressed, down)
+	if not down and Gui.buttonAt(self, position) == pressed then
+		Instances.fire(pressed, events .. "Click")
+		if events == "MouseButton1" then
+			Instances.fire(pressed, "Activated", input, 1)
+		else
+			Instances.fire(pressed, "SecondaryActivated", input)
+		end
+	end
+	return true
 end
 
 -- Press or release a key, mouse button, gamepad button or finger. `position` is for clicks and touches.
@@ -472,9 +506,11 @@ function Machine:input(name: string, down: boolean, position: any?)
 			end
 		end
 	end
-	if (MOUSE[name] or name == "Touch") and Gui.buttonAt(self, position or self.mousePosition) then
-		processed = true
+	local onButton = self:pointer(name, down, position or self.mousePosition, input)
+	if not onButton then
+		InputActions.key(self, name, down)
 	end
+	processed = processed or onButton
 	Instances.fire(self:service("UserInputService"), if down then "InputBegan" else "InputEnded", input, processed)
 end
 
@@ -572,6 +608,27 @@ end
 -- Frame
 ------------------------------------------------------------------------------------------------
 
+-- Tells listeners which sizes and positions the layout has changed. A handler may change the layout again, so this
+-- settles over a few passes, as the engine does before it draws.
+function Machine:announceLayout()
+	for _ = 1, LAYOUT_PASSES do
+		if self.laidOutVersion == self.guiVersion then
+			return
+		end
+		self.laidOutVersion = self.guiVersion
+		for object, last in table.clone(self.laidOut) do
+			for name, old in table.clone(last) do
+				local new = object[name]
+				if new ~= old then
+					last[name] = new
+					Instances.fire(object, Instances.changedEvent(name))
+				end
+			end
+		end
+		self.scheduler:flush()
+	end
+end
+
 -- First half of a frame, up to the moment the engine draws it.
 function Machine:beginFrame(dt: number)
 	self.frameCount += 1
@@ -607,6 +664,7 @@ function Machine:beginFrame(dt: number)
 		Instances.fire(run, "RenderStepped", dt)
 	end
 	self.scheduler:flush()
+	self:announceLayout()
 end
 
 -- The rest of the frame: animation, physics, Heartbeat, resumed threads.

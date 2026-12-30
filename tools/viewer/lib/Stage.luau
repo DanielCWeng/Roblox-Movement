@@ -15,6 +15,7 @@
 local roblox = require("@lune/roblox")
 
 local Export = require("./Export")
+local Gui = require("./Gui")
 local Humanoids = require("./Humanoids")
 local Instances = require("./Instances")
 local Parts = require("./Parts")
@@ -277,6 +278,30 @@ function Player:fire(remoteName: string, ...: any)
 end
 
 
+-- Presses the visible GuiButton of that name where it is on the screen.
+function Player:tap(name: string)
+	local client = self.client
+	local button
+	Instances.eachDescendant(client.player.PlayerGui, function(d)
+		if d.Name == name and d:IsA("GuiButton") and d.AbsoluteSize.X > 0 then
+			button = button or d
+		end
+	end)
+	if not button then
+		error(`{self.name} sees no button called {name}`, 0)
+	end
+	local center = Gui.centerOf(button)
+	local taken = Gui.buttonAt(client, center)
+	if taken ~= button then
+		error(`the button {name} is hidden or covered{if taken then " by " .. taken.Name else ""}`, 0)
+	end
+	local pointer = if client.screen.touch then "Touch" else "MouseButton1"
+	client:input(pointer, true, center)
+	self:at(TAP_SECONDS, function()
+		client:input(pointer, false, center)
+	end)
+end
+
 local MOVEMENT = { W = true, A = true, S = true, D = true }
 
 --[[
@@ -284,6 +309,7 @@ local MOVEMENT = { W = true, A = true, S = true, D = true }
 	  One, Q, Space, M1 ...    tap a key;  Q+D  is Q with D already down (movement keys always go first)
 	  F:0.5                    hold a key for so many seconds
 	  !Dummy:FillEval          fire a RemoteEvent (arguments after more colons; true/false/numbers are converted)
+	  tap:Leave                press an on-screen button by its name, with a finger or the mouse as the device has
 	  look:90  tilt:-20  zoom:8  camera, in degrees and studs;  lock:on  shift lock
 ]]
 function Player:script(text: string, offset: number?)
@@ -312,6 +338,8 @@ function Player:act(action: string)
 			args[i - 1] = if p == "true" then true elseif p == "false" then false else tonumber(p) or p
 		end
 		self:fire(parts[1], table.unpack(args))
+	elseif head == "tap" then
+		self:tap(rest)
 	elseif head == "look" then
 		core.yaw = math.rad(tonumber(rest) :: number)
 	elseif head == "tilt" then

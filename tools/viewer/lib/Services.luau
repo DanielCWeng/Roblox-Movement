@@ -10,6 +10,7 @@ local ClassDb = require("./ClassDb")
 local Instances = require("./Instances")
 local Parts = require("./Parts")
 local Rig = require("./Rig")
+local Signal = require("./Signal")
 local Types = require("./Types")
 
 local F = Instances.Fields
@@ -819,6 +820,24 @@ ClassDb.methods("DataStoreService", {
 		return 100
 	end,
 })
+
+-- One server, so a message comes straight back to whoever subscribed here.
+dataTable("MessagingService", function()
+	return {}
+end)
+ClassDb.methods("MessagingService", {
+	SubscribeAsync = function(self, topic, fn)
+		local topics = self[DATA]
+		topics[topic] = topics[topic] or Signal.new(self[MACHINE].scheduler)
+		return topics[topic]:Connect(fn)
+	end,
+	PublishAsync = function(self, topic, message)
+		if self[DATA][topic] then
+			self[DATA][topic]:fire({ Data = plain(message), Sent = os.time() })
+		end
+	end,
+})
+
 ClassDb.methods("GlobalDataStore", {
 	GetAsync = function(self, key)
 		return plain(self[DATA].values[key])

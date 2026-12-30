@@ -77,6 +77,12 @@ local function fire(self: any, key: string, ...: any)
 end
 Instances.fire = fire
 
+-- The event behind GetPropertyChangedSignal.
+local function changedEvent(property: string): string
+	return "\1prop:" .. property
+end
+Instances.changedEvent = changedEvent
+
 ------------------------------------------------------------------------------------------------
 -- Properties
 ------------------------------------------------------------------------------------------------
@@ -195,7 +201,7 @@ local function store(self: any, key: string, value: any, member: any?)
 		member.changed(self, value, old)
 	end
 	if next(signals) then
-		local s = signals["\1prop:" .. key]
+		local s = signals[changedEvent(key)]
 		if s then
 			s:fire()
 		end
@@ -800,12 +806,23 @@ function M:GetAttributeChangedSignal(name: string): any
 	return signalOf(self, "\1attr:" .. name)
 end
 
+-- Properties the layout works out. Machine compares them once a frame for whoever asked to hear of changes.
+local LAID_OUT = {
+	AbsoluteSize = true, AbsolutePosition = true, AbsoluteContentSize = true, AbsoluteCanvasSize = true,
+	AbsoluteWindowSize = true, TextBounds = true, TextFits = true,
+}
+
 function M:GetPropertyChangedSignal(name: string): any
 	local member = self[INFO].members[name]
 	if name ~= "Parent" and (not member or member.kind ~= "property") then
 		error(`{name} is not a valid property name.`, 2)
 	end
-	return signalOf(self, "\1prop:" .. name)
+	if LAID_OUT[name] then
+		local watched = self[MACHINE].laidOut
+		watched[self] = watched[self] or {}
+		watched[self][name] = member.get(self)
+	end
+	return signalOf(self, changedEvent(name))
 end
 
 local function setTag(self: any, tag: string, on: boolean)

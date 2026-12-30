@@ -17,6 +17,8 @@ local fs = require("@lune/fs")
 local roblox = require("@lune/roblox")
 local serde = require("@lune/serde")
 
+local Types = require("./Types")
+
 local Enum = roblox.Enum :: any
 
 local ClassDb = {}
@@ -85,6 +87,8 @@ local EXTRA_DEFAULTS: { [string]: any } = {
 	Color3 = roblox.Color3.new(),
 	UDim2 = roblox.UDim2.new(),
 }
+
+local NO_KEY = (Enum.KeyCode :: any)["None"]
 
 -- Enum properties the reflection database leaves out and whose engine default is not the enum's lowest value (which
 -- is what Instances falls back to). Values are those of Instance.new, not of Studio's Insert menu.
@@ -159,7 +163,8 @@ function ClassDb.get(name: string): Info?
 			end
 		end
 		for key, value in class.DefaultProperties do
-			info.defaults[key] = value
+			-- The database's name for "no key" is not the documented one.
+			info.defaults[key] = if value == NO_KEY then Types.UnknownKey else value
 		end
 	end
 	for key, value in ENUM_DEFAULTS[name] or {} do

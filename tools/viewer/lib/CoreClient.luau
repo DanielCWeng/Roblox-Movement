@@ -28,6 +28,7 @@ function CoreClient.new(machine: any): any
 		zoom = 12.5,
 		shiftLock = false,
 		controls = true,
+		hidden = 0, -- how much of the own character is hidden
 		stick = Vector3.zero, -- thumbstick or touch input, camera-relative
 		machine = machine,
 	}
@@ -127,6 +128,23 @@ function CoreClient.camera(core: any)
 	camera.CFrame = rotation + (focus + back)
 	core.looked = camera.CFrame.LookVector
 	camera.Focus = CFrame.new(focus)
+	if model == (machine.player and machine.player.Character) then
+		CoreClient.hideNear(core, model, back.Magnitude)
+	end
+end
+
+-- Roblox hides the own character when the camera comes close to its head.
+function CoreClient.hideNear(core: any, model: any, distance: number)
+	local hidden = if distance < 2 then math.clamp(1 - (distance - 0.5) / 1.5, 0, 1) else 0
+	if hidden == core.hidden then
+		return
+	end
+	core.hidden = hidden
+	for _, item in model:GetDescendants() do
+		if item:IsA("BasePart") then
+			item.LocalTransparencyModifier = hidden
+		end
+	end
 end
 
 -- What `require(PlayerScripts.PlayerModule)` returns.

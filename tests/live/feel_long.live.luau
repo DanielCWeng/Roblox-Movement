@@ -3,6 +3,8 @@
 	itself did, and nobody may end up stuck, limp or somewhere else than the server thinks. The same presses every time.
 ]]
 
+local roblox = require("@lune/roblox")
+
 local Duel = require("./Duel")
 
 local SECONDS = 60
@@ -35,9 +37,22 @@ local function hammer(side: any, foe: any, seed: number)
 	side.player:follow(foe.player:character())
 end
 
+-- Two people who only run and hit leave the square in half a minute.
+local function widen(duel: any)
+	for _, machine in { duel.stage.server, duel.a.player.client, duel.b.player.client } do
+		local floor = machine.globals.Instance.new("Part")
+		floor.Name = "WideFloor"
+		floor.Anchored = true
+		floor.Size = roblox.Vector3.new(2000, 4, 2000)
+		floor.CFrame = roblox.CFrame.new(0, -2, 0)
+		floor.Parent = machine:service("Workspace")
+	end
+end
+
 return function(T: any)
 	local function fight(options: any, seed: number): any
 		local duel = Duel.new(options)
+		widen(duel)
 		for _, side in { duel.a, duel.b } do
 			side.fighter.State.hp, side.fighter.State.maxHp = 1e5, 1e5 -- nobody falls, so that it goes on
 		end

@@ -10,7 +10,6 @@ local Build = require("../../Model/Build")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../../ClientTypes")
 local PieceDown = require("@game/ReplicatedStorage/Shared/Core/PieceDown")
-local Pieces = require("../../Model/Pieces")
 
 local RULES: any = Characters.get("Witty").Passive.Params
 local IVORY = Color3.fromRGB(250, 246, 236)

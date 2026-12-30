@@ -194,6 +194,6 @@ return {
 	M1_2 = M1_2,
 	M1_3 = M1_3,
 	M1_4 = M1_4,
-	Uppercut = Uppercut,
-	Downslam = Downslam,
+	M1_Uppercut = Uppercut,
+	M1_Downslam = Downslam,
 }

@@ -15,7 +15,6 @@ local INFO = Instances.Fields.info
 local TAP = 0.05
 local AFTER = 1.4 -- seconds: a blow that comes late still belongs to its press
 local COUNT_EVERY = 0.2
-local HIGH = 24 -- studs: far enough up for the whole wind-up of an air move
 
 local Keyboard = {}
 Keyboard.__index = Keyboard
@@ -274,8 +273,6 @@ function Keyboard:press(button: string, seconds: number): Deed
 	deed.Took = over or 0
 	return deed
 end
-
-Keyboard.High = HIGH
 
 function Keyboard.text(deed: Deed): string
 	return string.format(

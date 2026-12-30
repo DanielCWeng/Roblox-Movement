@@ -59,7 +59,7 @@ function World.new(options: { [string]: any }?): any
 	self.clients = {}
 	self.bytecode = {}
 	self.collisionGroups = { Default = {} }
-	self.dataStores = {}
+	self.dataStores = self.options.dataStores or {}
 	self.keyframes, self.keyframeCount = {}, 0
 	self.warned = {}
 	self.unmodelledList = {}
@@ -643,7 +643,8 @@ end
 -- Joining and spawning
 ------------------------------------------------------------------------------------------------
 
--- Adds a player. settings: name, ping (seconds), fps, screen
+-- Adds a player. settings: name, userId, ping (seconds), fps, screen, scripts (false: a player whose
+-- machine runs none of the game's scripts and only sends what a test sends; cheap, for crowds)
 function World:join(settings: { [string]: any }): any
 	local client = Machine.new(self, "client", settings.name, settings.screen)
 	client.scheduler.deferSignals = self:defersSignals()
@@ -681,7 +682,8 @@ function World:join(settings: { [string]: any }): any
 	local player = Instances.create(self.server, "Player")
 	player[PROPS].Name = settings.name
 	player[PROPS].DisplayName = settings.displayName or settings.name
-	player[PROPS].UserId = 1000 + #self.clients + 1
+	self.lastUserId = (self.lastUserId or 7_000_000_000) + 1 -- as long as they are nowadays
+	player[PROPS].UserId = settings.userId or self.lastUserId
 	player[PROPS].AccountAge = 400
 	for _, key in { "CameraMaxZoomDistance", "CameraMinZoomDistance", "CameraMode" } do
 		player[PROPS][key] = (self.server:service("StarterPlayer") :: any)[key]
@@ -692,6 +694,7 @@ function World:join(settings: { [string]: any }): any
 	end
 	client.serverPlayer = player
 	client.look = settings.look
+	client.runsScripts = settings.scripts ~= false
 	table.insert(self.clients, client)
 	player.Parent = self.server:service("Players")
 	client.schedule = { nextAt = self.time + #self.clients * 0.003, step = 1 / client.fps }
@@ -708,6 +711,13 @@ function World:leave(client: any)
 		player.Character:Destroy()
 	end
 	player:Destroy()
+end
+
+-- Shuts the server down: runs what the game bound with BindToClose. Advance the world afterwards.
+function World:close()
+	for _, fn in self.server.closers do
+		self.server.scheduler:spawn(fn)
+	end
 end
 
 -- Called on the client once its Player object has arrived.
@@ -737,7 +747,9 @@ local function setUpPlayer(self: any, client: any)
 		local copy = child:Clone()
 		copy.Parent = scripts
 	end
-	client:startScripts()
+	if client.runsScripts then
+		client:startScripts()
+	end
 	client.joined = true
 end
 

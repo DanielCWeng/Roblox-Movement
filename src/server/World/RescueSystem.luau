@@ -1,7 +1,7 @@
 --!strict
 --[[
 	RescueSystem: whoever is off the map after all: under the table, or outside the wall nobody sees. A player is knocked out
-	at once and comes back like after any K.O.; whoever pushed them gets it. A dummy or partner is put back. Owner: MAP.
+	after half a second there and comes back like after any K.O.; whoever pushed them gets it. A dummy or partner is put back. Owner: MAP.
 	Under the table there are rooms (Core/Underground): whoever slips through a wall of one comes back into it.
 ]]
 
@@ -19,6 +19,16 @@ local TABLE, RULES = Config.Place.Table, Config.Place.Rescue
 local OUTSIDE = TABLE.HalfSize + TABLE.RimWidth + RULES.OutsideStuds
 
 local astray: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any -- since when they are in no room
+
+local gone: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any -- since when they are off the map
+
+-- Not at the first sight of it: whoever comes home from a domain is in town already, while their own client still says that
+-- they stand in its room far outside.
+local function lost(fighter: Fighter): boolean
+	local since = gone[fighter] or os.clock()
+	gone[fighter] = since
+	return os.clock() - since >= RULES.GoneSeconds
+end
 
 -- The floor of the room beside this point, if there is one near, however deep somebody has fallen.
 local function roomBeside(at: Vector3): Vector3?
@@ -40,11 +50,13 @@ end
 local function look(fighter: Fighter)
 	local at = fighter.Root.Position
 	if fighter.Arena ~= "Town" or fighter.State.dead or Scenes.isLocked(fighter) then
-		astray[fighter] = nil
+		astray[fighter], gone[fighter] = nil, nil
 	elseif math.abs(at.X) > OUTSIDE or math.abs(at.Z) > OUTSIDE then
-		knockOut(fighter, at)
+		if lost(fighter) then
+			knockOut(fighter, at)
+		end
 	elseif at.Y > -TABLE.Depth or Underground.at(at, RULES.Slack) then
-		astray[fighter] = nil
+		astray[fighter], gone[fighter] = nil, nil
 	else
 		local room = roomBeside(at)
 		local since = astray[fighter] or os.clock()
@@ -52,7 +64,7 @@ local function look(fighter: Fighter)
 		if room and os.clock() - since >= RULES.AstraySeconds then
 			astray[fighter] = nil
 			Fighters.place(fighter, Place.freeSpot(CFrame.new(room)))
-		elseif not room and at.Y < TABLE.FallY then
+		elseif not room and at.Y < TABLE.FallY and lost(fighter) then
 			knockOut(fighter, at)
 		end
 	end

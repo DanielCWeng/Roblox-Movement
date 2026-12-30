@@ -164,7 +164,7 @@ local function land(domain: Domain, memory: Memory, fall: Fall)
 			NonLethal = true,
 			Launch = { Distance = 12, Height = 9 },
 			Shake = "Heavy",
-			Badge = "Stunner",
+			Badge = "Brilliant",
 		})
 		return
 	end

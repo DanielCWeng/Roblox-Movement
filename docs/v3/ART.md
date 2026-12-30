@@ -40,6 +40,9 @@ trees, rarity colours, 3D bevelled logos, gold coins raining down, "epic" partic
 - **Light and dark versions:** mix towards Ivory for light (15 or 30 %) and towards Ink for dark (20 or 40 %). Never towards grey.
 - **Character colours** are in each data file: Main (effects, name), Accent (second effect colour), Ink (dark part of effects). An effect uses these three and
   Ivory, nothing else. That is how you know whose it is.
+- **Badges over the head** are the one exception to our own colours and to the rule about squares: round discs with the names, signs and colours of
+  Chess.com's game review (Brilliant teal, Great blue, Best and Excellent green, Good soft green, Book tan, Inaccuracy yellow, Mistake orange, Miss pink,
+  Blunder red), because every player knows them. Daniel asked for this on 30-12. Numbers in `Config.Art.Badges`; the signs are drawn by us.
 - **Colour is never the only sign.** Good and bad also differ by shape and symbol. The setting for colour blindness changes Flag to `#D55E00`
   and Mint to `#0072B2`.
 

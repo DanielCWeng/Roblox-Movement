@@ -1,9 +1,10 @@
 --!strict
 --[[
-	Badges: our move annotations, a square tile over the head of whoever earned it. Owner: CORE_KIT.
-	Good ones stand on their point, neutral ones lie flat, bad ones are cracked: nobody has to see the colour.
+	Badges: how good a move was, a round disc over the head of whoever earned it. Owner: CORE_KIT.
+	Every kind has a sign of its own, so nobody has to see the colour. Colours and signs: Config.Art.Badges.
 ]]
 
+local BadgeIcons = require("@game/ReplicatedStorage/Shared/Core/BadgeIcons")
 local Build = require("../Model/Build")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -11,8 +12,6 @@ local Settings = require("../Modes/Settings")
 local Timeline = require("./Timeline")
 
 local SHOW = Config.Art.BadgeShow
-local EBONY = Build.rgb(Config.Art.Colors.Ebony)
-local IVORY = Build.rgb(Config.Art.Colors.Ivory)
 local SIZE = 2.6 -- studs of the billboard
 
 type Shown = { Body: number, Stop: () -> () }
@@ -21,44 +20,51 @@ local Badges = {}
 
 local shown: { Shown } = {}
 
-local function box(parent: Instance, size: UDim2, color: Color3, rotation: number): Frame
+local function disc(parent: Instance, share: number, color: Color3): Frame
 	local frame = Instance.new("Frame")
 	frame.AnchorPoint = Vector2.new(0.5, 0.5)
 	frame.Position = UDim2.fromScale(0.5, 0.5)
-	frame.Size = size
+	frame.Size = UDim2.fromScale(share, share)
 	frame.BackgroundColor3 = color
 	frame.BorderSizePixel = 0
-	frame.Rotation = rotation
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.5, 0)
+	corner.Parent = frame
 	frame.Parent = parent
 	return frame
 end
 
-local function tile(badge: any, parent: Instance): { GuiObject }
-	local color = Build.rgb((Config.Art.Colors :: any)[badge.Color])
-	local bright = color.R * 0.3 + color.G * 0.6 + color.B * 0.1 > 0.55
-	local turn = if badge.Tile == "Point" then 45 elseif badge.Tile == "Cracked" then -9 else 0
-	local side = if badge.Tile == "Point" then 0.56 else 0.64
-	local pieces: { GuiObject } = {
-		box(parent, UDim2.fromScale(side + 0.12, side + 0.12), EBONY, turn),
-		box(parent, UDim2.fromScale(side, side), color, turn),
-	}
-	if badge.Tile == "Cracked" then
-		-- A piece has broken off and sits a little beside its place.
-		local gap = box(parent, UDim2.fromScale(0.05, 0.86), EBONY, 24)
-		gap.Position = UDim2.fromScale(0.64, 0.5)
-		local corner = box(parent, UDim2.fromScale(0.16, 0.16), color, 30)
-		corner.Position = UDim2.fromScale(0.9, 0.2)
-		table.insert(pieces, gap)
-		table.insert(pieces, corner)
+local function draw(badge: any, parent: Instance): { GuiObject }
+	local color, ink = Build.rgb(badge.Color), Build.rgb(badge.Ink or SHOW.Ink)
+	local pieces: { GuiObject } =
+		{ disc(parent, 0.9, Build.rgb(SHOW.Edge)), disc(parent, 0.83, Build.rgb(SHOW.Ink)), disc(parent, 0.76, color) }
+	if badge.Icon then
+		local area = Instance.new("Frame")
+		area.AnchorPoint = Vector2.new(0.5, 0.5)
+		area.Position = UDim2.fromScale(0.5, 0.5)
+		area.Size = UDim2.fromScale(0.46, 0.46)
+		area.BackgroundTransparency = 1
+		area.Parent = parent
+		for _, span in BadgeIcons.spans(badge.Icon, SHOW.IconRows) do
+			local strip = Instance.new("Frame")
+			strip.BorderSizePixel = 0
+			strip.Position = UDim2.fromScale(span.X0, span.Y0)
+			strip.Size = UDim2.new(span.X1 - span.X0, 0, span.Y1 - span.Y0, 1) -- 1 px more: no hairlines between strips
+			strip.BackgroundColor3 = if span.Kind == "Cut" then color else ink
+			strip.ZIndex = if span.Kind == "Cut" then 4 else 3
+			strip.Parent = area
+			table.insert(pieces, strip)
+		end
+		return pieces
 	end
 	local sign = Instance.new("TextLabel")
 	sign.AnchorPoint = Vector2.new(0.5, 0.5)
 	sign.Position = UDim2.fromScale(0.5, 0.5)
-	sign.Size = UDim2.fromScale(0.62, 0.56)
+	sign.Size = UDim2.fromScale(0.72, 0.72)
 	sign.BackgroundTransparency = 1
 	sign.Text = badge.Sign
 	sign.TextScaled = true
-	sign.TextColor3 = if bright then EBONY else IVORY
+	sign.TextColor3 = ink
 	sign.FontFace = Font.new(Config.Art.Fonts.Display.Family)
 	sign.ZIndex = 3
 	sign.Parent = parent
@@ -93,7 +99,7 @@ function Badges.show(body: ClientTypes.Body, id: string)
 	group.Position = UDim2.fromScale(0.5, 0.5)
 	group.Size = UDim2.fromScale(1, 1)
 	group.Parent = board
-	local pieces = tile(badge, group)
+	local pieces = draw(badge, group)
 	board.Parent = head
 
 	local total = SHOW.PopSeconds + SHOW.HoldSeconds + SHOW.FadeSeconds

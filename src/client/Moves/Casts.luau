@@ -19,6 +19,7 @@ local Quality = require("../Fx/Quality")
 local Sounds = require("../Sound/Sounds")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
+local Grades = require("./Grades")
 
 type Body = ClientTypes.Body
 
@@ -198,6 +199,7 @@ function Casts.finish(id: number, reason: string)
 		Move = playing.Move,
 		Data = { Reason = reason },
 	})
+	Grades.over(playing.Body, id, playing.Move, reason)
 	Events.CastOver:Fire(playing.Body, id, reason)
 end
 

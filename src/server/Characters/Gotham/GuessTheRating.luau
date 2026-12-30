@@ -90,7 +90,7 @@ local function reveal(domain: Domain, blow: FightTypes.Blow, guest: Guest)
 	guest.Card.Revealed = true
 	blow.Damage = math.max(blow.Damage, domain.Params.FinisherDamage * domain:Affects(blow.Victim))
 	blow.Hit.NonLethal = true
-	blow.Hit.Badge, blow.Hit.Shake = "Stunner", "Heavy"
+	blow.Hit.Badge, blow.Hit.Shake = "Brilliant", "Heavy"
 	Tell.near(domain.Owner, { Kind = "Say", Fighter = domain.Owner.Id, Line = "ThreeHundred" })
 	domain:Show("Reveal", { Fighter = blow.Victim.Id })
 end

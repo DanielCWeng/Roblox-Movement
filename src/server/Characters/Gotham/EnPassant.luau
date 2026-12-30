@@ -77,7 +77,7 @@ function EnPassant.run(cast: Cast)
 	local first = hits[1]
 	if inPassing(cast) then
 		first = table.clone(first)
-		first.Damage, first.Badge, first.Shake = params.CaptureDamage, "Stunner", "Medium"
+		first.Damage, first.Badge, first.Shake = params.CaptureDamage, "Brilliant", "Medium"
 	end
 	cast:Sweep(PASS_FRAMES, first)
 	if next(cast.Landed) == nil then

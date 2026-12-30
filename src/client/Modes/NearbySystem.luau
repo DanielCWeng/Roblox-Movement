@@ -28,9 +28,7 @@ local function hasRoom(body: Body): boolean
 	if type(value) ~= "string" then
 		return false
 	end
-	local id, count, place = string.match(value, "^(%w+)/(%d+)/(%d+)$")
-	local rule = id and EMOTES.Joinable[id]
-	return rule ~= nil and place == "1" and (tonumber(count) :: number) <= rule.Others
+	return string.match(value, "/(%d+)$") ~= "0"
 end
 
 local function isInTown(userId: number): boolean

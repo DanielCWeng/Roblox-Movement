@@ -1,6 +1,6 @@
 --!strict
 --[[
-	EmoteSystem: shows who is doing which emote. Owner: MODES. The server writes it on the body: Emote = "<id>/<count>/<place>",
+	EmoteSystem: shows who is doing which emote. Owner: MODES. The server writes it on the body: Emote = "<id>/<serial>/<place>/<room>",
 	place 1 for whoever began it. A character's own emote comes before a shared one of the same id. One's own ends
 	here, in the frame in which one wants to walk, without waiting for the server.
 ]]
@@ -8,6 +8,7 @@
 local RunService = game:GetService("RunService")
 
 local Bodies = require("../Bodies")
+local ClientState = require("./ClientState")
 local ClientTypes = require("../ClientTypes")
 local Events = require("../Events")
 local Facing = require("../Control/Facing")
@@ -29,7 +30,7 @@ local function read(body: Body): (string?, number)
 	if type(value) ~= "string" then
 		return nil, 0
 	end
-	local id, place = string.match(value, "^(%w+)/%d+/(%d+)$")
+	local id, place = string.match(value, "^(%w+)/%d+/(%d+)/")
 	return id, tonumber(place) or 0
 end
 
@@ -89,21 +90,31 @@ local function added(body: Body)
 	changed(body)
 end
 
+local function stopMine()
+	local mine = Bodies.mine()
+	if mine then
+		stop(mine)
+	end
+end
+
+-- Before a duel nobody can walk, and whoever pushes the stick already still bows.
+local function isHeld(): boolean
+	local duel = ClientState.State.Duel
+	return duel ~= nil and duel.Stage == "Countdown"
+end
+
 return {
-	Needs = { "BodiesSystem", "MovesSystem" },
+	Needs = { "BodiesSystem", "MovesSystem", "ModesSystem" },
 	start = function()
 		Events.BodyAdded:Connect(added)
 		for _, body in Bodies.all() do
 			added(body)
 		end
+		Movement.Jumped:Connect(stopMine)
 		RunService.RenderStepped:Connect(function()
-			local mine = Bodies.mine()
-			if
-				mine
-				and stops[mine]
-				and (Own.Cast or Own.Dash or Own.Blocking or Movement.stick().Magnitude > 0.1 or Movement.isAirborne())
-			then
-				stop(mine)
+			local isWalking = Movement.stick().Magnitude > 0.1 and not isHeld()
+			if Own.Cast or Own.Dash or Own.Blocking or isWalking then
+				stopMine()
 			end
 		end)
 	end,

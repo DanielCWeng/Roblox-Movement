@@ -12,6 +12,7 @@ local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local Fighters = require("../Fight/Fighters")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local Rules = require("../Fight/Rules")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 
 type Fighter = FightTypes.Fighter
@@ -104,6 +105,9 @@ function Breaks.near(at: Vector3, radius: number, power: number): { Thing }
 end
 
 function Breaks.smash(list: { Thing }, from: Vector3, power: number, by: Fighter?)
+	if not Rules.ThingsBreak then
+		return
+	end
 	local ids = {}
 	for _, thing in list do
 		if not thing.BackAt then

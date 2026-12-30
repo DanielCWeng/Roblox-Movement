@@ -34,6 +34,7 @@ local Write = require("./Kit/Write")
 
 local PAGE = "Characters"
 local PAWNS = 5
+local LESSON = -1 -- instead of the seconds a fight still lasts
 local HEAD = 122
 local HEAD_COMPACT = 92
 local HEAD_NARROW = 68
@@ -43,7 +44,7 @@ local booth: Booth.Booth? = nil
 local leaving = false
 
 local function openChoosing()
-	if ClientState.State.Phase == "Playing" and Combat.left() == 0 then
+	if ClientState.State.Phase == "Playing" and Combat.left() == 0 and not ClientState.State.Tutorial then
 		ClientState.ask("OpenChoosing")
 	end
 end
@@ -270,14 +271,16 @@ local function draw(page: Pages.Page)
 			page:close()
 		end,
 	})
-	-- How long a fight still keeps you from changing; after a K.O. nothing does.
+	-- How long a fight still keeps you from changing; after a K.O. nothing does. The lesson is held as one character.
 	local shown = 0
 	page.Maid:Connect(game:GetService("RunService").Heartbeat, function()
 		local free = ClientState.State.Phase == "KnockedOut" or chosen == ClientState.State.Character
-		local left = if free then 0 else math.ceil(Combat.left())
+		local left = if free then 0 elseif ClientState.State.Tutorial then LESSON else math.ceil(Combat.left())
 		if left ~= shown then
 			shown = left
-			if left > 0 then
+			if left == LESSON then
+				fight:set({ Text = Words.LessonFirst, Reason = "" })
+			elseif left > 0 then
 				fight:set({ Text = Words.waitForFight(left), Reason = "" })
 			else
 				fight:set({ Text = Words.Fight })

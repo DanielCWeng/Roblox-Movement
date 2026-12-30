@@ -110,10 +110,11 @@ return {
 		for i, place in places do
 			local column, row = (i - 1) % columns, math.floor((i - 1) / columns)
 			local dark = (column + row) % 2 == 1
+			local isRunning = place.Id == "Lesson" and ClientState.State.Tutorial ~= nil
 			local reason = if place.Id == "Lesson" and Now.State.InDuel then "" else nil
 			Tile.new({
 				Parent = page.Body,
-				Text = Words.Menu[place.Id],
+				Text = if isRunning then Words.EndLesson else Words.Menu[place.Id],
 				Name = `Menu{place.Id}`,
 				Sign = place.Sign,
 				Stacked = high >= 76,
@@ -129,7 +130,7 @@ return {
 						page:open(place.Page)
 					else
 						page:close()
-						Ask("Lesson", "Start", { "Tutorial" })
+						Ask("Lesson", if isRunning then "Stop" else "Start", { "Tutorial" })
 					end
 				end,
 			})

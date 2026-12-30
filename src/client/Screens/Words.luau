@@ -296,6 +296,10 @@ Words.LessonOffer = "New here? One minute."
 Words.ShowMe = "Show me"
 Words.KnowHow = "I know how this goes"
 Words.Skip = "Skip"
+Words.StepDone = "That's it."
+Words.StepGaveUp = "That comes with time."
+Words.EndLesson = "End lesson"
+Words.LessonFirst = "End the lesson first"
 Words.LessonDone = "That's the rules. There's a whole table out there."
 Words.LessonSteps = {
 	Hit = { Line = "Hit him. Hold it.", Button = "M1" },

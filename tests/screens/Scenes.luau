@@ -231,6 +231,12 @@ return {
 		Wait = 10.5,
 	},
 	{
+		Name = "LessonDone",
+		Do = function(visit)
+			visit:set("Tutorial", { Step = "Skill", Progress = 1, Goal = 1, Done = true })
+		end,
+	},
+	{
 		Name = "ProblemProfile",
 		Do = function(visit)
 			visit:set("ProfileSafe", false)

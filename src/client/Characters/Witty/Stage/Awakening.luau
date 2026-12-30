@@ -52,7 +52,7 @@ end
 
 -- Nothing. Rings go out from his mouth and nobody hears them.
 local function noSound(stage: Stage)
-	stage:Pose(1, "Screams")
+	stage:Pose(1, "Screams", { From = 0.05 })
 	if not stage.Close then
 		return
 	end

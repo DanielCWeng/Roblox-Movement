@@ -38,7 +38,7 @@ return Types.character({
 		Slots = { "TableQuake", "Simplify", "QueenTrade", "Zugzwang" },
 		Special = "MatterOfPrinciple",
 		Opens = "Awakening",
-		Params = { ArmourOnSkills = 1, ThreatsPerHit = 2 },
+		Params = { ArmourOnSkills = 1, ArmourDamage = 0.5, ThreatsPerHit = 2 },
 	},
 	Domain = {
 		Id = "Endgame",
@@ -78,7 +78,7 @@ return Types.character({
 			},
 			Finisher = true,
 			Labels = { "JUMP IT" },
-			Params = { WaveSpeed = 160 },
+			Params = { WaveSpeed = 120, StartsAt = 8, JumpGraceSeconds = 0.25 },
 		},
 		Trade = {
 			Name = "Trade",
@@ -160,7 +160,7 @@ return Types.character({
 		},
 		Squeeze = {
 			Name = "Squeeze",
-			Hint = "A small advantage, again and again. Holds them and counts as five threats. Keeps your M1 count.",
+			Hint = "A small advantage, again and again. Holds them and counts as six threats. Keeps your M1 count.",
 			Kind = "Barrage",
 			Startup = 18,
 			Active = 41,
@@ -179,6 +179,7 @@ return Types.character({
 			Motion = { { Kind = "Rush", At = 6, Frames = 12, Distance = 10, Exit = 0, StopAtTarget = true } },
 			Chain = { From = 60, Into = { "M1", "Skill" } },
 			Labels = { "KEEPS M1" },
+			Params = { LastHitThreats = 2 },
 		},
 		MatterOfPrinciple = {
 			Name = "Matter of Principle",
@@ -222,7 +223,7 @@ return Types.character({
 			},
 			Finisher = true,
 			Labels = { "JUMP IT" },
-			Params = { WaveSpeed = 160 },
+			Params = { WaveSpeed = 120, StartsAt = 8, JumpGraceSeconds = 0.25 },
 		},
 		Simplify = {
 			Name = "Simplify",
@@ -274,7 +275,7 @@ return Types.character({
 		Zugzwang = {
 			Name = "Zugzwang",
 			Hint = "Everyone near you: whatever you do next is wrong. Attacking, dashing or blocking hurts. Waiting doesn't.",
-			Kind = "Zugzwang",
+			Kind = "Strike",
 			Startup = 26,
 			Active = 4,
 			Recovery = 16,

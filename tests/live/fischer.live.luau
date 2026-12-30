@@ -355,6 +355,7 @@ return function(T)
 			net.tell = tell
 			T.truthy(door and (door.Position - Vector3.new(0, 0, 60)).Magnitude < 1, "a door where he went in")
 			T.eq(domains.of(a), domain)
+			T.truthy(a.Memory.Visit.Shown, "plain floor under his feet once the scene is over")
 			T.eq(deeds.BackRoomTitle, before + 1)
 			T.eq(domain:Affects(a), 0)
 			T.eq(domain:Affects(victim), 1)

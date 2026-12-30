@@ -9,11 +9,12 @@ local Events = require("../../Events")
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local Scenes = require("../../Fight/Scenes")
 local Tell = require("../../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
 type Domain = FightTypes.Domain
-type Visit = { Domain: Domain, Faded: boolean }
+type Visit = { Domain: Domain, Shown: boolean, Faded: boolean }
 
 local SEEN_FROM = 200 -- studs
 
@@ -66,8 +67,12 @@ function Visitor.step(fighter: Fighter)
 				showDoor(fighter, fighter.Memory.Outside)
 			end
 		end
-		fighter.Memory.Visit = { Domain = domain, Faded = false }
-		show(fighter, "PlainFloor", { Radius = params.CircleRadius })
+		fighter.Memory.Visit = { Domain = domain, Shown = false, Faded = false }
+	elseif visit and not visit.Shown then
+		if not Scenes.isLocked(fighter) then -- while the scene runs nobody is shown anything of him
+			visit.Shown = true
+			show(fighter, "PlainFloor", { Radius = params.CircleRadius })
+		end
 	elseif visit and not visit.Faded and domain and domain:Affects(fighter) > 0 then
 		visit.Faded = true
 		show(fighter, "PlainFloorFades")

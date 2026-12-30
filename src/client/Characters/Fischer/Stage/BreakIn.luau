@@ -106,7 +106,7 @@ end
 local SIGN_WIDTH = 640 -- pixels: more than that is out of the picture
 local function sign(stage: Stage, words: string): (left: number) -> ()
 	local board = Build.part("Block", Vector3.new(11, 1.5, 0.05), stage.Origin * CFrame.new(-4.1, 6.4, -5), Look.Ink, {
-		Transparency = 1,
+		Transparency = 0.25,
 		Anchored = true,
 		Shadow = false,
 	})

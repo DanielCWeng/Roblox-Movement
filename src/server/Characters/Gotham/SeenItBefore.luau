@@ -43,7 +43,7 @@ end
 function SeenItBefore.weaken(fighter: Fighter, blow: FightTypes.Blow)
 	if knows(fighter, blow.Attacker, blow.MoveId) and blow.Outcome == "Hit" then
 		blow.Damage *= RULE.DamageTaken
-		blow.Hit.Badge = "Shaky" -- over the attacker: that is why it hurt less
+		blow.Hit.Badge = "Inaccuracy" -- over the attacker: that is why it hurt less
 	end
 end
 

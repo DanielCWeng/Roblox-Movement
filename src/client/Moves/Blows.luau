@@ -15,6 +15,7 @@ local Casts = require("./Casts")
 local Doubles = require("../Scenes/Doubles")
 local Events = require("../Events")
 local Fx = require("../Fx/Fx")
+local Grades = require("./Grades")
 local Punches = require("@game/ReplicatedStorage/Shared/Core/Punches")
 local Sounds = require("../Sound/Sounds")
 
@@ -118,7 +119,7 @@ function onOutcome.Parried(message, attacker, victim, at, isMine)
 	Fx.ring(at, 9, 0.18, MINT)
 	Fx.streaks(CFrame.lookAlong(at.Position, -at.LookVector), 8, 8, MINT)
 	Fx.squares(at, 10, 16, MINT)
-	Fx.badge(victim, "Sharp")
+	Fx.badge(victim, "Great")
 	Sounds.play("Parry", at.Position)
 	if message.Victim == (Bodies.mine() or victim).Id and isMine then
 		Fx.flash(MINT, 0.25, 0.12)
@@ -131,7 +132,7 @@ function onOutcome.GuardBreak(message, attacker, victim, at, isMine)
 	Animator.face(victim, "Shock", 0.8)
 	Fx.ring(at, 12, 0.22, FLAG)
 	Fx.debris(at.Position, 8, 16, SKY)
-	Fx.badge(victim, "Oops")
+	Fx.badge(victim, "Blunder")
 	Sounds.play("GuardBreak", at.Position)
 end
 
@@ -148,7 +149,7 @@ end
 function onOutcome.Dodged(message, _attacker, victim, _at, isMine)
 	if message.Perfect then
 		Fx.afterimage(victim, SKY, 0.6)
-		Fx.badge(victim, "Sharp")
+		Fx.badge(victim, "Brilliant")
 		Fx.squares(victim.Root.CFrame, 8, 12, SKY)
 		Sounds.play("PerfectDodge", victim.Root)
 		if isMine then
@@ -173,6 +174,7 @@ end
 
 -- A cast that got its real id: the flashes shown under the old one still count.
 function Blows.rename(from: number, to: number)
+	Grades.rename(from, to)
 	local prefix = `{from}/`
 	for old, at in table.clone(shown) do
 		if string.sub(old, 1, #prefix) == prefix then
@@ -199,10 +201,8 @@ function Blows.seen(message: any)
 	if handler then
 		handler(message, attacker, victim, at, isMine)
 	end
+	Grades.blow(message, attacker, victim)
 	if attacker then
-		if message.Badge then
-			Fx.badge(attacker, message.Badge)
-		end
 		local playing = Casts.get(message.Cast)
 		if message.Outcome == "Hit" or message.Outcome == "GuardBreak" then
 			Cues.run({

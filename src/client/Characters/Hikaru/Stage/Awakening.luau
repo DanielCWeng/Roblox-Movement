@@ -141,7 +141,7 @@ local function justWinning(stage: Stage)
 	stage:Blow("SceneSlap", LISTENS_AT)
 	Air.shock(stage, LISTENS_AT, Vector3.new(0, 0.3, 0), 24, MINT, 0.5)
 	Air.shatter(stage, LISTENS_AT, Vector3.zero, 4.5, { Hang = 0.5, Lift = 5 })
-	Air.dust(stage, LISTENS_AT, Vector3.zero, 8, { Count = 20 })
+	Air.dust(stage, LISTENS_AT, Vector3.new(0, 0, 3), 7, { Count = 14, Size = 0.8 }) -- behind him: his face is the picture
 	local own = stage.Cast[1]
 	if not (stage.Close and own) then
 		return

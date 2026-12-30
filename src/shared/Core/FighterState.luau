@@ -265,4 +265,12 @@ function FighterState.canAct(s: State, now: number): (boolean, string?)
 	return true, nil
 end
 
+-- Seconds until canAct says yes, as things stand. Of a scene nobody here knows the end.
+function FighterState.freeIn(s: State, now: number): number
+	if s.dead or now < s.lockedUntil then
+		return math.huge
+	end
+	return math.max(0, s.getUpUntil - now, s.stunUntil - now)
+end
+
 return FighterState

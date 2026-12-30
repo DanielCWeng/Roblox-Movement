@@ -26,7 +26,7 @@ local SLOWEST_THROW = 8 -- studs per second up, however far below him they stand
 
 local KingOrders = {}
 
--- For CanStart: his helper has to be there and near enough.
+-- For Closed: his helper has to be there and near enough.
 function KingOrders.refusal(fighter: Fighter, moveId: string): string?
 	local move = fighter.Character.Moves[moveId]
 	local within = move and move.Params and move.Params.NeedsKingWithin
@@ -35,7 +35,7 @@ function KingOrders.refusal(fighter: Fighter, moveId: string): string?
 	end
 	local king = BigKing.of(fighter)
 	local near = king and (king.At.Position - fighter.Root.Position).Magnitude <= within
-	return if near then nil else "NotNow"
+	return if near then nil else "KingTooFar"
 end
 
 local function kingOf(cast: Cast): Minion

@@ -18,16 +18,8 @@ local Takeback = {}
 
 function Takeback.canStart(fighter: Fighter): (boolean, string?)
 	local running = fighter.Cast
-	if
-		not running
-		or running.Move.Kind == "Domain"
-		or running.Move.Kind == "Takeback"
-		or next(running.Landed) ~= nil
-		or running:Frame() > running.Move.Startup
-	then
-		return false, "NotNow"
-	end
-	return true, nil
+	local can = running ~= nil and MoveClass.canTakeBack(running.Move, running:Frame(), next(running.Landed) ~= nil)
+	return can, if can then nil else "NotNow"
 end
 
 function Takeback.run(cast: FightTypes.Cast)

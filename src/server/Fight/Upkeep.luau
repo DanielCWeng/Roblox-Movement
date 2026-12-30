@@ -10,6 +10,8 @@ local Events = require("../Events")
 local FightTypes = require("./FightTypes")
 local Fighters = require("./Fighters")
 local Health = require("./Health")
+local Meaning = require("./Meaning")
+local Moves = require("./Moves")
 local Statuses = require("./Statuses")
 local Tell = require("./Tell")
 
@@ -37,14 +39,20 @@ end
 -- Whoever writes fighter.Slots, Special or Style doesn't have to think of the player's screen.
 local function tellButtons(fighter: Fighter)
 	local locked: { [string]: string } = {}
-	for _, id in fighter.Slots do
-		if Statuses.lockedSlot(fighter, id) then
-			locked[id] = "Traded"
+	local words = { table.concat(fighter.Slots, ","), fighter.Special, fighter.Style or "" }
+	local function look(id: string)
+		local why = Moves.closed(fighter, id)
+		if why then
+			locked[id] = why
+			table.insert(words, id .. why)
 		end
 	end
-	local words = { table.concat(fighter.Slots, ","), fighter.Special, fighter.Style or "" }
-	for id in locked do
-		table.insert(words, id)
+	for _, id in { fighter.Special, table.unpack(fighter.Slots) } do
+		look(id)
+		local move = fighter.Character.Moves[id]
+		for _, joined in (move and move.With) or {} :: { [string]: string } do
+			look(joined)
+		end
 	end
 	local now = table.concat(words, "|")
 	if lastButtons[fighter] ~= now then
@@ -63,6 +71,7 @@ local function care(fighter: Fighter)
 	local time = Fighters.time(fighter)
 	local passed = time - (lastTime[fighter] or time)
 	lastTime[fighter] = time
+	Meaning.look(fighter)
 	tellButtons(fighter)
 	if passed > 0 then
 		regenerate(fighter, passed)

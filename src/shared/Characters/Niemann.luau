@@ -35,12 +35,12 @@ return Types.character({
 		Special = "Swagger",
 		Seconds = 30,
 		Params = {
-			HealPerSecond = 3,
+			HealPerSecond = 1.5, -- about half of what one opponent takes from him: it helps, it doesn't save him
 			DamageToEnd = 120, -- it ends early when so much has got through
 			Bulbs = 12,
 			-- What All the Stars Aligned adds when he comes home from it.
-			Won = { Seconds = 20, HealPerSecond = 9 },
-			Lost = { Seconds = 10, HealPerSecond = 5 },
+			Won = { Seconds = 10, HealPerSecond = 9 },
+			Lost = { Seconds = 5, HealPerSecond = 4 },
 		},
 	},
 	Domain = {
@@ -353,8 +353,9 @@ return Types.character({
 			Marks = { Swap = 1.25, Rule = 5.75, Return = 8.2 },
 			ShortMarks = { Swap = 1.25, Rule = 2.55, Return = 2.55 },
 		},
-		Round = { Full = 2.9, Short = 1.5, Marks = {}, ShortMarks = {} },
-		RoundLost = { Full = 2.9, Short = 1.5, Marks = {}, ShortMarks = {} },
+		-- They end on the board: the camera only comes back when the next round does.
+		Round = { Full = 2.9, Short = 1.5, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.5 } },
+		RoundLost = { Full = 2.9, Short = 1.5, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.5 } },
 		Awakening = { Full = 4.95, Short = 2.65, Marks = { Return = 4.55 }, ShortMarks = { Return = 2.35 } },
 		Finisher = { Full = 5, Short = 2.7, Marks = { Hit = 3.34 }, ShortMarks = { Hit = 1.54 } },
 		Strike = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },

@@ -15,7 +15,7 @@ public version, all six within 12 % of each other on paper.
 | Gotham | **Rookie Coach** | GothamChess | Brawler | The straightforward fighter with timing rewards | 1 |
 | Magnus | **Bored King** | Magnus Carlsen | Boss | The final boss: slow, heavy, takes things away | 2 |
 | Witty | **Knight Visitor** | Witty Alien | Summoner | Shadow summoner with one giant summon | 3 |
-| Niemann | **Wild Card** | Hans Niemann | Showman | The gambler who can't be killed when it pays out | 3 |
+| Niemann | **Wild Card** | Hans Niemann | Showman | The showman who can't be killed while the applause lasts | 3 |
 | Fischer | **Cold Warrior** | Bobby Fischer | Assassin | The man without a power who walks into domains | 4 |
 | Hikaru | **Quick Draw** | Hikaru Nakamura | Speed | The untouchable one | 5 |
 

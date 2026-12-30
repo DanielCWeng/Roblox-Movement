@@ -8,6 +8,7 @@
 local Clocks = require("./Clocks")
 local ComboChain = require("@game/ReplicatedStorage/Shared/Core/ComboChain")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local ExpectedHit = require("./ExpectedHit")
 local Facing = require("./Facing")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
@@ -34,6 +35,9 @@ function OwnCast.drop()
 		Own.Cast = nil
 		Motion.stop(cast.Id)
 		if cast.Id < 0 then
+			if cast.CooldownKey then
+				Cooldowns.clear(Own.Cooldowns, cast.CooldownKey)
+			end
 			OwnCast.Undone(cast.Id)
 		end
 	end
@@ -57,10 +61,12 @@ function OwnCast.begin(plan: Tries.Plan, seq: number, castId: number)
 		Move = move,
 		StartedAt = now,
 		Extra = 0,
+		Longer = 0,
 		NextMotion = 1,
 		Struck = false,
 		HasHit = false,
 		Target = plan.Target,
+		CooldownKey = nil,
 	}
 	if move.Kind == "M1" then
 		local seconds = MovePhase.length(move) / FPS
@@ -104,7 +110,7 @@ function OwnCast.step()
 	if frame > move.Startup and not cast.Struck then
 		strike(cast)
 	end
-	if frame > MovePhase.length(move) + cast.Extra then
+	if frame > Own.lastFrame() then
 		OwnCast.finish()
 	elseif move.Kind == "M1" and Own.Chain.chainDeadline == math.huge and frame > move.Startup + move.Active then
 		ComboChain.onActiveEnd(Own.Chain, Own.time(), Feel.M1 :: any, FPS)

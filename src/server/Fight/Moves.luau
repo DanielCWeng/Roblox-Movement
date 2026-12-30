@@ -147,6 +147,15 @@ local function aimAt(fighter: Fighter, move: Types.Move, aim: FightTypes.Aim): F
 	)
 end
 
+-- Why this button is no use for the moment, whatever its owner does. Upkeep tells the player before they press it.
+function Moves.closed(fighter: Fighter, moveId: string): string?
+	if Statuses.lockedSlot(fighter, MoveClass.cooldownKey(fighter.Character, moveId)) then
+		return "Traded"
+	end
+	return (Moves.Forbidden and Moves.Forbidden(fighter, moveId))
+		or (fighter.Kit.Closed and fighter.Kit.Closed(fighter, moveId))
+end
+
 -- instead: this move takes the place of the running one, whatever that one says.
 local function refusal(fighter: Fighter, moveId: string, move: Types.Move, instead: boolean?): string?
 	local now = Fighters.time(fighter)
@@ -160,16 +169,13 @@ local function refusal(fighter: Fighter, moveId: string, move: Types.Move, inste
 		end
 	end
 	local key = MoveClass.cooldownKey(fighter.Character, moveId)
-	if Statuses.lockedSlot(fighter, key) then
-		return "Traded"
+	local closed = Moves.closed(fighter, moveId)
+	if closed then
+		return closed
 	elseif not Cooldowns.isReady(fighter.Cooldowns, key, now) then
 		return "Cooldown"
 	elseif MoveClass.of(moveId) == "M1" and ComboChain.isLocked(fighter.Chain, now) then
 		return "Cooldown"
-	end
-	local forbidden = Moves.Forbidden and Moves.Forbidden(fighter, moveId)
-	if forbidden then
-		return forbidden
 	end
 	if fighter.Kit.CanStart then
 		local ok, reason = fighter.Kit.CanStart(fighter, moveId)

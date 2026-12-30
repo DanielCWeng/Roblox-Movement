@@ -3,7 +3,7 @@
 	InputIntake: buttons from clients become moves, dashes, blocks and escapes.
 	Holds the one input buffer (Config.Feel.Buffer) and writes fighter.Aim and fighter.Held. Skills go to Fight/Moves.start, G to Awakenings.press.
 
-	A press is tried when it arrives and then in every step until it works, can't work any more, or the buffer runs out. Only
+	A press is tried when it arrives and then in every step until it works, can't work in time, or the buffer runs out. Only
 	the last press is kept. The buffer runs on the fighter's own time, so a hitstop never eats a press.
 ]]
 
@@ -18,6 +18,7 @@ local Fighters = require("../Fight/Fighters")
 local Ground = require("./Ground")
 local Guard = require("@game/ReplicatedStorage/Shared/Core/Guard")
 local LateDefence = require("./LateDefence")
+local Meaning = require("../Fight/Meaning")
 local Moves = require("../Fight/Moves")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Ragdoll = require("./Ragdoll")
@@ -26,7 +27,7 @@ local Tell = require("../Fight/Tell")
 local WallHits = require("./WallHits")
 
 type Fighter = FightTypes.Fighter
-type Press = { Button: string, Seq: number?, Until: number, Aim: FightTypes.Aim }
+type Press = { Button: string, Seq: number?, Until: number, Aim: FightTypes.Aim, Meant: string? }
 type Hands = {
 	Waiting: Press?,
 	LastSeq: number, -- the newest press that has already been dealt with
@@ -38,7 +39,9 @@ local Feel = Config.Feel
 local TARGET_RANGE = 120 -- a client may name somebody this far away as the one in its sights
 
 -- Reasons that waiting can cure. Every other one is the end of a press.
-local PASSING = { Busy = true, Stunned = true, Cooldown = true, Hitstop = true, Airborne = true, TooEarly = true }
+local PASSING: { [string]: boolean } =
+	{ Locked = true, Busy = true, Stunned = true, Cooldown = true, Hitstop = true, Airborne = true, TooEarly = true }
+local WAIT = (Feel.Buffer.Frames + Feel.Buffer.Slack) / Feel.FPS
 
 local InputIntake = {}
 
@@ -67,17 +70,17 @@ local function dash(fighter: Fighter, press: Press): (boolean, string?)
 	return Dashes.press(fighter, press.Aim, press.Seq)
 end
 
-local function move(fighter: Fighter, button: string, seq: number?): (boolean, string?)
-	if Moves.press(fighter, button) then
+local function move(fighter: Fighter, press: Press): (boolean, string?)
+	if Moves.press(fighter, press.Button) then
 		return true, nil
 	elseif Dashes.isDashing(fighter) then
 		return false, "Busy"
 	end
-	local id = Moves.onButton(fighter, button)
+	local id = Meaning.of(fighter, press.Button, press.Meant)
 	if not id then
 		return false, "Nothing"
 	end
-	fighter.Memory.KeepSeq = seq
+	fighter.Memory.KeepSeq = press.Seq
 	local ok, reason = Moves.start(fighter, id, fighter.Aim)
 	if ok then
 		Guard.endBlock(fighter.Guard, Fighters.time(fighter), Feel.Block)
@@ -85,7 +88,7 @@ local function move(fighter: Fighter, button: string, seq: number?): (boolean, s
 	return ok, reason
 end
 
-local function awaken(fighter: Fighter): (boolean, string?)
+local function awaken(fighter: Fighter, seq: number?): (boolean, string?)
 	local ok = FighterState.canAct(fighter.State, Fighters.time(fighter))
 	if not ok then
 		return false, "Stunned"
@@ -94,7 +97,10 @@ local function awaken(fighter: Fighter): (boolean, string?)
 	elseif Ground.isAirborne(fighter) then
 		return false, "Airborne"
 	end
-	return Awakenings.press(fighter)
+	fighter.Memory.KeepSeq = seq
+	local done, reason = Awakenings.press(fighter)
+	fighter.Memory.KeepSeq = nil
+	return done, reason
 end
 
 local function try(fighter: Fighter, press: Press): (boolean, string?)
@@ -102,15 +108,23 @@ local function try(fighter: Fighter, press: Press): (boolean, string?)
 	if button == "Dash" or button == "Escape" then
 		return dash(fighter, press)
 	elseif button == "Awaken" then
-		return awaken(fighter)
+		return awaken(fighter, press.Seq)
 	end
-	return move(fighter, button, press.Seq)
+	return move(fighter, press)
 end
 
 local function refuse(fighter: Fighter, press: Press, reason: string)
 	if press.Seq then
 		Tell.vitals(fighter, { Kind = "Refuse", Seq = press.Seq, Button = press.Button, Reason = reason })
 	end
+end
+
+-- Will it still be so when the buffer runs out? Then there is no point in keeping the player waiting for the answer.
+local function passesInTime(fighter: Fighter, press: Press, reason: string): boolean
+	local now = Fighters.time(fighter)
+	return PASSING[reason] == true
+		and now < press.Until
+		and (reason ~= "Stunned" or now + FighterState.freeIn(fighter.State, now) <= press.Until)
 end
 
 -- One attempt. Afterwards the press is either done, refused, or still waiting.
@@ -122,7 +136,7 @@ local function attempt(fighter: Fighter, own: Hands, press: Press)
 			own.LastSeq = press.Seq
 			Tell.vitals(fighter, { Kind = "Confirm", Seq = press.Seq })
 		end
-	elseif not PASSING[reason or ""] or Fighters.time(fighter) >= press.Until then
+	elseif not passesInTime(fighter, press, reason or "") then
 		own.Waiting = nil
 		own.LastSeq = press.Seq or own.LastSeq
 		refuse(fighter, press, reason or "NotNow")
@@ -166,7 +180,7 @@ end
 -- The door
 ------------------------------------------------------------------------------------------------
 
-local function take(fighter: Fighter, button: string, down: boolean, seq: number?)
+local function take(fighter: Fighter, button: string, down: boolean, seq: number?, meant: string?)
 	local own = handsOf(fighter)
 	local now = Fighters.time(fighter)
 	fighter.Held[button] = down
@@ -198,8 +212,9 @@ local function take(fighter: Fighter, button: string, down: boolean, seq: number
 		local press: Press = {
 			Button = button,
 			Seq = seq,
-			Until = now + Feel.Buffer.Frames / Feel.FPS,
+			Until = now + WAIT,
 			Aim = fighter.Aim,
+			Meant = meant,
 		}
 		own.Waiting = press
 		if button == "Dash" then
@@ -265,7 +280,7 @@ function InputIntake.listen()
 			Locked = fighter.Aim.Locked,
 			Target = targetOf(fighter, message.Target),
 		}
-		take(fighter, message.Button, message.Down, message.Seq)
+		take(fighter, message.Button, message.Down, message.Seq, message.Meant)
 	end)
 	Net.listen("Aim", function(player: Player, message: any)
 		local fighter = Fighters.ofPlayer(player)

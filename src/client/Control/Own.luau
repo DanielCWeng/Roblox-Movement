@@ -11,6 +11,7 @@ local ComboChain = require("@game/ReplicatedStorage/Shared/Core/ComboChain")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
+local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Players = game:GetService("Players")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
@@ -22,10 +23,12 @@ export type Cast = {
 	Move: Types.Move,
 	StartedAt: number, -- own time
 	Extra: number, -- frames of recovery on top: a blocked punch
+	Longer: number, -- frames that the server holds on to it: a grab, a walk
 	NextMotion: number,
 	Struck: boolean, -- the expected hit has been looked for
 	HasHit: boolean, -- the server says it has hit somebody
 	Target: ClientTypes.Body?,
+	CooldownKey: string?, -- started here, before the server has said so
 }
 export type Dash = { Kind: string, Seq: number, StartedAt: number, Arrived: boolean }
 
@@ -76,6 +79,12 @@ end
 
 function Own.isDown(): boolean
 	return FighterState.isRagdolled(Own.State, Own.time())
+end
+
+-- The frame after which the own move is over.
+function Own.lastFrame(): number
+	local cast = Own.Cast
+	return if cast then MovePhase.length(cast.Move) + cast.Extra + cast.Longer else 0
 end
 
 function Own.castFrame(): number
@@ -173,6 +182,11 @@ local onVitals: { [string]: (any) -> () } = {
 		local left = message.EndsAt - workspace:GetServerTimeNow()
 		if message.Seconds > 0 and left > 0 then
 			Cooldowns.start(Own.Cooldowns, message.Move, Own.time(), left)
+		end
+	end,
+	Longer = function(message)
+		if Own.Cast and Own.Cast.Id == message.Cast then
+			Own.Cast.Longer = message.Frames
 		end
 	end,
 	Confirm = function(message)

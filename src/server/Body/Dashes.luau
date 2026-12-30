@@ -188,7 +188,7 @@ local function strikeWhenThere(fighter: Fighter, dash: Running, frame: number)
 		fighter.Aim.Target = met and Fighters.get(met.Id) or fighter.Aim.Target
 		Puppets.stop(fighter)
 		fighter.Memory.KeepSeq = dash.Seq
-		Moves.start(fighter, "DashStrike", fighter.Aim)
+		Moves.start(fighter, if fighter.Style then `DashStrike:{fighter.Style}` else "DashStrike", fighter.Aim)
 	end
 end
 

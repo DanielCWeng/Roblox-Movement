@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Tries: what a press would do for the own fighter right now, by the same rules as the server (Fight/Moves, Body/Dashes).
-	It only answers questions; Predict acts on the answers.
+	It only answers questions; Predict acts on the answers. Dashes: Control/DashTries.
 ]]
 
 local Aim = require("./Aim")
@@ -9,30 +9,26 @@ local Bodies = require("../Bodies")
 local Buttons = require("@game/ReplicatedStorage/Shared/Core/Buttons")
 local Camera = require("../View/Camera")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
-local ChessClock = require("@game/ReplicatedStorage/Shared/Core/ChessClock")
 local ClientTypes = require("../ClientTypes")
 local ComboChain = require("@game/ReplicatedStorage/Shared/Core/ComboChain")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
-local DashChoice = require("@game/ReplicatedStorage/Shared/Core/DashChoice")
 local Facing = require("./Facing")
-local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local M1Variant = require("@game/ReplicatedStorage/Shared/Core/M1Variant")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Movement = require("./Movement")
 local Overlay = require("./Overlay")
 local Own = require("./Own")
-local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
+local Refusals = require("./Refusals")
 local SoftTarget = require("@game/ReplicatedStorage/Shared/Core/SoftTarget")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
+local Vitals = require("../Vitals")
 
 type Body = ClientTypes.Body
 
 export type Plan = { MoveId: string, Move: Types.Move, Target: Body?, CooldownKey: string? }
 
 local Feel = Config.Feel
-local FPS = Feel.FPS
 local TARGET_RANGE, TARGET_DEGREES = 14, 60 -- as in Fight/Moves
 
 local Tries = {}
@@ -84,17 +80,53 @@ local function targetOf(move: Types.Move): (Body?, boolean)
 	return target, needed
 end
 
-local function mayReplace(cast: Own.Cast, move: Types.Move, class: string): boolean
-	local frame = Own.castFrame()
-	return MoveClass.chains(cast.Move, frame, cast.HasHit, class)
-		or MoveClass.cutsIn(move, cast.Move, frame, cast.HasHit)
+-- What makes a move go wrong the moment it is tried. Nothing starts here then (Predict).
+local function trick(class: string): string?
+	if class == "Skill" and Vitals.has("Misfire") then
+		return "Misfire"
+	end
+	return if Vitals.has("Zugzwang") then "Zugzwang" else nil
 end
 
--- What this button would start now. Second result: nothing starts, but the running move takes the press.
-function Tries.move(button: string): (Plan?, boolean?)
+local function judged(id: string): (Plan?, Refusals.No?)
+	local class, plan = MoveClass.of(id), planOf(id)
+	local key = MoveClass.cooldownKey((Own.Body :: Body).Character, id)
+	local locked = Own.Locked[key] or Own.Locked[id]
+	if locked then
+		return nil, Refusals.no(locked)
+	elseif plan.Move.Kind == "Takeback" then
+		local cast = Own.Cast
+		if not MoveClass.canTakeBack(cast and cast.Move, Own.castFrame(), cast ~= nil and cast.HasHit) then
+			return nil, Refusals.no("NotNow")
+		end
+	end
+	local why = Refusals.body() or Refusals.cooldown(key, class) or Refusals.busy(plan.Move, class)
+	if why then
+		return nil, why
+	end
+	plan.CooldownKey = key
+	if class == "M1" then
+		local _, target = Aim.punch(Movement.wish())
+		plan.Target = target
+	else
+		local target, needed = targetOf(plan.Move)
+		if needed and not target then
+			return nil, Refusals.no("NoTarget")
+		end
+		plan.Target = target
+	end
+	local wrong = trick(class)
+	if wrong then
+		return nil, Refusals.no(wrong, 0)
+	end
+	return plan, nil
+end
+
+-- What this button would start now. Nothing and no refusal: the running move takes the press.
+function Tries.move(button: string): (Plan?, Refusals.No?)
 	local body = Own.Body
-	if not body or Own.Dash then
-		return nil, false
+	if not body then
+		return nil, Refusals.no("Locked")
 	end
 	local id: string
 	if button == "M1" then
@@ -108,42 +140,17 @@ function Tries.move(button: string): (Plan?, boolean?)
 			Frame = Own.castFrame(),
 		}
 		if Own.Cast and Own.Cast.Move.Again and Buttons.isOwn(body.Character, situation, button) then
-			return nil, true
+			return nil, nil
 		end
 		local meaning = Buttons.meaning(body.Character, situation, button)
 		if not meaning then
-			return nil, false
-		elseif meaning.How == "With" then
-			return planOf(meaning.Move, Own.Cast and Own.Cast.Target), true
+			return nil, Refusals.no("Nothing")
+		elseif meaning.How == "With" and not Own.Locked[meaning.Move] then
+			return planOf(meaning.Move, Own.Cast and Own.Cast.Target), nil
 		end
-		id = meaning.Move
+		id = if meaning.How == "With" then Buttons.slotMove(situation, button) :: string else meaning.Move
 	end
-	if not Own.canAct() then
-		return nil, false
-	end
-	local now, class = Own.time(), MoveClass.of(id)
-	local plan = planOf(id)
-	local key = MoveClass.cooldownKey(body.Character, id)
-	if
-		(Own.Cast and not mayReplace(Own.Cast, plan.Move, class))
-		or Own.Locked[key] ~= nil
-		or not Cooldowns.isReady(Own.Cooldowns, key, now)
-		or (class == "M1" and ComboChain.isLocked(Own.Chain, now))
-	then
-		return nil, false
-	end
-	plan.CooldownKey = key
-	if class == "M1" then
-		local _, target = Aim.punch(Movement.wish())
-		plan.Target = target
-	else
-		local target, needed = targetOf(plan.Move)
-		if needed and not target then
-			return nil, false
-		end
-		plan.Target = target
-	end
-	return plan, false
+	return judged(id)
 end
 
 -- What goes to the server with a press: where it is aimed and at whom.
@@ -203,96 +210,6 @@ function Tries.blockedExtra(cast: Own.Cast): number
 		return cast.Move.Recovery * (Feel.M1.BlockedRecoveryMultiplier - 1)
 	end
 	return 0
-end
-
-------------------------------------------------------------------------------------------------
--- Dashes and blocking
-------------------------------------------------------------------------------------------------
-
-function Tries.dashPath(kind: string): Paths.Path
-	return Paths.dash(
-		kind,
-		(Feel.Dash :: any)[kind],
-		(Feel.Dash.SteerDegreesPerSecond :: any)[kind],
-		Feel.Dash.SteerUntil
-	)
-end
-
-local function awayFrom(wish: Vector3): Vector3
-	return if wish.Magnitude > 0.1 then wish.Unit else -Facing.direction()
-end
-
--- Somebody ahead who runs from us, so that the front dash may be a chase.
-local function runner(look: Vector3): boolean
-	local rule = Feel.Dash.Chase
-	local running = {}
-	for _, one in Aim.enemies(rule.Range) do
-		local body = Bodies.get(one.Id)
-		local away = Vector3.new(one.X, 0, one.Z)
-		if body and body.Root.AssemblyLinearVelocity:Dot(away.Unit) > rule.RunnerSpeed then
-			table.insert(running, one)
-		end
-	end
-	return SoftTarget.inCone(running, look.X, look.Z, rule.Range, rule.ConeDegrees) ~= nil
-end
-
-local function mayLeaveCast(kind: string): boolean
-	local cast = Own.Cast
-	if not cast then
-		return true
-	end
-	local frame = Own.castFrame()
-	return MoveClass.chains(cast.Move, frame, cast.HasHit, "Dash")
-		or (frame <= Feel.Dash.CancelStartupFrames and (kind == "Side" or kind == "Back"))
-end
-
--- What the dash button would do now: the kind and the direction. Third result: it is a way out of a stun or a fall.
--- stick: as it was when the button went down.
-function Tries.dash(stick: Vector3): (string?, Vector3?, boolean?)
-	local state, now = Own.State, Own.time()
-	if not Own.Body or Own.Held or FighterState.isLocked(state, now) or state.dead then
-		return nil, nil, nil
-	end
-	local wish = Movement.inWorld(stick)
-	local down = FighterState.isRagdolled(state, now)
-	local stunned = FighterState.isStunned(state, now)
-	if (down or stunned) and now < Own.Burst then
-		return "Side", awayFrom(wish), true
-	elseif down then
-		local can = ChessClock.canEscape(Own.Clock, Feel.Clock, now, {
-			ragdolled = true,
-			unescapable = state.ragdollUnescapable,
-			since = state.ragdollStart,
-		}, FPS)
-		if can then
-			return "Side", awayFrom(wish), true
-		end
-		return nil, nil, nil
-	elseif not Own.canAct() or Own.Dash then
-		return nil, nil, nil
-	elseif Movement.isAirborne() and Own.AirDashes >= Feel.Dash.PerJump then
-		return nil, nil, nil
-	end
-	local look = flat(Camera.look())
-	local kind, x, z = DashChoice.choose({
-		StickX = wish.X,
-		StickZ = wish.Z,
-		LookX = look.X,
-		LookZ = look.Z,
-		SideReady = Cooldowns.isReady(Own.Cooldowns, "Dash", now),
-		FrontReady = Cooldowns.isReady(Own.Cooldowns, "FrontDash", now),
-		ChaseReady = Cooldowns.isReady(Own.Cooldowns, "ChaseDash", now),
-		Runner = runner(look),
-	})
-	if not kind or not mayLeaveCast(kind) then
-		return nil, nil, nil
-	end
-	return kind, Vector3.new(x, 0, z), false
-end
-
-function Tries.mayBlock(): boolean
-	local can, why = Own.canAct()
-	return (can or why == "Blockstun") and Own.Cast == nil and Own.Dash == nil
 end
 
 return Tries

@@ -68,7 +68,7 @@ return function(T)
 			T.truthy(at >= (timing.WindUp or 0) - 0.001 and at <= full, `{where} mark {name}`)
 			T.truthy(timing.ShortMarks[name] and timing.ShortMarks[name] <= short, `{where} short mark {name}`)
 		end
-		if timing.Marks.Swap and timing.Marks.Return then
+		if timing.Marks.Swap and timing.Marks.Rule and timing.Marks.Return then
 			T.truthy(
 				timing.Marks.Swap <= timing.Marks.Rule and timing.Marks.Rule <= timing.Marks.Return,
 				`{where} order of marks`

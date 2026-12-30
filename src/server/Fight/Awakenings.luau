@@ -24,6 +24,7 @@ local PUSH_STUDS, PUSH_FRAMES = 6, 10
 local Awakenings = {}
 
 local awake: { [Fighter]: boolean } = {}
+local lastMoves: { [Fighter]: FightTypes.Cast } = {} -- running when the time was up
 local held: { [Fighter]: number } = {} -- whose clock stands still, and the seconds that are left on it
 
 -- Set by Domains: why this fighter can't open one now.
@@ -82,7 +83,7 @@ end
 function Awakenings.give(fighter: Fighter, share: number?)
 	local character = fighter.Character
 	local seconds = secondsOf(fighter) * (share or 1)
-	awake[fighter] = true
+	awake[fighter], held[fighter] = true, nil
 	EvalBar.awaken(fighter.Eval, Fighters.time(fighter), {
 		DurationSeconds = seconds,
 		CooldownMultiplier = RULES.CooldownMultiplier,
@@ -106,7 +107,7 @@ function Awakenings.stop(fighter: Fighter)
 	if not awake[fighter] then
 		return
 	end
-	awake[fighter], held[fighter] = nil, nil
+	awake[fighter], held[fighter], lastMoves[fighter] = nil, nil, nil
 	EvalBar.endAwakening(fighter.Eval, Fighters.time(fighter))
 	fighter.Slots = table.clone(fighter.Character.Slots)
 	fighter.Special = fighter.Character.Special
@@ -118,14 +119,15 @@ function Awakenings.stop(fighter: Fighter)
 	end
 end
 
-local function awaken(fighter: Fighter)
-	clearSpace(fighter)
+local function awaken(fighter: Fighter): boolean
 	local scene = Scenes.play(fighter.Character.Id, "Awakening", { fighter }, Fighters.feet(fighter))
 	if not scene then
-		return
+		return false
 	end
+	clearSpace(fighter)
 	-- Awake from the first picture on, but the forty seconds only run once the scene is over.
 	Awakenings.give(fighter, (secondsOf(fighter) + scene.EndsAt - Tell.now()) / secondsOf(fighter))
+	return true
 end
 
 local function meterFull(fighter: Fighter): boolean
@@ -163,8 +165,8 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 	if not can then
 		return false, why
 	end
-	awaken(fighter)
-	return true, nil
+	local begun = awaken(fighter)
+	return begun, if begun then nil else "NotNow"
 end
 
 -- The clock of the awakening stands still until `release`: from the gesture of a domain to the way home, however long that is.
@@ -194,13 +196,26 @@ function Awakenings.lengthen(fighter: Fighter, seconds: number)
 	end
 end
 
+-- The move that is running when the time is up is still finished awakened. Only that one.
+local function isOver(fighter: Fighter): boolean
+	if Fighters.time(fighter) < fighter.Eval.awakenedUntil then
+		lastMoves[fighter] = nil
+		return false
+	end
+	local cast = fighter.Cast
+	if cast and not lastMoves[fighter] then
+		lastMoves[fighter] = cast
+	end
+	return cast == nil or lastMoves[fighter] ~= cast
+end
+
 function Awakenings.step()
 	for fighter in awake do
 		if held[fighter] then
 			fighter.Eval.awakenedUntil = Fighters.time(fighter) + held[fighter]
 		elseif fighter.Training.EndlessAwakening then
 			fighter.Eval.awakenedUntil = math.max(fighter.Eval.awakenedUntil, Fighters.time(fighter) + 1)
-		elseif Fighters.time(fighter) >= fighter.Eval.awakenedUntil then
+		elseif isOver(fighter) then
 			Awakenings.stop(fighter)
 		end
 	end
@@ -210,7 +225,7 @@ Events.KnockedOut:Connect(function(victim)
 	Awakenings.stop(victim)
 end)
 Events.FighterRemoved:Connect(function(fighter)
-	awake[fighter], held[fighter] = nil, nil
+	awake[fighter], held[fighter], lastMoves[fighter] = nil, nil, nil
 end)
 
 return Awakenings

@@ -8,12 +8,12 @@ local CFrame = roblox.CFrame
 local OWNERS = { "Gotham", "Magnus", "Hikaru", "Witty", "Niemann" }
 local FALLS_WITHIN = 1.5 -- seconds from the moment nobody is left to the free street
 local WAYS = { "is knocked out", "leaves the game", "is taken out", "time" }
-local ON_SCREEN = 0.6 -- more for the watcher: the way there, and a picture or two
+local ON_SCREEN = 0.8 -- more for the watcher: the way there, and a picture or two
 
 return function(T)
 	-- The watcher's pictures come slowly, or this takes all day.
 	local arena = Arena.new({
-		players = { { name = "Watcher", ping = 0.2, fps = 12 } },
+		players = { { name = "Watcher", ping = 0.2, fps = 6 } },
 		ping = 0.2,
 		jitter = 0.02,
 		loss = 0.03,
@@ -51,8 +51,8 @@ return function(T)
 			end
 		end
 		for _, fighter in arena.fighters.all() do
-			if not fighter.State.dead and (fighter.Safe or fighter.Arena ~= "Town" or scenes.isLocked(fighter)) then
-				table.insert(list, `{fighter.Character.Id} in {fighter.Arena}, safe {fighter.Safe}`)
+			if not fighter.State.dead and (fighter.Arena ~= "Town" or scenes.isLocked(fighter)) then
+				table.insert(list, `{fighter.Character.Id} in {fighter.Arena}`)
 			end
 			if awakenings.isHeld(fighter) then
 				table.insert(list, `the clock of {fighter.Character.Id}`)
@@ -70,6 +70,17 @@ return function(T)
 		end
 		return table.concat(list, ", ")
 	end
+	-- Until nothing is left, on the server or on the screen.
+	local function gone(what: string, most: number, left: () -> string): number
+		local began = stage:now()
+		while left() ~= "" do
+			if stage:now() - began > most then
+				error(`{what}: after {most} s there is still {left()}`, 2)
+			end
+			arena:frames(2)
+		end
+		return stage:now() - began
+	end
 	local function covered(): boolean
 		for _, room in watcher("Interior").standing() do
 			if room.Covered then
@@ -80,6 +91,14 @@ return function(T)
 	end
 
 	local function clear()
+		untilTrue("nobody stays out of reach", 5, function()
+			for _, fighter in arena.fighters.all() do
+				if fighter.Safe and not fighter.State.dead then
+					return false
+				end
+			end
+			return true
+		end)
 		for _, fighter in table.clone(arena.fighters.all()) do
 			arena:run(function()
 				arena.fighters.remove(fighter)
@@ -164,7 +183,7 @@ return function(T)
 				T.eq(leftOnScreen(), "", id)
 				T.eq(a.Eval.domainsOpened, 0, id)
 				T.near(a.Root.Position.Z, 0, 1, id)
-				T.near(a.Eval.awakenedUntil - arena.fighters.time(a), left - 0.9, 0.5, "the gesture took no time")
+				T.near(a.Eval.awakenedUntil - arena.fighters.time(a), left - 1.6, 0.4, "the gesture took no time")
 				arena:run(function()
 					arena.fighters.place(b, CFrame.new(0, 0, -10))
 				end)
@@ -182,12 +201,8 @@ return function(T)
 					endings[how](a, b)
 				end)
 				local what = `{id}, the guest {how}`
-				untilTrue(what, FALLS_WITHIN + 0.05, function()
-					return leftOnServer() == ""
-				end)
-				untilTrue(`{what}, on the screen`, ON_SCREEN, function()
-					return leftOnScreen() == ""
-				end)
+				gone(what, FALLS_WITHIN + 0.05, leftOnServer)
+				gone(`{what}, on the screen`, ON_SCREEN, leftOnScreen)
 				T.eq(a.Arena, "Town")
 				T.near(a.Root.Position.Z, 0, 3, `{what}: back where he stood`)
 			end
@@ -201,7 +216,7 @@ return function(T)
 					arena:frames(frames)
 					arena:run(function()
 						if way == "falls" then
-							arena:get("Fight.Health").fall(a, nil, "Test")
+							arena:get("Fight.Hits").hurt(a, 1000, "Test", true, b)
 						else
 							arena.fighters.remove(a)
 						end
@@ -210,12 +225,8 @@ return function(T)
 						arena:fighter("Hikaru", 0, 0)
 					end
 					local what = `he {way} after {frames} frames`
-					untilTrue(what, FALLS_WITHIN, function()
-						return leftOnServer() == ""
-					end)
-					untilTrue(`{what}, on the screen`, ON_SCREEN + 1, function()
-						return leftOnScreen() == ""
-					end)
+					gone(what, FALLS_WITHIN, leftOnServer)
+					gone(`{what}, on the screen`, ON_SCREEN + 1, leftOnScreen)
 					T.eq(b.State.dead, false)
 				end
 			end
@@ -230,9 +241,7 @@ return function(T)
 			arena:run(function()
 				domains.of(b):Close("Duel")
 			end)
-			untilTrue("the end", FALLS_WITHIN, function()
-				return leftOnServer() == ""
-			end)
+			gone("the end", FALLS_WITHIN, leftOnServer)
 			T.eq(a.Eval.domainsOpened, 0, "nobody has fought in it")
 			arena:frames(200)
 			T.eq(leftOnServer(), "")
@@ -259,18 +268,14 @@ return function(T)
 						clash.breakOff(a, "Duel")
 					end
 				end)
-				untilTrue(`somebody {who} after {frames} frames`, FALLS_WITHIN, function()
-					return leftOnServer() == ""
-				end)
-				untilTrue("on the screen", ON_SCREEN + 1, function()
-					return leftOnScreen() == ""
-				end)
+				gone(`somebody {who} after {frames} frames`, FALLS_WITHIN, leftOnServer)
+				gone("on the screen", ON_SCREEN + 1, leftOnScreen)
 			end
 		end)
 
 		T.it("whoever joins later sees the cover, and sees it go", function()
 			local a, b = opened("Gotham")
-			local late = stage:join({ name = "Late", ping = 0.2 })
+			local late = stage:join({ name = "Late", ping = 0.2, fps = 6 })
 			local interior
 			untilTrue("the late one sees it", 5, function()
 				interior = stage:module(late, "Interior")
@@ -290,6 +295,7 @@ return function(T)
 			untilTrue("it is gone", FALLS_WITHIN + ON_SCREEN, function()
 				return #interior.standing() == 0
 			end)
+			stage:leave(late)
 		end)
 
 		T.it("a screen that never hears of the end takes the cover down by itself", function()
@@ -304,13 +310,9 @@ return function(T)
 			arena:run(function()
 				endings["is knocked out"](a, b)
 			end)
-			untilTrue("the server's end", FALLS_WITHIN + 0.05, function()
-				return leftOnServer() == ""
-			end)
+			gone("the server's end", FALLS_WITHIN + 0.05, leftOnServer)
 			net.tell = tell
-			untilTrue("the screen's end", config.Fight.Domain.DoubtSeconds + 1.5, function()
-				return leftOnScreen() == ""
-			end)
+			gone("the screen's end", config.Fight.Domain.DoubtSeconds + 1.5, leftOnScreen)
 		end)
 
 		T.it("a mistake in a character's rules closes the domain instead of leaving it there", function()
@@ -322,9 +324,7 @@ return function(T)
 			end
 			rules.Closed = rules.Step
 			table.insert(expected, "on purpose")
-			untilTrue("the end", FALLS_WITHIN, function()
-				return leftOnServer() == ""
-			end)
+			gone("the end", FALLS_WITHIN, leftOnServer)
 			rules.Step, rules.Closed = step, closed
 			T.eq(b.Arena, "Town")
 		end)

@@ -80,7 +80,7 @@ Seconds, before (measured on 30-12, without the hand-back) and now, and what som
 | Two fists | 1.7, 3, 0.43 | 1.5, 1, 1.4 | Nobody gives way, the floor does |
 | Signature cuts, section 9 | 1.2 to 2.4, 1 or 2, 0.5 to 0.9 | 1.2 to 1.55, 1, 1.1 to 1.4 | One thing, and who did it |
 
-**Marks** are in the character's data file and in the scene pages. *Swap*: bodies move to the domain slot, always while the picture is covered. *Rule*: the guaranteed effect starts. *Hit*: the damage. *Return*: everybody can act (the last blend runs on). The server acts on its own clock at the marks, whatever a client shows.
+**Marks** are in the character's data file and in the scene pages. *Swap*: bodies move to the domain slot, always while the picture is covered. *Rule*: the guaranteed effect starts. *Hit*: the damage. *Return*: everybody can act (the last blend runs on): always the start of the hand-back shot, so that the buttons work from the first frame with the player's own camera. It only has to be written down where that shot isn't as long as usual (`Config.Fight.Scenes.HandBack`: 0.4 s, short 0.3, cuts 0.15) or is missing; a test compares it with the shots. The server acts on its own clock at the marks, whatever a client shows.
 Lengths and marks count on the clock. What happens inside a shot counts in the shot's own time, which stands still during a hold or an impact frame (`shared/Core/ShotTime`, section 10); whoever moves a blow has to move its mark.
 
 **The Double Bongcloud** is called **Double King Walk** in the game (the usual name comes from drug equipment). It's played as the most serious stand-off of the game until one of the two starts laughing.
@@ -106,7 +106,7 @@ A victim remembers a scene only if they were in it in full. Whoever has seen it 
 
 | | Caster | Victims | Others |
 |---|---|---|---|
-| Wind-up (1.25 s) | Scene camera, rooted; a hit cancels and leaves half the meter | Own camera, free. Warning: ring on the floor, sign at the edge of the screen, the call. 40 studs to get out | Own camera |
+| Wind-up (1.25 s) | Scene camera, rooted; a hit cancels it, again after 4 s | Own camera, free. Warning: ring on the floor, sign at the edge of the screen, the call. 40 studs to get out | Own camera |
 | Scene | Locked, safe | Join with the first shot after the wind-up, locked, safe | **Never lose their camera.** They see the shell and hear the call within 80 studs |
 | Awakening | Locked, safe | Nobody is locked; within 12 studs nudged away | See the figure do it, small version of the effect |
 | Finisher | Locked, safe | Locked, safe from others | See both figures and the last picture (the king falls) |
@@ -180,10 +180,10 @@ Scenes of 1.2 to 1.6 seconds, one shot and one blow, that interrupt a fight at i
 
 | Name | When | Hero (`Cast[1]`) |
 |---|---|---|
-| `Strike` | An awakened move with `Cut = true` lands and doesn't kill. The cut plays first, then the blow lands with all its force | Attacker |
+| `Strike` | An awakened move with `Cut = true` lands and doesn't kill. The cut plays first, then the blow lands with all its force and the move goes on | Attacker |
 | `Answer` | A parry. The stagger of the attacker comes after it | Who parried |
 | `LastHit` | The blow that decides a duel, if the finisher doesn't play | Attacker |
-| `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back | Whoever was first |
+| `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back and get their moves back | Whoever was first |
 | `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them | |
 
 - **Only for the people in it, and seldom:** 40 s between two cuts of a player, 100 s for the same one, never if a third fighter is within 35 studs, never for somebody with cutscenes on Short or Off, in duels only `LastHit`. If a cut doesn't play, the blow lands as always.

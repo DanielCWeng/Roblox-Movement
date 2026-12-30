@@ -228,14 +228,14 @@ local function tables(bench: Bench)
 	end
 end
 
--- The way onto the lid: tins behind the west wall, 8, 15 and then the roof.
-local function tins(bench: Bench)
-	bench:at(-X - 5.5, 0, 4):model("Tins")
-	Stationery.matchbox(bench:at(-X - 5.5, 0, 6), 9, 8, 12, "Felt", "MATCHES")
-	Stationery.matchbox(bench:at(-X - 5.5, 0, -6), 9, 8, 12, "Flag--", "MATCHES")
-	Stationery.matchbox(bench:at(-X - 5.5, 8, -6.2), 9, 7, 11.6, "Ink+", "NIBS")
-	Stationery.matchbox(bench:at(-X - 5.5, 0, -18), 9, 15, 12, "Walnut", "CIGAR BANDS")
-	Stationery.matchbox(bench:at(-X - 5.5, 15, -18), 9, ROOF - 15, 12, "Maple-", "LAST ONE")
+-- The way onto the lid: tins against the west wall, 8, 15 and then the roof. They end before the side door.
+local function tins(hall: Bench)
+	local bench = hall:at(-X - 4.5, 0, 0):model("Tins")
+	Stationery.matchbox(bench:at(0, 0, -9.5), 9, 8, 9, "Felt", "MATCHES")
+	Stationery.matchbox(bench:at(0, 0, -18.5), 9, 8, 9, "Flag--", "MATCHES")
+	Stationery.matchbox(bench:at(0, 8, -18.7), 9, 7, 8.6, "Ink+", "NIBS")
+	Stationery.matchbox(bench:at(0, 0, -26.5), 9, 15, 7, "Walnut", "CIGAR BANDS")
+	Stationery.matchbox(bench:at(-0.8, 15, -26.5), 9, ROOF - 15, 7, "Maple-", "LAST ONE") -- the lid sticks out
 end
 
 return function(folder: Instance, at: CFrame)

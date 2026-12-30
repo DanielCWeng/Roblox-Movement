@@ -118,11 +118,12 @@ local function win(state: State, winner: Fighter, loser: Fighter)
 		domain.Homes[fighter] = { At = state.Homes[fighter], Arena = state.Arena }
 		Domains.bringIn(domain, fighter)
 	end
+	scene.Returned = function()
+		Domains.goLive(domain)
+	end
 	domain.Scene = scene
 	scene.Ended = function(reason)
-		if reason == "Done" then
-			Domains.goLive(domain)
-		else
+		if reason ~= "Done" then
 			domain.Domain:Close(reason)
 		end
 	end
@@ -172,13 +173,14 @@ Domains.Meet = function(a: Fighter, b: Fighter, room: Interiors.Room): boolean
 	Interiors.cover(room, state.Shell, state.Arena, { a, b }, function() end)
 	tell(state)
 	state.Scene = scene
+	scene.Returned = function()
+		state.Running = true
+		state.EndsAt = Tell.now() + RULES.Seconds
+		tell(state)
+	end
 	scene.Ended = function(reason)
 		state.Scene = nil
-		if reason == "Done" then
-			state.Running = true
-			state.EndsAt = Tell.now() + RULES.Seconds
-			tell(state)
-		else
+		if reason ~= "Done" then
 			adjourn(state, reason)
 		end
 	end

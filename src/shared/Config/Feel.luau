@@ -49,6 +49,19 @@ Feel.Vault = {
 	VaultFrames = 16,
 	ClimbFrames = 28,
 	MinSpeed = 20,
+	GiveUpStuds = 1.2, -- as far behind the way it should have gone, the body is stopped by something and falls
+	RetrySeconds = 1.5, -- an edge that didn't let one over isn't tried again before this
+	SameEdgeStuds = 3,
+}
+
+-- A body that hangs in the air because things on both sides hold it is let go to the nearest free side.
+Feel.Release = {
+	Seconds = 0.4, -- after this long without getting away
+	Studs = 1, -- getting away is farther than this. The top of a jump takes 0.2 s
+	StandsSeconds = 0.15, -- a floor under the feet for this long counts; less is trembling
+	Reach = 5, -- how far aside a free place is looked for
+	Lift = 5, -- and how far up
+	Frames = 14,
 }
 
 -- Share of the walking speed you keep, when a move does not set its own.
@@ -216,7 +229,9 @@ Feel.Simul = {
 	CooldownSeconds = 12,
 }
 
-Feel.Buffer = { Frames = 12 } -- one buffer for everything: move ends, stun ends, cooldown ends, get-up ends
+-- One buffer for everything: move ends, stun ends, cooldown ends, get-up ends, scene ends.
+-- Slack: the server waits this much longer, because a press may have overtaken what it waits for on the way.
+Feel.Buffer = { Frames = 12, Slack = 6 }
 
 Feel.Network = {
 	SmoothingSeconds = 0.1, -- how far behind other players are drawn
@@ -229,6 +244,8 @@ Feel.Network = {
 	CorrectionSeconds = 0.12, -- a wrong prediction eases back
 	SnapStuds = 8, -- unless it is wronger than this
 	InputsPerSecond = 25,
+	OldKitSeconds = 0.4, -- after the buttons have changed a press may still mean what they were
+	EitherWayStuds = 5, -- this close to the floor the player's screen decides whether they stand or fly
 }
 
 -- The server's check that a body only moves as fast as it was allowed to. Walking counts as sprinting; dashes, pushes and

@@ -167,7 +167,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 | `server/World/Breaks.luau`, `Throwables.luau`, `FreeSpot.luau`, `DuelBoards.luau`, `Prompts.luau` | What there is and what may be done with it; `Place.luau` is the door for other lanes |
 | `server/World/*System.luau` | One thing each: Break, Throw, Express, Pendulum, Secret, Rescue |
 | `client/World/*System.luau` | Backdrop (the study), Clockwork (hands, gears, pendulum), Props (`Props/*`: pigeons, arbiter, chair, festoon, crown square), Break (flying pieces), Express (tram), Boards (lists, screens), Prompt (cards), Crowd (spectators), Cue (what one hears and sees when something answers), Ambience (sound beds, dust, `Events.RegionEntered`) |
-| `client/World/FarDetailSystem.luau`, `Hidden.luau` | From far away small parts aren't drawn: a cube up to 125 studs for each stud of its side, on phones up to 50 (`Config.Place.FarDetail`). `Hidden` keeps the reasons why a part isn't seen, so that "far" and "broken" don't undo each other |
+| `client/World/FarDetailSystem.luau`, `Hidden.luau` | From far away small parts aren't drawn: a cube up to 112 studs for each stud of its side, on phones up to 45 (`Config.Place.FarDetail`). `Hidden` keeps the reasons why a part isn't seen, so that "far" and "broken" don't undo each other |
 | `server/World/Districts/Subway/*`, `shared/MapKit/Carriage.luau`, `shared/Core/Underground.luau`, `server/World/{SubwaySystem,RunOver}.luau`, `client/World/{SubwaySystem,SubwayCar,Passing,Gloom}.luau` | The subway: section 10 |
 | `client/World/MapSounds.luau` | Every sound of the map by id, and how loud it is in which district |
 
@@ -179,7 +179,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
 - `Place.spawnPoint`, `freeSpot`, `breakAt`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
 
-**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 477, Rim 114, Tracks 210, Fill 854, Drawer 129, Subway 1056, riddles 121: 5586. A duel board 311. On each client 998 more: the study 601, the subway train 139, props 122, clockwork 84, tram 48. 22 lamps, two of them with shadows (reading lamp, Cold Room), and two on the subway train. In the picture of a phone at once: at most 2477 on the table (from the spawn beside the Cold Room), 2299 on a platform (`map_view`).
+**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 477, Rim 114, Tracks 210, Fill 854, Drawer 129, Subway 1108, riddles 121: 5638. A duel board 311. On each client 998 more: the study 601, the subway train 139, props 122, clockwork 84, tram 48. 22 lamps, two of them with shadows (reading lamp, Cold Room), and two on the subway train. In the picture of a phone at once: at most 2477 on the table (from the spawn beside the Cold Room), 2299 on a platform (`map_view`).
 
 ## 9. How it is checked
 

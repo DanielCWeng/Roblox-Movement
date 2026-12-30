@@ -287,7 +287,7 @@ Place.Budget = { Parts = 6000, InView = 2500, Lights = 24, ShadowLights = 2, Emi
 -- What is too small to be missed isn't drawn from afar: at Effects "High" a cube is drawn up to StudsPerSide studs away
 -- for each stud of its side, on "Low" (phones) four tenths of that (Art.Limits, Detail).
 Place.FarDetail = {
-	StudsPerSide = 125,
+	StudsPerSide = 112,
 	Steps = { 40, 55, 75, 100, 135, 180, 240, 320 },
 	Always = 420, -- what may be seen from farther than this is never switched
 	Cell = 32, -- studs: the cubes whose parts come and go together

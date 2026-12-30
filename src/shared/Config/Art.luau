@@ -51,11 +51,11 @@ Art.Badges = {
 -- How long a badge stays over the fighter who earned it, and how many may be on screen.
 Art.BadgeShow = { PopSeconds = 0.12, HoldSeconds = 0.7, FadeSeconds = 0.2, HeightAboveHead = 2.6, MaxOnScreen = 6 }
 
--- How much may be drawn at once, by the Effects setting. Auto picks Low on phones and Medium or High elsewhere.
+-- How much may be drawn at once, by the Effects setting. Parts: of effects; from there on every new one is drawn small. Auto picks Low on phones and Medium or High elsewhere.
 Art.Limits = {
-	Low = { Emitters = 10, LooseSquares = 120, Detail = 0.4 },
-	Medium = { Emitters = 18, LooseSquares = 260, Detail = 0.7 },
-	High = { Emitters = 24, LooseSquares = 400, Detail = 1 },
+	Low = { Emitters = 10, LooseSquares = 120, Parts = 400, Detail = 0.4 },
+	Medium = { Emitters = 18, LooseSquares = 260, Parts = 800, Detail = 0.7 },
+	High = { Emitters = 24, LooseSquares = 400, Parts = 1400, Detail = 1 },
 	SmallEffectsWithin = 150, -- studs
 	TinyEffectsWithin = 60,
 	CostumeWithin = 80, -- farther away only the largest parts stay

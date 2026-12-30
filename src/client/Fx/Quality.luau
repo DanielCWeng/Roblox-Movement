@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Paper = require("./Paper")
+local Pool = require("./Pool")
 local Settings = require("../Modes/Settings")
 
 local LIMITS = Config.Art.Limits
@@ -30,7 +31,7 @@ local function level(): string
 	return if ok and saved > 0 and saved <= 5 then "Medium" else "High"
 end
 
-function Quality.limits(): { Emitters: number, LooseSquares: number, Detail: number }
+function Quality.limits(): { Emitters: number, LooseSquares: number, Parts: number, Detail: number }
 	return (LIMITS :: any)[level()]
 end
 
@@ -43,7 +44,8 @@ function Quality.at(at: Vector3, small: boolean?): number
 	end
 	local limits = Quality.limits()
 	local far = 1 - 0.6 * math.clamp((distance - CLOSE) / (reach - CLOSE), 0, 1)
-	local room = math.clamp(1.4 - Paper.count() / limits.LooseSquares, 0.15, 1)
+	local full = math.max(Paper.count() / limits.LooseSquares, Pool.used() / limits.Parts)
+	local room = math.clamp(1.4 - full, 0.15, 1)
 	return limits.Detail * far * room
 end
 

@@ -114,7 +114,6 @@ return Types.character({
 			Name = "Wall Breaker",
 			Hint = "Both cords, full speed, straight through blocks and walls. Step aside or parry.",
 			Kind = "WallBreaker",
-			Cut = true,
 			Startup = 26,
 			Active = 26,
 			Recovery = 20,

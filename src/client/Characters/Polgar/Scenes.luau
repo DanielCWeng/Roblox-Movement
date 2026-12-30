@@ -243,15 +243,15 @@ return {
 			{
 				Name = "The wall comes down",
 				Seconds = 1.3,
-				From = { Pos = { 4.4, 1.3, -14.5 }, Look = { 0, 4, -6 }, Fov = 58, Roll = -5 },
+				From = { Pos = { 7.4, 1.8, -18.6 }, Look = { 0, 4, -9 }, Fov = 50, Roll = -5 },
 				Keys = {
-					{ At = 0.5, Pos = { 4.2, 1.3, -14.2 }, Look = { 0, 4, -7 }, Fov = 55, Roll = -5, Ease = "Linear" },
-					{ At = 0.8, Pos = { 6, 1.6, -16 }, Look = { 0, 4.2, -10.5 }, Fov = 58, Roll = 4, Ease = "Out" },
+					{ At = 0.5, Pos = { 7, 1.8, -18.2 }, Look = { 0, 4, -9 }, Fov = 48, Roll = -5, Ease = "Linear" },
+					{ At = 0.8, Pos = { 9, 2, -20.6 }, Look = { 0, 4.2, -12 }, Fov = 52, Roll = 4, Ease = "Out" },
 					{
 						At = 1.3,
-						Pos = { 6.2, 1.7, -16.4 },
-						Look = { 0, 4.2, -10.5 },
-						Fov = 55,
+						Pos = { 9.2, 2.1, -21 },
+						Look = { 0, 4.2, -12.6 },
+						Fov = 49,
 						Roll = 3,
 						Ease = "Linear",
 					},

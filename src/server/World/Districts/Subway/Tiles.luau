@@ -11,9 +11,10 @@ type Bench = Bench.Bench
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
-local TILED: Bench.Options = { Shadow = true, Material = Enum.Material.SmoothPlastic }
+local TILED: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 local LONGEST = 30
 local THICK = 1.5
+local FACE = 0.5 -- studs of a wall that can break; behind it comes the wood of the table, which can't
 local WAINSCOT = 4.2
 local SQUARE = 4.6 -- studs: the pattern of the floors
 
@@ -35,11 +36,28 @@ function Tiles.cut(from: number, to: number, most: number, fn: (middle: number, 
 	end
 end
 
+-- What a wall down here consists of: a face that breaks where it is hit, and raw wood behind it, so that nobody gets out.
+-- The face is z = 0 of the bench and looks to -z; `thick` is both together.
+function Tiles.clad(
+	bench: Bench,
+	long: number,
+	high: number,
+	thick: number,
+	x: number,
+	foot: number,
+	paint: string,
+	o: Bench.Options
+)
+	local face = bench:brittle({ Look = "Stone", Backed = true })
+	face:stand(long, high, FACE, x, foot, FACE / 2, paint, o)
+	bench:stand(long, high, thick - FACE, x, foot, (thick + FACE) / 2, "Walnut-", { Shadow = true })
+end
+
 -- A wall along the x axis of the bench, from one x to another; its face is z = 0 and looks to -z.
 function Tiles.wall(bench: Bench, from: number, to: number, color: string, low: number?)
 	local foot = low or 0
 	Tiles.cut(from, to, LONGEST, function(x, long)
-		bench:stand(long, Tiles.High - foot, THICK, x, foot, THICK / 2, "Ivory", TILED)
+		Tiles.clad(bench, long, Tiles.High - foot, THICK, x, foot, "Ivory", TILED)
 		if foot == 0 then
 			bench:stand(long, WAINSCOT, 0.3, x, 0, 0, color, DRAWN)
 			bench:stand(long, 0.35, 0.5, x, WAINSCOT, 0, "Brass", DRAWN)

@@ -421,7 +421,7 @@ return Types.character({
 	},
 	Sparring = {
 		Range = 5,
-		Openers = { "Takes", "Increment" },
+		Openers = { "Takes", "Increment", "Premove" },
 		Punishes = { "KingToss", "Increment" },
 		Finishers = { "BulletBrawl", "KingToss" },
 	},

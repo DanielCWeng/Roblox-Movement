@@ -288,6 +288,24 @@ return function(T: any)
 				T.falsy(fighter.State.dead)
 			end
 		end)
+		T.it("a hard throw takes the tiles off the wall, and nobody gets through", function()
+			local walls, push = arena:get("World.Walls"), arena:get("Body.Push")
+			local north = FIRST.Box[2]
+			local fighter = stand(ann, -84, FLOOR, north + 9, -Vector3.zAxis)
+			local wall
+			arena:run(function()
+				wall = walls.inBox(CFrame.new(-84, FLOOR + 5, north), Vector3.one * 0.4)[1].Wall
+				push.launch(fighter, -Vector3.zAxis, { Distance = 26, Height = 4 }, 40)
+			end)
+			local farthest = math.huge
+			for _ = 1, 60 do
+				arena:frames(1)
+				farthest = math.min(farthest, where(fighter).Z)
+			end
+			T.truthy(next(wall.Gone), "all tiles still hang")
+			T.truthy(farthest > north - 0.5, `it got to {farthest}`)
+			T.truthy(farthest < north + 5, `it never reached the wall: {farthest}`)
+		end)
 		T.it("a pawn stands ready on the platform, and one can throw it down there", function()
 			local spot = Place.Throwables.At[15]
 			local a = stand(ann, spot[1] + 3, spot[3], spot[2] + 1)

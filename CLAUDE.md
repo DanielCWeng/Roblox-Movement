@@ -13,6 +13,6 @@ Daniel isn't a programmer. He tests in Roblox Studio and reports what feels wron
 ## Quality bar
 - Combat rules live in pure Luau modules with Lune unit tests. Run scripts/check.sh before saying anything is done.
 - Every tunable number lives in config or in a character's data file, not inline.
-- One owner per thing: see docs/v3/ARCHITECTURE.md, section 3, and docs/v3/PLAN.md for who edits which file.
+- One owner per thing: see docs/v3/ARCHITECTURE.md, section 3. Where to look for what: docs/v3/PLAN.md.
 - Every hit gets hitstop and screen shake (tiny for punches); every i-frame window shows the afterimage tell.
 - Look at what you make with tools/viewer. Never claim that something feels right unless a person has played it.

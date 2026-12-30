@@ -45,6 +45,7 @@ type Playing = SceneStage.Scene & {
 	Mirrored: boolean, -- something is in the way of this shot's camera
 	Reach: number, -- 1, or less: how far from what it looks at the camera may be
 	Aside: { [Body]: boolean }, -- people who aren't in the scene and would stand in front of its camera
+	Title: { Text: string, At: number }?, -- waits until the shot is this far (Shot.TitleAt)
 	Entered: boolean, -- the world has changed
 	Free: boolean, -- the controls are back
 	Given: boolean, -- the camera is back
@@ -107,25 +108,6 @@ local function frameOf(view: ShotList.View, mirrored: boolean?, reach: number?, 
 	end
 	pos = look + (pos - look) * (reach or 1)
 	return CFrame.lookAt(pos, look) * CFrame.Angles(0, 0, math.rad(roll))
-end
-
--- The camera of any moment, in the scene's own coordinates, without playing anything. For a hand-back: the last one before.
-function ScenePlayer.cameraAt(owner: string, name: string, seconds: number, short: boolean?): (CFrame, number)
-	local scene = sceneOf(owner, name)
-	if not scene then
-		return CFrame.identity, 70
-	end
-	local list = ShotList.of(scene, short == true)
-	local index, t = ShotList.at(list, seconds)
-	local view = ShotList.view(list[index], t)
-	while not view and index > 1 do
-		index -= 1
-		view = ShotList.view(list[index], list[index].Seconds)
-	end
-	if not view then
-		return CFrame.identity, 70
-	end
-	return frameOf(view), view.Fov
 end
 
 ------------------------------------------------------------------------------------------------
@@ -495,13 +477,14 @@ local function announce(scene: Playing, shot: Types.Shot, seconds: number)
 		end
 	end
 	if shot.Title and scene.Viewer ~= "Watcher" then
-		Events.Titled:Fire(shot.Title, nil)
+		scene.Title = { Text = shot.Title, At = shot.TitleAt or 0 }
 	end
 end
 
 local function enterShot(scene: Playing, index: number, t: number)
 	leaveShot(scene)
 	scene.ShotIndex = index
+	scene.Title = nil
 	local entry = scene.List[index]
 	local shot = entry.Shot
 	if scene.Close then
@@ -557,6 +540,11 @@ local function step(scene: Playing)
 	end
 	local shot = scene.Shot
 	if shot then
+		local title = scene.Title
+		if title and shot.Tools.inner(t) >= title.At then
+			scene.Title = nil
+			Events.Titled:Fire(title.Text, nil)
+		end
 		local problem = SceneStage.step(shot, t, scene.Given)
 		if problem then
 			warnOnce(`{scene.Owner}.{scene.Name}/{shot.Entry.Shot.Name}`, problem)

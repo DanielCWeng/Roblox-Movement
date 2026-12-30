@@ -154,17 +154,6 @@ function Predict.isHeld(button: string): boolean
 	return held[button] == true
 end
 
--- Could this button do something now, as far as this client knows? Used for the look of the HUD as well.
-function Predict.canPress(button: string): boolean
-	if button == "Dash" or button == "Escape" then
-		return (Tries.dash(Movement.stick())) ~= nil
-	elseif button == "Block" then
-		return Tries.mayBlock()
-	end
-	local plan, known = Tries.move(button)
-	return plan ~= nil or known == true
-end
-
 function Predict.isBlocking(): boolean
 	return Own.Blocking
 end

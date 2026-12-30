@@ -74,6 +74,9 @@ function Cast:fillMeter(fighter: any)
 	local config = self.stage:module("server", "Shared.Config")
 	local full = config and config.Fight and config.Fight.Eval and config.Fight.Eval.Max or 100
 	fighter.Eval.value = full
+	if fighter.Character.Meter == "Score" then
+		fighter.Score = fighter.Character.Passive.Params.PointsToAwaken
+	end
 	fighter.Model:SetAttribute("Eval", full)
 end
 

@@ -97,9 +97,10 @@ function Bearing.fall(body: Body, on: boolean, frames: number)
 	end
 end
 
-function Bearing.held(victim: Body, pose: string?, on: boolean)
+-- pose: one from the Poses of whoever holds them.
+function Bearing.held(victim: Body, by: Body, pose: string?, on: boolean)
 	if on then
-		Animator.play(victim, pose or "Held", "Reaction", { Hold = true, FadeSeconds = 0.06 })
+		Animator.play(victim, pose or "Held", "Reaction", { Of = by.Character.Id, Hold = true, FadeSeconds = 0.06 })
 		Animator.face(victim, "Shock")
 	else
 		Animator.stop(victim, "Reaction", 0.1)

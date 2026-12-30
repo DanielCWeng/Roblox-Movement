@@ -95,10 +95,10 @@ local onFight: { [string]: (Body, any) -> () } = {
 	end,
 	Shot = Flights.shoot,
 	Minion = Flights.summon,
-	Grab = function(_, message)
+	Grab = function(owner, message)
 		local victim = Bodies.get(message.Victim)
 		if victim then
-			Bearing.held(victim, message.Pose, message.On)
+			Bearing.held(victim, owner, message.Pose, message.On)
 		end
 	end,
 }

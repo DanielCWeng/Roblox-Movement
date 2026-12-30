@@ -35,7 +35,6 @@ local Movement = {
 }
 
 local gait = Gait.new()
-local slows: { [string]: number } = {}
 local walking = Vector3.zero -- what the feet want now
 local carried = false -- in the last frame
 local lastGround = -math.huge
@@ -47,10 +46,6 @@ local airborne = false
 local crouchUntil = 0
 local tapAt, tapped, wasForward = -math.huge, false, false
 local controls: any
-
-function Movement.slow(reason: string, share: number?)
-	slows[reason] = (if share and share < 1 then share else nil) :: any
-end
 
 function Movement.isSprinting(): boolean
 	return gait.Sprinting
@@ -104,11 +99,8 @@ Motion.Wish = Movement.wish
 
 local function shareNow(): number
 	local share = 1
-	for _, slow in slows do
-		share *= slow
-	end
-	for _, slow in Own.Slows do
-		share *= slow
+	for _, pace in Own.Paces do
+		share *= pace
 	end
 	local can, why = Own.canAct()
 	if not can and why ~= "Blockstun" then
@@ -270,7 +262,6 @@ end
 function Movement.become(body: Body?)
 	gait, walking, carried = Gait.new(), Vector3.zero, false
 	jumping, airborne, jumpHeld, crouchUntil = false, false, false, 0
-	table.clear(slows)
 	if body then
 		local humanoid = body.Humanoid
 		highest = body.Root.Position.Y

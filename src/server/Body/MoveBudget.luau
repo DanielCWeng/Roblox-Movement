@@ -11,6 +11,7 @@
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Bucket = require("@game/ReplicatedStorage/Shared/Core/MoveAllowance")
 local FightTypes = require("../Fight/FightTypes")
+local Pace = require("./Pace")
 local Tell = require("../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
@@ -76,7 +77,7 @@ function MoveBudget.step(dt: number)
 		local way = at - watch.Last
 		watch.Last = at
 		local flat = Vector3.new(way.X, 0, way.Z).Magnitude
-		local sprint = fighter.Character.Sprint or Config.Feel.Walk.SprintSpeed
+		local sprint = (fighter.Character.Sprint or Config.Feel.Walk.SprintSpeed) * math.max(1, Pace.of(fighter))
 		local verdict = Bucket.step(watch.Bucket, dt, sprint, flat + math.max(0, way.Y - Rules.FreeRise * dt))
 		if verdict == "Fine" then
 			watch.Good = root.CFrame

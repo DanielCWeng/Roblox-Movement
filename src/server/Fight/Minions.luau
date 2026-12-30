@@ -2,6 +2,7 @@
 --[[
 	Minions: small things with a will: pawns, knights, the Big King. Owner: CORE_KIT.
 	Not Humanoids. The server moves points on the floor; clients draw the body named by Look and play its poses.
+	They are where their owner is: when the owner goes into a domain, they are gone for everybody who stays outside.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -45,6 +46,7 @@ type State = {
 	Until: number,
 	Last: number,
 	Told: CFrame,
+	Audience: { Player }, -- who has it on their screen
 }
 
 local LIMITS = Config.Fight.Minions
@@ -67,14 +69,48 @@ end
 local function remove(minion: Minion, reason: string)
 	local index = indexOf(minion)
 	if index then
-		states[index].Forget()
+		local state = states[index]
+		state.Forget()
 		table.remove(states, index)
-		Tell.near(minion.Owner, { Kind = "MinionEnd", Minion = minion.Id, Reason = reason })
+		Net.tell("Fight", state.Audience, { Kind = "MinionEnd", Minion = minion.Id, Reason = reason })
 	end
 end
 
 local function say(minion: Minion, cue: string, data: { [string]: any }?)
-	Tell.near(minion.Owner, { Kind = "MinionSay", Minion = minion.Id, Cue = cue, Data = data })
+	local index = indexOf(minion)
+	if index then
+		Net.tell("Fight", states[index].Audience, { Kind = "MinionSay", Minion = minion.Id, Cue = cue, Data = data })
+	end
+end
+
+-- Shows it to whoever has come into sight of its owner since the last time, and takes it away from whoever has lost them.
+local function meet(state: State, audience: { Player })
+	local minion, new, lost = state.Minion, {}, {}
+	for _, player in audience do
+		if not table.find(state.Audience, player) then
+			table.insert(new, player)
+		end
+	end
+	for _, player in state.Audience do
+		if player.Parent and not table.find(audience, player) then
+			table.insert(lost, player)
+		end
+	end
+	state.Audience = audience
+	if #new > 0 then
+		Net.tell("Fight", new, {
+			Kind = "Minion",
+			Minion = minion.Id,
+			Fighter = minion.Owner.Id,
+			Look = minion.Look,
+			At = minion.At,
+			Radius = minion.Radius,
+			Height = state.Thing.Height,
+		})
+	end
+	if #lost > 0 then
+		Net.tell("Fight", lost, { Kind = "MinionEnd", Minion = minion.Id, Reason = "Left" })
+	end
 end
 
 function Minions.of(owner: Fighter): { Minion }
@@ -126,7 +162,7 @@ function Minions.add(owner: Fighter, plan: Plan): Minion?
 		end,
 	}
 	local now = Fighters.time(owner)
-	table.insert(states, {
+	local state: State = {
 		Minion = minion,
 		Plan = plan,
 		Thing = thing,
@@ -134,23 +170,21 @@ function Minions.add(owner: Fighter, plan: Plan): Minion?
 		Until = now + plan.Seconds,
 		Last = now,
 		Told = plan.At,
-	})
-	Tell.near(owner, {
-		Kind = "Minion",
-		Minion = minion.Id,
-		Fighter = owner.Id,
-		Look = plan.Look,
-		At = plan.At,
-		Radius = plan.Radius,
-		Height = thing.Height,
-	})
+		Audience = {},
+	}
+	table.insert(states, state)
+	meet(state, Tell.audience(owner))
 	return minion
 end
 
 local function tellPlaces()
 	local byOwner: { [Fighter]: { Kind: "Minions", Ids: { number }, At: { CFrame } } } = {}
+	local audiences: { [Fighter]: { Player } } = {}
 	for _, state in states do
 		local minion = state.Minion
+		local audience = audiences[minion.Owner] or Tell.audience(minion.Owner)
+		audiences[minion.Owner] = audience
+		meet(state, audience)
 		if minion.At ~= state.Told then
 			state.Told = minion.At
 			local message = byOwner[minion.Owner] or { Kind = "Minions" :: "Minions", Ids = {}, At = {} }
@@ -160,7 +194,7 @@ local function tellPlaces()
 		end
 	end
 	for owner, message in byOwner do
-		Net.tell("Fx", Tell.audience(owner), message)
+		Net.tell("Fx", audiences[owner], message)
 	end
 end
 

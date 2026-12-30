@@ -173,7 +173,13 @@ return function(T: any)
 			untilRide(false)
 			local fighter = stand(ann, Place.Express.X + 2, 0)
 			untilRide(true)
-			T.near(lost(fighter, 60 * 6), Place.Express.Damage, 0.5)
+			-- The throw may end at a wall, and that hurts as after any other throw.
+			local taken = lost(fighter, 60 * 6)
+			T.truthy(
+				math.abs(taken - Place.Express.Damage) < 0.5
+					or math.abs(taken - Place.Express.Damage - Place.WallHit.Damage) < 0.5,
+				`it took {taken}`
+			)
 			T.truthy(math.abs(fighter.Root.Position.X - Place.Express.X) > 12, `still at {fighter.Root.Position}`)
 		end)
 	end)

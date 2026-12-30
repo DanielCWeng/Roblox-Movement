@@ -19,6 +19,7 @@ local FROM, TO = PLAN.Stations[1].Box[3], PLAN.Stations[2].Box[1]
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 local BRICK: Bench.Options = { Shadow = true, Vary = true, Material = Enum.Material.SmoothPlastic }
+local FACE: Bench.Options = { Shadow = false, Vary = true, Material = Enum.Material.SmoothPlastic }
 local SLEEPERS = 6
 -- Read through the windows, one after another, in either direction. By side: north, then south.
 local BOARDS: { { { any } } } = {
@@ -76,7 +77,7 @@ local function walls(bench: Bench)
 		local last = math.max(own(FROM), own(TO))
 		local function stretch(to: number)
 			Tiles.cut(from, to, 40, function(x, long)
-				wall:stand(long, HIGH, 1, x, 0, 0.5, "Ink", BRICK)
+				Tiles.clad(wall, long, HIGH, 1, x, 0, "Ink", FACE)
 				wall:stand(long, 0.5, 0.3, x, 9.4, -0.05, "Felt--", DRAWN)
 				wall:stand(long, 0.35, 0.3, x, 8.6, -0.05, "Flag--", DRAWN)
 				wall:stand(long, 0.3, 0.3, x, 14.6, -0.4, "Ebony", DRAWN) -- a cable

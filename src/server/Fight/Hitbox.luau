@@ -16,6 +16,8 @@ type Fighter = FightTypes.Fighter
 
 local HALF = Config.Fight.Health.HurtboxHalfSize
 local RADIUS = (HALF[1] + HALF[3]) / 2
+local NAMED_STUDS, NAMED_DEGREES = 4, 10 -- how far the one a player named may have moved meanwhile
+local RIGHT_ABOVE = 3 -- studs over the floor from which a direction means something
 
 local Hitbox = {}
 
@@ -71,17 +73,35 @@ function Hitbox.things(attacker: Fighter, shape: Types.Shape, at: CFrame): { Thi
 	return found
 end
 
--- The best target in a cone around a look direction: the one nearest to the middle of the view.
-function Hitbox.aimedAt(attacker: Fighter, look: Vector3, range: number, degrees: number): Fighter?
-	local best, bestAngle = nil, math.rad(degrees)
-	local from = attacker.Root.Position
-	for _, victim in Fighters.near(attacker.Arena, from, range) do
-		if Fighters.canHurt(attacker, victim) then
-			local to = History.seenBy(attacker, victim).Position - from
-			local angle = if to.Magnitude > 0.1 then look:Angle(to) else 0
-			if angle <= bestAngle and Hitbox.clear(from, victim.Root.Position) then
-				best, bestAngle = victim, angle
-			end
+local function level(v: Vector3, otherwise: Vector3): Vector3
+	local flat = Vector3.new(v.X, 0, v.Z)
+	return if flat.Magnitude > 0.01 then flat else otherwise
+end
+
+--[[
+	The best target in a cone around a look direction, measured over the floor as the player's own screen does it
+	(client Control/Aim): somebody high in the air in front of you is in front of you. named: whom that screen had in its
+	sights a moment ago; that one wins if it is still about true.
+]]
+function Hitbox.aimedAt(attacker: Fighter, look: Vector3, range: number, degrees: number, named: Fighter?): Fighter?
+	local from, ahead = attacker.Root.Position, level(look, attacker.Root.CFrame.LookVector)
+	local best, bestAngle = nil, degrees
+	for _, victim in Fighters.near(attacker.Arena, from, range + NAMED_STUDS) do
+		if not Fighters.canHurt(attacker, victim) then
+			continue
+		end
+		local way = History.seenBy(attacker, victim).Position - from
+		local floor = Vector3.new(way.X, 0, way.Z)
+		local angle = if floor.Magnitude < RIGHT_ABOVE then 0 else math.deg(ahead:Angle(floor))
+		if victim == named and angle <= degrees + NAMED_DEGREES then
+			return victim
+		elseif
+			angle <= bestAngle
+			and way.Magnitude <= range
+			and victim.Model:GetAttribute("Hidden") ~= true
+			and Hitbox.clear(from, victim.Root.Position)
+		then
+			best, bestAngle = victim, angle
 		end
 	end
 	return best

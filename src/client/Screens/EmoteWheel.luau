@@ -83,7 +83,7 @@ return {
 			end,
 		})
 		-- The king's own square: out of here.
-		Tile.new({
+		local out = Tile.new({
 			Parent = holder,
 			Name = "Close",
 			Sign = "King",
@@ -118,8 +118,8 @@ return {
 		})
 		KeyCap.new(if shape.Gamepad then "B" else "", {
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromOffset(square * 1.5 + 6, 2 * square + 2),
-			Parent = holder,
+			Position = UDim2.fromOffset(4, 2),
+			Parent = out.Face,
 		})
 		page.Keep.Focus = page.Keep.Focus or "Close"
 		Motion.pop(scale, 0.8, 0.14)

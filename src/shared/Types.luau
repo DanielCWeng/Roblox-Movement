@@ -171,6 +171,7 @@ export type Shot = {
 	WindUp: boolean?, -- plays only for the caster
 	OnVictim: boolean?, -- about whoever is watching: with several victims each one sees themselves in this shot
 	Title: string?,
+	TitleAt: number?, -- seconds into the shot, for a title that lets the impact frames go first
 	Caption: Text?,
 	By: string?, -- who speaks, when it isn't the caster
 }

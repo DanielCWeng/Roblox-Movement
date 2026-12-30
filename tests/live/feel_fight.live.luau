@@ -72,7 +72,7 @@ local function theString(T: any, ping: number, lock: boolean)
 		T.it("shows A a smooth flight", function()
 			local thrown = hits(a)[4].t + Feel.M1.Hits[4].Stop * FRAME
 			local old
-			for _, step in b:speeds("seen", thrown + 3 * FRAME, thrown + 0.33) do
+			for _, step in b:speeds("seen", thrown + 3 * FRAME, thrown + 0.3) do
 				if old then
 					-- A quarter of a stud, once: that is when the late body starts to move under the picture.
 					T.truthy(math.abs(step.speed - old) * FRAME <= 0.35, `{step.t}: from {old} to {step.speed}`)

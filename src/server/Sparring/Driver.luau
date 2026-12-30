@@ -5,6 +5,7 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
@@ -56,6 +57,26 @@ end
 function Driver.press(fighter: Fighter, button: string)
 	InputIntake.press(fighter, button, true)
 	InputIntake.press(fighter, button, false)
+end
+
+-- For the habits of a character (Characters/<Id>/Habits): whom a partner is fighting. nil for players, and for a dummy that
+-- never touches a button.
+function Driver.opponent(fighter: Fighter): Fighter?
+	local target = fighter.Aim.Target
+	if fighter.Player or next(fighter.Held) == nil or not target or not Fighters.canHurt(fighter, target) then
+		return nil
+	end
+	return target
+end
+
+-- Presses the button a skill is on. False: it isn't on any, or isn't back yet.
+function Driver.use(fighter: Fighter, moveId: string): boolean
+	local slot = table.find(fighter.Slots, moveId)
+	if slot and Cooldowns.isReady(fighter.Cooldowns, moveId, Fighters.time(fighter)) then
+		Driver.press(fighter, `Skill{slot}`)
+		return true
+	end
+	return false
 end
 
 function Driver.hold(fighter: Fighter, button: string, down: boolean)

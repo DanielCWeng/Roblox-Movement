@@ -8,6 +8,7 @@ local Bonjour = require("@self/Bonjour")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local FightTypes = require("../Fight/FightTypes")
 local Gambits = require("@self/Gambits")
+local Habits = require("@self/Habits")
 local KingOrders = require("@self/KingOrders")
 local LoyalKnight = require("@self/LoyalKnight")
 local Mothership = require("@self/Mothership")
@@ -42,6 +43,7 @@ local Kit: FightTypes.Kit = {
 		Blasts.step(fighter)
 		LoyalKnight.step(fighter)
 		BigKing.step(fighter)
+		Habits.step(fighter)
 	end,
 	BeforeHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Victim then

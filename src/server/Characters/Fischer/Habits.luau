@@ -5,7 +5,6 @@
 ]]
 
 local Awakenings = require("../../Fight/Awakenings")
-local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local Driver = require("../../Sparring/Driver")
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
@@ -23,24 +22,6 @@ local Habits = {}
 
 local random = Random.new()
 
--- Steered by the server (it uses buttons, but has no player) and busy with somebody.
-local function opponent(fighter: Fighter): Fighter?
-	local target = fighter.Aim.Target
-	if fighter.Player or next(fighter.Held) == nil or not target or not Fighters.canHurt(fighter, target) then
-		return nil
-	end
-	return target
-end
-
-local function press(fighter: Fighter, moveId: string): boolean
-	local slot = table.find(fighter.Slots, moveId)
-	if slot and Cooldowns.isReady(fighter.Cooldowns, moveId, Fighters.time(fighter)) then
-		Driver.press(fighter, `Skill{slot}`)
-		return true
-	end
-	return false
-end
-
 local function swap(fighter: Fighter)
 	local memory = fighter.Memory
 	local hitAt = memory.HitAt
@@ -53,7 +34,7 @@ local function swap(fighter: Fighter)
 end
 
 function Habits.step(fighter: Fighter, dt: number)
-	local target = opponent(fighter)
+	local target = Driver.opponent(fighter)
 	if not target then
 		return
 	end
@@ -62,14 +43,14 @@ function Habits.step(fighter: Fighter, dt: number)
 	if queen and queen.Victim == target and fighter.Cast == nil then
 		local stays = (fighter.Character.Moves.TheQueen.Params :: any).StaysSeconds
 		if queen.Until - now < stays - FOLLOW_AFTER then
-			press(fighter, "AfterTheQueen")
+			Driver.use(fighter, "AfterTheQueen")
 		end
 		return
 	end
 	local distance = (target.Root.Position - fighter.Root.Position).Magnitude
 	local isFree = fighter.Cast == nil and Moves.canAct(fighter)
 	if isFree and distance > SNEAK_FROM and random:NextNumber() < SNEAK_PER_SECOND * dt then
-		press(fighter, if Awakenings.isAwake(fighter) then "NoCameras" else "BackRoom")
+		Driver.use(fighter, if Awakenings.isAwake(fighter) then "NoCameras" else "BackRoom")
 	end
 end
 

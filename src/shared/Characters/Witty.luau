@@ -422,6 +422,6 @@ return Types.character({
 		Range = 18,
 		Openers = { "TractorBeam", "PawnStorm" },
 		Punishes = { "AlienGambit", "Bonjour" },
-		Finishers = { "AlienGambit", "LoyalKnight" },
+		Finishers = { "AlienGambit" }, -- the knight: Witty/Habits
 	},
 })

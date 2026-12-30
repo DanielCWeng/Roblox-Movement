@@ -12,6 +12,7 @@ local Place = require("../../src/shared/Config/Place")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local RETURN = 5
+local BIG_SKILL = "TableSlam" -- of Magnus: 14 damage, a wide cone
 local SOUTH = Vector3.zAxis
 local PLASTER = { X = -138, Z = 105 } -- the north wall of the Cold Room, two studs thick
 
@@ -155,6 +156,18 @@ return function(T: any)
 			end
 			print(`  panels gone of {#wall.Cut.Panels}: {table.concat(taken, ", ")}`)
 			T.truthy(taken[1] < taken[2] and taken[2] < taken[3], table.concat(taken, ", "))
+		end)
+		T.it("takes a real skill for what it is: a big one goes through, a punch does nothing", function()
+			local wall = wallAt(PLASTER.X, 4, PLASTER.Z)
+			local fighter = arena:fighter("Magnus", PLASTER.X, PLASTER.Z - 5, Vector3.new(PLASTER.X, 0, PLASTER.Z))
+			arena:cast(fighter, "M1_1")
+			arena:finish(fighter)
+			T.falsy(next(wall.Hurt) or next(wall.Gone), "a punch leaves its mark")
+			arena:frames(30)
+			T.truthy(arena:cast(fighter, BIG_SKILL))
+			arena:finish(fighter)
+			T.truthy(gone(wall) > 0, "it holds")
+			away(fighter)
 		end)
 		T.it("holds a weak throw and cracks", function()
 			local wall = wallAt(PLASTER.X, 4, PLASTER.Z)

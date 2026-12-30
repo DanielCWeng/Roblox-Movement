@@ -1,9 +1,9 @@
 --!strict
--- Passing: what appears where our own body stands lets it pass until it is out. Owner: MAP. Only on this screen.
+-- LetThrough: what appears where our own body stands lets it pass until it is out. Owner: MAP. Only on this screen.
 
 local BODY = Vector3.new(1.3, 2.6, 1.3) -- half of ours
 
-local Passing = {}
+local LetThrough = {}
 
 local own: Vector3? = nil
 local passing: { [BasePart]: true } = {}
@@ -14,7 +14,7 @@ local function touches(part: BasePart, body: Vector3): boolean
 	return math.abs(own.X) < half.X + BODY.X and math.abs(own.Y) < half.Y + BODY.Y and math.abs(own.Z) < half.Z + BODY.Z
 end
 
-function Passing.check(part: BasePart)
+function LetThrough.check(part: BasePart)
 	if own and part.CanCollide and touches(part, own) then
 		-- Standing on it isn't standing in it.
 		local top = part.CFrame:PointToObjectSpace(own - Vector3.new(0, BODY.Y, 0))
@@ -27,7 +27,7 @@ function Passing.check(part: BasePart)
 end
 
 -- It has left the world: when it comes back it is as it was.
-function Passing.forget(part: BasePart)
+function LetThrough.forget(part: BasePart)
 	if passing[part] then
 		passing[part] = nil
 		part.CanCollide = true
@@ -35,7 +35,7 @@ function Passing.forget(part: BasePart)
 end
 
 -- body: where the middle of ours is, nil without one.
-function Passing.step(body: Vector3?)
+function LetThrough.step(body: Vector3?)
 	own = body
 	for part in passing do
 		if not part.Parent then
@@ -47,4 +47,4 @@ function Passing.step(body: Vector3?)
 	end
 end
 
-return Passing
+return LetThrough

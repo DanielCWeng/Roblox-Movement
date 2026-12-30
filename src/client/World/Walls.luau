@@ -6,14 +6,14 @@
 	A wall is one part with the tag "Wall" while it is whole, and a model with the tag "Holes" that says in attributes what
 	is missing. Both carry its number. When our own body is about to fly through one, `open` takes the panels away on this
 	screen; the server's version replaces ours as soon as it is here. What appears where our body stands lets it pass until
-	it is out (Passing).
+	it is out (LetThrough).
 ]]
 
 local CollectionService = game:GetService("CollectionService")
 
 local Hidden = require("./Hidden")
 local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")
-local Passing = require("./Passing")
+local LetThrough = require("./LetThrough")
 local Shards = require("./Shards")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 local WallBook = require("./WallBook")
@@ -51,7 +51,7 @@ local function shut(wall: Wall)
 		if part.Parent then
 			part.CanCollide = true
 			part.CanQuery = true
-			Passing.check(part)
+			LetThrough.check(part)
 		end
 	end
 end
@@ -142,7 +142,7 @@ function Walls.step(body: Vector3?)
 			shut(wall) -- the server saw it otherwise
 		end
 	end
-	Passing.step(body)
+	LetThrough.step(body)
 end
 
 ------------------------------------------------------------------------------------------------
@@ -160,7 +160,7 @@ local function partAdded(item: Instance)
 		return
 	end
 	shut(wall)
-	Passing.check(item :: BasePart)
+	LetThrough.check(item :: BasePart)
 	read(wall, item)
 	watches[item] = {
 		item:GetAttributeChangedSignal("Cracks"):Connect(function()
@@ -180,7 +180,7 @@ local function holesAdded(item: Instance)
 	shut(wall)
 	read(wall, item)
 	for _, part in solids(item) do
-		Passing.check(part)
+		LetThrough.check(part)
 	end
 	local function again()
 		if wall.Carrier == item then
@@ -190,7 +190,7 @@ local function holesAdded(item: Instance)
 	watches[item] = {
 		item.ChildAdded:Connect(function(child)
 			if child:IsA("BasePart") then
-				Passing.check(child)
+				LetThrough.check(child)
 			end
 		end),
 		item:GetAttributeChangedSignal("Gone"):Connect(function()
@@ -216,7 +216,7 @@ local function removed(item: Instance)
 		return
 	end
 	if item:IsA("BasePart") then
-		Passing.forget(item)
+		LetThrough.forget(item)
 		local open = wall.Opened
 		local index = if open then table.find(open.Solid, item) else nil
 		if open and index then

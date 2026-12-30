@@ -5,21 +5,21 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
-local Health = require("../Fight/Health")
 local Place = require("../World/Place")
 local Private = require("./Private")
 local Sessions = require("./Sessions")
 local Sparring = require("../Sparring/Sparring")
-local Events = require("../Events")
 
 type Fighter = FightTypes.Fighter
 
 local RULES = Config.Game.LonelyServer
 local LOOK_SECONDS = 1
-local CALM_SECONDS = 4 -- nobody disappears in the middle of a fight
+local CALM_SECONDS = 4 -- nobody disappears while somebody is fighting them; they themselves never stop
 
 local partners: { { Fighter: Fighter, Name: string } } = {}
+local hurtAt: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 local function bring(index: number)
 	local plan = RULES.Partners[(index - 1) % #RULES.Partners + 1]
@@ -38,7 +38,7 @@ end
 
 local function sendAway(): boolean
 	local last = partners[#partners]
-	if last and Health.secondsOfPeace(last.Fighter) >= CALM_SECONDS then
+	if last and not last.Fighter.Cast and os.clock() - (hurtAt[last.Fighter] or 0) >= CALM_SECONDS then
 		table.remove(partners)
 		Sparring.removePartner(last.Fighter)
 		return true
@@ -52,6 +52,11 @@ return {
 		if Config.Place.Empty then
 			return -- an empty table is for trying out the fight, and nobody should walk into that
 		end
+		Events.Hurt:Connect(function(victim)
+			if not victim.Player then
+				hurtAt[victim] = os.clock()
+			end
+		end)
 		-- A partner that was knocked out comes back as somebody new with the same name.
 		Events.FighterSpawned:Connect(function(fighter)
 			for _, partner in partners do

@@ -49,7 +49,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
 - **Running away:** the chase dash. Healing starts only after 8 s without a fight.
-- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating. Whoever is being fought isn't taken off the Board in the middle of it.
+- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating. One that somebody is hitting stays until they have left it alone for 4 s.
 
 ## 5. After a K.O.: one useful sentence
 

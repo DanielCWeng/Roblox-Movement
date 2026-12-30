@@ -168,7 +168,7 @@ return function(T)
 					partners += 1
 				end
 			end
-			T.truthy(partners >= 2, "partners came")
+			T.truthy(partners >= 3, "two partners came, and one lives in the bays")
 			clean(crowd)
 		end)
 	end)

@@ -216,13 +216,13 @@ return function(T)
 				return count
 			end
 			T.truthy(crowd:waitFor(6, function()
-				return partners() == 2
+				return partners() == 3 -- one of them lives in the bays
 			end))
 			for i = 2, 4 do
 				crowd:join(`G{i}`)
 			end
 			T.truthy(crowd:waitFor(30, function()
-				return partners() == 0
+				return partners() == 1
 			end))
 			T.eq(#crowd:errors(), 0, table.concat(crowd:errors(), "\n"))
 		end)

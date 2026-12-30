@@ -5,6 +5,7 @@ local Build = require("../../Model/Build")
 local Card = require("./Card")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local Habits = require("./Habits")
 local Marquee = require("./Marquee")
 
 local IVORY = Color3.fromRGB(246, 238, 222)
@@ -227,6 +228,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("UpperTorso", "Block", Vector3.new(0.7, 0.88, 0.05), at(0, -0.52, -0.69), gold, "CardFrame", METAL)
 	local card = add("UpperTorso", "Block", Vector3.new(0.62, 0.8, 0.07), at(0, -0.52, -0.7), LENS, "Card")
 	Card.keep(model, card, maid)
+	Habits.keep(model, card, maid)
 	return pieces
 end
 

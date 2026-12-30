@@ -92,7 +92,7 @@ through it. In a clash his half is the field with his half of the ship.
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
 | 1 | 0 to 1 | Gambit accepted | He hits with the whole knight, in both hands. Wind-up on twos, 0.1 s of nothing. | **Three impact frames**, the camera is thrown to the other side. | Hoof stamp. |  |
-| 2 | 1 to 1.95 | Bye-bye | He stands and looks after somebody who is taken away by a beam, faster and faster. | Beam, ring of light, everything loose goes up with them. | Electronic note, going up. |  |
+| 2 | 1 to 1.95 | Bye-bye | He opens his arms and sees somebody off who is taken away by a beam, faster and faster. | Beam, ring of light, everything loose goes up with them. | Electronic note, going up. |  |
 | 3 | 1.95 to 2.1 | Hand back |  | Live map. |  |  |
 
 ## Entrance: Bonjour

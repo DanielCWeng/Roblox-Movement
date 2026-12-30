@@ -50,7 +50,7 @@ function Herd.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, side
 	local swimmers = {}
 	local few = Quality.limits().Detail < 0.6
 	for i, way in SWIM do
-		if (few and i > 3) or (side and i > 2) then
+		if (few and i > 2) or (side and i > 2) then
 			break
 		end
 		swimmers[i] = { Steed = Steed.new(6.4, folder, true), Way = way }

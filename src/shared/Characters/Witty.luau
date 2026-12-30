@@ -148,7 +148,7 @@ return Types.character({
 		},
 		TractorBeam = {
 			Name = "Tractor Beam",
-			Hint = "Marks the one you look at and pulls them in. Press 2 while casting for the Martian Gambit.",
+			Hint = "Marks the one you look at and pulls them in. Press 2 during it, or when they dodged it, for the Martian Gambit.",
 			Kind = "TractorBeam",
 			Startup = 18,
 			Active = 24,

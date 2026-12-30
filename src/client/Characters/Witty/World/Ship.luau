@@ -6,6 +6,7 @@
 
 local Build = require("../../../Model/Build")
 local Paint = require("../Paint")
+local Quality = require("../../../Fx/Quality")
 
 type Lamp = { Part: BasePart, X: number, Z: number, Row: number, Light: boolean, Lit: boolean }
 export type Ship = {
@@ -23,6 +24,7 @@ local UP = 54 -- over the grass
 local WIDE, HALF_WIDE = 112, 70 -- radius; of the half in a clash, which has to fit under the shared roof
 local CELL, LAMP = 10, 8.4
 local MANY = 26
+local FEW = 0.6 -- below this detail every second rib and light is left out
 
 local Ship = {}
 Ship.Up = UP
@@ -48,6 +50,7 @@ function Ship.build(folder: Folder, center: CFrame, side: number?, atOnce: boole
 		return part
 	end
 	local wide = if side then HALF_WIDE else WIDE
+	local few = Quality.limits().Detail < FEW
 	if side then
 		-- Half a disc, laid out of planks.
 		for i = 0, 6 do
@@ -71,12 +74,13 @@ function Ship.build(folder: Folder, center: CFrame, side: number?, atOnce: boole
 				step[3]
 			)
 		end
-		for i = 1, 24 do
-			local turn = CFrame.Angles(0, i / 24 * math.pi * 2, 0)
+		local ribs = if few then 12 else 24
+		for i = 1, ribs do
+			local turn = CFrame.Angles(0, i / ribs * math.pi * 2, 0)
 			add("Block", Vector3.new(2.4, 1.6, 40), turn * CFrame.new(0, 3.2, -80) * Build.turn(-4.5, 0, 0), RIB)
 		end
 	end
-	local around = if side then 32 else 44
+	local around = (if side then 32 else 44) / (if few then 2 else 1)
 	for i = 1, around do
 		local turn = CFrame.Angles(0, i / around * math.pi * 2, 0)
 		if not (side and turn.LookVector.Z * side < 0) then

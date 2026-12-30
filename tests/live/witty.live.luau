@@ -235,6 +235,25 @@ return function(T)
 			end
 		end)
 
+		T.it("they dodged the first idea: the second still comes", function()
+			local a, b = pair(20)
+			local full = b.State.hp
+			arena:cast(a, "TractorBeam", b)
+			arena:frames(14)
+			arena:run(function()
+				arena.fighters.place(b, arena.fighters.feet(b) * CFrame.new(9, 0, 0))
+			end)
+			arena:frames(10)
+			T.eq(b.State.hp, full, "out of the light")
+			T.eq(a.Cast and a.Cast.MoveId, "TractorBeam")
+			a.Held.Skill2 = true
+			arena:frames(2)
+			a.Held.Skill2 = nil
+			T.eq(a.Cast and a.Cast.MoveId, "MartianGambit")
+			arena:finish(a, 160)
+			T.near(b.State.hp, full - 14, 0.1)
+		end)
+
 		T.it("without a knight to give the beam simply goes on", function()
 			local a, b = pair(20)
 			arena:cast(a, "AlienGambit", b)
@@ -380,7 +399,7 @@ return function(T)
 
 		T.it("the Big King comes with the awakening and leaves with it", function()
 			local screams = 0
-			local link = events.Deed:Connect(function(_, name)
+			local link = arena:get("Events").Deed:Connect(function(_, name)
 				screams += if name == "OneScream" then 1 else 0
 			end)
 			local a, _, king = giant(30)

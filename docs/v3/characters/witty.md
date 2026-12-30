@@ -87,7 +87,8 @@ coming:
 
 A guard stops a helper like any other hit. A parry pops the helper, and its owner doesn't stagger: he stood somewhere else.
 
-Order of buttons: **3 then 2** turns the beam into Martian Gambit if skill 2 is ready; if it isn't, the beam simply goes on. **2 then 2**
+Order of buttons: **3 then 2** turns the beam into Martian Gambit if skill 2 is ready, during the wind-up or as
+long as the light shines on an empty spot or on a guard (so much for the first idea); otherwise the beam simply goes on. **2 then 2**
 (frames 21 to 35) is the ride.
 
 **Awakened, The Big King.** A dark wooden king, 15 studs tall, brass cross, two green eyes, white moustache, and two mitten hands that float

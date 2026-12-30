@@ -4,6 +4,7 @@
 	runs after them and stops a moment before the light comes down. Whoever dashes in that moment is out of it.
 ]]
 
+local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Hitbox = require("../../Fight/Hitbox")
@@ -15,6 +16,7 @@ local Types = require("@game/ReplicatedStorage/Shared/Types")
 type Cast = FightTypes.Cast
 type Fighter = FightTypes.Fighter
 
+local KNIGHT, KNIGHT_BUTTON = "AlienGambit", "Skill2"
 local REACH_SPARE = 8 -- studs they may run on after they were marked
 
 local Beam = {}
@@ -59,10 +61,30 @@ function Beam.pull(cast: Cast, victim: Fighter, studs: number, frames: number)
 	end
 end
 
+-- They dodged the first idea. As long as the light is on, the knight's button is the second one.
+local function hasSecondIdea(cast: Cast): boolean
+	local fighter = cast.Fighter
+	local wasDown = fighter.Held[KNIGHT_BUTTON] == true
+	for _ = 1, cast.Move.Active do
+		cast:Wait(1)
+		local down = fighter.Held[KNIGHT_BUTTON] == true
+		if down and not wasDown and Cooldowns.isReady(fighter.Cooldowns, KNIGHT, Fighters.time(fighter)) then
+			return true
+		end
+		wasDown = down
+	end
+	return false
+end
+
 function Beam.run(cast: Cast)
 	local spot = Beam.mark(cast)
 	local victim = Beam.catch(cast, spot)
-	if victim then
+	if not victim then
+		if hasSecondIdea(cast) then
+			cast:Become("MartianGambit")
+			return
+		end
+	else
 		local way = victim.Root.Position - cast.Fighter.Root.Position
 		local distance = Vector3.new(way.X, 0, way.Z).Magnitude
 		Beam.pull(cast, victim, distance - cast.Params.EndDistance, cast.Move.Active)

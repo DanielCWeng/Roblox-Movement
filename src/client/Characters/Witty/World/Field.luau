@@ -39,11 +39,18 @@ local RING = 60 -- the circle round the board
 local TALL_FROM, TALL_TO = 66, 98 -- where the tall grass stands
 local MOTE_TOP = 26
 local MANY = 26 -- parts per frame while building
+local FEW = 0.6 -- below this detail everything is laid out of fewer, longer parts
 
 local Field = {}
 
 -- Bright and dark squares, lines between them, and the ropework round the outside.
-local function board(add: any, side: number?, burnt: { { Part: BasePart, Far: number, Clear: number } }, rest: () -> ())
+local function board(
+	add: any,
+	side: number?,
+	few: boolean,
+	burnt: { { Part: BasePart, Far: number, Clear: number } },
+	rest: () -> ()
+)
 	local function mark(size: Vector3, at: CFrame, color: Color3, clear: number, neon: boolean?, shape: Build.Shape?)
 		local part = add(shape or "Block", size, at, color, neon)
 		part.Transparency = clear
@@ -59,20 +66,21 @@ local function board(add: any, side: number?, burnt: { { Part: BasePart, Far: nu
 		end
 	end
 	local edge = HALF * CELL
+	local step = if few then 2 else 1 -- cells to a piece
 	for i = -HALF, HALF do
 		local wide = if math.abs(i) == HALF then 0.5 else 0.22
 		-- In pieces, so that it can burn outwards.
-		for piece = -HALF, HALF - 1 do
-			local along = (piece + 0.5) * CELL
+		for piece = -HALF, HALF - 1, step do
+			local along = (piece + step / 2) * CELL
 			if not (side and along * side < 0) then
-				mark(Vector3.new(wide, 0.1, CELL), CFrame.new(i * CELL, 0.04, along), Paint.Green, 0.35, true)
+				mark(Vector3.new(wide, 0.1, CELL * step), CFrame.new(i * CELL, 0.04, along), Paint.Green, 0.35, true)
 			end
 			if not (side and (i * side < 0)) then
-				mark(Vector3.new(CELL, 0.1, wide), CFrame.new(along, 0.04, i * CELL), Paint.Green, 0.35, true)
+				mark(Vector3.new(CELL * step, 0.1, wide), CFrame.new(along, 0.04, i * CELL), Paint.Green, 0.35, true)
 			end
 		end
 	end
-	local around = 48
+	local around = if few then 28 else 48
 	for i = 1, around do
 		local turn = CFrame.Angles(0, i / around * math.pi * 2, 0)
 		if side and turn.LookVector.Z * side < -0.02 then
@@ -98,6 +106,9 @@ end
 
 function Field.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, side: number?): Field
 	local detail = Quality.limits().Detail
+	local few = detail < FEW
+	local blades = if few then detail * 0.6 else detail
+	local sides = if few then SKY_SIDES - 4 else SKY_SIDES
 	local random = Random.new(64)
 	local made = 0
 	local function rest()
@@ -126,10 +137,10 @@ function Field.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, sid
 	else
 		disc(SKY_FAR * 2 + 10, -0.3, EARTH)
 		disc(RING * 2 + 24, -0.02, GRASS)
-		for i = 1, SKY_SIDES do
-			local turn = CFrame.Angles(0, i / SKY_SIDES * math.pi * 2, 0)
+		for i = 1, sides do
+			local turn = CFrame.Angles(0, i / sides * math.pi * 2, 0)
 			for _, band in SKY do
-				local wide = 2 * SKY_FAR * math.tan(math.pi / SKY_SIDES) + 1
+				local wide = 2 * SKY_FAR * math.tan(math.pi / sides) + 1
 				add(
 					"Block",
 					Vector3.new(wide, band[2] - band[1], 1),
@@ -155,7 +166,7 @@ function Field.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, sid
 	end
 
 	local burnt: { { Part: BasePart, Far: number, Clear: number } } = {}
-	board(add, side, burnt, rest)
+	board(add, side, few, burnt, rest)
 
 	-- Short tufts everywhere, tall grass all round that leans with the wind.
 	local waving: { Moving } = {}
@@ -174,19 +185,19 @@ function Field.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, sid
 		local at = Vector3.new(math.cos(turn) * far, 0, math.sin(turn) * far)
 		return CFrame.new(at.X, 0, if side then math.abs(at.Z) * side else at.Z)
 	end
-	for _ = 1, math.ceil((if side then 30 else 84) * detail) do
+	for _ = 1, math.ceil((if side then 18 else 46) * blades) do
 		local at = spot(8, RING - 3)
 		for i = 1, 3 do
 			blade(at * CFrame.new(i * 0.3 - 0.6, 0, random:NextNumber(-0.3, 0.3)), 0.9 + 0.3 * i, 0.14, false)
 		end
 	end
-	for _ = 1, math.ceil((if side then 60 else 170) * detail) do
+	for _ = 1, math.ceil((if side then 40 else 96) * blades) do
 		blade(spot(TALL_FROM, if side then TALL_FROM + 12 else TALL_TO), random:NextNumber(4, 9), 0.6, true)
 	end
 
 	-- Small squares that let go of the ground and rise: nothing here weighs much.
 	local motes: { Moving } = {}
-	for i = 1, math.ceil((if side then 12 else 30) * detail) do
+	for i = 1, math.ceil((if side then 12 else 22) * detail) do
 		local at = spot(6, RING)
 		local part = add("Block", Vector3.one * random:NextNumber(0.16, 0.42), at, Paint.Green, true)
 		table.insert(motes, { Part = part, At = at, Phase = i * 0.618 })

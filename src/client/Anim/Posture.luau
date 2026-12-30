@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Posture: writes a pose down the way one would describe it: where the hands and feet are, how the body leans, where he
-	looks. Owner: CORE_KIT. The angles of all joints follow from that, so feet stand on the floor and heads stay on the
+	looks. The angles of all joints follow from that, so feet stand on the floor and heads stay on the
 	opponent. Everything in studs and degrees, seen from the body: x to its right, y up from the floor, z behind it (so -z is
 	in front).
 

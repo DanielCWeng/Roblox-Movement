@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Projectiles: things that fly. Owner: CORE_KIT. Flown on the server as math, drawn by every client from the same start.
+	Projectiles: things that fly. Flown on the server as math, drawn by every client from the same start.
 	They follow their owner's time: a shot from somebody in slow motion is slow.
 ]]
 

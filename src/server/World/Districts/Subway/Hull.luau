@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Hull: the train as something to stand in and to bump into. Owner: MAP. Nobody sees it: the clients draw the train around
+	Hull: the train as something to stand in and to bump into. Nobody sees it: the clients draw the train around
 	it. One stands at each station, solid only while the train is there (server/World/SubwaySystem); the third is the carriage
 	in which its riders are on the way.
 ]]

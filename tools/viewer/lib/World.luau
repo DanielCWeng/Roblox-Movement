@@ -732,7 +732,9 @@ local function setUpPlayer(self: any, client: any)
 	if client.screen.touch then
 		-- What PlayerModule builds for touch, as far as games reach into it. Drawn by EngineControls, so it has no size.
 		local parent = player:FindFirstChildOfClass("PlayerGui")
-		for _, piece in { { "ScreenGui", "TouchGui" }, { "Frame", "TouchControlFrame" }, { "ImageButton", "JumpButton" } } do
+		for _, piece in
+			{ { "ScreenGui", "TouchGui" }, { "Frame", "TouchControlFrame" }, { "ImageButton", "JumpButton" } }
+		do
 			local made = Instances.create(client, piece[1])
 			made[PROPS].Name = piece[2]
 			if piece[1] == "ScreenGui" then

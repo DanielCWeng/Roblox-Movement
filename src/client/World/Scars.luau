@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Scars: what stays to be seen of a blow: cracks across a wall that still holds, the torn edge of a hole, the panel that
-	is on its way back, craters (CraterSystem). Owner: MAP. Drawn on this client only, the nearest first, never more than
+	is on its way back, craters (CraterSystem). Drawn on this client only, the nearest first, never more than
 	Art.Limits.Scars parts. The same wall tears the same way for everybody: what looks thrown is thrown with its number.
 ]]
 

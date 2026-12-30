@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ControlSystem: the order in which the parts of Control run. Owner: CORE_FEEL.
+	ControlSystem: the order in which the parts of Control run.
 
 	Drawing: Roblox's controls and camera first, then our camera (View/CameraSystem, Camera + 1), then we: clocks, what the
 	server said, presses, feet, direction. So everything decided in a frame uses the camera of that same frame.

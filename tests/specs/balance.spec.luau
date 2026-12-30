@@ -1,7 +1,7 @@
 --[[
 	A first check that no character is far stronger on paper. It compares how much each skill set can do per second of
-	cooldown, times how long the character survives. Real balance comes from simulated fights (tests/fights, by the
-	INTEGRATE lane); this only catches a number that got out of hand.
+	cooldown, times how long the character survives. Real balance comes from simulated fights
+	(tests/stress/fights); this only catches a number that got out of hand.
 
 	Damage alone says little about a pull or a dodge, so those moves have a worth here, in damage, that somebody judged:
 	what the move usually leads to, not what it does.

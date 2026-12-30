@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SubwayCar: the train of the Bishop Line, as one sees it: a pencil box on wheels with a bishop's slit in its forehead. Owner: MAP.
+	SubwayCar: the train of the Bishop Line, as one sees it: a pencil box on wheels with a bishop's slit in its forehead.
 	What is solid about it: shared/MapKit/Carriage. Coordinates: x along the line, y = 0 its floor, z across.
 ]]
 

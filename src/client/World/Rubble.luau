@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Rubble: pieces of the map with some weight: they fly, jump once, lie flat and sink away. Owner: MAP.
+	Rubble: pieces of the map with some weight: they fly, jump once, lie flat and sink away.
 	Moved by us and not by the physics engine, so they never touch anybody. There are never more than Art.Limits.Rubble
 	of them: a new one takes the place of the oldest.
 ]]

@@ -4,7 +4,7 @@
 
 	The next punch must be pressed within ChainWindowFrames of the last swing's active frames ending, or the string
 	starts over. Hit 4 ends the string and locks it for StringEndLockFrames. Presses during a swing are held by the input
-	buffer (Body/InputIntake). Owner: CORE_FEEL. Pure module.
+	buffer (Body/InputIntake). Pure module.
 ]]
 
 local ComboChain = {}

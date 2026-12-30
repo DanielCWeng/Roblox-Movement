@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Ragdoll: falling down and getting up. Owner: CORE_FEEL.
+	Ragdoll: falling down and getting up.
 	The rules are Core/FighterState's: down, then getting up (safe, helpless), then a moment of protection. The body stays one
 	upright box for everybody who judges hits; the limp one people see is drawn by each client (client/Control/Overlay).
 ]]

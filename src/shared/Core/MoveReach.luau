@@ -1,7 +1,7 @@
 --!strict
 --[[
 	MoveReach: about how far in front a move still hits, in studs. For whoever has to decide whether it is worth a try: the
-	sparring partner. Owner: CORE_KIT. Pure module.
+	sparring partner. Pure module.
 ]]
 
 local Shapes = require("./Shapes")

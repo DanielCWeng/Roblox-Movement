@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Quality: how much may be drawn for something at this place, now. Owner: CORE_KIT.
+	Quality: how much may be drawn for something at this place, now.
 	From the Effects setting, the kind of device, the distance, how full the picture already is, and how many fighters are
 	about: twenty people may all hit in the same moment, before anything has filled the picture. 0 = not at all.
 ]]

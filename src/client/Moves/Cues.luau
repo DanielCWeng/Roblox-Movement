@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Cues: runs the effect functions of the characters' plug-ins. Owner: CORE_KIT.
+	Cues: runs the effect functions of the characters' plug-ins.
 	Each runs in its own thread that may only wait with cue:Wait, on the time of the body that does it. A plug-in that fails
 	warns once and is left out; the fight goes on.
 ]]

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Casts: the moves that are running, as this client sees them: pose, effects and sound of each. Owner: CORE_KIT.
+	Casts: the moves that are running, as this client sees them: pose, effects and sound of each.
 	A move the local player has just pressed begins here before the server knows of it, with a negative id; the server's
 	answer only renames it.
 ]]

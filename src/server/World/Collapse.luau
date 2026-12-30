@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Collapse: a part of a building that has lost what carries it comes down, once and as a whole. Owner: MAP. No statics:
+	Collapse: a part of a building that has lost what carries it comes down, once and as a whole. No statics:
 	a section has supports and a load (Bench.brittle says which is which), and Config.Place.Sections says how many supports
 	it takes. The load comes back after its supports.
 ]]

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	BreakSystem: bodies against the map. Owner: MAP. Who is thrown into something breakable goes through it, who is thrown
+	BreakSystem: bodies against the map. Who is thrown into something breakable goes through it, who is thrown
 	into a wall goes through it when the throw is hard or the wall cracked, or else leaves a crack; a dash goes through what
 	is flimsy. What skills break comes in through Place.
 ]]

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	LastPage: the last page of the highest book turns, and somebody draws six pieces holding hands on it. Owner: MAP.
+	LastPage: the last page of the highest book turns, and somebody draws six pieces holding hands on it.
 	For everyone who can see it; after a while it is closed again. docs/v3/MAP.md, section 6.
 ]]
 

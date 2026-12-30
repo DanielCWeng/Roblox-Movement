@@ -101,7 +101,7 @@ function Net.isFine(name: string, message: any): boolean
 	return limits ~= nil and limits.Check(message)
 end
 
--- How many messages from this player were refused. Movement checks and MODES may read it; nobody is kicked for lag.
+-- How many messages from this player were refused. Movement checks and the modes may read it; nobody is kicked for lag.
 local refused: { [Player]: number } = {}
 local buckets: { [Player]: { [string]: TokenBucket.Bucket } } = {}
 

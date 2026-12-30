@@ -1,6 +1,6 @@
 --!strict
 --[[
-	InputIntake: buttons from clients become moves, dashes, blocks and escapes. Owner: CORE_FEEL.
+	InputIntake: buttons from clients become moves, dashes, blocks and escapes.
 	Holds the one input buffer (Config.Feel.Buffer) and writes fighter.Aim and fighter.Held. Skills go to Fight/Moves.start, G to Awakenings.press.
 
 	A press is tried when it arrives and then in every step until it works, can't work any more, or the buffer runs out. Only

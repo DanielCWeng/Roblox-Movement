@@ -1,6 +1,6 @@
 --!strict
 --[[
-	The Practice Bays: four fields with a ruled floor, so that one can see how far something reaches. Owner: MAP.
+	The Practice Bays: four fields with a ruled floor, so that one can see how far something reaches.
 	The dummies and partners come from Sparring; what the boards offer is the business of Modes and Screens.
 ]]
 

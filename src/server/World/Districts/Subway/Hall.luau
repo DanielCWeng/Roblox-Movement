@@ -1,5 +1,5 @@
 --!strict
--- The hall between the stairs and a platform: a corner to run round, ticket gates, posters, a sign that points. Owner: MAP.
+-- The hall between the stairs and a platform: a corner to run round, ticket gates, posters, a sign that points.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")

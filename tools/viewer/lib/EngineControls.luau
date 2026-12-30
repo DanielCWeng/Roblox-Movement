@@ -33,12 +33,14 @@ return function(screen: any, client: any): { [string]: Box }
 	if screen.touch and client:service("GuiService").TouchControlsEnabled ~= false then
 		local small = math.min(screen.width, screen.height) <= SMALL_SCREEN
 		local size = if small then 70 else 120
-		controls.Jump = if hidden(client) then nil else {
-			x = screen.width - (size * 1.5 - 10) - safe.right,
-			y = if small then screen.height - size - 20 else screen.height - size * 1.75,
-			w = size,
-			h = size,
-		}
+		controls.Jump = if hidden(client)
+			then nil
+			else {
+				x = screen.width - (size * 1.5 - 10) - safe.right,
+				y = if small then screen.height - size - 20 else screen.height - size * 1.75,
+				w = size,
+				h = size,
+			}
 		local r = if small then 34 else 50
 		controls.Thumbstick = {
 			x = safe.left + (if small then 100 else 150) - r,

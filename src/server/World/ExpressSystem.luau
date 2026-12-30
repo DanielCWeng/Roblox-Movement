@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ExpressSystem: the Rook Express runs somebody over. Owner: MAP. docs/v3/MAP.md, section 3.
+	ExpressSystem: the Rook Express runs somebody over. docs/v3/MAP.md, section 3.
 	Where it is comes from Core/Clockwork; every client draws it from the same function. Whoever stands on its roof rides.
 ]]
 

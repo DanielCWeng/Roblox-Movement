@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Duels: who is in one, and what the rest of the game may ask about it. Owner: MODES. docs/v3/GAME.md, section 6.
+	Duels: who is in one, and what the rest of the game may ask about it. docs/v3/GAME.md, section 6.
 	Asking and answering: DuelRequests. The rounds: DuelRun. What it pays: DuelPay.
 ]]
 

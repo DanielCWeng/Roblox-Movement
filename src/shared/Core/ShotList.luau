@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ShotList: which shot of a scene runs at a moment, and where its camera and figures are then. Owner: CORE_KIT.
+	ShotList: which shot of a scene runs at a moment, and where its camera and figures are then.
 	Pure module, in the scene's own coordinates: the same time always gives the same picture.
 ]]
 

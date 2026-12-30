@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Private: the options of a private server's owner. Owner: MODES. With changed options nothing is earned: no Pawns, XP,
+	Private: the options of a private server's owner. With changed options nothing is earned: no Pawns, XP,
 	rating, titles or boards. Which options there are: Config.Game.PrivateServer.
 ]]
 

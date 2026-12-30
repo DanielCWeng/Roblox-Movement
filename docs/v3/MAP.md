@@ -1,6 +1,6 @@
 # The map: The Table
 
-Owner: lane MAP. Numbers: `Config/Place.luau`. Built by `server/World` when the server starts; `client/World` does everything that only has to be seen.
+Numbers: `Config/Place.luau`. Built by `server/World` when the server starts; `client/World` does everything that only has to be seen.
 Look: [ART.md](ART.md). x is east, z is south, y = 0 is the floor.
 
 > Somebody left a chess set on a table in an old study, with books, a lamp, a clock and a half-full mug. During the night the pieces built themselves
@@ -148,7 +148,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 
 - **Duel boards** (4, far east at y = 60): a floor of 96 × 96 squares in the colours of the two characters, frame, invisible walls 60 high which show cracks of light when hit; round it stands of dark wood with paper spectators (6 repeated silhouettes that cheer at K.O.s), one big clock over it with the round time. Two starting marks 36 apart. No breakables, no Express, no vaulting.
   Same light as the town. ≤ 350 parts, built when a duel starts, reused.
-- **Domain slots** (4, y = 1200) are not built by this lane: `Fight/Domains` makes them. The server has only floor (radius 60) and walls. Everything visible is built by `World.luau` of the character on the clients of those inside.
+- **Domain slots** (4, y = 1200) are not part of the town: `Fight/Domains` makes them. The server has only floor (radius 60) and walls. Everything visible is built by `World.luau` of the character on the clients of those inside.
 
 ## 8. Building it
 
@@ -164,20 +164,20 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 | `server/World/WallBook.luau`, `WallDress.luau`, `Walls.luau`, `Bites.luau`, `Blows.luau`, `Collapse.luau`, `Craters.luau`, `People.luau`, `Nearby.luau` | Section 5: which walls there are; how they stand in the world; what breaks them and how they grow; which panels a blow or a body reaches; what a move does to the map; roofs; craters; who stands where something grows; finding what is near |
 | `client/World/WallBook.luau`, `Walls.luau`, `LetThrough.luau` | What this client knows about the walls; what it opens ahead of the server; what grows around our own body lets it out |
 | `client/World/Shards.luau`, `Chunks.luau`, `Rubble.luau`, `Scars.luau`, `Tears.luau`, `CraterSystem.luau`, `BreakSounds.luau` | What a blow looks and sounds like: which pieces by material, how they fly and lie; cracks and torn edges, panels on their way back; craters |
-| `server/World/Breaks.luau`, `Throwables.luau`, `FreeSpot.luau`, `DuelBoards.luau`, `Prompts.luau` | What there is and what may be done with it; `Place.luau` is the door for other lanes |
+| `server/World/Breaks.luau`, `Throwables.luau`, `FreeSpot.luau`, `DuelBoards.luau`, `Prompts.luau` | What there is and what may be done with it; `Place.luau` is the door for everybody else |
 | `server/World/*System.luau` | One thing each: Break, Throw, Express, Pendulum, Secret, Rescue |
 | `client/World/*System.luau` | Backdrop (the study), Clockwork (hands, gears, pendulum), Props (`Props/*`: pigeons, arbiter, chair, festoon, crown square), Break (flying pieces), Express (tram), Boards (lists, screens), Prompt (cards), Crowd (spectators), Cue (what one hears and sees when something answers), Ambience (sound beds, dust, `Events.RegionEntered`) |
 | `client/World/FarDetailSystem.luau`, `Hidden.luau` | From far away small parts aren't drawn: a cube up to 112 studs for each stud of its side, on phones up to 45 (`Config.Place.FarDetail`). `Hidden` keeps the reasons why a part isn't seen, so that "far" and "broken" don't undo each other |
 | `server/World/Districts/Subway/*`, `shared/MapKit/Carriage.luau`, `shared/Core/Underground.luau`, `server/World/{SubwaySystem,RunOver}.luau`, `client/World/{SubwaySystem,SubwayCar,Passing,Gloom}.luau` | The subway: section 10 |
 | `client/World/MapSounds.luau` | Every sound of the map by id, and how loud it is in which district |
 
-**For other lanes:** `Hands.on("Bust", fn)` and `Hands.on("Bay", fn)` (`client/World/Hands`) take over the card at a bust and at a board of the Bays; until then a bust only introduces itself and the Bay boards offer nothing. `Overlook.at(seconds)` is a camera flight over the town for a title screen. The label `Time` on a part tagged `DuelClock` (attribute `Board`) belongs to whoever runs the round.
+**Cards that open a page:** `Hands.on("Bust", fn)` and `Hands.on("Bay", fn)` (`client/World/Hands`) say what the card at a bust and at a board of the Bays does; the screens Characters and Training answer them. `Overlook.at(seconds)` is a camera flight over the town for a title screen. The label `Time` on a part tagged `DuelClock` (attribute `Board`) belongs to whoever runs the round.
 
 - Server parts: anchored, `CanTouch` off, `CanQuery` only where bodies or shots should be stopped, `CastShadow` off below 2 studs. What moves is made by the client and doesn't count for the server.
 - Floors overlap by nothing and differ in height by at least 0.05: no flickering surfaces. One collision group `Place`; decoration doesn't collide.
 - Everything is deterministic: fixed seed 64. Same place on each server.
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
-- `Place.spawnPoint`, `freeSpot`, `breakAt`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
+- `Place.spawnPoint`, `freeSpot`, `breakAt`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` are what the fight and the modes call.
 
 **Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 477, Rim 114, Tracks 210, Fill 854, Drawer 129, Subway 1108, riddles 121: 5638. A duel board 311. On each client 998 more: the study 601, the subway train 139, props 122, clockwork 84, tram 48. 22 lamps, two of them with shadows (reading lamp, Cold Room), and two on the subway train. In the picture of a phone at once: at most 2477 on the table (from the spawn beside the Cold Room), 2299 on a platform (`map_view`).
 

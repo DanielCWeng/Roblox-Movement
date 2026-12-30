@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Trails: what somebody leaves behind on the floor while walking, from the Pawn Shop. Owner: MODES. Flat, small and gone after a
+	Trails: what somebody leaves behind on the floor while walking, from the Pawn Shop. Flat, small and gone after a
 	second: it says where somebody was, never where they are.
 ]]
 

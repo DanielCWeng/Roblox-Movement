@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SharedEffects: what a move looks like if its character brings nothing of their own. Owner: CORE_KIT.
+	SharedEffects: what a move looks like if its character brings nothing of their own.
 	The same names and the same kind of functions as in client/Characters/<Id>/Effects.luau: a good place to copy from.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SceneStage: what the stage function of a shot gets to work with (ClientTypes.Stage). Owner: CORE_KIT.
+	SceneStage: what the stage function of a shot gets to work with (ClientTypes.Stage).
 	One is made for each shot. It draws nothing itself: `step` puts figures, poses and everything registered with Each where
 	they belong at a time of the shot.
 ]]

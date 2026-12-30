@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Look: what a player has earned and wears, written on the body as attributes, so that everybody sees it, whenever they
-	come. Owner: MODES. The attributes are listed in docs/v3/ARCHITECTURE.md, section 6.
+	come. The attributes are listed in docs/v3/ARCHITECTURE.md, section 6.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

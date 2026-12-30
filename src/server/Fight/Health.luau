@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Health: the only place where health changes, and what follows when it is gone: who gets the K.O., who assisted.
-	Owner: CORE_KIT. Blows come here through Hits; prices, clocks and statuses come here directly.
+	Blows come here through Hits; prices, clocks and statuses come here directly.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

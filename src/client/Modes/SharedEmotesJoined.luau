@@ -1,5 +1,5 @@
 --!strict
--- SharedEmotesJoined: what changes in an emote when somebody joins it. Owner: MODES. Poses: Anim/Shared/EmotingTogether.
+-- SharedEmotesJoined: what changes in an emote when somebody joins it. Poses: Anim/Shared/EmotingTogether.
 
 local ClientTypes = require("../ClientTypes")
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	HitboxView: draws the shapes of all hits near the player while they are active, for training. Owner: CORE_KIT.
+	HitboxView: draws the shapes of all hits near the player while they are active, for training.
 	Wind-up pale, active bright. A projectile's shape is its own size around the shot.
 ]]
 

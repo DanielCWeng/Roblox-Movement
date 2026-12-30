@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Buttons: which move a press of a skill button means right now. The server decides with it, the client predicts and
-	labels its buttons with it, so that both always agree. Owner: CORE_KIT. Pure module.
+	labels its buttons with it, so that both always agree. Pure module.
 
 	Punches are chosen by Core/ComboChain and Core/M1Variant; block, dash, escape and G are not moves.
 ]]

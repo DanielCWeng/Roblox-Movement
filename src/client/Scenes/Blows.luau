@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Blows: impact frames made of nothing but somebody's three colours: for shared scenes, and for a character who has no
-	set of their own yet. Owner: SCENES. A set of your own (Characters/Gotham/Stage/Impacts) is always better.
+	set of their own yet. A set of your own (Characters/Gotham/Stage/Impacts) is always better.
 ]]
 
 local ClientTypes = require("../ClientTypes")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	NearbySystem: whom one could ask for a duel right here, and whose emote one could join. Owner: MODES. A tap on "Interact"
+	NearbySystem: whom one could ask for a duel right here, and whose emote one could join. A tap on "Interact"
 	joins, holding it asks. The interface draws the hint from ClientState.State.Nearby. The server checks everything again.
 ]]
 

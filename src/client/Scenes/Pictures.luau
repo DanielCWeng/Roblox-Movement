@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Pictures: impact frames. Owner: SCENES. A picture is a sheet of paper before the lens with the figures as ink shapes on it
+	Pictures: impact frames. A picture is a sheet of paper before the lens with the figures as ink shapes on it
 	and strokes around the point of contact. Everything lies within three studs of the lens, so nothing of the world is in it.
 	Whoever has bright flashes, shake or effects turned down gets one soft dark still instead of the whole sequence.
 ]]

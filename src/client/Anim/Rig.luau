@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Rig: finds the joints of a body and writes poses on them. Owner: CORE_KIT. Used by the Animator only.
+	Rig: finds the joints of a body and writes poses on them. Used by the Animator only.
 	R15 bodies come with Motor6Ds or, since 2026, with AnimationConstraints. Both have a Transform; C0 and C1 stay alone.
 ]]
 

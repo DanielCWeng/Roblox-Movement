@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Face: brows, eyes and a mouth painted on the round toy head. Owner: CORE_KIT. A costume builds one with its own colours;
+	Face: brows, eyes and a mouth painted on the round toy head. A costume builds one with its own colours;
 	the Animator changes the expression. Never a likeness: six people, one toymaker.
 ]]
 

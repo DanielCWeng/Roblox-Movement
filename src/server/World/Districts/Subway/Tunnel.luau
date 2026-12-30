@@ -1,7 +1,6 @@
 --!strict
 --[[
 	The line: bed, rails and the tunnel between the stations, with a niche every few steps to stand in while the train goes by.
-	Owner: MAP.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")

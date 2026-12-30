@@ -1,5 +1,5 @@
 --!strict
--- Levels: levels from XP and ranks from K.O.s. Numbers: Config.Game.Xp and Ranks. Owner: MODES. Pure.
+-- Levels: levels from XP and ranks from K.O.s. Numbers: Config.Game.Xp and Ranks. Pure.
 
 export type Costs = { LevelBase: number, LevelStep: number }
 export type Rank = { Name: string, At: number }

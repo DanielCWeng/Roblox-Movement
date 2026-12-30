@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Signs: everything on the map that can be read. Owner: MAP. Words go through Names, like all text a player sees.
+	Signs: everything on the map that can be read. Words go through Names, like all text a player sees.
 	The canvas is small and stretched: a sign costs one draw call and stays sharp from where one reads it.
 ]]
 

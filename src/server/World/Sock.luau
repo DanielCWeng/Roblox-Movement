@@ -1,5 +1,5 @@
 --!strict
--- A sock. There are two of them on this map, far apart. Owner: MAP. Stands on the floor of its bench, 6 studs high at size 1.
+-- A sock. There are two of them on this map, far apart. Stands on the floor of its bench, 6 studs high at size 1.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 

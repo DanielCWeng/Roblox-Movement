@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Costumes: dresses bodies on this client, from the character's Costume module. Owner: CORE_KIT.
+	Costumes: dresses bodies on this client, from the character's Costume module.
 	Without a module a body keeps its plain wooden look and gets a face. Far away only the largest parts stay.
 ]]
 

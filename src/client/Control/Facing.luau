@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Facing: the only owner of where the local body points. Owner: CORE_FEEL. AutoRotate is always off.
+	Facing: the only owner of where the local body points. AutoRotate is always off.
 	The rules and the full table for shift lock on and off are in docs/v3/FEEL.md, section 7. Every frame one rule
 	counts; when it changes the body eases over, it never snaps.
 ]]

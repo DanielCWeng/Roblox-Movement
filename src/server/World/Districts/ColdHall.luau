@@ -1,6 +1,6 @@
 --!strict
 --[[
-	The Cold Room: white, bare, too quiet. Owner: MAP. One table, two chairs, four lamps, a list of demands on the door.
+	The Cold Room: white, bare, too quiet. One table, two chairs, four lamps, a list of demands on the door.
 	Everything rebounds from its walls. The swivel chair is turned by the clients; the writing on the wall by SecretSystem.
 ]]
 

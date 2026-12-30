@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Stunts: what bodies do with the place: rolling off a high landing, hopping over things, pulling themselves up. Owner: CORE_FEEL.
+	Stunts: what bodies do with the place: rolling off a high landing, hopping over things, pulling themselves up.
 	Nobody sends a message for these. Every client reads them off the bodies it sees, its own included, so that all look the same.
 ]]
 

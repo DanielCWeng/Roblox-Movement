@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Vitals: the local fighter's numbers, for the HUD. Owner: CORE_KIT. Read them every frame; nothing here yields.
+	Vitals: the local fighter's numbers, for the HUD. Read them every frame; nothing here yields.
 	Stuns, cooldowns, clock and buttons come from Control/Own, which prediction lives on; the rest from the server's
 	Vitals messages (VitalsSystem passes them in). What runs down by itself runs down here.
 ]]

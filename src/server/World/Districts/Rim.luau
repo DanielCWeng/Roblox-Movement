@@ -1,5 +1,5 @@
 --!strict
--- The rim of the table: a wooden edge one can walk on, and behind it a wall nobody sees. Owner: MAP. MAP.md, section 4.
+-- The rim of the table: a wooden edge one can walk on, and behind it a wall nobody sees. MAP.md, section 4.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

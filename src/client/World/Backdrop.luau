@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Backdrop: the study the table stands in. Owner: MAP. docs/v3/MAP.md, section 4. Seen from far away through warm dust, so
+	Backdrop: the study the table stands in. docs/v3/MAP.md, section 4. Seen from far away through warm dust, so
 	it is made of large, plain shapes; nothing collides and nothing throws a shadow. The middle of the table is the origin.
 ]]
 

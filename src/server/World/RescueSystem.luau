@@ -1,7 +1,7 @@
 --!strict
 --[[
 	RescueSystem: whoever is off the map after all: under the table, or outside the wall nobody sees. A player is knocked out
-	and comes back like after any K.O.; whoever pushed them gets it. A dummy or partner is put back. Owner: MAP.
+	and comes back like after any K.O.; whoever pushed them gets it. A dummy or partner is put back.
 	Under the table there are rooms (Core/Underground): whoever slips through a wall of one comes back into it.
 ]]
 

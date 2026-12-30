@@ -1,5 +1,5 @@
 --!strict
--- PrivateSystem: the owner of a private server changes its rules. Owner: MODES. docs/v3/GAME.md, section 15.
+-- PrivateSystem: the owner of a private server changes its rules. docs/v3/GAME.md, section 15.
 
 local Asks = require("./Asks")
 local Private = require("./Private")

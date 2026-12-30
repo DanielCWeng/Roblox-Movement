@@ -1,6 +1,6 @@
 --!strict
 --[[
-	HeroHand: a big, well-made hand for close-ups. Owner: CORE_KIT. The bodies' own hands have no fingers.
+	HeroHand: a big, well-made hand for close-ups. The bodies' own hands have no fingers.
 	The pivot is the wrist; the fingers point along -z, the palm looks down (-y), the thumb of a right hand is at -x.
 	One unit is about the width of the palm; scale it with Model:ScaleTo before the first pose.
 ]]

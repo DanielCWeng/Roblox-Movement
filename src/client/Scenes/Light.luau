@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Light: borrows the light of the whole place for a scene or a domain and gives it back exactly as it was. Owner: CORE_KIT.
+	Light: borrows the light of the whole place for a scene or a domain and gives it back exactly as it was.
 	Several may want it (a domain, and a scene inside it): the newest one shows, the others wait under it.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Badges: how good a move was, a round disc over the head of whoever earned it. Owner: CORE_KIT.
+	Badges: how good a move was, a round disc over the head of whoever earned it.
 	Every kind has a sign of its own, so nobody has to see the colour. Colours and signs: Config.Art.Badges.
 ]]
 

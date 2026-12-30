@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ChoosingSystem: the character select, and the protection that menus give. Owner: MODES. docs/v3/GAME.md, sections 3
+	ChoosingSystem: the character select, and the protection that menus give. docs/v3/GAME.md, sections 3
 	and 11. All six are free; the only condition is not to be in a fight.
 ]]
 

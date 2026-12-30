@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Animator: plays poses on a body by writing Transform on its joints, Motor6D or AnimationConstraint.
-	Owner: CORE_KIT. Runs in PreSimulation, after Roblox's own animations. Falls and shakes are put on
+	Runs in PreSimulation, after Roblox's own animations. Falls and shakes are put on
 	top of it by Control/Overlay.
 
 	Layers, low to high: Walk (idle, walk, sprint, from speed: Anim/Locomotion), Stance (block, carried props), Action

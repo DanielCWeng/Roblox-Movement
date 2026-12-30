@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Gloom: the light under the table. Owner: MAP. On the way down the afternoon stays behind and lamplight takes over: a warm,
+	Gloom: the light under the table. On the way down the afternoon stays behind and lamplight takes over: a warm,
 	low ambience, no sun, thin air so that the tunnel ends in the dark. In steps, because Scenes/Light lends the whole light.
 ]]
 

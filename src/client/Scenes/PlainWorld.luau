@@ -1,7 +1,7 @@
 --!strict
 --[[
 	PlainWorld: the inside of a domain whose character has no World module: a checkered floor in their colours under a dark
-	sky. So a domain can always be played in, and nobody ever stands in empty air. Owner: CORE_KIT.
+	sky. So a domain can always be played in, and nobody ever stands in empty air.
 ]]
 
 local Build = require("../Model/Build")

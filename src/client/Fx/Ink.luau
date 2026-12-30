@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Ink: flat shapes that hang in the air for a moment: stars, spikes, frames, plates, arrows. Owner: CORE_KIT.
+	Ink: flat shapes that hang in the air for a moment: stars, spikes, frames, plates, arrows.
 	Thin wedges and blocks from the Pool. A spike is two wedges back to back, so it has a real point.
 ]]
 

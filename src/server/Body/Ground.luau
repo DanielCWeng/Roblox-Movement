@@ -1,5 +1,5 @@
 --!strict
--- Ground: is there floor under it, how far down, and does it rise or fall? Owner: CORE_FEEL. Bodies themselves never count as floor.
+-- Ground: is there floor under it, how far down, and does it rise or fall? Bodies themselves never count as floor.
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("../Fight/FightTypes")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Blows: remembers what was done to every fighter in the last seconds. Owner: MODES. For the K.O. card and its advice, for
+	Blows: remembers what was done to every fighter in the last seconds. For the K.O. card and its advice, for
 	the task with the Express, and for people who leave in the middle of a fight. Rules: Core/Blame and Core/Tips.
 ]]
 

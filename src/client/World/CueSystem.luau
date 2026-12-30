@@ -1,7 +1,7 @@
 --!strict
 --[[
 	CueSystem: what one sees and hears when something on the map answers: bells, secrets, the crooked rook, the pendulum,
-	the Express, a pawn picked up. Owner: MAP. The server decides that it happened (channel "World", Kind "Cue").
+	the Express, a pawn picked up. The server decides that it happened (channel "World", Kind "Cue").
 ]]
 
 local RunService = game:GetService("RunService")

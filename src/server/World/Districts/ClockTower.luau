@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Flagfall Tower: a chess clock as big as a church. Owner: MAP. docs/v3/MAP.md, section 2.
+	Flagfall Tower: a chess clock as big as a church. docs/v3/MAP.md, section 2.
 	Its hands, flag, pendulum and gears are moved by the clients (client/World/ClockworkSystem); the weight inside belongs to
 	server/World/SecretSystem. The way up is a flight of books, each 8 studs above the last, so that a sprint carries on
 	from one to the next: west side, north side, east side, terrace, the back of the clock, roof.

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Stationery: what lies about on a desk, as big as houses: books, pencils, rulers, dominoes, sugar. Owner: MAP.
+	Stationery: what lies about on a desk, as big as houses: books, pencils, rulers, dominoes, sugar.
 	Every function builds around the origin of the bench it gets, standing on its floor.
 ]]
 

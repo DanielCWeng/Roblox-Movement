@@ -1,5 +1,5 @@
 --!strict
--- CostumesSystem: dresses everybody who appears and keeps far costumes simple. Owner: CORE_KIT.
+-- CostumesSystem: dresses everybody who appears and keeps far costumes simple.
 
 local Bodies = require("../Bodies")
 local Costumes = require("./Costumes")

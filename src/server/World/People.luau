@@ -1,5 +1,5 @@
 --!strict
--- People: is somebody where something is about to grow? Owner: MAP.
+-- People: is somebody where something is about to grow?
 
 local Fighters = require("../Fight/Fighters")
 

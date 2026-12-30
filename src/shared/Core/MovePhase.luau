@@ -1,7 +1,7 @@
 --!strict
 --[[
 	MovePhase: in which phase a move is at a frame, and what that means for walking and turning. Both sides ask it, so the
-	client's own body and the server's idea of it follow the same rules. Owner: CORE_FEEL. Pure module.
+	client's own body and the server's idea of it follow the same rules. Pure module.
 ]]
 
 local Feel = require("../Config/Feel")

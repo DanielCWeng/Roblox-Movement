@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SharedEmotes: the emotes of Config.Goods that every character can do, by id. Owner: MODES. What changes when somebody
+	SharedEmotes: the emotes of Config.Goods that every character can do, by id. What changes when somebody
 	joins one: SharedEmotesJoined. Poses: Anim/Shared/Emoting. Props: Emotes/Props.
 ]]
 

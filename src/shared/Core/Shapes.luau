@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Shapes: does an attack's shape touch an upright body? Owner: CORE_KIT. Pure module.
+	Shapes: does an attack's shape touch an upright body? Pure module.
 
 	Everything is asked in the attack's own space: x right, y up, negative z in front of the attacker's middle. A body
 	is an upright cylinder: near enough to a box, and it doesn't matter which way anybody is turned.

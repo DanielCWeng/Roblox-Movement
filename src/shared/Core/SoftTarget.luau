@@ -1,7 +1,7 @@
 --!strict
 --[[
-	SoftTarget: where an attack goes when the lock is off, and whom help on touch and gamepad pulls towards. Owner:
-	CORE_FEEL. The rules are in docs/v3/FEEL.md, section 7. Pure module; flat vectors are x and z.
+	SoftTarget: where an attack goes when the lock is off, and whom help on touch and gamepad pulls towards.
+	The rules are in docs/v3/FEEL.md, section 7. Pure module; flat vectors are x and z.
 ]]
 
 local SoftTarget = {}

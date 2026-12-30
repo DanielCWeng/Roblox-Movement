@@ -101,6 +101,7 @@ export type SceneTiming = {
 	Full: number,
 	Short: number,
 	WindUp: number?, -- the part before anybody is locked
+	Seen: number?, -- studs from which people outside it are told; nil: Config.Fight.Scenes.BystanderRadius
 	Cut: boolean?, -- a signature cut: has no short version
 	Marks: { [string]: number }, -- seconds into the full scene: Swap, Rule, Hit, Return
 	ShortMarks: { [string]: number },
@@ -140,7 +141,7 @@ export type Character = {
 	Lines: { [string]: Text }, -- subtitles by moment
 	Meets: { [string]: Text }?, -- first words to another character, by id
 	Emotes: { { Id: string, Name: string, Hint: string } },
-	-- Goal counts what Events.Deed reports. The character's plug-in reports it; those marked Duel are counted by MODES.
+	-- Goal counts what Events.Deed reports. The character's plug-in reports it; those marked Duel are counted by server/Modes.
 	Titles: { { Id: string, Name: string, Task: string, Goal: number, Duel: boolean? } },
 	Sparring: { Range: number, Openers: { string }, Punishes: { string }, Finishers: { string }, Avoids: { string }? },
 }

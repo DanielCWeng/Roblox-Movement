@@ -1,7 +1,7 @@
 --!strict
 --[[
-	Hitbox: who is inside a shape, as the attacker saw it. Owner: CORE_KIT; it asks Body/History (CORE_FEEL) where
-	everybody was. Bodies are judged as upright boxes of Config.Fight.Health.HurtboxHalfSize, never by their limbs.
+	Hitbox: who is inside a shape, as the attacker saw it. It asks Body/History where everybody
+	was. Bodies are judged as upright boxes of Config.Fight.Health.HurtboxHalfSize, never by their limbs.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

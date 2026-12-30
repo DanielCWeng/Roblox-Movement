@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Strokes: what a hit draws in the air: star, lines, square ring, plates, paper. Owner: CORE_KIT.
+	Strokes: what a hit draws in the air: star, lines, square ring, plates, paper.
 	The order and the sizes are in docs/v3/ART.md, section 5.
 ]]
 

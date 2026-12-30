@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Pool: the parts effects are drawn with. Owner: CORE_KIT. Making and destroying hundreds of parts a second would stutter,
+	Pool: the parts effects are drawn with. Making and destroying hundreds of parts a second would stutter,
 	so they are kept and lent out. Whoever takes one gives it back; what is not in use waits at Pool.Away.
 ]]
 

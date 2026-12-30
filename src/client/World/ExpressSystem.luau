@@ -1,7 +1,7 @@
 --!strict
 --[[
 	ExpressSystem: draws the Rook Express where the clock says it is, lights the rails before it comes and counts the
-	seconds at its stops. Owner: MAP. Who is run over is decided by the server's system of the same name.
+	seconds at its stops. Who is run over is decided by the server's system of the same name.
 ]]
 
 local CollectionService = game:GetService("CollectionService")

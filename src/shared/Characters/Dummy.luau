@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	The Training Dummy: a wooden figure in the practice bays and on the Board. Owner: CORE_KIT. It has no Order, so nobody can
+	The Training Dummy: a wooden figure in the practice bays and on the Board. It has no Order, so nobody can
 	choose it. It punches like everybody else and owns one move, for learning to dodge what flies.
 ]]
 local Types = require("../Types")

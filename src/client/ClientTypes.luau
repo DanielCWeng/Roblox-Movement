@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ClientTypes: the client-side shapes that character plug-ins, FEEL, KIT, INTERFACE, MODES and MAP share.
+	ClientTypes: the client-side shapes that characters, controls, moves, screens, modes and the map share.
 	docs/v3/ARCHITECTURE.md, sections 4 and 5, explains how they are used.
 ]]
 

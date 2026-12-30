@@ -1,6 +1,6 @@
 --!strict
 --[[
-	MapSounds: every sound that only the map has. Owner: MAP. What is louder where is said here, how it is played in
+	MapSounds: every sound that only the map has. What is louder where is said here, how it is played in
 	AmbienceSystem and CueSystem.
 
 	Ids: free sounds by Pro Sound Effects (Roblox user 7462895450) from the Creator Store, each looked up by title in

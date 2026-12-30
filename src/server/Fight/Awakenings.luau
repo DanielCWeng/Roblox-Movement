@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Awakenings: the meter, the second kit, Fischer's score. Owner: CORE_KIT. Pure rules: Core/EvalBar.
+	Awakenings: the meter, the second kit, Fischer's score. Pure rules: Core/EvalBar.
 	The second kit is nothing but other names in fighter.Slots; Upkeep notices and tells the player.
 ]]
 

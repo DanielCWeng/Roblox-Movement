@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	Gait: makes a walk or a run out of a few numbers. Owner: CORE_KIT. Feet are planted on the floor and pushed off by the
+	Gait: makes a walk or a run out of a few numbers. Feet are planted on the floor and pushed off by the
 	toes; hips, chest and arms follow. Every character has their own numbers, that's what makes a walk a character.
 ]]
 

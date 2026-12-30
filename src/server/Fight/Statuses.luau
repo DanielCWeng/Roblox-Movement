@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Statuses: Zugzwang, Pinned, Tilted, Slowed, Misfire, Traded. Owner: CORE_KIT. Numbers: Config.Fight.Statuses.
+	Statuses: Zugzwang, Pinned, Tilted, Slowed, Misfire, Traded. Numbers: Config.Fight.Statuses.
 	Time runs on the fighter's own clock. Everybody near is told, because everybody near sees the small drawing.
 ]]
 

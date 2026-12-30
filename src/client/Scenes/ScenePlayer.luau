@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ScenePlayer: shows cutscenes: camera, letterbox, titles, stages, worlds. Owner: CORE_KIT.
+	ScenePlayer: shows cutscenes: camera, letterbox, titles, stages, worlds.
 	Follows the server's start time, joins late scenes in the middle, always gives the camera back. docs/v3/CUTSCENES.md
 
 	The caster and the victims see the scene through its camera, with doubles. Everybody else keeps their own view and sees the

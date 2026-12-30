@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ThrowSystem: the buttons of Throwables. Owner: MAP. A prompt at every pawn picks it up; carrying one, a second prompt or
+	ThrowSystem: the buttons of Throwables. A prompt at every pawn picks it up; carrying one, a second prompt or
 	any punch throws it; being hit makes one drop it.
 ]]
 

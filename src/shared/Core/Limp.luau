@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Limp: a body without strength, as thirteen points held together by sticks. Owner: CORE_FEEL. Pure module.
+	Limp: a body without strength, as thirteen points held together by sticks. Pure module.
 	It decides nothing: the fighter stays one upright box for the rules, and every client works this picture out for
 	itself. So it needs no physics, no network, and looks the same on both kinds of Roblox joints. The middle of the body
 	is drawn along by the box; arms, legs and head follow, fall and come to rest on the floor.

@@ -1,5 +1,5 @@
 --!strict
--- EmoteSystem: may this player do that emote now? And what ends it. Owner: MODES. docs/v3/GAME.md, section 10.
+-- EmoteSystem: may this player do that emote now? And what ends it. docs/v3/GAME.md, section 10.
 
 local Asks = require("./Asks")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	PromptSystem: shows the prompts of the map as cards and answers those that only matter to this player. Owner: MAP.
+	PromptSystem: shows the prompts of the map as cards and answers those that only matter to this player.
 	The server makes the prompts (server/World/Prompts) and decides about everything that matters to others.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Settings: what this player has chosen. Owner: MODES, which loads and saves it. Everybody reads it here.
+	Settings: what this player has chosen. Loaded and saved here, read by everybody.
 		Settings.get("Shake")            Settings.watch("Shake", function(value) ... end)
 ]]
 

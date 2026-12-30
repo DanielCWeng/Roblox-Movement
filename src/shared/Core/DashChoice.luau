@@ -1,7 +1,7 @@
 --!strict
 --[[
 	DashChoice: which dash a press of the dash button is. The client starts it at once, the server checks it with the same
-	rules, so that both always mean the same one. Owner: CORE_FEEL. Pure module; flat vectors are x and z.
+	rules, so that both always mean the same one. Pure module; flat vectors are x and z.
 ]]
 
 local DashCurve = require("./DashCurve")

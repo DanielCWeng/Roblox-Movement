@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Minions: small things with a will: pawns, knights, the Big King. Owner: CORE_KIT.
+	Minions: small things with a will: pawns, knights, the Big King.
 	Not Humanoids. The server moves points on the floor; clients draw the body named by Look and play its poses.
 	They are where their owner is: when the owner goes into a domain, they are gone for everybody who stays outside.
 ]]

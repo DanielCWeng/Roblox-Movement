@@ -372,7 +372,7 @@ return Types.character({
 			Marks = { Swap = 2.95, Rule = 5.7, Return = 7.7 },
 			ShortMarks = { Swap = 1.65, Rule = 2.45, Return = 2.45 },
 		},
-		Awakening = { Full = 4.25, Short = 1.8, Marks = {}, ShortMarks = {} },
+		Awakening = { Full = 4.25, Short = 1.8, Seen = 400, Marks = {}, ShortMarks = {} },
 		Finisher = { Full = 4.1, Short = 2.1, Marks = { Hit = 2.61 }, ShortMarks = { Hit = 1.06 } },
 		Strike = { Full = 1.9, Cut = true, Marks = {}, ShortMarks = {} },
 		Answer = { Full = 1.3, Cut = true, Marks = {}, ShortMarks = {} },

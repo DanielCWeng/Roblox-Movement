@@ -1,6 +1,6 @@
 --!strict
 --[[
-	LateDefence: a block or dash that was in time on the defender's own screen is in time. Owner: CORE_FEEL.
+	LateDefence: a block or dash that was in time on the defender's own screen is in time.
 
 	A blow is decided here half a ping before the defender can see it, and their button takes another half to come back.
 	So a press that left before the blow could be seen would always lose at a high ping. Instead the blow is taken back and

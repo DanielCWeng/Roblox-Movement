@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Figures: flat copies of a double's parts, all in one colour. Owner: SCENES.
+	Figures: flat copies of a double's parts, all in one colour.
 	As ink silhouettes with an edge they make impact frames; shifted a little and put behind the figure they are its rim light.
 	Copies and not Highlights: those are missing on weak devices, and their line is always thin.
 ]]

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	OwnCast: the own move as it runs here, before and after the server has named it. Owner: CORE_FEEL. It carries out the motions,
+	OwnCast: the own move as it runs here, before and after the server has named it. It carries out the motions,
 	looks for the expected hit on the first active frame, and gives a cast up that nobody confirms. Which moves may start is
 	asked in Tries; Predict starts them.
 ]]

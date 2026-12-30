@@ -1,5 +1,5 @@
 --!strict
--- The drawer under the table: a secret room of lost things. Owner: MAP. One gets in and out through the hatch (SecretSystem).
+-- The drawer under the table: a secret room of lost things. One gets in and out through the hatch (SecretSystem).
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")

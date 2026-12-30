@@ -1,6 +1,6 @@
 # The game around the fight
 
-From joining to leaving. Owners: MODES (rules, server, `client/Modes`), INTERFACE (`client/Screens`). Numbers: `Config/Game.luau`, `Config/Goods.luau`, `Config/Settings.luau`.
+From joining to leaving. Rules: `server/Modes` and `client/Modes`; screens: `client/Screens`; numbers: `Config/Game.luau`, `Config/Goods.luau`, `Config/Settings.luau`.
 How screens look: [ART.md](ART.md), section 7.
 
 ## 1. In one paragraph

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Figures: gives players their bodies and takes them away. Owner: MODES. Every body of a player, in town, on a duel board or
+	Figures: gives players their bodies and takes them away. Every body of a player, in town, on a duel board or
 	anywhere else, is made here, so that nothing is forgotten: looks, and the Eval that a K.O. doesn't take away.
 ]]
 

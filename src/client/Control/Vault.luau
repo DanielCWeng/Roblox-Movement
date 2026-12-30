@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Vault: a sprint into something low goes over it. Owner: CORE_FEEL. This looks for the way; Motion carries the body.
+	Vault: a sprint into something low goes over it. This looks for the way; Motion carries the body.
 	Numbers: Config.Feel.Vault. Off in duels and domains, where nobody should be moved by surprise.
 ]]
 

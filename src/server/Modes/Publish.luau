@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Publish: what a player's ClientState shows. Owner: MODES. Fields are remembered and sent as a whole; until the client
+	Publish: what a player's ClientState shows. Fields are remembered and sent as a whole; until the client
 	says that it is ready everything waits here, so nothing gets lost while it is still loading.
 	docs/v3/GAME.md, section 13.
 ]]

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	BreakSounds: what it sounds like when a piece of a house gives way, by material. Owner: MAP.
+	BreakSounds: what it sounds like when a piece of a house gives way, by material.
 
 	Ids: free sounds by Pro Sound Effects (Roblox user 7462895450) from the public Creator Store search, by title, on 30
 	December 2026 (page: create.roblox.com/store/asset/<id>). Nobody has heard them yet: choose by ear, change freely.

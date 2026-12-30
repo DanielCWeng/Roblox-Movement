@@ -1,5 +1,5 @@
 --!nonstrict
--- StuntPoses: rolling off a landing, hopping over a ledge, pulling oneself up. Owner: CORE_FEEL. Written with Anim/Clip.
+-- StuntPoses: rolling off a landing, hopping over a ledge, pulling oneself up. Written with Anim/Clip.
 
 local Clip = require("../Anim/Clip")
 

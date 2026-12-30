@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Throwables: the pawns that stand about to be thrown. Owner: MAP. docs/v3/MAP.md, section 5.
+	Throwables: the pawns that stand about to be thrown. docs/v3/MAP.md, section 5.
 	Take one, carry it slowly, throw it with a punch or the same button again. It flies as an ordinary shot, so it can be
 	blocked, dodged and sent back. Who presses what is ThrowSystem's business.
 ]]

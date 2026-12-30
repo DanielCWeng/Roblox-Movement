@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Bays: who is practising, and in which of the four bays. Owner: MODES. Inside, players can hurt each other only when both
+	Bays: who is practising, and in which of the four bays. Inside, players can hurt each other only when both
 	have asked for it. Running in there from a fight doesn't help: it counts once one has had peace from others.
 ]]
 

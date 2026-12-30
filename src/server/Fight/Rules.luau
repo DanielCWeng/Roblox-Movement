@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Rules: switches for the whole server. Owner: CORE_KIT, which reads them; server/Modes writes them.
+	Rules: switches for the whole server. The fight reads them, server/Modes writes them.
 	The rates belong to a private server's owner; everywhere else they stay at 1.
 ]]
 

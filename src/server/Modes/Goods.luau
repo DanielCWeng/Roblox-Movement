@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Goods: what somebody owns and wears: emotes, title colours, K.O. effects, trails, costume colours. Owner: MODES.
+	Goods: what somebody owns and wears: emotes, title colours, K.O. effects, trails, costume colours.
 	docs/v3/GAME.md, section 10. All of it is for show.
 ]]
 

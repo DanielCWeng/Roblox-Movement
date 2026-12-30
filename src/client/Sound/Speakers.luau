@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Speakers: the Sound objects everything is played with, kept and lent out again. Owner: CORE_KIT.
+	Speakers: the Sound objects everything is played with, kept and lent out again.
 	Never more than Config.Art.Limits.Sounds at once: then the quietest old one stops. A file that doesn't load stays silent.
 ]]
 

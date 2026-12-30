@@ -1,5 +1,5 @@
 --!strict
--- RoomAhead: how far a body may still go before it is too close to another one. Owner: CORE_FEEL. Pure module.
+-- RoomAhead: how far a body may still go before it is too close to another one. Pure module.
 
 local RoomAhead = {}
 

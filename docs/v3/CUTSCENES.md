@@ -6,7 +6,7 @@ line, silence, the world folds away, the reveal, the guaranteed hit. The rhythm 
 - The shot lists: [Rookie Coach](scenes/gotham.md) · [Knight Visitor](scenes/witty.md) · [Bored King](scenes/magnus.md) · [Quick Draw](scenes/hikaru.md) · [Cold Warrior](scenes/fischer.md) · [Wild Card](scenes/niemann.md) · [clash and Double King Walk](scenes/shared.md). They are final: what the
   viewer sees, hears and reads, per shot, with times.
 - The cameras, lengths and places of the figures are data: `client/Characters/<Id>/Scenes.luau`, `client/Scenes/SharedScenes.luau`. What the server needs to know (length, marks) is in the character's data file under `Scenes`; a test keeps both in step.
-- Building them: ARCHITECTURE.md, section 7. Owners: the player and shared scenes CORE_KIT, each character's scenes its own lane.
+- Building them: ARCHITECTURE.md, section 7.
 
 ## 1. How a domain is told
 
@@ -209,6 +209,6 @@ end
 ## 11. How it's checked
 
 **Machine:** times and marks match the data; each scene ends with a hand-back; short < full; breaking off at any shot, with any participant leaving, leaves nothing behind (camera, lighting, sound, parts, controls compared before and after); flashes per second counted.
-**Viewer:** first, middle and last picture of every shot, with the real costumes and poses, with 1 and with 5 victims, beside a wall; seen by a person or at least by the lane itself and noted in its report.
+**Viewer:** first, middle and last picture of every shot, with the real costumes and poses, with 1 and with 5 victims, beside a wall; looked at one by one.
 **Live test:** `tests/live/scenes.live.luau` does the breaking off, every 0.9 s of a scene, as caster and as victim, and compares camera, light, body, locks and arena.
 **A person in Studio:** rhythm with sound; whether 8 s are right the first time and the short one still pleases the fifth time; FOV above 85; the step back into the shift-lock camera; frame rate on a cheap phone while the world is being built.

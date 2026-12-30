@@ -1,6 +1,6 @@
 --!strict
 --[[
-	PlaceSystem: builds the town on the table when the server starts. Owner: MAP. The plan is Config.Place, the design docs/v3/MAP.md.
+	PlaceSystem: builds the town on the table when the server starts. The plan is Config.Place, the design docs/v3/MAP.md.
 	Each district is a file in Districts/, named like its key in Config.Place.Districts, that returns a function(folder, at).
 ]]
 

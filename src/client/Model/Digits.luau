@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Digits: numbers of glowing bars, as on a tournament clock. Owner: CORE_KIT. For scenes and scenery; numbers over heads
+	Digits: numbers of glowing bars, as on a tournament clock. For scenes and scenery; numbers over heads
 	and on the screen are text.
 ]]
 

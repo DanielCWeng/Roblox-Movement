@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Interiors: the solid part of a domain: the floor and the walls high above the map, and the shell that stays on it.
-	Owner: CORE_KIT. All of it is invisible; the clients build what one sees (client/Characters/<Id>/World).
+	All of it is invisible; the clients build what one sees (client/Characters/<Id>/World).
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

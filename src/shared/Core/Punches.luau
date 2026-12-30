@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Punches: the M1 string and the front dash strike as ordinary moves, so that the runner, the prediction, the poses
-	and the hit boxes treat them like any skill. Owner: CORE_FEEL.
+	and the hit boxes treat them like any skill.
 
 	Ids: M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashStrike. A character with styles (Fischer's two pieces) adds them
 	after a colon: "M1_2:Rook". Poses, effects and sounds are looked up by the full id first, then without the style.

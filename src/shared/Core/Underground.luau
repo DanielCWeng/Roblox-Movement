@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Underground: which room under the table a point is in. Owner: MAP. For the server and the clients.
+	Underground: which room under the table a point is in. For the server and the clients.
 	The rooms are those of Config.Place: stations, halls, stairs, tunnel, niches, the carriage, and the secret drawer.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	WatchSystem: looking over somebody else's shoulder instead of playing. Owner: MODES. The watcher has no body; the fight
+	WatchSystem: looking over somebody else's shoulder instead of playing. The watcher has no body; the fight
 	tells them what the one they watch would see (Tell.Watching), and the map is streamed around that one.
 ]]
 

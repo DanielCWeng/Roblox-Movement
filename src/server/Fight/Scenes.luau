@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Scenes: the server's half of a cutscene: who is locked, full or short, the marks, the clean end. Owner: CORE_KIT.
+	Scenes: the server's half of a cutscene: who is locked, full or short, the marks, the clean end.
 	Timings come from Character.Scenes and Config.Fight.Scenes; the pictures are the client's business.
 
 	The server never waits for a client. It acts on its own clock at the marks, whatever anybody's screen shows.
@@ -201,7 +201,7 @@ local function tellPlay(state: State, fighters: { Fighter }, audience: { Player 
 			send(player, "Victim")
 		end
 	end
-	for _, player in Tell.audience(scene.Cast[1], RULES.BystanderRadius) do
+	for _, player in Tell.audience(scene.Cast[1], state.Timing.Seen or RULES.BystanderRadius) do
 		if not inside[player] then
 			send(player, "Watcher")
 		end

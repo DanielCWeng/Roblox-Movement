@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Hidden: parts of the map that this player doesn't see just now. Owner: MAP. There may be several reasons at once (far
+	Hidden: parts of the map that this player doesn't see just now. There may be several reasons at once (far
 	away, just broken), and a part is back only when none is left.
 ]]
 

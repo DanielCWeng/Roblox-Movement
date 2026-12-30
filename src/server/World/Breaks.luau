@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Breaks: what can break, and that it comes back. Owner: MAP. docs/v3/MAP.md, section 5.
+	Breaks: what can break, and that it comes back. docs/v3/MAP.md, section 5.
 	A breakable thing is a model with the tag "Breakable" (MapKit/Bench makes them). Broken, it leaves the world for
 	Config.Place.Breakables.ReturnSeconds. What houses are made of breaks in panels instead: see Walls.
 	All that breaks in one step goes to the clients as one message, and only then leaves the world: they still see what is

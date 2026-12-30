@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Walls: what this client knows about the walls that can break (server/World/Walls), and what gives way here before the
-	server's change arrives. Owner: MAP.
+	server's change arrives.
 
 	A wall is one part with the tag "Wall" while it is whole, and a model with the tag "Holes" that says in attributes what
 	is missing. Both carry its number. When our own body is about to fly through one, `open` takes the panels away on this

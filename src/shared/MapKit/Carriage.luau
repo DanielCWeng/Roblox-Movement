@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Carriage: what is solid about the subway train: floor, roof, ends, and walls with six doors. Owner: MAP. The server
+	Carriage: what is solid about the subway train: floor, roof, ends, and walls with six doors. The server
 	builds it unseen at both stations and once more where its riders are on the way; the clients dress it.
 	Coordinates of the train: x along the line, y = 0 its floor, the middle at the origin.
 ]]

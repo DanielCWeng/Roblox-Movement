@@ -1,6 +1,6 @@
 --!strict
 --[[
-	WallDress: puts into the world what the book says of a wall. Owner: MAP. While all of it stands it is one part. Once
+	WallDress: puts into the world what the book says of a wall. While all of it stands it is one part. Once
 	panels are missing, that part leaves the world and a model with the tag "Holes" stands in for it: a few blocks that fill
 	what is left. The model carries the whole truth as attributes, so whoever comes later or gets it streamed in sees the
 	same. What only decorates a wall goes with it.

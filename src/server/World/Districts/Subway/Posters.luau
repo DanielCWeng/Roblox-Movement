@@ -1,5 +1,5 @@
 --!strict
--- Posters: what hangs on the walls of the subway. Owner: MAP. Words, one large shape, two colours. Read docs/guardrails.md first.
+-- Posters: what hangs on the walls of the subway. Words, one large shape, two colours. Read docs/guardrails.md first.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")

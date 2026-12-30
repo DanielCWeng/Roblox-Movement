@@ -1,6 +1,6 @@
 --!strict
 --[[
-	BodiesSystem: starts Bodies once the server's folder of fighters is there. Owner: CORE_KIT. And whoever is put somewhere
+	BodiesSystem: starts Bodies once the server's folder of fighters is there. And whoever is put somewhere
 	else, into a domain or a scene, doesn't drag a ribbon from there to here.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Report: what the own client tells the server: buttons, and where the attacks go. Owner: CORE_FEEL.
+	Report: what the own client tells the server: buttons, and where the attacks go.
 	A button is sent the moment it goes down or up; the aim only while something is going on that uses it.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ScenesSystem: brings the messages about cutscenes and domains to ScenePlayer and Interior, and steps them. Owner: CORE_KIT.
+	ScenesSystem: brings the messages about cutscenes and domains to ScenePlayer and Interior, and steps them.
 	Holding jump skips a scene that no other player has to watch.
 ]]
 

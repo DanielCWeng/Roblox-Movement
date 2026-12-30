@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Movement: the only owner of WalkSpeed, sprint, jump and vault for the local body. Owner: CORE_FEEL.
+	Movement: the only owner of WalkSpeed, sprint, jump and vault for the local body.
 	What the speed should be is Core/Gait; here it meets the stick, the slowdowns and the ground.
 ]]
 

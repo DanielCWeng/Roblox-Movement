@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Walls: what the houses are made of can be broken where it is hit, and grows back. Owner: MAP. docs/v3/MAP.md, section 5.
+	Walls: what the houses are made of can be broken where it is hit, and grows back. docs/v3/MAP.md, section 5.
 	Here are the rules: what a blow does, what still holds, when it returns. WallBook knows the walls, WallDress puts them
 	into the world.
 ]]

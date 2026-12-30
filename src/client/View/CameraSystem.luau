@@ -1,6 +1,6 @@
 --!strict
 --[[
-	CameraSystem: our camera's one step per frame, right after Roblox's. Owner: CORE_FEEL. It also gives blows their weight:
+	CameraSystem: our camera's one step per frame, right after Roblox's. It also gives blows their weight:
 	the shake and the push of the view that belong to a Hit message.
 ]]
 

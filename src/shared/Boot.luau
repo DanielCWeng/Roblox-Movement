@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Boot: starts the game's systems, so that no lane has to edit a main script.
+	Boot: starts the game's systems, so that nobody has to edit a main script.
 
 	Every ModuleScript under the root whose name ends in "System" is a system:
 		return {

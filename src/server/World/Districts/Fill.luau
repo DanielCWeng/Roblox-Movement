@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Fill: what lies between the districts, so that no corner of the table is empty and there is always something to hit
-	somebody into. Owner: MAP. Also the pawns one can throw (ThrowSystem) and the signposts.
+	somebody into. Also the pawns one can throw (ThrowSystem) and the signposts.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	The Training Dummy: a jointed artist's figure of maple with the head of a pawn and a painted target. The one on the Board
-	wears a king's crown instead, a little too big for it. Owner: CORE_KIT.
+	wears a king's crown instead, a little too big for it.
 ]]
 
 local Build = require("../../Model/Build")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Fighters: who is in the fight. Owner: CORE_KIT. Spawning is asked for by Modes and Sparring, never done by them.
+	Fighters: who is in the fight. Spawning is asked for by Modes and Sparring, never done by them.
 	Here are the bodies, the arenas, everybody's own time and the protection of whoever has just arrived.
 ]]
 

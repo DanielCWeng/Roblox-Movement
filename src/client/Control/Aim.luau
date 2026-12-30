@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Aim: where the player's attacks go. Owner: CORE_FEEL. With the lock on, and for skills on the mouse, that is where the
+	Aim: where the player's attacks go. With the lock on, and for skills on the mouse, that is where the
 	camera looks. With the lock off a punch takes the best enemy near the stick or near the middle of the screen, and skills
 	get a little help on touch and gamepad. The rules are in docs/v3/FEEL.md, section 7; choosing is Core/SoftTarget.
 ]]

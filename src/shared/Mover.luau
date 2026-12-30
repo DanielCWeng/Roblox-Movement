@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Mover: carries one body along a Path (Core/Paths), or at the speed of its feet when there is none. Owner: CORE_FEEL.
+	Mover: carries one body along a Path (Core/Paths), or at the speed of its feet when there is none.
 	The player's client has one for its own body (Control/Motion), the server has one per dummy (Body/Puppets); nothing
 	else in the game sets a velocity.
 

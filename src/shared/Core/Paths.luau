@@ -2,7 +2,7 @@
 --[[
 	Paths: every way a body is carried, as one kind of thing: how far along, aside and up it is after so many frames.
 	Dashes, the Motion entries of moves, slides and throws all become a Path; shared/Mover carries it out, the server's movement
-	check adds up its length, and other clients draw it. Owner: CORE_FEEL. Pure module.
+	check adds up its length, and other clients draw it. Pure module.
 ]]
 
 local DashCurve = require("./DashCurve")

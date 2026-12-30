@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Grabs: one fighter holds another. Owner: CORE_KIT.
+	Grabs: one fighter holds another.
 	The victim's root is welded to the holder's, so both are one body for physics and nobody sees them drift apart. For
 	that time the holder's owner moves it.
 ]]

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Moves: starts, runs and stops moves. Owner: CORE_KIT.
+	Moves: starts, runs and stops moves.
 	A behaviour is looked up by Move.Kind: first in the character's Kit.Moves, then in the shared ones (Behaviours/).
 	What a behaviour can do is in Casts; what a button means is in shared/Core/Buttons, ComboChain and M1Variant.
 ]]

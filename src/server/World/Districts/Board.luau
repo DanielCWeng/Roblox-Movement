@@ -1,5 +1,5 @@
 --!strict
--- The Board: the open middle where the fights happen. Owner: MAP. docs/v3/MAP.md, section 2. Nothing stands on it but the king.
+-- The Board: the open middle where the fights happen. docs/v3/MAP.md, section 2. Nothing stands on it but the king.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

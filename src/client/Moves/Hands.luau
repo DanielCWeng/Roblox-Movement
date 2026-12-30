@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Hands: for effects that follow a body: where its hands are, and pictures drawn on its own time, so that hitstop and slow
-	motion hold them too. Owner: CORE_KIT.
+	motion hold them too.
 ]]
 
 local Bodies = require("../Bodies")

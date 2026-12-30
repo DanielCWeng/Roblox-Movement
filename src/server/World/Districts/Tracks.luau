@@ -1,5 +1,5 @@
 --!strict
--- The line of the Rook Express: bed, sleepers, rails, two stops and the tunnels in the rim. Owner: MAP. MAP.md, section 3.
+-- The line of the Rook Express: bed, sleepers, rails, two stops and the tunnels in the rim. MAP.md, section 3.
 -- The tram itself is drawn by the clients (client/World/ExpressSystem).
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")

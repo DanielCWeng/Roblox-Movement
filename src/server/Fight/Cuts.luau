@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Cuts: signature cuts, the scenes of a second that interrupt a fight at its best moment. Owner: SCENES.
+	Cuts: signature cuts, the scenes of a second that interrupt a fight at its best moment.
 	docs/v3/CUTSCENES.md, section 9. A cut is a scene like any other (Scenes.luau), but nobody is owed one: it plays only if
 	everybody in it wants cutscenes, hasn't had one for a while, and no third fighter is close enough to be cheated of a target.
 

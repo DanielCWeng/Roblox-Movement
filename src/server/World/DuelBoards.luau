@@ -1,6 +1,6 @@
 --!strict
 --[[
-	DuelBoards: a board of its own for two, far away from the town. Owner: MAP. docs/v3/MAP.md, section 7.
+	DuelBoards: a board of its own for two, far away from the town. docs/v3/MAP.md, section 7.
 	Built when the first duel needs it, painted anew for every pair, put away when nobody uses it.
 ]]
 

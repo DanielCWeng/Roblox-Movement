@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Pieces: the six chess pieces, built from parts, and the props in Model/Props. Owner: CORE_KIT.
+	Pieces: the six chess pieces, built from parts, and the props in Model/Props.
 	One set of outlines for the whole game, so that every rook anywhere is the same rook. Shapes: docs/v3/ART.md, section 4.
 	A mesh called like the piece in ReplicatedStorage/Assets/Meshes replaces ours.
 ]]

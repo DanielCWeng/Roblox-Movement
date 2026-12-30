@@ -1,7 +1,7 @@
 --!strict
 --[[
-	Hits: what happens when an attack touches somebody. Owner: CORE_KIT; the block, parry and dodge decision itself is
-	Core/HitResolver, which belongs to CORE_FEEL.
+	Hits: what happens when an attack touches somebody. The block, parry and dodge decision itself is
+	made in Core/HitResolver.
 
 	Order for one Blow: canHurt, combo cap, the resolver, armour, domain rule, attacker's BeforeHit, victim's
 	BeforeHit, damage, stun or ragdoll, push, hitstop, statuses, eval and clock, AfterHit, Events.HitLanded, clients.

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Carried: a pawn over somebody's head, on its way to be thrown. Owner: MAP. The server takes the bollard away and says
+	Carried: a pawn over somebody's head, on its way to be thrown. The server takes the bollard away and says
 	who has it (server/World/Throwables); once thrown it is an ordinary shot, drawn by Moves/Flights.
 ]]
 

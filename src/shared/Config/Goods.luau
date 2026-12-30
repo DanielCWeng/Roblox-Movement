@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Goods: everything the Pawn Shop sells, in the order it is shown. Looks only. Owner: MODES.
+	Goods: everything the Pawn Shop sells, in the order it is shown. Looks only.
 	Prices are in Pawns. A good evening of play earns about 600. Free things cost 0 and are owned from the start.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Town: how players get into the town and back into it. Owner: MODES. docs/v3/GAME.md, sections 3 and 4.
+	Town: how players get into the town and back into it. docs/v3/GAME.md, sections 3 and 4.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

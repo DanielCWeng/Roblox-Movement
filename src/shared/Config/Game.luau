@@ -52,6 +52,7 @@ Game.KnockoutCard = {
 		Flagfall = "Flag fell",
 		DoubleKingWalk = "Double King Walk",
 		Reset = "Resigned",
+		Subway = "The Bishop Line",
 		OffTheMap = "Fell off the table",
 		Left = "Left the board",
 		Other = "The table itself",
@@ -265,7 +266,7 @@ Game.Data = {
 	SaveWaitSeconds = 15, -- a purchase waits this long to be really saved; otherwise Roblox asks again
 }
 
--- What a new player starts with. MODES owns the shape; add fields, never rename them.
+-- What a new player starts with. It is saved: add fields, never rename them.
 Game.NewProfile = {
 	Version = 1,
 	Visits = 0,

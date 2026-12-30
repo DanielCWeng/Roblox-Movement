@@ -1,6 +1,6 @@
 --!strict
 --[[
-	M1: one punch of the string. Owner: CORE_FEEL. Which punch it is has been decided before (Core/ComboChain, M1Variant);
+	M1: one punch of the string. Which punch it is has been decided before (Core/ComboChain, M1Variant);
 	the numbers are in Core/Punches. What it adds to a plain Strike: the string goes on, a landed punch keeps the victim at
 	punching distance, a blocked one leaves the attacker open, and an uppercut takes the attacker along.
 ]]

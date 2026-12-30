@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Sparring: what Modes may ask of the dummies and partners. Owner: CORE_KIT. Whether this player may ask is
+	Sparring: what Modes may ask of the dummies and partners. Whether this player may ask is
 	decided before, in Modes. Everything a dummy or partner does goes through Body/InputIntake, like a player.
 ]]
 

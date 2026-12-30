@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ModesSystem: fills ClientState with what the server says, and tells the server when there is a picture. Owner: MODES.
+	ModesSystem: fills ClientState with what the server says, and tells the server when there is a picture.
 ]]
 
 local RunService = game:GetService("RunService")

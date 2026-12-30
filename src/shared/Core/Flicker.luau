@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Flicker: how many bright pictures may follow each other. Owner: SCENES. Pure module.
+	Flicker: how many bright pictures may follow each other. Pure module.
 	Three flashes in a second are the limit above which pictures can cause seizures. Everything that covers the whole screen
 	asks here first: Fx.flash and the impact frames of scenes share one list.
 ]]

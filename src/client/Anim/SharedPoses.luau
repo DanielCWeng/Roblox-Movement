@@ -1,7 +1,7 @@
 --!nonstrict
 --[[
 	SharedPoses: how anybody moves who has nothing of their own: a wooden figure that has watched a lot of boxing.
-	Owner: CORE_KIT. A character's Poses module replaces any of these by giving its own the same name.
+	A character's Poses module replaces any of these by giving its own the same name.
 ]]
 
 local poses = {}

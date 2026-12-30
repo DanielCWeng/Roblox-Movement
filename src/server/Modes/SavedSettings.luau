@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SavedSettings: a player's settings, as text from the client, checked and kept in the profile. Owner: MODES. The client
+	SavedSettings: a player's settings, as text from the client, checked and kept in the profile. The client
 	applies them by itself; the server only needs a few: cutscenes, duel requests.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SubwaySystem: who is on the train, and who is under it. Owner: MAP. docs/v3/MAP.md, section 10.
+	SubwaySystem: who is on the train, and who is under it. docs/v3/MAP.md, section 10.
 
 	Where the train is comes from Core/Clockwork; every client draws it from the same function. Its riders don't travel. When
 	the doors are shut, everybody inside is shifted into a carriage that stands still and looks the same, and their clients draw

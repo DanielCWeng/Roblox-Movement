@@ -1,6 +1,6 @@
 --!strict
 --[[
-	RunOver: what happens to somebody who stands on the rails when something comes. Owner: MAP. The same for the Rook Express and
+	RunOver: what happens to somebody who stands on the rails when something comes. The same for the Rook Express and
 	the Bishop Line: once per ride, no block helps, i-frames do, and the K.O. belongs to whoever hit them last.
 ]]
 

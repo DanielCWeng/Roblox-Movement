@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Turner: the one AlignOrientation that points a body. Owner: CORE_FEEL. Humanoid.AutoRotate is always off, so nothing
+	Turner: the one AlignOrientation that points a body. Humanoid.AutoRotate is always off, so nothing
 	fights with it. Used by Control/Facing for the player's own body and by Body/Puppets for dummies.
 ]]
 

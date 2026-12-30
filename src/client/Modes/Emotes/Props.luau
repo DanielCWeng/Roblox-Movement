@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Props: what one sees beside the body in the emotes that belong to nobody: a king to lay down, popcorn, a sign. Owner: MODES.
+	Props: what one sees beside the body in the emotes that belong to nobody: a king to lay down, popcorn, a sign.
 	Every function is an effect as in client/Moves/Cues: it runs on the body's own time and cleans up with the emote.
 ]]
 

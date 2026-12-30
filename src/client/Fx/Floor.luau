@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Floor: what an effect does to the ground: cracks, dust, squares that light up, arrows. Owner: CORE_KIT.
+	Floor: what an effect does to the ground: cracks, dust, squares that light up, arrows.
 	Everything lies on the grid of the board: cracks run along squares, slabs tilt up as whole tiles.
 ]]
 

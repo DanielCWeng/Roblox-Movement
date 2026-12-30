@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Lesson: one learner, one king of their own, eight steps. Owner: MODES. docs/v3/GAME.md, section 8; the steps are listed in
+	Lesson: one learner, one king of their own, eight steps. docs/v3/GAME.md, section 8; the steps are listed in
 	Config.Game.Tutorial. It happens in the middle of the running town: nobody can hit the learner, and they can hit nobody else.
 ]]
 

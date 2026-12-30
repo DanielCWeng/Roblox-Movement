@@ -1,6 +1,6 @@
 --!strict
 --[[
-	OwnDash: the own dash as it runs here. Owner: CORE_FEEL. A front dash turns into its strike when it arrives. Which dash a press
+	OwnDash: the own dash as it runs here. A front dash turns into its strike when it arrives. Which dash a press
 	is comes from Tries; Predict starts it.
 ]]
 

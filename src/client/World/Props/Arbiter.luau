@@ -1,5 +1,5 @@
 --!strict
--- Arbiter: whoever hits somebody in the Playing Hall is asked for silence by a small paper sign on a spring. Owner: MAP.
+-- Arbiter: whoever hits somebody in the Playing Hall is asked for silence by a small paper sign on a spring.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	GuessRating: the numbers of Gotham's domain: what a mistake costs, how fast a number may fall, how much more somebody with a
-	low one takes. Owner: CORE_KIT. Pure module; the rules around it are in server/Characters/Gotham/GuessTheRating.
+	low one takes. Pure module; the rules around it are in server/Characters/Gotham/GuessTheRating.
 ]]
 
 export type Tier = { Min: number, Damage: number }

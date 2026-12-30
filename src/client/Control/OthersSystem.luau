@@ -1,7 +1,7 @@
 --!strict
 --[[
 	OthersSystem: draws what the server has ordered other bodies to do, at once and smoothly: dashes, steps of moves,
-	knockback, falls, hitstop shake. Owner: CORE_FEEL. The drawing itself is Control/Overlay.
+	knockback, falls, hitstop shake. The drawing itself is Control/Overlay.
 ]]
 
 local Bodies = require("../Bodies")

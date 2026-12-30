@@ -1,5 +1,5 @@
 --!strict
--- The kiosk on the main platform: papers, sugar, bad news. It breaks like everything made of matchwood. Owner: MAP.
+-- The kiosk on the main platform: papers, sugar, bad news. It breaks like everything made of matchwood.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")

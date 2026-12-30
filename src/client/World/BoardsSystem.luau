@@ -1,7 +1,7 @@
 --!strict
 --[[
 	BoardsSystem: writes on the boards of the map what changes: the lists in the Playing Hall, the three screens and the sign
-	in Studio Row, the move list at the Practice Bays. Owner: MAP. Everything comes from ClientState and the client's Events.
+	in Studio Row, the move list at the Practice Bays. Everything comes from ClientState and the client's Events.
 ]]
 
 local CollectionService = game:GetService("CollectionService")

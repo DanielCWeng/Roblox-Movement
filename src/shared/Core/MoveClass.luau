@@ -1,6 +1,6 @@
 --!strict
 --[[
-	MoveClass: small questions about moves that the server and the predicting client must answer alike. Owner: CORE_KIT.
+	MoveClass: small questions about moves that the server and the predicting client must answer alike.
 	Pure module.
 ]]
 

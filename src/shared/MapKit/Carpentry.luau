@@ -1,5 +1,5 @@
 --!strict
--- Carpentry: walls, stairs, columns, lamps and furniture. Owner: MAP. Everything stands around the origin of its bench.
+-- Carpentry: walls, stairs, columns, lamps and furniture. Everything stands around the origin of its bench.
 
 local Bench = require("./Bench")
 local Signs = require("./Signs")

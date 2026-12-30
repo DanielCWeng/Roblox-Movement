@@ -1,5 +1,5 @@
 --!strict
--- Pigeons: two birds folded out of paper on the largest stone table. They leave when somebody comes, and return. Owner: MAP.
+-- Pigeons: two birds folded out of paper on the largest stone table. They leave when somebody comes, and return.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Bodies = require("../../Bodies")

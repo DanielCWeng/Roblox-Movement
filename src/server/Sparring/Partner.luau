@@ -2,7 +2,7 @@
 --[[
 	Partner: somebody to fight when nobody is there. It plays any character with the buttons a player has. What to do is
 	decided by Core/SparringBrain; here the brain is told what it could see, and its wishes are carried out. Which skill is for
-	what comes from Sparring in the character's data file. Owner: CORE_KIT.
+	what comes from Sparring in the character's data file.
 ]]
 
 local Awakenings = require("../Fight/Awakenings")

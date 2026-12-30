@@ -1,5 +1,5 @@
 --!strict
--- Surroundings: the floor and the walls around a picture of a body, for Control/Overlay. Owner: CORE_FEEL.
+-- Surroundings: the floor and the walls around a picture of a body, for Control/Overlay.
 -- A picture runs ahead of the real body, so physics doesn't stop it at a wall or lift it up a slope: these do.
 
 local Limp = require("@game/ReplicatedStorage/Shared/Core/Limp")

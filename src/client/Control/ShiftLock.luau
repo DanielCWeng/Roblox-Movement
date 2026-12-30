@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ShiftLock: our own lock; Roblox's is switched off. Owner: CORE_FEEL. The interface draws its button and its reticle.
+	ShiftLock: our own lock; Roblox's is switched off. The interface draws its button and its reticle.
 	It only changes how you walk and where the camera sits: attacks go where you look either way.
 ]]
 

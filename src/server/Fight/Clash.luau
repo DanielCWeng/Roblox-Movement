@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Clash: two domains opened at once, "Two Boards". Owner: CORE_KIT. Numbers: Config.Fight.Clash.
+	Clash: two domains opened at once, "Two Boards". Numbers: Config.Fight.Clash.
 	Both owners stand in one room. The seam between their halves is the score: every punch that lands moves it. Whoever
 	pushes it to the other's wall, or has more ground when the time is over, gets their domain.
 ]]

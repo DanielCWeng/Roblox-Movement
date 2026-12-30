@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Turning: one angle that follows another without ever jumping. Owner: CORE_FEEL. Used for the direction of a body, on
+	Turning: one angle that follows another without ever jumping. Used for the direction of a body, on
 	the player's client (Control/Facing) and on the server for dummies (Body/Puppets). Pure module; angles are radians.
 ]]
 

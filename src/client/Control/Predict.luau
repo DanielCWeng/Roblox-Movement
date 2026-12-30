@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Predict: starts the local player's moves at once and settles them with the server's answer. Owner: CORE_FEEL.
+	Predict: starts the local player's moves at once and settles them with the server's answer.
 	What it starts right away: pose, motion, facing, slowdown, the first effect cue, the swing sound.
 	What it never does: hits, damage, stun, cooldowns that stay. Those come from the server.
 
@@ -33,7 +33,7 @@ local ANSWER_SECONDS = 0.5 -- how long a cooldown started here lasts without the
 
 local Predict = {}
 
--- Moves/MovePlayer (CORE_KIT) puts its functions here; Predict calls them and never the other way round.
+-- Moves/MovePlayer puts its functions here; Predict calls them and never the other way round.
 Predict.Start = nil :: ((moveId: string, castId: number) -> ())?
 Predict.Undo = nil :: ((castId: number) -> ())?
 Predict.Dash = nil :: ((kind: string, direction: Vector3, castId: number) -> ())?

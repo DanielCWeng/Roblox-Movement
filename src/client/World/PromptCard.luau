@@ -1,5 +1,5 @@
 --!strict
--- PromptCard: the card over a thing one can use: the key, what happens, and a line that fills while one holds. Owner: MAP.
+-- PromptCard: the card over a thing one can use: the key, what happens, and a line that fills while one holds.
 
 local TweenService = game:GetService("TweenService")
 

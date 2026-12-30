@@ -1,5 +1,5 @@
 --!strict
--- Rating: the duel rating, the usual Elo formula. Numbers: Config.Game.Duel.Rating. Owner: MODES. Pure.
+-- Rating: the duel rating, the usual Elo formula. Numbers: Config.Game.Duel.Rating. Pure.
 
 export type Rules = { Floor: number, K: number, KAfter: number, KAfterGames: number }
 

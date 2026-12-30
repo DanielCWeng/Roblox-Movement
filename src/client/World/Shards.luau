@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Shards: how things and walls come apart and come back. Owner: MAP. docs/v3/MAP.md, section 5.
+	Shards: how things and walls come apart and come back. docs/v3/MAP.md, section 5.
 	A thing flies apart in its own parts, a wall in chunks of the panels that were hit (Chunks). Before something returns,
 	one sees where it will stand.
 ]]

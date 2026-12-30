@@ -1,7 +1,6 @@
 --!strict
 --[[
 	MovesSystem: passes what the server says about fights on to the modules that show it, and steps them once a frame.
-	Owner: CORE_KIT.
 ]]
 
 local RunService = game:GetService("RunService")

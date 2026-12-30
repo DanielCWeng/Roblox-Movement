@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Tries: what a press would do for the own fighter right now, by the same rules as the server (Fight/Moves, Body/Dashes).
-	Owner: CORE_FEEL. It only answers questions; Predict acts on the answers.
+	It only answers questions; Predict acts on the answers.
 ]]
 
 local Aim = require("./Aim")

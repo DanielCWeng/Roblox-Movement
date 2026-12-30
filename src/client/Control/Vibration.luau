@@ -1,5 +1,5 @@
 --!strict
--- Vibration: the pad in the player's hands. Owner: CORE_FEEL. Light when you hit, medium when you are hit, heavy for domains.
+-- Vibration: the pad in the player's hands. Light when you hit, medium when you are hit, heavy for domains.
 
 local HapticService = game:GetService("HapticService")
 

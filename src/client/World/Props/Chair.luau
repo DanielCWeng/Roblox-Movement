@@ -1,5 +1,5 @@
 --!strict
--- Chair: the swivel chair in the Cold Room. It turns away from whoever comes in. Owner: MAP.
+-- Chair: the swivel chair in the Cold Room. It turns away from whoever comes in.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Bodies = require("../../Bodies")

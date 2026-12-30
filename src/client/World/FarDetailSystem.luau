@@ -1,6 +1,6 @@
 --!strict
 --[[
-	FarDetailSystem: what is too small to be missed from here isn't drawn. Owner: MAP. From a corner of the table one looks
+	FarDetailSystem: what is too small to be missed from here isn't drawn. From a corner of the table one looks
 	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Nor what is under the table when one stands
 	on it, or the other way round. Parts are switched in groups: those of one cube of the room that are about as large.
 ]]

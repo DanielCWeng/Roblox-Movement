@@ -88,17 +88,6 @@ function Crowd:wait(seconds: number)
 	end
 end
 
--- A kit that isn't written yet says so once; that is somebody else's test.
-function Crowd:errors(): { string }
-	local list = {}
-	for _, text in Arena.errors(self) do
-		if not string.find(text, "has no behaviour for", 1, true) then
-			table.insert(list, text)
-		end
-	end
-	return list
-end
-
 -- Everything that has been saved in this world, by store and key.
 function Crowd:saved(): { [string]: { [string]: any } }
 	local all = {}

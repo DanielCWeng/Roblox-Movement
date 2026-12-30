@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Casts: one use of one move, and what a behaviour can do with it. Owner: CORE_KIT.
+	Casts: one use of one move, and what a behaviour can do with it.
 
 	A behaviour runs in a thread of its own. Every wait ends on a frame of the fighter's own time, counted from the start
 	of the move, so nothing drifts and hitstop or slow motion hold it like everything else the body does. Fight/Moves

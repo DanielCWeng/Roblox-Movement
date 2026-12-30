@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Sequencer: music made of single sounds, note by note, from the patterns in Songs. Owner: CORE_KIT.
+	Sequencer: music made of single sounds, note by note, from the patterns in Songs.
 	Written ahead by a fraction of a second, so that a slow frame doesn't make it stumble.
 ]]
 

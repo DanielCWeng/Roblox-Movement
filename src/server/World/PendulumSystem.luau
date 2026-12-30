@@ -1,5 +1,5 @@
 --!strict
--- PendulumSystem: the pendulum in the arch of the Tower pushes whoever it meets. Owner: MAP. It swings by Core/Clockwork.
+-- PendulumSystem: the pendulum in the arch of the Tower pushes whoever it meets. It swings by Core/Clockwork.
 
 local RunService = game:GetService("RunService")
 

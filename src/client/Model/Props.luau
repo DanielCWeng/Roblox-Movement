@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Props: clocks, boards, chairs and the other things chess players own. Owner: CORE_KIT. Used through Pieces.prop.
+	Props: clocks, boards, chairs and the other things chess players own. Used through Pieces.prop.
 	Every prop is drawn at size 1 (its longest side) and scaled. The pivot is where one would hold it or set it down.
 ]]
 

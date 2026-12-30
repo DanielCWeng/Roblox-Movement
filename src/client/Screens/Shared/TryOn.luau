@@ -1,7 +1,7 @@
 --!strict
 --[[
 	TryOn: shows something from the shop on the figure of the Booth, before anybody pays. Emotes for everybody and the
-	bought effects belong to MODES (client/Modes); whatever isn't there is simply not shown.
+	bought effects belong to client/Modes; whatever isn't there is simply not shown.
 ]]
 
 local Booth = require("./Booth")

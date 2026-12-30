@@ -1,6 +1,6 @@
 --!strict
 --[[
-	TrainingSystem: the boards at the practice bays: what the dummy does, the partner, help for oneself. Owner: MODES.
+	TrainingSystem: the boards at the practice bays: what the dummy does, the partner, help for oneself.
 	docs/v3/GAME.md, section 7. Everything only for the bay one stands in, and for oneself; it ends when one walks out.
 ]]
 

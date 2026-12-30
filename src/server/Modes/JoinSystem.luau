@@ -1,6 +1,6 @@
 --!strict
 --[[
-	JoinSystem: from joining to standing on the map, and the last goodbye. Owner: MODES. docs/v3/GAME.md, section 3.
+	JoinSystem: from joining to standing on the map, and the last goodbye. docs/v3/GAME.md, section 3.
 	The body is there almost at once; the saved profile may take longer, and one plays meanwhile.
 ]]
 

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Chunks: how a panel of a wall comes apart, by material: few, large pieces, most of them thrown on with the blow. A roof
-	falls in whole panels. Owner: MAP.
+	falls in whole panels.
 ]]
 
 local Build = require("../Model/Build")

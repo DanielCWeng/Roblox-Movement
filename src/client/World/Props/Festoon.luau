@@ -1,5 +1,5 @@
 --!strict
--- Festoon: lamps on a string around the bandstand in the park, swaying a little. Owner: MAP.
+-- Festoon: lamps on a string around the bandstand in the park, swaying a little.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

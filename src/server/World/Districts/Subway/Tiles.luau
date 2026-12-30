@@ -1,6 +1,6 @@
 --!strict
 -- Tiles: walls, ceilings and floors of the subway: ivory tiles, a wainscot in the colour of the station, a brass line.
--- Owner: MAP. y = 0 is the platform.
+-- y = 0 is the platform.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

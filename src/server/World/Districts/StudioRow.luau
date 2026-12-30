@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Studio Row: three houses out of boxes, rooms open to the street (+z), roofs at 13, 21 and 29. Owner: MAP.
+	Studio Row: three houses out of boxes, rooms open to the street (+z), roofs at 13, 21 and 29.
 	The way over the roofs: crate behind the café, 13, ledge, 21, ledge, 29. Every jump is under 10 studs.
 ]]
 

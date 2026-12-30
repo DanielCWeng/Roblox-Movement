@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Air: what hangs and flies around the figures of a scene: dust, embers, lifted floor, rings of pressure. Owner: SCENES.
+	Air: what hangs and flies around the figures of a scene: dust, embers, lifted floor, rings of pressure.
 	Everything here is computed from the time of the shot, so it stands still in an impact frame and slows down with it.
 	Places are in the scene's coordinates. For effects that run by themselves use Fx, with stage:Once.
 ]]

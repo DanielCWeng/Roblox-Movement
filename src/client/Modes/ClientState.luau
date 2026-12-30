@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ClientState: everything about the game around the fight that this player may know. Owner: MODES.
+	ClientState: everything about the game around the fight that this player may know.
 	The interface reads State, listens to Changed and calls ask. It never talks to the server itself.
 	Each field, and each request, is described in docs/v3/GAME.md, section 13. ModesSystem fills it.
 ]]

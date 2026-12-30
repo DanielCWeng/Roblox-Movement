@@ -1,6 +1,6 @@
 --!strict
 --[[
-	MoveBudget: notices bodies that move faster than anything allowed them to. Owner: CORE_FEEL.
+	MoveBudget: notices bodies that move faster than anything allowed them to.
 	A leaky bucket of studs: walking, dashes and pushes fill it, movement empties it. Lag can't empty it, because a body
 	that arrives late has covered no more ground than its allowance. Numbers: Config.Feel.MoveBudget.
 

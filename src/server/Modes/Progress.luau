@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Progress: what K.O.s and assists are worth, streaks and the paper crown. Owner: MODES. docs/v3/GAME.md, sections 4 and 9.
+	Progress: what K.O.s and assists are worth, streaks and the paper crown. docs/v3/GAME.md, sections 4 and 9.
 ]]
 
 local Badges = require("./Badges")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SparringSystem: puts the dummies and the partner in their places and lets them act. Owner: CORE_KIT. Decisions:
+	SparringSystem: puts the dummies and the partner in their places and lets them act. Decisions:
 	Core/SparringBrain; numbers: Config.Practice; places: Config.Place.Training and BoardDummy.
 ]]
 

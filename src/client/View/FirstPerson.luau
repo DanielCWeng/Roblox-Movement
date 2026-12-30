@@ -1,6 +1,6 @@
 --!strict
 --[[
-	FirstPerson: your own arms stay in the picture when you zoom in all the way. Owner: CORE_FEEL.
+	FirstPerson: your own arms stay in the picture when you zoom in all the way.
 	Roblox's camera hides the whole body then; here the arms, and what the costume has fastened to them, are shown again.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Profiles: saved data, with session locking, through server/Vendor/ProfileStore. Owner: MODES. docs/v3/GAME.md, 14.
+	Profiles: saved data, with session locking, through server/Vendor/ProfileStore. docs/v3/GAME.md, 14.
 	Anything that gives a player something goes through here, on the server, and nowhere else.
 ]]
 

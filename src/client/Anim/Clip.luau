@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	Clip: a short way to write animations down. Owner: CORE_KIT. Every Poses module uses it.
+	Clip: a short way to write animations down. Every Poses module uses it.
 
 		Jab = Clip.new(24, { { 0, GUARD }, { 7, WINDUP, "Out" }, { 11, HIT, "In" }, { 24, GUARD, "InOut" } }, { Contact = 11 })
 

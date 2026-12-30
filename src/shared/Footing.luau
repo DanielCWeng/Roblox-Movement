@@ -1,6 +1,6 @@
 --!strict
 -- Footing: where the floor is under a body that shared/Mover carries, and how fast to go up or down to stay on it.
--- Owner: CORE_FEEL. Bodies never count as floor.
+-- Bodies never count as floor.
 
 local Walk = require("./Config").Feel.Walk
 

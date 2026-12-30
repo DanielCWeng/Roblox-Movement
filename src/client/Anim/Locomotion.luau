@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Locomotion: the lowest layer of the Animator: standing, walking, sprinting, jumping, landing. Owner: CORE_KIT.
+	Locomotion: the lowest layer of the Animator: standing, walking, sprinting, jumping, landing.
 	Steps follow the ground that was really covered, so feet don't slide. The hips turn towards where the body goes while the
 	chest keeps looking where it looks.
 ]]

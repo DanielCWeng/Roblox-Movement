@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Driver: the hands and feet of a body nobody plays. Owner: CORE_KIT. Whatever steers one says where to look, where to walk
+	Driver: the hands and feet of a body nobody plays. Whatever steers one says where to look, where to walk
 	and which button to press; from there on everything is as with a player (Body/InputIntake, Body/Puppets).
 ]]
 

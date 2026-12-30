@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Shoulder: how far the view stands beside the body. Owner: CORE_FEEL. With the lock on it looks over the right shoulder,
+	Shoulder: how far the view stands beside the body. With the lock on it looks over the right shoulder,
 	and in every mode it follows a part of the head's movement, so that leaps and falls are felt. Never into a wall.
 	Numbers: Config.Feel.Camera.
 ]]

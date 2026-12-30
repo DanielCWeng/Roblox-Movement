@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Panels: how a block of the map is cut before anything happens to it. Owner: MAP. Pure module; docs/v3/MAP.md, section 5.
+	Panels: how a block of the map is cut before anything happens to it. Pure module; docs/v3/MAP.md, section 5.
 
 	A block is divided into rows, each row into panels with joints that don't line up with the row below, a thick block into
 	layers as well. The same block is cut the same way on the server and on every client, so a message only has to name

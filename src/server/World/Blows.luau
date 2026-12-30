@@ -1,5 +1,5 @@
 --!strict
--- Blows: what the hits of a fight do to the map: things, walls, floor. Owner: MAP. Other lanes reach it through Place.
+-- Blows: what the hits of a fight do to the map: things, walls, floor. Everybody else reaches it through Place.
 
 local Bites = require("./Bites")
 local Breaks = require("./Breaks")

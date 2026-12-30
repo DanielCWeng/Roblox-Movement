@@ -1,8 +1,7 @@
 --!strict
 --[[
-	Own: what this client knows about its own fighter: stunned or not, which cooldowns run, which punch comes next. Owner:
-	CORE_FEEL. It is kept with the same pure modules the server uses, from the server's messages and from what Predict has
-	already started, so that a press can be judged here and now. The server has the last word on all of it.
+	Own: what this client knows about its own fighter: stunned or not, which cooldowns run, which punch comes next. It is
+	kept with the same pure modules the server uses, from the server's messages and from what Predict has already started, so that a press can be judged here and now. The server has the last word on all of it.
 ]]
 
 local ChessClock = require("@game/ReplicatedStorage/Shared/Core/ChessClock")

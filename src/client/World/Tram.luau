@@ -1,5 +1,5 @@
 --!strict
--- Tram: the Rook Express itself, a rook that lies down to run. Owner: MAP. Its roof is flat, and one can stand on it.
+-- Tram: the Rook Express itself, a rook that lies down to run. Its roof is flat, and one can stand on it.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

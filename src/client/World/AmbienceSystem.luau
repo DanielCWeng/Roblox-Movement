@@ -1,6 +1,6 @@
 --!strict
 --[[
-	AmbienceSystem: what a place sounds like when nobody does anything, and dust in the light. Owner: MAP.
+	AmbienceSystem: what a place sounds like when nobody does anything, and dust in the light.
 	docs/v3/MAP.md, section 2 names the sound of each district; the numbers are in MapSounds. Tells everybody else which
 	district we are in: Events.RegionEntered.
 ]]

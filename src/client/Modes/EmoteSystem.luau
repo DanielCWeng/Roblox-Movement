@@ -1,6 +1,6 @@
 --!strict
 --[[
-	EmoteSystem: shows who is doing which emote. Owner: MODES. The server writes it on the body: Emote = "<id>/<serial>/<place>/<room>",
+	EmoteSystem: shows who is doing which emote. The server writes it on the body: Emote = "<id>/<serial>/<place>/<room>",
 	place 1 for whoever began it. A character's own emote comes before a shared one of the same id. One's own ends
 	here, in the frame in which one wants to walk, without waiting for the server.
 ]]

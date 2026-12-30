@@ -1,7 +1,7 @@
 --!strict
 --[[
 	ArrowFan: the directions of Fifteen Arrows, from left to right. The server hits along them, clients draw them.
-	Owner: HIKARU. Pure module.
+	Pure module.
 ]]
 
 local ArrowFan = {}

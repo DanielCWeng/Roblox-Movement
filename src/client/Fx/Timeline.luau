@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Timeline: everything that is drawn for a moment and then gone. Owner: CORE_KIT. One loop for all effects.
+	Timeline: everything that is drawn for a moment and then gone. One loop for all effects.
 	draw(t) is called every frame with t from 0 to 1 and must show the same picture for the same t.
 ]]
 

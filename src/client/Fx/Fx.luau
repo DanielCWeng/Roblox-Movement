@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Fx: the shared effects. Owner: CORE_KIT. Everything is pooled, follows the look in docs/v3/ART.md, section 5, and
+	Fx: the shared effects. Everything is pooled, follows the look in docs/v3/ART.md, section 5, and
 	scales itself down by distance, crowd and device. Characters combine these and add their own shapes, made with
 	Pool (parts), Ink (flat shapes), Paper (things that fall) and Timeline (one draw function for the time from 0 to 1).
 

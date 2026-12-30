@@ -1,6 +1,6 @@
 --!strict
 --[[
-	PropsSystem: small things that move and that only the eye needs. Owner: MAP. Each is a module in Props/ that returns
+	PropsSystem: small things that move and that only the eye needs. Each is a module in Props/ that returns
 	function(folder): (now: number, dt: number) -> (); the step runs once a frame while somebody is near enough to see it.
 ]]
 

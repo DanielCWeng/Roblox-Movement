@@ -1,7 +1,7 @@
 --!strict
 --[[
-	DuelRound: one round on a duel board: bodies on their marks, the countdown, the fight, what is left to clear up. Owner:
-	MODES. docs/v3/GAME.md, section 6; numbers: Config.Game.Duel. Who has won and what comes next: DuelRun.
+	DuelRound: one round on a duel board: bodies on their marks, the countdown, the fight, what is left to clear up.
+	Who has won and what comes next: DuelRun. docs/v3/GAME.md, section 6; numbers: Config.Game.Duel.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

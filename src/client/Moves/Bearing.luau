@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Bearing: how a body carries itself apart from its moves: dashes, block, falling and getting up, being held, statuses,
-	the awakened look. Owner: CORE_KIT.
+	the awakened look.
 ]]
 
 local Animator = require("../Anim/Animator")

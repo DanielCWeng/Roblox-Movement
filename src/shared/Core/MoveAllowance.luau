@@ -1,6 +1,6 @@
 --!strict
 --[[
-	MoveAllowance: the arithmetic of the movement check: a bucket of studs. Owner: CORE_FEEL. Pure module.
+	MoveAllowance: the arithmetic of the movement check: a bucket of studs. Pure module.
 	Every permitted movement pours studs in, real movement takes them out. Below zero the body was too fast; the check acts only
 	far below, because a burst after a pause in the connection looks the same for a moment. Whoever goes on being too fast
 	gets there anyway, so there is no need to look at how long it lasts.

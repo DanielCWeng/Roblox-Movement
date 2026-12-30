@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Gait: how a body walks, sprints, brakes, turns round and keeps its momentum in the air. Owner: CORE_FEEL.
+	Gait: how a body walks, sprints, brakes, turns round and keeps its momentum in the air.
 	The player's client runs it for its own body, the server for dummies, so both walk alike. It knows the wish and the
 	rules and answers with a velocity; what carries the body there is Control/Movement and Body/Puppets.
 	Flat vectors are x and z. Numbers: Config.Feel.Walk. Pure module.

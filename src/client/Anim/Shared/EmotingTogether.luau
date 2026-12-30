@@ -1,5 +1,5 @@
 --!nonstrict
--- Shared poses: the curtain call, and what the second person does in a character's emotes for two. Owner: MODES.
+-- Shared poses: the curtain call, and what the second person does in a character's emotes for two.
 
 local Clip = require("../Clip")
 local Posture = require("../Posture")

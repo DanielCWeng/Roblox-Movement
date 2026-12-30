@@ -2,7 +2,7 @@
 --[[
 	BulletClock: the clocks of One Plus Zero, Hikaru's domain. A running clock means it is your turn. Acting stops yours, gives
 	a little time back and starts the others'. Dawdling on your turn is noticed, an empty clock is the flag.
-	Owner: HIKARU. Pure module; what happens to the bodies is in server/Characters/Hikaru/OnePlusZero.
+	Pure module; what happens to the bodies is in server/Characters/Hikaru/OnePlusZero.
 ]]
 
 export type Params = { ClockStart: number, ClockSpeed: number, IdleSeconds: number, ActionGives: number }

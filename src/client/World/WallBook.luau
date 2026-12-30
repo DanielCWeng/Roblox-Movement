@@ -1,7 +1,7 @@
 --!strict
 --[[
 	WallBook: one record for every wall this client has seen, made from the attributes of what stands for it: a part with the
-	tag "Wall" while it is whole, a model with the tag "Holes" once something is missing. Owner: MAP.
+	tag "Wall" while it is whole, a model with the tag "Holes" once something is missing.
 ]]
 
 local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")

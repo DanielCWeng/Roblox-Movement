@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Ground: the table top itself: felt mats and the wooden streets between them. Owner: MAP.
+	Ground: the table top itself: felt mats and the wooden streets between them.
 	The table shows as a dark joint around every mat and board, so no surface is larger than 40 studs and none lies on another.
 ]]
 

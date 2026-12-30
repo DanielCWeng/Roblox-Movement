@@ -1,7 +1,7 @@
 --!strict
 --[[
 	SettingsSync: what is changed in Settings goes to the server to be saved, and comes back from there on the next visit.
-	Owner: MODES. A slider changes sixty times a second; only the last value counts, and at most two messages a second go out.
+	A slider changes sixty times a second; only the last value counts, and at most two messages a second go out.
 ]]
 
 local HttpService = game:GetService("HttpService")

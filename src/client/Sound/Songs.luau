@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Songs: the game's music as patterns for the Sequencer. Owner: CORE_KIT. docs/v3/ART.md, section 9.
+	Songs: the game's music as patterns for the Sequencer. docs/v3/ART.md, section 9.
 	Until there are licensed recordings everything is played on what a chess room has: wood, a bell, a clock, a big drum.
 	Notes are semitones above the sound as it was recorded. Nobody has heard these yet: change them by ear.
 ]]

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Escapes: the two ways out when you can't act: the chess clock pays for getting up early, and "Simul" lets you burst out
-	when two different enemies hit you at once. Owner: CORE_FEEL. Both are the dash button. Rules: FEEL.md, section 5.
+	when two different enemies hit you at once. Both are the dash button. Rules: FEEL.md, section 5.
 ]]
 
 local ChessClock = require("@game/ReplicatedStorage/Shared/Core/ChessClock")

@@ -542,9 +542,7 @@ function Machine:input(name: string, down: boolean, position: any?)
 			end
 		end
 	end
-	local onButton = not processed
-			and self.player ~= nil
-			and Navigation.input(self, name, down, input)
+	local onButton = not processed and self.player ~= nil and Navigation.input(self, name, down, input)
 		or self:pointer(name, down, position or self.mousePosition, input)
 	if not onButton then
 		InputActions.key(self, name, down)

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Upkeep: what happens to every fighter in every step, whatever they do: statuses run out, health comes back, the
-	awakening ends, the plug-in gets its turn, and the player hears when the buttons have changed. Owner: CORE_KIT.
+	awakening ends, the plug-in gets its turn, and the player hears when the buttons have changed.
 ]]
 
 local Awakenings = require("./Awakenings")

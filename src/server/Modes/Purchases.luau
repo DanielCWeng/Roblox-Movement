@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Purchases: what is bought with Robux. Owner: MODES. Nothing here has an id until the owner makes the products, and what
+	Purchases: what is bought with Robux. Nothing here has an id until the owner makes the products, and what
 	has no id is never offered. A purchase is paid out once: its receipt is saved in the same profile as the Pawns, and Roblox is
 	only told "done" when that profile has really been saved.
 ]]

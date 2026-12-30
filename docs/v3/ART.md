@@ -215,7 +215,7 @@ Red lines: safe area. M1 is Brass and biggest. The HUD's own information sits in
 - **Hits:** three layers: crack, body, wood. Lower and later the heavier. Parry is the one bright metallic sound in the game.
 - **Silence is a sound.** Before every signature move 4 to 10 frames of nothing (`Sounds.hush`), in domains up to 0.7 s.
 - **Music:** a slow double bass and brushes in the town, quiet enough to hear steps. From the third fighter within 70 studs a hi-hat comes in, from the sixth a drum (`Sound/MusicSystem`). Duels: ticking clock, walking bass, last 15 s in double time. Character select: the same tune on a toy piano.
-- **Who starts what:** the town, awakenings and the clash start themselves. MODES starts `Duel`, `DuelEnd` and `Fanfare`, INTERFACE starts `Select`, with `Sounds.music(reason, name, priority)` and later `Sounds.music(reason)`.
+- **Who starts what:** the town, awakenings and the clash start themselves. `client/Modes` starts `Duel`, `DuelEnd` and `Fanfare`, the character select starts `Select`, with `Sounds.music(reason, name, priority)` and later `Sounds.music(reason)`.
 - **Awakening music** is played at the fighter, 90 studs, one at a time (the nearest wins). A style per character: Coach marching drums and stream synth; Visitor theremin and tuba; Bored King one cello note and a ticking; Quick Draw
   breakbeat from clock ticks; Cold Warrior a radio through a wall, then nothing; Wild Card game-show brass.
 - **We have no licensed music files yet.** Use only pieces found in Roblox's own free music library with a page we have seen, noted in THIRD_PARTY.md; until then the pieces are made of single sounds in code (a sequencer

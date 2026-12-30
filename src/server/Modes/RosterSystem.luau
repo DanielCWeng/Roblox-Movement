@@ -1,6 +1,5 @@
 --!strict
 -- RosterSystem: the player list that everybody sees, sent when something in it has changed, at most once a second.
--- Owner: MODES.
 
 local Bays = require("./Bays")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	MeleeSystem: connects everything in Body/ to the game: the two moves everybody shares, the buttons, the bodies of dummies,
-	and the rule that fighters don't bump into each other. Owner: CORE_FEEL.
+	and the rule that fighters don't bump into each other.
 ]]
 
 local PhysicsService = game:GetService("PhysicsService")

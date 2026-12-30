@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Dome: a half ball of square boards that fold up, row after row, like the lid of a chess box. Owner: CORE_KIT.
+	Dome: a half ball of square boards that fold up, row after row, like the lid of a chess box.
 	The same thing seen from inside (a scene) and from outside (the shell of a domain).
 ]]
 

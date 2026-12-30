@@ -1,6 +1,5 @@
 --!strict
 -- ShopSystem: buying, wearing, the emote wheel, titles and settings: everything one does with one's own things.
--- Owner: MODES.
 
 local Asks = require("./Asks")
 local Goods = require("./Goods")

@@ -1,5 +1,5 @@
 --[[
-	Fake: fills ClientState and Vitals the way MODES and a fight would, so that every screen can be looked at and tested
+	Fake: fills ClientState and Vitals the way the modes and a fight would, so that every screen can be looked at and tested
 	without either. The longest names a player can have and the longest texts the data files hold are in here on purpose.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Input: devices become buttons. Owner: CORE_FEEL. The touch buttons are drawn by Screens/Touch, which calls press.
+	Input: devices become buttons. The touch buttons are drawn by Screens/Touch, which calls press.
 	Button names are those of Net.Buttons, plus "Lock", "Emotes", "Players", "Menu" and "Interact", which stay on the client.
 ]]
 

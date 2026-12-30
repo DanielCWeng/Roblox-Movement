@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Bench: where the map's parts are made. Owner: MAP. Every builder gets one and works in its own coordinates:
+	Bench: where the map's parts are made. Every builder gets one and works in its own coordinates:
 	x right, y up, z towards the viewer, the origin in the middle of its floor. Sizes in studs, turns in degrees.
 
 		local bench = Bench.new(folder, CFrame.new(0, 0, -96))

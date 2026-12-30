@@ -1,7 +1,7 @@
 --!strict
 --[[
 	SubwaySystem: draws the train of the Bishop Line where the clock says it is, for its riders the line that goes by, and
-	what announces it: lamps, clocks, hum, bell. Owner: MAP. Who rides is decided by the server's system of the same name.
+	what announces it: lamps, clocks, hum, bell. Who rides is decided by the server's system of the same name.
 ]]
 
 local CollectionService = game:GetService("CollectionService")

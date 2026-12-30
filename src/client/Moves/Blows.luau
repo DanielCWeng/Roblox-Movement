@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Blows: what everybody sees, hears and feels when a move meets somebody. Owner: CORE_KIT.
+	Blows: what everybody sees, hears and feels when a move meets somebody.
 	The own punch already flashes when it touches somebody on this screen (expected); the server's word then adds the rest.
 	Shake and push of the camera belong to View/CameraSystem.
 ]]

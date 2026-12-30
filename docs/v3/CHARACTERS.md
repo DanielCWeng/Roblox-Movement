@@ -122,7 +122,7 @@ the reason two people who don't know each other will start walking at each other
 
 ## 6. How a move has to look
 
-Every move has four readable moments. A lane isn't done with a move until all four can be told apart in a still picture,
+Every move has four readable moments. A move isn't done until all four can be told apart in a still picture,
 in black, from 60 studs.
 
 1. **Wind-up.** One pose held long enough to be read; the weight goes away from the target. The slower the move, the bigger

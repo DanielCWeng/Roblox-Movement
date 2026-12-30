@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Dashes: side, back, front and chase dash as the server sees them: whether, how long, who can't be hit meanwhile, and the
-	strike at the end of a front dash. Owner: CORE_FEEL. The body itself is moved by its owner (Control/Predict) or, for
+	strike at the end of a front dash. The body itself is moved by its owner (Control/Predict) or, for
 	dummies, by Puppets. The rules are in docs/v3/FEEL.md, section 3.
 ]]
 

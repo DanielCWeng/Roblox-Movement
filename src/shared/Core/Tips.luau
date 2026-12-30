@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Tips: the one useful sentence on the K.O. card, from what happened just before. The first rule that fits is taken;
-	never the same twice in a row. docs/v3/GAME.md, section 5; texts: Config.Game.KnockoutCard. Owner: MODES. Pure.
+	never the same twice in a row. docs/v3/GAME.md, section 5; texts: Config.Game.KnockoutCard. Pure.
 ]]
 
 export type Facts = {

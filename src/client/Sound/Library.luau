@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Library: the shared sounds by name. Owner: CORE_KIT. Characters add their own in client/Characters/<Id>/Sounds.luau.
+	Library: the shared sounds by name. Characters add their own in client/Characters/<Id>/Sounds.luau.
 
 	Ids: free sounds by Pro Sound Effects (Roblox user 7462895450), each looked up on its public page
 	create.roblox.com/store/asset/<id> in December 2026. Nobody has heard them yet: choose by ear, change freely.

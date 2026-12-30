@@ -1,6 +1,6 @@
 --!strict
 --[[
-	WallBook: every wall that can break, and where it is. Owner: MAP. A wall is any solid part on a brittle bench
+	WallBook: every wall that can break, and where it is. A wall is any solid part on a brittle bench
 	(MapKit/Bench). Core/Panels says how it is cut; what only decorates it hangs on some of its panels.
 ]]
 

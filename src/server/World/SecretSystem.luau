@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SecretSystem: the nine secrets, the bell and everything else on the map one can put a hand on. Owner: MAP.
+	SecretSystem: the nine secrets, the bell and everything else on the map one can put a hand on.
 	docs/v3/MAP.md, section 6. Whoever finds something: Events.SecretFound; what that earns is up to Modes.
 	Telescope, busts and bay boards only matter to the player who uses them: client/World/PromptSystem answers those.
 ]]

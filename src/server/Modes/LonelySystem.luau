@@ -1,7 +1,7 @@
 --!strict
 --[[
 	LonelySystem: hardly anybody here: partners made of clockwork come and walk about the Board, until enough people have
-	come. Owner: MODES. docs/v3/GAME.md, section 4. The owner of a private server can ask for a number of them.
+	come. docs/v3/GAME.md, section 4. The owner of a private server can ask for a number of them.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

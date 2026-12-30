@@ -1,6 +1,6 @@
 --!strict
 --[[
-	MusicLine: how music is written down, for client/Sound/Sequencer. Owner: CORE_KIT. Pure module.
+	MusicLine: how music is written down, for client/Sound/Sequencer. Pure module.
 	A track is a line of 16 steps, a sixteenth each: "x" a stroke, "o" a quiet one, "." nothing, a digit from 1 a note of
 	Notes. Bars says which line is played in which bar; without it the lines follow each other.
 ]]

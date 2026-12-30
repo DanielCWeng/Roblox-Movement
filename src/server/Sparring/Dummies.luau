@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Dummies: wooden figures that do one thing, over and over, so that one can practise the answer to it. Owner: CORE_KIT.
+	Dummies: wooden figures that do one thing, over and over, so that one can practise the answer to it.
 	Numbers: Config.Practice.Dummy.
 ]]
 

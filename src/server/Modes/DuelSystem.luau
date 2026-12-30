@@ -1,5 +1,5 @@
 --!strict
--- DuelSystem: connects duels with the fight and with what players ask for. Owner: MODES.
+-- DuelSystem: connects duels with the fight and with what players ask for.
 
 local Players = game:GetService("Players")
 

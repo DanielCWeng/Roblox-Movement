@@ -1,5 +1,5 @@
 --!strict
--- AskSystem: opens the ear for what clients ask, and shows the door to those who send nothing but rubbish. Owner: MODES.
+-- AskSystem: opens the ear for what clients ask, and shows the door to those who send nothing but rubbish.
 -- Net refuses broken and too many messages without a word; a bad connection makes a handful of them, never thousands.
 
 local Asks = require("./Asks")

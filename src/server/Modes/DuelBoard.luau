@@ -1,5 +1,5 @@
 --!strict
--- DuelBoard: the big clock over a duel board, and keeping the two on it. Owner: MODES. The board itself is the map's.
+-- DuelBoard: the big clock over a duel board, and keeping the two on it. The board itself is the map's.
 
 local CollectionService = game:GetService("CollectionService")
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	BreakSystem: shows what breaks and what bodies do to walls. Owner: MAP.
+	BreakSystem: shows what breaks and what bodies do to walls.
 	When we ourselves fly or dash into something, or punch it, we don't wait for the server: it gives way on this screen
 	at once, so that nothing ever catches a dash. If the server doesn't agree within a second, it stands there again.
 	Which walls a throw of ours goes through the server says at its start ("Ahead"); they open when we get there.

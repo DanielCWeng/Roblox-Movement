@@ -1,7 +1,7 @@
 --!strict
 --[[
 	SettingValue: may a setting have this value? The server asks before it saves what a client sent, and the client before
-	it believes what was saved. The list of settings: Config.Settings. Owner: MODES. Pure.
+	it believes what was saved. The list of settings: Config.Settings. Pure.
 ]]
 
 export type Setting = {

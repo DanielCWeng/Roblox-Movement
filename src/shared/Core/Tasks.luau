@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Tasks: which three tasks a day has, and counting them. The same for everybody, from the date alone. Numbers and texts:
-	Config.Game.Tasks. Owner: MODES. Pure.
+	Config.Game.Tasks. Pure.
 ]]
 
 export type Task = { Id: string, Text: string, Goal: number }

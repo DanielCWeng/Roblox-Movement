@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Ghosts: what a fast body leaves behind: copies of its pose and ribbons. Owner: CORE_KIT.
+	Ghosts: what a fast body leaves behind: copies of its pose and ribbons.
 ]]
 
 local Build = require("../Model/Build")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	LimpBody: puts the points of Core/Limp onto the joints of a real R15 body. Owner: CORE_FEEL.
+	LimpBody: puts the points of Core/Limp onto the joints of a real R15 body.
 	The body starts from exactly the pose it has, so nothing jumps when it falls; when it gets up the limp pose is blended
 	into whatever the animation is doing by then. Works on Motor6D and on AnimationConstraint.
 ]]

@@ -1,5 +1,5 @@
 --!strict
--- Regions: which district of the map a point lies in. Owner: MAP. Pure module, for the server and the clients.
+-- Regions: which district of the map a point lies in. Pure module, for the server and the clients.
 
 local Place = require("../Config/Place")
 

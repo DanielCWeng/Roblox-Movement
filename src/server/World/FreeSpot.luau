@@ -1,5 +1,5 @@
 --!strict
--- FreeSpot: is there room for a body here, and if not, where is the nearest place with some? Owner: MAP.
+-- FreeSpot: is there room for a body here, and if not, where is the nearest place with some?
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")

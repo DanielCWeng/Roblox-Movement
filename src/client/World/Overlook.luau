@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Overlook: a slow look over the map, through the telescope on the Tower. Owner: MAP. Any step or hit ends it.
+	Overlook: a slow look over the map, through the telescope on the Tower. Any step or hit ends it.
 	The same flight can stand behind a title screen: Overlook.at(seconds) says where its camera is.
 ]]
 

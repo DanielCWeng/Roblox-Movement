@@ -1,6 +1,6 @@
 --!strict
 --[[
-	History: where everybody was a moment ago. Owner: CORE_FEEL.
+	History: where everybody was a moment ago.
 	An attack is judged at the time its owner saw: now, minus their ping, minus the smoothing, at most
 	Config.Feel.Network.MaxRewindSeconds. Dummies see the present.
 ]]

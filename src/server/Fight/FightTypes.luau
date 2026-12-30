@@ -1,6 +1,6 @@
 --!strict
 --[[
-	FightTypes: the server-side shapes that character plug-ins, FEEL, KIT, MODES and MAP share.
+	FightTypes: the server-side shapes that characters, bodies, moves, modes and the map share.
 	docs/v3/ARCHITECTURE.md, sections 4 and 5, explains how they are used.
 ]]
 

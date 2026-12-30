@@ -1,6 +1,6 @@
 --!strict
 --[[
-	FlightView: somebody else's dash, step or knockback as this client draws it. Owner: CORE_FEEL. Pure module.
+	FlightView: somebody else's dash, step or knockback as this client draws it. Pure module.
 
 	Positions of other players arrive late and in packets. The order to move arrives sooner and says everything, so the
 	path is drawn at once, and the body that arrives later is only watched: how far along is it, and has it come? What

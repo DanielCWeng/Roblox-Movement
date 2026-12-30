@@ -1,7 +1,7 @@
 --!strict
 --[[
 	ShotTools: what a stage can do beside poses and places: hold time, impact frames, shake, rim light, smears, colours.
-	Owner: SCENES. SceneStage makes one per shot and adds these functions to the stage. docs/v3/CUTSCENES.md, section 10.
+	SceneStage makes one per shot and adds these functions to the stage. docs/v3/CUTSCENES.md, section 10.
 
 	There are two times. The shot's clock always runs; what the shot shows follows its own time, which stands still in a
 	Hold. `inner` turns one into the other.

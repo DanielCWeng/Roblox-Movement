@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Bites: which panels a blow or a body reaches. Owner: MAP. A body takes a doorway along, a skill a round bite out of
+	Bites: which panels a blow or a body reaches. A body takes a doorway along, a skill a round bite out of
 	every wall that its shape touches and that nothing stands in front of.
 ]]
 

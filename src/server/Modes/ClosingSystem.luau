@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ClosingSystem: the server is about to stop. Owner: MODES. docs/v3/GAME.md, section 15. Everybody sees a card, duels end
+	ClosingSystem: the server is about to stop. docs/v3/GAME.md, section 15. Everybody sees a card, duels end
 	without a result, and ProfileStore saves all profiles by itself before it lets the server go.
 ]]
 

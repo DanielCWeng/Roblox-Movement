@@ -1,6 +1,6 @@
 --!strict
 --[[
-	WatchCameraSystem: while one watches somebody, the camera circles around them instead. Owner: MODES. The server says whom
+	WatchCameraSystem: while one watches somebody, the camera circles around them instead. The server says whom
 	(ClientState.State.Watching) and has the map around them sent here; zooming and turning stay with the player.
 ]]
 

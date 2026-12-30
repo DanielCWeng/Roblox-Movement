@@ -1,6 +1,6 @@
 --!strict
 --[[
-	SceneRules: which version of a cutscene is shown. docs/v3/CUTSCENES.md, section 3. Owner: CORE_KIT. Pure module.
+	SceneRules: which version of a cutscene is shown. docs/v3/CUTSCENES.md, section 3. Pure module.
 	Everybody involved gets the same one, because everybody has to be free on the same tick.
 ]]
 

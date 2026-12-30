@@ -1,5 +1,5 @@
 --!strict
--- TutorialSystem: starts, skips and ends lessons, and pays for the first one. Owner: MODES. The lesson itself: Lesson.
+-- TutorialSystem: starts, skips and ends lessons, and pays for the first one. The lesson itself: Lesson.
 
 local RunService = game:GetService("RunService")
 

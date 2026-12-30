@@ -30,7 +30,8 @@ local MOST_SECONDS = 180 -- a fight longer than this counts as a draw
 local HELPLESS_SECONDS = 7 -- out of action for so long outside a scene: something has hung
 local CAST_SECONDS = 12
 local QUIET_SECONDS = 20 -- nobody hits anybody for so long: is one of them stuck?
-local STRAYED = 50 -- studs from the middle of their arena: put back into it, the empty map ends somewhere
+local FLOOR = 200 -- a slab high over the town: its ground has stairs and drawers to fall into
+local STRAYED = 50 -- studs from the middle of their arena: put back into it
 local FREE_FRAMES = 6 -- able to act for so long ends a combo
 
 local stage = Stage.new({ players = {}, serverFps = 30, set = { "Place.Empty=true" } })
@@ -51,6 +52,13 @@ local random = Types.Random.new(SEED)
 for _ = 1, SEED * 7 do
 	server.random:NextNumber() -- the brains roll their dice with it: another seed is another evening
 end
+run(function()
+	local floor = server.globals.Instance.new("Part")
+	floor.Anchored = true
+	floor.Size = Vector3.new(500, 4, 500)
+	floor.Position = Vector3.new(0, FLOOR - 2, 0)
+	floor.Parent = server.globals.workspace
+end)
 run(function()
 	for _, fighter in table.clone(fighters.all()) do
 		sparring.removePartner(fighter)
@@ -192,7 +200,7 @@ events.KnockedOut:Connect(function(victim)
 end)
 
 local function middleOf(spot: number): any
-	return Vector3.new(((spot - 1) % 3 - 1) * APART * 2, 0, (math.floor((spot - 1) / 3) - 0.5) * APART * 2)
+	return Vector3.new(((spot - 1) % 3 - 1) * APART * 2, FLOOR, (math.floor((spot - 1) / 3) - 0.5) * APART * 2)
 end
 
 local function cornerOf(spot: number, index: number): any

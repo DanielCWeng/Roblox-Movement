@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Stone Table Park: felt for grass, bottle brushes for trees, a saucer for a pond, and a hill of felt coasters with a bandstand.
-	Owner: MAP. Under the largest stone table is a hatch (SecretSystem).
+	Under the largest stone table is a hatch (SecretSystem).
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")

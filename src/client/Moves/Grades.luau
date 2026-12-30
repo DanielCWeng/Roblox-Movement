@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Grades: which badge a blow earns when the move's own data doesn't name one. Owner: CORE_KIT.
+	Grades: which badge a blow earns when the move's own data doesn't name one.
 	Book: the first hit between two people who had left each other alone. Best: all four punches landed on one person.
 	Excellent: one skill hit two people. Good: a skill blocked. Mistake: parried or countered. Miss: a skill up close that
 	touched nobody. Blows and Casts ask; Fx.badge shows.

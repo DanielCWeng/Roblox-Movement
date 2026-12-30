@@ -1,5 +1,5 @@
 --!strict
--- VitalsSystem: keeps Vitals up to date from the server's messages. Owner: CORE_KIT.
+-- VitalsSystem: keeps Vitals up to date from the server's messages.
 
 local RunService = game:GetService("RunService")
 

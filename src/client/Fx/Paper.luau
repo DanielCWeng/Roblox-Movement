@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Paper: squares of paper and chips of wood that fly, fall, and lie on the floor for a moment. Owner: CORE_KIT.
+	Paper: squares of paper and chips of wood that fly, fall, and lie on the floor for a moment.
 	Moved by us and not by the physics engine: hundreds of them cost next to nothing and never push anybody.
 ]]
 

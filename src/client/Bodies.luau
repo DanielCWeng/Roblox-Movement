@@ -1,5 +1,5 @@
 --!strict
--- Bodies: every fighter this client can see. Owner: CORE_KIT. Finds models by the attribute FighterId.
+-- Bodies: every fighter this client can see. Finds models by the attribute FighterId.
 
 local Players = game:GetService("Players")
 

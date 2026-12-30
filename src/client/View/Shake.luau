@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Shake: how the picture trembles. Owner: CORE_FEEL. Place and roll only, never pitch or yaw: those would turn your aim.
+	Shake: how the picture trembles. Place and roll only, never pitch or yaw: those would turn your aim.
 	Numbers: Config.Feel.Shake.
 ]]
 

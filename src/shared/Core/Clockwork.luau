@@ -2,7 +2,7 @@
 --[[
 	Clockwork: everything on the map that moves by the clock, as functions of the time all machines share
 	(workspace:GetServerTimeNow()). The server judges with it, every client draws with it, so nothing has to be sent.
-	Owner: MAP. Pure module. Numbers: Config.Place.
+	Pure module. Numbers: Config.Place.
 ]]
 
 local Place = require("../Config/Place")

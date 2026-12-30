@@ -1,7 +1,7 @@
 --!strict
 --[[
 	ExpectedHit: whom the own move touches on this screen, before the server has said so, for the first spark and the first frames
-	of hitstop. Owner: CORE_FEEL. It decides nothing: the server's answer replaces it.
+	of hitstop. It decides nothing: the server's answer replaces it.
 ]]
 
 local Aim = require("./Aim")

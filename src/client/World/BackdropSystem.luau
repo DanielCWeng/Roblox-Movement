@@ -1,6 +1,6 @@
 --!strict
 --[[
-	BackdropSystem: keeps the study around the player. Owner: MAP. The duel boards are far away from the town but stand in the
+	BackdropSystem: keeps the study around the player. The duel boards are far away from the town but stand in the
 	same room, so the room goes along. Every ten minutes a cat walks by above.
 ]]
 

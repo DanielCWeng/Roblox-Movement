@@ -7,7 +7,7 @@
 	that looked clean on the attacker's screen counts. What the defender saw is the business of Body/LateDefence.
 
 	Values are opaque: the caller supplies a lerp function (Vector3:Lerp in Roblox, a plain function in tests).
-	Owner: CORE_FEEL. Pure module.
+	Pure module.
 ]]
 
 local LagComp = {}

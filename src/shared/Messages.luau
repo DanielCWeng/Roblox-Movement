@@ -1,7 +1,6 @@
 --!strict
 --[[
 	Messages: what the server says to clients, by Net channel. Only shapes, no code. Clients' own messages are in Net.
-	CORE_FEEL and CORE_KIT build the two ends of these at the same time, so a change here needs both.
 	Every message is a table with Kind. Times (At) are workspace:GetServerTimeNow(). Fighters are sent by their Id.
 	docs/v3/ARCHITECTURE.md, section 6, says who sends what and when.
 ]]

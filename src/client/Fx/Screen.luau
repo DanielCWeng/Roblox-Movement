@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Screen: effects on the whole picture: flash, speed lines, tint. Owner: CORE_KIT.
+	Screen: effects on the whole picture: flash, speed lines, tint.
 	The limits protect people who react to flicker: two flashes a second at most, never strong, never saturated red.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Puppets: the bodies of dummies and partners, which have no player whose client could move them. Owner: CORE_FEEL.
+	Puppets: the bodies of dummies and partners, which have no player whose client could move them.
 	They walk with the same Gait, are carried by the same Mover and turned by the same Turner as a player's body, only on the
 	server. Whoever controls one says where it wants to go with Puppets.steer; attacks go through InputIntake.press.
 ]]

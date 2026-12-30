@@ -1,6 +1,6 @@
 --!strict
 --[[
-	MovePlayer: moves and emotes on demand, for menus, training and Modes. Owner: CORE_KIT.
+	MovePlayer: moves and emotes on demand, for menus, training and Modes.
 	What the server says is shown by MovesSystem, with Casts (moves), Blows (hits), Bearing (dash, block, falls, statuses),
 	Flights (shots, minions), Knockouts and Cues, which runs the characters' effect functions.
 ]]

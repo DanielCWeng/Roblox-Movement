@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Blame: who has hurt somebody lately, and with what. For the K.O. card, and for people who leave in the middle of a
-	fight. Owner: MODES. Pure; the attackers are whatever the caller uses to tell people apart, nil for walls and trams.
+	fight. Pure; the attackers are whatever the caller uses to tell people apart, nil for walls and trams.
 ]]
 
 export type Record<T> = { By: T?, Move: string, Amount: number, At: number }

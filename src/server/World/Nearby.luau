@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Nearby: finds what stands around a point without looking at the whole town. Owner: MAP. Things are entered once with
+	Nearby: finds what stands around a point without looking at the whole town. Things are entered once with
 	the room they take up, in the cubes of a coarse lattice.
 ]]
 

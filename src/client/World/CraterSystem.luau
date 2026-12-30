@@ -1,6 +1,6 @@
 --!strict
 --[[
-	CraterSystem: where the floor has taken a blow, its tiles stand up around a dark patch. Owner: MAP. The server only
+	CraterSystem: where the floor has taken a blow, its tiles stand up around a dark patch. The server only
 	leaves a note with the tag "Crater" (server/World/Craters); the floor stays as it is, one walks over all of this.
 ]]
 

@@ -1,5 +1,5 @@
 --!nonstrict
--- The Training Dummy moves like everybody else (SharedPoses); only its throw is its own. Owner: CORE_KIT.
+-- The Training Dummy moves like everybody else (SharedPoses); only its throw is its own.
 
 local Clip = require("../../Anim/Clip")
 local Posture = require("../../Anim/Posture")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Doubles: the figures of a scene. Owner: CORE_KIT. Whoever is in a scene sees copies of everybody in it, which can be put
+	Doubles: the figures of a scene. Whoever is in a scene sees copies of everybody in it, which can be put
 	anywhere without asking who controls their physics; the real bodies are invisible meanwhile, on this client only.
 ]]
 

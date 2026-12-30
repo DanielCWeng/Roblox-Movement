@@ -4,9 +4,6 @@ local roblox = require("@lune/roblox")
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local Arena = require("./Arena")
 
--- server/Fight/Behaviours
-local SHARED = { Strike = true, Projectile = true, Barrage = true, Grab = true, Counter = true, Domain = true }
-
 return function(T)
 	local arena = Arena.new()
 	local sparring = arena:get("Sparring.Sparring")
@@ -55,15 +52,6 @@ return function(T)
 		arena:run(function()
 			arena:get("Fight.Hits").deal(player(), victim, hit, { MoveId = "M1_1" })
 		end)
-	end
-	local function knowsItsSkills(fighter: any): boolean
-		for _, id in fighter.Slots do
-			local kind = fighter.Character.Moves[id].Kind
-			if not fighter.Kit.Moves[kind] and not SHARED[kind] then
-				return false
-			end
-		end
-		return true
 	end
 	arena:frames(60)
 
@@ -184,10 +172,7 @@ return function(T)
 					end
 				end
 				assert(punches >= 6, `{punches} punches in 20 seconds`)
-				-- Skills whose lane has not written them yet are refused, and that is not the partner's fault.
-				if knowsItsSkills(partner) then
-					assert(skills >= 2, `{skills} skills in 20 seconds`)
-				end
+				assert(skills >= 2, `{skills} skills in 20 seconds`)
 				assert(lowest < own.State.maxHp, "never touched anybody")
 			end)
 		end
@@ -225,13 +210,7 @@ return function(T)
 		end)
 
 		T.it("nothing went wrong on the way", function()
-			local real = {}
-			for _, line in arena:errors() do
-				if not string.find(line, "has no behaviour for") then -- characters whose lane is not done yet
-					table.insert(real, line)
-				end
-			end
-			T.eq(table.concat(real, "\n"), "")
+			T.eq(table.concat(arena:errors(), "\n"), "")
 		end)
 	end)
 end

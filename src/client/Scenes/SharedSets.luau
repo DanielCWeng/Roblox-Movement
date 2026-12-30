@@ -1,5 +1,5 @@
 --!strict
--- Places for single shots of the scenes that belong to nobody. Owner: CORE_KIT. As ClientTypes.World.Sets.
+-- Places for single shots of the scenes that belong to nobody. As ClientTypes.World.Sets.
 
 local Build = require("../Model/Build")
 local ClientTypes = require("../ClientTypes")

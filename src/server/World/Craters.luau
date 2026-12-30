@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Craters: where the floor has taken a blow. Owner: MAP. The floor itself never opens: a crater is only a note in the
+	Craters: where the floor has taken a blow. The floor itself never opens: a crater is only a note in the
 	folder "Craters", and the clients tilt a few tiles around it (client/World/Craters).
 ]]
 

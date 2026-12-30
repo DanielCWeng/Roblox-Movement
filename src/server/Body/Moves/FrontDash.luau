@@ -1,6 +1,6 @@
 --!strict
 --[[
-	FrontDash: the strike at the end of a front dash. Owner: CORE_FEEL. Body/Dashes starts it when the dasher has arrived.
+	FrontDash: the strike at the end of a front dash. Body/Dashes starts it when the dasher has arrived.
 	A hit opens a string, a blocked one leaves the dasher open the longest, a miss somewhere in between.
 ]]
 

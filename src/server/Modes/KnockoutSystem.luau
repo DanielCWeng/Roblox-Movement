@@ -1,6 +1,6 @@
 --!strict
 --[[
-	KnockoutSystem: what a K.O. in town means: who is paid, what the loser gets to see, and how they come back. Owner: MODES.
+	KnockoutSystem: what a K.O. in town means: who is paid, what the loser gets to see, and how they come back.
 	docs/v3/GAME.md, sections 4 and 5. Duels and the lesson look after their own.
 ]]
 

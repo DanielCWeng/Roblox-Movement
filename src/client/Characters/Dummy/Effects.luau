@@ -1,5 +1,5 @@
 --!strict
--- The pawn that the Training Dummy throws. Owner: CORE_KIT.
+-- The pawn that the Training Dummy throws.
 
 local ClientTypes = require("../../ClientTypes")
 local Fx = require("../../Fx/Fx")

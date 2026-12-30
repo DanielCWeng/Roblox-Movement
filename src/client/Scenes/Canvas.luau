@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Canvas: a sheet of paper right in front of the lens, to draw flat pictures on. Owner: SCENES.
+	Canvas: a sheet of paper right in front of the lens, to draw flat pictures on.
 	x goes right and y up from the middle of the picture; 1 is half its height, so the edges are at y = -1 and 1 and, on a
 	wide screen, at about x = -1.8 and 1.8. Drawn anew every frame: whatever isn't drawn again is gone.
 	Layers: 0 is the paper, higher ones lie on top. Figures (Scenes/Figures) are between BEHIND and FRONT.

@@ -1,5 +1,5 @@
 --!strict
--- The Playing Hall: a cigar box in which a tournament is held. Owner: MAP. docs/v3/MAP.md, section 2. Its front looks to +z.
+-- The Playing Hall: a cigar box in which a tournament is held. docs/v3/MAP.md, section 2. Its front looks to +z.
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")

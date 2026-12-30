@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Flights: draws what flies and walks by itself: shots and minions. Owner: CORE_KIT.
+	Flights: draws what flies and walks by itself: shots and minions.
 	Where they are is computed here; what they look like is the character's effect named by `Look`. It gets
 	cue.Data.Each(function(at, dt)), called in every frame with the place, and for minions cue.Data.Said(function(cue, data)).
 	When it is over, `<Look>End` runs where it ended, with the victim if there is one.

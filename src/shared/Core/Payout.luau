@@ -1,6 +1,6 @@
 --!strict
 -- Payout: K.O.s on the same person again and again are worth less, so that nobody farms a friend. Numbers:
--- Config.Game.Xp. Owner: MODES. Pure.
+-- Config.Game.Xp. Pure.
 
 export type Rules = { SamePlayerFull: number, SamePlayerSeconds: number, SamePlayerRest: number }
 

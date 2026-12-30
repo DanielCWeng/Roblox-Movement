@@ -1,5 +1,5 @@
 --!strict
--- SlowMotion: slows single fighters, never the server. Owner: CORE_FEEL. Fighters.time follows it.
+-- SlowMotion: slows single fighters, never the server. Fighters.time follows it.
 
 local FightTypes = require("../Fight/FightTypes")
 local Net = require("@game/ReplicatedStorage/Shared/Net")

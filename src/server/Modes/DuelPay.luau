@@ -1,5 +1,5 @@
 --!strict
--- DuelPay: what a finished duel changes: rating, wins and losses, Pawns and XP, tasks and titles. Owner: MODES.
+-- DuelPay: what a finished duel changes: rating, wins and losses, Pawns and XP, tasks and titles.
 
 local Badges = require("./Badges")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

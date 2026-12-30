@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Sounds: plays sounds by name. Owner: CORE_KIT. Names come from Library and from each character's Sounds module.
+	Sounds: plays sounds by name. Names come from Library and from each character's Sounds module.
 	Layers, a little random pitch, never the same file twice in a row, volume groups, pooling. A sound that fails to load is
 	silent and never an error.
 

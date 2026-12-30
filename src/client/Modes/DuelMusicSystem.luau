@@ -1,5 +1,5 @@
 --!strict
--- DuelMusicSystem: a duel has its own music, the last seconds of a round another, and a won duel a fanfare. Owner: MODES.
+-- DuelMusicSystem: a duel has its own music, the last seconds of a round another, and a won duel a fanfare.
 
 local RunService = game:GetService("RunService")
 

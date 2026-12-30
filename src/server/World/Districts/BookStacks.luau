@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Opening Theory: terraces of giant books at 5, 10, 16 and 24, joined by ramps of open pages, under a reading lamp.
-	Owner: MAP. No real title and no real author anywhere. The ribbon at the top leads to the roof of the Playing Hall.
+	No real title and no real author anywhere. The ribbon at the top leads to the roof of the Playing Hall.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")

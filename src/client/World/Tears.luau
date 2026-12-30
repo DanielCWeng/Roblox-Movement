@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Tears: the shape of damage on a wall: the torn edge of a hole by material, and cracks. Owner: MAP. Every part comes from
+	Tears: the shape of damage on a wall: the torn edge of a hole by material, and cracks. Every part comes from
 	the Pool and goes into the list it is given; Scars decides which walls are drawn.
 ]]
 

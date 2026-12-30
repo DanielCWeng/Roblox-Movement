@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Overlay: the last touch on a body's joints, after its animation. Owner: CORE_FEEL.
+	Overlay: the last touch on a body's joints, after its animation.
 	It never moves a real body, only the picture: somebody else's dash or knockback is drawn before their position arrives,
 	corrections are worn off softly, a body in hitstop shakes, and one that is down goes limp and gets up again.
 	Anim/AnimatorSystem calls apply for every body right after it has written its pose.

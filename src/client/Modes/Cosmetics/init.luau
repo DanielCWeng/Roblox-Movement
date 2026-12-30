@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Cosmetics: shows a K.O. effect or a trail on a figure that only stands there, for the Pawn Shop. Owner: MODES.
+	Cosmetics: shows a K.O. effect or a trail on a figure that only stands there, for the Pawn Shop.
 	In the game itself CosmeticsSystem shows them, on the bodies the server has marked.
 ]]
 

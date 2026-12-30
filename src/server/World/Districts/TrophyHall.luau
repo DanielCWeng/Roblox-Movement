@@ -1,7 +1,7 @@
 --!strict
 --[[
 	The Trophy Rotunda: a round hall under an open ring one can walk on, with a cup in the middle that is a little dented.
-	Owner: MAP. Six ways in, six niches between them: one for each character.
+	Six ways in, six niches between them: one for each character.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")

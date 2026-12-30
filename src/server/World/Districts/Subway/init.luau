@@ -1,6 +1,6 @@
 --!strict
 --[[
-	The Bishop Line: a subway under the table. Owner: MAP. docs/v3/MAP.md, section 10. Entrance builds what one sees from the
+	The Bishop Line: a subway under the table. docs/v3/MAP.md, section 10. Entrance builds what one sees from the
 	street and the stairs, Station the platforms, Tunnel the line between them, Hull what is solid about the train, which the
 	clients draw (client/World/SubwaySystem). Every file works in the coordinates of the town, with y = 0 on the platforms.
 ]]

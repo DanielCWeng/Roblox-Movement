@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Tell: who hears about what. Owner: CORE_KIT. Everything the fight says to clients goes through here, so that nobody
+	Tell: who hears about what. Everything the fight says to clients goes through here, so that nobody
 	else has to think about distance, arenas and people who are only watching.
 ]]
 

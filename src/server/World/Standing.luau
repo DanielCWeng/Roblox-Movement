@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Standing: chess pieces that stand on the map. Owner: MAP. The outlines are the game's own (client/Model/Pieces, so that
+	Standing: chess pieces that stand on the map. The outlines are the game's own (client/Model/Pieces, so that
 	every rook is the same rook); here they are nailed down and get a body one can lean on.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Shapes: chess pieces and clock digits as flat cut-outs, for impact frames. Owner: SCENES.
+	Shapes: chess pieces and clock digits as flat cut-outs, for impact frames.
 	A shape is a list of slabs and discs, one unit tall, its foot at 0; `Shapes.draw` puts it on a sheet with an edge around it.
 ]]
 

@@ -1,6 +1,6 @@
 # Feel: how the game answers your hands
 
-Owner of everything here: lane CORE_FEEL. All numbers are in `src/shared/Config/Feel.luau`; this page explains them and says
+All numbers are in `src/shared/Config/Feel.luau`; this page explains them and says
 how the pieces work together. f = frames at 60 per second. Where both give a number and they differ, the config is right.
 
 **The three promises**

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	A way down from the street: two pawns with lit heads, a sign, a hole in the table, stairs. Owner: MAP.
+	A way down from the street: two pawns with lit heads, a sign, a hole in the table, stairs.
 	The stairs are as wide as a street and no steeper than a ramp of the books, so one can fight and dash on them.
 ]]
 

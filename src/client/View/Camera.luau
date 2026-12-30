@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Camera: shoulder, shake, field of view, and who may move the camera. Owner: CORE_FEEL.
+	Camera: shoulder, shake, field of view, and who may move the camera.
 	Roblox's own camera does orbit, zoom, touch and stick. This module adds to it one step later each frame; it takes its
 	direction back from CurrentCamera, so turning the camera means turning that.
 ]]

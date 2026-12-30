@@ -1,6 +1,6 @@
 --!strict
 --[[
-	A station: platforms as wide as a street on one or both sides of the track, vaulted, lit by strips of warm light. Owner: MAP.
+	A station: platforms as wide as a street on one or both sides of the track, vaulted, lit by strips of warm light.
 	In the middle of a platform nothing stands: what there is stands along the wall, and most of it breaks.
 ]]
 

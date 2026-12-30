@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Titles: who has earned which, and the deeds that lead there. Owner: MODES. Characters report through Events.Deed; what
+	Titles: who has earned which, and the deeds that lead there. Characters report through Events.Deed; what
 	happens in duels is reported by Duels. Ranks are titles too: their id is their name, and the K.O.s decide.
 ]]
 

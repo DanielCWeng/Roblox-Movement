@@ -1,5 +1,5 @@
 --!strict
--- Place: what the rest of the game may ask of the map. Owner: MAP. The plan is Config.Place, the design docs/v3/MAP.md.
+-- Place: what the rest of the game may ask of the map. The plan is Config.Place, the design docs/v3/MAP.md.
 
 local Blows = require("./Blows")
 local Config = require("@game/ReplicatedStorage/Shared/Config")

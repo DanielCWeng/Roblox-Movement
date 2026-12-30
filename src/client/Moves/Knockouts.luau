@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Knockouts: whoever is knocked out turns into a wooden chess piece of their character's kind, tips over and falls apart
-	into squares. Owner: CORE_KIT. Whoever did it may have bought another ending; client/Modes puts those into Endings.
+	into squares. Whoever did it may have bought another ending; client/Modes puts those into Endings.
 ]]
 
 local Bodies = require("../Bodies")

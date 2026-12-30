@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Domains: opens, runs and closes them, and Fischer's way in. Owner: CORE_KIT.
+	Domains: opens, runs and closes them, and Fischer's way in.
 	The rules of one domain are in the character's Kit.Domain; its looks are in client/Characters/<Id>/World.
 	The solid rooms are in Interiors, two owners at once in Clash.
 ]]

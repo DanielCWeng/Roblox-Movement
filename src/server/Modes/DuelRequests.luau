@@ -1,6 +1,6 @@
 --!strict
 --[[
-	DuelRequests: asking somebody for a duel, and their answer. Owner: MODES. docs/v3/GAME.md, section 6.
+	DuelRequests: asking somebody for a duel, and their answer. docs/v3/GAME.md, section 6.
 	Whoever is in a fight hears of it when the fight is over.
 ]]
 

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Interior: what a domain looks like, from inside and from outside: builds the owner's World where the server has put its
-	invisible room, lights it, and takes it down again. Owner: CORE_KIT.
+	invisible room, lights it, and takes it down again.
 ]]
 
 local Bodies = require("../Bodies")

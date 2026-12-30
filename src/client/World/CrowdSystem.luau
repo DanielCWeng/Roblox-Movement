@@ -1,6 +1,6 @@
 --!strict
 --[[
-	CrowdSystem: the paper spectators round a duel board jump up when somebody is knocked out. Owner: MAP.
+	CrowdSystem: the paper spectators round a duel board jump up when somebody is knocked out.
 	docs/v3/MAP.md, section 7. The server puts them there (server/World/DuelBoards, tag "Spectator").
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	LockOn: what the lock button does, and on a gamepad the camera that keeps an enemy in view. Owner: CORE_FEEL.
+	LockOn: what the lock button does, and on a gamepad the camera that keeps an enemy in view.
 	With an enemy near the middle of the screen R3 locks on to them; a flick of the right stick goes to the next one; R3
 	again, distance, a wall or a K.O. ends it. Numbers: Config.Feel.Aim.
 ]]

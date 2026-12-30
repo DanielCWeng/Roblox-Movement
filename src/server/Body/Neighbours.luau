@@ -1,5 +1,5 @@
 --!strict
--- Neighbours: who stands close to a body, as Core/RoomAhead wants it. Owner: CORE_FEEL.
+-- Neighbours: who stands close to a body, as Core/RoomAhead wants it.
 
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Things: what can be struck without being a fighter: minions, the shell of a domain. Owner: CORE_KIT.
+	Things: what can be struck without being a fighter: minions, the shell of a domain.
 	A thing is an upright cylinder on the floor. Attacks find it with the same shapes as people.
 ]]
 

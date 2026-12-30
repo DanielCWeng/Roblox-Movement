@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Asks: what clients may ask for, by name. Owner: MODES. Net has already looked at shape and rate; here a request gets to
+	Asks: what clients may ask for, by name. Net has already looked at shape and rate; here a request gets to
 	whoever answers it, if it brings the right kind of value. Unknown names are ignored: that is the rule for all wishes that
 	make no sense. The list: docs/v3/GAME.md, section 13.
 		Asks.on("Duel", "Number", function(session, userId) ... end)

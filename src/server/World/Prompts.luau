@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Prompts: the small cards that say what one can do with a thing nearby. Owner: MAP. One look for all of them, drawn by
+	Prompts: the small cards that say what one can do with a thing nearby. One look for all of them, drawn by
 	client/World/PromptSystem. The key is E, the left stick pressed on a gamepad, a tap on a phone.
 ]]
 

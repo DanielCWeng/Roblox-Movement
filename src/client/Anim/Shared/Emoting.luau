@@ -1,5 +1,5 @@
 --!nonstrict
--- Shared poses: the emotes that belong to nobody. Owner: MODES. Those for several people: EmotingTogether.
+-- Shared poses: the emotes that belong to nobody. Those for several people: EmotingTogether.
 -- Props, sounds and which emote plays which pose: client/Modes/SharedEmotes.
 
 local Clip = require("../Clip")

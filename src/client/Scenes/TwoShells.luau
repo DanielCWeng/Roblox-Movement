@@ -1,7 +1,7 @@
 --!strict
 --[[
 	TwoShells: a clash of two domains as everybody outside sees it: one box, half in the colours of each, with a bright seam
-	that wanders with the score. Owner: CORE_KIT.
+	that wanders with the score.
 ]]
 
 local Build = require("../Model/Build")

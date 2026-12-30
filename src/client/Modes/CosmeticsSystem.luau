@@ -1,5 +1,5 @@
 --!strict
--- CosmeticsSystem: K.O. effects and trails somebody has bought, as the server writes them on the bodies. Owner: MODES.
+-- CosmeticsSystem: K.O. effects and trails somebody has bought, as the server writes them on the bodies.
 -- docs/v3/GAME.md, section 10. In a duel, whoever has chosen few effects doesn't see those of the other one.
 
 local RunService = game:GetService("RunService")

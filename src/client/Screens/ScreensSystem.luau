@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ScreensSystem: draws the interface. Owner: INTERFACE. Every module directly in this folder is a screen; to add one, add
+	ScreensSystem: draws the interface. Every module directly in this folder is a screen; to add one, add
 	a file. There are two kinds:
 
 	Something that lies over the game:

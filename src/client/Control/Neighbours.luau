@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Neighbours: whom a body can bump into, as they are drawn on this screen. Owner: CORE_FEEL. Fighters don't collide; steps and
+	Neighbours: whom a body can bump into, as they are drawn on this screen. Fighters don't collide; steps and
 	dashes stop short of these, and feet that stand too close drift apart.
 ]]
 

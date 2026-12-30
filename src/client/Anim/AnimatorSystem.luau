@@ -1,5 +1,5 @@
 --!strict
--- AnimatorSystem: moves everybody's joints once a frame, after the bodies' own movement. Owner: CORE_KIT.
+-- AnimatorSystem: moves everybody's joints once a frame, after the bodies' own movement.
 
 local RunService = game:GetService("RunService")
 

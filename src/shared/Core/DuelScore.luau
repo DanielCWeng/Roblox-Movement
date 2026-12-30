@@ -1,6 +1,6 @@
 --!strict
 -- DuelScore: rounds won, and when the duel is over. Best of three; rounds in which both fall are played again, but not
--- for ever. Numbers: Config.Game.Duel. Owner: MODES. Pure. The two sides are 1 and 2.
+-- for ever. Numbers: Config.Game.Duel. Pure. The two sides are 1 and 2.
 
 export type Rules = { BestOf: number, DrawnRoundsAreADraw: number }
 export type Score = { Won: { number }, Drawn: number, Round: number }

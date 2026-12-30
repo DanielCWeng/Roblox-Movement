@@ -1,6 +1,6 @@
 --!strict
 --[[
-	DuelRun: one duel from the handshake to the way home. Owner: MODES. docs/v3/GAME.md, section 6; numbers:
+	DuelRun: one duel from the handshake to the way home. docs/v3/GAME.md, section 6; numbers:
 	Config.Game.Duel. A duel is one thread that waits for things to happen; whoever ends it early calls decide.
 ]]
 

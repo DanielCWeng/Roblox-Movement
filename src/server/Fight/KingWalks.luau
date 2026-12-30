@@ -1,6 +1,6 @@
 --!strict
 --[[
-	KingWalks: two people who walk at each other with their hands in their pockets. Owner: CORE_KIT.
+	KingWalks: two people who walk at each other with their hands in their pockets.
 	Called by the King Walk behaviours of Magnus and Hikaru while they walk. Numbers: Config.Fight.KingWalk.
 ]]
 

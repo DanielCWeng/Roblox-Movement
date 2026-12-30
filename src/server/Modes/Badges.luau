@@ -1,5 +1,5 @@
 --!strict
--- Badges: our own cards for the first time of something, and the Roblox badge where the owner has made one. Owner: MODES.
+-- Badges: our own cards for the first time of something, and the Roblox badge where the owner has made one.
 
 local BadgeService = game:GetService("BadgeService")
 

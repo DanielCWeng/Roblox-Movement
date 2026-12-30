@@ -1,6 +1,6 @@
 --!strict
 --[[
-	BoardsSystem: the best of all time: K.O.s, longest streak, duel rating. Owner: MODES. docs/v3/GAME.md, section 14.
+	BoardsSystem: the best of all time: K.O.s, longest streak, duel rating. docs/v3/GAME.md, section 14.
 	Three ordered data stores, written when somebody leaves and every few minutes, read by every server every 90 seconds. If
 	Roblox doesn't answer, the old lists stay up.
 ]]

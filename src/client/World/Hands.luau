@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Hands: who may answer a prompt on the map that only matters to the player who uses it. Owner: MAP.
+	Hands: who may answer a prompt on the map that only matters to the player who uses it.
 	A prompt of such a kind is only offered once somebody has said they would answer it:
 		Hands.on("Bust", function(part) ... part:GetAttribute("Character") ... end)
 		Hands.on("Bay", function(part) ... part:GetAttribute("Bay") ... end)

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Passing: what goes by outside the windows. Owner: MAP. The riders of the subway stand still (server/World/SubwaySystem), so
+	Passing: what goes by outside the windows. The riders of the subway stand still (server/World/SubwaySystem), so
 	the line moves: a copy of both stations and the tunnel, only for whoever rides, cut into slices that are there while they
 	can be seen. Copied a little at a time while one is waiting on the train.
 ]]

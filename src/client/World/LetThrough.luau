@@ -1,5 +1,5 @@
 --!strict
--- LetThrough: what appears where our own body stands lets it pass until it is out. Owner: MAP. Only on this screen.
+-- LetThrough: what appears where our own body stands lets it pass until it is out. Only on this screen.
 
 local BODY = Vector3.new(1.3, 2.6, 1.3) -- half of ours
 

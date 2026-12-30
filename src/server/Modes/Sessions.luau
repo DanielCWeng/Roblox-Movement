@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Sessions: everything about one player's visit that isn't saved. Owner: MODES. JoinSystem opens and closes them; the
+	Sessions: everything about one player's visit that isn't saved. JoinSystem opens and closes them; the
 	other modules of server/Modes read and write their fields.
 ]]
 

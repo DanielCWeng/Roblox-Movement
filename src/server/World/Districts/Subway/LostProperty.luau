@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Lost property: behind the loose boards of a niche in the tunnel. Owner: MAP. The drawer under the table has one sock
+	Lost property: behind the loose boards of a niche in the tunnel. The drawer under the table has one sock
 	(Districts/Drawer); this is where the other one is. What happens when somebody takes it: server/World/SecretSystem.
 ]]
 

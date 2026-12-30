@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Motion: the only owner of the local body's velocity: dashes, move motions, knockback, corrections.
-	Owner: CORE_FEEL. A new motion replaces the old one; there is never more than one. The work is done by shared/Mover.
+	A new motion replaces the old one; there is never more than one. The work is done by shared/Mover.
 ]]
 
 local Camera = require("../View/Camera")

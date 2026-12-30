@@ -1,6 +1,5 @@
 --!strict
 -- CrownSquare: the square of the Board under whoever wears the Paper Crown glows, so that everybody knows where to go.
--- Owner: MAP.
 
 local Players = game:GetService("Players")
 

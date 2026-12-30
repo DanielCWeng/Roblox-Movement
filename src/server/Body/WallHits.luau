@@ -1,6 +1,6 @@
 --!strict
 --[[
-	WallHits: tells who is thrown into what. Owner: CORE_FEEL. A player's throw is flown by their own client, so the server
+	WallHits: tells who is thrown into what. A player's throw is flown by their own client, so the server
 	doesn't wait for the body to arrive: it follows the same path ahead of time and speaks up when the body gets there.
 	What a wall does to them (damage, cracks, breaking) is up to whoever listens:
 		WallHits.Hit:Connect(function(hit) ... end)       once for everything in the way of a throw

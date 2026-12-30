@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Build: makes parts and joins them. Owner: CORE_KIT. For pieces, props, costumes, scenery: everything that is drawn and
+	Build: makes parts and joins them. For pieces, props, costumes, scenery: everything that is drawn and
 	nothing that anybody could bump into. Sizes in studs, turns in degrees.
 ]]
 

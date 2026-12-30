@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Push: everything that moves a body on the server's order. Owner: CORE_FEEL.
+	Push: everything that moves a body on the server's order.
 	For a player it is a Body message that the player's own client carries out; for a dummy the server does it.
 	Everybody else gets the same order and draws the same way, so nobody waits for positions to arrive.
 	Nothing else in the game sets a velocity.

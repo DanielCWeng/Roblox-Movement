@@ -1,5 +1,5 @@
 --!strict
--- Daily: today's three tasks. Owner: MODES. Which ones, and how they are counted: Core/Tasks; what they pay: Config.Game.
+-- Daily: today's three tasks. Which ones, and how they are counted: Core/Tasks; what they pay: Config.Game.
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Private = require("./Private")

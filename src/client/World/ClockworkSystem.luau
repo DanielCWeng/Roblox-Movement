@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ClockworkSystem: moves what the clock drives in Flagfall Tower: hands, flag, gears, pendulum, weights. Owner: MAP.
+	ClockworkSystem: moves what the clock drives in Flagfall Tower: hands, flag, gears, pendulum, weights.
 	Everything follows shared/Core/Clockwork, so that what one sees is what the server judges.
 ]]
 

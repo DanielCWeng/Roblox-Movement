@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Riddles: three small scenes from chess in quiet corners of the table. Owner: MAP. Each is a secret; what happens when
+	Riddles: three small scenes from chess in quiet corners of the table. Each is a secret; what happens when
 	somebody puts a hand on it: SecretSystem. Pieces that move are models with the tag "Riddle", the attribute Riddle (which
 	one) and Goal (how they move, in the world). The positions are real ones: whoever knows chess can check them.
 ]]

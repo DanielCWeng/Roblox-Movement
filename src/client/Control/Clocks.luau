@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Clocks: every body's own time, as this client shows it. Owner: CORE_FEEL. It stands still in hitstop and runs slow in
+	Clocks: every body's own time, as this client shows it. It stands still in hitstop and runs slow in
 	slow motion; poses, effects, motions and buffers follow it. The server tells who is slowed (`Time`), and Predict
 	stops the own body a moment earlier when a punch lands on this screen.
 ]]

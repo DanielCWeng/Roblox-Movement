@@ -1,7 +1,7 @@
 --!strict
 --[[
 	FightSystem: the server's one fighting loop, 60 steps a second in a fixed order. Nothing else in the fight
-	connects to Heartbeat. Owner: CORE_KIT; the order is part of the contract with CORE_FEEL.
+	connects to Heartbeat, and what a player feels depends on the order: change it with care.
 ]]
 
 local RunService = game:GetService("RunService")

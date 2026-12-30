@@ -2,7 +2,7 @@
 --[[
 	Emotes: who is doing which one, as the attribute Emote on the body: "<id>/<serial>/<place>/<room>". The serial makes the
 	same emote twice two different values. Place 1 began it, 2 and up have joined; so many more have room.
-	Owner: MODES. Drawn by client/Modes/EmoteSystem.
+	Drawn by client/Modes/EmoteSystem.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")

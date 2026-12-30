@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Endings: the K.O. effects from the Pawn Shop, by the id of the good. Each gets the wooden piece the loser has turned into and
-	does something else with it than let it topple. Owner: MODES. None is larger than 8 studs or longer than 1.5 s, so
+	does something else with it than let it topple. None is larger than 8 studs or longer than 1.5 s, so
 	that nobody pays for hiding a fight.
 ]]
 

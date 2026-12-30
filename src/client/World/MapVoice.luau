@@ -1,5 +1,5 @@
 --!strict
--- MapVoice: plays the single sounds of MapSounds. Owner: MAP.
+-- MapVoice: plays the single sounds of MapSounds.
 
 local MapSounds = require("./MapSounds")
 local Speakers = require("../Sound/Speakers")

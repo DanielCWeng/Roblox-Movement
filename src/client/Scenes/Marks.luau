@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Marks: the strokes of impact frames and of what is drawn over a running shot. Owner: SCENES.
+	Marks: the strokes of impact frames and of what is drawn over a running shot.
 	Each returns a ClientTypes.Drawing; `Marks.all` puts several on top of each other. A character's own shapes are made the
 	same way, from Block, Disc and Spike of the canvas.
 ]]

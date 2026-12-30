@@ -75,7 +75,7 @@ function Announce.start()
 		end
 	end)
 	Events.RegionEntered:Connect(function(region)
-		local district = Config.Place.Districts[region]
+		local district = if region == "Subway" then Config.Place.Subway else Config.Place.Districts[region]
 		if district and not visited[region] then
 			visited[region] = true
 			say({ Big = district.Name })

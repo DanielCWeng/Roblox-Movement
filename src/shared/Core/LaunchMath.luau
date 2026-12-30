@@ -1,6 +1,6 @@
 --!strict
 --[[
-	LaunchMath: turns "14 studs away, 4 high" into a starting speed and a time in the air. Owner: CORE_FEEL. Pure module.
+	LaunchMath: turns "14 studs away, 4 high" into a starting speed and a time in the air. Pure module.
 	Bodies fly on an ordinary throw curve, with no drag, so the landing place is known the moment they leave the floor.
 ]]
 

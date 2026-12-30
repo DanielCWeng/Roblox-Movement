@@ -1,7 +1,7 @@
 --!strict
 --[[
 	PremoveSide: on which side of the other one Hikaru comes out of his Premove. The server decides with it and his own
-	screen draws the ghost with it, so that both show the same place. Owner: HIKARU. Pure module.
+	screen draws the ghost with it, so that both show the same place. Pure module.
 ]]
 
 export type Side = string -- "Left", "Right" or "Behind", as he sees them when he presses

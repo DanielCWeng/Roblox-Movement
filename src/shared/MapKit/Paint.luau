@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Paint: the colours and materials the map may use. Owner: MAP. docs/v3/ART.md, sections 2 and 3.
+	Paint: the colours and materials the map may use. docs/v3/ART.md, sections 2 and 3.
 
 	A paint is a palette name with a shade: "Maple" is the colour itself, "Maple+" and "Maple++" are 15 and 30 % towards
 	Ivory, "Maple-" and "Maple--" 20 and 40 % towards Ink. Nothing on the map has any other colour, so a new palette

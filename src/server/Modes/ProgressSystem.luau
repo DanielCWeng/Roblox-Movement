@@ -1,6 +1,5 @@
 --!strict
 -- ProgressSystem: listens to the fight for everything that is counted: tasks, deeds, secrets, the walk of the two kings.
--- Owner: MODES.
 
 local Bays = require("./Bays")
 local Blows = require("./Blows")

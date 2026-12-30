@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Delayed: hits that arrive after their cast may already be over: something falls from the sky, a trap closes.
-	Owner: CORE_KIT. They wait on the time of whoever sent them, and are lost with them.
+	They wait on the time of whoever sent them, and are lost with them.
 ]]
 
 local Blows = require("../World/Blows")

@@ -1,7 +1,7 @@
 --!strict
 --[[
-	MusicSystem: the music of the town, fuller the more people fight nearby. Owner: CORE_KIT. docs/v3/ART.md, section 9.
-	Everything with a higher priority covers it: MODES starts "Duel", "DuelEnd" and "Fanfare", INTERFACE "Select", each with
+	MusicSystem: the music of the town, fuller the more people fight nearby. docs/v3/ART.md, section 9.
+	Everything with a higher priority covers it: client/Modes starts "Duel", "DuelEnd" and "Fanfare", the screens "Select", each with
 	Sounds.music(reason, name, priority); awakenings and the clash start their own.
 ]]
 

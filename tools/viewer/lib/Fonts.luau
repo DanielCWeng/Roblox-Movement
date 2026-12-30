@@ -7,6 +7,8 @@
 local fs = require("@lune/fs")
 local serde = require("@lune/serde")
 
+local Renderer = require("./Renderer")
+
 local Fonts = {}
 
 local HERE = debug.info(1, "s"):match('([^"%[%]]*)/[^/]*$') or "tools/viewer/lib"
@@ -119,6 +121,9 @@ local metrics: any = nil
 local function load(): any
 	if not metrics then
 		local path = HERE .. "/../.build/fonts.json"
+		if not fs.isFile(path) then
+			Renderer.prepare()
+		end
 		metrics = serde.decode("json", fs.readFile(path))
 	end
 	return metrics

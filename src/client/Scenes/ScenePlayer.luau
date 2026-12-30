@@ -367,18 +367,9 @@ function ScenePlayer.slot(): number?
 	return if own then own.Slot else nil
 end
 
--- May holding jump skip it? Only if no other player has to sit through it.
+-- May holding jump skip it? With other players in it, it is skipped once all of them hold.
 function ScenePlayer.canSkip(): boolean
-	if not (own and own.Close) or own.Given then
-		return false
-	end
-	for _, id in own.Ids do
-		local body = Bodies.get(id)
-		if body and body.Player and not body.IsLocal then
-			return false
-		end
-	end
-	return true
+	return own ~= nil and own.Close and not own.Given
 end
 
 ------------------------------------------------------------------------------------------------

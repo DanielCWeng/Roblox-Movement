@@ -36,7 +36,9 @@ local function wantsIt(fighter: Fighter, name: string, now: number): boolean
 	local player = fighter.Player
 	if not player then
 		return true
-	elseif Rules.SceneSetting and Rules.SceneSetting(player) ~= "Full" then
+	end
+	local setting = if Rules.SceneSetting then Rules.SceneSetting(player) else "First time"
+	if setting == "Short" or setting == "Off" then
 		return false
 	end
 	local seen = last[player] or {}

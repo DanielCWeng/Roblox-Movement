@@ -88,12 +88,10 @@ Fight.KingWalk = {
 
 Fight.Scenes = {
 	MaxSeconds = 9,
-	Setting = { "Full", "Short", "Off" },
 	FullAgainAfterSeconds = 180, -- per caster and scene
-	FullFinisherEverySeconds = 60,
 	WatchdogSeconds = 0.5,
 	LateSkipSeconds = 1,
-	SkipHoldSeconds = 0.4, -- hold jump, when no other player is involved
+	SkipHoldSeconds = 0.4, -- hold jump; with several players involved, all of them have to
 	LetterboxHeight = 0.11,
 	LetterboxSeconds = 0.12,
 	-- The scenes that belong to nobody, like Character.Scenes.

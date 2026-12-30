@@ -209,12 +209,14 @@ end
 -- Dashes and blocking
 ------------------------------------------------------------------------------------------------
 
-function Tries.dashPath(kind: string): Paths.Path
+-- kept: the speed the body has that way already.
+function Tries.dashPath(kind: string, kept: number?): Paths.Path
 	return Paths.dash(
 		kind,
 		(Feel.Dash :: any)[kind],
 		(Feel.Dash.SteerDegreesPerSecond :: any)[kind],
-		Feel.Dash.SteerUntil
+		Feel.Dash.SteerUntil,
+		kept
 	)
 end
 

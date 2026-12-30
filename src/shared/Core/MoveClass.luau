@@ -31,8 +31,11 @@ function MoveClass.cooldownKey(character: Types.Character, moveId: string): stri
 	return bases[character][moveId] or moveId
 end
 
--- Move.Chain: after it has hit, a move may be left for these from a certain frame on.
+-- Move.Chain: after it has hit, a move may be left for these from a certain frame on. A loose one may be left at any time.
 function MoveClass.chains(move: Types.Move, frame: number, hasHit: boolean, into: string): boolean
+	if move.Loose then
+		return true
+	end
 	local chain = move.Chain
 	return chain ~= nil and hasHit and frame >= chain.From and table.find(chain.Into, into) ~= nil
 end

@@ -144,6 +144,23 @@ Feel.Dash = {
 	CancelStartupFrames = 6, -- a side or back dash may cancel the first frames of your own M1 or skill
 }
 
+-- Aiming a cord (Control/Grip) and checking it (server). How it swings is in the move that throws it (Core/Rope).
+Feel.Cord = {
+	-- Lines felt from the body when the middle of the screen has nothing to swing from: degrees over the horizon, one row a
+	-- frame, and degrees to the sides of where the camera looks.
+	Rises = { 24, 38, 52, 66 },
+	Asides = { -32, -16, 0, 16, 32 },
+	BestRise = 42, -- the angle that makes the best swing; looking higher asks for a higher place
+	RiseWeight = 0.5, -- degrees too high or too low count half as much as degrees to the side
+	LongEnough = 45, -- studs: longer cords swing further, up to here
+	LengthWeight = 0.3, -- degrees a stud of it is worth
+	KeepDegrees = 14, -- so much better something else has to be before the mark moves
+	MostDegrees = 34, -- further off than this isn't where anybody looked
+	TaggedDegrees = 26, -- places put up for it: this far from the middle of the screen
+	Slack = 10, -- studs a body may be elsewhere on the server
+	AfterSeconds = 1.1, -- how long the speed of a swing is still allowed after it
+}
+
 Feel.PerfectDodge = {
 	WindowFrames = 9, -- from the moment the dash reaches the server
 	SlowRate = 0.35,

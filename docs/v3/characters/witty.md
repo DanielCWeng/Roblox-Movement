@@ -20,7 +20,7 @@ great friend is a king far too big for any board. Never sad, never sarcastic, ne
 | Props | A headband with two white pawns on springs as antennae; a white knight under the left arm, stroked while he idles |
 | Hair and face | Messy hair over the band, round delighted eyes, an open smile |
 | Colours | Alien green on night blue, silver grey |
-| Silhouette | Two bouncing antennae, thick boots, a horse head sticking out at the side. The bounciest of the six |
+| Silhouette | Two bouncing antennae, thick boots, a horse head sticking out at the side. The bounciest of them all |
 | Awakened | Standing in the shadow of the Big King; his eyes and the king's glow the same green |
 
 ## Body language

@@ -12,7 +12,7 @@ Every character is inspired by a real person. Using their names and faces withou
 Never build a move, taunt, emote, name or Easter egg that implies a real person cheated. That includes coded or "for no reason" references. Players will decode them, and that's the point of the joke.
 - Niemann sued over cheating claims and named a meme in that lawsuit.
 - This covers the Niemann–Carlsen saga for **both** characters: no shared scene, no first words between them, no object that could be a hint.
-- It covers every other accusation around any of the six, their opponents and their families too. Lawsuits themselves aren't a joke either.
+- It covers every other accusation around any of the seven, their opponents and their families too. Lawsuits themselves aren't a joke either.
 
 ## 3. Roblox moderation
 The audience includes children.

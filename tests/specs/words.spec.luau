@@ -11,6 +11,9 @@ local Words = require("../../src/client/Screens/Words")
 
 -- Whole words, lower case. Only the Real version of a text may use the first list.
 local REAL_NAMES = {
+	"judit",
+	"polgar",
+	"polgár",
 	"gotham",
 	"gothamchess",
 	"levy",

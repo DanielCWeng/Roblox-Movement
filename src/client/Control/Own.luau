@@ -26,6 +26,8 @@ export type Cast = {
 	Struck: boolean, -- the expected hit has been looked for
 	HasHit: boolean, -- the server says it has hit somebody
 	Target: ClientTypes.Body?,
+	Point: Vector3?, -- where the press was aimed: a cord flies there
+	Began: string, -- the move it was before it turned into another one
 }
 export type Dash = { Kind: string, Seq: number, StartedAt: number, Arrived: boolean }
 
@@ -52,6 +54,7 @@ local Own = {
 	Cast = nil :: Cast?,
 	Dash = nil :: Dash?,
 	AirDashes = 0, -- since the feet left the ground
+	Swings = 0, -- likewise, on a cord
 	Blocking = false,
 	Held = false, -- somebody has grabbed us
 	Burst = 0, -- own time until which "Simul" is open
@@ -91,7 +94,7 @@ function Own.become(body: ClientTypes.Body?)
 	Own.Cooldowns = Cooldowns.new()
 	Own.Clock = ChessClock.new(Feel.Clock, 0)
 	Own.Cast, Own.Dash = nil, nil
-	Own.Blocking, Own.Held, Own.Burst, Own.AirDashes = false, false, 0, 0
+	Own.Blocking, Own.Held, Own.Burst, Own.AirDashes, Own.Swings = false, false, 0, 0, 0
 	Own.Defence = nil
 	table.clear(Own.Paces)
 	if body then

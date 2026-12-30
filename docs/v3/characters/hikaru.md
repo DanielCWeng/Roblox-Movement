@@ -20,7 +20,7 @@ sentence to somebody else.
 | Props | Big headphones; a can of TEMPO in the hoodie pocket; chewing gum |
 | Hair and face | Neat black hair, sharp brows, eyes always slightly to the side as if reading a second screen |
 | Colours | Mint on near-black blue; amber for the clock |
-| Silhouette | Round headphones, narrow body, weight on the front foot. The slimmest of the six |
+| Silhouette | Round headphones, narrow body, weight on the front foot. Slim even for this lot |
 | Awakened | Headphones round the neck, hair lifted, pupils like clock hands. Mint lines trail from hands and feet |
 
 ## Body language

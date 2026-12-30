@@ -18,6 +18,7 @@ local SETS: { [string]: { [string]: string } } = {
 	Hikaru = require("@self/Hikaru"),
 	Magnus = require("@self/Magnus"),
 	Niemann = require("@self/Niemann"),
+	Polgar = require("@self/Polgar"),
 	Witty = require("@self/Witty"),
 }
 
@@ -29,6 +30,7 @@ local EMBLEMS: { [string]: string } = {
 	Hikaru = "Clock",
 	Fischer = "Bishop",
 	Niemann = "Crown",
+	Polgar = "Queen",
 }
 
 export type Block = { X: number, Y: number, Width: number, Height: number, Ink: string }

@@ -1,4 +1,4 @@
-# Characters: the rules all six share
+# Characters: the rules all of them share
 
 One page per character, with its look, its moves shot by shot and its numbers:
 [Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md)
@@ -6,7 +6,7 @@ One page per character, with its look, its moves shot by shot and its numbers:
 The numbers live in `src/shared/Characters/<Id>.luau`. The tables on the pages are written from them by
 `lune run scripts/kit_tables`; never edit a table by hand. Rules shared by everybody are in `Config/Fight.luau` and
 `Config/Feel.luau`. Tests check every kit: combos connect, nothing unblockable comes out too fast, no real names in the
-public version, all six within 12 % of each other on paper.
+public version, all seven within 12 % of each other on paper.
 
 ## 1. The cast
 
@@ -139,7 +139,7 @@ line in a subtitle; there are no imitated voices.
 
 - Aim: everybody wins 45 to 55 % against the field with equal players; no pairing worse than 40 to 60.
 - Easy characters win by being reliable, hard ones by having answers. Difficulty never buys more damage.
-- On paper (`tests/specs/balance.spec.luau`) all six are within 10 % of the middle. That only catches a number that got out of hand:
+- On paper (`tests/specs/balance.spec.luau`) all seven are within 10 % of the middle. That only catches a number that got out of hand:
   the worth of pulls and dodges in it is a guess.
 - Simulated: `lune run tests/stress/fights 3 21 all Hard 0` lets the sparring brain play every pairing. Last run, 45 fights with
   empty meters: Hikaru and Fischer won 60 %, Witty 53, Gotham 47, Niemann 40, Magnus 33; half of the K.O.s came within 37 s, nine

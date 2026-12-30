@@ -23,7 +23,11 @@ return function(T)
 					count += 1
 				end
 			end
-			T.eq(count, 6)
+			local people = 0
+			for _ in Roster.All do
+				people += 1
+			end
+			T.eq(count, people)
 		end)
 	end)
 end

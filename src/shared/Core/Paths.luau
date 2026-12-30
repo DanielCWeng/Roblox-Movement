@@ -30,6 +30,8 @@ local BODY = 1.2 -- half a body, seen from the side
 local CLEARANCE = 0.5
 local PERSONAL_SPACE = Feel.Walk.PersonalSpace
 
+local CARRIES = 0.9 -- share of its own middle speed that a dash can still have at its end
+
 local function curve(distance: number, frames: number, exit: number, sharpness: number): (number) -> number
 	local dash = { Distance = distance, Frames = frames, ExitSpeed = exit, Sharpness = sharpness }
 	return function(at: number): number
@@ -43,14 +45,16 @@ local function straight(along: (number) -> number): (number) -> (number, number,
 	end
 end
 
--- kind: Side, Back, Front, Chase. dash: Config.Feel.Dash[kind].
-function Paths.dash(kind: string, dash: any, steer: number, steerUntil: number): Path
+-- kind: Side, Back, Front, Chase. dash: Config.Feel.Dash[kind]. kept: the speed somebody comes with, out of a swing: as much
+-- of it as the dash can carry is there again at its end.
+function Paths.dash(kind: string, dash: any, steer: number, steerUntil: number, kept: number?): Path
+	local exit = math.max(dash.ExitSpeed, math.min(kept or 0, dash.Distance / dash.Frames * FPS * CARRIES))
 	return {
 		Kind = "Dash" .. kind,
 		Frames = dash.Frames,
 		Mode = "Ground",
-		At = straight(curve(dash.Distance, dash.Frames, dash.ExitSpeed, dash.Sharpness)),
-		Exit = dash.ExitSpeed,
+		At = straight(curve(dash.Distance, dash.Frames, exit, dash.Sharpness)),
+		Exit = exit,
 		Steer = steer,
 		SteerUntil = steerUntil,
 		StopShort = dash.StopShort, -- a side or back dash goes past people
@@ -159,6 +163,7 @@ function Paths.of(motion: Types.Motion): Path?
 			Exit = 0,
 			Steer = 0,
 			SteerUntil = 0,
+			StopShort = if m.StopAtTarget then PERSONAL_SPACE + 0.5 else nil,
 			Reach = m.Distance + math.abs(side) + 2 * m.Height,
 		}
 	elseif m.Kind == "Dive" then
@@ -190,6 +195,32 @@ function Paths.of(motion: Types.Motion): Path?
 		}
 	end
 	return nil
+end
+
+--[[
+	A Zip motion: straight at a place that lies `ahead` studs along and `up` studs higher. Both slow down together at the end,
+	so whoever arrives in the air doesn't fly on.
+]]
+function Paths.zip(motion: any, ahead: number, up: number): Path
+	local away = math.max(math.sqrt(ahead * ahead + up * up), 0.01)
+	local studs = math.clamp(away - motion.Short, 0.5, motion.Distance)
+	local flat, rise = math.max(ahead, 0) / away, up / away
+	local exit = motion.Exit or 0
+	local frames = math.max(4, studs / motion.Speed * FPS)
+	local along = curve(studs, frames, exit, 1)
+	return {
+		Kind = "Zip",
+		Frames = frames,
+		Mode = "Fly",
+		At = function(at)
+			local gone = along(at)
+			return gone * flat, 0, gone * rise
+		end,
+		Exit = exit * flat,
+		Steer = 0,
+		SteerUntil = 0,
+		Reach = studs,
+	}
 end
 
 --[[

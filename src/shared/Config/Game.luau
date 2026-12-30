@@ -109,6 +109,7 @@ Game.Duel = {
 	WarnSeconds = 15, -- the last seconds of a round have their own music
 	WaitGuessSeconds = 90, -- how long a duel is thought to go on for "Board free in about"
 	AheadHealth = 60, -- "Totally Winning": lost after having been this far ahead
+	GiantHealth = 40, -- "The Bigger They Are": won after the other one had been this far ahead
 	LastHealth = 10, -- "A Full Piece Down": won a round with less than this
 	Rating = { Start = 1000, Floor = 100, K = 32, KAfter = 16, KAfterGames = 30, SamePlayerPerDay = 3 },
 }
@@ -175,7 +176,7 @@ Game.Badges = {
 	FirstDuel = { Id = nil :: number?, Name = "Shook Hands", Task = "Win a duel" },
 	Crown = { Id = nil :: number?, Name = "Paper Crown", Task = "Reach a streak of 5" },
 	DoubleKingWalk = { Id = nil :: number?, Name = "Half a Point Each", Task = "Be part of a Double King Walk" },
-	FullBoard = { Id = nil :: number?, Name = "All Six", Task = "Score a K.O. with every character" },
+	FullBoard = { Id = nil :: number?, Name = "All Seven", Task = "Score a K.O. with every character" },
 	Secrets = { Id = nil :: number?, Name = "Looked Under the Table", Task = "Find all nine secrets" },
 }
 

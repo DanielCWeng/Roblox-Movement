@@ -4,9 +4,17 @@
 	tells it with attributes on the model or with Vitals.Passive; a character who shows nothing has nothing here.
 ]]
 
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
+local ScoreSheet = require("@game/ReplicatedStorage/Shared/Core/ScoreSheet")
 local Signs = require("../Signs")
 
-export type PassiveSign = { Drawing: string, Count: number, Text: string? }
+-- Sheet: a row of fields, one for each round, filled up to a score with halves in it.
+export type PassiveSign = {
+	Drawing: string,
+	Count: number,
+	Text: string?,
+	Sheet: { Rounds: number, Score: number }?,
+}
 
 local READ: { [string]: (model: Instance, passive: { [string]: any }) -> PassiveSign? } = {
 	Fischer = function(model)
@@ -23,6 +31,17 @@ local READ: { [string]: (model: Instance, passive: { [string]: any }) -> Passive
 			return { Drawing = Signs.button("Crown"), Count = 1, Text = passive.Name }
 		end
 		return if bulbs then { Drawing = Signs.button("Awaken"), Count = bulbs } else nil
+	end,
+	Polgar = function(model)
+		local score = model:GetAttribute("Rounds") :: number?
+		return if score
+			then {
+				Drawing = Signs.button("Queen"),
+				Count = 1,
+				Text = ScoreSheet.text(score),
+				Sheet = { Rounds = math.ceil((Characters.get("Polgar").Awakening.Params :: any).Goal), Score = score },
+			}
+			else nil
 	end,
 }
 

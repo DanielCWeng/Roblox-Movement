@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Characters: all six on the shelf under the lamp; the chosen one steps forward and says something. Beside them who that
+	Characters: everybody on the shelf under the lamp; the chosen one steps forward and says something. Beside them who that
 	is and what they can do, and every move is shown on the figure when one points at it. Fight changes at once.
 
 	It opens before the server has answered. Only Fight needs the server, and that button says how long a fight still keeps
@@ -66,7 +66,7 @@ local function speak(character: any)
 	)
 end
 
--- Six emblems to choose from: always there, so that one can go straight to anybody.
+-- An emblem for everybody: always there, so that one can go straight to anybody.
 local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pick: (string) -> ())
 	local all = CharacterData.all()
 	local gap = if page.Shape.Compact then 6 else 10

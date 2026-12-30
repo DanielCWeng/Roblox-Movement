@@ -33,6 +33,7 @@ export type Options = {
 	Seconds: number?, -- how long the whole thing lasts
 	Of: string?, -- the character whose pose it is, if not their own: what a grabber does to whoever is held
 	Hold: boolean?, -- stays in its last pose until stopped; otherwise it ends by itself
+	Time: (() -> number)?, -- seconds into it, asked for every frame: an animation that follows something else than the clock
 }
 
 type Track = {
@@ -219,6 +220,9 @@ end
 -- How far into its animation the track is, and whether it is over.
 local function timeIn(track: Track, now: number): (number, boolean)
 	local anim, o = track.Anim, track.Options
+	if o.Time then
+		return o.Time(), false
+	end
 	local t = (now - track.StartedAt) * (o.Speed or 1)
 	local seconds = o.Seconds or anim.Length
 	if o.Startup and o.Seconds and anim.Contact then

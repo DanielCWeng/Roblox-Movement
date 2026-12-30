@@ -389,6 +389,7 @@ return Types.character({
 		Gotham = "Get my good side.",
 		Fischer = "Love the suit. Hate the silence.",
 		Niemann = "There can be only one wild card.",
+		Polgar = "Someone who likes an entrance.",
 	},
 	Emotes = {
 		{ Id = "MicTap", Name = "Is This On", Hint = "Tap, tap. Then he says nothing." },

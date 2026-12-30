@@ -12,6 +12,7 @@ local ExpectedHit = require("./ExpectedHit")
 local Facing = require("./Facing")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Motion = require("./Motion")
+local Overlay = require("./Overlay")
 local Own = require("./Own")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Players = game:GetService("Players")
@@ -25,6 +26,8 @@ local OwnCast = {}
 
 -- Predict listens here and passes it on to whoever draws.
 OwnCast.Undone = function(_castId: number) end
+OwnCast.Turned = function(_castId: number, _moveId: string, _target: any) end
+OwnCast.Left = function(_castId: number) end
 OwnCast.Touched = function(_castId: number, _moveId: string, _victim: any, _at: Vector3) end
 
 -- Ends it here and now: refused, interrupted, replaced.
@@ -45,8 +48,27 @@ function OwnCast.finish()
 	Facing.hold()
 end
 
+-- Let go of by its owner before its time: a cord. What it had going stays with the body.
+function OwnCast.leave(jumps: boolean)
+	local cast = Own.Cast
+	if cast then
+		OwnCast.finish()
+		Motion.stop(cast.Id, jumps)
+		OwnCast.Left(cast.Id)
+	end
+end
+
+-- The same cast goes on as another move.
+function OwnCast.turn(plan: Tries.Plan)
+	local cast = Own.Cast
+	if cast then
+		cast.MoveId, cast.Move, cast.Target = plan.MoveId, plan.Move, plan.Target or cast.Target
+		cast.StartedAt, cast.NextMotion, cast.Struck, cast.Extra = Own.time(), 1, false, 0
+	end
+end
+
 -- castId: the server's number, or minus the number of the press until it is known.
-function OwnCast.begin(plan: Tries.Plan, seq: number, castId: number)
+function OwnCast.begin(plan: Tries.Plan, seq: number, castId: number, point: Vector3?)
 	OwnCast.drop()
 	Own.Blocking = false
 	local now, move = Own.time(), plan.Move
@@ -61,6 +83,8 @@ function OwnCast.begin(plan: Tries.Plan, seq: number, castId: number)
 		Struck = false,
 		HasHit = false,
 		Target = plan.Target,
+		Point = point,
+		Began = plan.MoveId,
 	}
 	if move.Kind == "M1" then
 		local seconds = MovePhase.length(move) / FPS
@@ -73,10 +97,20 @@ local function motions(cast: Own.Cast, frame: number)
 	while list and list[cast.NextMotion] and frame >= list[cast.NextMotion].At do
 		local motion = list[cast.NextMotion]
 		cast.NextMotion += 1
-		if motion.Kind == "Leap" and motion.Side then
+		local look = Tries.lookOf(cast)
+		if motion.Kind == "Zip" then
+			local to = if cast.Target then Overlay.position(cast.Target) else cast.Point
+			Motion.zip(motion, to or (Own.Body :: any).Root.Position + look * motion.Distance, look, cast.Id)
+			continue
+		elseif motion.Kind == "Swing" then
+			if cast.Point then
+				Motion.swing(cast.Point, (cast.Move.Params :: any).Rope, look, cast.Id)
+			end
+			continue
+		elseif motion.Kind == "Leap" and motion.Side then
 			motion = Paths.leap(motion, Tries.sideOf(cast), Tries.aheadOf(cast))
 		end
-		Motion.play(motion, Tries.lookOf(cast), cast.Id)
+		Motion.play(motion, look, cast.Id)
 	end
 end
 

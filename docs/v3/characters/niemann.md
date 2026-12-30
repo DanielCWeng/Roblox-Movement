@@ -22,7 +22,7 @@ people are against him the better his evening gets. Funny because he means it.
 | Props | Sunglasses pushed up into the hair, a gold lanyard that says WILD CARD, folding demonstration boards, a stand microphone that is always where he needs it |
 | Hair and face | A lot of dark curls, half a smile |
 | Colours | Marquee gold and raspberry on deep violet |
-| Silhouette | Curls, wide collar, one hand out as if presenting something. The most open pose of the six |
+| Silhouette | Curls, wide collar, one hand out as if presenting something. The most open pose of them all |
 | Awakened | Blazer over the shoulders like a cape, a ring of marquee bulbs behind him, gold rim light wherever he goes |
 
 ## Body language

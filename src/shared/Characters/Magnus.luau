@@ -334,6 +334,7 @@ return Types.character({
 		Witty = "What is that. No. Don't tell me.",
 		Gotham = "Do you want the lesson or the short version?",
 		Magnus = "One of us is overdressed.",
+		Polgar = "You'll attack. I'll sit here.",
 	},
 	Emotes = {
 		{ Id = "Yawn", Name = "Yawn", Hint = "It is contagious." },

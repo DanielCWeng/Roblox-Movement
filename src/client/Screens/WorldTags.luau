@@ -1,7 +1,7 @@
 --!strict
 --[[
 	WorldTags: everything that hangs over somebody's head: name and title, health while there is a fight near, the sign of a
-	full bar, the frame of those who can't be hit yet, the damage you have done. And on the edge of the screen where the
+	full bar, the frame of those who can't be hit yet, the damage you have done, how much more a giant takes. And on the edge of the screen where the
 	crown is.
 ]]
 
@@ -20,6 +20,7 @@ local Now = require("./Shared/Now")
 local People = require("./Shared/People")
 local Players = game:GetService("Players")
 local Shape = require("./Kit/Shape")
+local SlayerSigns = require("./Shared/SlayerSigns")
 local Sheet = require("./Kit/Sheet")
 local Sign = require("./Kit/Sign")
 local Signs = require("./Signs")
@@ -280,6 +281,7 @@ function WorldTags.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape
 	local tags: { [Body]: Tag } = {}
 	local numbers = damageNumbers(folder, maid, shape.Factor)
 	local crown = crownSign(root, shape)
+	local slayer = SlayerSigns.new(folder, shape.Factor)
 	maid:Connect(ClientState.Changed, function(field: string)
 		if field == "Players" then
 			for _, tag in tags do
@@ -305,6 +307,7 @@ function WorldTags.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape
 		end
 		numbers()
 		crown()
+		slayer()
 	end
 end
 

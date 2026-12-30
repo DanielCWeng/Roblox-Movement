@@ -138,7 +138,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 - The body is Roblox's blocky R15 with the standard proportions: 5 studs high. The picture shows clothes and outlines, not exact proportions.
 - A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts, no collision, massless, no shadow for anything under 0.4 studs.
   Beyond 80 studs only its 8 largest parts stay.
-- **The silhouette test:** at 60 studs, all black, everyone must recognise all six. So the headset stands out over the shoulders, the antennae are really
+- **The silhouette test:** at 60 studs, all black, everyone must recognise all seven. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.
 - **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. Never a likeness.
 - **Hands** matter: closed for blows, open for commands, one finger for Magnus. `HeroHand` is the detailed hand for close-ups.
@@ -188,7 +188,7 @@ The top left corner belongs to Roblox (menu button, chat): nothing of ours goes 
 - *A card in the middle* (K.O., result of a duel, trouble) has the picture to itself: HUD, touch buttons and tiles go, the mouse is free.
 - Cards that come by themselves during a fight never take the mouse: they have keys (Y and N, left and right on the D-pad) printed on their tiles.
 
-**The shelf** (`Shared/Booth`). Character select and shop show the figures themselves: all six on a shelf of squares under a lamp, the chosen one a step in front. It stands 2,600 studs over the table, exists only while it is looked at, and takes the light and the camera.
+**The shelf** (`Shared/Booth`). Character select and shop show the figures themselves: all seven on a shelf of squares under a lamp, the chosen one a step in front. It stands 2,600 studs over the table, exists only while it is looked at, and takes the light and the camera.
 
 Status signs sit directly over the health bar, at most four, with a ring of remaining time. Victims of a trade see the tile lie in a box.
 During cutscenes everything goes except subtitles and, for the person who may skip, "hold to skip".

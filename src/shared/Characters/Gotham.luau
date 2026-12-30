@@ -380,6 +380,7 @@ return Types.character({
 		Hikaru = "Chat, is he even looking at me?",
 		Witty = "Please don't sacrifice that. It's a horse!",
 		Gotham = "You there! Nice jacket.",
+		Polgar = "Tell me that rook is safe. It isn't, is it?",
 	},
 	Emotes = {
 		{ Id = "FaceInHands", Name = "Face in Hands", Hint = "After a blunder. Yours or theirs." },

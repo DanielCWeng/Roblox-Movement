@@ -198,7 +198,7 @@ return function(T)
 			end)
 		end
 
-		for _, character in { "Gotham", "Fischer", "Hikaru", "Magnus", "Niemann", "Witty" } do
+		for _, character in { "Gotham", "Fischer", "Hikaru", "Magnus", "Niemann", "Polgar", "Witty" } do
 			if ONLY and character ~= ONLY then
 				continue
 			end

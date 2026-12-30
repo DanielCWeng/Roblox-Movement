@@ -156,7 +156,7 @@ beside it. Nobody has heard any of it yet, so every mix is a guess on paper: say
 See `Costume.luau`. `Dress(model, maid, colors)` welds parts to a standard body and returns the ones others need by name (a cap that flies off, headphones that get put on).
 
 - Colours from `colors` (Main, Accent, Ink), because players can buy others. Skin and hair are your own.
-- 25 to 45 parts. The big shapes first: the outline in black must be enough to tell the six apart.
+- 25 to 45 parts. The big shapes first: the outline in black must be enough to tell all of them apart.
 - `Face.build(model, look)` paints brows, eyes and mouth. Never a likeness, a logo or a club badge.
 - `Piece` is what is left of him after a K.O.
 - `Awaken(body)` and `Calm(body)` change it and change it back.

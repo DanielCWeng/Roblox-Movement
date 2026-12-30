@@ -103,7 +103,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		return add(group, limb, "Cylinder", Vector3.new(height, width, width), where * turn(0, 0, 90), color)
 	end
 
-	-- Narrow limbs make him look the tallest of the six; the body behind them stays the one all six share.
+	-- Narrow limbs make him look the tallest of them all; the body behind them stays the one everybody shares.
 	for _, side in { "Left", "Right" } do
 		for name, share in SLIM :: { [string]: number } do
 			local limb = limbs[side .. name] :: BasePart

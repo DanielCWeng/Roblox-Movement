@@ -24,7 +24,15 @@ type Follow = {
 export type LimpBody = {
 	kick: (LimpBody, push: Vector3) -> (),
 	getUp: (LimpBody, seconds: number) -> (),
-	apply: (LimpBody, dt: number, middle: Vector3, flying: boolean, floor: number, shake: Vector3) -> boolean,
+	apply: (
+		LimpBody,
+		dt: number,
+		middle: Vector3,
+		flying: boolean,
+		floor: number,
+		walls: { Limp.Wall },
+		shake: Vector3
+	) -> boolean,
 }
 
 -- Part and joint names of R15, parents first.
@@ -187,7 +195,15 @@ local function poseOf(follow: Follow): CFrame
 end
 
 -- Writes the joints. middle: where the box has its middle. True: it stands again, and this body is no longer needed.
-function LimpBody.apply(self: any, dt: number, middle: Vector3, flying: boolean, floor: number, shake: Vector3): boolean
+function LimpBody.apply(
+	self: any,
+	dt: number,
+	middle: Vector3,
+	flying: boolean,
+	floor: number,
+	walls: { Limp.Wall },
+	shake: Vector3
+): boolean
 	local share = 1
 	if self.seconds > 0 then
 		self.left -= dt
@@ -201,7 +217,7 @@ function LimpBody.apply(self: any, dt: number, middle: Vector3, flying: boolean,
 		share = u * u * (3 - 2 * u)
 	end
 	local limp = self.limp
-	Limp.step(limp, dt, toVector(middle), flying, floor)
+	Limp.step(limp, dt, toVector(middle), flying, floor, walls)
 	local points = limp.At
 	local torso = torsoTurn(points)
 	local hips = toVector3((points.HipL + points.HipR) / 2) + shake

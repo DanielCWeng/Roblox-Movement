@@ -30,6 +30,10 @@ local sight = RaycastParams.new()
 sight.FilterType = Enum.RaycastFilterType.Exclude
 sight.RespectCanCollide = true
 
+local walls = RaycastParams.new()
+walls.FilterType = Enum.RaycastFilterType.Exclude
+walls.RespectCanCollide = true
+
 function Aim.mayHurt(body: Body): boolean
 	local own = Own.Body
 	return own ~= nil
@@ -37,6 +41,16 @@ function Aim.mayHurt(body: Body): boolean
 		and body.Model:GetAttribute("Arena") == own.Model:GetAttribute("Arena")
 		and body.Model:GetAttribute("Safe") ~= true
 		and ((body.Model:GetAttribute("Health") :: number?) or 1) > 0
+end
+
+-- No wall in between, by the server's rule (Fight/Hitbox): nobody turns to, dashes at or flashes on somebody behind one.
+function Aim.sees(body: Body): boolean
+	local own = Own.Body
+	if not own then
+		return false
+	end
+	walls.FilterDescendantsInstances = { own.Model.Parent :: Instance }
+	return workspace:Raycast(own.Root.Position, Overlay.position(body) - own.Root.Position, walls) == nil
 end
 
 -- Enemies within range as they are drawn, seen from the own body.
@@ -47,7 +61,7 @@ function Aim.enemies(range: number): { SoftTarget.Candidate }
 		local here = Overlay.position(own)
 		for id, body in Bodies.all() do
 			local way = Overlay.position(body) - here
-			if way.Magnitude <= range + 4 and Aim.mayHurt(body) then
+			if way.Magnitude <= range + 4 and Aim.mayHurt(body) and Aim.sees(body) then
 				table.insert(list, { Id = id, X = way.X, Z = way.Z })
 			end
 		end

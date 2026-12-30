@@ -210,4 +210,19 @@ return function(T: any)
 		T.near(ride(0.7), 0, 0.5, "jumping")
 		T.eq(duel:problems(), "")
 	end)
+
+	T.it("nobody turns to, stops at or flashes on somebody behind a wall", function()
+		local duel = Duel.new({ ping = 0.08, distance = 6 })
+		block(duel, Vector3.new(4, 20, 1), CFrame.new(0, 10, -3))
+		local flashes = 0
+		duel.stage:module(duel.a.player, "Control.Predict").Expected = function()
+			flashes += 1
+		end
+		duel.a:script("0 look:25, 0.2 M1")
+		duel:run(0.6)
+		T.near(Duel.turn(duel.a.own[#duel.a.own].yaw, 25), 0, 5, "should look where the camera does")
+		T.eq(flashes, 0)
+		T.eq(duel.b.fighter.State.hp, 100)
+		T.eq(duel:problems(), "")
+	end)
 end

@@ -59,6 +59,9 @@ a jolt. The server moves dummies with the same module.
 slopes up to 45 degrees; dashes on the ground follow it up and down as well and go as far as on the flat (`shared/Footing`). So a staircase never counts as
 "in the air" and the top of a ramp is no ski jump. Over a real edge you fly on.
 
+**Floors that move** carry you: whoever stands on a part that a script moves goes with it, walks and dashes on it, and keeps its speed in a jump.
+Whoever moves a floor faster than people sprint tells the movement check so (`MoveBudget.allow` or `forgive`) for the ones on it.
+
 **Rolls, hops and climbs** are seen by everybody without a message: each client reads them off the bodies (`Control/Stunts`): a fall that ended,
 a rise faster than a jump with a wall in front. Their animations are in `Control/StuntPoses`; dust and a thud come with a high landing.
 

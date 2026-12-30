@@ -69,6 +69,17 @@ return function(T)
 				T.near(is, was, was * 0.15, `{bone[1]} to {bone[2]}`)
 			end
 		end)
+		T.it("doesn't put its limbs through a wall", function()
+			local limp = Limp.new(standing(), vector.create(0, 0, -30))
+			local wall = { Normal = vector.create(0, 0, 1), Offset = -4 }
+			for f = 1, 90 do
+				Limp.step(limp, FRAME, vector.create(0, 3, math.max(-3, -f * 0.5)), f < 10, 0, { wall })
+				sane(T, limp)
+				for name, point in limp.At do
+					T.truthy(point.z > -4, `{name} is {-4 - point.z} studs inside`)
+				end
+			end
+		end)
 		T.it("survives a hitch", function()
 			local limp = Limp.new(standing(), vector.create(0, 0, -30))
 			Limp.step(limp, 2, vector.create(0, 3, -30), true, 0)

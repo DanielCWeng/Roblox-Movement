@@ -11,6 +11,8 @@ local Limp = {}
 export type Points = { [string]: vector }
 type Stick = { A: string, B: string, Length: number, Least: number? } -- Least: only pushes apart, never pulls together
 
+export type Wall = { Normal: vector, Offset: number } -- everything in front of it: Normal . point > Offset. Normal is level
+
 export type Limp = {
 	At: Points,
 	Before: Points, -- where they were one step ago: that is their speed
@@ -118,7 +120,7 @@ local function solve(limp: Limp)
 end
 
 -- middle: where the box has its middle now. flying: the box is off the ground, so the picture has to be up there too.
-local function step(limp: Limp, middle: vector, flying: boolean, floor: number)
+local function step(limp: Limp, middle: vector, flying: boolean, floor: number, walls: { Wall })
 	local at, before = limp.At, limp.Before
 	local keep = 1 - AIR_DRAG * STEP
 	for name, point in at do
@@ -137,10 +139,11 @@ local function step(limp: Limp, middle: vector, flying: boolean, floor: number)
 		end
 		solve(limp)
 		for name, point in at do
-			local lowest = floor + (RADIUS[name] or THIN)
-			if point.y < lowest then
-				at[name] = vector.create(point.x, lowest, point.z)
+			local radius = RADIUS[name] or THIN
+			for _, wall in walls do
+				point += wall.Normal * math.max(0, wall.Offset + radius - vector.dot(wall.Normal, point))
 			end
+			at[name] = vector.create(point.x, math.max(point.y, floor + radius), point.z)
 		end
 	end
 	for name, point in at do
@@ -154,13 +157,13 @@ local function step(limp: Limp, middle: vector, flying: boolean, floor: number)
 end
 
 -- dt: on the fighter's own time. floor: its height under the body.
-function Limp.step(limp: Limp, dt: number, middle: vector, flying: boolean, floor: number)
+function Limp.step(limp: Limp, dt: number, middle: vector, flying: boolean, floor: number, walls: { Wall }?)
 	-- Never more than a tenth of a second at once: after a hitch it falls a little late instead of exploding.
 	limp.Left = math.min(limp.Left + dt, 0.1)
 	local from = Limp.middle(limp)
 	local steps = math.floor(limp.Left / STEP)
 	for i = 1, steps do
-		step(limp, from + (middle - from) * (i / steps), flying, floor)
+		step(limp, from + (middle - from) * (i / steps), flying, floor, walls or {})
 	end
 	limp.Left -= steps * STEP
 end

@@ -5,6 +5,7 @@
 local Walk = require("./Config").Feel.Walk
 
 local ON_IT = 0.4 -- studs between feet and floor at most to stand on it
+local HALF_BODY = 0.6
 local STEEP = 0.64 -- the upward part of a floor's normal; steeper than 50 degrees is a wall
 
 local Footing = {}
@@ -55,8 +56,16 @@ end
 
 -- For walking feet: how far the floor has gone down under them, and how fast to follow it. nil: over an edge.
 function Footing.sink(root: BasePart, humanoid: Humanoid, speed: number, dt: number): (number?, number)
-	local below = Footing.below(root, humanoid, Walk.StepDown + speed * dt)
-	return below, if below then math.min(below / dt, steepest(speed)) else 0
+	local feet = standing(root, humanoid)
+	local hit = cast(root.Position, feet + Walk.StepDown + speed * dt)
+	if not hit then
+		return nil, 0
+	end
+	-- On a slope the Humanoid stands by the higher edge of the body, so its middle hangs over the floor.
+	local level = math.max(hit.Normal.Y, STEEP)
+	local hangs = HALF_BODY * math.sqrt(1 - level * level) / level
+	local below = root.Position.Y - hit.Position.Y - feet - hangs
+	return below, math.min(math.max(below, 0) / dt, steepest(speed))
 end
 
 return Footing

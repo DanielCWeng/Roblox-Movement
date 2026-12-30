@@ -41,6 +41,7 @@ local CARRY_FORCE = 6000 -- per mass: strong enough for any dash
 local WALK_FORCE = 1500 -- strong enough for the sharpest turn, weak enough not to stick to walls
 local FLOOR_REACH = 0.6
 local RIDE_SPEED = 150 -- studs per second: a floor that moves faster than this has been put somewhere else
+local STANDS = 0.25 -- studs over the floor that are still standing on it
 local LANDS = 0.15 -- studs over the floor that count as landed: more would shorten a throw at a high frame rate
 
 local Mover = {}
@@ -88,14 +89,15 @@ local function level(self: any)
 	self.root.AssemblyLinearVelocity = Vector3.new(speed.X, 0, speed.Z)
 end
 
--- Walking down steps and slopes: the feet stay on the floor instead of falling after it.
+-- Walking down steps and slopes: the feet stay on the floor instead of falling after it. Small gaps are left to the
+-- Humanoid, and so is everything about standing still: two who hold the same body up would make it tremble.
 local function stepDown(self: any, speed: number, dt: number)
 	local below, down = Footing.sink(self.root, self.humanoid, speed, dt)
 	if not self.Grounded then
-		self.Grounded = below ~= nil and below < LANDS and self.root.AssemblyLinearVelocity.Y < 1
+		self.Grounded = below ~= nil and below < STANDS and self.root.AssemblyLinearVelocity.Y < 1
 	elseif not below then
 		self.Grounded = false
-	elseif below > 0.1 then
+	elseif below > STANDS and speed > 1 then
 		local now = self.root.AssemblyLinearVelocity
 		self.root.AssemblyLinearVelocity = Vector3.new(now.X, -down, now.Z)
 		self.pulled = true
@@ -236,9 +238,10 @@ local function follow(self: any, path: Paths.Path, dt: number, rate: number, wal
 	if self.options.Drift then
 		velocity += self.options.Drift() * rate
 	end
-	if not falls then
-		velocity += self.ride
+	if falls then
+		self.ride = Vector3.zero -- the order says where it lands, wherever it began
 	end
+	velocity += self.ride
 	if path.Mode == "Add" then
 		velocity += walking
 		stepDown(self, velocity.Magnitude, dt)

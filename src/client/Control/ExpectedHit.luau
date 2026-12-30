@@ -33,6 +33,7 @@ function ExpectedHit.touched(cast: Own.Cast): { Body: Body, At: Vector3 }?
 	end
 	local from = own.Root.Position
 	local at = CFrame.lookAt(from, from + Facing.direction())
+	local throughWalls = move.Params ~= nil and move.Params.ThroughWalls == true
 	local nearest, best = nil, math.huge
 	for _, body in Bodies.all() do
 		if not Aim.mayHurt(body) or (body.Model:GetAttribute("Downed") and not (hit :: Types.Hit).Grounded) then
@@ -42,7 +43,11 @@ function ExpectedHit.touched(cast: Own.Cast): { Body: Body, At: Vector3 }?
 		local p = at:PointToObjectSpace(there)
 		local scale = body.Character.Scale or 1
 		local distance = (there - from).Magnitude
-		if distance < best and Shapes.touches(shape, p.X, p.Y, p.Z, RADIUS * scale, HALF[2] * scale) then
+		if
+			distance < best
+			and Shapes.touches(shape, p.X, p.Y, p.Z, RADIUS * scale, HALF[2] * scale)
+			and (throughWalls or Aim.sees(body))
+		then
 			nearest, best = body, distance
 		end
 	end

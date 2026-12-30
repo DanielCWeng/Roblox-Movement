@@ -72,7 +72,7 @@ local POSED = Hold.case(
 			LeftFoot = { -0.45, -0.35, 0, 0, 14 },
 			RightFoot = { 0.5, 0.3, 0, 0, -34 },
 		}),
-		{ -0.62, 0.72, -0.3 }
+		{ 0.42, 0.85, 0.35 } -- over his shoulder, clear of his face
 	),
 	{ 0, -1, 0 },
 	{ 1, 0, 0.2 }

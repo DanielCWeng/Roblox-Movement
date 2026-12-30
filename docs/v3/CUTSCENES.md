@@ -72,7 +72,7 @@ Setting **Cutscenes**: *Full* (default) · *Short* · *Off*: your own live camer
 
 | | Caster | Victims | Others |
 |---|---|---|---|
-| Wind-up (1.25 s) | Scene camera, rooted; a hit cancels and leaves half the meter | Own camera, free. Warning: ring on the floor, sign at the edge of the screen, the call. 40 studs to get out | Own camera |
+| Wind-up (1.25 s) | Scene camera, rooted; a hit cancels it, again after 4 s | Own camera, free. Warning: ring on the floor, sign at the edge of the screen, the call. 40 studs to get out | Own camera |
 | Scene | Locked, safe | Join with the first shot after the wind-up, locked, safe | **Never lose their camera.** They see the shell and hear the call within 80 studs |
 | Awakening | Locked, safe | Nobody is locked; within 12 studs nudged away | See the figure do it, small version of the effect |
 | Finisher | Locked, safe | Locked, safe from others | See both figures and the last picture (the king falls) |

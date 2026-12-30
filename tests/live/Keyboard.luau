@@ -13,8 +13,8 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local INFO = Instances.Fields.info
 
 local TAP = 0.05
-local AFTER = 1.4 -- seconds: a blow that comes late still belongs to its press
-local COUNT_EVERY = 0.2
+local AFTER = 1.2 -- seconds: a blow that comes late still belongs to its press
+local COUNT_EVERY = 0.4
 
 local Keyboard = {}
 Keyboard.__index = Keyboard
@@ -260,13 +260,16 @@ function Keyboard:press(button: string, seconds: number): Deed
 	self.me:press(Keyboard.Keys[button], TAP)
 	local began, over = self.stage:now(), nil
 	local nextCount = began
+	local scenes = self:server("Fight.Scenes")
 	while self.stage:now() - began < math.min(seconds, (over or seconds) + AFTER) do
 		self.stage:advance(0.05)
 		if self.stage:now() >= nextCount then -- it takes a while
 			nextCount = self.stage:now() + COUNT_EVERY
 			deed.Drawn = math.max(deed.Drawn, self:drawn() - before)
 		end
-		if #deed.Started > 0 and not self:fighter().Cast and not over then
+		if self:fighter().Cast or scenes.isLocked(self:fighter()) then -- some blows only land after a picture of their own
+			over = nil
+		elseif #deed.Started > 0 and not over then
 			over = self.stage:now() - began
 		end
 	end

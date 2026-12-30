@@ -8,12 +8,12 @@ local CFrame = roblox.CFrame
 local OWNERS = { "Gotham", "Magnus", "Hikaru", "Witty", "Niemann" }
 local FALLS_WITHIN = 1.5 -- seconds from the moment nobody is left to the free street
 local WAYS = { "is knocked out", "leaves the game", "is taken out", "time" }
-local ON_SCREEN = 0.6 -- more for the watcher: the way there, and a picture or two
+local ON_SCREEN = 0.8 -- more for the watcher: the way there, and a picture or two
 
 return function(T)
 	-- The watcher's pictures come slowly, or this takes all day.
 	local arena = Arena.new({
-		players = { { name = "Watcher", ping = 0.2, fps = 12 } },
+		players = { { name = "Watcher", ping = 0.2, fps = 6 } },
 		ping = 0.2,
 		jitter = 0.02,
 		loss = 0.03,
@@ -275,7 +275,7 @@ return function(T)
 
 		T.it("whoever joins later sees the cover, and sees it go", function()
 			local a, b = opened("Gotham")
-			local late = stage:join({ name = "Late", ping = 0.2 })
+			local late = stage:join({ name = "Late", ping = 0.2, fps = 6 })
 			local interior
 			untilTrue("the late one sees it", 5, function()
 				interior = stage:module(late, "Interior")
@@ -295,6 +295,7 @@ return function(T)
 			untilTrue("it is gone", FALLS_WITHIN + ON_SCREEN, function()
 				return #interior.standing() == 0
 			end)
+			stage:leave(late)
 		end)
 
 		T.it("a screen that never hears of the end takes the cover down by itself", function()

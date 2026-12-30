@@ -38,6 +38,7 @@ local CHANNELS: { [string]: Channel } = {
 				Point = Check.vector, -- what the middle of the screen (or the soft target) points at
 				Move = Check.optional(Check.vector), -- stick direction in the world, zero when standing
 				Target = Check.optional(Check.integer), -- fighter id the client had in its sights
+				Meant = Check.optional(Check.text(40)), -- the move that has begun on the player's screen
 			}),
 		},
 	},

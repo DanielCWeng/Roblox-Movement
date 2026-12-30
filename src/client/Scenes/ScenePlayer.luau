@@ -21,6 +21,7 @@ local Input = require("../Control/Input")
 local Interior = require("./Interior")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local PlugIns = require("../Characters")
+local SceneRules = require("@game/ReplicatedStorage/Shared/Core/SceneRules")
 local SceneStage = require("./SceneStage")
 local Settings = require("../Modes/Settings")
 local SharedScenes = require("./SharedScenes")
@@ -530,8 +531,7 @@ local function step(scene: Playing)
 			ScenePlayer.WorldChanged(scene)
 		end
 	end
-	local back = markOf(scene, "Return")
-	if back and passed >= back then
+	if passed >= SceneRules.returnAt(scene.Timing, scene.Short, RULES.HandBack) then
 		free(scene)
 	end
 	local index, t = ShotList.at(scene.List, passed)

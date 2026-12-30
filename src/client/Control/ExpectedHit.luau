@@ -28,8 +28,8 @@ function ExpectedHit.touched(cast: Own.Cast): { Body: Body, At: Vector3 }?
 	local move, own = cast.Move, Own.Body
 	local hit = move.Hit or (move.Hits and move.Hits[1])
 	local shape = hit and hit.Shape
-	if not shape or not own or move.Family == "Projectile" then
-		return nil
+	if not shape or not own or move.Family == "Projectile" or move.Family == "Summon" then
+		return nil -- somebody or something else strikes, from elsewhere
 	end
 	local from = own.Root.Position
 	local at = CFrame.lookAt(from, from + Facing.direction())

@@ -349,8 +349,9 @@ return Types.character({
 			Marks = { Swap = 1.25, Rule = 4.2, Return = 6.65 },
 			ShortMarks = { Swap = 1.25, Rule = 2.05, Return = 2.05 },
 		},
-		Round = { Full = 2.9, Short = 1.2, Marks = {}, ShortMarks = {} },
-		RoundLost = { Full = 2.9, Short = 1.2, Marks = {}, ShortMarks = {} },
+		-- They end on the board: the camera only comes back when the next round does.
+		Round = { Full = 2.9, Short = 1.2, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.2 } },
+		RoundLost = { Full = 2.9, Short = 1.2, Marks = { Return = 2.9 }, ShortMarks = { Return = 1.2 } },
 		-- Out: the tent opens, and a moment later everybody is back on the map.
 		Awakening = {
 			Full = 4.8,

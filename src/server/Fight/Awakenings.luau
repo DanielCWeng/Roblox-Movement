@@ -117,14 +117,15 @@ function Awakenings.stop(fighter: Fighter)
 	end
 end
 
-local function awaken(fighter: Fighter)
-	clearSpace(fighter)
+local function awaken(fighter: Fighter): boolean
 	local scene = Scenes.play(fighter.Character.Id, "Awakening", { fighter }, Fighters.feet(fighter))
 	if not scene then
-		return
+		return false
 	end
+	clearSpace(fighter)
 	-- Awake from the first picture on, but the forty seconds only run once the scene is over.
 	Awakenings.give(fighter, (secondsOf(fighter) + scene.EndsAt - Tell.now()) / secondsOf(fighter))
+	return true
 end
 
 local function meterFull(fighter: Fighter): boolean
@@ -168,8 +169,8 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 	if not can then
 		return false, why
 	end
-	awaken(fighter)
-	return true, nil
+	local begun = awaken(fighter)
+	return begun, if begun then nil else "NotNow"
 end
 
 -- A domain stops the clock of the awakening.

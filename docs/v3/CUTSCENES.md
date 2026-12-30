@@ -51,7 +51,7 @@ Seconds. "Free again": when those involved can act.
 | Double King Walk | 5.3 | 1.6 | 5.3 | Hit 4.2 / 0.6 |
 | Signature cuts, section 9 | 0.5 to 2.4 | none | both | |
 
-**Marks:** *Swap*: bodies move to the domain slot, always while the picture is covered. *Rule*: the guaranteed effect starts. *Hit*: the damage. *Return*: everybody can act (the last blend runs on). The server acts on its own clock at the marks, whatever a client shows.
+**Marks:** *Swap*: bodies move to the domain slot, always while the picture is covered. *Rule*: the guaranteed effect starts. *Hit*: the damage. *Return*: everybody can act (the last blend runs on): always the start of the hand-back shot, so that the buttons work from the first frame with the player's own camera. It only has to be written down where that shot isn't as long as usual (`Config.Fight.Scenes.HandBack`: 0.4 s, short 0.3, cuts 0.15) or is missing; a test compares it with the shots. The server acts on its own clock at the marks, whatever a client shows.
 
 **The Double Bongcloud** is called **Double King Walk** in the game (the usual name comes from drug equipment). It's played as the most serious stand-off of the game until one of the two starts laughing.
 
@@ -146,10 +146,10 @@ Scenes of 0.5 to 2 seconds that interrupt a fight at its best moment (`server/Fi
 
 | Name | When | Hero (`Cast[1]`) |
 |---|---|---|
-| `Strike` | An awakened move with `Cut = true` lands and doesn't kill. The cut plays first, then the blow lands with all its force | Attacker |
+| `Strike` | An awakened move with `Cut = true` lands and doesn't kill. The cut plays first, then the blow lands with all its force and the move goes on | Attacker |
 | `Answer` | A parry. The stagger of the attacker comes after it | Who parried |
 | `LastHit` | The blow that decides a duel, if the finisher doesn't play | Attacker |
-| `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back | Whoever was first |
+| `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back and get their moves back | Whoever was first |
 | `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them | |
 
 - **Only for the people in it, and seldom:** 40 s between two cuts of a player, 100 s for the same one, never if a third fighter is within 35 studs, never for somebody with cutscenes on Short or Off, in duels only `LastHit`. If a cut doesn't play, the blow lands as always.

@@ -118,6 +118,10 @@ function Vitals.status(id: string, seconds: number)
 	statuses[id] = (if seconds > 0 then Own.time() + seconds else nil) :: any
 end
 
+function Vitals.has(id: string): boolean
+	return (statuses[id] or 0) > Own.time()
+end
+
 function Vitals.landed(damage: number)
 	ComboMeter.record(combo, os.clock(), damage, COMBO_SECONDS)
 end

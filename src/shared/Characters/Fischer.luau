@@ -384,9 +384,15 @@ return Types.character({
 		},
 	},
 	Scenes = {
-		Ultimate = { Full = 5.59, Short = 2.99, WindUp = 1.25, Marks = { Hit = 3.59 }, ShortMarks = { Hit = 2.04 } },
+		Ultimate = {
+			Full = 5.59,
+			Short = 2.99,
+			WindUp = 1.25,
+			Marks = { Hit = 3.59, Return = 5.09 },
+			ShortMarks = { Hit = 2.04, Return = 2.69 },
+		},
 		Awakening = { Full = 3.25, Short = 1.75, Marks = {}, ShortMarks = {} },
-		BreakIn = { Full = 4.9, Short = 1, Marks = {}, ShortMarks = {} },
+		BreakIn = { Full = 4.9, Short = 1, Marks = { Return = 4.3 }, ShortMarks = { Return = 0.6 } },
 		Finisher = { Full = 4.8, Short = 1.8, Marks = { Hit = 1.66 }, ShortMarks = { Hit = 1.31 } },
 		Strike = { Full = 1.8, Cut = true, Marks = {}, ShortMarks = {} },
 		Answer = { Full = 1.2, Cut = true, Marks = {}, ShortMarks = {} },

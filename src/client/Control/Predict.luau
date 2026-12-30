@@ -5,12 +5,14 @@
 	What it never does: hits, damage, stun, cooldowns that stay. Those come from the server.
 
 	A press goes to the server when it is made and is tried here in every frame until it works or the buffer runs out,
-	exactly as the server does with it (Body/InputIntake). What a press may do is asked in Control/Tries.
+	exactly as the server does with it (Body/InputIntake). What a press may do is asked in Control/Tries and DashTries.
+	One that can't work within the buffer is not sent at all: the player hears why at once, and nothing comes of it later.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local DashChoice = require("@game/ReplicatedStorage/Shared/Core/DashChoice")
+local DashTries = require("./DashTries")
 local Events = require("../Events")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Motion = require("./Motion")
@@ -19,6 +21,7 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Own = require("./Own")
 local OwnCast = require("./OwnCast")
 local OwnDash = require("./OwnDash")
+local Refusals = require("./Refusals")
 local Report = require("./Report")
 local Settings = require("../Modes/Settings")
 local ShiftLock = require("./ShiftLock")
@@ -29,6 +32,8 @@ type Press = { Button: string, Seq: number, Until: number, Stick: Vector3 }
 
 local Feel = Config.Feel
 local FPS = Feel.FPS
+local BUFFER_SECONDS = Feel.Buffer.Frames / FPS
+local ALMOST = 2 / FPS -- a press that misses the buffer by this little is kept all the same
 local ANSWER_SECONDS = 0.5 -- how long a cooldown started here lasts without the server's own
 
 local Predict = {}
@@ -58,8 +63,10 @@ end
 
 local function start(plan: Tries.Plan, seq: number)
 	OwnCast.begin(plan, seq, -seq)
-	if plan.CooldownKey and plan.Move.Cooldown then
+	local cast = Own.Cast
+	if cast and plan.CooldownKey and plan.Move.Cooldown then
 		-- Only until the server tells the real one.
+		cast.CooldownKey = plan.CooldownKey
 		Cooldowns.start(Own.Cooldowns, plan.CooldownKey, Own.time(), ANSWER_SECONDS)
 	end
 	if Predict.Start then
@@ -86,29 +93,44 @@ end
 local function attempt(press: Press): boolean
 	local button, seq = press.Button, press.Seq
 	if button == "Dash" or button == "Escape" then
-		local kind, direction, escapes = Tries.dash(press.Stick)
-		if kind and direction then
+		local choice = DashTries.dash(press.Stick)
+		if choice then
 			dashesUnanswered += 1
-			if escapes then
+			if choice.Escapes then
 				FighterState.escapeRagdoll(Own.State, Own.time())
 				FighterState.clearStun(Own.State)
 				Own.Burst = 0
 			else
-				Cooldowns.start(Own.Cooldowns, DashChoice.cooldown(kind), Own.time(), ANSWER_SECONDS)
+				Cooldowns.start(Own.Cooldowns, DashChoice.cooldown(choice.Kind), Own.time(), ANSWER_SECONDS)
 			end
-			dash(kind, direction, seq)
+			dash(choice.Kind, choice.Direction, seq)
 			return true
 		end
 		return false
 	elseif button == "Awaken" then
 		return false -- the server decides, and it is a scene anyway
 	end
-	local plan, known = Tries.move(button)
+	local plan, no = Tries.move(button)
 	if plan then
 		start(plan, seq)
-		return true
 	end
-	return known == true
+	return no == nil
+end
+
+-- What stands in its way, or the move it will begin.
+local function obstacle(button: string, stick: Vector3): (Refusals.No?, string?)
+	local no: Refusals.No?
+	local meant: string? = nil
+	if button == "Dash" or button == "Escape" then
+		local _, why = DashTries.dash(stick)
+		no = why
+	elseif button == "Awaken" then
+		no = Refusals.awaken()
+	else
+		local plan, why = Tries.move(button)
+		no, meant = why, if plan then plan.MoveId else nil
+	end
+	return no, meant
 end
 
 local function try()
@@ -136,17 +158,23 @@ function Predict.press(button: string, down: boolean)
 		Report.button(button, down, lastSeq)
 		return
 	end
+	local stick = Movement.stick()
+	local no, meant = obstacle(button, stick)
+	if no and no.In > BUFFER_SECONDS + ALMOST then
+		Events.Refused:Fire(button, no.Why)
+		return
+	end
 	-- Hammering a button that is still waiting repeats the same press, so the server doesn't count it twice.
 	local seq = if waiting and waiting.Button == button then waiting.Seq else lastSeq + 1
 	lastSeq = math.max(lastSeq, seq)
 	waiting = {
 		Button = button,
 		Seq = seq,
-		Until = Own.time() + Feel.Buffer.Frames / FPS,
-		Stick = Movement.stick(),
+		Until = Own.time() + BUFFER_SECONDS + ALMOST,
+		Stick = stick,
 	}
 	local look, target = Tries.aimOf(button)
-	Report.button(button, true, seq, look, target and target.Id)
+	Report.button(button, true, seq, look, target and target.Id, meant)
 	try()
 end
 
@@ -168,7 +196,10 @@ end
 ------------------------------------------------------------------------------------------------
 
 local function started(message: any)
-	local cast = Own.Cast
+	local cast, dashing = Own.Cast, Own.Dash
+	if dashing and dashing.Seq == message.Seq then
+		OwnDash.drop() -- there it has arrived already, and this is its strike
+	end
 	if waiting and message.Seq == waiting.Seq then
 		waiting = nil
 	end
@@ -191,7 +222,7 @@ local onFight: { [string]: (any) -> () } = {
 		if cast and cast.Id == message.Cast then
 			local plan = Tries.known(message.Move, nil, message.Target)
 			cast.MoveId, cast.Move, cast.Target = plan.MoveId, plan.Move, plan.Target or cast.Target
-			cast.StartedAt, cast.NextMotion, cast.Struck, cast.Extra = Own.time(), 1, false, 0
+			cast.StartedAt, cast.NextMotion, cast.Struck, cast.Extra, cast.Longer = Own.time(), 1, false, 0, 0
 		end
 	end,
 	End = function(message)
@@ -306,7 +337,7 @@ function Predict.step()
 		Own.AirDashes = 0
 	end
 	try()
-	Own.Blocking = held.Block == true and Tries.mayBlock()
+	Own.Blocking = held.Block == true and DashTries.mayBlock()
 	if held.M1 and not held.Block and not waiting and Settings.get("HoldM1") and Tries.move("M1") then
 		Predict.press("M1", true)
 	end

@@ -6,25 +6,19 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Tell = require("../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
-type Slow = { Rate: number, EndsAt: number }
+type Slow = { Rate: number, EndsAt: number, Held: boolean? }
 
 local HALF_STEP = 1 / 120
+local HELD_SECONDS = 60 -- what clients are told; the release comes long before
 
 local SlowMotion = {}
 
 local running: { [Fighter]: { Slow } } = setmetatable({}, { __mode = "k" }) :: any
 
--- Everything they do runs at this rate for that many real seconds. The world and everybody else go on as normal.
-function SlowMotion.give(fighters: { Fighter }, rate: number, seconds: number)
-	if #fighters == 0 or seconds <= 0 then
-		return
-	end
+local function tell(fighters: { Fighter }, rate: number, seconds: number)
 	local ids, told, players = {}, {}, {}
 	for _, fighter in fighters do
 		table.insert(ids, fighter.Id)
-		local list = running[fighter] or {}
-		running[fighter] = list
-		table.insert(list, { Rate = rate, EndsAt = os.clock() + seconds })
 		for _, player in Tell.audience(fighter) do
 			if not told[player] then
 				told[player] = true
@@ -32,13 +26,46 @@ function SlowMotion.give(fighters: { Fighter }, rate: number, seconds: number)
 			end
 		end
 	end
-	Net.tell("Fight", players, {
-		Kind = "Time",
-		Fighters = ids,
-		Rate = rate,
-		Seconds = seconds,
-		At = Tell.now(),
-	})
+	Net.tell("Fight", players, { Kind = "Time", Fighters = ids, Rate = rate, Seconds = seconds, At = Tell.now() })
+end
+
+local function add(fighter: Fighter, slow: Slow)
+	local list = running[fighter] or {}
+	running[fighter] = list
+	table.insert(list, slow)
+end
+
+-- Everything they do runs at this rate for that many real seconds. The world and everybody else go on as normal.
+function SlowMotion.give(fighters: { Fighter }, rate: number, seconds: number)
+	if #fighters == 0 or seconds <= 0 then
+		return
+	end
+	for _, fighter in fighters do
+		add(fighter, { Rate = rate, EndsAt = os.clock() + seconds })
+	end
+	tell(fighters, rate, seconds)
+end
+
+-- Their time stands still until `release`: a scene in the middle of their move.
+function SlowMotion.hold(fighter: Fighter)
+	add(fighter, { Rate = 0, EndsAt = math.huge, Held = true })
+	tell({ fighter }, 0, HELD_SECONDS)
+end
+
+function SlowMotion.isHeld(fighter: Fighter): boolean
+	for _, slow in running[fighter] or {} :: { Slow } do
+		if slow.Held then
+			return true
+		end
+	end
+	return false
+end
+
+function SlowMotion.release(fighter: Fighter)
+	if SlowMotion.isHeld(fighter) then
+		running[fighter] = nil
+		tell({ fighter }, 1, 0)
+	end
 end
 
 -- How fast this fighter's time runs now: 1 normally, 0 in hitstop. Fighters.step reads it.

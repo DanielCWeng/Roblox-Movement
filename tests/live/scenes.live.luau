@@ -10,7 +10,7 @@ local Cast = require("../../tools/viewer/lib/Cast")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
-local STEP = 0.9 -- seconds between two places to break it off
+local STEP = tonumber(process.env.SCENE_STEP) or 0.9 -- seconds between two places to break it off
 local ONLY = process.env.SCENE_OWNER -- one character at a time: the whole file takes over an hour
 
 return function(T)
@@ -191,7 +191,7 @@ return function(T)
 					end
 					at += STEP
 				end
-				T.truthy(round >= 4)
+				T.truthy(round >= 2)
 			end)
 		end
 

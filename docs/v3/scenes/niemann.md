@@ -26,7 +26,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ni
 
 ## A round is decided: The Round (near miss)
 
-**2.6 s full, 1.2 s short.** Colours: as the domain.
+**2.9 s full, 1.2 s short.** Colours: as the domain.
 
 - **Beat we borrow:** The pachinko near-miss: two signs already match, a little story plays, it looks lost, then it isn't (or it really is).
 - **Our version:** The coaster car climbs to the top and stops. Everybody waits to see which way it rolls.
@@ -35,10 +35,10 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ni
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 0.3 | Contact | The second show move (or the block that stopped it), and it stands still. **Two impact frames**, as if somebody took photographs. | Stage lights cut to a single spot. Low, tilted. | Drum roll starts. |  |
-| 2 | 0.3 to 1.3 | The climb | A cardboard cut-out of him rides the car, arms up. The car slows... slower... stops at the crest. | The track glows gold ahead of the car, goes dark behind it. The camera climbs with it and tilts back when it stands. | Chain lift clicks slow down with the car. Then nothing. |  |
-| 3 | 1.3 to 1.85 | The board | Nothing before shot 4 says how it went: no sound, no headline. Names on the results board start to turn, letter by letter. | Red light. It looks lost. The camera falls towards the board. | Letter flaps. Crowd groans. |  |
-| 4 | 1.85 to 2.6 | Red or green | He doesn't look round; he already knows. Lost: a shrug. Won: a finger points up a beat before the lamp turns. **One impact frame**: his poster, gold if he won, violet if not. | The lamp settles, the headline says WON or LOST. | Lost: wet trumpet. Won: bell. | Won: "Still leading." Lost: "Warm-up." |
+| 1 | 0 to 0.5 | Contact | The second show move (or the block that stopped it), and it stands still. **Two impact frames**, as if somebody took photographs. | Stage lights cut to a single spot. Low, tilted. | Drum roll starts. |  |
+| 2 | 0.5 to 1.5 | The climb | A cardboard cut-out of him rides the car, arms up. The car slows... slower... stops at the crest. | The track glows gold ahead of the car, goes dark behind it. The camera climbs with it and tilts back when it stands. | Chain lift clicks slow down with the car. Then nothing. |  |
+| 3 | 1.5 to 2.05 | The board | Nothing before shot 4 says how it went: no sound, no headline. Names on the results board start to turn, letter by letter. | Red light. It looks lost. The camera falls towards the board. | Letter flaps. Crowd groans. |  |
+| 4 | 2.05 to 2.9 | Red or green | He straightens his collar and doesn't look round; he already knows. A beat before the lamp turns he moves. Lost: a shrug. Won: a finger points up. **One impact frame**: his poster, gold if he won, violet if not. | The lamp settles, the headline says WON or LOST. | Lost: wet trumpet. Won: bell. | Won: "Still leading." Lost: "Warm-up." |
 
 A round he loses is a scene of its own in code (`RoundLost`): the same shots, another figure and other words.
 

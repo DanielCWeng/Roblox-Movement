@@ -133,12 +133,12 @@ local Scenes = {
 				Seconds = 1,
 				From = { Pos = { -36, 43, 30 }, Look = { -58, 45, 55 }, Fov = 50, Roll = 10 },
 				Keys = {
-					{ At = 0.6, Pos = { -14, 56, 46 }, Look = { -31, 59.5, 66 }, Fov = 46, Roll = 3, Ease = "Out" },
+					{ At = 0.6, Pos = { -16, 57, 49 }, Look = { -31, 60, 66 }, Fov = 42, Roll = 3, Ease = "Out" },
 					{
 						At = 1,
-						Pos = { -15.6, 57.5, 49.6 },
-						Look = { -31, 60.5, 66 },
-						Fov = 40,
+						Pos = { -18.6, 58, 53 },
+						Look = { -31, 61.4, 66 },
+						Fov = 36,
 						Roll = -5,
 						Ease = "InOut",
 					},

@@ -19,6 +19,7 @@ type Stage = ClientTypes.Stage
 local DECIDES = 0.05 -- into "Contact": the pictures
 local START, REST = 34, 0.72 -- studs before the top where the shot begins; share of it after which the car stands
 local TURNS_AT = 0.32 -- seconds into the last shot: the lamp
+local KNOWS = 0.1 -- seconds before the lamp in which he has already moved
 local FALLS, ROLLS_BACK = 5.2, 1.7 -- seconds for the lap after the top, or for the way back down
 
 -- What the lamps show while nobody knows: the last round still on.
@@ -93,7 +94,11 @@ end
 
 local function redOrGreen(won: boolean): (Stage) -> ()
 	return function(stage)
-		stage:Pose(1, if won then "PointsUp" else "Shrugs", { From = 0.05 })
+		stage:Pose(1, "Collar", { From = 0.36, Speed = 0.3, Fade = 0 })
+		stage:Pose(1, if won then "PointsUp" else "Shrugs", { At = TURNS_AT - KNOWS, Fade = 0, From = 0.04 })
+		if won then
+			stage:Face(1, "Grin", TURNS_AT + 0.1)
+		end
 		stage:Sound(if won then "SceneWon" else "SceneLost", TURNS_AT)
 		stage:Impact(TURNS_AT, Impacts.decided(won))
 		stage:Rim(1, if won then Glitter.Gold else Glitter.Raspberry, { Side = 1, Width = 0.09 })

@@ -7,6 +7,8 @@
 		return {
 			Order = Look.Layers.Hud,
 			Whole = true,                             -- optional: covers the notch as well
+			Holds = true,                             -- optional: the mouse is free and fighting is off while it shows
+			Top = 64,                                 -- optional: takes this much of Shared/TopPlace
 			Shows = function(now) return now.Phase == "Playing" end,    -- see Shared/Now
 			build = function(root, maid, shape)       -- again for every other size, device or set of colours
 				return function(dt) end               -- optional: every frame while it shows
@@ -33,22 +35,29 @@ local Now = require("./Shared/Now")
 local Pages = require("./Kit/Pages")
 local Settings = require("../Modes/Settings")
 local Shape = require("./Kit/Shape")
+local TopPlace = require("./Shared/TopPlace")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 export type Overlay = {
 	Order: number,
 	Whole: boolean?,
+	Holds: boolean?,
+	Top: number?,
 	Shows: (now: Now.Now) -> boolean,
 	build: (root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape) -> ((dt: number) -> ())?,
 	start: (() -> ())?,
 }
 
-type Shown = { Layer: Layer.Layer, Maid: ClientTypes.Maid, Step: ((number) -> ())? }
+type Shown = { Layer: Layer.Layer, Maid: ClientTypes.Maid, Step: ((number) -> ())?, IsOn: boolean? }
 
 local NOT_SCREENS = { ScreensSystem = true, Words = true }
 -- Roblox draws these by itself; ours replace them. The chat stays.
 local ROBLOX_OFF = { "PlayerList", "Health", "Backpack", "EmotesMenu" }
 
+-- Pages that hide so much of the fight that nobody should be hit behind them; Characters asks by itself.
+local SHIELDED = { Shop = true, Settings = true, Moves = true }
+
+local starts: { () -> () } = {}
 local overlays: { [string]: Overlay } = {}
 local shown: { [string]: Shown } = {}
 local letterbox = false
@@ -64,8 +73,14 @@ local function load()
 				warn(`[Screens] {module.Name} did not load: {result}`)
 			elseif result.page then
 				Pages.add(module.Name, result)
+				if result.start then
+					table.insert(starts, result.start)
+				end
 			elseif result.build then
 				overlays[module.Name] = result
+				if result.start then
+					table.insert(starts, result.start)
+				end
 			end
 		end
 	end
@@ -114,6 +129,15 @@ local function drawAll()
 	Pages.reshape(shape)
 end
 
+local function hasCard(): boolean
+	for name, overlay in overlays do
+		if overlay.Holds and shown[name] and shown[name].IsOn then
+			return true
+		end
+	end
+	return false
+end
+
 local function look()
 	local state = ClientState.State
 	local hasBody = Bodies.mine() ~= nil
@@ -125,6 +149,7 @@ local function look()
 		HasBody = hasBody,
 		InDuel = Now.inDuel(state.Duel),
 		InBay = state.Training.InBay ~= nil,
+		Card = hasCard(),
 	})
 end
 
@@ -135,15 +160,36 @@ local function step(dt: number)
 		drawAll()
 	end
 	look()
+	local top = 0
 	for name, one in shown do
-		local isOn = overlays[name].Shows(Now.State)
-		if one.Layer.Gui.Enabled ~= isOn then
+		local overlay = overlays[name]
+		local isOn = overlay.Shows(Now.State)
+		if one.IsOn ~= isOn then
+			one.IsOn = isOn
 			one.Layer.Gui.Enabled = isOn
+			if overlay.Holds then
+				Input.hold(name, isOn)
+			end
+		end
+		if isOn and overlay.Top then
+			top = math.max(top, overlay.Top)
 		end
 		if isOn and one.Step then
 			one.Step(dt)
 		end
 	end
+	TopPlace.Taken = top
+end
+
+local function shield()
+	local isUp = false
+	Pages.Changed:Connect(function(top)
+		local wants = top ~= nil and SHIELDED[top] == true
+		if wants ~= isUp then
+			isUp = wants
+			ClientState.ask("Shield", wants)
+		end
+	end)
 end
 
 local function hideRobloxs()
@@ -198,10 +244,9 @@ return {
 		load()
 		shape = measure()
 		Pages.reshape(shape)
-		for _, overlay in overlays do
-			if overlay.start then
-				overlay.start()
-			end
+		shield()
+		for _, begin in starts do
+			begin()
 		end
 		look()
 		drawAll()

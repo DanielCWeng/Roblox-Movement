@@ -23,6 +23,7 @@ local Sign = require("./Kit/Sign")
 local Signs = require("./Signs")
 local TaskLine = require("./Shared/TaskLine")
 local Tile = require("./Kit/Tile")
+local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
@@ -43,7 +44,7 @@ local pawns: number? = nil
 local greeted = false
 
 function Corner.Shows(now: Now.Now): boolean
-	return now.Phase == "Playing" and not now.InScene and now.Page == nil
+	return now.Phase == "Playing" and not now.Card and not now.InScene and now.Page == nil
 end
 
 function Corner.start()
@@ -175,7 +176,7 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 
 	return function()
 		local now = os.clock()
-		local wants = now < todayUntil
+		local wants = now < todayUntil and TopPlace.Taken == 0
 		if wants ~= isOpen then
 			isOpen = wants
 			Motion.to(sheet, { Position = if wants then home else away })

@@ -32,10 +32,11 @@ local SkillTile = {}
 SkillTile.__index = SkillTile
 
 -- size: of the square. options.Named: with its name below. options.Button: whose key to show.
+-- options.Lift: how much higher the labels hang, over whatever is above the tile.
 function SkillTile.new(
 	props: { [string]: any },
 	size: number,
-	options: { Named: boolean?, Button: string, Keyed: boolean? }
+	options: { Named: boolean?, Button: string, Keyed: boolean?, Lift: number? }
 ): SkillTile
 	local height = size + (if options.Named then NAME_HEIGHT else 0)
 	props.Size = UDim2.fromOffset(size, height)
@@ -118,7 +119,7 @@ function SkillTile.new(
 	local labels = Make("Frame", {
 		Name = "Labels",
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, 0, 0, -6),
+		Position = UDim2.new(0.5, 0, 0, -6 - (options.Lift or 0)),
 		Size = UDim2.fromOffset(150, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		Visible = false,

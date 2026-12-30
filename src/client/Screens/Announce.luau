@@ -13,6 +13,7 @@ local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
+local People = require("./Shared/People")
 local Players = game:GetService("Players")
 local Shape = require("./Kit/Shape")
 local Sign = require("./Kit/Sign")
@@ -35,7 +36,7 @@ local lastHit = -math.huge
 local visited: { [string]: boolean } = {}
 
 function Announce.Shows(now: Now.Now): boolean
-	return (now.Phase == "Playing" or now.Phase == "Watching") and not now.InScene and now.Page == nil
+	return (now.Phase == "Playing" or now.Phase == "Watching") and not now.Card and not now.InScene and now.Page == nil
 end
 
 local function say(news: News)
@@ -49,18 +50,21 @@ function Announce.start()
 	local function isMe(name: string): boolean
 		return name == own.Name or name == own.DisplayName
 	end
+	local function called(data: any): string
+		return People.called(data.UserId or data.Name, data.Name)
+	end
 	ClientState.Toast:Connect(function(kind, data)
 		if kind == "Streak" then
 			say({
 				Big = Words.streak(data.Count),
-				Small = if isMe(data.Name) then Words.StreakMine else Words.streakOf(data.Name),
+				Small = if isMe(data.Name) then Words.StreakMine else Words.streakOf(called(data)),
 				Color = if isMe(data.Name) then "Brass" else nil,
 			})
 		elseif kind == "Crown" then
 			local mine = isMe(data.Name)
 			if data.On then
 				say({
-					Big = if mine then Words.CrownMine else Words.crownOn(data.Name),
+					Big = if mine then Words.CrownMine else Words.crownOn(called(data)),
 					Small = if mine then nil else Words.CrownHint,
 					Sign = "Crown",
 					Color = "Brass",

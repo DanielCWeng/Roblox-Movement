@@ -1,7 +1,6 @@
 --!strict
 -- Settings: four pages drawn from the list in Config/Settings. Everything counts at once; nothing has to be confirmed.
 
-local Choices = require("./Shared/Choices")
 local Choosers = require("./Kit/Choosers")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Input = require("../Control/Input")
@@ -15,6 +14,7 @@ local Words = require("./Words")
 local Write = require("./Kit/Write")
 
 local NAME_SHARE = 0.42
+local NAME_SHARE_NARROW = 0.32
 
 -- 0.65 of 0 to 1 is 65 %, 1.5 of 0.2 to 3 is 1.5, 70 is 70.
 local function written(setting: any, value: number): string
@@ -31,7 +31,7 @@ local function control(page: Pages.Page, setting: any, props: { [string]: any })
 	local id = setting.Id
 	local value = Settings.get(id)
 	local function changed(new: any)
-		Choices.set(id, new)
+		Settings.set(id, new)
 	end
 	props.Name = id
 	if id == "ButtonPlaces" then
@@ -76,6 +76,7 @@ return {
 			Parent = page.Body,
 		}, page.Keep)
 		local stacked = page.Shape.Portrait and page.Shape.Compact
+		local named = if page.Width < 520 then NAME_SHARE_NARROW else NAME_SHARE
 		local order = 0
 		for _, setting in Config.Settings do
 			if setting.Page ~= tab or (setting.Only and setting.Only ~= Input.device()) then
@@ -85,7 +86,7 @@ return {
 			local hint = Words.SettingHints[setting.Id]
 			local simple = setting.Default == true or setting.Default == false
 			local two = stacked and not simple
-			local high = if two then 96 else 62
+			local high = if two then (if hint then 112 else 92) else 62
 			local row = Make("Frame", {
 				Name = `Row{setting.Id}`,
 				LayoutOrder = order,
@@ -99,10 +100,10 @@ return {
 					BackgroundColor3 = "Rule",
 				}),
 			})
-			local share = if simple then 0.76 elseif two then 1 else NAME_SHARE
+			local share = if simple then 0.76 elseif two then 1 else named
 			Write.fit(row, setting.Name, 12, {
 				Name = "SettingName",
-				Position = UDim2.fromOffset(4, if hint then 9 else (if two then 6 else 19)),
+				Position = UDim2.fromOffset(4, if two then 6 elseif hint then 9 else 19),
 				Size = UDim2.new(share, -14, 0, 24),
 			})
 			if hint then
@@ -111,14 +112,14 @@ return {
 					TextSize = Look.Tiny,
 					TextColor3 = "Quiet",
 					TextWrapped = not two,
-					Position = UDim2.fromOffset(4, 31),
+					Position = UDim2.fromOffset(4, if two then 28 else 31),
 					Size = UDim2.new(share, -14, 0, 18),
 				})
 			end
 			control(page, setting, {
 				AnchorPoint = Vector2.new(1, if two then 1 else 0.5),
 				Position = if two then UDim2.new(1, -6, 1, -6) else UDim2.new(1, -6, 0.5, 0),
-				Size = UDim2.new(if two then 1 else 1 - NAME_SHARE, -6, 0, Look.TileHeight),
+				Size = UDim2.new(if two then 1 else 1 - named, -6, 0, Look.TileHeight),
 				Parent = row,
 			})
 		end
@@ -131,7 +132,7 @@ return {
 			OnPress = function()
 				for _, setting in Config.Settings do
 					if setting.Page == tab then
-						Choices.set(setting.Id, setting.Default)
+						Settings.set(setting.Id, setting.Default)
 					end
 				end
 				page:redraw()

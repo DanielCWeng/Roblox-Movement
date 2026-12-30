@@ -5,6 +5,7 @@
 ]]
 
 local ClientTypes = require("../ClientTypes")
+local Column = require("./Shared/Column")
 local Events = require("../Events")
 local Input = require("../Control/Input")
 local KeyCap = require("./Kit/KeyCap")
@@ -51,8 +52,12 @@ end
 -- Outside of scenes: above the HUD; next to an open menu; under the top edge while the K.O. card is up.
 local function place(shape: Shape.Shape): UDim2
 	local now = Now.State
-	if now.Page and not shape.Portrait then
-		return UDim2.new(0.2, 0, 1, -Look.Margin - 120)
+	if Column.isUsed(shape, now) then
+		return UDim2.fromOffset(Column.width(shape) / 2, shape.Top + 170)
+	elseif now.PageKind == "Whole" and shape.Portrait then
+		return UDim2.new(0.5, 0, 0.44, -84)
+	elseif now.Page and not shape.Portrait then
+		return UDim2.new(0.22, 0, 1, if shape.Compact then -72 else -Look.Margin - 120)
 	elseif now.Phase == "KnockedOut" then
 		return UDim2.new(0.5, 0, 0, 200)
 	end
@@ -94,7 +99,7 @@ function Subtitles.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shap
 		Size = UDim2.new(),
 		AutomaticSize = Enum.AutomaticSize.XY,
 	})
-	Make("UISizeConstraint", { MaxSize = Vector2.new(widest, math.huge), Parent = words })
+	local limit = Make("UISizeConstraint", { MaxSize = Vector2.new(widest, math.huge), Parent = words })
 
 	local banner = Make("Frame", {
 		Name = "Title",
@@ -153,6 +158,10 @@ function Subtitles.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shap
 				words.Text = said.Text
 			end
 			speaker.BackgroundColor3 = said.Color or Theme.color("Brass")
+			limit.MaxSize = Vector2.new(
+				if not inScene and Column.isUsed(shape, Now.State) then Column.width(shape) - 46 else widest,
+				math.huge
+			)
 			strip.Position = if inScene
 				then UDim2.new(0.5, 0, 1 - math.max(bar, 0.06), if shape.Portrait then -60 else -10)
 				else place(shape)

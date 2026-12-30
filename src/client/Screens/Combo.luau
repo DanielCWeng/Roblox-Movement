@@ -18,7 +18,7 @@ local BRASS_FROM = 8
 local Combo = { Order = Look.Layers.Hud }
 
 function Combo.Shows(now: Now.Now): boolean
-	return now.Phase == "Playing" and not now.InScene and now.Page == nil
+	return now.Phase == "Playing" and not now.Card and not now.InScene and now.Page == nil
 end
 
 function Combo.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()

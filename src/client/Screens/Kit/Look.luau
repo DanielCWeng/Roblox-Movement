@@ -34,6 +34,8 @@ return {
 	MarginCompact = 8,
 	PanelWidth = 640,
 	PanelShare = 0.6, -- of the width at most: the rest shows the fight
+	PanelShareCompact = 0.66,
+	CardCompact = 420, -- the K.O. card on a phone held sideways
 	Header = 56,
 	TopBar = 58, -- real pixels that belong to Roblox
 
@@ -50,6 +52,9 @@ return {
 	Quick = { Damping = 1, Frequency = 9 },
 	SlideFrom = 60, -- how far away a panel starts
 	FadeSeconds = 0.1,
+
+	-- The shelf with the figures, in studs
+	Booth = { Between = 5.5, Forward = 4, Fov = 32 },
 
 	-- Answers of the server
 	AnswerSeconds = 3,

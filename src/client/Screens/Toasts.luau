@@ -6,6 +6,7 @@
 
 local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
+local Column = require("./Shared/Column")
 local Look = require("./Kit/Look")
 local Motion = require("./Kit/Motion")
 local Notice = require("./Shared/Notice")
@@ -14,6 +15,7 @@ local Shape = require("./Kit/Shape")
 local Sheet = require("./Kit/Sheet")
 local Sign = require("./Kit/Sign")
 local Signs = require("./Signs")
+local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
@@ -122,14 +124,24 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 		elseif narrow then math.min(290, shape.Width - 320)
 		else 290
 	local beside = false
+	local roomy = width
+	local function tall(): number
+		return if width < roomy then HEIGHT * 1.6 else HEIGHT
+	end
 	local function home(index: number): UDim2
 		if beside and not shape.Portrait then
-			local left = if narrow then width + 6 else width + Look.Margin
+			local left = if narrow then width else width + Look.Margin
 			return UDim2.fromOffset(left, (if narrow then shape.Top + 6 else 100) + (index - 1) * (HEIGHT + 10))
 		elseif shape.Portrait and shape.Compact then
-			return UDim2.new(1, -8, 0, math.max(0, shape.Top - HEIGHT - 6))
+			-- Below our buttons; with a menu over its title, so that the cross stays free.
+			return UDim2.new(
+				1,
+				if beside then -74 else -8,
+				0,
+				if beside then shape.Top + 4 else shape.Top + 58 + TopPlace.Taken
+			)
 		elseif narrow then
-			return UDim2.new(1, -190, 0, 6)
+			return UDim2.new(1, -190, 0, 6 + TopPlace.Taken)
 		end
 		return UDim2.new(1, -Look.Margin / 2 - Look.Shadow, 0, 270 + (index - 1) * (HEIGHT + 10))
 	end
@@ -141,7 +153,7 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 			Name = "Toast",
 			AnchorPoint = Vector2.new(1, 0),
 			Position = home(#shown + 1),
-			Size = UDim2.fromOffset(width, HEIGHT),
+			Size = UDim2.fromOffset(width, tall()),
 			Parent = root,
 		})
 		Sign(Signs.button(toast.Sign), {
@@ -179,10 +191,15 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 	end
 	return function()
 		collectReward()
-		if beside ~= (Now.State.Page ~= nil) then
-			beside = Now.State.Page ~= nil
+		local wants = if narrow
+			then Column.isUsed(shape, Now.State)
+			else Now.State.PageKind ~= nil and Now.State.PageKind ~= "Middle"
+		if beside ~= wants then
+			beside = wants
+			width = if beside and narrow then math.min(roomy, Column.width(shape)) else roomy
 			for i, one in shown do
 				one.Frame.Position = home(i)
+				one.Frame.Size = UDim2.fromOffset(width, tall())
 			end
 		end
 		for i = #shown, 1, -1 do

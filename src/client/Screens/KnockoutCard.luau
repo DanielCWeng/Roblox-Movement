@@ -31,7 +31,7 @@ local SPAWN = Config.Game.Spawn
 local CAMERA = "Knockout"
 local ORBIT = { Distance = 15, Height = 6, DegreesPerSecond = 7, EaseSeconds = 0.8 }
 
-local KnockoutCard = { Order = Look.Layers.Cards }
+local KnockoutCard = { Order = Look.Layers.Cards, Holds = true }
 
 local fell: { At: Vector3, Since: number, From: CFrame }? = nil
 
@@ -130,7 +130,7 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 	local function draw(knockout: any)
 		clear()
 		local narrow = shape.Compact and not shape.Portrait
-		local width = if narrow then 420 else math.min(440, shape.Width - 24)
+		local width = if narrow then Look.CardCompact else math.min(440, shape.Width - 24)
 		local lines = knockout.Moves or {}
 		local head = if narrow then 64 else 92
 		local tipHeight = if knockout.Tip then 44 else 0
@@ -138,7 +138,7 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 		local face, whole = Sheet({
 			Name = "Card",
 			AnchorPoint = Vector2.new(0.5, 1),
-			Position = UDim2.new(0.5, 0, 1, if shape.Portrait then -120 else -math.max(10, shape.Height * 0.05)),
+			Position = UDim2.new(0.5, 0, 1, if shape.Portrait then -40 else -math.max(10, shape.Height * 0.05)),
 			Size = UDim2.fromOffset(width, height),
 			Parent = root,
 		})

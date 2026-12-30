@@ -18,6 +18,7 @@ local Shape = require("./Kit/Shape")
 local Sign = require("./Kit/Sign")
 local Slip = require("./Kit/Slip")
 local Theme = require("./Kit/Theme")
+local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
@@ -33,7 +34,12 @@ local lines: { Line } = {}
 local added = 0
 
 function KnockoutList.Shows(now: Now.Now): boolean
-	return now.Phase ~= "Loading" and now.Phase ~= "Title" and not now.InScene and now.Page == nil
+	return now.Phase ~= "Loading"
+		and now.Phase ~= "Title"
+		and now.Phase ~= "KnockedOut"
+		and not now.InDuel
+		and not now.InScene
+		and now.Page == nil
 end
 
 function KnockoutList.start()
@@ -118,7 +124,7 @@ function KnockoutList.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.S
 	local known = 0
 	local home = list.Position
 	return function()
-		list.Position = home + UDim2.fromOffset(0, LeftEdge.Taken)
+		list.Position = home + UDim2.fromOffset(0, LeftEdge.Taken + (if shape.Portrait then TopPlace.Taken else 0))
 		while lines[1] and (os.clock() - lines[1].At > SECONDS or #lines > most) do
 			table.remove(lines, 1)
 		end

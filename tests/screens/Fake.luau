@@ -80,9 +80,21 @@ function Fake.boards()
 	return { Knockouts = board(24310, 411), Streak = board(83, 1), Rating = board(2310, 17) }
 end
 
+-- First in the bay, with a partner in it.
+function Fake.training()
+	return {
+		InBay = 1,
+		Mine = true,
+		Dummy = "Sparring",
+		Difficulty = "Normal",
+		Character = "Fischer",
+		Options = { NoCooldowns = true },
+	}
+end
+
 function Fake.knockout(now: number)
 	return {
-		By = 2,
+		By = 101,
 		ByName = Fake.LongName,
 		Move = "TheRook",
 		Damage = 74,

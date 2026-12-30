@@ -11,16 +11,18 @@ export type Now = {
 	Phase: string, -- of ClientState, with the exceptions above
 	InScene: boolean, -- a cutscene has the picture
 	Page: string?, -- the menu on top
-	PageKind: string?, -- "Side" or "Whole"
+	PageKind: string?, -- see Kit/Pages
 	HasBody: boolean,
 	InDuel: boolean, -- from the countdown to the last blow
 	InBay: boolean,
+	Card: boolean, -- a card in the middle has the picture and the mouse
 }
 
 local LOADING_SECONDS = 8
 
 local Now = {
 	Changed = Signal.new() :: Signal.Signal<>,
+	TitleSeen = false, -- pressed; the game goes on before the server has heard of it
 }
 
 Now.State = {
@@ -31,11 +33,14 @@ Now.State = {
 	HasBody = false,
 	InDuel = false,
 	InBay = false,
+	Card = false,
 } :: Now
 
--- Pure. age: seconds since this client started.
+-- Apart from TitleSeen pure. age: seconds since this client started.
 function Now.phase(told: string, hasBody: boolean, age: number): string
 	if told == "Loading" and (hasBody or age > LOADING_SECONDS) then
+		return "Playing"
+	elseif told == "Title" and Now.TitleSeen then
 		return "Playing"
 	end
 	return told

@@ -133,7 +133,7 @@ local function actions(page: Pages.Page, scroll: Instance, row: PlayerRow, order
 			Sign = if muted then "Bell" else "Mute",
 			TextSize = Look.Tiny + 1,
 			OnPress = function()
-				Muted.set(row.UserId, not muted)
+				Muted.toggle(row.UserId)
 				page:redraw()
 			end,
 		},

@@ -46,8 +46,10 @@ export type Page = {
 export type PageModule = {
 	Title: string,
 	Button: string?, -- of Control/Input: opens and closes it
-	Kind: "Side" | "Whole", -- a panel on the right, or the module draws everything itself on Body
+	Kind: "Side" | "Middle" | "Whole", -- a panel on the right; or the module draws everything itself: in the middle of the
+	-- fight, or instead of it
 	Foot: boolean?, -- has a main action, so it needs the line at the bottom even on a phone
+	start: (() -> ())?, -- once, when the game starts
 	Opened: ((page: Page) -> ())?, -- once, when it comes on the stack
 	Closed: (() -> ())?, -- once, when it leaves it
 	page: (page: Page) -> (),
@@ -78,7 +80,7 @@ function Pages.top(): string?
 	return if entry then entry.Name else nil
 end
 
--- "Side", "Whole" or nil: how much of the picture is covered.
+-- "Side", "Middle", "Whole" or nil: how much of the picture is covered.
 function Pages.kind(): string?
 	local entry = stack[#stack]
 	return if entry then entry.Module.Kind else nil
@@ -105,7 +107,10 @@ local function panel(root: Frame, entry: Entry, isNew: boolean): (Frame, Frame, 
 		width = if shape.Compact then shape.Width - 2 * margin else math.min(shape.Width - 2 * margin, Look.PanelWidth)
 		top = shape.Top + 4
 	else
-		width = math.min(shape.Width * (if narrow then 0.66 else Look.PanelShare) - margin, Look.PanelWidth)
+		width = math.min(
+			shape.Width * (if narrow then Look.PanelShareCompact else Look.PanelShare) - margin,
+			Look.PanelWidth
+		)
 		top = margin
 	end
 	height = shape.Height - top - margin - Look.Shadow
@@ -267,6 +272,15 @@ end
 function Pages.open(name: string, args: any?)
 	local module = modules[name]
 	assert(module, `no page called {name}`)
+	-- A page that lies further down comes up instead of a second time.
+	for i, entry in stack do
+		if entry.Name == name then
+			while #stack >= i do
+				drop()
+			end
+			break
+		end
+	end
 	local under = stack[#stack]
 	if under then
 		under.Keep.Focus = Focus.current()

@@ -43,11 +43,11 @@ function People.user(userId: number): string
 	return if player then People.called(userId, player.DisplayName) else Words.Somebody
 end
 
--- The player behind whoever took you, or else any other player: somebody to watch. nil if you are alone here.
+-- by: user id of whoever took you, or else any other player: somebody to watch. nil if you are alone here.
 function People.watchable(by: number?): number?
-	local body = if by then Bodies.get(by) else nil
-	if body and body.Player and not body.IsLocal then
-		return body.Player.UserId
+	local winner = if by then Players:GetPlayerByUserId(by) else nil
+	if winner and winner ~= Players.LocalPlayer and winner.Character then
+		return winner.UserId
 	end
 	for _, player in Players:GetPlayers() do
 		if player ~= Players.LocalPlayer and player.Character then

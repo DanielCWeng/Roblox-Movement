@@ -42,6 +42,8 @@ local TILE, SPECIAL, GAP = 74, 60, 10
 local ROW = 4 * TILE + 3 * GAP
 local NAMED = 18
 local DASH = 46
+local LABELS_LIFT = 42 -- over the health bar
+local LABELS_SECONDS = 5 -- in training, after a skill was used
 local STATUSES = 4
 local REFUSED_SECONDS = 0.9
 local BUTTONS = { "Skill1", "Skill2", "Skill3", "Skill4" }
@@ -49,7 +51,7 @@ local BUTTONS = { "Skill1", "Skill2", "Skill3", "Skill4" }
 local Hud = { Order = Look.Layers.Hud }
 
 function Hud.Shows(now: Now.Now): boolean
-	return now.Phase == "Playing" and now.HasBody and not now.InScene and now.PageKind ~= "Whole"
+	return now.Phase == "Playing" and now.HasBody and not now.Card and not now.InScene and now.PageKind ~= "Whole"
 end
 
 local function plan(shape: Shape.Shape): Plan
@@ -91,7 +93,7 @@ local function skills(cluster: Frame): { [string]: SkillTile.SkillTile }
 			AnchorPoint = Vector2.new(0, 1),
 			Position = UDim2.new(0.5, -ROW / 2 + (i - 1) * (TILE + GAP), 1, -16),
 			Parent = cluster,
-		}, TILE, { Named = true, Button = button })
+		}, TILE, { Named = true, Button = button, Lift = LABELS_LIFT })
 	end
 	tiles.Special = SkillTile.new({
 		Name = "Special",
@@ -303,6 +305,17 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 			pointed[button] = nil
 		end)
 	end
+	-- In a training bay the labels of what you have just used stay up for a while: that is when one asks oneself why.
+	local used, usedAt = "", 0
+	maid:Connect(Events.CastSeen, function(by: ClientTypes.Body, moveId: string)
+		if by == Bodies.mine() then
+			used, usedAt = moveId, os.clock()
+		end
+	end)
+	local function labelled(button: string, slot: Vitals.Slot?): boolean
+		local fresh = Now.State.InBay and os.clock() - usedAt < LABELS_SECONDS
+		return pointed[button] == true or (fresh and slot ~= nil and slot.Move == used)
+	end
 	local guard = guardBar(cluster, at)
 	local statuses = statusRow(cluster, at)
 	local passive = passiveChip(cluster, at)
@@ -336,8 +349,8 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		cluster.Visible = not covered
 		if covered then
 			return
-		elseif aside ~= (now.Page ~= nil) then
-			place(now.Page ~= nil)
+		elseif aside ~= (now.PageKind == "Side") then
+			place(now.PageKind == "Side")
 		end
 		local character = Characters.get(vitals.Character)
 		health:show(vitals.Health, vitals.MaxHealth, dt)
@@ -351,9 +364,9 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		if dash then
 			dash(vitals)
 			for i, button in BUTTONS do
-				tiles[button]:show(character, vitals.Slots[i], now.InBay or pointed[button] == true)
+				tiles[button]:show(character, vitals.Slots[i], labelled(button, vitals.Slots[i]))
 			end
-			tiles.Special:show(character, vitals.Special, now.InBay or pointed.Special == true)
+			tiles.Special:show(character, vitals.Special, labelled("Special", vitals.Special))
 		end
 	end
 end

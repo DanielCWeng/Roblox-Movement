@@ -14,6 +14,7 @@ local Art = Config.Art
 local EXTRA: { [string]: { number } } = {
 	Paper = { 233, 221, 198 }, -- a second sheet on top of a scoresheet
 	Rule = { 206, 189, 160 }, -- its ruled lines
+	WalnutDark = { 84, 52, 37 }, -- the dark squares of a dark board
 	MapleEdge = { 226, 188, 138 },
 	MapleDark = { 166, 121, 74 },
 	BrassEdge = { 244, 206, 124 },

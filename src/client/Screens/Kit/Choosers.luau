@@ -21,7 +21,7 @@ local Tile = require("./Tile")
 
 local Choosers = {}
 
-local PAWN = 30
+local HANDLE = 32
 
 -- props: Parent, Size, Position ...; set by the caller. Returns a function that shows another value.
 function Choosers.switch(props: { [string]: any }, value: boolean, changed: (boolean) -> ()): (boolean) -> ()
@@ -108,18 +108,18 @@ function Choosers.slider(
 		BackgroundTransparency = 0.25,
 		Parent = ruler,
 	})
-	local pawn = Sign(Signs.button("Pawn"), {
-		AnchorPoint = Vector2.new(0.5, 0.75),
-		Size = PAWN + 6,
+	local handle = Make("Frame", {
+		Name = "Handle",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Size = UDim2.fromOffset(HANDLE, HANDLE + 6),
 		ZIndex = 3,
 		Parent = track,
-	}, { Paper = "Ivory" })
-	-- The pawn is ivory on ivory paper: its shadow gives it an edge.
-	local dark = Sign(Signs.button("Pawn"), {
-		AnchorPoint = Vector2.new(0.5, 0.75),
-		Size = PAWN + 12,
-		ZIndex = 2,
-		Parent = track,
+	})
+	Sign(Signs.button("Pawn"), {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = 24,
+		Parent = Box({ Size = UDim2.fromScale(1, 1), Parent = handle }, { Face = "Brass" }),
 	}, { Paper = "Ebony" })
 	local number = Make("TextLabel", {
 		Name = "Value",
@@ -135,8 +135,7 @@ function Choosers.slider(
 	local function show()
 		local share = (now - range[1]) / (range[2] - range[1])
 		full.Size = UDim2.fromScale(share, 1)
-		pawn.Position = UDim2.fromScale(share, 0.5)
-		dark.Position = UDim2.new(share, 0, 0.5, 2)
+		handle.Position = UDim2.fromScale(share, 0.5)
 		number.Text = text(now)
 	end
 	local function set(wanted: number)

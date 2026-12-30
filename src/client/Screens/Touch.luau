@@ -24,7 +24,12 @@ local SKILLS: { [string]: number } = { Skill1 = 1, Skill2 = 2, Skill3 = 3, Skill
 local Touch = { Order = Look.Layers.Touch }
 
 function Touch.Shows(now: Now.Now): boolean
-	return now.Phase == "Playing" and now.HasBody and not now.InScene and now.Page == nil and Input.device() == "Touch"
+	return now.Phase == "Playing"
+		and now.HasBody
+		and not now.Card
+		and not now.InScene
+		and now.Page == nil
+		and Input.device() == "Touch"
 end
 
 function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): ((number) -> ())?

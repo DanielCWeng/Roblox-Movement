@@ -1,21 +1,32 @@
 --!strict
--- Muted: players whose duel requests one doesn't want to see. For this visit only; for good there is a setting.
+--[[
+	Muted: players whose duel requests one doesn't want to see. For this visit only; for good there is a setting. The server
+	keeps the list and passes nothing on from them.
+]]
 
-local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
+local ClientState = require("../../Modes/ClientState")
 
-local Muted = {
-	Changed = Signal.new() :: Signal.Signal<>,
-}
+local Muted = {}
 
-local list: { [number]: boolean } = {}
+local wanted: { [number]: boolean } = {} -- pressed, and the server hasn't said so yet
+
+ClientState.Changed:Connect(function(field)
+	if field == "Muted" then
+		table.clear(wanted)
+	end
+end)
 
 function Muted.is(userId: number): boolean
-	return list[userId] == true
+	if wanted[userId] ~= nil then
+		return wanted[userId]
+	end
+	local list: { number } = (ClientState.State :: any).Muted or {}
+	return table.find(list, userId) ~= nil
 end
 
-function Muted.set(userId: number, on: boolean)
-	list[userId] = (if on then true else nil) :: any
-	Muted.Changed:Fire()
+function Muted.toggle(userId: number)
+	wanted[userId] = not Muted.is(userId)
+	ClientState.ask("Mute", userId)
 end
 
 return Muted

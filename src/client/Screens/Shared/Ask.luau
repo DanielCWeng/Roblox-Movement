@@ -5,6 +5,7 @@
 ]]
 
 local ClientState = require("../../Modes/ClientState")
+local Line = require("./Line")
 local Look = require("../Kit/Look")
 local Notice = require("./Notice")
 local Words = require("../Words")
@@ -23,6 +24,7 @@ return function(
 			return
 		end
 		open = false
+		Line.answered(answered)
 		for _, link in links do
 			link:Disconnect()
 		end

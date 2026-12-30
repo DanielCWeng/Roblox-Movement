@@ -162,6 +162,7 @@ Words.Menu = {
 	Lesson = "Lesson",
 	PrivateServer = "My server",
 	Emotes = "Emotes",
+	Training = "Training",
 }
 Words.Pages = {
 	Menu = "Menu",
@@ -186,6 +187,12 @@ function Words.waitForFight(seconds: number): string
 	return `In a fight. {seconds} s`
 end
 Words.Difficulty = "Hard to play"
+Words.ChooseHint = "Changes at once. Your things stay yours."
+Words.Domain = "Inside"
+Words.FirstAwakening = "Set the board"
+function Words.perHit(amount: number): string
+	return `{amount} per hit`
+end
 Words.Kits = { "Normal", "Awakened" }
 Words.Passive = "Always on"
 Words.PunchesName = "Punches"
@@ -195,8 +202,9 @@ Words.OwnColors = "Own colours"
 Words.PointAtMove = "Pick a move to see it."
 Words.MovesTabs = { "Moves", "Combos", "Words", "Effects" }
 Words.Combo = "Combo"
-Words.KnockoutsWith = "K.O.s"
-Words.FallsWith = "falls"
+function Words.record(knockouts: string, falls: string): string
+	return `{knockouts} K.O.s with them  ·  {falls} falls`
+end
 function Words.damage(amount: number): string
 	return `{amount} damage`
 end
@@ -220,12 +228,17 @@ Words.NotNow = "Not now"
 function Words.waitingFor(name: string): string
 	return `Waiting for {name}`
 end
+Words.WaitForAnswer = "They have fifteen seconds."
 Words.TakeBack = "Never mind"
 Words.WaitForBoard = "Every board is taken. You're next."
 Words.StartClocks = "Start the clocks."
 function Words.round(number: number): string
 	return `Round {number}`
 end
+Words.RoundWon = "Your round"
+Words.RoundLost = "Their round"
+Words.RoundDrawn = "Nobody's round"
+Words.RoundsScore = "Rounds"
 Words.SuddenDeath = "Flags are falling"
 Words.Scores = { Won = "1-0", Lost = "0-1", Drawn = "½-½" } :: { [string]: string }
 Words.Results = { Won = "You won", Lost = "They won", Drawn = "Half a point each" } :: { [string]: string }
@@ -259,8 +272,20 @@ Words.FrameWords = { Startup = "wind-up", Active = "hits", Recovery = "recovery"
 function Words.frameGain(frames: number): string
 	return if frames >= 0 then `Hit: free {frames} frames before them` else `Hit: free {-frames} frames after them`
 end
+Words.FramesEmpty = "Hit the dummy: your last two moves show up here."
+Words.FramesNoHit = "It didn't hit anything."
 Words.Lessons = "Combos to try"
-Words.BrokeAt = "Broke here"
+Words.TryIt = "Try it"
+Words.Stop = "Stop"
+Words.ComboDone = "That's the whole thing."
+function Words.brokeAt(step: number, of: number): string
+	return `Broke at {step} of {of}`
+end
+Words.NotYourBay = "Somebody was here first. They say what the dummy does; the rest is yours."
+Words.DuelPartner = "Duel this partner"
+Words.TogetherAsk = "Ask who else is in here"
+Words.TogetherAsked = "Asked. Waiting for them."
+Words.TogetherYes = "You practise together"
 
 -- Lesson
 Words.LessonOffer = "New here? One minute."
@@ -278,6 +303,16 @@ Words.LessonSteps = {
 	Escape = { Line = "When you're down: up again. It costs you clock.", Button = "Dash" },
 	Awaken = { Line = "Your meter is full.", Button = "Awaken" },
 } :: { [string]: { Line: string, Button: string } }
+Words.LessonHelp = {
+	Hit = "Walk right up to the king first.",
+	Lock = "It turns you with the camera.",
+	Launch = "Keep jump held while the fourth punch lands.",
+	Skill = "Stand close. It grabs.",
+	Block = "Face him. Your back isn't covered.",
+	Parry = "Let go in between. Only a fresh block parries.",
+	Escape = "Wait until you lie on the floor.",
+	Awaken = "It is the tall bar beside your health.",
+} :: { [string]: string }
 Words.LessonOrder = { "Hit", "Lock", "Launch", "Skill", "Block", "Parry", "Escape", "Awaken" }
 
 -- Tasks, titles, shop, boards
@@ -310,6 +345,8 @@ Words.PutOnWheel = "Put on the wheel"
 function Words.tooExpensive(missing: string): string
 	return `{missing} more Pawns`
 end
+Words.Passes =
+	{ Supporter = "Supporter: brass name plate", PrivateOptions = "All rules of my server" } :: { [string]: string }
 Words.ShopNote = "Only looks. Nothing here hits harder."
 Words.BoardTabs = { Knockouts = "K.O.s", Streak = "Best streak", Rating = "Duel rating" }
 Words.BoardOrder = { "Knockouts", "Streak", "Rating" }
@@ -320,7 +357,16 @@ Words.WheelHint = "Pick one"
 Words.WheelEdit = "Change the wheel"
 Words.WheelEditing = "Pick a square, then what goes on it."
 Words.WheelEmpty = "Empty"
-Words.EmoteFrom = "K.O.s with"
+function Words.wheelPlace(name: string): string
+	return `Pick a square for {name}.`
+end
+function Words.emoteNeeds(knockouts: number, character: string): string
+	return if knockouts == 1 then `1 more K.O. with {character}` else `{knockouts} more K.O.s with {character}`
+end
+
+-- Somebody close by
+Words.JoinIn = "Join in"
+Words.HoldForDuel = "Hold: ask for a duel"
 
 -- Settings
 Words.SettingsPages = {

@@ -63,8 +63,7 @@ return {
 				Font = "Display",
 				TextSize = Look.Big,
 				LayoutOrder = order,
-				TextYAlignment = Enum.TextYAlignment.Bottom,
-				Size = UDim2.new(1, 0, 0, 38),
+				Size = UDim2.new(1, 0, 0, 44),
 			})
 		end
 		local function line(id: string, name: string, task: string, earned: boolean, count: string?)

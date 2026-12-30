@@ -29,7 +29,7 @@ local PLACES: { Place } = {
 	{ Id = "Tasks", Page = "Tasks", Sign = "Tasks" },
 	{ Id = "Titles", Page = "Titles", Sign = "Titles" },
 	{ Id = "Shop", Page = "Shop", Sign = "Shop" },
-	{ Id = "Emotes", Page = "EmoteWheel", Sign = "Emotes" },
+	{ Id = "Emotes", Page = "Emotes", Sign = "Emotes" },
 	{ Id = "Boards", Page = "Boards", Sign = "Boards" },
 	{ Id = "Lesson", Sign = "Lesson" },
 	{ Id = "Settings", Page = "Settings", Sign = "Settings" },
@@ -96,6 +96,9 @@ return {
 			top = STRIP + 10
 		end
 		local places = table.clone(PLACES)
+		if Now.State.InBay then
+			table.insert(places, { Id = "Training", Page = "Training", Sign = "Lesson" })
+		end
 		if ClientState.State.PrivateServer and ClientState.State.PrivateServer.Mine then
 			table.insert(places, { Id = "PrivateServer", Page = "PrivateServer", Sign = "Private" })
 		end

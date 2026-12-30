@@ -24,11 +24,14 @@ function Visit.new(stage: any, player: any)
 			Input = find("Control.Input"),
 			Pages = find("Kit.Pages"),
 			Now = find("Shared.Now"),
+			Practice = find("Shared.Practice"),
+			Combos = find("Shared.Combos"),
 			Workspace = player.client:service("Workspace"),
 			Players = player.client:service("Players"),
 		},
 	}, Visit)
 	self.RealRead = self.Game.Vitals.read
+	self.Game.RealPhase = self.Game.Now.phase
 	return self
 end
 
@@ -59,6 +62,7 @@ function Visit:reset()
 		state.Boards = Fake.boards()
 		state.Requests = {}
 		state.Training = {}
+		state.FreeAt, state.Closing, state.Muted, state.Nearby = nil, nil, nil, nil
 		state.Knockout, state.Duel, state.Tutorial, state.Watching, state.PrivateServer = nil, nil, nil, nil, nil
 		for _, field in { "Phase", "Profile", "Players", "Tasks", "Boards", "Requests", "Training", "Knockout", "Duel" } do
 			game.ClientState.Changed:Fire(field)
@@ -77,6 +81,11 @@ function Visit:set(field: string, value: any)
 	end)
 end
 
+-- Presses a button of the interface by its name.
+function Visit:click(name: string)
+	self.Player:tap(name)
+end
+
 function Visit:vitals(change: { [string]: any }?)
 	self:run(function(game)
 		game.Vitals.read = function()
@@ -86,8 +95,14 @@ function Visit:vitals(change: { [string]: any }?)
 end
 
 function Visit:show(scene: any)
+	if self.Undo then
+		self.Undo(self)
+	end
+	self.Undo = scene.Undo
 	self:reset()
-	self.Stage:advance(0.3)
+	-- Toasts and subtitles of the scene before run out.
+	self.Stage:advance(if self.Noisy then 7 else 0.3)
+	self.Noisy = scene.Noisy
 	scene.Do(self)
 	self.Stage:advance(scene.Wait or 0.7)
 end

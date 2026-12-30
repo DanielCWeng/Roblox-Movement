@@ -59,7 +59,7 @@ function HealthBar.new(
 			TextColor3 = "Ivory",
 			Size = UDim2.fromScale(1, 1),
 			ZIndex = 3,
-			Parent = face,
+			Parent = whole,
 		}, { Make("UIStroke", { Color = "Ebony", Thickness = Look.TitleOutline }) })
 		else nil
 	return setmetatable({

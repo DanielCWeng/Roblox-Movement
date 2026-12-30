@@ -25,7 +25,8 @@ type Figure = { Body: ClientTypes.Body, Maid: ClientTypes.Maid }
 local figures: { [Model]: Figure } = {}
 local previewId = 0
 
-local function figureOf(model: Model, character: string): ClientTypes.Body
+-- The body of a mannequin: for poses and emotes. The same one every time, gone with its model.
+function MovePlayer.figure(model: Model, character: string): ClientTypes.Body
 	local figure = figures[model]
 	if not figure then
 		local maid = Trove.new() :: any
@@ -41,7 +42,7 @@ end
 
 -- Plays a move on a mannequin (Costumes.mannequin), without a server. It may be called again at any time.
 function MovePlayer.preview(model: Model, character: string, moveId: string)
-	local body = figureOf(model, character)
+	local body = MovePlayer.figure(model, character)
 	previewId += 1
 	local id = -1e6 - previewId
 	Casts.begin(body, id, moveId)

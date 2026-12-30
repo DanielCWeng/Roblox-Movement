@@ -22,6 +22,7 @@ local CONTRAST = 2 -- of 21, as web guidelines count it; they ask 3 of large tex
 local FAINT = 0.7 -- a background more transparent than this is not a panel
 local COVER = 0.8 -- of the screen's width and height: a flash or a curtain, not a panel
 local WRITES = { TextLabel = true, TextButton = true, TextBox = true }
+local PATTERN = "Pattern" -- a frame of this name holds a background made of many pieces, like a curtain of squares
 local WHOLE = { left = 0, right = 0, top = 0, bottom = 0 }
 
 type Box = { x: number, y: number, w: number, h: number }
@@ -128,6 +129,7 @@ local function gather(client: any): ({ any }, { any }, { any })
 		local node = Gui.nodeOf(object)
 		if
 			not object.Visible
+			or object.Name == PATTERN
 			or not node
 			or object[INFO].name == "CanvasGroup" and object.GroupTransparency >= FAINT
 		then

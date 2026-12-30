@@ -137,18 +137,18 @@ local function nextQuestion(stage: Stage)
 	stage:Face(2, "Shock", NEXT_AT)
 	stage:Twos(0, NEXT_AT - 0.06)
 	stage:Smear(2, "RightHand", NEXT_AT - 0.08, 0.1, IVORY)
-	stage:Rim(1, GOLD, { Side = -1 })
-	stage:Rim(2, ROSE, { Side = 1 })
+	stage:Rim(1, GOLD, { Side = 1 })
+	stage:Rim(2, ROSE, { Side = -1 })
 	stage:Shake(NEXT_AT, Vector3.new(0.35, 0.1, 0), 0.25, 5)
 	stage:Grade(Props.Dusk)
 	stage:Sound("SceneSnap", NEXT_AT)
 	haze(stage, Vector3.new(0, 4, -2))
 	Air.dust(stage, NEXT_AT, Vector3.new(0, 0.1, -3), 4, { Way = Vector3.new(0, 0.05, -1), Count = 14, Size = 0.8 })
 	press(stage, NEXT_AT + 0.05, 0.12, {
-		Vector3.new(-7, 5, -5),
-		Vector3.new(-6, 3.4, 2),
-		Vector3.new(-8, 6.4, -1),
-		Vector3.new(-7, 2.6, -7),
+		Vector3.new(7, 5, -5),
+		Vector3.new(6, 3.4, 2),
+		Vector3.new(8, 6.4, -1),
+		Vector3.new(7, 2.6, -7),
 	})
 	stage:Each(function(t)
 		stage:Place(2, CFrame.new(0, 0, -4.7 - 1.6 * Props.smooth((t - NEXT_AT) / 0.5)) * FACING)
@@ -164,21 +164,23 @@ local LAST_AT = 0.36
 local function lastAct(stage: Stage)
 	stage:World("Spot")
 	stage:Hold(LAST_AT - 0.03, 0.1)
-	stage:Impact(LAST_AT, Impacts.loud(2, 0))
-	stage:Strike(1, "M1_4", LAST_AT, { Fade = 0, Speed = 0.8 })
+	stage:Impact(LAST_AT, Impacts.loud(2, 80))
+	stage:Strike(1, "M1_Uppercut", LAST_AT, { Fade = 0, Speed = 0.8 })
 	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.25 })
 	stage:Pose(2, "Struck", { At = LAST_AT, Fade = 0 })
 	stage:Twos(0, LAST_AT - 0.06)
 	stage:Smear(1, "RightHand", LAST_AT - 0.07, 0.14, GOLD)
 	stage:Rim(1, GOLD, { Side = 1 })
 	stage:Rim(2, ROSE, { Side = -1 })
-	stage:Shake(LAST_AT, Vector3.new(0.5, 0.2, 0), 0.3, -6)
+	stage:Shake(LAST_AT, Vector3.new(0.1, 0.7, 0), 0.35, -6)
 	stage:Sound("SceneThud", LAST_AT)
 	stage:Sound("SceneRoll")
-	Air.dust(stage, LAST_AT, Vector3.new(0, 0, -5), 5, { Way = Vector3.new(0, 0.05, -1), Count = 18, Size = 0.9 })
+	Air.dust(stage, LAST_AT, Vector3.new(0, 0, -5), 5, { Count = 18, Size = 0.9, Up = 0.6 })
 	haze(stage, Vector3.new(0, 4, -3))
 	stage:Each(function(t)
-		stage:Place(2, CFrame.new(0, 0, -5 - 2.4 * Props.smooth((t - LAST_AT) / 0.25)) * FACING)
+		-- Up, and out of the show.
+		local since = math.max(0, t - LAST_AT)
+		stage:Place(2, CFrame.new(0, 15 * since, -4.2 - 3 * since) * FACING * CFrame.Angles(since * 3.2, 0, 0))
 	end)
 end
 

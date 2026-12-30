@@ -107,7 +107,7 @@ A round he loses is a scene of its own in code (`RoundLost`): the same shots, an
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 0.95 | Last act | The last blow from the side, on twos, 0.1 s of nothing. | **Three impact frames**, the camera is thrown to the other side. | Drum roll, thud. |  |
+| 1 | 0 to 0.95 | Last act | The last blow goes upwards: from the side, on twos, 0.1 s of nothing. The other one leaves the picture at the top. | **Three impact frames**, the camera is thrown to the other side. | Drum roll, thud. |  |
 | 2 | 0.95 to 2 | Curtain | He bows. The one who lost is on the other side of it. | A velvet curtain slams shut from both sides behind him. Confetti, flashbulbs. | Applause. |  |
 | 3 | 2 to 2.15 | Hand back |  | Live map. |  |  |
 

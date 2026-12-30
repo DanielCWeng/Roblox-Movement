@@ -14,7 +14,7 @@ type Drawing = ClientTypes.Drawing
 
 local GREEN, BONE = Color3.fromRGB(122, 236, 112), Color3.fromRGB(248, 244, 232)
 local INK, MOSS, INDIGO = Color3.fromRGB(14, 18, 44), Color3.fromRGB(32, 92, 72), Color3.fromRGB(66, 68, 172)
-local BEHIND, FRONT = Canvas.BEHIND, Canvas.FRONT
+local BEHIND = Canvas.BEHIND
 
 local Impacts = {}
 
@@ -301,7 +301,7 @@ function Impacts.stomp(at: ClientTypes.Spot): { Picture }
 			Draw = Marks.all({
 				Impacts.rings({ INK, INDIGO }, 5, 0.42),
 				Shapes.draw(Shapes.King, 2.5, INK, { Edge = GREEN, Layer = BEHIND - 1 }),
-				Marks.cracks(BONE, { Count = 9, Wide = 0.1, Layer = FRONT }),
+				Marks.cracks(BONE, { Count = 9, Wide = 0.1, Layer = BEHIND }),
 			}),
 		},
 		{

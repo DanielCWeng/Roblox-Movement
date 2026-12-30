@@ -136,7 +136,11 @@ local function itBites(stage: Stage)
 	fireflies(stage, Vector3.new(0, 4, -2), Vector3.new(0, 1, -5))
 	Air.dust(stage, BITES_AT, Vector3.new(0, 0.1, -3), 4, { Way = Vector3.new(0, 0.05, -1), Count = 14, Size = 0.8 })
 	stage:Each(function(t)
-		stage:Place(2, CFrame.new(0, 0, -4.7 - 1.6 * Paint.smooth((t - BITES_AT) / 0.5)) * FACING)
+		stage:Place(
+			2,
+			CFrame.new(-1.6 * Paint.smooth((t - BITES_AT) / 0.4), 0, -4.7 - 1.2 * Paint.smooth((t - BITES_AT) / 0.4))
+				* FACING
+		)
 	end)
 end
 
@@ -283,7 +287,7 @@ local function lift(stage: Stage)
 		end
 		beam.Place(stage.Origin.Position, 3.4 * open, 0.87)
 		circle.Place(stage.Origin, 3.4 * open + 0.4, 0.4, 0.05)
-		local up = 5 * math.max(0, t - 0.2) ^ 1.6
+		local up = 8.5 * math.max(0, t - 0.2) ^ 1.8
 		stage:Place(1, CFrame.new(0, up, 0) * CFrame.Angles(0, 0.4 * math.sin(t * 3), 0.05 * math.sin(t * 7)))
 	end)
 	stage:Once(0.14, function()

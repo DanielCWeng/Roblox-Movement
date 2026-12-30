@@ -17,7 +17,7 @@ type Body = ClientTypes.Body
 
 local MAPLE = Build.rgb(Config.Art.Colors.Maple)
 local HEIGHT = 5
-local BESIDE = CFrame.new(-4, 0, -0.5) * CFrame.Angles(0, math.rad(90), 0) -- of whoever wins: falls away from them
+local BESIDE = CFrame.new(-4, 0, -0.5) * CFrame.Angles(0, math.rad(140), 0) -- of whoever wins: falls away from them and from the buyer
 local WAIT = 0.35 -- the piece stands there first
 local AROUND = Vector3.new(3.4, 0, 2.2) -- half the size of the round a trail is walked in
 local WALK_SPEED = 9 -- studs per second

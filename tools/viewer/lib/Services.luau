@@ -87,6 +87,10 @@ ClassDb.methods("RunService", {
 			return a.order < b.order
 		end)
 	end,
+	-- frequency is ignored: everything steps at the machine's own frame rate.
+	BindToSimulation = function(self, fn, _frequency, _priority)
+		return self.PreSimulation:Connect(fn)
+	end,
 	UnbindFromRenderStep = function(self, name)
 		local steps = self[MACHINE].renderSteps
 		for i = #steps, 1, -1 do

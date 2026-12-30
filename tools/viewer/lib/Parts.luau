@@ -151,11 +151,19 @@ end
 -- Assemblies
 ------------------------------------------------------------------------------------------------
 
-local RIGID = { Motor6D = true, Motor = true, Weld = true, WeldConstraint = true, RigidConstraint = true, BallSocketConstraint = true, Snap = true }
+local RIGID = { AnimationConstraint = true, Motor6D = true, Motor = true, Weld = true, WeldConstraint = true, RigidConstraint = true, BallSocketConstraint = true, Snap = true }
+
+local LIMP_TORQUE = 200 -- a force-based joint weaker than this cannot hold a limb up
+
+-- Avatars carry a ball socket beside every AnimationConstraint: it only matters once that one lets go.
+local function letsGo(joint: any): boolean
+	local p = joint[PROPS]
+	return p.IsKinematic == false and (p.MaxTorque or math.huge) < LIMP_TORQUE
+end
 
 local function jointParts(joint: any): (any, any)
 	local p = joint[PROPS]
-	if p.Enabled == false then
+	if p.Enabled == false or letsGo(joint) then
 		return nil, nil
 	end
 	if p.Part0 or p.Part1 then
@@ -167,19 +175,15 @@ end
 
 -- How a limb hangs once a ragdoll has replaced its motor: arms and legs splayed, in degrees.
 local LIMP = {
-	LeftShoulder = { 20, 0, -65 }, RightShoulder = { -15, 0, 80 }, LeftElbow = { 25, 0, 0 }, RightElbow = { 40, 0, 0 },
-	LeftHip = { 12, 0, -14 }, RightHip = { 30, 0, 18 }, LeftKnee = { -20, 0, 0 }, RightKnee = { -45, 0, 0 },
-	Waist = { -6, 8, 0 }, Neck = { 12, 25, 0 },
+	UpperTorso = { -6, 8, 0 }, Head = { 12, 25, 0 },
+	LeftUpperArm = { 20, 0, -65 }, RightUpperArm = { -15, 0, 80 }, LeftLowerArm = { 25, 0, 0 }, RightLowerArm = { 40, 0, 0 },
+	LeftUpperLeg = { 12, 0, -14 }, RightUpperLeg = { 30, 0, 18 }, LeftLowerLeg = { -20, 0, 0 }, RightLowerLeg = { -45, 0, 0 },
 }
 local LIMP_RATE = 7
 
-local function limpTarget(joint: any): any
-	for name, r in LIMP do
-		if string.sub(joint[PROPS].Name, -#name) == name then
-			return CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
-		end
-	end
-	return IDENTITY
+local function limpTarget(limb: any): any
+	local r = LIMP[limb[PROPS].Name]
+	return if r then CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3])) else IDENTITY
 end
 
 -- Offset of Part1 in Part0's space.
@@ -190,15 +194,31 @@ local function jointOffset(joint: any): any
 		return joint[DATA].offset
 	elseif class == "Motor6D" or class == "Motor" then
 		return (p.C0 or IDENTITY) * (p.Transform or IDENTITY) * (p.C1 or IDENTITY):Inverse()
-	elseif class == "RigidConstraint" or class == "BallSocketConstraint" then
+	elseif class == "RigidConstraint" or class == "BallSocketConstraint" or class == "AnimationConstraint" then
 		local a0 = p.Attachment0[PROPS].CFrame or IDENTITY
 		local a1 = p.Attachment1[PROPS].CFrame or IDENTITY
+		if class == "AnimationConstraint" then
+			return a0 * (p.Transform or IDENTITY) * a1:Inverse()
+		end
 		if class == "BallSocketConstraint" then
 			return a0 * joint[DATA].limp * a1:Inverse()
 		end
 		return a0 * a1:Inverse()
 	end
 	return (p.C0 or IDENTITY) * (p.C1 or IDENTITY):Inverse()
+end
+
+-- A ball socket takes over a limb where it is now, then lets it sag to its limp pose.
+local function startHanging(joint: any)
+	local data = joint[DATA]
+	if data.limp then
+		return
+	end
+	local a0, a1 = joint[PROPS].Attachment0, joint[PROPS].Attachment1
+	local w0 = a0[PARENT][PROPS].CFrame * (a0[PROPS].CFrame or IDENTITY)
+	local w1 = a1[PARENT][PROPS].CFrame * (a1[PROPS].CFrame or IDENTITY)
+	data.limp = w0:ToObjectSpace(w1).Rotation
+	data.target = limpTarget(a1[PARENT])
 end
 
 local function rootRank(part: any): number
@@ -223,17 +243,22 @@ local function rebuild(space: any)
 			local data = joint[DATA]
 			if joint[INFO].name == "WeldConstraint" and not data.offset then
 				data.offset = a[PROPS].CFrame:ToObjectSpace(b[PROPS].CFrame)
-			elseif joint[INFO].name == "BallSocketConstraint" and not data.limp then
-				local a0, a1 = joint[PROPS].Attachment0, joint[PROPS].Attachment1
-				local w0 = a[PROPS].CFrame * (a0[PROPS].CFrame or IDENTITY)
-				local w1 = b[PROPS].CFrame * (a1[PROPS].CFrame or IDENTITY)
-				data.limp = w0:ToObjectSpace(w1).Rotation
-				data.target = limpTarget(joint)
 			end
 			link(a, b, joint, true)
 			link(b, a, joint, false)
 		end
 	end
+	-- A stiff joint wins over the ball socket next to it; the id keeps runs identical.
+	for _, list in links do
+		table.sort(list, function(x, y)
+			local bx, by = x.joint[INFO].name == "BallSocketConstraint", y.joint[INFO].name == "BallSocketConstraint"
+			if bx ~= by then
+				return by
+			end
+			return x.joint[F.id] < y.joint[F.id]
+		end)
+	end
+	local hanging = {}
 	local old = space.jointed
 	space.jointed, space.assemblies = {}, {}
 	local ordered = {}
@@ -266,10 +291,19 @@ local function rebuild(space: any)
 						table.insert(assembly.parts, l.other)
 						table.insert(assembly.steps, { parent = part, child = l.other, joint = l.joint, forward = l.forward })
 						table.insert(queue, l.other)
+						if l.joint[INFO].name == "BallSocketConstraint" then
+							hanging[l.joint] = true
+							startHanging(l.joint)
+						end
 					end
 				end
 			end
 			table.insert(space.assemblies, assembly)
+		end
+	end
+	for joint in space.joints do
+		if not hanging[joint] then
+			joint[DATA].limp = nil
 		end
 	end
 end
@@ -779,7 +813,7 @@ ClassDb.getter("Attachment", "WorldSecondaryAxis", function(self)
 	return attachmentWorld(self).YVector
 end)
 
-for _, class in { "JointInstance", "WeldConstraint", "RigidConstraint", "BallSocketConstraint" } do
+for _, class in { "JointInstance", "WeldConstraint", "RigidConstraint", "BallSocketConstraint", "AnimationConstraint" } do
 	ClassDb.created(class, function(self)
 		self[DATA] = {}
 	end)
@@ -795,17 +829,39 @@ for _, class in { "JointInstance", "WeldConstraint", "RigidConstraint", "BallSoc
 		self[MACHINE].space.jointsDirty = true
 		self[DATA].offset = nil
 	end
-	for _, name in { "Part0", "Part1", "Enabled", "Attachment0", "Attachment1" } do
+	for _, name in { "Part0", "Part1", "Enabled", "Attachment0", "Attachment1", "IsKinematic", "MaxTorque" } do
 		ClassDb.onChange(class, name, dirty)
 	end
 end
-ClassDb.getter("Motor6D", "Transform", function(self)
-	return self[PROPS].Transform or IDENTITY
-end)
--- Transform never replicates and never fires Changed.
-ClassDb.setter("Motor6D", "Transform", function(self, cf)
-	self[PROPS].Transform = cf
-end)
+for _, class in { "Motor6D", "AnimationConstraint" } do
+	ClassDb.getter(class, "Transform", function(self)
+		return self[PROPS].Transform or IDENTITY
+	end)
+	-- Transform never replicates and never fires Changed.
+	ClassDb.setter(class, "Transform", function(self, cf)
+		self[PROPS].Transform = cf
+	end)
+end
+-- The Motor6D names still read on the new avatar joints, but only the attachments can be changed.
+for name, read in
+	{
+		Part0 = function(a0: any)
+			return a0 and a0[PARENT]
+		end,
+		C0 = function(a0: any)
+			return if a0 then a0.CFrame else IDENTITY
+		end,
+	}
+do
+	for i, alias in { name, (string.gsub(name, "0", "1")) } do
+		ClassDb.getter("AnimationConstraint", alias, function(self)
+			return read(self[PROPS]["Attachment" .. i - 1])
+		end)
+		ClassDb.setter("AnimationConstraint", alias, function()
+			error(`Unable to assign property {alias}. Property is read only`, 3)
+		end)
+	end
+end
 ClassDb.getter("WeldConstraint", "Active", function(self)
 	local a, b = jointParts(self)
 	return a ~= nil and b ~= nil

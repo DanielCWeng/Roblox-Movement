@@ -1,6 +1,8 @@
 --[[
-	Rig: builds the standard blocky R15 character: part sizes, rig attachments and the Motor6D chain of the
-	default body that Players:CreateHumanoidModelFromDescription returns. The feet are 3 studs below the root's
+	Rig: builds the standard blocky R15 character: part sizes, rig attachments and joints of the default body that
+	Players:CreateHumanoidModelFromDescription returns. Joints are what the engine has made since the Avatar Joint
+	Upgrade (May 2026): an AnimationConstraint and a BallSocketConstraint per limb. World option joints = "motor6d"
+	builds the old Motor6D chain, for models saved before that. The feet are 3 studs below the root's
 	centre (HipHeight 2 plus half of the 2-stud root).
 ]]
 
@@ -69,7 +71,7 @@ local PARTS = {
 	{ "RightFoot", { 1, 0.3, 1 }, { RightAnkleRigAttachment = { 0, 0.102, 0 }, RightFootAttachment = { 0, -0.15, 0 } } },
 }
 
--- joint = { parent part, child part }; the Motor6D lives in the child part.
+-- joint = { parent part, child part }; the joint lives in the child part.
 local JOINTS = {
 	{ "Root", "HumanoidRootPart", "LowerTorso" },
 	{ "Waist", "LowerTorso", "UpperTorso" },
@@ -141,15 +143,23 @@ function Rig.build(machine: any, name: string, colors: { [string]: any }, scale:
 		parts[partName] = p
 	end
 	for _, joint in JOINTS do
-		local motor = new("Motor6D")
+		local part0, part1 = parts[joint[2]], parts[joint[3]]
 		local attachment = joint[1] .. "RigAttachment"
-		motor.Name = joint[1]
-		motor.Part0 = parts[joint[2]]
-		motor.Part1 = parts[joint[3]]
-		motor.C0 = offsets[joint[2]][attachment]
-		motor.C1 = offsets[joint[3]][attachment]
-		motor.Parent = parts[joint[3]]
-		parts[joint[3]].CFrame = parts[joint[2]].CFrame * motor.C0 * motor.C1:Inverse()
+		local c0, c1 = offsets[joint[2]][attachment], offsets[joint[3]][attachment]
+		part1.CFrame = part0.CFrame * c0 * c1:Inverse()
+		if machine.world.options.joints == "motor6d" then
+			local motor = new("Motor6D")
+			motor.Name = joint[1]
+			motor.Part0, motor.Part1, motor.C0, motor.C1 = part0, part1, c0, c1
+			motor.Parent = part1
+		else
+			for i, class in if joint[1] == "Root" then { "AnimationConstraint" } else { "AnimationConstraint", "BallSocketConstraint" } do
+				local constraint = new(class)
+				constraint.Name = if i == 1 then joint[1] else joint[1] .. "BallSocket"
+				constraint.Attachment0, constraint.Attachment1 = part0[attachment], part1[attachment]
+				constraint.Parent = part1
+			end
+		end
 	end
 	local face = new("Decal")
 	face.Name = "face"

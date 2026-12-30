@@ -1,4 +1,5 @@
 -- viewer list   every name the other commands know.
+local Posing = require("../lib/Posing")
 local Stage = require("../lib/Stage")
 
 local function names(t: any): string
@@ -18,7 +19,7 @@ return function(args: any)
 	print("models:     Player, " .. names(require("../scenes/models")) .. ", or anything in Workspace")
 	print("views:      player, " .. names(Stage.VIEWS))
 	local stage = Stage.new(args:stage())
-	local poses, anim = stage:module(stage:player(), "Poses"), stage:module(stage:player(), "AnimPlayer")
-	print("poses:      " .. (if poses then names(poses) else "none"))
-	print("animations: " .. (if anim then names(anim.library) else "none"))
+	local posing = Posing.find(stage, stage:player())
+	print("poses:      " .. table.concat(posing.names, ", "))
+	print("animations: " .. names(posing.clips))
 end

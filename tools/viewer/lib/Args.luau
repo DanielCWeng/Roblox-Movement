@@ -28,7 +28,7 @@ end
 -- The options every command shares, for Stage.new; extra ones win.
 function Args:stage(extra: { [string]: any }?): { [string]: any }
 	local o = self.options
-	local out = { project = o.project, assets = o.assets, echo = o.echo, studio = o.studio, set = self:list("set", {}) }
+	local out = { project = o.project, assets = o.assets, echo = o.echo, studio = o.studio, set = self:list("set", {}), joints = o.joints, signals = o.signals }
 	for key, value in extra or {} do
 		out[key] = value
 	end

@@ -520,6 +520,84 @@ end
 M.children = M.GetChildren
 M.getChildren = M.GetChildren
 
+-- QueryDescendants selectors: "Part", "#Name", ".Tag", "[Property = value]", "[$Attribute = value]", joined without
+-- spaces; "A > B" for a direct child, "A B"... for a descendant, commas for either.
+local function matches(item: any, compound: string): boolean
+	local class = string.match(compound, "^[%a_][%w_]*")
+	if class and not item[INFO].isA[class] then
+		return false
+	end
+	for name in string.gmatch(compound, "#([%w_]+)") do
+		if item[PROPS].Name ~= name then
+			return false
+		end
+	end
+	for tag in string.gmatch(compound, "%.([%w_]+)") do
+		if not (item[TAGS] and item[TAGS][tag]) then
+			return false
+		end
+	end
+	for test in string.gmatch(compound, "%[(.-)%]") do
+		local attribute, name, value = string.match(test, "^%s*(%$?)([%w_]+)%s*=?%s*(.-)%s*$")
+		local actual
+		if attribute == "$" then
+			actual = item[ATTRIBUTES][name]
+		else
+			local known = item[INFO].members[name]
+			actual = if known then item[name] else nil
+		end
+		if actual == nil or (value ~= "" and tostring(actual) ~= string.gsub(value, "^[\"'](.*)[\"']$", "%1")) then
+			return false
+		end
+	end
+	return true
+end
+
+local function chainMatches(item: any, root: any, steps: { string }, i: number): boolean
+	if not matches(item, steps[i]) then
+		return false
+	elseif i == 1 then
+		return true
+	end
+	local direct = steps[i - 1] == ">"
+	local before = if direct then i - 2 else i - 1
+	local up = item[PARENT]
+	while up and up ~= root do
+		if chainMatches(up, root, steps, before) then
+			return true
+		elseif direct then
+			return false
+		end
+		up = up[PARENT]
+	end
+	return false
+end
+
+function M:QueryDescendants(selector: string): { any }
+	local chains = {}
+	for part in string.gmatch(selector, "[^,]+") do
+		local steps = {}
+		-- Spaces inside [ ] belong to the test, not to the chain.
+		local packed = string.gsub(part, "%b[]", function(test)
+			return (string.gsub(test, "%s+", ""))
+		end)
+		for step in string.gmatch(string.gsub(packed, ">", " > "), "%S+") do
+			table.insert(steps, step)
+		end
+		table.insert(chains, steps)
+	end
+	local found = {}
+	Instances.eachDescendant(self, function(d)
+		for _, steps in chains do
+			if chainMatches(d, self, steps, #steps) then
+				table.insert(found, d)
+				break
+			end
+		end
+	end)
+	return found
+end
+
 function M:GetDescendants(): { any }
 	local out = {}
 	eachDescendant(self, function(d)

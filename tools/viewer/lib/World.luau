@@ -19,6 +19,8 @@ local Parts = require("./Parts")
 local Rig = require("./Rig")
 local Types = require("./Types")
 
+local HERE = debug.info(1, "s"):match('([^"%[%]]*)/[^/]*$') or "tools/viewer/lib"
+
 local World = {}
 World.__index = World
 
@@ -36,7 +38,8 @@ local LOCAL_ONLY = { Transform = true, CurrentCamera = true, LocalTransparencyMo
 local PHYSICS_SECONDS = 1 / 20
 local EPOCH = 1700000000
 
--- options: ping (seconds, round trip), jitter, serverFps, clientFps, studio, echo, project
+-- options: ping (seconds, round trip), jitter, serverFps, clientFps, studio, echo, project,
+--   joints = "motor6d" (avatars as before the Avatar Joint Upgrade), signals = "deferred" or "immediate"
 function World.new(options: { [string]: any }?): any
 	local self = setmetatable({}, World)
 	self.options = options or {}
@@ -112,7 +115,7 @@ end
 
 -- Builds the Rojo project and loads it into the server.
 function World:loadProject(root: string)
-	local out = root .. "/tools/viewer/.build"
+	local out = HERE .. "/../.build" -- never in `root`, which may be somebody else's checkout
 	if not fs.isDir(out) then
 		fs.writeDir(out)
 	end
@@ -129,6 +132,10 @@ function World:loadProject(root: string)
 			World.import(self.server, service, target)
 		end
 	end
+	pcall(function()
+		self.placeDefers = place:GetService("Workspace").SignalBehavior.Name == "Deferred"
+	end)
+	self.server.scheduler.deferSignals = self:defersSignals()
 	local starter = self.server:service("StarterPlayer")
 	for _, name in { "StarterPlayerScripts", "StarterCharacterScripts" } do
 		if not starter:FindFirstChild(name) then
@@ -136,6 +143,12 @@ function World:loadProject(root: string)
 			folder.Parent = starter
 		end
 	end
+end
+
+-- Default still means immediate, as in the engine.
+function World:defersSignals(): boolean
+	local wanted = self.options.signals
+	return if wanted then wanted == "deferred" else self.placeDefers == true
 end
 
 -- Starts the server's scripts.
@@ -583,6 +596,7 @@ end
 -- Adds a player. settings: name, ping (seconds), fps, screen
 function World:join(settings: { [string]: any }): any
 	local client = Machine.new(self, "client", settings.name, settings.screen)
+	client.scheduler.deferSignals = self:defersSignals()
 	client.ping = settings.ping or self.options.ping or 0
 	client.fps = settings.fps or self.options.clientFps or 60
 	client.inbox, client.byId, client.waiting, client.remote = {}, {}, {}, {}

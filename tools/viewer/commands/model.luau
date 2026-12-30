@@ -1,7 +1,7 @@
 --[[
 	viewer model <name>   a model from several angles.
 	<name> is something in Workspace (TrainingDummy, Arena.Rook ...), "Player" for a joining player's character, or an
-	entry in scenes/models.luau. --call Module.function --args "1, Color3.new(1, 0, 0)" shows whatever a function builds.
+	entry in scenes/models.luau, or a character's id (the game's own Costumes.mannequin). --call Module.function --args "1, Color3.new(1, 0, 0)" shows whatever a function builds.
 ]]
 local luau = require("@lune/luau")
 local roblox = require("@lune/roblox")
@@ -49,6 +49,18 @@ local function find(stage: any, name: string): any
 	return node
 end
 
+-- A dressed character, once the game has costumes.
+local function mannequin(stage: any, name: string): any
+	local costumes = stage:module(stage:player(), "Costumes")
+	local made
+	if costumes and costumes.mannequin and stage:module("server", "Shared.Characters." .. name) then
+		stage:player().client.scheduler:spawn(function()
+			made = costumes.mannequin(name)
+		end)
+	end
+	return if made and made:FindFirstChildWhichIsA("BasePart", true) then made else nil
+end
+
 -- The box around a model along the world's axes: a chess piece's own axes follow its first cylinder.
 local function box(item: any): (any, any)
 	local lo, hi = Vector3.one * math.huge, -Vector3.one * math.huge
@@ -76,7 +88,7 @@ return function(args: any)
 	elseif recipe then
 		item = build(stage, machine, recipe.call, recipe.args)
 	else
-		item = find(stage, name) or error(`no model called {name} in Workspace or scenes/models.luau`, 0)
+		item = find(stage, name) or mannequin(stage, name) or error(`no model called {name} in Workspace, scenes/models.luau or the characters`, 0)
 	end
 	local center, size = box(item)
 	-- Characters are looked at from their own front; everything else from the world's -Z side.

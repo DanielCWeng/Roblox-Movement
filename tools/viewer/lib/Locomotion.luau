@@ -24,7 +24,7 @@ local JOINTS = {
 local function motorsOf(model: any): { [string]: any }
 	local motors = {}
 	Instances.eachDescendant(model, function(d)
-		if d[INFO].name == "Motor6D" then
+		if d[INFO].name == "Motor6D" or d[INFO].name == "AnimationConstraint" then
 			motors[d[PROPS].Name] = d
 		end
 	end)

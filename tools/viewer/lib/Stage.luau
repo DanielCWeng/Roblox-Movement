@@ -85,12 +85,13 @@ end
 --[[
 	options: project (repo folder), players (names, or join settings { name, ping, fps, screen }), ping (seconds, both
 	ways together), jitter, screen, studio (true gives the players the game's developer tools), echo (print game output),
-	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune)
+	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
+	joints, signals (see World.new)
 ]]
 function Stage.new(options: { [string]: any }?): any
 	local o = options or {}
 	Renderer.prepare()
-	local world = World.new({ ping = o.ping or 0.05, jitter = o.jitter, studio = o.studio == true, echo = o.echo, serverFps = o.serverFps, clientFps = o.clientFps })
+	local world = World.new({ ping = o.ping or 0.05, jitter = o.jitter, studio = o.studio == true, echo = o.echo, serverFps = o.serverFps, clientFps = o.clientFps, joints = o.joints, signals = o.signals })
 	world:loadProject(o.project or ".")
 	local unused = tune(world, o.set or {})
 	world:start()
@@ -224,7 +225,7 @@ end
 
 function Player:root(): any
 	local c = self:character()
-	return c and c:FindFirstChild("HumanoidRootPart")
+	return c and c:FindFirstChild("HumanoidRootPart") or error(`{self.name} has no character: the game has not spawned one`, 0)
 end
 
 -- The same character on the server.
@@ -444,7 +445,7 @@ function Player:capture(c: any)
 	if o.view and o.view ~= "player" and not view then
 		error(`unknown view "{o.view}"`)
 	end
-	if view and self:root() then
+	if view then
 		local other
 		if o.target then
 			local copy = self.client.byId[rootOf(o.target)[F.id]]
@@ -474,7 +475,7 @@ end
 -- Called when the client's screen is drawn.
 function Player:frame()
 	local now = self.stage.world.time
-	if self.target and self:root() then
+	if self.target and self:character() and self:character():FindFirstChild("HumanoidRootPart") then
 		local copy = self.client.byId[rootOf(self.target)[F.id]]
 		if copy then
 			self:aim(copy[PROPS].CFrame.Position)

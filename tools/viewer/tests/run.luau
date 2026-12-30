@@ -9,6 +9,7 @@ local roblox = require("@lune/roblox")
 local T = require("../../../tests/T")
 local Instances = require("../lib/Instances")
 local Parts = require("../lib/Parts")
+local Rig = require("../lib/Rig")
 local Smoke = require("../lib/Smoke")
 local Types = require("../lib/Types")
 local World = require("../lib/World")
@@ -131,14 +132,15 @@ T.describe("workspace queries", function()
 	end)
 end)
 
-T.describe("R15 rig", function()
-	local world = empty()
-	local model = require("../lib/Rig").build(world.server, "Rig", require("../lib/Rig").PlayerLook)
+for _, kind in { "AnimationConstraint", "Motor6D" } do
+T.describe("R15 rig with " .. kind, function()
+	local world = empty({ ping = 0, joints = string.lower(kind) })
+	local model = Rig.build(world.server, "Rig", Rig.PlayerLook)
 	model.Parent = world.server:service("Workspace")
 	T.it("has the fifteen joints of the default body, each holding its part where the attachments meet", function()
 		local joints = 0
 		for _, d in model:GetDescendants() do
-			if d:IsA("Motor6D") then
+			if d:IsA(kind) then
 				joints += 1
 				local a = d.Part0.CFrame * d.C0
 				local b = d.Part1.CFrame * d.C1
@@ -160,6 +162,39 @@ T.describe("R15 rig", function()
 		-- Arm straight forward: the hand is in front of the shoulder, level with it.
 		T.near(model.RightHand.Position.Y, shoulder.Position.Y, 0.05)
 		T.truthy(model.RightHand.Position.Z < shoulder.Position.Z - 1, "hand in front")
+	end)
+end)
+end
+
+T.describe("Avatar Joint Upgrade", function()
+	local world = empty()
+	local model = Rig.build(world.server, "Rig", Rig.PlayerLook)
+	model.Parent = world.server:service("Workspace")
+	local shoulder = model.LeftUpperArm.LeftShoulder
+	T.it("is not a Motor6D, and its old names only read", function()
+		T.eq(shoulder:IsA("Motor6D"), false)
+		T.eq(shoulder.Part1, model.LeftUpperArm)
+		T.eq(pcall(function()
+			shoulder.C0 = CFrame.identity
+		end), false)
+	end)
+	T.it("leaves the limb on its ball socket when switched off", function()
+		local before = model.LeftHand.Position
+		shoulder.Enabled = false
+		for _ = 1, 60 do
+			Parts.solve(world.server, 1 / 60)
+		end
+		T.eq(Parts.assembly(model.LeftHand), Parts.assembly(model.Head))
+		T.truthy((model.LeftHand.Position - before).Magnitude > 0.5, "arm sagged")
+		shoulder.Enabled = true
+		Parts.solve(world.server, 1 / 60)
+		T.near((model.LeftHand.Position - before).Magnitude, 0, 1e-3, "back in place")
+	end)
+	T.it("answers QueryDescendants", function()
+		T.eq(#model:QueryDescendants("AnimationConstraint"), 15)
+		T.eq(#model:QueryDescendants("BallSocketConstraint, Humanoid"), 15)
+		T.eq(model:QueryDescendants("#LeftUpperArm > AnimationConstraint")[1], shoulder)
+		T.eq(#model:QueryDescendants("BasePart[Transparency = 1]"), 1)
 	end)
 end)
 
@@ -189,6 +224,37 @@ T.describe("humanoid", function()
 end)
 
 T.describe("network", function()
+	T.it("a model arrives with the attributes set right after it", function()
+		local world, clients = joined({ ping = 0.08 }, { "Reader" })
+		local folder = world.server.Instance.new("Folder")
+		folder.Name = "Late"
+		folder.Parent = world.server:service("Workspace")
+		for i = 1, 20 do
+			folder:SetAttribute("A" .. i, i)
+		end
+		world:advance(0.3)
+		local copy = clients[1]:service("Workspace").Late
+		for i = 1, 20 do
+			T.eq(copy:GetAttribute("A" .. i), i)
+		end
+	end)
+	T.it("events wait for the end of the script when signals are deferred", function()
+		for signals, expected in { immediate = "heard set", deferred = "set heard" } do
+			local world = empty({ signals = signals })
+			world.server.scheduler.deferSignals = world:defersSignals()
+			local order = {}
+			world.server.scheduler:spawn(function()
+				local value = world.server.Instance.new("IntValue")
+				value.Changed:Connect(function()
+					table.insert(order, "heard")
+				end)
+				value.Value = 5
+				table.insert(order, "set")
+			end)
+			world:advance(0.1)
+			T.eq(table.concat(order, " "), expected)
+		end
+	end)
 	T.it("remotes and properties take half a round trip each way", function()
 		local world, clients = joined({ ping = 0.2 }, { "Far" })
 		local c = clients[1]

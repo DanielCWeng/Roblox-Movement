@@ -173,6 +173,11 @@ local function niches(bench: Bench)
 		plate:AddTag("Interest")
 		plate:SetAttribute("Kind", "Bust")
 		plate:SetAttribute("Character", plan.Id)
+		-- The same figure half sunk into the back of the niche, for those who come from outside.
+		own:stand(5.4, 1.6, 2.2, 0, 0, 3.1, "Walnut", { Shadow = false })
+		Standing.piece(own, plan.Piece, 7.6, CFrame.new(0, 1.6, 2.5), plan.Paint, { Solid = false, Detail = 0.3 })
+		local name = own:block(Vector3.new(7, 1.3, 0.3), CFrame.new(0, 10.4, 2.4), "Brass", DRAWN)
+		Signs.write(name, Enum.NormalId.Back, Characters.get(plan.Id).Name :: any, { Fill = 0.76 })
 	end
 end
 

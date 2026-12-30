@@ -26,6 +26,9 @@ local FACES = {
 	[Enum.NormalId.Back] = true,
 }
 
+local SEEN_FROM = 60 -- times the short side of the canvas
+local NEAREST, FARTHEST = 80, 600 -- studs
+
 local Signs = {}
 
 local function sideOf(part: BasePart, face: Enum.NormalId): (number, number)
@@ -38,7 +41,8 @@ local function sideOf(part: BasePart, face: Enum.NormalId): (number, number)
 	return size.Z, size.Y
 end
 
--- An empty canvas on a face. pixelsPerStud: how fine.
+-- An empty canvas on a face. pixelsPerStud: how fine. It isn't drawn where nobody could read it: phones have to paint
+-- every canvas they see.
 function Signs.canvas(part: BasePart, face: Enum.NormalId, pixelsPerStud: number, name: string?): SurfaceGui
 	local gui = Instance.new("SurfaceGui")
 	gui.Name = name or "Sign"
@@ -46,6 +50,7 @@ function Signs.canvas(part: BasePart, face: Enum.NormalId, pixelsPerStud: number
 	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
 	gui.PixelsPerStud = pixelsPerStud
 	gui.LightInfluence = 1
+	gui.MaxDistance = math.clamp(math.min(sideOf(part, face)) * SEEN_FROM, NEAREST, FARTHEST)
 	gui.Active = false
 	gui.ClipsDescendants = true
 	gui.Parent = part

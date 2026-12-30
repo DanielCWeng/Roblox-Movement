@@ -24,7 +24,7 @@ local WALL = Config.Place.WallHit
 local DASH = Config.Place.DashThrough
 local FPS = Config.Feel.FPS
 local THROWN = 1 -- the power of a body in flight
-local PUNCH = { Reach = 3, Radius = 2 } -- studs: how far in front a fist breaks things
+local PUNCH = Config.Place.PunchThrough
 local LONGEST = 0.25 -- seconds between two looks that still tell a speed
 
 local last: { [Fighter]: { At: Vector3, Clock: number } } = setmetatable({}, { __mode = "k" }) :: any

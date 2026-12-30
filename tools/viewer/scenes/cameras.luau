@@ -2,7 +2,9 @@
 	Named cameras for `viewer map`: where the camera is and what it looks at, in studs. Eye level is 5 to 7.
 	docs/v3/MAP.md has the plan of the place. `viewer map spawn1 spawn7` draws some of them.
 ]]
-return {
+local Place = require("../../../src/shared/Config/Place")
+
+local cameras: { any } = {
 	-- The board and what one sees from it
 	{ name = "spawn", from = { 0, 7, 74 }, to = { 0, 11, 0 }, fov = 75 },
 	{ name = "player", from = { 0, 7, 24 }, to = { 0, 4, -20 } },
@@ -56,3 +58,17 @@ return {
 	{ name = "outside", from = { 250, 120, 250 }, to = { 0, 0, 0 }, fov = 62 },
 	{ name = "west-window", from = { 190, 60, 120 }, to = { -200, 40, -60 }, fov = 70 },
 }
+
+-- What somebody sees who has just come back at each of the spawn points: over the shoulder, looking at the middle.
+for i, spawn in Place.Spawns do
+	local x, z = spawn[1], spawn[2]
+	local far = math.sqrt(x * x + z * z)
+	table.insert(cameras, {
+		name = `spawn{i}`,
+		from = { x + x / far * 11, 7.5, z + z / far * 11 },
+		to = { x - x / far * 20, 5.5, z - z / far * 20 },
+		fov = 75,
+	})
+end
+
+return cameras

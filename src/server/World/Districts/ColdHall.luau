@@ -106,6 +106,43 @@ local function middle(bench: Bench)
 	words.TextTransparency = 1
 end
 
+-- What tells from outside how warm it is in there. -z looks away from the house.
+local function front(bench: Bench, side: number)
+	local ice: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Glass, Transparency = 0.25 }
+	local name = bench:stand(26, 3, 0.4, 0, 11.6, -0.2, "Ink+", DRAWN)
+	Signs.write(name, Enum.NormalId.Front, "THE COLD ROOM", { Color = "ColdLamp", Glow = true, Fill = 0.8 })
+	for i = 0, 15 do
+		-- Icicles, never two of a length next to each other; none where one walks in.
+		local x = -Z + 1.4 + i * (Z * 2 - 2.8) / 15
+		local long = 0.8 + (i * 7 % 5) * 0.5
+		if math.abs(x) > 13.6 then
+			long += 1.2
+		end
+		bench:rod(0.7, Vector3.new(x, HIGH - 0.4, -0.5), Vector3.new(x, HIGH - 0.4 - long * 0.5, -0.5), "Sky++", ice)
+		bench:rod(
+			0.36,
+			Vector3.new(x, HIGH - 0.4 - long * 0.5, -0.5),
+			Vector3.new(x, HIGH - 0.4 - long, -0.5),
+			"Sky++",
+			ice
+		)
+	end
+	bench:stand(Z * 2 + 0.6, 0.7, 1.4, 0, HIGH - 0.6, -0.2, "Ivory++", { Drawn = true, Shadow = false })
+	for i = 0, 6 do
+		local wide = 3 + (i * 5 % 4)
+		bench:disc(wide, 0.7, CFrame.new(-18 + i * 6, HIGH - 0.3, 0.2), "Ivory++", DRAWN)
+	end
+	-- A thermometer that has given up.
+	local glass = bench:at(side * 15.4, 0, -0.3)
+	glass:stand(3, 8, 0.4, 0, 1.6, 0, "Ivory", DRAWN)
+	glass:stand(0.7, 6, 0.3, 0, 3, -0.2, "Sky+", DRAWN)
+	glass:stand(0.7, 0.8, 0.34, 0, 3, -0.22, "Flag", DRAWN)
+	glass:ball(1.3, CFrame.new(0, 2.7, -0.2), "Flag", DRAWN)
+	for i = 0, 5 do
+		glass:stand(if i == 3 then 1.1 else 0.6, 0.14, 0.1, 0.95, 3.6 + i, -0.22, "Ink", DRAWN)
+	end
+end
+
 local function outside(bench: Bench)
 	for side = -1, 1, 2 do
 		local text = "TERMS\n"
@@ -121,6 +158,9 @@ local function outside(bench: Bench)
 			{ Frame = "Ink+", Text = { Lines = 16, Font = "Text", Fill = 0.92, Align = Enum.TextXAlignment.Left } }
 		)
 		sheet.Name = "Terms"
+	end
+	for side = -1, 1, 2 do
+		front(bench:at(side * X, 0, 0, side * -90), side)
 	end
 	-- The way onto the roof: a box somebody left when they moved out.
 	Stationery.matchbox(bench:at(-8, 0, Z + 5), 14, 8, 10, "Ivory-", "CHAIR (OLD)")

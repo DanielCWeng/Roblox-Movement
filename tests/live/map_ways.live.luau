@@ -3,9 +3,13 @@
 	back to the Board (docs/v3/MAP.md, sections 1, 2 and 4).
 ]]
 
+local roblox = require("@lune/roblox")
+
 local Arena = require("./Arena")
 local Place = require("../../src/shared/Config/Place")
 local Walker = require("./Walker")
+
+local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 -- The highest floor people are meant to reach in each district.
 local TOPS = {
@@ -89,6 +93,23 @@ return function(T: any)
 			end
 		end
 		T.truthy(reached >= all * 0.999, `{all - reached} of {all} spots on the ground can't be reached`)
+	end)
+	T.it("nobody can get out, not even through the tunnels or over the rim", function()
+		local wrong = {}
+		local edge = Place.Table.HalfSize + Place.Table.RimWidth + Place.Express.Tunnel + 10
+		for turn = 0, 3 do
+			local out = CFrame.Angles(0, turn * math.pi / 2, 0)
+			for along = -200, 200, 4 do
+				for _, high in { 1.5, 4, 8, 13, 20, 60, 120, 155 } do
+					local from = out * Vector3.new(along, high, -(Place.Table.HalfSize - 12))
+					local way = out:VectorToWorldSpace(Vector3.new(0, 0, -(edge - Place.Table.HalfSize + 12)))
+					if not walker.space:Raycast(from, way, walker.rays) then
+						table.insert(wrong, `{from}`)
+					end
+				end
+			end
+		end
+		T.eq(table.concat(wrong, "\n"), "")
 	end)
 	T.eq(table.concat(arena:errors(), "\n"), "")
 end

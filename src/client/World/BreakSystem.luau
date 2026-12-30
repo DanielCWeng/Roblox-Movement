@@ -1,8 +1,8 @@
 --!strict
 --[[
 	BreakSystem: shows what breaks and what bodies do to walls. Owner: MAP.
-	When we ourselves fly or dash into something, we don't wait for the server: it gives way on this screen at once, so that
-	nothing ever catches a dash. If the server doesn't agree within a second, it stands there again.
+	When we ourselves fly or dash into something, or punch it, we don't wait for the server: it gives way on this screen
+	at once, so that nothing ever catches a dash. If the server doesn't agree within a second, it stands there again.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -11,8 +11,12 @@ local RunService = game:GetService("RunService")
 local Bodies = require("../Bodies")
 local Build = require("../Model/Build")
 local Camera = require("../View/Camera")
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
+local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Events = require("../Events")
 local Fx = require("../Fx/Fx")
+local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Motion = require("../Control/Motion")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Own = require("../Control/Own")
@@ -29,7 +33,7 @@ type Known = {
 	Solid: { BasePart }?, -- given way ahead of the server: the parts that were solid before
 }
 
-local DASH = Config.Place.DashThrough
+local DASH, PUNCH = Config.Place.DashThrough, Config.Place.PunchThrough
 local THROWN_SPEED = 25 -- a body that flies slower than this is stopped by a crate
 local LOOK_AHEAD = 0.07 -- seconds
 local ANSWER = 1 -- seconds the server has to agree
@@ -126,6 +130,37 @@ end
 
 local handlers: { [string]: (any) -> () } = { Break = broken, Return = back, Wall = wall }
 
+local function gap(one: Known, at: Vector3): number
+	local own = one.At:PointToObjectSpace(at)
+	local half = one.Size / 2
+	return (own - own:Max(-half):Min(half)).Magnitude
+end
+
+-- It breaks here now; if the server hasn't said the same a moment later, it is put back.
+local function ownBreak(one: Known, from: Vector3)
+	giveWay(one)
+	Shards.burst(one.Model, from, 1)
+	task.delay(ANSWER, function()
+		if one.Here and one.Solid then
+			stand(one)
+		end
+	end)
+end
+
+local function punched(body: ClientTypes.Body, moveId: string)
+	if not body.IsLocal or MoveClass.of(moveId) ~= "M1" then
+		return
+	end
+	local ok, move = pcall(Characters.move, body.Character.Id, moveId)
+	task.wait(if ok then move.Startup / Config.Feel.FPS else 0)
+	local at = body.Root.Position + body.Root.CFrame.LookVector * PUNCH.Reach
+	for _, one in known do
+		if one.Here and not one.Solid and one.Flimsy and gap(one, at) <= PUNCH.Radius then
+			ownBreak(one, body.Root.Position)
+		end
+	end
+end
+
 local function ahead()
 	local body = Bodies.mine()
 	if not body then
@@ -142,16 +177,8 @@ local function ahead()
 		if not one.Here or one.Solid or not (one.Flimsy or (thrown and one.Strength <= 1)) then
 			continue
 		end
-		local own = one.At:PointToObjectSpace(at)
-		local half = one.Size / 2
-		if (own - own:Max(-half):Min(half)).Magnitude < BODY then
-			giveWay(one)
-			Shards.burst(one.Model, body.Root.Position - flat.Unit * 2, 1)
-			task.delay(ANSWER, function()
-				if one.Here and one.Solid then
-					stand(one)
-				end
-			end)
+		if gap(one, at) < BODY then
+			ownBreak(one, body.Root.Position - flat.Unit * 2)
 		end
 	end
 end
@@ -169,6 +196,7 @@ return {
 				handler(message)
 			end
 		end)
+		Events.CastSeen:Connect(punched)
 		RunService.PreSimulation:Connect(ahead)
 	end,
 }

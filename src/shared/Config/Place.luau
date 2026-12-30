@@ -139,6 +139,7 @@ Place.Throwables = {
 
 -- A launched fighter hits something: once per launch.
 Place.WallHit = { Damage = 3, ExtraDownFrames = 12, ThroughDamage = 4 }
+Place.PunchThrough = { Reach = 3, Radius = 2 } -- studs in front of the body where a fist breaks what is flimsy
 Place.DashThrough = { Speed = 45, Reach = 2.6 } -- studs per second from which flimsy things give way
 
 -- In the arch under the Tower. Pivot and Length: studs above the street; Reach: of the bob, from its middle.

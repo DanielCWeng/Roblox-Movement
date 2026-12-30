@@ -87,6 +87,30 @@ local function cafe(bench: Bench)
 		"BLACK · WITH TEMPO\nWHITE · MOVES FIRST\nTEA · DRAWN BY REPETITION",
 		{ Lines = 3, Color = "Ivory", Font = "Text", Fill = 0.8 }
 	)
+	-- Three lamps over the counter; the middle one is the one that shines.
+	for i = -1, 1 do
+		local x = -2 + i * 5
+		bench:stand(0.16, 3, 0.16, x, 9, REAR + 8, "Ebony", DRAWN)
+		bench:disc(2.4, 0.8, CFrame.new(x, 8.8, REAR + 8), "Flag-", DRAWN)
+		local bulb = bench:ball(1.2, CFrame.new(x, 8.3, REAR + 8), "Lamp+", NEON)
+		if i == 0 then
+			Carpentry.light(bulb, "Lamp", 1.6, 34)
+		end
+	end
+	-- Cups on a shelf, and today's cake.
+	bench:stand(11, 0.3, 1.6, 5.4, 6, REAR + WALL + 0.8, "Maple", DRAWN)
+	for i = 0, 5 do
+		bench:disc(
+			1,
+			1.1,
+			CFrame.new(1.2 + i * 1.7, 6.8, REAR + WALL + 0.8),
+			if i % 2 == 0 then "Ivory" else "Sky",
+			DRAWN
+		)
+	end
+	bench:disc(2.2, 0.2, CFrame.new(3.4, 3.9, REAR + 7), "Ivory", DRAWN)
+	bench:disc(1.8, 1, CFrame.new(3.4, 4.5, REAR + 7), "Maple++", DRAWN)
+	bench:disc(1.85, 0.3, CFrame.new(3.4, 5.1, REAR + 7), "Flag+", DRAWN)
 	-- The Coach's corner: a board for markers, with an arrow that has gone too far.
 	local board =
 		Signs.board(bench, 9, 6, CFrame.new(11, 5.6, 4) * CFrame.Angles(0, math.rad(90), 0), nil, { Frame = "Brass" })

@@ -237,7 +237,6 @@ local function giants(folder: Instance, origin: CFrame)
 		for _, part in model:GetDescendants() do
 			if part:IsA("BasePart") then
 				part.Anchored = true
-				part.CastShadow = false
 			end
 		end
 		model.Parent = folder
@@ -258,6 +257,12 @@ function Backdrop.build(): Model
 	lamp(bench)
 	mug(bench)
 	giants(model, CFrame.identity)
+	-- Nobody ever gets there.
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = false, false, false, false
+		end
+	end
 	model.WorldPivot = CFrame.identity
 	return model
 end

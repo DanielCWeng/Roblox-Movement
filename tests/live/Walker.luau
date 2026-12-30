@@ -44,7 +44,8 @@ export type Spot = {
 	Back: boolean?,
 }
 
-function Walker.new(machine: any): any
+-- Only looks where it is told to: `free` and `floor`, without the grid.
+function Walker.eye(machine: any): any
 	local rays = machine.globals.RaycastParams.new()
 	rays.RespectCanCollide = true
 	local boxes = machine.globals.OverlapParams.new()
@@ -56,6 +57,11 @@ function Walker.new(machine: any): any
 		spots = {},
 		columns = {},
 	}, Walker)
+	return self
+end
+
+function Walker.new(machine: any): any
+	local self = Walker.eye(machine)
 	self:survey()
 	self:join()
 	return self

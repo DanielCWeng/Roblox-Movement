@@ -127,6 +127,8 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
   protection that ends the moment you attack.
 - **Clock escape** (dash while down, from 10f after the hit): up at once, 14f protected, a dash's length in your direction.
 - Hits on a falling body don't lengthen the fall.
+- **Knocked out:** your body leaves the screen as a chess piece. It stays where it fell, and no button does anything until the next body
+  is there. A direction you are holding by then counts at once, and the lock is as it was.
 - **Ragdolls** are a picture, and every client works it out for itself: `Core/Limp` holds thirteen points together with sticks, `Control/LimpBody`
   bends the joints after them. For the rules, the server and the physics the fighter stays one upright box. So a fall needs no
   network ownership, looks the same for everybody, works on both kinds of Roblox joints, and getting up is a blend back into the
@@ -289,6 +291,8 @@ Automatic (viewer, two clients at 0, 80 and 200 ms, lock on and off):
   between two drawn frames (that one frame is when the late body starts to move under the picture).
 - Front dash hit, blocked and missed; chase; dash cancels; downslam through a block and onto the floor; guard break; Simul burst; buffer;
   held and placed by the server; the camera at the shoulder, at a wall and in first person; gamepad, touch, menus.
+- Dashes, the string and its throw between machines with 30 and 144 frames per second; a K.O. in the middle of something and the next
+  body; every setting that changes the controls.
 - 60 s of random fighting: no corrections above 2 studs at 80 ms; no movement flags at 200 ms with 5 % loss.
 
 By a person in Studio: whether the sprint feels fast without feeling loose, the weight of hitstop, the strength of shake, whether the

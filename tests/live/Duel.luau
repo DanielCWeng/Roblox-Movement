@@ -32,13 +32,16 @@ function Duel.turn(a: number, b: number): number
 end
 
 --[[
-	options: ping (seconds, round trip), jitter, loss, lock, distance, characters ({ "Gotham", "Magnus" }), and what Stage
+	options: ping (seconds, round trip), fps, fpsB, jitter, loss, lock, distance, characters ({ "Gotham", "Magnus" }), and what Stage
 	takes. A stands at 0, 0 and looks along -z at B.
 ]]
 function Duel.new(options: any?): any
 	local o = options or {}
 	local stage = Stage.new({
-		players = { { name = "A", ping = o.ping or 0 }, { name = "B", ping = o.pingB or o.ping or 0 } },
+		players = {
+			{ name = "A", ping = o.ping or 0, fps = o.fps },
+			{ name = "B", ping = o.pingB or o.ping or 0, fps = o.fpsB or o.fps },
+		},
 		jitter = o.jitter,
 		loss = o.loss,
 		echo = o.echo,

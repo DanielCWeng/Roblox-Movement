@@ -37,6 +37,7 @@ export type Mover = {
 local CARRY_FORCE = 6000 -- per mass: strong enough for any dash
 local WALK_FORCE = 1500 -- strong enough for the sharpest turn, weak enough not to stick to walls
 local FLOOR_REACH = 0.6
+local LANDS = 0.15 -- studs over the floor that count as landed: more would shorten a throw at a high frame rate
 
 local Mover = {}
 Mover.__index = Mover
@@ -160,7 +161,7 @@ local function follow(self: any, path: Paths.Path, dt: number, rate: number, wal
 		local _, _, down = path.At(to)
 		local _, _, before = path.At(from)
 		if down < before then
-			below = floorBelow(self, before - down + FLOOR_REACH)
+			below = floorBelow(self, before - down + LANDS)
 		end
 	end
 	-- A blow into the floor starts on it: that one slides a little before it counts as landed.

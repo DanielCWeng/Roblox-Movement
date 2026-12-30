@@ -922,13 +922,15 @@ function World:followRemote(machine: any, _dt: number)
 		local a, b, alpha = newest, newest, 1
 		if machine.kind == "client" then
 			local owner = self.server.byId[root[ID]]
-			local ownerPing = 0
+			local ownerPing, apart = 0, PHYSICS_SECONDS
 			for _, c in self.clients do
 				if owner and c.serverPlayer == owner[DATA].owner then
 					ownerPing = c.ping
+					-- A slow machine sends when it draws: its packets are further apart, and are played back that much later.
+					apart = math.ceil(PHYSICS_SECONDS * c.fps - 1e-6) / c.fps
 				end
 			end
-			local at = self.time - (machine.ping + ownerPing) / 2 - PHYSICS_SECONDS * 1.2 - (self.options.jitter or 0)
+			local at = self.time - (machine.ping + ownerPing) / 2 - apart * 1.2 - (self.options.jitter or 0)
 			a, b, alpha = list[1], list[1], 0
 			for i = 1, #list - 1 do
 				if list[i + 1].t >= at then

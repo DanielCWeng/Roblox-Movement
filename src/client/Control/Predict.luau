@@ -224,6 +224,15 @@ local onFight: { [string]: (any) -> () } = {
 	end,
 }
 
+-- Knocked out: the body is gone from the screen and stays where it fell until the next one comes.
+local function onKnockout(message: any)
+	if Own.Body and message.Victim == Own.Body.Id then
+		Own.State.dead = true
+		waiting = nil
+		Motion.stop()
+	end
+end
+
 local function onHit(message: any)
 	local own, cast = Own.Body, Own.Cast
 	local landed = message.Outcome == "Hit" or message.Outcome == "GuardBreak"
@@ -265,6 +274,8 @@ function Predict.listen()
 	Net.listen("Fight", function(message: any)
 		if message.Kind == "Hit" then
 			onHit(message)
+		elseif message.Kind == "Knockout" then
+			onKnockout(message)
 		elseif Own.Body and message.Fighter == Own.Body.Id then
 			local handler = onFight[message.Kind]
 			if handler then

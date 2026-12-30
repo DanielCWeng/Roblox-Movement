@@ -22,6 +22,7 @@ export type View = {
 	Over: boolean, -- drawn to its end
 	End: number, -- studs along when it was over
 	Waited: number, -- seconds since then
+	Rested: number, -- seconds the real body hasn't moved
 	Exit: number, -- studs per second it goes on with while the body catches up
 	Body: Watched, -- the real body: how far along the path, and where it was expected in this frame
 	SlipAlong: number, -- wrong expectations that are still being worn off
@@ -33,9 +34,10 @@ local NEAR = 1.2 -- a dash has arrived when the body is this close to its end: i
 local LANDED = 0.3 -- a fall ends on the spot
 local PATIENCE = 0.7 -- seconds; after that it isn't coming
 local SLOWING = 12 -- per second: how the guessed speed after a dash dies down. Most people walk on, some stop dead
-local SLIP_KEEP = 0.9 -- share of a wrong expectation left a frame later: put right at once, it shows as a tremble
+local SLIP_KEEP = 0.9 -- share of a wrong expectation left after 1/60 s: put right at once, it shows as a tremble
 local AS_BEFORE = 0.3 -- how much the body's last step says about its next one; the rest is the path's word. It starts late and softly
 local STILL = 1e-3
+local RESTS = 0.1 -- seconds without a move: more than a gap between two packets. A landed body comes no closer
 
 local FlightView = {}
 
@@ -48,6 +50,7 @@ function FlightView.new(path: Paths.Path): View
 		Over = false,
 		End = math.huge,
 		Waited = 0,
+		Rested = 0,
 		Exit = 0,
 		Body = { Frame = 0, Along = 0, Up = 0, NextAlong = 0, NextUp = 0 },
 		SlipAlong = 0,
@@ -94,12 +97,15 @@ end
 local function foresee(view: View, along: number, up: number, wall: number, dt: number)
 	local path, body = view.Path, view.Body
 	local cameAlong, cameUp = along - body.Along, up - body.Up
-	view.SlipAlong = (view.SlipAlong + along - body.NextAlong) * SLIP_KEEP
-	view.SlipUp = (view.SlipUp + up - body.NextUp) * SLIP_KEEP
+	local keep = SLIP_KEEP ^ (dt * FPS)
+	view.SlipAlong = (view.SlipAlong + along - body.NextAlong) * keep
+	view.SlipUp = (view.SlipUp + up - body.NextUp) * keep
 	body.Along, body.Up, body.NextAlong, body.NextUp = along, up, along, up
 	if math.abs(cameAlong) + math.abs(cameUp) < STILL then
+		view.Rested += dt
 		return
 	end
+	view.Rested = 0
 	while body.Frame < path.Frames * 2 and (path.At(body.Frame)) < along do
 		body.Frame += 0.25
 	end
@@ -139,7 +145,7 @@ function FlightView.step(
 	local ahead = view.Along - body.NextAlong
 	local above = if mode == "Fly" or mode == "Fall" then view.Up - body.NextUp else 0
 	local there = if mode == "Fall"
-		then math.abs(ahead) < LANDED and math.abs(above) < LANDED
+		then math.abs(above) < LANDED and (math.abs(ahead) < LANDED or view.Rested > RESTS)
 		else math.min(ahead, view.End - along) < NEAR and math.abs(above) < NEAR
 	local arrived = view.Over and (there or view.Waited > PATIENCE)
 	-- The slip must not press the picture into the floor.

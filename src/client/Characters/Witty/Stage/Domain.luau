@@ -155,21 +155,34 @@ local function theShip(stage: Stage)
 	end)
 	stage:Each(function(t)
 		place.Ship.Light(8 * math.clamp((t - 0.06) / rows, 0, 1))
-		-- The short version has no time to show the board being made: it is there when we come down again.
 		place.Field.Burn(0)
 	end)
+end
+
+-- The board, from the middle outwards.
+local function burns(stage: Stage, seconds: number)
+	stage:Sound("SceneBurns")
+	stage.Memory.Burnt = true
+	local place = Mothership.at(stage.Origin.Position)
+	if stage.Close and place then
+		stage:Each(function(t)
+			place.Field.Burn(math.clamp(t / seconds, 0, 1) ^ 0.8)
+		end)
+	end
 end
 
 local function cropCircle(stage: Stage)
 	stage:Pose(1, "OpensArms")
 	Props.victims(stage, "LookAround")
-	stage:Sound("SceneBurns")
 	stage:Sound("SceneBurns", 0.4)
-	local place = Mothership.at(stage.Origin.Position)
-	if stage.Close and place then
-		stage:Each(function(t)
-			place.Field.Burn(math.clamp(t / (stage.Seconds * 0.85), 0, 1) ^ 0.8)
-		end)
+	burns(stage, stage.Seconds * 0.85)
+end
+
+local function handBack(stage: Stage)
+	Props.handsBack(stage)
+	-- The short version has no shot of the board being made: it burns in ahead of him while the camera comes down.
+	if not stage.Memory.Burnt then
+		burns(stage, stage.Seconds)
 	end
 end
 
@@ -258,9 +271,7 @@ local function perfect(stage: Stage)
 end
 
 return {
-	["Hand back"] = function(stage)
-		Props.handsBack(stage)
-	end,
+	["Hand back"] = handBack,
 	["He's laughing"] = laughing,
 	["A gift"] = aGift,
 	["It falls up"] = itFallsUp,

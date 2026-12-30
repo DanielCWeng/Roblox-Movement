@@ -25,7 +25,7 @@ local OWN = { Character = "Niemann" }
 local BELOW_THE_TOP = 0.94 -- how much of the hill the car climbs before the scene takes over
 local LAST_SECONDS = 3 -- the clock is heard
 local OPENS, STEP, BLINK = 0.55, 0.16, 0.5 -- seconds
-local FALLS, LIES = 1.1, 0.6 -- seconds the tent takes to go, and the share of them after which it lies on the ground
+local FALLS, LIES = 0.8, 0.6 -- seconds the tent takes to go, and the share of them after which it lies on the ground
 local CLIMB, SLIP, HOME = 0.7, 0.5, 2.4 -- seconds the car takes: up, down a little, back to the foot of the hill
 
 local function sound(name: string, folder: Folder, center: CFrame)

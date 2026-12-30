@@ -22,7 +22,7 @@ local function theWalk(stage: Stage)
 	both(stage, "Stroll")
 	stage:Focus(13, 6, 0.4)
 	Air.motes(stage, Vector3.new(4, 3, -7), Vector3.new(16, 6, 16), { Wind = Vector3.new(0, 0.2, 3), Count = 44 })
-	for i = 0, 2 do
+	for i = 0, 3 do
 		stage:Sound("Footstep", 0.08 + i * 0.36)
 	end
 end
@@ -55,6 +55,9 @@ local function lightning(stage: Stage)
 	end)
 end
 
+local GLANCE_AT = 0.68 -- share of the shot
+
+-- Nose to nose under a sky that takes it far too seriously. Then both look at you, at the same moment.
 local function kingToKing(stage: Stage)
 	stage:World("Storm")
 	stage:Rim(1, IVORY, { Side = 1 })
@@ -67,6 +70,8 @@ local function kingToKing(stage: Stage)
 		{ Wind = Vector3.new(7, -2, 0), Color = IVORY, Size = 0.07 }
 	)
 	both(stage, "NoseToNose")
+	stage:Pose(1, "Glance", { At = stage.Seconds * GLANCE_AT, Fade = 0 })
+	stage:Pose(2, "Glance", { At = stage.Seconds * GLANCE_AT, Mirror = true, Fade = 0 })
 	stage:Sound("Bell", 0.05)
 	stage:Sound("Rumble", 0.34)
 	if stage.Close then
@@ -74,15 +79,8 @@ local function kingToKing(stage: Stage)
 	end
 end
 
--- Both at the same moment, at you.
-local function really(stage: Stage)
-	stage:World("Storm")
-	stage:Pose(1, "Glance", { Fade = 0 })
-	stage:Pose(2, "Glance", { Mirror = true, Fade = 0 })
-end
-
 local STEPS =
-	{ { At = 0, X = 5.4, Name = "e1" }, { At = 0.37, X = 1.8, Name = "e2" }, { At = 0.74, X = 5.4, Name = "e1" } }
+	{ { At = 0, X = 5.4, Name = "e1" }, { At = 0.44, X = 1.8, Name = "e2" }, { At = 0.88, X = 5.4, Name = "e1" } }
 
 local function label(stage: Stage, side: number): (x: number, words: string, lit: number) -> ()
 	local part = Build.part("Block", Vector3.new(3.5, 0.12, 3.5), CFrame.identity, IVORY, {
@@ -135,30 +133,18 @@ local function theShuffle(stage: Stage)
 	end)
 end
 
--- Whoever walked in second laughs first.
-local function heBreaks(stage: Stage)
-	stage:World("Board")
-	stage:Pose(1, "ThrowsArms", { At = 0.12 })
-	stage:Pose(2, "Laugh")
-	stage:Sound("Laughter", 0.05)
-end
+local BUMPS_AT, LAUGHS_AT = 0.3, 0.72 -- seconds
+local OUT = 1.6 -- studs from the middle when they touch
 
-local function draw(stage: Stage)
-	stage:Impact(0, Blows.collide(stage.Cast[1], stage.Cast[2], Vector3.new(0, 4, 0)))
-	stage:Shake(0, Vector3.new(0, 0.6, 0), 0.35, 3)
-	Air.dust(stage, 0, Vector3.zero, 9, { Color = IVORY, Up = 0.4, Count = 16 })
-	stage:Pose(1, "SlidesBack")
-	stage:Pose(2, "SlidesBack", { Mirror = true })
-	stage:Sound("SoftThump")
-	stage:Sound("TaDa", 0.14)
-	local middle = stage.Origin
+local function burst(middle: CFrame)
 	Fx.ring(Fx.down((middle * CFrame.new(0, 0.5, 0)).Position), 40, 0.5, IVORY)
 	Fx.squares(CFrame.lookAlong((middle * CFrame.new(0, 2, 0)).Position, Vector3.yAxis), 18, 20, IVORY)
 	Fx.dust(middle.Position, 9)
-	if not stage.Close then
-		return
-	end
-	local anchor = Build.part("Block", Vector3.one * 0.1, middle * CFrame.new(0, 7.4, 0), IVORY, {
+end
+
+-- The score, over their heads.
+local function result(stage: Stage)
+	local anchor = Build.part("Block", Vector3.one * 0.1, stage.Origin * CFrame.new(0, 7.4, 0), IVORY, {
 		Transparency = 1,
 		Anchored = true,
 	})
@@ -177,17 +163,47 @@ local function draw(stage: Stage)
 	text.Parent = board
 	board.Parent = anchor
 	stage:Each(function(t)
-		local pop = math.clamp(t / 0.12, 0, 1)
-		local size = 1.25 * pop - 0.25 * math.clamp((t - 0.12) / 0.1, 0, 1)
+		local pop = math.clamp((t - BUMPS_AT) / 0.12, 0, 1)
+		local size = 1.25 * pop - 0.25 * math.clamp((t - BUMPS_AT - 0.12) / 0.1, 0, 1)
 		board.Size = UDim2.fromScale(11 * size, 4.4 * size)
 	end)
+end
+
+-- One step too many. Both slide away from it, and whoever walked in second laughs first.
+local function draw(stage: Stage)
+	stage:Impact(BUMPS_AT, Blows.collide(stage.Cast[1], stage.Cast[2], Vector3.new(0, 4, 0)))
+	stage:Shake(BUMPS_AT, Vector3.new(0, 0.6, 0), 0.35, 3)
+	Air.dust(stage, BUMPS_AT, Vector3.zero, 9, { Color = IVORY, Up = 0.4, Count = 16 })
+	both(stage, "Stroll")
+	stage:Pose(1, "SlidesBack", { At = BUMPS_AT, Fade = 0 })
+	stage:Pose(2, "SlidesBack", { At = BUMPS_AT, Fade = 0, Mirror = true })
+	stage:Pose(2, "Laugh", { At = LAUGHS_AT })
+	stage:Pose(1, "ThrowsArms", { At = LAUGHS_AT + 0.12 })
+	stage:Sound("SoftThump", BUMPS_AT)
+	stage:Sound("TaDa", BUMPS_AT + 0.14)
+	stage:Sound("Laughter", LAUGHS_AT)
+	stage:Each(function(t)
+		local x = if t < BUMPS_AT
+			then OUT + 3.4 * (1 - t / BUMPS_AT)
+			else OUT + 5.5 * (1 - math.exp(-6 * (t - BUMPS_AT)))
+		for side = -1, 1, 2 do
+			stage:Place(
+				if side == -1 then 1 else 2,
+				CFrame.new(side * x, 0, 0) * CFrame.Angles(0, side * math.pi / 2, 0)
+			)
+		end
+	end)
+	stage:Once(BUMPS_AT, function()
+		burst(stage.Origin)
+	end)
+	if stage.Close then
+		result(stage)
+	end
 end
 
 return {
 	["The walk"] = theWalk,
 	["King to king"] = kingToKing,
-	["Really?"] = really,
 	["The shuffle"] = theShuffle,
-	["He breaks"] = heBreaks,
 	Draw = draw,
 }

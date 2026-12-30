@@ -55,32 +55,37 @@ return function(T)
 	end)
 
 	T.describe("SceneRules", function()
-		local limits = { FullAgainAfterSeconds = 90, FullFinisherEverySeconds = 45 }
-		local function full(changes)
-			local s = {
-				Settings = { "Full" },
-				Victims = 1,
-				NewToSomebody = true,
-				SinceFull = math.huge,
-				IsFinisher = false,
-				SinceFullFinisher = math.huge,
-				InDuel = false,
-				DecidesDuel = false,
-			}
-			for name, value in changes do
+		local limits = { FullAgainAfterSeconds = 90 }
+		local function viewer(setting, isNew)
+			return { Setting = setting, IsNew = isNew }
+		end
+		local function full(viewers, changes)
+			local s = { Viewers = viewers, SinceFull = math.huge, DecidesDuel = false }
+			for name, value in changes or {} do
 				s[name] = value
 			end
 			return SceneRules.isFull(s, limits)
 		end
-		T.it("the first time is full, one short setting makes it short for all", function()
-			T.eq(full({}), true)
-			T.eq(full({ Settings = { "Full", "Short" } }), false)
-			T.eq(full({ NewToSomebody = false }), false)
-			T.eq(full({ SinceFull = 20 }), false)
+		T.it("the first time is full, after that it is short", function()
+			T.eq(full({ viewer("First time", true) }), true)
+			T.eq(full({ viewer("First time", false) }), false)
+			T.eq(full({ viewer("First time", false), viewer("First time", true) }), true, "new to one of them")
 		end)
-		T.it("in a duel only the finisher that decides it is full", function()
-			T.eq(full({ InDuel = true }), false)
-			T.eq(full({ InDuel = true, IsFinisher = true, DecidesDuel = true }), true)
+		T.it("one short setting makes it short for all", function()
+			T.eq(full({ viewer("First time", true), viewer("Short", true) }), false)
+			T.eq(full({ viewer("Always", true), viewer("Off", true) }), false)
+		end)
+		T.it("always is always, unless somebody else has seen it", function()
+			T.eq(full({ viewer("Always", false) }, { SinceFull = 5 }), true)
+			T.eq(full({ viewer("Always", false), viewer("First time", false) }), false)
+		end)
+		T.it("a stranger every minute doesn't bring the full scene every minute", function()
+			local people = { viewer("First time", false), viewer("First time", true) }
+			T.eq(full(people, { SinceFull = 20 }), false)
+			T.eq(full(people, { SinceFull = 120 }), true)
+		end)
+		T.it("the finisher that decides a duel is full", function()
+			T.eq(full({ viewer("First time", false) }, { DecidesDuel = true }), true)
 		end)
 	end)
 end

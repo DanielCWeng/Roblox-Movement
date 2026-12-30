@@ -80,8 +80,13 @@ local function outline(point: Spot, seconds: number?): Picture
 		EdgeWidth = 0.035,
 		Eyes = IVORY,
 		Point = point,
-		Seconds = seconds or 0.08,
+		Seconds = seconds,
 	}
+end
+
+-- From his right, as high as his head: only from there a man bent over a table is a man bent over a table.
+local function besideHim(studs: number, roll: number)
+	return { Of = 1, Part = "Head", Studs = studs, Fov = 50, Side = 90, Up = 0, Roll = roll, Around = 12 }
 end
 
 function Impacts.slam(point: Spot): { Picture }
@@ -92,7 +97,7 @@ function Impacts.slam(point: Spot): { Picture }
 			Ink = LACQUER,
 			Edge = IVORY,
 			Point = point,
-			Zoom = 1.15,
+			Close = besideHim(9, 0),
 			Draw = Marks.all({ edge(LACQUER, GOLD, 0.02, -4), splits(LACQUER, 15, 0.13, BEHIND - 2) }),
 		},
 		{
@@ -102,11 +107,10 @@ function Impacts.slam(point: Spot): { Picture }
 			EdgeWidth = 0.18,
 			Eyes = LACQUER,
 			Point = point,
-			Zoom = 1.35,
-			Roll = 6,
+			Close = besideHim(8, 5),
 			Draw = Marks.all({
 				Marks.squares(GOLD, { Size = 0.26, Out = true, Turn = 0 }),
-				splits(IVORY, 11, 0.17, FRONT),
+				splits(IVORY, 11, 0.1, BEHIND),
 			}),
 		},
 		{
@@ -114,10 +118,8 @@ function Impacts.slam(point: Spot): { Picture }
 			Ink = LACQUER,
 			Edge = IVORY,
 			Point = point,
-			Zoom = 1.7,
-			Roll = -5,
+			Close = besideHim(6.5, -5),
 			Draw = Marks.all({ splits(IVORY, 9, 0.3, BEHIND - 2), splits(LACQUER, 13, 0.08, BEHIND) }),
-			Seconds = 0.08,
 		},
 	}
 end
@@ -146,13 +148,19 @@ function Impacts.blow(by: number, part: string): { Picture }
 			Point = point,
 			Zoom = 1.5,
 			Roll = 4,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Marks.squares(IVORY, { Size = 0.24, Out = true, Turn = 0 }),
 				splits(IVORY, 7, 0.1, BEHIND + 1),
 			}),
 		},
 	}
+end
+
+-- The same, and it is over: the last picture is the king that goes down. lies: its foot.
+function Impacts.lastBlow(by: number, part: string, lies: Spot): { Picture }
+	local pictures = Impacts.blow(by, part)
+	pictures[3] = Impacts.resigns(lies)
+	return pictures
 end
 
 -- He was bored, and it still didn't get through.
@@ -167,7 +175,6 @@ function Impacts.answer(by: number, part: string): { Picture }
 			Eyes = IVORY,
 			Point = point,
 			Draw = Marks.slash(IVORY, 88, 0.05),
-			Seconds = 0.08,
 		},
 		{
 			Paper = IVORY,
@@ -177,30 +184,8 @@ function Impacts.answer(by: number, part: string): { Picture }
 			Point = point,
 			Zoom = 1.3,
 			Roll = 5,
-			Seconds = 0.09,
 			Draw = Marks.all({ Marks.squares(GOLD, { Size = 0.3, Turn = 0 }), splits(LACQUER, 12, 0.1, BEHIND - 2) }),
 		},
-	}
-end
-
--- Both eyes, open for the first time.
-function Impacts.eyes(of: number): Picture
-	return {
-		Paper = LACQUER,
-		Ink = IVORY,
-		Edge = LACQUER,
-		Eyes = LACQUER,
-		Close = { Of = of, Part = "Head", Studs = 2.4, Fov = 40, Side = -5, Around = 0.9 },
-		Point = { Of = of, Part = "Head" },
-		Draw = Marks.all({
-			Marks.slit(LACQUER, 0.34),
-			function(canvas)
-				for side = -1, 1, 2 do
-					canvas:Block(FRONT + 8, 0, side * 0.36, 7, 0.018, 0, GOLD)
-				end
-			end,
-		}),
-		Seconds = 0.12,
 	}
 end
 
@@ -241,7 +226,6 @@ function Impacts.court(at: Spot): { Picture }
 				fallen(IVORY, LACQUER),
 				splits(IVORY, 9, 0.07, BEHIND),
 			}),
-			Seconds = 0.1,
 		},
 	}
 end
@@ -254,7 +238,6 @@ function Impacts.resigns(at: Spot): Picture
 		Edge = IVORY,
 		Point = at,
 		Roll = -3,
-		Seconds = 0.12,
 		Draw = Marks.all({
 			splits(IVORY, 9, 0.22, BEHIND - 4),
 			king(1.25, 62, LACQUER, IVORY, FRONT),
@@ -262,38 +245,30 @@ function Impacts.resigns(at: Spot): Picture
 	}
 end
 
--- And one that stands again. The quietest of his pictures: a hairline, and a small gold king.
-function Impacts.stands(at: Spot): Picture
-	return {
-		Paper = LACQUER,
-		Ink = LACQUER,
-		Edge = IVORY,
-		EdgeWidth = 0.03,
-		Eyes = IVORY,
-		Point = at,
-		Seconds = 0.14,
-		Draw = king(0.62, 0, GOLD, LACQUER, FRONT),
-	}
-end
-
--- All of it is gone: one line where the ground was.
-function Impacts.bare(): { Picture }
+-- Something of yours is in his box now, and the lid is shut. at: the box.
+function Impacts.taken(at: Spot): { Picture }
 	return {
 		{
 			Paper = IVORY,
 			Ink = LACQUER,
 			Edge = IVORY,
-			Point = Vector3.new(0, 0, -8),
-			Draw = Marks.lines(LACQUER, { Inner = 0.9, Count = 40, Wide = 0.06 }),
+			Point = at,
+			Draw = Marks.all({ splits(GOLD, 13, 0.16, BEHIND - 2), splits(LACQUER, 11, 0.07, BEHIND - 1) }),
 		},
 		{
 			Paper = LACQUER,
 			Ink = IVORY,
 			Edge = LACQUER,
+			EdgeWidth = 0.18,
 			Eyes = LACQUER,
-			Point = Vector3.new(0, 0, -8),
-			Draw = edge(LACQUER, IVORY, 0, 0),
-			Seconds = 0.12,
+			Point = at,
+			Zoom = 1.2,
+			Roll = 4,
+			Draw = Marks.all({
+				Marks.squares(GOLD, { Size = 0.28, Out = true, Turn = 0 }),
+				splits(IVORY, 9, 0.12, BEHIND - 1),
+				king(0.7, 82, GOLD, LACQUER, FRONT),
+			}),
 		},
 	}
 end

@@ -2,6 +2,9 @@
 --[[
 	Interiors: the solid part of a domain: the floor and the walls high above the map, and the shell that stays on it.
 	All of it is invisible; the clients build what one sees (client/Characters/<Id>/World).
+
+	Every slot in use has a sign, the folder "Slot<n>": who opened it and where its cover stands. Messages get lost and people
+	arrive late, so this, and not a message, is what a client goes by in the end (client/Scenes/DomainWatch).
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -16,6 +19,8 @@ export type Room = {
 	Center: CFrame, -- top of the floor
 	Radius: number,
 	Walls: { BasePart },
+	Sign: Folder,
+	Cover: FightTypes.Maid?, -- what stands on the map
 	Maid: FightTypes.Maid,
 }
 
@@ -86,7 +91,19 @@ function Interiors.open(): Room?
 		for _, wall in walls do
 			maid:Add(wall)
 		end
-		local room: Room = { Slot = slot, Center = center, Radius = PLAN.FloorRadius, Walls = walls, Maid = maid }
+		local sign = Instance.new("Folder")
+		sign.Name = `Slot{slot}`
+		sign.Parent = folder
+		maid:Add(sign)
+		local room: Room = {
+			Slot = slot,
+			Center = center,
+			Radius = PLAN.FloorRadius,
+			Walls = walls,
+			Sign = sign,
+			Cover = nil,
+			Maid = maid,
+		}
 		taken[slot] = room
 		return room
 	end
@@ -96,6 +113,7 @@ end
 function Interiors.close(room: Room)
 	if taken[room.Slot] == room then
 		taken[room.Slot] = nil
+		Interiors.uncover(room)
 		room.Maid:Clean()
 	end
 end
@@ -133,13 +151,17 @@ function Interiors.inside(room: Room, at: Vector3): Vector3
 end
 
 -- What stays on the map: a drum nobody can walk through, which people outside can strike. `at` is the floor under it.
-function Interiors.shell(
-	maid: FightTypes.Maid,
+-- owners: one, or the two of a clash.
+function Interiors.cover(
+	room: Room,
 	at: CFrame,
 	arena: string,
-	owner: Fighter,
-	struck: (Fighter, number) -> ()
+	owners: { Fighter },
+	struck: (by: Fighter, damage: number) -> ()
 )
+	Interiors.uncover(room)
+	local maid: any = Trove.new()
+	room.Cover = maid
 	for _, part in ring("Shell", at, RULES.ShellRadius - WALL_THICKNESS, RULES.ShellHeight, SHELL_PIECES) do
 		maid:Add(part)
 	end
@@ -148,11 +170,22 @@ function Interiors.shell(
 		At = at,
 		Radius = RULES.ShellRadius,
 		Height = RULES.ShellHeight,
-		Owner = owner,
-		Struck = function(by, damage)
-			struck(by, damage)
-		end,
+		Owner = owners[1],
+		Struck = struck,
 	}))
+	local sign = room.Sign
+	sign:SetAttribute("Character", owners[1].Character.Id)
+	sign:SetAttribute("Against", if owners[2] then owners[2].Character.Id else nil)
+	sign:SetAttribute("Cover", at)
+end
+
+function Interiors.uncover(room: Room)
+	local cover = room.Cover
+	if cover then
+		room.Cover = nil
+		room.Sign:SetAttribute("Cover", nil)
+		cover:Clean()
+	end
 end
 
 return Interiors

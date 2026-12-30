@@ -111,6 +111,25 @@ local Library: { [string]: Sound } = {
 		PitchSpread = 0,
 		Layers = { { Ids = { 9113804573 }, Volume = 0.5, Pitch = 0.6 }, { Ids = whoosh, Volume = 0.4, Pitch = 0.5 } },
 	},
+	-- The three parts of a big moment, for Stage.Swell: what builds, and what is left of the blow.
+	SwellBeat = {
+		Group = "Scene",
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9119661508 }, Volume = 0.5, Pitch = 0.8 },
+			{ Ids = whoosh, Volume = 0.3, Pitch = 0.6 },
+		},
+	},
+	SceneTail = {
+		Group = "Scene",
+		Range = 300,
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9119661508 }, Volume = 0.8, Pitch = 0.45 },
+			{ Ids = { 9114221862 }, Volume = 0.35, Pitch = 0.7, Delay = 0.25 },
+			{ Ids = { 9120871244 }, Volume = 0.3, Pitch = 0.5, Delay = 0.45 },
+		},
+	},
 	BoardClack = { Group = "Scene", PitchSpread = 0.05, Layers = { { Ids = wood, Volume = 0.8, Pitch = 0.9 } } },
 	BoardGroan = {
 		Group = "Scene",

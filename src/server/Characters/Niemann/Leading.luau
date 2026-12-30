@@ -2,6 +2,7 @@
 --[[
 	Leading: his awakening, Still Leading. He heals faster than one alone can hurt him, until so much has got through in total.
 	How much is left stands on the model as the attribute "Bulbs": twelve lamps behind him that everybody sees going out.
+	While the clock of the awakening stands still, so does this: he neither heals nor loses lamps on his own stage.
 ]]
 
 local Awakenings = require("../../Fight/Awakenings")
@@ -22,17 +23,22 @@ local function show(fighter: Fighter, state: State?)
 	fighter.Model:SetAttribute("Bulbs", if state then RULES.Bulbs - out else nil)
 end
 
--- What a show pays: the whole thing, or half the time and half the healing. extra: seconds that a scene still takes.
-function Leading.pay(fighter: Fighter, isHalf: boolean, extra: number)
-	local full = SELF.Awakening.Seconds :: number
-	fighter.Memory.HalfPay = isHalf
-	Awakenings.give(fighter, ((if isHalf then RULES.HalfSeconds else full) + extra) / full)
+-- What a show pays: time and better healing, and if he has won it all the lamps again. Losing every round pays too, but less.
+function Leading.pay(fighter: Fighter, hasWon: boolean)
+	local state: State? = fighter.Memory.Leading
+	if state then
+		local prize = if hasWon then RULES.Won else RULES.Lost
+		state.Heals = math.max(state.Heals, prize.HealPerSecond)
+		if hasWon then
+			state.Taken = 0
+			show(fighter, state)
+		end
+		Awakenings.lengthen(fighter, prize.Seconds)
+	end
 end
 
 function Leading.awakened(fighter: Fighter)
-	local isHalf = fighter.Memory.HalfPay == true
-	fighter.Memory.HalfPay = nil
-	local state: State = { Heals = if isHalf then RULES.HalfHeal else RULES.HealPerSecond, Taken = 0 }
+	local state: State = { Heals = RULES.HealPerSecond, Taken = 0 }
 	fighter.Memory.Leading = state
 	show(fighter, state)
 end
@@ -44,14 +50,16 @@ end
 
 function Leading.step(fighter: Fighter, dt: number)
 	local state: State? = fighter.Memory.Leading
-	if state then
+	if state and not Awakenings.isHeld(fighter) then
 		Hits.heal(fighter, state.Heals * dt)
 	end
 end
 
 function Leading.afterHit(fighter: Fighter, blow: FightTypes.Blow)
 	local state: State? = fighter.Memory.Leading
-	if not state or blow.Victim ~= fighter or blow.Damage <= 0 or blow.Outcome == "Dodged" then
+	if not state or Awakenings.isHeld(fighter) then
+		return
+	elseif blow.Victim ~= fighter or blow.Damage <= 0 or blow.Outcome == "Dodged" then
 		return
 	end
 	state.Taken += blow.Damage

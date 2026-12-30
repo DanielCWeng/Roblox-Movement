@@ -9,6 +9,7 @@ local ClientTypes = require("../../../ClientTypes")
 local Door = require("../Door")
 local Impacts = require("./Impacts")
 local Look = require("../Look")
+local Pool = require("../../../Fx/Pool")
 local Props = require("./Props")
 local Spot = require("./Spot")
 
@@ -31,51 +32,37 @@ end
 -- Strike: Fortress Breaker, and the way out
 ------------------------------------------------------------------------------------------------
 
-local BREAKS_AT = 0.42
+local BREAKS_AT = 0.44
+local DOOR_AT = CFrame.new(0, 0, -15)
 
+-- Through their guard, and a door that wasn't there stands open behind them.
 local function throughTheWall(stage: Stage)
-	stage:Hold(BREAKS_AT - 0.03, 0.08)
+	stage:Slow(BREAKS_AT - 0.08, 0.16, 0.12)
 	stage:Impact(BREAKS_AT, Impacts.hit(1, "RightHand", 12))
 	stage:Strike(1, "FortressBreaker", BREAKS_AT, { Fade = 0 })
 	stage:Pose(2, "Block", { Fade = 0 })
-	stage:Pose(2, "Struck", { At = BREAKS_AT, Fade = 0, Speed = 0.7 })
-	stage:Twos(0, BREAKS_AT - 0.08)
+	stage:Pose(2, "Struck", { At = BREAKS_AT, Fade = 0, Speed = 0.6 })
 	stage:Rim(1, Look.White, { Side = 1 })
-	stage:Rim(2, Look.Grey, { Side = -1 })
+	stage:Rim(2, Look.White, { Side = -1 })
 	stage:Smear(1, "RightHand", BREAKS_AT - 0.07, 0.14, Look.White, 1.2)
 	stage:Shake(BREAKS_AT, Vector3.new(-0.6, 0.15, 0), 0.3, -5)
-	stage:Sound("SceneOneCrack", BREAKS_AT)
-	photograph(stage, Vector3.new(0, 4, -2))
+	stage:Swell(0, BREAKS_AT - 0.08)
+	stage:Blow("SceneOneCrack", BREAKS_AT)
+	stage:Sound("SceneLatch", BREAKS_AT + 0.12)
+	photograph(stage, Vector3.new(0, 4, -6))
 	Air.dust(stage, BREAKS_AT, Vector3.new(0, 0, -3), 4, { Color = Look.Grey })
-end
-
-local DOOR_AT = CFrame.new(0, 0, -15)
-
--- A door stands behind them. It wasn't there before. It opens by itself.
-local function theDoor(stage: Stage)
-	stage:Pose(1, "FortressBreaker", { From = 0.55, Speed = 0.4, Fade = 0 })
-	stage:Pose(2, "Struck", { From = 0.12, Speed = 0.3, Fade = 0 })
-	stage:Rim(2, Look.White, { Side = -1 })
-	stage:Sound("SceneLatch", 0.04)
-	photograph(stage, Vector3.new(0, 4, -8))
-	Air.dust(
-		stage,
-		0,
-		Vector3.new(0, 0, -6),
-		4,
-		{ Way = Vector3.new(0, 0, -1), Color = Look.Grey, Count = 8, Size = 0.9 }
-	)
 	if stage.Close then
 		local door = Door.new(stage.Folder, stage.Maid, 14)
 		stage:Each(function(t)
-			door.Place(stage.Origin * DOOR_AT * TURNED, Look.smooth(t / 0.3))
+			local since = t - BREAKS_AT
+			door.Place(if since < 0 then Pool.Away else stage.Origin * DOOR_AT * TURNED, Look.smooth(since / 0.25))
 		end)
 	end
 	stage:Each(function(t)
-		local u = math.clamp(t / 0.5, 0, 1)
+		local u = math.clamp((t - BREAKS_AT) / 0.5, 0, 1)
 		stage:Place(
 			2,
-			CFrame.new(0, 0.7 + 2.4 * u * (1.2 - u), -6 - 7 * u) * TURNED * CFrame.Angles(math.rad(18 + 30 * u), 0, 0)
+			CFrame.new(0, 3.4 * u * (1.2 - u), -5 - 7.6 * u) * TURNED * CFrame.Angles(math.rad(42 * u), 0, 0)
 		)
 	end)
 end
@@ -87,8 +74,7 @@ end
 local KNEW_AT = 0.28
 
 local function alreadyKnown(stage: Stage)
-	local pictures = Impacts.hit(1, "RightHand", 74)
-	stage:Impact(KNEW_AT, { Impacts.eyes(1), pictures[1], pictures[2] })
+	stage:Impact(KNEW_AT, { Impacts.hit(1, "RightHand", 74)[1], Impacts.eyes(1) })
 	stage:Pose(1, "Block", { Fade = 0 })
 	stage:Pose(1, "Parry", { At = KNEW_AT - 0.05, Fade = 0, Speed = 0.3 })
 	stage:Strike(2, "M1_2", KNEW_AT, { Fade = 0, Speed = 0.8 })
@@ -98,7 +84,7 @@ local function alreadyKnown(stage: Stage)
 	stage:Rim(1, Look.White, { Side = 1 })
 	stage:Rim(2, Look.Grey, { Side = -1 })
 	stage:Shake(KNEW_AT, Vector3.new(0.3, 0.08, 0), 0.2, 3)
-	stage:Sound("SceneFlag", KNEW_AT)
+	stage:Blow("SceneFlag", KNEW_AT)
 	photograph(stage, Vector3.new(0, 4, -2))
 	stage:Each(function(t)
 		stage:Place(2, CFrame.new(0, 0, -4.8 - 1.4 * Look.smooth((t - KNEW_AT) / 0.6)) * TURNED)
@@ -106,77 +92,46 @@ local function alreadyKnown(stage: Stage)
 end
 
 ------------------------------------------------------------------------------------------------
--- LastHit: the last move, and he has sat down again
+-- LastHit: one line, and they stand on both sides of it
 ------------------------------------------------------------------------------------------------
 
-local LAST_AT = 0.42
+local LAST_AT = 0.46
 
 local function theLastMove(stage: Stage)
-	stage:Hold(LAST_AT - 0.03, 0.12)
+	stage:Slow(LAST_AT - 0.08, 0.16, 0.12)
 	stage:Impact(LAST_AT, Impacts.line({ Of = 1, Part = "RightHand" }))
 	stage:Strike(1, "M1_4", LAST_AT, { Fade = 0, Speed = 0.75 })
 	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.2 })
 	stage:Pose(2, "Struck", { At = LAST_AT, Fade = 0, Speed = 0.7 })
-	stage:Twos(0, LAST_AT - 0.06)
 	stage:Rim(1, Look.White, { Side = 1 })
 	stage:Rim(2, Look.Grey, { Side = -1 })
 	stage:Shake(LAST_AT, Vector3.new(0.5, 0, 0), 0.25, 4)
-	stage:Sound("SceneOneCrack", LAST_AT)
+	stage:Swell(0, LAST_AT - 0.08)
+	stage:Blow("SceneOneCrack", LAST_AT)
 	stage:Each(function(t)
 		stage:Place(2, CFrame.new(0, 0, -5.6 - 2.2 * Look.smooth((t - LAST_AT) / 0.2)) * TURNED)
 	end)
 	photograph(stage, Vector3.new(0, 4, -2))
 end
 
-local FALLS, LANDS = 0.06, 0.5
-
 local function emptyHands(stage: Stage)
 	local own = stage.Cast[1]
 	Props.dress(stage, 1, own ~= nil and not own.Model:GetAttribute("Awake"))
-end
-
-local function hasSatDown(stage: Stage)
-	emptyHands(stage)
-	stage:World("Black")
-	stage:Pose(1, "Seated", { From = 0.05, Speed = 1.1 })
-	stage:Pose(2, "Stagger", { From = 0.1, Speed = 0.35 })
-	stage:Rim(1, Look.White, { Side = 1 })
-	stage:Rim(2, Look.White, { Side = -1 })
-	stage:Shake(LANDS, Vector3.new(0, 0.08, 0), 0.2, 0.5)
-	stage:Sound("SceneCreak", 0.02)
-	stage:Sound("SceneFalls", LANDS - 0.05)
-	photograph(stage, Vector3.new(1, 4, -4))
-	if stage.Close then
-		Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 4.4 })(stage.Origin, 1)
-		Spot.fill(stage, Vector3.new(-3, 6, -7), 0.9)
-		Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 3.4 })(stage.Origin * CFrame.new(-6.4, 0, 7), 1)
-		Spot.fill(stage, Vector3.new(-4, 6, 2), 1)
-		Chair.new(stage.Folder, stage.Maid).Place(stage.Origin, 0)
-	end
-	stage:Each(function(t)
-		local down = Look.share(t, FALLS, LANDS) ^ 2.2
-		stage:Place(
-			2,
-			CFrame.new(-6.4, 0.5 * down, 6)
-				* CFrame.Angles(0, math.rad(-20), 0)
-				* CFrame.Angles(math.rad(84) * down, 0, 0)
-		)
-	end)
 end
 
 ------------------------------------------------------------------------------------------------
 -- Entrance: the empty chair. Victory: next.
 ------------------------------------------------------------------------------------------------
 
-local APPEARS = 0.5
+local APPEARS = 0.72
 
 local function theEmptyChair(stage: Stage)
 	emptyHands(stage)
 	stage:World("Black")
-	stage:Impact(APPEARS, { Impacts.eyes(1, 0.1) })
 	stage:Pose(1, "Seated", { From = 0.1, Speed = 1.1 })
 	stage:Sound("SceneCreak", 0.05)
-	stage:Sound("SceneTick", 0.2)
+	stage:Sound("SceneTick", 0.12)
+	stage:Sound("SceneTick", 0.42)
 	stage:Sound("SceneFlag", APPEARS)
 	photograph(stage, Vector3.new(0, 4, 0))
 	if not stage.Close then
@@ -194,28 +149,9 @@ local function theEmptyChair(stage: Stage)
 	end)
 end
 
-local function theOtherSide(stage: Stage)
-	emptyHands(stage)
-	stage:Pose(1, "Waits")
-	stage:Pose(2, "Stand")
-	stage:Rim(1, Look.White, { Side = -1 })
-	stage:Rim(2, Look.Grey, { Side = -1 })
-	stage:Sound("SceneClap", 0.05)
-	photograph(stage, Vector3.new(0, 4, -8))
-end
-
-local function timesUp(stage: Stage)
-	emptyHands(stage)
-	stage:Pose(1, "LooksAtWatch", { From = 0.1, Speed = 0.8 })
-	stage:Rim(1, Look.White, { Side = 1 })
-	stage:Focus(5, 3, 0.5)
-	stage:Sound("SceneTickNear", 0.1)
-	stage:Sound("SceneTickNear", 0.55)
-	photograph(stage, Vector3.new(0, 4, 0))
-end
-
 -- A door again, and this time it is for him.
 local LEAVES_BY = CFrame.new(0, 0, 9)
+local SHUTS = 1.05
 
 local function next(stage: Stage)
 	local own = stage.Cast[1]
@@ -226,23 +162,22 @@ local function next(stage: Stage)
 	stage:Rim(1, Look.White, { Side = -1 })
 	stage:Sound("SceneStep", 0.12)
 	stage:Sound("SceneStep", 0.5)
-	stage:Sound("SceneShut", 0.98)
+	stage:Sound("SceneShut", SHUTS)
 	photograph(stage, Vector3.new(0, 4, 6))
-	stage:Impact(0.94, { Impacts.gap(Vector3.new(0, 3.5, 9)) })
 	if not stage.Close then
 		return
 	end
 	local door = Door.new(stage.Folder, stage.Maid, 16)
 	stage:Each(function(t)
-		door.Place(stage.Origin * LEAVES_BY, 1 - Look.smooth((t - 0.7) / 0.24))
-		stage:Place(1, if t < 0.86 then CFrame.new(0, 0, 3.5 + 7 * t) * TURNED else CFrame.new(0, -60, 0))
+		door.Place(stage.Origin * LEAVES_BY, 1 - Look.smooth((t - SHUTS + 0.3) / 0.3))
+		stage:Place(1, if t < SHUTS - 0.1 then CFrame.new(0, 0, 3 + 7 * t) * TURNED else CFrame.new(0, -60, 0))
 	end)
 end
 
 return {
-	Strike = { ["Through the wall"] = throughTheWall, ["The door"] = theDoor },
+	Strike = { ["Through the wall"] = throughTheWall },
 	Answer = { ["Already known"] = alreadyKnown },
-	LastHit = { ["The last move"] = theLastMove, ["Has sat down"] = hasSatDown },
-	Entrance = { ["The empty chair"] = theEmptyChair, ["The other side"] = theOtherSide },
-	Victory = { ["Time's up"] = timesUp, Next = next },
+	LastHit = { ["The last move"] = theLastMove },
+	Entrance = { ["The empty chair"] = theEmptyChair },
+	Victory = { Next = next },
 }

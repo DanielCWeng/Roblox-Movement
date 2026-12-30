@@ -30,6 +30,7 @@ type Room = {
 	Drums: (() -> ())?, -- a clash: ends them
 	Closing: boolean,
 }
+export type Standing = { Slot: number, Entered: boolean, Covered: boolean, Closing: boolean }
 
 local PLAN = Config.Place.DomainSlots
 local RULES = Config.Fight.Domain
@@ -66,6 +67,14 @@ local function try(what: string, f: any, ...: any): any
 	return result
 end
 
+local function uncover(room: Room)
+	local shell = room.Shell
+	if shell then
+		room.Shell = nil
+		shell.Maid:Clean()
+	end
+end
+
 local function destroy(room: Room)
 	if room.Entered then
 		room.Entered = false
@@ -74,9 +83,7 @@ local function destroy(room: Room)
 	if room.Drums then
 		room.Drums()
 	end
-	if room.Shell then
-		room.Shell.Maid:Clean()
-	end
+	uncover(room)
 	room.Maid:Clean()
 	room.Folder:Destroy()
 	if rooms[room.Slot] == room then
@@ -169,10 +176,7 @@ function Interior.enter(slot: number)
 		if world then
 			Light.push("Domain", world.Lighting)
 		end
-		if room.Shell then
-			room.Shell.Maid:Clean()
-			room.Shell = nil
-		end
+		uncover(room)
 		Events.RegionEntered:Fire("Domain")
 	end
 end
@@ -189,31 +193,30 @@ local function isIn(message: any): boolean
 	return own ~= nil and (message.Fighter == own.Id or table.find(message.Inside, own.Id) ~= nil)
 end
 
--- The server says that a domain stands, and who is inside.
-function Interior.opened(message: any)
-	local owner = Bodies.get(message.Fighter)
-	if not owner then
-		return
-	end
-	local character = owner.Character.Id
-	if isIn(message) then
-		Interior.prepare(message.Slot, character)
-		return
-	end
-	local room = roomOf(message.Slot)
+-- What stands on the map for everybody who isn't inside.
+function Interior.cover(slot: number, character: string, at: CFrame)
+	local room = roomOf(slot)
 	local world = worldOf(character)
 	if room.Shell and room.Shell.Two then
-		room.Shell.Maid:Clean() -- a clash is over
-		room.Shell = nil
+		uncover(room) -- a clash is over
 	end
 	if not room.Shell and world then
 		local maid = Trove.new() :: any
 		local folder = Instance.new("Folder")
-		folder.Name = `Shell{message.Slot}`
+		folder.Name = `Shell{slot}`
 		folder.Parent = home
 		maid:Add(folder)
-		local struck = try(`{character}.World.Shell`, world.Shell, folder, message.Shell, RULES.ShellRadius, maid)
+		local struck = try(`{character}.World.Shell`, world.Shell, folder, at, RULES.ShellRadius, maid)
 		room.Shell = { Maid = maid, Struck = struck }
+	end
+end
+
+-- The server says that a domain stands, and who is inside.
+function Interior.opened(message: any)
+	if isIn(message) then
+		Interior.prepare(message.Slot, message.Character)
+	else
+		Interior.cover(message.Slot, message.Character, message.Shell)
 	end
 end
 
@@ -229,7 +232,9 @@ function Interior.show(message: any)
 	if not room then
 		return
 	end
-	if message.Cue == "ShellHit" and room.Shell and room.Shell.Struck then
+	if message.Cue == "Uncovered" then
+		uncover(room)
+	elseif message.Cue == "ShellHit" and room.Shell and room.Shell.Struck then
 		try("Shell", room.Shell.Struck, message.Data.Share)
 	end
 	local world = worldOf(room.Character)
@@ -255,10 +260,13 @@ function Interior.ended(message: any)
 	if room.Two then
 		room.Two.Fall()
 	end
+	local wasSeen = room.Entered or room.Shell ~= nil
 	if room.Shell and room.Shell.Two then
 		room.Shell.Two.Fall()
+	else
+		uncover(room) -- it has its own way to fall
 	end
-	if message.Reason == "Adjourned" and (room.Entered or room.Shell) then
+	if message.Reason == "Adjourned" and wasSeen then
 		Events.Titled:Fire("ADJOURNED", nil)
 	end
 	local world = worldOf(room.Character)
@@ -364,7 +372,16 @@ function Interior.enterClash(slot: number)
 	end
 end
 
--- Everything of ours goes, whatever has happened. For the watchdog and for a new body.
+-- What this client has standing, for DomainWatch.
+function Interior.standing(): { Standing }
+	local list = {}
+	for slot, room in rooms do
+		table.insert(list, { Slot = slot, Entered = room.Entered, Covered = room.Shell ~= nil, Closing = room.Closing })
+	end
+	return list
+end
+
+-- Everything of ours goes, whatever has happened: for a new body.
 function Interior.leaveAll()
 	for _, room in table.clone(rooms) do
 		if room.Entered then

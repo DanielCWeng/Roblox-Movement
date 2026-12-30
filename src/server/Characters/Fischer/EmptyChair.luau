@@ -58,20 +58,21 @@ local function perform(cast: Cast, scene: Scenes.Scene, victim: Fighter)
 	local fighter = cast.Fighter
 	local chair = scene.Origin * CFrame.new(0, 0, -4)
 	EvalBar.domainOpened(fighter.Eval)
-	scene.Ended = function(reason)
-		if reason == "Done" then
-			handBack(cast, victim, chair)
-			Tell.near(fighter, {
-				Kind = "Show",
-				Fighter = fighter.Id,
-				Cast = 0,
-				Cue = "ChairStays",
-				Data = { At = chair },
-			})
-		end
+	scene.Returned = function()
+		handBack(cast, victim, chair)
+		Tell.near(fighter, {
+			Kind = "Show",
+			Fighter = fighter.Id,
+			Cast = 0,
+			Cue = "ChairStays",
+			Data = { At = chair },
+		})
+	end
+	scene.Ended = function()
+		Awakenings.release(fighter)
 	end
 	scene:Join({ victim })
-	Awakenings.pause(fighter, scene.EndsAt - Tell.now())
+	Awakenings.hold(fighter)
 	scene:Mark("Hit")
 	local hit = cast.Move.Hit :: any
 	Hits.hurt(victim, hit.Damage, SOURCE, not hit.NonLethal, fighter)

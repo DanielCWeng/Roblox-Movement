@@ -87,7 +87,7 @@ export type Spot = Vector3 | { Of: number, Part: string }
 
 -- One impact frame: a drawn picture that covers the screen for a moment while everything stands still.
 export type Picture = {
-	Seconds: number?, -- default Pictures.SECONDS
+	Seconds: number?, -- default: see Scenes/Pictures
 	Paper: Color3,
 	Ink: Color3, -- the figures
 	Edge: Color3?, -- a line around them
@@ -139,9 +139,14 @@ export type Stage = {
 	Lens: (Stage, t: number) -> CFrame, -- where the camera is at this time of the shot, for things that hang in front of it
 	World: (Stage, name: string?) -> (), -- for this shot: a set of this character's World module, or "Void", all black
 	Sound: (Stage, name: string, at: number?) -> (),
+	-- Beats that come faster, louder and higher from `from` on. At `hush` everything stops: the silence before a blow
+	Swell: (Stage, from: number, hush: number) -> (),
+	Blow: (Stage, name: string, at: number) -> (), -- the sound of the blow, and what still rolls after it
 
-	-- Time. Everything above counts in the shot's own time, and that stands still during a Hold and an Impact.
+	-- Time. Everything above counts in the shot's own time: that stands still during a Hold and an Impact and creeps in a Slow.
 	Hold: (Stage, at: number, seconds: number) -> (), -- hitstop: say it before anything that comes later in the shot
+	-- For so many seconds of the clock the shot's time runs at this rate (0.1: a tenth). To see what a blow has done
+	Slow: (Stage, at: number, seconds: number, rate: number) -> (),
 	Impact: (Stage, at: number, pictures: { Picture }) -> (), -- impact frames; a Hold as long as they are
 	-- An attack whose contact pose falls on `at`. Put the Impact there, or a frame later
 	Strike: (Stage, index: number, pose: string, at: number, options: PoseOptions?) -> (),

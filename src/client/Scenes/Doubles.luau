@@ -17,6 +17,9 @@ type Pose = KeyframeSampler.Pose
 export type Beat = { Pose: string, At: number, Speed: number, Fade: number, Mirror: boolean, From: number }
 
 local AWAY = CFrame.new(0, 12000, 0)
+-- Nobody who stands still is a statue: chest, head and shoulders move a little on top of every pose. Degrees and a rate.
+local BREATHS = 2.4 -- radians a second
+local CHEST, NOD, SHOULDER, SWAY = 1.6, 1.1, 1.8, 0.9
 
 local Doubles = {}
 
@@ -95,6 +98,15 @@ local function sample(character: string, beat: Beat, t: number): (Pose, string?)
 	return Animator.sample(shown, math.max(0, t - beat.At) * beat.Speed + beat.From)
 end
 
+local function breathe(pose: Pose, t: number, own: number)
+	local air = math.sin(t * BREATHS + own)
+	local sway = math.sin(t * BREATHS * 0.43 + own * 2)
+	PoseLayers.add(pose, "Waist", CHEST * air, SWAY * sway, 0)
+	PoseLayers.add(pose, "Neck", -NOD * air, 0, SWAY * sway)
+	PoseLayers.add(pose, "LeftShoulder", 0, 0, -SHOULDER * air)
+	PoseLayers.add(pose, "RightShoulder", 0, 0, SHOULDER * air)
+end
+
 -- What these beats show at t: the last one that has begun, faded over the one before. The same for the same t.
 function Doubles.pose(double: Body, beats: { Beat }, t: number, face: string?)
 	local index = 1
@@ -111,6 +123,8 @@ function Doubles.pose(double: Body, beats: { Beat }, t: number, face: string?)
 		u = u * u * (3 - 2 * u)
 		pose = PoseLayers.cover(before, pose, u, u)
 	end
+	pose = table.clone(pose)
+	breathe(pose, t, double.Id % 7)
 	local rig = rigs[double.Model]
 	if not rig then
 		rig = Rig.find(double.Model)

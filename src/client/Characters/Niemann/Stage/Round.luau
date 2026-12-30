@@ -1,7 +1,7 @@
 --!strict
 --[[
-	A round is decided. The same four shots for both ends: up to the last one nobody can tell which it is. Which one it was is on
-	his model already (ShowLamps); until the last shot the lamp still blinks.
+	A round is decided. The same two shots for both ends, and until the lamp turns nobody can tell which it is. The answer is on
+	his model already (ShowLamps); here the lamp still blinks.
 ]]
 
 local ClientTypes = require("../../../ClientTypes")
@@ -16,9 +16,8 @@ local Spots = require("../World/Spots")
 
 type Stage = ClientTypes.Stage
 
-local DECIDES = 0.05 -- into "Contact": the pictures
 local START, REST = 34, 0.72 -- studs before the top where the shot begins; share of it after which the car stands
-local TURNS_AT = 0.32 -- seconds into the last shot: the lamp
+local TURNS_AT = { Full = 0.55, Short = 0.28 } -- seconds into the last shot: the lamp
 local KNOWS = 0.1 -- seconds before the lamp in which he has already moved
 local FALLS, ROLLS_BACK = 5.2, 1.7 -- seconds for the lap after the top, or for the way back down
 
@@ -32,20 +31,12 @@ local function lampsOf(show: Show.Show, won: boolean): string
 	return Lamps.read(show.Center.Position) or (if won then "W---" else "L---")
 end
 
-local function contact(won: boolean): (Stage) -> ()
+-- Everything goes dark but the rails. The car climbs, slower and slower, and at the very top it stands.
+local function theClimb(won: boolean): (Stage) -> ()
 	return function(stage)
-		stage:Pose(1, "M1_4", { From = 0.24, Speed = 0.1, Fade = 0 })
-		Props.everyVictim(stage, if won then "Struck" else "Block", { From = 0.08, Speed = 0.12, Fade = 0 })
-		stage:Impact(DECIDES, Impacts.photographs(1, "RightHand"))
-		stage:Rim(1, Glitter.Gold, { Side = 1 })
-		Props.everyVictim(
-			stage,
-			if won then "Struck" else "Block",
-			{ At = DECIDES, From = 0.12, Speed = 0.12, Fade = 0 }
-		)
-		stage:Shake(DECIDES, Vector3.new(0.4, 0.2, 0), 0.25, 5)
-		stage:Sound("SceneRoll")
 		stage:Sound("SceneLight")
+		stage:Sound("SceneChain")
+		stage:Sound("SceneRoll")
 		local show = Props.show(stage)
 		if not show then
 			return
@@ -53,56 +44,32 @@ local function contact(won: boolean): (Stage) -> ()
 		Show.light(show, 0)
 		Lamps.show(show.Results.Lamps, open(lampsOf(show, won)))
 		if show.Spots then
-			Spots.point(show.Spots, stage.Origin.Position, 1)
+			Spots.point(show.Spots, nil)
 		end
+		stage:Each(function(t)
+			-- A last small rock, forwards and back.
+			local u = Props.part(t, 0, stage.Seconds * REST)
+			local rock = math.sin(Props.part(t, stage.Seconds * REST, stage.Seconds) * math.pi * 2) * 0.35
+			local along = Ride.Crest - START * (1 - u) ^ 1.7 + rock
+			Ride.put(show.Ride, along)
+			Ride.glow(show.Ride, along)
+		end)
 	end
-end
-
-local function theClimb(stage: Stage)
-	stage:Sound("SceneChain")
-	local show = Props.show(stage)
-	if not show then
-		return
-	end
-	Show.light(show, 0)
-	if show.Spots then
-		Spots.point(show.Spots, nil)
-	end
-	stage:Each(function(t)
-		-- Slower, slower... and it stands. A last small rock, forwards and back.
-		local u = Props.part(t, 0, stage.Seconds * REST)
-		local rock = math.sin(Props.part(t, stage.Seconds * REST, stage.Seconds) * math.pi * 2) * 0.35
-		local along = Ride.Crest - START * (1 - u) ^ 1.7 + rock
-		Ride.put(show.Ride, along)
-		Ride.glow(show.Ride, along)
-	end)
-end
-
-local function theBoard(stage: Stage)
-	stage:Sound("SceneFlaps")
-	stage:Sound("SceneGroan", 0.2)
-	local show = Props.show(stage)
-	if not show then
-		return
-	end
-	Results.light(show.Results, 1, "Red")
-	local rows = Results.rows(show.Results)
-	stage:Each(function(t)
-		Results.rank(show.Results, rows, Props.part(t, 0, 0.5), 2)
-	end)
 end
 
 local function redOrGreen(won: boolean): (Stage) -> ()
 	return function(stage)
+		local turns = if stage.Short then TURNS_AT.Short else TURNS_AT.Full
 		stage:Pose(1, "Collar", { From = 0.36, Speed = 0.3, Fade = 0 })
-		stage:Pose(1, if won then "PointsUp" else "Shrugs", { At = TURNS_AT - KNOWS, Fade = 0, From = 0.04 })
+		stage:Pose(1, if won then "PointsUp" else "Shrugs", { At = turns - KNOWS, Fade = 0, From = 0.04 })
 		if won then
-			stage:Face(1, "Grin", TURNS_AT + 0.1)
+			stage:Face(1, "Grin", turns + 0.1)
 		end
-		stage:Sound(if won then "SceneWon" else "SceneLost", TURNS_AT)
-		stage:Impact(TURNS_AT, Impacts.decided(won))
+		stage:Swell(0, turns - 0.06)
+		stage:Sound(if won then "SceneWon" else "SceneLost", turns)
+		stage:Impact(turns, Impacts.decided(won))
 		stage:Rim(1, if won then Glitter.Gold else Glitter.Raspberry, { Side = 1, Width = 0.09 })
-		stage:Shake(TURNS_AT, Vector3.new(0, 0.3, 0), 0.3, if won then -4 else 3)
+		stage:Shake(turns, Vector3.new(0, 0.3, 0), 0.3, if won then -4 else 3)
 		local show = Props.show(stage)
 		if not show then
 			return
@@ -130,7 +97,7 @@ local function redOrGreen(won: boolean): (Stage) -> ()
 		end)
 		local told = false
 		stage:Each(function(t)
-			if t >= TURNS_AT and not told then
+			if t >= turns and not told then
 				told = true
 				local number = #(after:gsub("%-", ""))
 				Results.say(show.Results, `ROUND {number}  {if won then "WON" else "LOST"}`)
@@ -153,9 +120,7 @@ end
 
 local function round(won: boolean): { [string]: (Stage) -> () }
 	return {
-		Contact = contact(won),
-		["The climb"] = theClimb,
-		["The board"] = theBoard,
+		["The climb"] = theClimb(won),
 		["Red or green"] = redOrGreen(won),
 	}
 end

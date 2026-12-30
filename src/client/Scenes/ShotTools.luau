@@ -3,8 +3,7 @@
 	ShotTools: what a stage can do beside poses and places: hold time, impact frames, shake, rim light, smears, colours.
 	SceneStage makes one per shot and adds these functions to the stage. docs/v3/CUTSCENES.md, section 10.
 
-	There are two times. The shot's clock always runs; what the shot shows follows its own time, which stands still in a
-	Hold. `inner` turns one into the other.
+	Every `At` is the shot's own time, see Core/ShotTime.
 ]]
 
 local GuiService = game:GetService("GuiService")
@@ -19,10 +18,11 @@ local Light = require("./Light")
 local Marks = require("./Marks")
 local Pictures = require("./Pictures")
 local Settings = require("../Modes/Settings")
+local ShotTime = require("@game/ReplicatedStorage/Shared/Core/ShotTime")
 
 type Stage = ClientTypes.Stage
 type Drawing = ClientTypes.Drawing
-type Hold = { At: number, Seconds: number, Pictures: { ClientTypes.Picture }? }
+type Hold = ShotTime.Part & { Pictures: { ClientTypes.Picture }? }
 type Stroke = { At: number, Seconds: number, Drawing: Drawing, Point: ClientTypes.Spot? }
 type Shake = { At: number, Way: Vector3, Seconds: number, Turn: number }
 
@@ -83,25 +83,18 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 	end
 
 	local function inner(raw: number): (number, Hold?, number)
-		local t = raw
-		for _, hold in holds do
-			if t >= hold.At + hold.Seconds then
-				t -= hold.Seconds
-			elseif t >= hold.At then
-				return hold.At, hold, t - hold.At
-			end
-		end
-		return t, nil, 0
+		local t, part, passed = ShotTime.own(holds, raw)
+		return t, part :: Hold?, passed
 	end
 
-	stage.Hold = function(_, at, long)
-		local hold: Hold = { At = at, Seconds = long }
-		table.insert(holds, hold)
-		table.sort(holds, function(a, b)
-			return a.At < b.At
-		end)
-		tools.Seconds -= long
+	stage.Slow = function(_, at, long, rate)
+		local hold: Hold = { At = at, Seconds = long, Rate = rate }
+		ShotTime.add(holds, hold)
+		tools.Seconds -= ShotTime.loss(hold)
 		stage.Seconds = tools.Seconds
+	end
+	stage.Hold = function(self, at, long)
+		self:Slow(at, long, 0)
 	end
 	stage.Impact = function(self, at, pictures)
 		self:Hold(at, Pictures.length(pictures))
@@ -257,12 +250,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 			return (inner(raw))
 		end,
 		outer = function(at)
-			for _, hold in holds do
-				if hold.At < at then
-					at += hold.Seconds
-				end
-			end
-			return at
+			return ShotTime.clock(holds, at)
 		end,
 		poseTime = function(t)
 			for _, two in twos do
@@ -273,9 +261,9 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 			return t
 		end,
 		view = function(raw, lens, fov)
-			local pictures, index = picture(raw)
+			local pictures, index, shown = picture(raw)
 			if pictures and not Pictures.isCalm() then
-				return Pictures.view(pictures[index], stage.Cast, lens, fov)
+				return Pictures.view(pictures[index], shown, stage.Cast, lens, fov)
 			end
 			local strength = if calm() then 0 else Settings.get("Shake")
 			local t = inner(raw)

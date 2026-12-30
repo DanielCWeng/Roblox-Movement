@@ -124,7 +124,6 @@ function Impacts.bite(by: number, part: string): { Picture }
 			Point = point,
 			Zoom = 1.15,
 			Roll = 5,
-			Seconds = 0.09,
 			Draw = Impacts.rings({ GREEN, BONE, MOSS }, 6, 0.3),
 		},
 	}
@@ -151,37 +150,9 @@ function Impacts.taken(of: number): { Picture }
 			Point = body,
 			Zoom = 1.2,
 			Roll = 6,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Marks.streaks(BONE, 90, { Count = 26, Wide = 0.07, Free = 0.35 }),
 				Impacts.beam(BONE, BONE, 1.1),
-			}),
-		},
-	}
-end
-
--- The last row of its lamps is lit: 64 of them, all on whoever stands below.
-function Impacts.arrives(): { Picture }
-	return {
-		{
-			Paper = INK,
-			Ink = GREEN,
-			Edge = INK,
-			Draw = Marks.all({
-				Impacts.saucer(0, 0.42, 3.4, -7, GREEN, INK),
-				Marks.streaks(MOSS, 90, { Count = 22, Wide = 0.05, Free = 0.8 }),
-			}),
-		},
-		{
-			Paper = GREEN,
-			Ink = INK,
-			Edge = BONE,
-			EdgeWidth = 0.2,
-			Roll = 5,
-			Seconds = 0.09,
-			Draw = Marks.all({
-				Marks.lines(INK, { Inner = 1.2, Wide = 0.1, Count = 40 }),
-				Impacts.saucer(0, 0.5, 2.9, 6, INK, BONE),
 			}),
 		},
 	}
@@ -221,38 +192,10 @@ function Impacts.splat(at: ClientTypes.Spot): { Picture }
 			Point = at,
 			Zoom = 1.25,
 			Roll = 5,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Marks.burst({ MOSS, GREEN }, 1.15, { Count = 17 }),
 				knight(1.5, -14, BONE, INK, { 0.15, 0.1 }, true),
 			}),
-		},
-	}
-end
-
--- A scream nobody hears.
-function Impacts.scream(): { Picture }
-	local head = { Of = 1, Part = "Head" }
-	return {
-		{
-			Paper = INK,
-			Ink = GREEN,
-			Edge = INK,
-			Eyes = BONE,
-			Close = { Of = 1, Part = "Head", Studs = 4.4, Fov = 36, Side = 8, Up = -12, Roll = 6 },
-			Point = head,
-			Seconds = 0.09,
-			Draw = Impacts.rings({ INK, MOSS }, 6, 0.36),
-		},
-		{
-			Paper = BONE,
-			Ink = INK,
-			Edge = BONE,
-			Eyes = GREEN,
-			Close = { Of = 1, Part = "Head", Studs = 6.4, Fov = 50, Side = -12, Up = -18, Roll = -8, Around = 6 },
-			Point = head,
-			Seconds = 0.09,
-			Draw = Marks.all({ Impacts.rings({ GREEN, BONE }, 6, 0.34), Marks.lines(INK, { Inner = 1.2, Wide = 0.1 }) }),
 		},
 	}
 end
@@ -278,7 +221,6 @@ function Impacts.eyes(): { Picture }
 			Edge = BONE,
 			Zoom = 1.1,
 			Roll = -4,
-			Seconds = 0.1,
 			Draw = Marks.all({
 				Marks.lines(INK, { Inner = 1.35, Wide = 0.12, Count = 44 }),
 				eyes(GREEN, BONE, INK, 0.92, { 0, -1 }),
@@ -321,29 +263,11 @@ function Impacts.stomp(at: ClientTypes.Spot): { Picture }
 			Point = at,
 			Zoom = 1.2,
 			Roll = -6,
-			Seconds = 0.09,
 			Draw = Marks.all({
 				Marks.lines(INK, { Inner = 0.9, Wide = 0.13, Count = 30 }),
 				Marks.burst({ INDIGO, GREEN }, 1, { Count = 13 }),
 				Shapes.draw(Shapes.King, 2.7, INK, { Edge = BONE, Layer = BEHIND - 1 }),
 			}),
-		},
-	}
-end
-
--- Hello. Very close.
-function Impacts.hello(): { Picture }
-	return {
-		{
-			Paper = GREEN,
-			Ink = INK,
-			Edge = BONE,
-			EdgeWidth = 0.1,
-			Eyes = BONE,
-			Close = { Of = 1, Part = "Head", Studs = 4.4, Fov = 46, Side = 0, Up = -8, Roll = -7, Around = 3 },
-			Point = { Of = 1, Part = "Head" },
-			Seconds = 0.12,
-			Draw = Impacts.rings({ GREEN, BONE, MOSS }, 7, 0.3),
 		},
 	}
 end

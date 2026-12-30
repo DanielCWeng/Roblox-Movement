@@ -196,13 +196,6 @@ return {
 
 	-- His scenes.
 	SceneSnap = scene({ { Ids = click, Pitch = 0.9 }, { Ids = wood, Pitch = 1.7, Volume = 0.8 } }),
-	ScenePlate = scene({
-		{ Ids = click, Pitch = 1.9, Volume = 0.6 },
-		{ Ids = click, Pitch = 1.7, Volume = 0.6, Delay = 0.08 },
-		{ Ids = click, Pitch = 1.5, Volume = 0.65, Delay = 0.19 },
-		{ Ids = click, Pitch = 1.3, Volume = 0.7, Delay = 0.34 },
-		{ Ids = wood, Pitch = 1, Volume = 0.9, Delay = 0.55 },
-	}),
 	SceneBand = scene({
 		{ Ids = drum, Pitch = 0.9 },
 		{ Ids = bell, Pitch = 0.5, Volume = 0.8 },

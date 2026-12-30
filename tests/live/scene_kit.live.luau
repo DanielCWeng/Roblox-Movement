@@ -222,6 +222,54 @@ return function(T)
 		end)
 	end)
 
+	-- The sheet of an impact frame: thin, glowing, wider than the view and right in front of the lens.
+	local function paper(): any
+		local eye = camera().CFrame.Position
+		for _, thing in watcher.client:service("Workspace"):GetDescendants() do
+			if
+				thing:IsA("BasePart")
+				and thing.Size.X > 4
+				and thing.Size.Z < 0.01
+				and (thing.Position - eye).Magnitude < 3
+			then
+				return thing
+			end
+		end
+		return nil
+	end
+
+	-- Frames in which the caster of a parry's cut has opaque paper before them, and how bright the brightest was.
+	local function papers(): (number, number)
+		cast:become(watcher, "Gotham")
+		clear()
+		local other = arena:fighter("Magnus", 100, 95, Vector3.new(100, 0, 100))
+		arena:frames(20)
+		arena:run(function()
+			assert(scenes.play("Gotham", "Answer", { own(), other }, arena.fighters.feet(own()), {}), "did not start")
+		end)
+		local count, brightest = 0, 0
+		for _ = 1, 80 do
+			arena:frames(1)
+			local sheet = paper()
+			if sheet and sheet.Transparency < 0.1 then
+				count += 1
+				brightest = math.max(brightest, sheet.Color.R, sheet.Color.G, sheet.Color.B)
+			end
+		end
+		return count, brightest
+	end
+
+	T.it("impact frames stand long enough to be seen, and none with bright flashes off", function()
+		local shown, brightest = papers()
+		T.truthy(shown >= 12, `paper in {shown} frames`)
+		T.truthy(brightest > 0.8, `the brightest is {brightest}`)
+		local settings = arena.stage:module(watcher, "Modes.Settings")
+		settings.set("Flashes", false)
+		shown = papers()
+		settings.set("Flashes", true)
+		T.eq(shown, 0)
+	end)
+
 	T.it("a stranger in front of the camera is out of the picture, and back afterwards", function()
 		cast:become(watcher, "Gotham")
 		clear()

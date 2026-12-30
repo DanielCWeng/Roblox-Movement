@@ -24,6 +24,7 @@ local Sign = require("./Kit/Sign")
 local Signs = require("./Signs")
 local SkillTile = require("./Shared/SkillTile")
 local Slip = require("./Kit/Slip")
+local Sounds = require("../Sound/Sounds")
 local StatusSign = require("./Shared/StatusSign")
 local Vitals = require("../Vitals")
 local Words = require("./Words")
@@ -106,8 +107,8 @@ local function skills(cluster: Frame): { [string]: SkillTile.SkillTile }
 end
 
 -- The dash has its own small tile: how soon it is there again decides half of all exchanges.
-local function dashTile(cluster: Frame): (vitals: Vitals.Vitals) -> ()
-	local face = Box({
+local function dashTile(cluster: Frame): ((vitals: Vitals.Vitals) -> (), Frame)
+	local face, whole = Box({
 		Name = "Dash",
 		AnchorPoint = Vector2.new(0, 1),
 		Position = UDim2.new(0.5, ROW / 2 + 20 + SPECIAL + 14, 1, -74),
@@ -151,7 +152,8 @@ local function dashTile(cluster: Frame): (vitals: Vitals.Vitals) -> ()
 		end
 		sign.Visible = not isPinned
 		pin.Visible = isPinned
-	end
+	end,
+		whole
 end
 
 local function guardBar(cluster: Frame, at: Plan): (share: number) -> ()
@@ -237,13 +239,9 @@ local function passiveChip(cluster: Frame, at: Plan): (body: ClientTypes.Body, v
 	end
 end
 
--- One line over the health bar that says why nothing happened, and the tile that says no.
-local function refusals(
-	cluster: Frame,
-	at: Plan,
-	maid: ClientTypes.Maid,
-	tiles: { [string]: SkillTile.SkillTile }
-): () -> ()
+-- One line over the health bar that says why nothing happened, a short knock, and what belongs to the button shakes its head.
+-- Hammering the punch in the middle of a punch is how one fights: that stays quiet.
+local function refusals(cluster: Frame, at: Plan, maid: ClientTypes.Maid, shaken: { [string]: GuiObject? }): () -> ()
 	local line = Write.over(cluster, "", {
 		Name = "Refused",
 		TextSize = Look.Body,
@@ -251,14 +249,24 @@ local function refusals(
 		Position = UDim2.new(0.5, at.Health.X, 1, at.Signs.Y - 38),
 		Size = UDim2.fromOffset(320, 24),
 	})
-	local untilTime = 0
+	local homes = { [line] = line.Position } :: { [GuiObject]: UDim2 }
+	for _, object in shaken :: { [string]: GuiObject } do
+		homes[object] = object.Position
+	end
+	local untilTime, last = 0, ""
 	maid:Connect(Events.Refused, function(button: string, reason: string)
-		local tile = tiles[button]
-		if tile then
-			tile:refuse()
+		local hammered = button == "M1" and (reason == "Busy" or reason == "Cooldown")
+		if hammered or not Hud.Shows(Now.State) then
+			return
 		end
-		line.Text = Words.Refused[reason] or ""
-		untilTime = os.clock() + REFUSED_SECONDS
+		local object = shaken[button] or line
+		Motion.shake(object, homes[object])
+		local now = os.clock()
+		if now >= untilTime or last ~= button .. reason then
+			Sounds.play("Refused")
+		end
+		last, untilTime = button .. reason, now + REFUSED_SECONDS
+		line.Text = Words.Refused[reason] or Words.Refused.NotNow
 	end)
 	return function()
 		line.Visible = os.clock() < untilTime
@@ -293,9 +301,13 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 
 	local tiles: { [string]: SkillTile.SkillTile } = {}
 	local dash: ((Vitals.Vitals) -> ())? = nil
+	local shaken: { [string]: GuiObject? } = { Awaken = eval.Whole }
 	if not shape.Touch then
 		tiles = skills(cluster)
-		dash = dashTile(cluster)
+		dash, shaken.Dash = dashTile(cluster)
+		for button, tile in tiles do
+			shaken[button] = tile.Whole
+		end
 	end
 	local pointed: { [string]: boolean } = {}
 	for button, tile in tiles do
@@ -320,7 +332,7 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 	local guard = guardBar(cluster, at)
 	local statuses = statusRow(cluster, at)
 	local passive = passiveChip(cluster, at)
-	local refused = refusals(cluster, at, maid, tiles)
+	local refused = refusals(cluster, at, maid, shaken)
 
 	-- A menu takes the right side: the block goes to the left and gets smaller, but it stays. One can still be hit.
 	local aside = false

@@ -53,8 +53,9 @@ local WorldTags = { Order = Look.Layers.World }
 
 local fights: { [number]: number } = {} -- fighter id -> when its last blow was
 
+-- Also in a scene: only what is stepped can take its names away, and they hang in the world, not on this screen.
 function WorldTags.Shows(now: Now.Now): boolean
-	return now.Phase ~= "Loading" and not now.InScene and now.PageKind ~= "Whole"
+	return now.Phase ~= "Loading" and now.PageKind ~= "Whole"
 end
 
 local function make(body: Body, folder: Instance, factor: number): Tag
@@ -122,7 +123,7 @@ local function update(tag: Tag, eye: Vector3, dt: number)
 	local body = tag.Body
 	local model = body.Model
 	local health = (model:GetAttribute("Health") :: number?) or 0
-	local gone = health <= 0 or model:GetAttribute("Hidden") == true or Doubles.isCovered(body)
+	local gone = Now.State.InScene or health <= 0 or model:GetAttribute("Hidden") == true or Doubles.isCovered(body)
 	tag.Frame.Enabled = not gone and model:GetAttribute("Safe") == true and not model:GetAttribute("Arena")
 	-- One's own name is no news.
 	-- In a duel both names stand beside the clock, and the countdown needs the place over their heads.
@@ -304,7 +305,9 @@ function WorldTags.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape
 			end
 		end
 		numbers()
-		crown()
+		if not Now.State.InScene then
+			crown()
+		end
 	end
 end
 

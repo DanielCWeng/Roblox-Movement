@@ -75,7 +75,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | **Grand Entrance** | Two steps back, points at the ground: there | A flying kick, 30 studs | Spotlight switches on where he lands. Through the boards they burst into gold squares: +7, breaks block | Holds the landing pose for 8 frames |
 | **No Comment** | Holds a board up in front of him: it says "?" | Whatever hits it goes back | Camera-shutter noise. Shots return with his colour | The board now says "Next." |
 
-**Awakened, Still Leading** (after winning a round of the show: 20 s, or 10 s and half the healing after the fourth round)
+**Awakened, Still Leading** (first G)
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
@@ -100,24 +100,26 @@ Thick Skin (12 more health), Comeback (1 health back per hit). All five come up 
 server shuffles: variety, not luck. The card is stuck in his lanyard, everyone can read it: FAST, LOUD, AGAIN, TOUGH or BACK. After a
 K.O. of his own he draws as well, and the order goes on where it was.
 
-## The show instead of an awakening
+## Still Leading, and the show
 
-G with a full bar goes straight to the domain, All the Stars Aligned; the awakening is what he wins in it. Rules in
-[CHARACTERS.md](../CHARACTERS.md#4-domains-in-play), staging in [scenes/niemann.md](../scenes/niemann.md).
+G with a full bar awakens him where he stands, like everybody else: his scene, the bulbs behind him, and all five awakened moves on the
+buttons. Until v3/domainfix the first G opened the show and the awakening was its prize. Daniel played it and thought the awakening was
+broken: none of its moves ever turned up. So now the show is his domain, on the second G, and what it pays is *more* of the awakening.
 
-- Four rounds of ten seconds. He wins one by landing **two different** show moves (his four skills). Someone inside wins it by stopping two:
-  block, parry, counter, or hit him out of the wind-up.
-- One won round pays the whole awakening, at once. Three lost and the fourth runs: it pays half even if he loses it. He always
-  gets something; the enemies decide how much.
-- A tap is no hit yet. The blow after it is. A blocked, parried, countered or interrupted show move is a stop; one that simply misses is
+- **Still Leading:** 30 seconds. He heals 3 a second. Behind him glow twelve bulbs, and everybody sees them going out: 120 damage taken in
+  total, whoever deals it, ends it early.
+- **All the Stars Aligned:** four rounds of ten seconds. He wins one by landing **two different** skills. Somebody inside wins it by
+  stopping two: block, parry, counter, or hit him out of the wind-up. Rules in [CHARACTERS.md](../CHARACTERS.md#4-domains-in-play),
+  staging in [scenes/niemann.md](../scenes/niemann.md).
+- **The clock stands still on his stage,** and so do the bulbs and the healing: what happens there decides about the show and nothing else.
+- **He wins a round:** the show is over. 20 seconds more, 9 health a second instead of 3, all twelve bulbs lit again.
+- **He loses all four:** 10 seconds more and 5 health a second. He always gets something; the enemies decide how much.
+- A tap is no hit yet. The blow after it is. A blocked, parried, countered or interrupted skill is a stop; one that simply misses is
   neither, the clock already punishes it.
 - His four cooldowns start fresh with every round, so each round can be won.
-- If nobody inside is still standing he has won. If they all left, or he is knocked out in his own show, nothing is paid. The same goes for a
-  tent that is broken from outside.
+- If he knocks out everybody inside he has won. If they all left ("No audience."), if he is knocked out in his own show, or if the tent is
+  broken from outside, nothing is paid and his own time goes on where it was.
 - Nobody outside can hit him while the show runs, but everybody can follow it: the lamps on the tent are the real ones.
-- Nobody inside after the wind-up: "No audience." The lamps go off, 75 % of the bar comes back.
-- In Still Leading he heals 9 a second; 120 damage taken in total ends it early, whoever deals it. Its bar is shown to
-  everyone: a row of twelve bulbs going out.
 
 ## Win, emotes, first words
 
@@ -128,7 +130,8 @@ G with a full bar goes straight to the domain, All the Stars Aligned; the awaken
 
 ## Playing him, playing against him
 
-- **With him:** stay at the length of a kick. Boards first, then through them. In the show use the two moves they aren't looking at.
+- **With him:** stay at the length of a kick. Boards first, then through them. Awaken when somebody is near enough for the second G: a round won is worth
+  more than the thirty seconds you start with. In the show use the two moves they aren't looking at.
 - **Against him:** the finger means: get away or hit him now, not later. In his domain don't fight, **interrupt**. While he glows, two of you
   together get through 120 faster than he likes; alone, leave.
 - **Shift lock:** boards appear where the middle of the screen meets the ground, at most 25 studs out. The pawn goes exactly to the reticle.

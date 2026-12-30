@@ -148,12 +148,13 @@ end
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	local size = Config.Place.Table.HalfSize * 2 + Config.Place.Table.RimWidth * 2
+	local deep = Config.Place.Table.Depth
 	-- The table: what shows in every joint, and what everything stands on. In four parts, for a shadow edge or two less.
 	for x = -1, 1, 2 do
 		for z = -1, 1, 2 do
 			bench:block(
-				Vector3.new(size / 2, 6, size / 2),
-				CFrame.new(x * size / 4, -3.15, z * size / 4),
+				Vector3.new(size / 2, deep, size / 2),
+				CFrame.new(x * size / 4, -0.15 - deep / 2, z * size / 4),
 				"Walnut--",
 				{ Shadow = false, Name = "Table" }
 			)

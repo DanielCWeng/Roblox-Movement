@@ -135,6 +135,7 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 | `server/World/Breaks.luau`, `Throwables.luau`, `FreeSpot.luau`, `DuelBoards.luau`, `Prompts.luau` | What there is and what may be done with it; `Place.luau` is the door for other lanes |
 | `server/World/*System.luau` | One thing each: Break, Throw, Express, Pendulum, Secret, Rescue |
 | `client/World/*System.luau` | Backdrop (the study), Clockwork (hands, gears, pendulum), Props (`Props/*`: pigeons, arbiter, chair, festoon, crown square), Break (flying pieces), Express (tram), Boards (lists, screens), Prompt (cards), Crowd (spectators), Cue (what one hears and sees when something answers), Ambience (sound beds, dust, `Events.RegionEntered`) |
+| `client/World/FarDetailSystem.luau`, `Hidden.luau` | From far away small parts aren't drawn: a cube up to 125 studs for each stud of its side, on phones up to 50 (`Config.Place.FarDetail`). `Hidden` keeps the reasons why a part isn't seen, so that "far" and "broken" don't undo each other |
 | `client/World/MapSounds.luau` | Every sound of the map by id, and how loud it is in which district |
 
 **For other lanes:** `Hands.on("Bust", fn)` and `Hands.on("Bay", fn)` (`client/World/Hands`) take over the card at a bust and at a board of the Bays; until then a bust only introduces itself and the Bay boards offer nothing. `Overlook.at(seconds)` is a camera flight over the town for a title screen. The label `Time` on a part tagged `DuelClock` (attribute `Board`) belongs to whoever runs the round.
@@ -145,11 +146,11 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
 - `Place.spawnPoint`, `freeSpot`, `breakAt`, `throwableNear`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
 
-**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 463, Rim 114, Tracks 210, Fill 824, Drawer 129: 4365. A duel board 311. On each client 850 more: the study 592, props 122, clockwork 84, tram 48. 16 lamps, two of them with shadows (reading lamp, Cold Room).
+**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 463, Rim 114, Tracks 210, Fill 824, Drawer 129: 4365. A duel board 311. On each client 850 more: the study 592, props 122, clockwork 84, tram 48. 16 lamps, two of them with shadows (reading lamp, Cold Room). In the picture of a phone at once, from the corners and edges: at most 2496 (`map_view`; without far detail it would be 5134).
 
 ## 9. How it is checked
 
 1. `tests/specs/place.spec.luau`: the plan (streets, rails, spawns) and the clockwork.
-2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_life`: breaking, throwing, Express, pendulum, secrets, duel boards, falling off.
+2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: breaking, throwing, Express, pendulum, secrets, duel boards, falling off.
 3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau`.
 4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.

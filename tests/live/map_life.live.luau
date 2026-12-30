@@ -64,6 +64,16 @@ return function(T: any)
 		end
 		error(`there is no prompt {kind}`)
 	end
+	-- All that is taken from somebody in this time, whatever comes back by itself meanwhile.
+	local function lost(fighter: any, frames: number): number
+		local sum, before = 0, fighter.State.hp
+		for _ = 1, frames do
+			arena:frames(1)
+			sum += math.max(0, before - fighter.State.hp)
+			before = fighter.State.hp
+		end
+		return sum
+	end
 	-- Lets time pass until the clock of the map says so.
 	local function untilRide(running: boolean)
 		for _ = 1, 60 * 50 do
@@ -123,8 +133,8 @@ return function(T: any)
 	T.describe("throwing", function()
 		T.it("take a pawn, carry it, throw it with a punch", function()
 			local spot = Place.Throwables.At[1]
-			local a = stand(ann, spot[1] + 3, spot[2] - 2)
-			local b = stand(ben, spot[1] + 3, spot[2] - 26, 0, Vector3.new(0, 0, 1))
+			local a = stand(ann, spot[1] + 3, spot[2] + 2, 0, -AHEAD)
+			local b = stand(ben, spot[1] + 3, spot[2] + 24) -- out on the Board
 			local throwables = arena:get("World.Throwables")
 			local one = arena:run(function()
 				return throwables.near(a)
@@ -161,20 +171,19 @@ return function(T: any)
 			untilRide(true)
 			untilRide(false)
 			local fighter = stand(ann, Place.Express.X + 2, 0)
-			local health = fighter.State.hp
 			untilRide(true)
-			arena:frames(60 * 6)
-			T.near(health - fighter.State.hp, Place.Express.Damage, 4)
+			T.near(lost(fighter, 60 * 6), Place.Express.Damage, 0.5)
 			T.truthy(math.abs(fighter.Root.Position.X - Place.Express.X) > 12, `still at {fighter.Root.Position}`)
 		end)
 	end)
 
 	T.it("the pendulum pushes out of the arch", function()
 		local tower = Place.Districts.ClockTower.At
-		local fighter = stand(ann, tower[1], tower[2] + 1)
-		local health = fighter.State.hp
-		arena:frames(60 * 5)
-		T.near(health - fighter.State.hp, Place.Pendulum.Damage, 0.6)
+		stand(ann, tower[1], tower[2] + 20)
+		-- It may well be on its way already, so nobody waits for the landing here.
+		local at = Vector3.new(tower[1], 0, tower[2] + 1)
+		local fighter = cast:become(ann, "Gotham", CFrame.lookAt(at, at + AHEAD))
+		T.near(lost(fighter, 60 * 5), Place.Pendulum.Damage, 0.5)
 		T.truthy(fighter.Root.Position.Z > tower[2] + 6, `still at {fighter.Root.Position}`)
 	end)
 

@@ -16,6 +16,7 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local Fx = require("../Fx/Fx")
+local Hidden = require("./Hidden")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Motion = require("../Control/Motion")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
@@ -38,6 +39,7 @@ local THROWN_SPEED = 25 -- a body that flies slower than this is stopped by a cr
 local LOOK_AHEAD = 0.07 -- seconds
 local ANSWER = 1 -- seconds the server has to agree
 local BODY = 1.6
+local WHY = "Broken"
 
 local known: { [string]: Known } = {}
 
@@ -45,7 +47,7 @@ local function giveWay(one: Known)
 	local solid: { BasePart } = {}
 	for _, part in one.Model:GetDescendants() do
 		if part:IsA("BasePart") then
-			part.LocalTransparencyModifier = 1
+			Hidden.set(part, WHY, true)
 			if part.CanCollide then
 				part.CanCollide = false
 				table.insert(solid, part)
@@ -58,7 +60,7 @@ end
 local function stand(one: Known)
 	for _, part in one.Model:GetDescendants() do
 		if part:IsA("BasePart") then
-			part.LocalTransparencyModifier = 0
+			Hidden.set(part, WHY, false)
 		end
 	end
 	if one.Solid then

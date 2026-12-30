@@ -33,6 +33,7 @@ Place.Table = {
 	RimHeight = 6,
 	RimWidth = 8,
 	WallHeight = 160, -- the invisible wall stands on the rim
+	Depth = 6, -- under all the thin squares and mats, so that nobody falls through a floor of half a stud
 	FallY = -40, -- below this you are put back on the table
 }
 
@@ -166,6 +167,18 @@ Place.ColdLight = { ReadSeconds = 6 } -- how long one has to look at the writing
 Place.Secrets = { "UnderTheTable", "TowerWeights", "WrongRook", "ColdLight", "LastPage" }
 
 Place.Budget = { Parts = 6000, InView = 2500, Lights = 24, ShadowLights = 2, Emitters = 30 }
+
+-- What is too small to be missed isn't drawn from afar: at Effects "High" a cube is drawn up to StudsPerSide studs away
+-- for each stud of its side, on "Low" (phones) four tenths of that (Art.Limits, Detail).
+Place.FarDetail = {
+	StudsPerSide = 125,
+	Steps = { 40, 55, 75, 100, 135, 180, 240, 320 },
+	Always = 420, -- what may be seen from farther than this is never switched
+	Cell = 32, -- studs: the cubes whose parts come and go together
+	Slack = 10,
+	EverySeconds = 0.15,
+	PerFrame = 250, -- parts
+}
 
 Place.Streaming = { MinRadius = 192, TargetRadius = 640 }
 

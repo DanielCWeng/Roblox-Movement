@@ -50,6 +50,9 @@ end
 function Arena:fighter(character: string, x: number, z: number, toward: any?): any
 	local at = Vector3.new(x, self.floor or 0, z)
 	local look = toward or at - Vector3.zAxis
+	if toward and Vector3.new(toward.X - x, 0, toward.Z - z).Magnitude < 1 then
+		look = Vector3.new(toward.X, at.Y, toward.Z) -- looking up at somebody this close means lying in the floor
+	end
 	return self:run(function()
 		return self.fighters.spawn({ Character = character, At = CFrame.lookAt(at, look), Name = "Test" })
 	end)

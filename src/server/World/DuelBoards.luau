@@ -39,6 +39,9 @@ local function floor(bench: Bench, one: Built)
 			table.insert(if light then one.Light else one.Dark, square)
 		end
 	end
+	-- What really carries the two: see Depth in Config.Place.Table.
+	local deep, wide = Config.Place.Table.Depth, PLAN.Size + FRAME * 2
+	bench:stand(wide, deep, wide, 0, -0.1 - deep, 0, "Ebony", { Hidden = true, Name = "Ground" })
 	for turn = 0, 3 do
 		local side = bench:at(0, 0, 0, turn * 90)
 		side:slab(

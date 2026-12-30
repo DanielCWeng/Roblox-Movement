@@ -28,6 +28,9 @@ return Types.character({
 		Params = {
 			Height = 15,
 			Health = 150,
+			BodyRadius = 3.4,
+			StandsOffStuds = 10, -- from whoever he is after
+			SeesStuds = 60,
 			StepEvery = 0.55,
 			WalkSpeed = 13,
 			AdaptPerRepeat = 0.25,
@@ -46,11 +49,20 @@ return Types.character({
 			BeamDamagePerSecond = 4,
 			BeamWarnSeconds = 0.8,
 			BeamSpeed = 15,
+			BeamMiss = 9, -- studs it aims beside them
+			BeamPast = 12, -- and past them
+			LiftStuds = 5,
+			LiftEvery = 1.3,
+			SnapDamage = 5,
 			KnightEvery = 1.2,
+			KnightSeconds = 0.8, -- of falling
 			KnightDamage = 6,
 			KnightRadius = 6,
 			LegacyForFinisher = 5,
 			FinisherDamage = 22,
+			FinisherRadius = 9,
+			FinisherSeconds = 1.5, -- the mark is on them so long
+			FinisherFollows = 1, -- and runs after them so long
 		},
 	},
 	Moves = {
@@ -65,12 +77,22 @@ return Types.character({
 			Family = "Summon",
 			Hit = { Damage = 2, Stop = 1, Guard = 5, Status = { Id = "Slowed", Seconds = 1.2 }, Shake = "Tiny" },
 			Facing = { Startup = "Camera", Active = "Camera" },
-			Params = { Pawns = 6, Range = 45, Speed = 34, LiveSeconds = 5, PawnHealth = 1 },
+			Params = {
+				Pawns = 6,
+				Range = 45,
+				AimDegrees = 30,
+				Speed = 34,
+				LiveSeconds = 5,
+				PawnHealth = 1,
+				BiteWithin = 2.6,
+				BiteEverySeconds = 0.14, -- one after the other
+				HangSeconds = 1,
+			},
 		},
 		StormSurf = {
 			Name = "Pawn Storm (from below)",
 			Hint = "During Bonjour: burst up on top of the storm and throw everyone near you aside.",
-			Kind = "PawnStorm",
+			Kind = "StormSurf",
 			Startup = 8,
 			Active = 6,
 			Recovery = 16,
@@ -106,10 +128,10 @@ return Types.character({
 				Shake = "Medium",
 			},
 			Facing = { Startup = "Camera", Active = "Camera" },
-			Again = { Move = "RideTheKnight", From = 21, To = 48 },
+			Again = { Move = "RideTheKnight", From = 21, To = 35 },
 			Finisher = true,
 			Labels = { "FROM BEHIND +5" },
-			Params = { Range = 55, FlightFrames = 28, BackBonus = 5 },
+			Params = { Range = 55, AimDegrees = 14, FlightFrames = 28, FuseFrames = 14, BackBonus = 5 },
 		},
 		RideTheKnight = {
 			Name = "Ride the Knight",
@@ -121,6 +143,8 @@ return Types.character({
 			IFrames = { From = 3, To = 12 },
 			Evasive = true,
 			Facing = { Active = "Camera" },
+			Finisher = true,
+			Params = { FuseFrames = 14 },
 		},
 		TractorBeam = {
 			Name = "Tractor Beam",
@@ -135,7 +159,7 @@ return Types.character({
 			Facing = { Startup = "Camera", Active = "Target" },
 			With = { Skill2 = "MartianGambit" },
 			Labels = { "TARGET" },
-			Params = { Range = 60, AimDegrees = 12, EndDistance = 6 },
+			Params = { Range = 60, AimDegrees = 12, EndDistance = 6, LockFrames = 6, BeamRadius = 4.5 },
 		},
 		MartianGambit = {
 			Name = "Martian Gambit",
@@ -158,7 +182,16 @@ return Types.character({
 			},
 			Finisher = true,
 			Labels = { "BREAKS BLOCK", "USES 2 AND 3" },
-			Params = { Range = 60 },
+			Params = {
+				Range = 60,
+				AimDegrees = 20,
+				LockFrames = 5,
+				BeamRadius = 5,
+				MeetFrames = 18, -- until the knight is there too
+				MeetShare = 0.5, -- of the way between them
+				MeetLeast = 9,
+				Hold = { Damage = 0, Stun = 24, Stop = 0, Guard = 0, Parryable = false, Shake = "Tiny" },
+			},
 		},
 		LoyalKnight = {
 			Name = "Loyal Knight",
@@ -182,7 +215,20 @@ return Types.character({
 				},
 			},
 			Labels = { "USE 3 TIMES" },
-			Params = { LiveSeconds = 12, Range = 45, Speed = 48, Health = 20, OrderGapFrames = 24 },
+			Params = {
+				LiveSeconds = 12,
+				Range = 45,
+				AimDegrees = 30,
+				Speed = 48,
+				Health = 20,
+				OrderStartup = 6,
+				OrderGapFrames = 24,
+				StrikeWithin = 3.4,
+				BowFrames = 20,
+				JumpFrames = 10,
+				JumpStuds = 8,
+				LeastCooldown = 8,
+			},
 		},
 		Bonjour = {
 			Name = "Bonjour",
@@ -196,11 +242,20 @@ return Types.character({
 			Facing = { Active = "Free" },
 			With = { Skill1 = "StormSurf" },
 			Labels = { "HOLD" },
-			Params = { ExitBehindWithin = 12, CanBeHit = true, CanBeGrabbed = false, ExitStep = 5 },
+			Params = { ExitBehindWithin = 12, ExitStep = 5, LeastFrames = 10 },
+		},
+		ComeUp = {
+			Name = "Bonjour (behind you)",
+			Hint = "What letting go of the button does: out of the floor, behind whoever is near.",
+			Kind = "Bonjour",
+			Startup = 1,
+			Active = 1,
+			Recovery = 8,
+			Facing = { Startup = "Target", Active = "Target", Recovery = "Target" },
 		},
 		BigStomp = {
 			Name = "Stomp!",
-			Hint = "The Big King walks to where you point and puts his base down on it.",
+			Hint = "The Big King jumps to where you point and puts his base down on it. Watch the shadow.",
 			Kind = "BigKingOrder",
 			Startup = 26,
 			Active = 6,
@@ -220,7 +275,14 @@ return Types.character({
 			},
 			Finisher = true,
 			Labels = { "HITS FLOOR" },
-			Params = { Range = 60 },
+			Params = {
+				Range = 60,
+				AimDegrees = 16,
+				OrderAt = 8, -- from here on he does it, whatever happens to his friend
+				HopHeight = 16,
+				NearStuds = 25, -- so far in the frames of the wind-up
+				FramesPerStud = 0.4, -- longer for every stud beyond
+			},
 		},
 		BigSweep = {
 			Name = "Sweep!",
@@ -242,6 +304,15 @@ return Types.character({
 				Shake = "Heavy",
 			},
 			Labels = { "JUMP IT" },
+			Params = {
+				Range = 45,
+				AimDegrees = 30,
+				OrderAt = 8,
+				StandsOff = 11,
+				StepStuds = 16,
+				StepFrames = 14,
+				PutsBackFrames = 40,
+			},
 		},
 		Catch = {
 			Name = "Throw Me!",
@@ -262,7 +333,15 @@ return Types.character({
 			},
 			IFrames = { From = 10, To = 24 },
 			Finisher = true,
-			Params = { Range = 70, NeedsKingWithin = 60 },
+			Params = {
+				Range = 70,
+				AimDegrees = 16,
+				NeedsKingWithin = 60,
+				PickAt = 10,
+				HandStuds = 5,
+				ThrowHeight = 5,
+				BumpWithin = 5,
+			},
 		},
 		Castling = {
 			Name = "Castling",
@@ -274,7 +353,7 @@ return Types.character({
 			Cooldown = 8,
 			IFrames = { From = 6, To = 14 },
 			Evasive = true,
-			Params = { Range = 90 },
+			Params = { NeedsKingWithin = 90 },
 		},
 		Domain = {
 			Name = "The Mothership",
@@ -305,8 +384,10 @@ return Types.character({
 		MartianGambit = "Second idea!",
 		Finisher = { Parody = "My gambit... my rules.", Real = "My gambit... my legacy." },
 		KingSteppedOnMe = "Not me! HIM!",
+		KingFell = "He is only resting.",
+		KnightGiven = "Still... a good sacrifice.",
 		Win = "A gift! And you took it!",
-		Knockout = "Still... a good sacrifice.",
+		Knockout = "Take it. It's a gift!",
 	},
 	Meets = {
 		Magnus = { Parody = "You look like my big friend. Smaller.", Real = "The big one! In person!" },

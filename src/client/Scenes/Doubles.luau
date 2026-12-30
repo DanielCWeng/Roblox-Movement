@@ -21,7 +21,7 @@ local AWAY = CFrame.new(0, 12000, 0)
 local Doubles = {}
 
 local hidden: { [Body]: { any } } = {} -- parts and decals
-local quiet: { [Body]: { any } } = {} -- emitters that were on
+local quiet: { [Body]: { any } } = {} -- emitters and writing that were on
 local rigs: { [Model]: Rig.Rig } = setmetatable({}, { __mode = "k" }) :: any
 
 -- Is this body part of a scene that is on this screen? Then nothing of the fight is drawn for it.
@@ -39,8 +39,13 @@ function Doubles.hide(body: Body)
 		if item:IsA("BasePart") or item:IsA("Decal") then
 			table.insert(parts, item)
 		elseif
-			(item:IsA("ParticleEmitter") or item:IsA("Trail") or item:IsA("Beam") or item:IsA("BillboardGui"))
-			and (item :: any).Enabled
+			(
+				item:IsA("ParticleEmitter")
+				or item:IsA("Trail")
+				or item:IsA("Beam")
+				or item:IsA("BillboardGui")
+				or item:IsA("SurfaceGui") -- writing stays readable on a part one can't see
+			) and (item :: any).Enabled
 		then
 			(item :: any).Enabled = false
 			table.insert(silenced, item)

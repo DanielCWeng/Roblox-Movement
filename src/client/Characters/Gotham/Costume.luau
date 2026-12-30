@@ -28,12 +28,10 @@ local CURLS: { { number } } = {
 	{ -0.06, 0.8, -0.44, 0.42 },
 	{ 0.24, 0.79, -0.4, 0.4 },
 	{ 0.42, 0.7, -0.22, 0.34 },
-	{ -0.44, 0.7, -0.06, 0.36 },
-	{ -0.18, 0.86, -0.14, 0.46 },
-	{ 0.16, 0.88, -0.12, 0.46 },
-	{ 0.4, 0.72, 0.12, 0.4 },
-	{ -0.32, 0.74, 0.22, 0.44 },
-	{ 0.08, 0.76, 0.28, 0.5 },
+	{ -0.42, 0.7, -0.04, 0.4 },
+	{ -0.02, 0.88, -0.1, 0.56 },
+	{ 0.38, 0.73, 0.1, 0.44 },
+	{ -0.06, 0.74, 0.26, 0.58 },
 }
 
 local at, turn = CFrame.new, Build.turn
@@ -83,7 +81,6 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 	local hoodie = Build.lighter(colors.Accent, 0.34)
 	local strings = Build.lighter(colors.Accent, 0.8)
 	add("UpperTorso", "Block", Vector3.new(0.62, 1.5, 0.06), at(0, 0.02, -0.5), hoodie, nil, FABRIC)
-	add("UpperTorso", "Block", Vector3.new(0.56, 0.34, 0.06), at(0, -0.5, -0.52), Build.darker(hoodie, 0.14)) -- its pocket
 	for side = -1, 1, 2 do
 		local front = if side < 0 then "FrontL" else "FrontR"
 		add("UpperTorso", "Block", Vector3.new(0.74, 1.62, 0.14), at(0.69 * side, 0, -0.52), jacket, front, FABRIC)
@@ -114,7 +111,6 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		add(`{sideName}UpperArm`, "Block", Vector3.new(1.14, 0.42, 1.16), at(0.03 * side, 0.42, 0), jacket)
 		add(`{sideName}UpperArm`, "Block", Vector3.new(1.05, 0.1, 1.06), at(0, 0.02, 0), knit)
 		add(`{sideName}LowerArm`, "Block", Vector3.new(1.08, 0.24, 1.08), at(0, -0.34, 0), knit)
-		add(`{sideName}LowerLeg`, "Block", Vector3.new(1.06, 0.16, 1.06), at(0, -0.5, 0), Build.lighter(TROUSERS, 0.12))
 		add(`{sideName}Foot`, "Block", Vector3.new(0.94, 0.3, 1.34), at(0, 0.01, -0.14), IVORY)
 		add(`{sideName}Foot`, "Block", Vector3.new(0.97, 0.1, 1.4), at(0, -0.12, -0.14), knit)
 	end
@@ -160,10 +156,10 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 	pieces.Glasses = glasses
 
 	-- The headset: round his neck, and a second one on his ears that shows when he awakens.
-	local worn = Pieces.prop("Headphones", 1.62, { Color = HEADSET, Trim = colors.Main })
+	local worn = Pieces.prop("Headphones", 1.62, { Color = HEADSET, Trim = colors.Main, Detail = 0.4 })
 	Build.attach(worn, limbs.UpperTorso, at(0, 0.86, 0.02) * turn(-100, 0, 0))
 	worn.Name, pieces.HeadsetNeck = "HeadsetNeck", worn
-	local on = Pieces.prop("Headphones", 1.56, { Color = HEADSET, Trim = colors.Main })
+	local on = Pieces.prop("Headphones", 1.56, { Color = HEADSET, Trim = colors.Main, Detail = 0.4 })
 	Build.attach(on, limbs.Head, at(0, 0.08, 0.06))
 	on.Name, pieces.HeadsetHead = "HeadsetHead", on
 	for _, part in on:GetDescendants() do

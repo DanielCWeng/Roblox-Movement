@@ -114,7 +114,6 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		add(`{sideName}UpperArm`, "Block", Vector3.new(1.12, 0.5, 1.12), at(0.03 * side, 0.36, 0), SUIT, nil, FABRIC)
 		add(`{sideName}UpperArm`, "Block", Vector3.new(0.08, 1.1, 0.3), at(0.53 * side, 0, 0), green)
 		add(`{sideName}LowerArm`, "Block", Vector3.new(1.1, 0.22, 1.1), at(0, -0.32, 0), night)
-		add(`{sideName}UpperLeg`, "Block", Vector3.new(0.08, 1.2, 0.3), at(0.52 * side, 0, 0), green)
 		-- Moon boots: three soft rolls, a big toe, a thick sole.
 		disc(`{sideName}LowerLeg`, 1.44, 0.34, at(0, 0.2, 0), BOOT)
 		disc(`{sideName}LowerLeg`, 1.34, 0.1, at(0, 0.41, 0), green)

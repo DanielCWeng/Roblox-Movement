@@ -7,7 +7,7 @@ local READY = require("./Ready")
 
 local clip, with = Clip.new, Posture.with
 
--- Upright and loose, both hands in the pouch: how he stands when nothing is at stake.
+-- Upright and loose, both hands in front of him: how he stands when nothing is at stake.
 local LOOSE = {
 	Root = { 4, 0, 0, 0, -0.03, 0 },
 	Waist = { 4, 0, 0 },
@@ -361,7 +361,7 @@ table.insert(doodle, {
 table.insert(doodle, { 160, READY, "InOut" })
 local ArrowDoodle = clip(160, doodle, { Faces = { { 0, "Calm" }, { 46, "Smug" }, { 66, "Shout" }, { 130, "Smug" } } })
 
--- The can out of the pouch, a sip, a look at the can, a nod.
+-- The can out of the breast pocket, a sip, a look at the can, a nod.
 local SipTempo = clip(130, {
 	{ 0, LOOSE },
 	{ 16, stands({ RightHand = { 0.6, 2.95, -1.0, 1, 0, 0.6 }, Look = { -14, 0, 0 } }), "InOut" },

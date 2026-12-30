@@ -143,13 +143,6 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		local side = if sideName == "Left" then -1 else 1
 		add(`{sideName}UpperArm`, "Block", Vector3.new(1.08, 0.34, 1.1), at(0.02 * side, 0.42, 0), blazer, nil, FABRIC)
 		add(`{sideName}LowerArm`, "Block", Vector3.new(1.05, 0.13, 1.05), at(0, -0.4, 0), shirt)
-		add(
-			`{sideName}UpperLeg`,
-			"Block",
-			Vector3.new(0.52, 0.05, 0.05),
-			at(0.2 * side, 0.36, -0.51) * turn(0, 0, 32 * side),
-			STITCH
-		)
 		add(`{sideName}UpperLeg`, "Block", Vector3.new(0.05, 1.16, 0.06), at(0.51 * side, 0, 0), STITCH)
 		add(`{sideName}LowerLeg`, "Block", Vector3.new(0.62, 0.42, 0.05), at(0, 0.4, -0.5), DENIM_WORN, nil, FABRIC)
 		add(`{sideName}LowerLeg`, "Block", Vector3.new(0.05, 1.1, 0.06), at(0.51 * side, 0, 0), STITCH)

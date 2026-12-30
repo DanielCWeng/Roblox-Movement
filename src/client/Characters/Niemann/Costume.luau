@@ -10,13 +10,13 @@ local Habits = require("./Habits")
 local Marquee = require("./Marquee")
 
 local IVORY = Color3.fromRGB(246, 238, 222)
-local TROUSERS = Color3.fromRGB(236, 230, 226)
+local TROUSERS = Color3.fromRGB(58, 52, 74)
 local BOOTS = Color3.fromRGB(34, 28, 42)
 local HAIR = Color3.fromRGB(68, 44, 34)
 local HAIR_LIGHT = Color3.fromRGB(102, 68, 48)
 local CARD = Color3.fromRGB(26, 20, 40)
 local METAL = Enum.Material.Metal
-local VELVET = 1.7 -- how much brighter than his Ink the cloth is
+local VELVET = 1.3 -- how much brighter than his Ink the cloth is
 
 -- Curls: middle of each, seen from the head, and its width. No two sides alike: high on top, over the ears, into his face.
 local CURLS: { { number } } = {
@@ -54,8 +54,9 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	local limbs = model :: any
 	local pieces: { [string]: Instance } = {}
 	local hue, strength, light = colors.Ink:ToHSV()
-	local velvet = Color3.fromHSV(hue, strength * 0.95, math.min(1, light * VELVET))
+	local velvet = Color3.fromHSV(hue, strength * 0.7, math.min(1, light * VELVET))
 	local gold, silk = colors.Main, colors.Accent
+	local lapel = Build.lighter(velvet, 0.1)
 	local skin = Build.rgb(Costume.Skin)
 
 	local function add(
@@ -96,7 +97,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("LowerTorso", "Block", Vector3.new(2.06, 0.2, 1.06), at(0, 0.12, 0), BOOTS)
 	add("LowerTorso", "Block", Vector3.new(0.4, 0.26, 0.08), at(0, 0.12, -0.55), gold, nil, METAL)
 
-	-- The blazer: two fronts with silk lapels, a back with two tails. The fronts and tails fly.
+	-- The blazer: two fronts with satin lapels, a back with two tails. The fronts and tails fly.
 	for side = -1, 1, 2 do
 		local letter = if side < 0 then "L" else "R"
 		add(
@@ -113,7 +114,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Block",
 			Vector3.new(0.3, 1.25, 0.07),
 			at(0.55 * side, 0.17, -0.615) * turn(0, 0, -11 * side),
-			silk
+			lapel
 		)
 		add(
 			"UpperTorso",
@@ -127,7 +128,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Block",
 			Vector3.new(0.34, 0.2, 0.08),
 			at(0.8 * side, 0.5, -0.62) * turn(0, 0, 24 * side),
-			silk
+			lapel
 		)
 		-- Tails, a little apart.
 		add(
@@ -169,13 +170,13 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			velvet,
 			"Pad" .. sideName
 		)
-		add(`{sideName}LowerArm`, "Block", Vector3.new(1.1, 0.24, 1.1), at(0, -0.3, 0), silk, "Cuff" .. sideName)
-		add(`{sideName}LowerArm`, "Block", Vector3.new(1.04, 0.14, 1.04), at(0, -0.48, 0), IVORY)
+		add(`{sideName}LowerArm`, "Block", Vector3.new(1.07, 0.1, 1.07), at(0, -0.36, 0), silk, "Cuff" .. sideName)
+		add(`{sideName}LowerArm`, "Block", Vector3.new(1.04, 0.08, 1.04), at(0, -0.46, 0), IVORY)
 		add(
 			`{sideName}LowerArm`,
 			"Ball",
 			Vector3.one * 0.16,
-			at(0.55 * side, -0.3, -0.24),
+			at(0.53 * side, -0.2, -0.24),
 			gold,
 			"Button" .. sideName,
 			METAL
@@ -206,6 +207,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	for side = -1, 1, 2 do
 		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, -0.04, 0.02), skin)
 	end
+	disc("Head", 1.215, 0.26, at(0, -0.47, 0), skin:Lerp(HAIR, 0.2)) -- a day without a razor
 	-- Heavy brows, half a stare: that is his friendly face.
 	for name, part in
 		Face.build(model, {

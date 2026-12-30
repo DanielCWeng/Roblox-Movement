@@ -2,7 +2,7 @@
 --[[
 	TimeEdge: he has already moved. The first punch of a string goes through the place where he was. It only works while he
 	could have stepped aside: a skill that hits first, a grab or a throw is the answer to it.
-	The model's attribute "TimeEdge" says whether it is ready; the seams of his hoodie glow with it.
+	The model's attribute "TimeEdge" says whether it is ready; the piping of his shirt glows with it.
 ]]
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")

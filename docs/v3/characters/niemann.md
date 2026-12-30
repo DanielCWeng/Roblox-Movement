@@ -18,11 +18,11 @@ people are against him the better his evening gets. Funny because he means it.
 
 | | |
 |---|---|
-| Clothes | Violet velvet blazer, open ivory collar, white trousers, black boots with brass tips |
-| Props | Sunglasses pushed up into the hair, a gold lanyard that says WILD CARD, folding demonstration boards, a stand microphone that is always where he needs it |
-| Hair and face | A lot of dark curls, half a smile |
+| Clothes | A suit of velvet so dark a violet that it is nearly black, the shirt under it ivory and open to the third button, raspberry only on the cuffs and in the lining, black boots with brass tips |
+| Props | A gold lanyard that says WILD CARD, folding demonstration boards, a stand microphone that is always where he needs it |
+| Hair and face | **A mop of brown curls** that covers the ears and falls into his forehead; low heavy brows, half-lowered lids, a small sullen mouth, a shadow of stubble. No glasses |
 | Colours | Marquee gold and raspberry on deep violet |
-| Silhouette | Curls, wide collar, one hand out as if presenting something. The most open pose of the six |
+| Silhouette | The mop, wide collar, one hand out as if presenting something. The most open pose of the six |
 | Awakened | Blazer over the shoulders like a cape, a ring of marquee bulbs behind him, gold rim light wherever he goes |
 
 ## Body language

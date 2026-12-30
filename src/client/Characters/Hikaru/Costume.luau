@@ -84,16 +84,22 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	-- The shirt: open over a dark tee, a wide collar, piping down both edges, a breast pocket.
 	local tee, leaf, petal = Build.darker(colors.Ink, 0.1), glow:Lerp(cloth, 0.3), Build.lighter(cloth, 0.9)
 	local function sprig(limb: string, where: CFrame)
-		add(limb, Vector3.new(0.24, 0.68, 0.06), where * turn(0, 0, 42) * at(0, 0.3, 0), petal, nil, "Ball")
-		add(limb, Vector3.new(0.24, 0.68, 0.06), where * turn(0, 0, -42) * at(0, 0.3, 0), leaf, nil, "Ball")
-		add(limb, Vector3.new(0.3, 0.3, 0.1), where, colors.Accent, nil, "Ball")
+		add(limb, Vector3.new(0.24, 0.68, 0.06), where * turn(0, 0, 10) * at(0, 0.3, 0), leaf, nil, "Ball")
+		add(
+			limb,
+			Vector3.new(0.24, 0.68, 0.06),
+			where * turn(0, 0, -70) * at(0, 0.3, 0),
+			Build.lighter(leaf, 0.45),
+			nil,
+			"Ball"
+		)
+		add(limb, Vector3.new(0.34, 0.34, 0.1), where, petal, nil, "Ball")
 	end
 	add("UpperTorso", Vector3.new(0.6, 1.56, 0.06), at(0, 0, -0.49), tee)
 	for side = -1, 1, 2 do
 		add("UpperTorso", Vector3.new(0.78, 1.62, 0.12), at(0.66 * side, 0, -0.51), cloth)
 		seam("UpperTorso", Vector3.new(0.06, 1.44, 0.06), at(0.3 * side, -0.08, -0.56))
 		add("UpperTorso", Vector3.new(0.26, 0.42, 0.07), at(0.36 * side, 0.64, -0.59) * turn(0, 0, -24 * side), petal)
-		seam("UpperTorso", Vector3.new(0.05, 1.5, 0.05), at(0.62 * side, 0, 0.55))
 	end
 	for _, spot in FRONT_PRINT do
 		sprig("UpperTorso", at(spot[1], spot[2] - 0.08, -0.585) * turn(0, 0, spot[3]))
@@ -118,10 +124,8 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		seam(`{sideName}UpperArm`, Vector3.new(1.14, 0.05, 1.14), at(0.02 * side, -0.4, 0))
 		sprig(`{sideName}UpperArm`, at(0.59 * side, -0.28, 0) * turn(0, 90, 0) * turn(0, 0, 20 * side))
 		seam(`{sideName}UpperLeg`, Vector3.new(0.05, 1.05, 0.07), at(0.51 * side, 0, 0))
-		add(`{sideName}LowerLeg`, Vector3.new(1.05, 0.16, 1.05), at(0, -0.18, 0), Build.darker(JOGGERS, 0.15))
 		-- High-tops: the shaft belongs to the shin, so that the ankle can bend.
 		add(`{sideName}LowerLeg`, Vector3.new(1.08, 0.34, 1.1), at(0, -0.44, 0), IVORY)
-		add(`{sideName}LowerLeg`, Vector3.new(0.5, 0.36, 0.08), at(0, -0.42, -0.55), Build.darker(IVORY, 0.14))
 		add(`{sideName}Foot`, Vector3.new(0.96, 0.3, 1.36), at(0, 0.02, -0.15), IVORY)
 		add(`{sideName}Foot`, Vector3.new(1, 0.1, 1.44), at(0, -0.12, -0.16), glow)
 		add(`{sideName}Foot`, Vector3.new(0.98, 0.18, 0.3), at(0, 0.02, -0.72), Build.darker(IVORY, 0.14))
@@ -186,10 +190,10 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	end
 
 	-- Headphones: on his ears, and a second pair round his neck that shows when he awakens.
-	local on = Pieces.prop("Headphones", 1.86, { Color = PHONES, Trim = glow })
+	local on = Pieces.prop("Headphones", 1.86, { Color = PHONES, Trim = glow, Detail = 0.4 })
 	Build.attach(on, limbs.Head, at(0, 0.06, 0.05))
 	on.Name, pieces.PhonesHead = "PhonesHead", on
-	local neck = Pieces.prop("Headphones", 1.62, { Color = PHONES, Trim = glow })
+	local neck = Pieces.prop("Headphones", 1.62, { Color = PHONES, Trim = glow, Detail = 0.4 })
 	Build.attach(neck, limbs.UpperTorso, at(0, 0.86, 0.02) * turn(-100, 0, 0))
 	neck.Name, pieces.PhonesNeck = "PhonesNeck", neck
 	Costume.show(neck, false)

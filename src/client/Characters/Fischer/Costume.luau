@@ -25,6 +25,17 @@ local WOOL = 0.32 -- the cloth is darker than the colour of his effects
 local SLIM = { UpperArm = 0.84, LowerArm = 0.78, Hand = 0.74, UpperLeg = 0.88, LowerLeg = 0.8, Foot = 0.8 }
 local CASE = CFrame.new(0, -0.2, 0) * Build.turn(0, 90, 0)
 
+-- The strokes of a 7 and a 2: middle, width and height, as one reads them.
+local BADGE = {
+	{ -0.11, 0.12, 0.16, 0.05 },
+	{ -0.055, -0.03, 0.05, 0.27 },
+	{ 0.11, 0.12, 0.16, 0.05 },
+	{ 0.165, 0.055, 0.05, 0.1 },
+	{ 0.11, 0, 0.16, 0.05 },
+	{ 0.055, -0.07, 0.05, 0.1 },
+	{ 0.11, -0.14, 0.16, 0.05 },
+}
+
 local at, turn = CFrame.new, Build.turn
 
 local Costume = {}
@@ -69,7 +80,8 @@ end
 function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
 	local limbs = model :: any
 	local pieces: { [string]: Instance } = {}
-	local cloth, tie, leather = Build.darker(colors.Main, WOOL), colors.Ink, colors.Accent
+	local cloth, leather = Build.darker(colors.Main, WOOL), colors.Accent
+	local tie = colors.Ink:Lerp(leather, 0.4)
 	local trousers = Build.darker(cloth, 0.2)
 	local remembered = Instance.new("Color3Value") -- for when the jacket comes back on
 	remembered.Value, remembered.Parent = cloth, model
@@ -138,7 +150,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Block",
 			Vector3.new(0.16, 0.16, 0.03),
 			long.CFrame * at(0, 0.39 - 0.26 * i, -0.03) * turn(0, 0, 45),
-			if i % 2 == 0 then leather else Build.lighter(tie, 0.5)
+			if i % 2 == 0 then Build.lighter(leather, 0.35) else colors.Ink
 		)
 		diamond.Parent = model
 		Build.weld(long, diamond)
@@ -157,7 +169,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			FABRIC
 		)
 		local lapel = at(0.36 * side, 0.3, -0.6) * turn(0, 0, 20 * side)
-		add("Jacket", "UpperTorso", "Block", Vector3.new(0.27, 1.02, 0.07), lapel, Build.lighter(cloth, 0.22), FABRIC)
+		add("Jacket", "UpperTorso", "Block", Vector3.new(0.36, 1.02, 0.07), lapel, Build.lighter(cloth, 0.22), FABRIC)
 		add("Jacket", "LowerTorso", "Block", Vector3.new(1.02, 0.6, 0.13), at(0.54 * side, -0.04, -0.5), cloth, FABRIC)
 		add("Jacket", "LowerTorso", "Block", Vector3.new(0.13, 0.6, 1.1), at(1.02 * side, -0.04, 0), cloth, FABRIC)
 	end
@@ -172,7 +184,19 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		at(0.06, -0.36, -0.63),
 		Build.darker(cloth, 0.55)
 	)
-	add("Jacket", "UpperTorso", "Block", Vector3.new(0.36, 0.07, 0.05), at(-0.72, 0.3, -0.6) * turn(0, 0, 4), SHIRT) -- handkerchief
+	-- The player's badge on his pocket: 72, made of blocks. Writing would hang in the air when he vanishes.
+	local badge = at(0.77, -0.08, -0.61) * turn(0, 0, -3)
+	add("Jacket", "UpperTorso", "Block", Vector3.new(0.5, 0.42, 0.05), badge, SHIRT)
+	for _, bar in BADGE do
+		add(
+			"Jacket",
+			"UpperTorso",
+			"Block",
+			Vector3.new(bar[3], bar[4], 0.03),
+			badge * at(-bar[1], bar[2], -0.025),
+			colors.Ink
+		)
+	end
 
 	-- Without it: braces, and sleeves rolled up above the elbow.
 	for side = -1, 1, 2 do

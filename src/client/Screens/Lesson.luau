@@ -98,7 +98,15 @@ local function picture(face: Frame, button: string, size: number)
 		Parent = face,
 	}, { Face = "Maple" })
 	local text = KeyCap.text(button)
-	if text == "" then
+	local drawing = KeyCap.drawing(text)
+	if drawing then
+		Sign(drawing, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = 36,
+			Parent = frame,
+		}, { Paper = "Walnut", Main = "Ivory" })
+	elseif text == "" then
 		local body = Bodies.mine()
 		local number = tonumber(string.match(button, "^Skill(%d)$"))
 		local move = if body and number then body.Character.Slots[number] else nil

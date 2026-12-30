@@ -82,9 +82,15 @@ function Visit:set(field: string, value: any)
 	end)
 end
 
--- Presses a button of the interface by its name.
+-- Presses a button of the interface by its name, with what this device has: a finger, a mouse, or A on a gamepad.
 function Visit:click(name: string)
-	self.Player:tap(name)
+	local client = self.Player.client
+	if not client.screen.gamepad then
+		self.Player:tap(name)
+		return
+	end
+	client:service("GuiService").SelectedObject = self.Player:button(name)
+	self.Player:press("ButtonA")
 end
 
 function Visit:vitals(change: { [string]: any }?)

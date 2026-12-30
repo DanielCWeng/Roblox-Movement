@@ -332,18 +332,21 @@ function Player:fire(remoteName: string, ...: any)
 	remote:FireServer(...)
 end
 
--- Presses the visible GuiButton of that name where it is on the screen.
-function Player:tap(name: string)
-	local client = self.client
+-- The visible GuiButton of that name.
+function Player:button(name: string): any
 	local button
-	Instances.eachDescendant(client.player.PlayerGui, function(d)
+	Instances.eachDescendant(self.client.player.PlayerGui, function(d)
 		if d.Name == name and d:IsA("GuiButton") and d.AbsoluteSize.X > 0 then
 			button = button or d
 		end
 	end)
-	if not button then
-		error(`{self.name} sees no button called {name}`, 0)
-	end
+	return button or error(`{self.name} sees no button called {name}`, 0)
+end
+
+-- Presses the button of that name where it is on the screen.
+function Player:tap(name: string)
+	local client = self.client
+	local button = self:button(name)
 	local center = Gui.centerOf(button)
 	local taken = Gui.buttonAt(client, center)
 	if taken ~= button then

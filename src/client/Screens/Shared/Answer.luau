@@ -16,7 +16,7 @@ local Answer = {}
 function Answer.keys(): (string, string)
 	local device = Input.device()
 	if device == "Gamepad" then
-		return "←", "→"
+		return "D-pad left", "D-pad right"
 	elseif device == "Touch" then
 		return "", ""
 	end

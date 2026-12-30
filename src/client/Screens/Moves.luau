@@ -9,6 +9,7 @@ local Choosers = require("./Kit/Choosers")
 local ClientState = require("../Modes/ClientState")
 local Combos = require("@game/ReplicatedStorage/Shared/Combos")
 local Emblem = require("./Shared/Emblem")
+local KeyCap = require("./Kit/KeyCap")
 local Labels = require("@game/ReplicatedStorage/Shared/Core/Labels")
 local Lay = require("./Kit/Lay")
 local Look = require("./Kit/Look")
@@ -97,7 +98,7 @@ end
 
 local function labels(scroll: Instance)
 	local names = {}
-	for name in Labels do
+	for name: string in Labels :: any do
 		table.insert(names, name)
 	end
 	table.sort(names)
@@ -107,7 +108,7 @@ local function labels(scroll: Instance)
 			{ Index = i, Walkable = true }
 		)
 		Make("TextLabel", {
-			Text = name,
+			Text = KeyCap.spell(name),
 			TextSize = Look.Tiny,
 			TextColor3 = "Ivory",
 			BackgroundColor3 = "Ebony",
@@ -116,7 +117,7 @@ local function labels(scroll: Instance)
 			AutomaticSize = Enum.AutomaticSize.X,
 			Parent = row,
 		}, { Lay.pad(6, 0) })
-		Write.fit(row, (Labels :: any)[name], 11, {
+		Write.fit(row, KeyCap.spell((Labels :: any)[name]), 11, {
 			TextSize = Look.Small,
 			Position = UDim2.fromOffset(12, 29),
 			Size = UDim2.new(1, -20, 0, 22),

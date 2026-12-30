@@ -115,7 +115,7 @@ local function details(parent: Instance, line: Line, order: number)
 		BackgroundColor3 = "Paper",
 		Parent = parent,
 	}, { Lay.column(6), Lay.pad(12, 8) })
-	Write.text(frame, line.Hint, { TextSize = Look.Small, LayoutOrder = 1 })
+	Write.text(frame, KeyCap.spell(line.Hint), { TextSize = Look.Small, LayoutOrder = 1 })
 	local entry = line.Entry
 	if not entry then
 		return
@@ -130,8 +130,8 @@ local function details(parent: Instance, line: Line, order: number)
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Parent = frame,
 		}, { Lay.row(8, "Center", "Left", true) })
-		chip(row, label, 1)
-		Write.line(row, Labels[label] or "", {
+		chip(row, KeyCap.spell(label), 1)
+		Write.line(row, KeyCap.spell(Labels[label] or ""), {
 			TextSize = Look.Small,
 			TextColor3 = "Quiet",
 			LayoutOrder = 2,
@@ -144,8 +144,12 @@ local function details(parent: Instance, line: Line, order: number)
 		local how = if variant.How == "Air"
 			then Words.InTheAir
 			elseif variant.How == "Again" then Words.PressAgain
-			else `{Words.WithButton} {KeyCap.text(variant.Button :: string)}`
-		Write.text(frame, `{how}: {variant.Name}. {variant.Hint}`, { TextSize = Look.Small, LayoutOrder = at })
+			else `{Words.WithButton} {KeyCap.name(variant.Button :: string)}`
+		Write.text(
+			frame,
+			KeyCap.spell(`{how}: {variant.Name}. {variant.Hint}`),
+			{ TextSize = Look.Small, LayoutOrder = at }
+		)
 	end
 end
 

@@ -13,6 +13,7 @@ Words.Somebody = "Somebody"
 Words.You = "you"
 Words.NoAnswer = "No answer from the server. Try again."
 Words.Keys = { Backspace = "Bksp", M1 = "M1" }
+Words.KeysInTexts = { G = "Awaken", R = "Special" } :: { [string]: string } -- what the character files call them
 Words.Pawns = "Pawns"
 Words.Level = "Level"
 Words.Seconds = "s"
@@ -26,10 +27,10 @@ Words.Logo = { "Chess", "Shenanigans" }
 Words.LoadingTips = {
 	"Blocks only cover the front.",
 	"A parry is a block pressed at the last moment.",
-	"Down on the floor? Q spends clock and gets you up.",
+	"Down on the floor? A dash spends clock and gets you up.",
 	"Hold jump on the last punch and they fly.",
 	"A dash goes through one hit. Pick which.",
-	"M1 on the bar means the board is yours. Press G.",
+	"When the bar says M1, the board is yours. Awaken.",
 	"Skills marked CAN'T BLOCK can still be jumped, dodged or interrupted.",
 	"Healing starts when nobody has hit you for a while.",
 	"Ending a long streak pays by the K.O.",
@@ -85,7 +86,7 @@ Words.Status = {
 
 -- Touch
 Words.Touch = {
-	M1 = "M1",
+	M1 = "Punch",
 	Block = "Block",
 	Dash = "Dash",
 	Jump = "Jump",

@@ -1,12 +1,15 @@
 --!strict
 -- The Mothership, shot by shot. docs/v3/scenes/witty.md
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local Carried = require("../Carried")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
 local Glow = require("../Glow")
+local Impacts = require("./Impacts")
 local HeroHand = require("../../../Model/HeroHand")
+local Marks = require("../../../Scenes/Marks")
 local Mothership = require("../World/Mothership")
 local Paint = require("../Paint")
 local Props = require("./Props")
@@ -19,6 +22,8 @@ local LET_GO, FALLS_UP = 0.14, 30 -- seconds; studs per second, every second
 local FALLS_UP_IN = 0.7 -- seconds of the full shot
 local ROWS_DONE = 0.72 -- share of the shot in which the windows go on
 local LIFT = 3.2 -- studs
+local LOOKS_UP = 0.4 -- seconds until his head comes up
+local SNAPS_ON = 0.12 -- the beam in "Lifted"; the guaranteed hit
 
 local function hidesKnight(stage: Stage)
 	local body = stage.Cast[1]
@@ -29,13 +34,20 @@ end
 
 local function laughing(stage: Stage)
 	stage:Pose(1, "HeLaughs")
+	stage:Twos(0, LOOKS_UP)
+	stage:Face(1, "Grin", LOOKS_UP)
+	stage:Rim(1, Paint.Green, { Side = 1 })
+	stage:Shake(LOOKS_UP + 0.08, Vector3.new(0, 0.05, 0), 0.25, 3)
+	stage:Draw(LOOKS_UP + 0.08, 0.12, Impacts.rings({ Paint.Green, Paint.Night }, 3, 0.9))
+	stage:Grade(Props.Dusk)
 	stage:Sound("SceneGiggle")
-	if stage.Close then
-		Fx.tint("Scene", { Brightness = -0.06, Saturation = -0.2 }, 0.5)
-		stage.SceneMaid:Add(function()
-			Fx.tint("Scene", nil, 0.2)
-		end)
-	end
+	Air.motes(stage, Vector3.new(0, 3, -2), Vector3.new(9, 7, 9), {
+		Color = Paint.Green,
+		Glow = true,
+		Count = 26,
+		Size = 0.07,
+		Wind = Vector3.new(0, 1.6, 0),
+	})
 end
 
 -- Straight at us: a hand, and on it a present.
@@ -43,6 +55,8 @@ local function aGift(stage: Stage)
 	stage:World("Night")
 	stage:Pose(1, "HeLaughs", { From = 0.56 })
 	stage:Face(1, "Grin")
+	stage:Rim(1, Paint.Green, { Side = 1 })
+	stage:Focus(3.4, 1.4, 0.5)
 	stage:Sound("SceneGift", 0.08)
 	if not stage.Close then
 		return
@@ -69,7 +83,11 @@ end
 local function itFallsUp(stage: Stage)
 	stage:World("Night")
 	stage:Pose(1, "LetsGo", { From = 0.1 })
+	stage:Rim(1, Paint.Green, { Side = -1 })
 	stage:Sound("SceneRises", LET_GO + 0.1)
+	if not stage.Short then
+		stage:Whip(0.44, 0.16, 90)
+	end
 	if not stage.Close then
 		return
 	end
@@ -109,6 +127,10 @@ local function theShadow(stage: Stage)
 	stage:World("Field")
 	stage:Pose(1, "Admires", { From = 0.2 })
 	Props.victims(stage, "LookUp")
+	Props.eachVictim(stage, function(index)
+		stage:Face(index, "Shock", 0.6)
+		stage:Rim(index, Paint.Green, { Side = 1, At = 0.72 })
+	end)
 	stage:Sound("ScenePressure")
 	if not stage.Close then
 		return
@@ -126,7 +148,8 @@ local function theShadow(stage: Stage)
 	Props.floats(stage, Vector3.new(0, 0, -8), 26, 60, 7, 0.25)
 	local dark = false
 	stage:Each(function(t)
-		local u = Paint.smooth(t / (stage.Seconds * 0.8))
+		-- The second half of the shot stands with the victim, and that is when the edge comes over them.
+		local u = Paint.smooth((t - 0.12) / 1.05)
 		shade.Size = Vector3.new(0.1, 150, 150)
 		shade.CFrame = stage.Origin * CFrame.new(-150 + 146 * u, 0.12, -50 + 42 * u) * Build.turn(0, 0, 90)
 		if u > 0.55 and not dark then
@@ -142,6 +165,9 @@ local function theShip(stage: Stage)
 	Props.victims(stage, "LookUp", { From = 0.2 })
 	Fx.tint("Scene", nil, 0.1)
 	local rows = stage.Seconds * ROWS_DONE
+	stage:Impact(rows + 0.02, Impacts.arrives())
+	stage:Shake(rows, Vector3.new(0, 0.5, 0), 0.4, 3)
+	stage:Sound("ScenePressure", rows)
 	for row = 0, 7 do
 		stage:Sound("SceneLamps", 0.06 + rows * row / 8)
 	end
@@ -175,11 +201,11 @@ local function cropCircle(stage: Stage)
 	stage:Pose(1, "OpensArms")
 	Props.victims(stage, "LookAround")
 	stage:Sound("SceneBurns", 0.4)
+	stage:Whip(0, 0.2, 90)
 	burns(stage, stage.Seconds * 0.85)
 end
 
 local function handBack(stage: Stage)
-	Props.handsBack(stage)
 	-- The short version has no shot of the board being made: it burns in ahead of him while the camera comes down.
 	if not stage.Memory.Burnt then
 		burns(stage, stage.Seconds)
@@ -190,7 +216,13 @@ end
 local function lifted(stage: Stage)
 	Props.victims(stage, "Held")
 	stage:Pose(1, "OpensArms", { From = 0.5 })
-	stage:Sound("SceneBeam")
+	stage:Impact(SNAPS_ON, Impacts.taken(2))
+	stage:Shake(SNAPS_ON, Vector3.new(0, 0.5, 0), 0.35, 4)
+	stage:Face(2, "Shock")
+	stage:Rim(2, Paint.Window, { Side = -1, Width = 0.09, At = SNAPS_ON })
+	stage:Sound("SceneBeam", SNAPS_ON)
+	Air.shock(stage, SNAPS_ON, Vector3.new(0, 0.2, -16), 13, Paint.Window, 0.45)
+	Air.dust(stage, SNAPS_ON, Vector3.new(0, 0, -16), 7, { Color = Paint.Leaf, Count = 20 })
 	if not stage.Close then
 		return
 	end
@@ -208,7 +240,7 @@ local function lifted(stage: Stage)
 		})
 	end)
 	-- Whoever is in the light is the picture; the more lights, the thinner each of them.
-	local clear = math.min(0.86, 0.6 + 0.07 * #list)
+	local clear = math.min(0.88, 0.72 + 0.05 * #list)
 	-- Fins in the grass round the first of them.
 	local fins = {}
 	for i = 1, 3 do
@@ -216,14 +248,17 @@ local function lifted(stage: Stage)
 		stage.Maid:Add(fin.Model)
 		fins[i] = fin
 	end
-	Props.floats(stage, Vector3.new(0, 0, -16), 4, 26, 12)
+	Props.floats(stage, Vector3.new(0, 0, -16), 4, 26, 12, SNAPS_ON)
 	stage:Each(function(t)
-		local open = Paint.over(t / 0.12)
+		local since = t - SNAPS_ON
+		local open = if since < 0 then 0.01 else Paint.over(since / 0.12)
 		for _, one in list do
-			local up = LIFT * Paint.smooth((t - 0.08) / 0.7) + 0.2 * math.sin(t * 5)
+			local up = LIFT * Paint.over(since / 0.5) * math.sign(math.max(0, since)) + 0.2 * math.sin(since * 5)
 			stage:Place(
 				one.Index,
-				one.Feet * CFrame.new(0, math.max(0, up), 0) * CFrame.Angles(0, t * 0.9, 0.16 * math.sin(t * 4))
+				one.Feet
+					* CFrame.new(0, math.max(0, up), 0)
+					* CFrame.Angles(0, math.max(0, since) * 0.9, 0.16 * math.sin(math.max(0, since) * 4))
 			)
 			local floor = (stage.Origin * one.Feet).Position
 			one.Beam.Place(floor, 4.4 * open, clear)
@@ -247,8 +282,13 @@ end
 local function perfect(stage: Stage)
 	stage:Pose(1, "Rides")
 	Props.victims(stage, "Stagger")
+	stage:Rim(1, Paint.Green, { Side = 1 })
+	stage:Shake(0.04, Vector3.new(0.1, 0.6, 0), 0.35, -5)
+	stage:Draw(0.04, 0.14, Marks.streaks(Paint.Bone, 82, { Count = 26, Wide = 0.04, Free = 0.7 }))
 	stage:Sound("SceneHoof", 0.1)
 	stage:Sound("SceneGiggle", 0.2)
+	Air.shatter(stage, 0, Vector3.new(0, 0, 1), 7)
+	Air.dust(stage, 0, Vector3.new(0, 0, 1), 9, { Color = Paint.Leaf, Count = 24, Size = 1.2 })
 	if not stage.Close then
 		return
 	end
@@ -264,7 +304,6 @@ local function perfect(stage: Stage)
 		stage:Place(1, feet * CFrame.new(0, 4.9, 1.8) * Build.turn(pitch * 0.6, 0, 0))
 		if not burst then
 			burst = true
-			Fx.dust(stage.Origin.Position, 6)
 			Fx.squares(CFrame.lookAlong(stage.Origin.Position, Vector3.yAxis), 16, 20, Paint.Green)
 		end
 	end)

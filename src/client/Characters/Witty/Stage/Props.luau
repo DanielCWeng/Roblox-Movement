@@ -1,7 +1,6 @@
 --!strict
 -- Things his scenes share: the white knight on its own, squares that forget to fall, light that hangs from the sky.
 
-local Animator = require("../../../Anim/Animator")
 local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
 local Camera = require("../../../View/Camera")
@@ -13,9 +12,16 @@ local Pieces = require("../../../Model/Pieces")
 type Stage = ClientTypes.Stage
 
 local LENS_CLEAR = 7 -- studs
-local EYES, THROUGH = Vector3.new(0, 1.2, 0), 3.4 -- the way back from a shot of his face leads through his head
 
 local Props = {}
+
+-- The colours of his shots on the map: daylight held down to a blue evening, so that green can glow.
+Props.Dusk = {
+	Brightness = -0.06,
+	Contrast = 0.12,
+	Saturation = -0.1,
+	TintColor = Color3.fromRGB(202, 218, 244),
+}
 
 -- The one he carries, for close-ups: ivory, green mane, every part of it there.
 function Props.knight(stage: Stage, height: number): Model
@@ -131,44 +137,6 @@ function Props.trembles(stage: Stage, seconds: number): () -> ()
 		pcall(task.cancel, thread)
 		pcall(task.cancel, stops)
 	end
-end
-
--- Which way the player was looking before the scene took the camera.
-function Props.remember(stage: Stage)
-	stage.Memory.Look = stage.Memory.Look or Camera.look()
-end
-
---[[
-	For the shot in which the player gets the camera back: they look the way they looked before, or along their fighter after
-	a change of place. Said every frame, because while the view is eased back Roblox takes its direction from the easing.
-	The figures are gone by then, so the pose goes to the fighter himself.
-]]
-function Props.handsBack(stage: Stage, pose: string?, from: number?)
-	local caster = stage.Cast[1]
-	local real = caster and Bodies.get(caster.Id)
-	if real and pose then
-		Animator.play(real, pose, "Scene", { FadeSeconds = 0, From = from, Hold = true })
-		stage.Maid:Add(function()
-			Animator.stop(real, "Scene", 0.2)
-		end)
-	end
-	local mine = Bodies.mine()
-	if not stage.Close or not mine then
-		return
-	end
-	local look = stage.Memory.Look or mine.Root.CFrame.LookVector
-	stage.Maid:Add(function()
-		Doubles.unhide(mine)
-	end)
-	stage:Each(function()
-		Camera.turn(look)
-		local lens = workspace.CurrentCamera.CFrame.Position
-		if (mine.Root.Position + EYES - lens).Magnitude < THROUGH then
-			Doubles.hide(mine)
-		else
-			Doubles.unhide(mine)
-		end
-	end)
 end
 
 return Props

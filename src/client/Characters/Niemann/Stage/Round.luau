@@ -6,6 +6,7 @@
 
 local ClientTypes = require("../../../ClientTypes")
 local Glitter = require("../Glitter")
+local Impacts = require("./Impacts")
 local Lamps = require("../World/Lamps")
 local Props = require("./Props")
 local Results = require("../World/Results")
@@ -15,8 +16,9 @@ local Spots = require("../World/Spots")
 
 type Stage = ClientTypes.Stage
 
+local DECIDES = 0.05 -- into "Contact": the pictures
 local START, REST = 34, 0.72 -- studs before the top where the shot begins; share of it after which the car stands
-local TURNS_AT = 0.36 -- seconds into the last shot: the lamp
+local TURNS_AT = 0.32 -- seconds into the last shot: the lamp
 local FALLS, ROLLS_BACK = 5.2, 1.7 -- seconds for the lap after the top, or for the way back down
 
 -- What the lamps show while nobody knows: the last round still on.
@@ -33,6 +35,14 @@ local function contact(won: boolean): (Stage) -> ()
 	return function(stage)
 		stage:Pose(1, "M1_4", { From = 0.24, Speed = 0.1, Fade = 0 })
 		Props.everyVictim(stage, if won then "Struck" else "Block", { From = 0.08, Speed = 0.12, Fade = 0 })
+		stage:Impact(DECIDES, Impacts.photographs(1, "RightHand"))
+		stage:Rim(1, Glitter.Gold, { Side = 1 })
+		Props.everyVictim(
+			stage,
+			if won then "Struck" else "Block",
+			{ At = DECIDES, From = 0.12, Speed = 0.12, Fade = 0 }
+		)
+		stage:Shake(DECIDES, Vector3.new(0.4, 0.2, 0), 0.25, 5)
 		stage:Sound("SceneRoll")
 		stage:Sound("SceneLight")
 		local show = Props.show(stage)
@@ -85,6 +95,9 @@ local function redOrGreen(won: boolean): (Stage) -> ()
 	return function(stage)
 		stage:Pose(1, if won then "PointsUp" else "Shrugs", { From = 0.05 })
 		stage:Sound(if won then "SceneWon" else "SceneLost", TURNS_AT)
+		stage:Impact(TURNS_AT, Impacts.decided(won))
+		stage:Rim(1, if won then Glitter.Gold else Glitter.Raspberry, { Side = 1, Width = 0.09 })
+		stage:Shake(TURNS_AT, Vector3.new(0, 0.3, 0), 0.3, if won then -4 else 3)
 		local show = Props.show(stage)
 		if not show then
 			return

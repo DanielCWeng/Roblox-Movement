@@ -216,12 +216,14 @@ function World:receive(machine: any)
 	end
 	local keep = {}
 	local due = {}
-	for _, m in inbox do
+	for i, m in inbox do
+		m.order = i
 		table.insert(if m.at <= self.time + 1e-9 then due else keep, m)
 	end
 	machine.inbox = keep
+	-- table.sort is not stable: things sent together must still arrive in the order they were sent.
 	table.sort(due, function(a, b)
-		return a.at < b.at
+		return if a.at == b.at then a.order < b.order else a.at < b.at
 	end)
 	for _, m in due do
 		m.fn()

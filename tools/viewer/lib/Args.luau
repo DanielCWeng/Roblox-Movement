@@ -25,6 +25,16 @@ function Args.parse(list: { string }): any
 	return self
 end
 
+-- The options every command shares, for Stage.new; extra ones win.
+function Args:stage(extra: { [string]: any }?): { [string]: any }
+	local o = self.options
+	local out = { project = o.project, assets = o.assets, echo = o.echo, studio = o.studio, set = self:list("set", {}) }
+	for key, value in extra or {} do
+		out[key] = value
+	end
+	return out
+end
+
 function Args:text(name: string, fallback: any): any
 	local v = self.options[name]
 	return if v == nil then fallback else v

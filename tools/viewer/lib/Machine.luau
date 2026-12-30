@@ -316,6 +316,9 @@ function Machine:require(target: any, from: any): any
 		error("Requested module experienced an error while loading: " .. Instances.fullName(target), 3)
 	end
 	loaded.value = value
+	if self.world.onModule then
+		self.world.onModule(target.Name, value)
+	end
 	return value
 end
 

@@ -638,7 +638,7 @@ function Humanoids.step(machine: any, dt: number, owns: (any) -> boolean)
 				if not anchored then
 					local forces = if wanted[assembly] then applyMovers(assembly, wanted[assembly], dt) else none
 					local state = humanoid[DATA].state
-					if state == State.Physics or state == State.FallingDown or humanoid.PlatformStand then
+					if state == State.Physics or state == State.FallingDown or state == State.Dead or humanoid.PlatformStand then
 						humanoid[DATA].grounded = false
 						stepLimp(machine, humanoid, root, assembly, forces, dt, gravity)
 					else

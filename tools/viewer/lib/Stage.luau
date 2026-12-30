@@ -31,6 +31,7 @@ local Player = {}
 Player.__index = Player
 
 local TAP_SECONDS = 0.07
+local BYSTANDER_STUDS = 30 -- other fighters nearer than this decide which side the side camera stands on
 local HEAD_HEIGHT = Vector3.new(0, 1, 0)
 local ALIASES = {
 	M1 = "MouseButton1", M2 = "MouseButton2", ["1"] = "One", ["2"] = "Two", ["3"] = "Three", ["4"] = "Four", ["5"] = "Five",
@@ -42,15 +43,56 @@ local ALIASES = {
 ------------------------------------------------------------------------------------------------
 
 --[[
+	Changes numbers in the game's config modules as each machine loads them: "Characters.Gotham.Domain.StartRating=320"
+	is looked up in the module called Config, "Feel:Dash.Speed=90" in one called Feel. Returns the changes nobody has
+	used yet; the list empties as modules load.
+]]
+local function tune(world: any, list: { string }): { [string]: any }
+	local changes, unused = {}, {}
+	for _, text in list do
+		local path, value = string.match(text, "^%s*([^=]-)%s*=%s*(.-)%s*$")
+		if not path then
+			error(`--set {text}: expected Path.To.Number=value`, 0)
+		end
+		local module, rest = string.match(path, "^([^:]+):(.+)$")
+		local change = { text = text, module = module or "Config", keys = string.split(rest or path, "."), value = if value == "true" then true elseif value == "false" then false else tonumber(value) or value }
+		table.insert(changes, change)
+		unused[change] = change
+	end
+	world.onModule = function(name, loaded)
+		for _, change in changes do
+			if change.module ~= name then
+				continue
+			end
+			unused[change] = nil
+			local at = loaded
+			for i = 1, #change.keys do
+				local key = tonumber(change.keys[i]) or change.keys[i]
+				if type(at) ~= "table" or at[key] == nil then
+					error(`--set {change.text}: there is no {table.concat(change.keys, ".", 1, i)} in {name}`, 0)
+				end
+				if i == #change.keys then
+					at[key] = change.value
+				else
+					at = at[key]
+				end
+			end
+		end
+	end
+	return unused
+end
+
+--[[
 	options: project (repo folder), players (names, or join settings { name, ping, fps, screen }), ping (seconds, both
 	ways together), jitter, screen, studio (true gives the players the game's developer tools), echo (print game output),
-	warmup (seconds to run before anything else)
+	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune)
 ]]
 function Stage.new(options: { [string]: any }?): any
 	local o = options or {}
 	Renderer.prepare()
 	local world = World.new({ ping = o.ping or 0.05, jitter = o.jitter, studio = o.studio == true, echo = o.echo, serverFps = o.serverFps, clientFps = o.clientFps })
 	world:loadProject(o.project or ".")
+	local unused = tune(world, o.set or {})
 	world:start()
 	local self = setmetatable({ world = world, server = world.server, players = {}, renderer = Renderer.new(), assets = o.assets, tracks = {} }, Stage)
 	for _, settings in o.players or { "Alice" } do
@@ -71,6 +113,9 @@ function Stage.new(options: { [string]: any }?): any
 		end
 	end
 	world:advance(o.warmup or 1.2)
+	for _, change in unused do
+		error(`--set {change.text}: the game never loaded a module called {change.module}`, 0)
+	end
 	return self
 end
 
@@ -230,9 +275,12 @@ function Player:fire(remoteName: string, ...: any)
 	remote:FireServer(...)
 end
 
+
+local MOVEMENT = { W = true, A = true, S = true, D = true }
+
 --[[
 	A list of timed actions, separated by commas: "<seconds> <action>".
-	  One, Q, Space, M1 ...    tap a key;  Q+D  taps them together (hold the direction, then press)
+	  One, Q, Space, M1 ...    tap a key;  Q+D  is Q with D already down (movement keys always go first)
 	  F:0.5                    hold a key for so many seconds
 	  !Dummy:FillEval          fire a RemoteEvent (arguments after more colons; true/false/numbers are converted)
 	  look:90  tilt:-20  zoom:8  camera, in degrees and studs;  lock:on  shift lock
@@ -274,6 +322,9 @@ function Player:act(action: string)
 	else
 		local keys = string.split(head or action, "+")
 		local seconds = tonumber(rest) or TAP_SECONDS
+		table.sort(keys, function(a, b)
+			return MOVEMENT[a] == true and not MOVEMENT[b]
+		end)
 		for _, key in keys do
 			self.client:input(keyName(key), true)
 		end
@@ -319,13 +370,14 @@ function Player:follow(target: any?)
 end
 
 -- Ways of looking at the action other than through the player's own camera.
-local VIEWS: { [string]: (any, any) -> (any, number) } = {
-	side = function(root, other)
+-- hand is 1 for a camera on the character's right, -1 on the left.
+local VIEWS: { [string]: (any, any, number) -> (any, number) } = {
+	side = function(root, other, hand)
 		local a = root.CFrame
 		local gap = if other then (other - a.Position).Magnitude else 0
 		local middle = if other and gap < 40 then (a.Position + other) / 2 else a.Position
 		local away = math.max(9, gap * 0.75 + 6)
-		return CFrame.lookAt(middle + a.RightVector * away + Vector3.new(0, 1.5, 0), middle + Vector3.new(0, 0.3, 0)), 50
+		return CFrame.lookAt(middle + a.RightVector * away * hand + Vector3.new(0, 1.5, 0), middle + Vector3.new(0, 0.3, 0)), 50
 	end,
 	front = function(root)
 		local a = root.CFrame
@@ -370,6 +422,22 @@ function Player:shot(options: any?): any
 	return cells[1]
 end
 
+-- The side with fewer bystanders in front of the lens: 1 is the character's right.
+function Player:clearSide(target: any?): number
+	local frame = self:root().CFrame
+	local score = 0
+	for _, item in self.client:service("Workspace"):GetDescendants() do
+		if item[INFO].name == "Humanoid" and item.Parent ~= self:character() and item.Parent.Name ~= (target and target.Name) then
+			local root = item.Parent:FindFirstChild("HumanoidRootPart")
+			local offset = if root then frame:PointToObjectSpace(root.Position) else Vector3.zero
+			if offset.Magnitude < BYSTANDER_STUDS and math.abs(offset.X) > 1 then
+				score += math.sign(offset.X)
+			end
+		end
+	end
+	return if score > 0 then -1 else 1
+end
+
 function Player:capture(c: any)
 	local o = table.clone(c.options)
 	local view = o.view and VIEWS[o.view]
@@ -389,7 +457,8 @@ function Player:capture(c: any)
 		else
 			c.start.frame = root.CFrame
 		end
-		local cf, fov = view(root, other)
+		c.start.hand = c.start.hand or self:clearSide(o.target)
+		local cf, fov = view(root, other, c.start.hand)
 		o.camera = { cf = cf, fov = fov }
 		o.gui = if o.gui == nil then "world" else o.gui
 	end

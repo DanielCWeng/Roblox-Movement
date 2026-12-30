@@ -6,6 +6,7 @@
 	distance  studs between the player and the target
 	length    seconds to show, frames = how many pictures
 	studio    true when the set-up needs the game's developer tools
+	set       config values to change first (as --set)
 ]]
 local QUIET = "0 M" -- closes the training menu that covers the left of the screen
 local STUDIO = "0 M, 0 P" -- and the developer overlay
@@ -27,5 +28,11 @@ return {
 	Takeback = { script = "0 One, 0.15 R", distance = 12, length = 1, before = QUIET },
 	Awaken = { script = "0 G", distance = 10, length = 1.6, frames = 16, before = STUDIO .. ", 0.1 !Dummy:FillEval", studio = true },
 	Domain = { script = "0 G", distance = 12, length = 3, frames = 20, before = STUDIO .. ", 0.1 !Dummy:FillEval, 0.4 G", lead = 2, studio = true },
+	-- Guess the Elo with a rating that one M1 string empties: the cutscene at 300.
+	Finisher = {
+		script = "0 M1:1.6", distance = 5, length = 6, frames = 28, studio = true,
+		before = STUDIO .. ", 0.1 !Dummy:FillEval, 0.4 G, 0.9 G", lead = 2.6, set = { "Characters.Gotham.Domain.StartRating=430" },
+	},
+	Knockout = { script = "0 M1:1.4", distance = 5, length = 3.6, frames = 20, before = QUIET, set = { "Dummy.MaxHealth=14" } },
 	Stalemate = { script = "0 !Dummy:DoubleKO", distance = 10, length = 2.4, before = STUDIO, studio = true },
 }

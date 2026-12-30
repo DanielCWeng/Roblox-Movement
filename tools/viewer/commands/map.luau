@@ -15,7 +15,7 @@ local function point(list: any): any
 end
 
 return function(args: any)
-	local stage = Stage.new({ project = args:text("project"), echo = args.options.echo, assets = args:text("assets") })
+	local stage = Stage.new(args:stage())
 	local client = stage:player().client
 	if args.options.clock then
 		client:service("Lighting").ClockTime = args:number("clock")

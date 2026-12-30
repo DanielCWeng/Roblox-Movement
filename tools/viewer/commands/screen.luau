@@ -24,7 +24,7 @@ return function(args: any)
 			local w, h = string.match(name, "^(%d+)x(%d+)$")
 			screen = if w then { width = tonumber(w), height = tonumber(h), topInset = 58, keyboard = true, mouse = true } else error(`unknown device "{name}"`, 0)
 		end
-		local stage = Stage.new({ project = args:text("project"), echo = args.options.echo, studio = args.options.studio, screen = screen, assets = args:text("assets") })
+		local stage = Stage.new(args:stage({ screen = screen }))
 		local player = stage:player()
 		if args.options.target then
 			local target = stage:model(args.options.target)

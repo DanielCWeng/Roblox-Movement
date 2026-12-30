@@ -67,7 +67,7 @@ end
 
 return function(args: any)
 	local name = args.words[1] or error("which model? e.g. viewer model TrainingDummy", 0)
-	local stage = Stage.new({ project = args:text("project"), echo = args.options.echo, assets = args:text("assets") })
+	local stage = Stage.new(args:stage())
 	local machine = stage:player().client
 	local recipe = if args.options.call then { call = args.options.call, args = args:text("args", "") } else MODELS[name]
 	local item

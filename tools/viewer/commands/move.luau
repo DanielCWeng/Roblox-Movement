@@ -14,10 +14,10 @@ return function(args: any)
 	local name = args.words[1] or error("which move? e.g. viewer move Rook", 0)
 	local recipe = MOVES[name] or (if string.match(name, "^%s*[%d%.]+%s") then { script = name } else error(`no move called {name}; see scenes/moves.luau, or give timed keys`, 0))
 	local hitboxes = args.options.hitboxes == true
-	local stage = Stage.new({
-		project = args:text("project"), echo = args.options.echo, studio = recipe.studio or hitboxes or args.options.studio, ping = args:number("ping", 50) / 1000,
-		screen = DEVICES[args:text("device", "laptop")], assets = args:text("assets"),
-	})
+	local stage = Stage.new(args:stage({
+		studio = recipe.studio or hitboxes or args.options.studio, ping = args:number("ping", 50) / 1000,
+		screen = DEVICES[args:text("device", "laptop")], set = args:list("set", recipe.set),
+	}))
 	local player = stage:player()
 	local targetName = args:text("target", recipe.target or "TrainingDummy")
 	local target = if targetName ~= "none" then stage:model(targetName) else nil

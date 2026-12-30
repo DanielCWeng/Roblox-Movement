@@ -16,7 +16,7 @@ Trace.__index = Trace
 local JUMP_STUDS = 1.2 -- further than this in one frame, beyond what the speed explains, is a correction
 local STEP_SECONDS = 1 / 60
 
--- models: { name = server model }. watch: attribute names whose changes are logged as events.
+-- models: { name = server model }
 function Trace.start(stage: any, models: { [string]: any }): any
 	local self = setmetatable({ stage = stage, models = models, rows = {}, events = {}, last = {}, began = stage:now(), views = {} }, Trace)
 	stage.tracer = function(machine)
@@ -47,12 +47,17 @@ function Trace:step(machine: any)
 		local humanoid = copy:FindFirstChildOfClass("Humanoid")
 		local state = if humanoid then humanoid[DATA].state.Name else ""
 		local last = self.last[key]
+		local movedAt = if last then last.movedAt else t
 		if last then
-			local dt = math.max(t - last.t, STEP_SECONDS)
 			local moved = (cf.Position - last.position).Magnitude
+			if moved > 0 then
+				movedAt = t
+			end
+			-- Other machines hear about a fighter 20 times a second, so their steps span more than one frame.
+			local dt = math.max(t - last.movedAt, STEP_SECONDS)
 			local explained = math.max(velocity.Magnitude, last.speed) * dt
 			if moved > explained + JUMP_STUDS then
-				table.insert(self.events, { t = t, view = machine.name, who = name, kind = "jump", text = string.format("moved %.2f studs in one frame (speed explains %.2f)", moved, explained), size = moved - explained })
+				table.insert(self.events, { t = t, view = machine.name, who = name, kind = "jump", text = string.format("put %.2f studs away at once (its speed explains %.2f)", moved, explained), size = moved - explained })
 			end
 			if state ~= last.state then
 				table.insert(self.events, { t = t, view = machine.name, who = name, kind = "state", text = `{last.state} -> {state}` })
@@ -68,7 +73,7 @@ function Trace:step(machine: any)
 				end
 			end
 		end
-		self.last[key] = { t = t, position = cf.Position, speed = velocity.Magnitude, state = state, attributes = if machine.kind == "server" then table.clone(copy[ATTRIBUTES]) else {} }
+		self.last[key] = { movedAt = movedAt, position = cf.Position, speed = velocity.Magnitude, state = state, attributes = if machine.kind == "server" then table.clone(copy[ATTRIBUTES]) else {} }
 		local list = self.views[key]
 		if not list then
 			list = {}
@@ -109,7 +114,7 @@ function Trace:summary(): string
 	table.sort(self.events, function(a, b)
 		return a.t < b.t
 	end)
-	table.insert(out, "Events (server state and damage; jumps on every machine):")
+	table.insert(out, "Events (server state and damage; sudden corrections on every machine):")
 	for _, e in self.events do
 		if e.kind ~= "state" or e.view == "server" then
 			table.insert(out, string.format("  %6.3f  %-8s %-14s %s", e.t, e.view, e.who, e.text))

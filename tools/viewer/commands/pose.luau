@@ -42,7 +42,7 @@ end
 
 return function(args: any)
 	local name = args.words[1] or error("which pose? e.g. viewer pose JabHit, or: viewer pose all", 0)
-	local stage = Stage.new({ project = args:text("project"), echo = args.options.echo })
+	local stage = Stage.new(args:stage())
 	local player = stage:player()
 	local config, poses, anim = stage:module(player, "Config"), stage:module(player, "Poses"), stage:module(player, "AnimPlayer")
 	if not poses or not anim then
@@ -53,14 +53,15 @@ return function(args: any)
 	local model = if args.options.on then stage:model(args.options.on) else nil
 	model = if model then player.client.byId[model[require("../lib/Instances").Fields.id]] else player:character()
 	local root = model.HumanoidRootPart
-	local views = args:list("views", if name == "all" then { "quarter", "side" } else { "quarter", "side" })
+	local views = args:list("views", { "quarter", "side" })
 	local cells = {}
 
-	local function picture(label: string, hitbox: any)
+	-- reach: studs the move's hitbox extends in front, so that the camera steps back far enough to show all of it.
+	local function picture(label: string, hitbox: any, reach: number)
 		for _, v in views do
 			local camera = CAMERAS[v] or error(`unknown view "{v}"`, 0)
 			local frame = Export.frame(stage.renderer, player.client, {
-				camera = { cf = root.CFrame * camera, fov = 48 }, only = { model }, gui = false, width = 360, height = 360,
+				camera = { cf = root.CFrame * CFrame.new(0, 0, -reach / 3) * camera * CFrame.new(0, 0, reach * 0.8), fov = 48 }, only = { model }, gui = false, width = 360, height = 360,
 			})
 			if hitbox then
 				local s, o = hitbox.Size, hitbox.Offset
@@ -84,13 +85,14 @@ return function(args: any)
 		local animation = anim.library[animationName]
 		local move = moves[animationName]
 		local box = move and move.Hit and move.Hit.Hitbox
+		local reach = if box then box.Size[3] / 2 - box.Offset[3] else 0
 		for i = 0, frames - 1 do
 			local t = animation.Length * i / math.max(1, frames - 1)
 			local frame = math.floor(t * fps + 0.5)
 			local active = move and frame >= move.Startup and frame < move.Startup + move.Active
 			hold(animation, t)
 			local phase = if not move then "" elseif frame < move.Startup then "  startup" elseif active then "  ACTIVE" else "  recovery"
-			picture(`{animationName}  f{frame}{phase}`, if active then box else nil)
+			picture(`{animationName}  f{frame}{phase}`, if active then box else nil, reach)
 		end
 	end
 
@@ -104,7 +106,7 @@ return function(args: any)
 		table.sort(names)
 		for _, n in names do
 			hold({ Length = 1, Keyframes = { { T = 0, Pose = poses[n] } } }, 0)
-			picture(n, nil)
+			picture(n, nil, 0)
 		end
 		title = `Every pose in Poses.luau ({#names})`
 	elseif name == "animations" then
@@ -125,7 +127,7 @@ return function(args: any)
 		for _, v in views do
 			local all = views
 			views = { v }
-			picture(v, nil)
+			picture(v, nil, 0)
 			views = all
 		end
 	elseif anim.library[name] then

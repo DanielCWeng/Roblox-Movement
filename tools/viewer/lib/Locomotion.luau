@@ -182,7 +182,7 @@ function Locomotion.step(machine: any, dt: number)
 		local animate = model and Instances.findChild(model, "Animate")
 		local data = humanoid[DATA]
 		-- Without the Animate script nothing writes the joints, exactly as in the engine.
-		if animate and animate.Enabled ~= false and data.state ~= State.Physics then
+		if animate and animate.Enabled ~= false and data.state ~= State.Physics and data.state ~= State.Dead then
 			local root = Instances.findChild(model, "HumanoidRootPart")
 			local motors = motorsOf(model)
 			local v = root.AssemblyLinearVelocity

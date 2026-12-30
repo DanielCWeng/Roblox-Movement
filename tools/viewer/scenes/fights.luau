@@ -4,10 +4,10 @@
 ]]
 return {
 	trade = {
-		about = "A walks in and lands a full M1 string; B side-dashes out and answers with THE ROOOOK!",
-		distance = 14, length = 4,
+		about = "A walks in and lands a full M1 string; B dashes out of the ragdoll and answers with THE ROOOOK!",
+		distance = 14, length = 4.4,
 		a = "0 W:0.55, 0.6 M1:1.3",
-		b = "2.0 Q+D, 2.5 One",
+		b = "2.2 Q+D, 3.0 One",
 	},
 	block = {
 		about = "A swings into B's raised guard, then front-dashes back in",

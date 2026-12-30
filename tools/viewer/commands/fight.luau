@@ -16,10 +16,10 @@ return function(args: any)
 	local name = args.words[1] or "trade"
 	local fight = FIGHTS[name] or (if args.options.a then { distance = 8, length = 3, a = "", b = "" } else error(`no fight called {name}; see scenes/fights.luau`, 0))
 	local ping = args:number("ping", 80)
-	local stage = Stage.new({
-		project = args:text("project"), echo = args.options.echo, studio = args.options.studio, screen = DEVICES.laptop, jitter = args:number("jitter", 0) / 1000,
+	local stage = Stage.new(args:stage({
+		screen = DEVICES.laptop, jitter = args:number("jitter", 0) / 1000,
 		players = { { name = "A", ping = args:number("pingA", ping) / 1000 }, { name = "B", ping = args:number("pingB", ping) / 1000 } },
-	})
+	}))
 	local a, b = stage:player("A"), stage:player("B")
 	local gap = args:number("distance", fight.distance)
 	local middle = Vector3.new(0, 3, 20)

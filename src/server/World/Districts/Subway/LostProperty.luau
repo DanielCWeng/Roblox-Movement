@@ -13,6 +13,7 @@ local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 local PLAN = Config.Place.Subway
 local LOST = PLAN.LostProperty
+local RECESS = 0.3 -- studs: so far behind the face of the wall the niche begins
 local DOOR, HIGH = LOST.Door[1], LOST.Door[2]
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
@@ -25,9 +26,9 @@ local SHELF: { { any } } = { { "Knight", 2.6, -4 }, { "Pawn", 2.2, 4.6 } }
 local function niche(bench: Bench.Bench)
 	local deep = LOST.Deep
 	bench:slab(DOOR, deep, 0, deep / 2, 0.05, "Ivory--", PLAIN)
-	bench:stand(DOOR + 2, 1, deep, 0, HIGH, deep / 2, "Ink-", { Shadow = false })
+	bench:stand(DOOR + 2, 1, deep - RECESS, 0, HIGH, (deep + RECESS) / 2, "Ink-", { Shadow = false })
 	for side = -1, 1, 2 do
-		bench:stand(1, HIGH, deep, side * (DOOR + 1) / 2, 0, deep / 2, "Ink", PLAIN)
+		bench:stand(1, HIGH, deep - RECESS, side * (DOOR + 1) / 2, 0, (deep + RECESS) / 2, "Ink", PLAIN)
 		bench:stand(0.4, HIGH - 0.6, 0.4, side * (DOOR / 2 - 0.2), 0.1, 1.7, "Lamp", GLOW)
 	end
 end

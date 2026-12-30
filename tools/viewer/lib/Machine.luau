@@ -16,6 +16,7 @@ local Gui = require("./Gui")
 local InputActions = require("./InputActions")
 local Humanoids = require("./Humanoids")
 local Instances = require("./Instances")
+local Navigation = require("./Navigation")
 local Locomotion = require("./Locomotion")
 local Parts = require("./Parts")
 local Scheduler = require("./Scheduler")
@@ -532,7 +533,10 @@ function Machine:input(name: string, down: boolean, position: any?)
 			end
 		end
 	end
-	local onButton = self:pointer(name, down, position or self.mousePosition, input)
+	local onButton = not processed
+			and self.player ~= nil
+			and Navigation.input(self, name, down, input)
+		or self:pointer(name, down, position or self.mousePosition, input)
 	if not onButton then
 		InputActions.key(self, name, down)
 	end

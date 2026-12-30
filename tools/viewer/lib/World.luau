@@ -719,6 +719,19 @@ local function setUpPlayer(self: any, client: any)
 	module[PROPS].Name = "PlayerModule"
 	module[DATA] = { builtin = require("./CoreClient").module(client.core) }
 	module.Parent = scripts
+	if client.screen.touch then
+		-- What PlayerModule builds for touch, as far as games reach into it. Drawn by EngineControls, so it has no size.
+		local parent = player:FindFirstChildOfClass("PlayerGui")
+		for _, piece in { { "ScreenGui", "TouchGui" }, { "Frame", "TouchControlFrame" }, { "ImageButton", "JumpButton" } } do
+			local made = Instances.create(client, piece[1])
+			made[PROPS].Name = piece[2]
+			if piece[1] == "ScreenGui" then
+				made[PROPS].ResetOnSpawn = false
+			end
+			made.Parent = parent
+			parent = made
+		end
+	end
 	local starter = client:service("StarterPlayer"):FindFirstChildOfClass("StarterPlayerScripts")
 	for _, child in if starter then starter[CHILDREN] else {} do
 		local copy = child:Clone()

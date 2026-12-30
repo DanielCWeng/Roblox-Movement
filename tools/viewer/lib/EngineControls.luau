@@ -8,7 +8,15 @@ type Box = { x: number, y: number, w: number, h: number }
 local BAR_BUTTON, BAR_STEP = 44, 52
 local SMALL_SCREEN = 500 -- PlayerModule uses its phone sizes up to this shorter side
 
-return function(screen: any): { [string]: Box }
+-- The jump button stands in PlayerGui.TouchGui (World.luau), where a game with one of its own can hide it.
+local function hidden(client: any): boolean
+	local gui = client.player and client.player:FindFirstChildOfClass("PlayerGui")
+	local touch = gui and gui:FindFirstChild("TouchGui")
+	local jump = touch and touch:FindFirstChild("JumpButton", true)
+	return jump ~= nil and not jump.Visible
+end
+
+return function(screen: any, client: any): { [string]: Box }
 	local controls: { [string]: Box } = {}
 	if screen.tv then
 		return controls
@@ -22,10 +30,10 @@ return function(screen: any): { [string]: Box }
 			h = BAR_BUTTON,
 		}
 	end
-	if screen.touch then
+	if screen.touch and client:service("GuiService").TouchControlsEnabled ~= false then
 		local small = math.min(screen.width, screen.height) <= SMALL_SCREEN
 		local size = if small then 70 else 120
-		controls.Jump = {
+		controls.Jump = if hidden(client) then nil else {
 			x = screen.width - (size * 1.5 - 10) - safe.right,
 			y = if small then screen.height - size - 20 else screen.height - size * 1.75,
 			w = size,

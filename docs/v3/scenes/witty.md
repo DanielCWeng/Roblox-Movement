@@ -10,7 +10,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Wi
 - **Our version:** The flood is light and lift, not shadow liquid: a ship's shadow slides over a silver field, a chessboard burns itself into the grass as a crop circle, and ghost knights circle under the grass.
 - **Everybody else sees:** A thin green dome that crackles, with a small ship turning over it and its light standing on the roof (his is the least finished one, and breaks soonest from outside).
 - **Marks the server keeps (full / short):** the world changes 2.95 / 1.65, the guaranteed effect starts 5.5 / 2.45, everybody can move 7.2 / 2.45
-- **Short version:** shot 1 (0.7 s), shot 2 (0.55 s), shot 3 (0.4 s), shot 5 (0.8 s), shot 9 (0.4 s)
+- **Short version:** shot 1 (0.7 s), shot 2 (0.55 s), shot 3 (0.4 s), shot 5 (0.8 s), shot 9 (0.4 s). The board, which has its own shot in the full version, burns in during shot 9
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|

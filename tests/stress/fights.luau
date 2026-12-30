@@ -29,6 +29,7 @@ local APART = 60 -- studs between two of them: rays only meet the map, but keep 
 local MOST_SECONDS = 180 -- a fight longer than this counts as a draw
 local HELPLESS_SECONDS = 7 -- out of action for so long outside a scene: something has hung
 local CAST_SECONDS = 12
+local STRAYED = 50 -- studs from the middle of their arena: put back into it, the empty map ends somewhere
 local FREE_FRAMES = 6 -- able to act for so long ends a combo
 
 local stage = Stage.new({ players = {}, serverFps = 30, set = { "Place.Empty=true" } })
@@ -184,10 +185,18 @@ events.KnockedOut:Connect(function(victim)
 	end
 end)
 
+local function middleOf(spot: number): any
+	return Vector3.new(((spot - 1) % 3 - 1) * APART * 2, 0, (math.floor((spot - 1) / 3) - 0.5) * APART * 2)
+end
+
+local function cornerOf(spot: number, index: number): any
+	local middle = middleOf(spot)
+	return CFrame.lookAt(middle + Vector3.new(0, 0, if index == 1 then 9 else -9), middle)
+end
+
 local function begin(spot: number, pair: { string })
-	local x, z = ((spot - 1) % 3 - 1) * APART * 2, (math.floor((spot - 1) / 3) - 0.5) * APART * 2
 	local function add(index: number): Side
-		local at = CFrame.lookAt(Vector3.new(x, 0, z + (if index == 1 then 9 else -9)), Vector3.new(x, 0, z))
+		local at = cornerOf(spot, index)
 		local fighter = fighters.spawn({ Character = pair[index], At = at, Arena = `Bench{spot}` })
 		fighter.Eval.value = config.Fight.Eval.Max * METER
 		return {
@@ -227,8 +236,27 @@ local function endCombo(side: Side, other: Side)
 	end
 end
 
+local function keepInside(fight: Fight)
+	local strayed = false
+	for _, side in fight.Sides do
+		local fighter = side.Fighter
+		if fighter.Arena ~= `Bench{fight.Spot}` or fighter.State.dead or scenes.isLocked(fighter) then
+			return
+		end
+		strayed = strayed or (fighter.Root.Position - middleOf(fight.Spot)).Magnitude > STRAYED
+	end
+	if strayed then
+		run(function()
+			for i, side in fight.Sides do
+				fighters.place(side.Fighter, cornerOf(fight.Spot, i))
+			end
+		end)
+	end
+end
+
 local function look(fight: Fight)
 	local now = stage:now()
+	keepInside(fight)
 	for i, side in fight.Sides do
 		local fighter, other = side.Fighter, fight.Sides[3 - i]
 		if fighter.State.dead then

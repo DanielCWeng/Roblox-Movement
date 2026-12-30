@@ -21,6 +21,7 @@ local HANGS = 0.6 -- seconds in the air: 0.4 until the body is let go, and the h
 local PRESSED = 0.1 -- seconds on a way over something that leads into something
 local CRAWL = 6 -- studs per second
 local AWAY = 2.5 -- studs: that far one has to get afterwards
+local GROUND = -1 -- what is lower is under the table
 local LEVEL = 1.3 -- studs up or down that are still the same floor
 local ACTS = { "0 W:2", "0 W:2, 0.3 Space", "0 W:2, 0.2 Space:1.6", "0 W:2, 0.3 Q", "0 W:2, 0.3 Space, 0.45 Q" }
 local LEAVE = { "W", "S", "A", "D", "S+Space", "W+Space" }
@@ -48,9 +49,13 @@ return function(T: any)
 		return Vector3.new(spot.X, spot.Y, spot.Z)
 	end
 
-	-- Floors with something beside them: an edge, a wall, a gap.
+	-- Floors with something beside them: an edge, a wall, a gap. Under the table only in the rooms, not on top of them.
+	local underground = runner.stage:module(runner.player, "Shared.Core.Underground")
 	local edges = {}
 	for _, spot in walker.spots do
+		if spot.Y < GROUND and not underground.at(feetOn(spot) + Vector3.yAxis, 0) then
+			continue
+		end
 		local level = 0
 		for di = -1, 1 do
 			for dk = -1, 1 do

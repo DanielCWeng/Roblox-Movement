@@ -46,6 +46,7 @@ Feel.Vault = {
 	MaxHeight = 4.5, -- hop over
 	MaxClimbHeight = 8.5, -- grab the edge and pull up
 	MaxDepth = 5,
+	EavesStuds = 3, -- a roof that sticks out this far over its wall can still be climbed
 	VaultFrames = 16,
 	ClimbFrames = 28,
 	MinSpeed = 20,

@@ -42,10 +42,12 @@ Seconds. "Free again": when those involved can act.
 | Knight Visitor · The Mothership | 8.5 | 2.85 | 7.25 | Swap 2.95 / 1.65 · Rule 5.7 / 2.45 · Return 7.7 / 2.45 |
 | Wild Card · All the Stars Aligned | 7.45 | 2.45 | 6.2 | Swap 1.25 / 1.25 · Rule 4.2 / 2.05 · Return 6.65 / 2.05 |
 | Wild Card · The Round (each round) | 2.9 | 1.2 | 2.9 | Always short after the first of a domain |
+| Crown Taker · The Hall of Kings | 8.4 | 2.85 | 7.15 | Swap 1.75 / 1.45 · Rule 6.5 / 2.4 · Return 7.8 / 2.45 |
+| Crown Taker · Twelve and a Half (the thirteenth round) | 4.9 | 2.8 | both | Hit 3.35 / 1.55 |
 | Cold Warrior · Not My Board (walks into a domain) | 4.8 | 1.0 | 4.8 / nobody | Short locks only him |
 | Cold Warrior · The Empty Chair | 5.2 | 2.7 | 3.95 | Hit 3.5 / 1.95 |
-| Awakenings: Versus the World · Half an Hour Late · Sits Up Straight · The Big King · Still Leading · Six-Nil | 3.7 · 3.75 · 3.92 · 4.25 · 4.8 · 3.25 | 1.9 · 1.7 · 2 · 1.8 · 1.5 · 1.75 | caster only | |
-| Finishers: Three Hundred?! · King Toss · Resign · My Gambit · Speaks for Itself · Standing Ovation | 6.2 · 4.05 · 5 · 4.1 · 3.95 · 4.8 | 2.15 · 2.2 · 1.9 · 2.1 · 1.95 · 1.8 | both | Hit, see data |
+| Awakenings: Versus the World · Half an Hour Late · Sits Up Straight · The Big King · Still Leading · Six-Nil · Twelve and a Half | 3.7 · 3.75 · 3.92 · 4.25 · 4.8 · 3.25 · 4.4 | 1.9 · 1.7 · 2 · 1.8 · 1.5 · 1.75 · 2.7 | caster only | |
+| Finishers: Three Hundred?! · King Toss · Resign · My Gambit · Speaks for Itself · Standing Ovation · Check | 6.2 · 4.05 · 5 · 4.1 · 3.95 · 4.8 · 4.3 | 2.15 · 2.2 · 1.9 · 2.1 · 1.95 · 1.8 · 2.6 | both | Hit, see data |
 | Two Boards (clash) | 4.0 | 1.4 | 4.0 | Swap 1.8 / 0.4 |
 | One Board (clash ends) | 1.7 | 1.7 | 1.7 | Rule 0.95 |
 | Double King Walk | 5.3 | 1.6 | 5.3 | Hit 4.2 / 0.6 |
@@ -135,6 +137,7 @@ Each owner builds only his own half (`World.Side`): five halves make all ten pai
 | Mad laughter, flooded ground, creatures | Shadows, dogs, frogs, ink | Ship, crop circle, ghost knights |
 | Fast opening, rules, near miss, unstoppable music | Gambling machines, trains, dancing | Tournament show, coaster, four rounds |
 | A friendly place that judges you | Railway station, home town | The stream studio |
+| Fighters on cables among giants | Uniform, gas, tanks, straps, walls round a town, names, poses | Thread on two chess reels, a scarf, kings as tall as houses |
 | The intruder nobody senses | Chains, worm, scar, bare torso | A door, a grey suit, an empty chair |
 
 Names from the anime appear nowhere, not even in names of files that reach the client. Nothing in the Wild Card's or Bored King's scenes refers to the 2022 affair, "for no reason" least of all. No gambling machine, no imitation of a real voice.

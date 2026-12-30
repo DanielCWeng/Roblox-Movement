@@ -12,6 +12,7 @@ tells something the person is really known for.
 | [Knight Visitor](docs/v3/characters/witty.md) | Summoner | 3 |
 | [Wild Card](docs/v3/characters/niemann.md) | Showman | 3 |
 | [Cold Warrior](docs/v3/characters/fischer.md) | Assassin | 4 |
+| [Crown Taker](docs/v3/characters/polgar.md) | Attacker | 4 |
 | [Quick Draw](docs/v3/characters/hikaru.md) | Speed | 5 |
 
 ## Playing it in Roblox Studio

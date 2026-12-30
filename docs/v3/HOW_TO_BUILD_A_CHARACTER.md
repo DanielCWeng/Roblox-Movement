@@ -59,6 +59,19 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 - After changing data run `lune run scripts/kit_tables`: it writes the tables in `docs/v3/characters`.
 - `Sparring` tells the partner how to play you: `Range` (studs it likes to keep), `Openers` (thrown out to start something), `Punishes` (when the other one has missed), `Finishers` (when somebody is stunned or nearly down), `Avoids` (never, e.g. a move that needs a second human). It presses the same buttons a player has, so if it can't use a move, look at the data first.
 
+**What Polgar's cords brought with them** (free for everybody):
+
+| In the data | What it does |
+|---|---|
+| `Hold = "Move"` with `Params.Rope` | The button held: goes on as that move, if there is something to hold on to. `Params.Tap`, `TapWall`, `MissCooldown`, `Swings`, `BetweenSeconds`, `SwingCooldown` |
+| `Motion = { Kind = "Zip", Speed, Distance, Short, Exit }` | Straight to the target or the point of the cast, up and down as well, stops `Short` studs before it |
+| `Motion = { Kind = "Swing" }` | A pendulum round the point of the cast |
+| `Loose = true` | Jump and dash end the move, and the speed goes with them |
+| `StopAtTarget = true` on a `Leap` | Comes down in front of the one it is aimed at, not behind |
+| `blow.Scene = "Name"` (server) | This blow plays that scene of the character instead of the finisher |
+| tag `Grip` on a part | A cord catches here although the part isn't solid map (crowns in her hall) |
+| `Data.Stun` in `<Move>Hit` | How many frames the victim is held |
+
 ## 4. A move on the server
 
 A behaviour is a function that runs from top to bottom. When the fighter is hit, it simply never comes back from the wait it is in.
@@ -114,6 +127,7 @@ Jab = Clip.new(24, { { 0, GUARD }, { 7, WINDUP, "Out" }, { 11, HIT, "In" }, { 14
 - `LeftLeg = { x, y, z, knee, ankle }` and `LeftArm` in degrees are for limbs that touch nothing (in the air). Knees are negative.
 - **`Contact`** is the frame of the hit. If the move's timing changes later, the animation is bent so that Contact still falls on the first active frame.
 - `Clip.new` counts frames, `Anim.Length` is in seconds.
+- `Anim.play(..., { Time = function() return seconds end })`: an animation that follows something else than the clock, e.g. the angle of a cord.
 - Whole turns must be said: `Spin = { 360, 0 }` in a key.
 - Reach: the middle of a hand gets about 1.7 studs from the shoulder. Ask for more and the arm is only stretched. For a longer blow move the hips (`Root` z) and put the front foot out.
 - **What makes it look alive:** the wind-up goes the other way and is held; "Out" into it, "In" into the contact; two or three frames past the contact; hips first, then chest, then hand (give them different keys). A pose where both arms do the same thing looks like a doll.

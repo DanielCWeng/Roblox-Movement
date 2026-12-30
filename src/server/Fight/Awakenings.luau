@@ -82,7 +82,7 @@ end
 function Awakenings.give(fighter: Fighter, share: number?)
 	local character = fighter.Character
 	local seconds = secondsOf(fighter) * (share or 1)
-	awake[fighter] = true
+	awake[fighter], held[fighter] = true, nil
 	EvalBar.awaken(fighter.Eval, Fighters.time(fighter), {
 		DurationSeconds = seconds,
 		CooldownMultiplier = RULES.CooldownMultiplier,

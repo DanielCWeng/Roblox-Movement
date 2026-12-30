@@ -476,9 +476,13 @@ return function(T)
 			return fighter.Model:GetAttribute("ShowLamps")
 		end
 		-- Awake for so many seconds, then the second G.
-		local function opened(distance: number): (any, any)
+		local function opened(distance: number, hurt: number?): (any, any)
 			local a, b = pair(distance)
 			awake(a)
+			if hurt then
+				deal(b, a, { Damage = hurt, Stun = 0 }, "Squeeze")
+				arena:frames(5)
+			end
 			local ok, why = arena:run(function()
 				return arena:get("Fight.Awakenings").press(a)
 			end)
@@ -523,9 +527,9 @@ return function(T)
 		end)
 
 		T.it("two different skills in one round win the show: more time, better healing, all lamps again", function()
-			local a, b = opened(15)
+			local a, b = opened(15, 25)
 			local before = left(a)
-			deal(b, a, { Damage = 1, Stun = 0 }, "Squeeze")
+			T.eq(a.Model:GetAttribute("Bulbs"), 10)
 			round(a, 1)
 			T.truthy(domains.of(b))
 			land(a, b, "RapidPawns")

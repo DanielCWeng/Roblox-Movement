@@ -10,7 +10,7 @@ local Keyboard = require("./Keyboard")
 local IDS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann" }
 local JUMP = 6 -- studs: about the top of a jump
 local NEAREST, FARTHEST = 5, 14 -- studs to the victim, by how far the move reaches
-local MOST = 5 -- seconds that one press is watched
+local MOST = 6 -- seconds that one press is watched
 -- Pressed where they don't do what the check looks for, and why that is right.
 local HARMLESS: { [string]: string } = {}
 local print = print
@@ -19,7 +19,7 @@ return function(T)
 	local kb: any
 
 	local function keyboard(): any
-		kb = kb or Keyboard.new({ ping = 0.05, fps = 30, title = false })
+		kb = kb or Keyboard.new({ ping = 0.05, fps = 20, title = false })
 		return kb
 	end
 

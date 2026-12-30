@@ -533,6 +533,9 @@ local function step(scene: Playing)
 	if swap and passed >= swap and not scene.Entered then
 		if not involved then
 			finish(scene) -- what follows happens somewhere else
+			if scene.Slot then
+				Interior.drop(scene.Slot)
+			end
 			return
 		end
 		scene.Entered = true

@@ -2,11 +2,14 @@
 	Duels from the question to the rematch, and somebody leaving at every point of it (Crowd.luau).
 ]]
 
+local roblox = require("@lune/roblox")
+
 local Config = require("../../src/shared/Config")
 local Crowd = require("./Crowd")
 
 local Game = Config.Game
 local RULES = Game.Duel
+local CFrame = roblox.CFrame
 
 return function(T)
 	-- count guests in town who can be hurt and are at peace
@@ -128,6 +131,51 @@ return function(T)
 			b:ask("DuelRematch", true)
 			T.truthy(toFight(crowd, a))
 			T.eq(a.state.Duel.Score[2], 0)
+			clean(crowd)
+		end)
+
+		T.it("a domain or a clash is still on when it is decided: nothing of it is left on the board", function()
+			local crowd, guests = town(2)
+			local a, b = guests[1], guests[2]
+			local domains, awakenings = crowd:get("Fight.Domains"), crowd:get("Fight.Awakenings")
+			local clash = crowd:get("Fight.Clash")
+			local function open(guest: any)
+				crowd:run(function()
+					awakenings.give(guest:fighter())
+					assert(awakenings.press(guest:fighter()))
+				end)
+			end
+			local function isFree(): boolean
+				return #crowd.server.globals.workspace.Interiors:GetChildren() == 0
+			end
+			agree(crowd, a, b)
+			T.truthy(toFight(crowd, a))
+			crowd:run(function()
+				crowd.fighters.place(b:fighter(), crowd.fighters.feet(a:fighter()) * CFrame.new(0, 0, -10))
+			end)
+			open(a)
+			T.truthy(crowd:waitFor(10, function()
+				return domains.of(b:fighter()) ~= nil
+			end))
+			a:knockOut(b)
+			T.truthy(crowd:waitFor(3, isFree), "the domain is gone")
+			T.truthy(toFight(crowd, a))
+			crowd:run(function()
+				crowd.fighters.place(b:fighter(), crowd.fighters.feet(a:fighter()) * CFrame.new(0, 0, -10))
+			end)
+			open(a)
+			crowd:wait(0.3)
+			open(b)
+			T.truthy(crowd:waitFor(3, function()
+				return clash.of(a:fighter())
+			end))
+			crowd:wait(3)
+			crowd:leave(b)
+			T.truthy(crowd:waitFor(RULES.ResultSeconds + 8, function()
+				return stage(a) == nil
+			end))
+			T.truthy(isFree(), "the clash is gone")
+			isHome(crowd, a)
 			clean(crowd)
 		end)
 

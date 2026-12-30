@@ -108,7 +108,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Hi
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
 | 1 | 0 to 1.15 | No look | A king falls out of the sky into his hand. He doesn't look. | **One impact frame**: 0:30. Amber sparks sink. | Slap. |  |
-| 2 | 1.15 to 2 | Chat | He turns to the other camera, which is us, and talks straight into the lens. | Squares rain. | Pings. | "Chat, that was thirty seconds." |
+| 2 | 1.15 to 2 | Chat | He remembers that somebody is watching, turns to the lens and salutes. | Squares rain. | Pings. | "Chat, that was thirty seconds." |
 | 3 | 2 to 2.15 | Hand back |  | Live map. |  |  |
 
 ## What was flat before 30-12, and what changed

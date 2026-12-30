@@ -545,13 +545,13 @@ return {
 			{
 				Name = "Chat",
 				Seconds = 0.85,
-				From = { Pos = { -6.2, 3.4, -1.8 }, Look = { -0.2, 4.5, 0 }, Fov = 44, Roll = -6 },
+				From = { Pos = { -3, 2.6, -5.4 }, Look = { 0, 4.4, 0 }, Fov = 48, Roll = -6 },
 				Keys = {
-					{ At = 0.22, Pos = { -5.2, 4.7, -1 }, Look = { -0.2, 4.5, 0 }, Fov = 42, Roll = 3, Ease = "Over" },
+					{ At = 0.22, Pos = { -2.6, 3.6, -5 }, Look = { 0, 4.5, 0 }, Fov = 43, Roll = 3, Ease = "Over" },
 					{
 						At = 0.85,
-						Pos = { -4.5, 4.8, -0.8 },
-						Look = { -0.2, 4.55, 0 },
+						Pos = { -2.1, 3.9, -4.7 },
+						Look = { 0.1, 4.6, 0 },
 						Fov = 40,
 						Roll = 2,
 						Ease = "Linear",

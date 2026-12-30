@@ -58,6 +58,8 @@ M1 string (startup/active/recovery, damage): 9/3/10, 3 · 9/3/10, 3 · 10/3/12, 
 |---|---|---|---|---|
 | Blitz | Increment > M1 > M1 > M1 > Bullet Brawl | 35 | 12 | And two seconds back on the clock. |
 | Into the crowd | M1 > M1 > M1 > King Toss | 22 | 10 | Aim the camera at their friends. |
+| Not coming down | M1 > M1 > M1 > Takes | 20 | 10 | They fly. Press R now: the Premove comes out above them, heel first, for 7 more. |
+| Awakened | M1 > M1 > M1 > Hyperbullet | 29.4 | 10 | The string holds them until he is gone. |
 <!-- /numbers -->
 
 ## The moves
@@ -66,12 +68,12 @@ M1 string (startup/active/recovery, damage): 9/3/10, 3 · 9/3/10, 3 · 10/3/12, 
 |---|---|---|---|---|
 | **Takes** | Points two fingers like a mouse pointer; a square lights up under them | They are dragged to him over the floor, he kicks them up without looking | The line of the drag stays as an arrow. "Takes, takes, takes." Three clicks | The square under them goes dark |
 | **Takes, Takes** (with R) | The same, but he smiles | He is there instead | The arrow points the other way | |
-| **King Toss** | Open hand at their collar | Lifts them, one turn, throws | Camera follows the throw for 10 frames, then snaps back. Whoever they hit gets hurt too | Dusts his hands off |
+| **King Toss** | Open hand at their collar | Lifts them, one turn, throws | Whoever they hit gets hurt too | Dusts his hands off |
 | **thrown spare king** | Reaches into the pocket | A brass king spins through the air | Coin sound | It rolls in a circle and falls |
-| **Bullet Brawl** | Cracks his neck; a counter 0/52 appears over his head | Fists as a fan of mint lines, the body still | A tick per hit going up in pitch; the counter runs; the last one a full kick | Smoke from one knuckle |
+| **Bullet Brawl** | Cracks his neck; a counter 0/52 appears over his head | Fists as a fan of mint lines, the body still | A tick per hit going up in pitch; the counter runs; the last one a full kick | One thin line stands over his knuckles |
 | **Increment** | A small hop | Kick, a beat of nothing, kick | `+2` in clock type flies to his own clock | Lands on the front foot, string goes on |
 | **Premove** | None. His ghost stands beside them for 8 frames: that is the tell | He steps into the ghost | Two clicks 8 frames apart, no whoosh | Where he was, a mint outline in a pose of thinking |
-| **in the air** | Same ghost above them | An axe kick down | | |
+| **in the air** | Same ghost above them, heel up | An axe kick down. Also with the camera level, when they are right above him: Takes, then R, is his own way there | One line straight down, a crack where they land | |
 | **King Walk** | Hands in pockets, small crown | Three tiny blinks of six studs, a smug look between each | Lounge waltz, one bar | If someone else is King Walking: see Double King Walk |
 
 **Awakened, Half an Hour Late.** Everyone's attacks are drawn on the floor for him as thin arrows 24 frames before they land.
@@ -106,4 +108,4 @@ their head. The big dial always shows the lower one. For the length of the domai
 - **Against him:** wait for the ghost and hit **it**. Throw a cheap jab to use up Time Edge. When the hoodie is dark, go in. Dash out of
   Bullet Brawl's cone rather than blocking it.
 - **Shift lock:** Premove comes out on the side the camera swings to during the 8 frames: left of them or right of them, or
-  behind with S held.
+  behind with S held. With a slow connection the ghost stands beside them until he really is there.

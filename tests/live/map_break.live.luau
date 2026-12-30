@@ -348,6 +348,7 @@ return function(T: any)
 			for _, level in { "High", "Low" } do
 				ben.client.scheduler:spawn(settings.set, "Effects", level)
 				stand(ben, -118, -70, -SOUTH)
+				arena:frames(6)
 				local rubble, marks = stage:module(ben, "World.Rubble"), stage:module(ben, "World.Scars")
 				for round = 0, 2 do
 					for x = -158, -78, 10 do

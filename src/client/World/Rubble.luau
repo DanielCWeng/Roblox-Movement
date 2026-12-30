@@ -115,11 +115,15 @@ function Rubble.room(): number
 	return Quality.limits().Rubble - #pieces
 end
 
-function Rubble.throw(t: Throw)
-	local most = Quality.limits().Rubble
-	while #pieces >= most do
+-- The oldest go until there are no more than this.
+local function keep(most: number)
+	while #pieces > most do
 		Pool.give((table.remove(pieces, 1) :: Piece).Part)
 	end
+end
+
+function Rubble.throw(t: Throw)
+	keep(Quality.limits().Rubble - 1)
 	local floor, velocity = plan(t.At.Position, t.Velocity)
 	local lie, _ = flat(t.Size, t.At.Rotation)
 	table.insert(pieces, {
@@ -198,6 +202,7 @@ end
 function Rubble.step(dt: number)
 	table.clear(parts)
 	table.clear(frames)
+	keep(Quality.limits().Rubble)
 	local kept = 0
 	for i, piece in pieces do
 		local over = false

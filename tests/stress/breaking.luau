@@ -3,10 +3,11 @@
 	awakened skills and domains for two minutes, ten in the Playing Hall and ten in Studio Row, in front of one client.
 	Prints numbers, judges nothing. From the repo root:
 	  lune run tests/stress/breaking [seconds] [folder of another checkout, to compare]
-	Times are of this machine and include the viewer's own work as the engine. Bytes are estimated: what the arguments
+	Times are processor time of this machine and include the viewer's own work as the engine. Bytes are estimated: what the arguments
 	take up in the engine's format, and PART for each part that is new to a client.
 ]]
 
+local fs = require("@lune/fs")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 
@@ -16,7 +17,8 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local SECONDS = tonumber(process.args[1]) or 120
 local PROJECT = process.args[2] or "."
-local FPS = 60
+local FPS = 30 -- of the server; every step has twice as much to do as a real one
+local CLIENT_FPS = 6
 local PART = 110 -- bytes, estimated
 local EVERY = 0.9 -- seconds between two skills of the same fighter
 local WANDER = 26 -- studs from their spot before they are put back
@@ -27,6 +29,11 @@ local PLACES = {
 }
 
 local random = require("../../tools/viewer/lib/Types").Random.new(7)
+
+-- Processor time of this process in seconds: other people's work on the machine doesn't count.
+local function cpu(): number
+	return tonumber(string.match(fs.readFile("/proc/self/schedstat"), "^%d+")) / 1e9
+end
 
 local function sizeOf(value: any): number
 	local kind = typeof(value)
@@ -53,7 +60,8 @@ local function share(list: { number }, part: number): number
 	return list[math.max(1, math.ceil(#list * part))] or 0
 end
 
-local stage = Stage.new({ players = { "Ann" }, ping = 0.08, clientFps = 20, project = PROJECT })
+local stage =
+	Stage.new({ players = { "Ann" }, ping = 0.08, clientFps = CLIENT_FPS, serverFps = FPS, project = PROJECT })
 stage:advance(1)
 local server, world = stage.server, stage.world
 local function get(name: string): any
@@ -101,12 +109,12 @@ do
 	for _, key in if module then functions else {} do
 		local own = module[key]
 		module[key] = function(...)
-			local began = os.clock()
+			local began = if depth == 0 then cpu() else 0
 			depth += 1
 			local results = table.pack(own(...))
 			depth -= 1
 			if depth == 0 then
-				breaking += os.clock() - began
+				breaking += cpu() - began
 			end
 			return table.unpack(results, 1, results.n)
 		end
@@ -138,12 +146,12 @@ local steps, own = {}, {}
 local beginFrame, endFrame = server.beginFrame, server.endFrame
 local stepBegan = 0
 server.beginFrame = function(self, dt)
-	stepBegan, breaking = os.clock(), 0
+	stepBegan, breaking = cpu(), 0
 	return beginFrame(self, dt)
 end
 server.endFrame = function(self, dt)
 	local result = endFrame(self, dt)
-	table.insert(steps, (os.clock() - stepBegan) * 1000)
+	table.insert(steps, (cpu() - stepBegan) * 1000)
 	table.insert(own, breaking * 1000)
 	return result
 end
@@ -231,7 +239,7 @@ for step = 1, SECONDS * FPS do
 		end
 	end
 	stage:advance(1 / FPS)
-	if step % 20 == 0 then
+	if step % 15 == 0 then
 		most.parts = math.max(most.parts, count() - atFirst)
 		most.pieces = math.max(most.pieces, if rubble and rubble.count then rubble.count() else 0)
 	end

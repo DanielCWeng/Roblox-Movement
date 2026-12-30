@@ -253,8 +253,16 @@ function WallBook.nearest(wall: Wall, point: Vector3): (number, Vector3)
 	return gap, at:PointToWorldSpace(inside)
 end
 
+-- Every wall whose block, whole or not, is within the radius.
 function WallBook.around(at: Vector3, radius: number): { Wall }
-	return index:find(at, radius)
+	local near = {}
+	for _, wall: Wall in index:find(at, radius) do
+		local own = wall.At:PointToObjectSpace(at)
+		if (own - own:Max(-wall.Half):Min(wall.Half)).Magnitude <= radius then
+			table.insert(near, wall)
+		end
+	end
+	return near
 end
 
 -- The panels whose middle lies in a ball, and in any case the one nearest to its middle.

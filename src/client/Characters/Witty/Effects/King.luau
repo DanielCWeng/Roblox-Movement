@@ -230,8 +230,9 @@ local function bigKing(cue: Cue)
 		bar.Place(feet.Position + Vector3.new(0, BAR_AT * height + (stance.Lift or 0), 0))
 		-- A scene of his friend's is his friend's.
 		local isOff = Doubles.isCovered(cue.Body)
-		bar.Gui.Enabled = not isOff
-		king:Fade(if isOff then 1 elseif blocksView(feet.Position) then SEE_THROUGH else 0)
+		local blocks = blocksView(feet.Position)
+		bar.Gui.Enabled = not isOff and not blocks
+		king:Fade(if isOff then 1 elseif blocks then SEE_THROUGH else 0)
 		king:Tint(if age - hurt < 0.09 and hurt >= 0 then 0.7 else 0)
 		king:Pose(feet, stance)
 	end)

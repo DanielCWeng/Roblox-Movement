@@ -185,26 +185,30 @@ local PatsKnight = clip(40, {
 local BOTH_HANDS = with(CARRY, {
 	Root = { -20, 0, 0, 0, -0.35, 0 },
 	Waist = { -20, 0, 0 },
-	Look = { 20, 0, 0 },
-	LeftHand = { -0.35, 3.1, -3.4, -0.2, -1, 0 },
-	RightHand = { 0.45, 3.1, -3.3, 0.2, -1, 0 },
+	Look = { 26, 0, 0 },
+	LeftHand = { -0.75, 2.3, -3.2, -0.2, -1, 0 },
+	RightHand = { 0.3, 2.3, -3.1, 0.2, -1, 0 },
 	LeftFoot = { -0.5, 0.1, 0, 0, 8 },
 	RightFoot = { 0.5, 0.1, 0, 0, -8 },
 })
-local TO_YOU = with(BOTH_HANDS, { Root = { -12, 34, 0, 0, -0.25, 0 }, Look = { 14, 4, 8 } })
+local TO_THEM = with(BOTH_HANDS, {
+	LeftHand = { -1.3, 1.9, -3, -0.2, -1, 0 },
+	RightHand = { -0.2, 1.9, -3, 0.2, -1, 0 },
+})
+local TO_YOU = with(TO_THEM, { Root = { -12, 34, 0, 0, -0.25, 0 }, Look = { 14, 4, 8 } })
 local HUGS = with(CARRY, {
 	Root = { 8, 0, 0, 0, 0.35, 0 },
 	Waist = { 6, 0, 0 },
 	Look = { -6, 30, 14 },
-	LeftHand = { -0.75, 3.35, -1.5, -0.4, -1, 0.4 },
-	RightHand = { 0.35, 3.3, -1.7, 1, -0.7, 0.1 },
+	LeftHand = { -1.6, 2.8, -1.5, -0.5, -1, 0.3 },
+	RightHand = { -0.6, 2.9, -1.8, 1, -0.7, 0.1 },
 	LeftFoot = { -0.45, 0, 0.35, -44, 8 },
 	RightFoot = { 0.45, 0.1, 0.4, -48, -8 },
 })
 local Win = clip(150, {
 	{ 0, CARRY },
-	{ 18, BOTH_HANDS, "Out" },
-	{ 50, with(BOTH_HANDS, { Root = { -22, 0, 0, 0, -0.38, 0 }, Look = { 24, 0, 12 } }), "InOut" },
+	{ 18, TO_THEM, "Out" },
+	{ 50, with(TO_THEM, { Root = { -22, 0, 0, 0, -0.38, 0 }, Look = { 24, 0, 12 } }), "InOut" },
 	{ 66, TO_YOU, "InOut" },
 	{ 96, with(TO_YOU, { Look = { 18, 4, -8 } }), "InOut" },
 	{ 114, HUGS, "Out" },

@@ -10,6 +10,7 @@
 local SETS: { [string]: { [string]: string } } = {
 	Buttons = require("@self/Buttons"),
 	Pad = require("@self/Pad"),
+	Heads = require("@self/Heads"),
 	Pieces = require("@self/Pieces"),
 	Statuses = require("@self/Statuses"),
 	Dummy = require("@self/Dummy"),
@@ -19,16 +20,6 @@ local SETS: { [string]: { [string]: string } } = {
 	Magnus = require("@self/Magnus"),
 	Niemann = require("@self/Niemann"),
 	Witty = require("@self/Witty"),
-}
-
--- What a character is known by: on the shelf, in lists, on name plates.
-local EMBLEMS: { [string]: string } = {
-	Gotham = "Rook",
-	Witty = "Knight",
-	Magnus = "King",
-	Hikaru = "Clock",
-	Fischer = "Bishop",
-	Niemann = "Crown",
 }
 
 export type Block = { X: number, Y: number, Width: number, Height: number, Ink: string }
@@ -89,8 +80,9 @@ function Signs.button(name: string): string
 	return SETS.Buttons[name] or SETS.Pieces[name] or SETS.Buttons.Question
 end
 
+-- What a character is known by: on the shelf, in lists, on name plates.
 function Signs.emblem(character: string): string
-	return Signs.button(EMBLEMS[character] or "Pawn")
+	return SETS.Heads[character] or SETS.Pieces.Pawn
 end
 
 -- A move without a drawing of its own shows that of the move it comes from.

@@ -1,7 +1,7 @@
 --!strict
 --[[
-	Cold Warrior's clothes: a grey suit whose sleeves are a little too short, a thin dark tie, polished shoes, a briefcase, and
-	the piece he fights with. Awake: jacket off, sleeves rolled up, both pieces out. docs/v3/characters/fischer.md
+	Cold Warrior's clothes: a grey suit whose sleeves are a little too short, the broad patterned tie and the long collar of 1972,
+	polished shoes, a briefcase, and the piece he fights with. A long face under a neat side parting. Awake: jacket off, sleeves rolled up, both pieces out. docs/v3/characters/fischer.md
 	The attribute Style of the model says which piece he holds.
 ]]
 
@@ -13,7 +13,8 @@ local Presence = require("./Presence")
 local Weapons = require("./Weapons")
 
 local SHIRT = Color3.fromRGB(236, 236, 232)
-local HAIR = Color3.fromRGB(74, 52, 38)
+local HAIR = Color3.fromRGB(88, 62, 44)
+local HAIR_LIGHT = Color3.fromRGB(110, 79, 56)
 local BRASS = Color3.fromRGB(196, 150, 70)
 local SOLE = Color3.fromRGB(34, 26, 24)
 local FABRIC = Enum.Material.Fabric
@@ -115,21 +116,33 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	limbs.LowerTorso.Color = trousers
 	paintSleeves(model, cloth, false)
 
-	-- Shirt front, tie, collar: seen with and without the jacket.
+	-- Shirt front, tie, long collar: seen with and without the jacket.
 	add(nil, "UpperTorso", "Block", Vector3.new(0.86, 1.52, 0.06), at(0, 0.03, -0.5), SHIRT)
 	for side = -1, 1, 2 do
 		add(
 			nil,
 			"UpperTorso",
 			"Block",
-			Vector3.new(0.34, 0.16, 0.14),
-			at(0.17 * side, 0.74, -0.52) * turn(0, 0, 24 * side),
-			SHIRT
+			Vector3.new(0.2, 0.46, 0.1),
+			at(0.27 * side, 0.62, -0.565) * turn(0, 0, 24 * side),
+			Build.lighter(SHIRT, 0.4)
 		)
 	end
 	disc("UpperTorso", 1.0, 0.2, at(0, 0.84, 0), SHIRT)
-	pieces.Knot = add(nil, "UpperTorso", "Block", Vector3.new(0.2, 0.17, 0.12), at(0, 0.62, -0.55), tie)
-	pieces.Tie = add(nil, "UpperTorso", "Block", Vector3.new(0.17, 1.14, 0.06), at(0, 0, -0.555), tie)
+	pieces.Knot = add(nil, "UpperTorso", "Block", Vector3.new(0.27, 0.2, 0.12), at(0, 0.62, -0.57), tie)
+	local long = add(nil, "UpperTorso", "Block", Vector3.new(0.32, 1.14, 0.06), at(0, 0, -0.565), tie)
+	pieces.Tie = long
+	for i = 0, 3 do
+		-- They hang on the tie, not on him: it swings when it is loosened.
+		local diamond = Build.part(
+			"Block",
+			Vector3.new(0.16, 0.16, 0.03),
+			long.CFrame * at(0, 0.39 - 0.26 * i, -0.03) * turn(0, 0, 45),
+			if i % 2 == 0 then leather else Build.lighter(tie, 0.5)
+		)
+		diamond.Parent = model
+		Build.weld(long, diamond)
+	end
 
 	-- The jacket: two fronts with lapels that cross over the shirt, a back, square shoulders, a skirt over the hips.
 	for side = -1, 1, 2 do
@@ -219,26 +232,48 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add(nil, "LeftLowerArm", "Block", Vector3.new(0.84, 0.1, 0.84), at(0, -0.42, 0), leather)
 	disc("LeftLowerArm", 0.3, 0.06, at(-0.42, -0.42, 0) * turn(0, 0, 90), SHIRT)
 
-	-- Head: a long face, short neat hair with a side parting.
+	-- Head: a long face with big ears. The hair is parted on his left and lies across the forehead to his right.
 	local skin = Build.rgb(Costume.Skin)
-	disc("Head", 1.27, 0.3, at(0, 0.5, 0.02), HAIR)
-	disc("Head", 1.12, 0.14, at(0, 0.68, 0.03), HAIR)
-	add(nil, "Head", "Block", Vector3.new(1.08, 0.78, 0.34), at(0, 0.14, 0.44), HAIR)
-	add(nil, "Head", "Block", Vector3.new(0.78, 0.22, 0.4), at(0.14, 0.52, -0.42) * turn(10, 0, -5), HAIR)
-	add(nil, "Head", "Block", Vector3.new(0.3, 0.18, 0.36), at(-0.4, 0.55, -0.34) * turn(10, 0, 16), HAIR)
+	disc("Head", 1.27, 0.26, at(0, 0.54, 0.03), HAIR)
+	disc("Head", 1.14, 0.16, at(0, 0.7, 0.03), HAIR)
+	add(nil, "Head", "Block", Vector3.new(1.12, 0.8, 0.34), at(0, 0.18, 0.46), HAIR)
+	for _, lock in
+		{
+			{ -0.12, 0.64, -0.46, 10, 6, 12, 0.86, 0.3, 0.34, 1 },
+			{ -0.42, 0.5, -0.36, 6, 36, 34, 0.42, 0.26, 0.3, 0 },
+			{ 0.44, 0.62, -0.34, 10, -34, -22, 0.34, 0.26, 0.34, 0 },
+			{ -0.06, 0.8, -0.1, 0, 0, 6, 0.92, 0.16, 0.74, 1 },
+		}
+	do
+		add(
+			nil,
+			"Head",
+			"Block",
+			Vector3.new(lock[7], lock[8], lock[9]),
+			at(lock[1], lock[2], lock[3]) * turn(lock[4], lock[5], lock[6]),
+			if lock[10] == 1 then HAIR_LIGHT else HAIR
+		)
+	end
 	for side = -1, 1, 2 do
-		add(nil, "Head", "Block", Vector3.new(0.12, 0.46, 0.3), at(0.57 * side, 0.18, 0.06), HAIR)
-		add(nil, "Head", "Ball", Vector3.new(0.14, 0.3, 0.22), at(0.62 * side, -0.02, 0.14), skin)
+		add(nil, "Head", "Block", Vector3.new(0.12, 0.5, 0.42), at(0.575 * side, 0.24, 0.08), HAIR)
+		add(
+			nil,
+			"Head",
+			"Ball",
+			Vector3.new(0.2, 0.36, 0.24),
+			at(0.66 * side, -0.02, 0.16) * turn(0, 24 * side, 0),
+			skin
+		)
 	end
 	add(
 		nil,
 		"Head",
 		"Block",
-		Vector3.new(0.13, 0.32, 0.16),
-		at(0, -0.06, -0.64) * turn(-8, 0, 0),
+		Vector3.new(0.13, 0.34, 0.18),
+		at(0, -0.06, -0.65) * turn(-8, 0, 0),
 		Build.darker(skin, 0.06)
 	)
-	add(nil, "Head", "Block", Vector3.new(0.62, 0.16, 0.3), at(0, -0.62, -0.32), skin) -- the long chin
+	add(nil, "Head", "Block", Vector3.new(0.6, 0.26, 0.34), at(0, -0.62, -0.34), skin) -- the long chin
 	for name, part in
 		Face.build(model, {
 			Brow = Build.darker(HAIR, 0.25),

@@ -1,5 +1,5 @@
 --!strict
--- Emblem: a character's own piece on its own dark colour: name plates, lists, cards.
+-- Emblem: a character's head on their own dark colour: name plates, lists, cards.
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Make = require("../Kit/Make")
@@ -7,7 +7,7 @@ local Sign = require("../Kit/Sign")
 local Signs = require("../Signs")
 local Theme = require("../Kit/Theme")
 
--- size: of the square; the piece in it is the next smaller multiple of twelve. nil if nobody is called that.
+-- size: of the square; the head in it is the next smaller multiple of twelve. nil if nobody is called that.
 return function(character: string?, size: number, props: { [string]: any }): Frame?
 	if not character or not Characters.has(character) then
 		return nil

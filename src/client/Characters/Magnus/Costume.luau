@@ -7,9 +7,10 @@ local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
 local Pieces = require("../../Model/Pieces")
 
-local HAIR = Color3.fromRGB(140, 101, 66)
-local HAIR_LIGHT = Color3.fromRGB(166, 123, 82)
-local BROW = Color3.fromRGB(96, 66, 42)
+local HAIR = Color3.fromRGB(122, 84, 54)
+local HAIR_LIGHT = Color3.fromRGB(158, 114, 74)
+local HAIR_DARK = Color3.fromRGB(92, 62, 42)
+local BROW = Color3.fromRGB(74, 50, 36)
 local DENIM = Color3.fromRGB(66, 98, 146)
 local DENIM_WORN = Color3.fromRGB(86, 118, 164)
 local DENIM_CUFF = Color3.fromRGB(158, 180, 206)
@@ -17,6 +18,20 @@ local STITCH = Color3.fromRGB(208, 160, 92)
 local LEATHER = Color3.fromRGB(112, 70, 46)
 local SOLE = Color3.fromRGB(62, 40, 32)
 local FABRIC = Enum.Material.Fabric
+
+-- The wave: locks that rise from a parting on his right, lean over to his left and back, and never lie quite flat.
+-- Middle, turn and size of each, seen from the head.
+local LOCKS: { { At: { number }, Turn: { number }, Size: { number }, Color: Color3 } } = {
+	{ At = { -0.36, 0.72, -0.42 }, Turn = { -24, 14, 22 }, Size = { 0.36, 0.5, 0.34 }, Color = HAIR },
+	{ At = { -0.08, 0.83, -0.46 }, Turn = { -22, 0, 4 }, Size = { 0.38, 0.62, 0.36 }, Color = HAIR_LIGHT },
+	{ At = { 0.24, 0.8, -0.43 }, Turn = { -20, -10, -20 }, Size = { 0.4, 0.58, 0.36 }, Color = HAIR },
+	{ At = { 0.5, 0.64, -0.3 }, Turn = { -14, -24, -46 }, Size = { 0.34, 0.5, 0.36 }, Color = HAIR_LIGHT },
+	{ At = { -0.24, 0.86, -0.08 }, Turn = { -40, 10, 16 }, Size = { 0.46, 0.46, 0.4 }, Color = HAIR_LIGHT },
+	{ At = { 0.16, 0.88, -0.04 }, Turn = { -44, -8, -14 }, Size = { 0.5, 0.5, 0.42 }, Color = HAIR },
+	{ At = { -0.06, 0.78, 0.32 }, Turn = { -64, 6, 8 }, Size = { 0.72, 0.42, 0.36 }, Color = HAIR_LIGHT },
+	{ At = { 0.32, 0.4, 0.62 }, Turn = { -10, 0, -16 }, Size = { 0.44, 0.52, 0.2 }, Color = HAIR },
+	{ At = { -0.26, 0.36, 0.63 }, Turn = { -10, 0, 14 }, Size = { 0.42, 0.5, 0.2 }, Color = HAIR_LIGHT },
+}
 
 local at, turn = CFrame.new, Build.turn
 
@@ -145,17 +160,24 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 	add("LeftLowerArm", "Block", Vector3.new(1.09, 0.16, 1.09), at(0, -0.27, 0), LEATHER)
 	add("LeftLowerArm", "Block", Vector3.new(0.09, 0.3, 0.34), at(-0.55, -0.27, 0), gold, "Watch", Enum.Material.Metal)
 
-	-- Hair, combed over from his right to his left, longer at the front than he would admit.
-	disc("Head", 1.28, 0.3, at(0, 0.5, 0.03), HAIR)
-	disc("Head", 1.16, 0.14, at(0, 0.7, 0.04), HAIR)
-	add("Head", "Block", Vector3.new(1.16, 0.8, 0.36), at(0, 0.22, 0.47), HAIR)
-	add("Head", "Block", Vector3.new(1.08, 0.24, 0.42), at(-0.04, 0.67, -0.4) * turn(12, 0, -9), HAIR_LIGHT)
-	add("Head", "Block", Vector3.new(0.84, 0.2, 0.62), at(0.06, 0.82, -0.18) * turn(8, 0, -11), HAIR)
-	add("Head", "Block", Vector3.new(0.3, 0.36, 0.24), at(-0.52, 0.46, -0.36) * turn(0, 38, -14), HAIR_LIGHT)
+	-- Hair: dark and close at the sides, a wave on top. Under it a square jaw.
+	disc("Head", 1.27, 0.24, at(0, 0.54, 0.03), HAIR_DARK)
+	disc("Head", 1.16, 0.16, at(0, 0.7, 0.04), HAIR)
+	add("Head", "Block", Vector3.new(1.14, 0.8, 0.34), at(0, 0.2, 0.46), HAIR_DARK)
+	for _, lock in LOCKS do
+		add(
+			"Head",
+			"Block",
+			Vector3.new(lock.Size[1], lock.Size[2], lock.Size[3]),
+			at(lock.At[1], lock.At[2], lock.At[3]) * turn(lock.Turn[1], lock.Turn[2], lock.Turn[3]),
+			lock.Color
+		)
+	end
 	for side = -1, 1, 2 do
-		add("Head", "Block", Vector3.new(0.12, 0.34, 0.28), at(0.57 * side, 0.2, 0.06), HAIR)
+		add("Head", "Block", Vector3.new(0.11, 0.42, 0.34), at(0.575 * side, 0.24, 0.06), HAIR_DARK)
 		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, 0, 0.14), skin)
 	end
+	add("Head", "Block", Vector3.new(0.64, 0.2, 0.34), at(0, -0.55, -0.35), skin)
 	-- An expression is painted on a head of the usual size. This holds it as far out as his head is.
 	local front = Build.part("Block", Vector3.one * 0.1, limbs.Head.CFrame * at(0, 0, -0.6 * (grows - 1)), skin, {
 		Name = "FaceFront",
@@ -164,7 +186,10 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 	front.Parent = limbs.Head
 	Build.weld(limbs.Head, front)
 	for name, part in
-		Face.build(model, { Brow = BROW, BrowWidth = 1.05, BrowHeight = 1.05, Lid = skin, LidShare = 0.46 })
+		Face.build(
+			model,
+			{ Brow = BROW, BrowWidth = 1.16, BrowHeight = 1.3, BrowTilt = 3, Lid = skin, LidShare = 0.46 }
+		)
 	do
 		pieces[name] = part
 		local weld = part:FindFirstChildOfClass("Weld")

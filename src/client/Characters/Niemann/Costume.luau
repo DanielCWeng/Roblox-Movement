@@ -1,5 +1,6 @@
 --!strict
--- Wild Card's clothes: velvet blazer, open collar, white trousers, a head full of curls. docs/v3/characters/niemann.md
+-- Wild Card's clothes: a dark velvet blazer, open white collar, a mop of curls that falls into a sullen face.
+-- docs/v3/characters/niemann.md
 
 local Build = require("../../Model/Build")
 local Card = require("./Card")
@@ -11,25 +12,35 @@ local Marquee = require("./Marquee")
 local IVORY = Color3.fromRGB(246, 238, 222)
 local TROUSERS = Color3.fromRGB(236, 230, 226)
 local BOOTS = Color3.fromRGB(34, 28, 42)
-local HAIR = Color3.fromRGB(52, 33, 30)
-local HAIR_LIGHT = Color3.fromRGB(78, 50, 42)
-local LENS = Color3.fromRGB(26, 20, 40)
+local HAIR = Color3.fromRGB(68, 44, 34)
+local HAIR_LIGHT = Color3.fromRGB(102, 68, 48)
+local CARD = Color3.fromRGB(26, 20, 40)
 local METAL = Enum.Material.Metal
-local VELVET = 2.2 -- how much brighter than his Ink the cloth is
+local VELVET = 1.7 -- how much brighter than his Ink the cloth is
 
--- Curls: middle of each ball, seen from the head, and its width. The left half; the right one mirrors it a little lower.
+-- Curls: middle of each, seen from the head, and its width. No two sides alike: high on top, over the ears, into his face.
 local CURLS: { { number } } = {
-	{ 0.14, 0.72, -0.16, 0.5 },
-	{ 0.44, 0.62, -0.32, 0.42 },
-	{ 0.2, 0.86, 0.1, 0.56 },
-	{ 0.5, 0.64, 0.02, 0.52 },
-	{ 0.34, 0.66, 0.36, 0.56 },
-	{ 0.62, 0.34, 0.16, 0.44 },
-	{ 0.46, 0.3, 0.48, 0.5 },
-	{ 0.6, 0.04, 0.28, 0.38 },
-	{ 0.26, 0, 0.56, 0.5 },
-	{ 0.16, 0.4, 0.6, 0.46 },
-	{ 0.56, 0.44, -0.3, 0.34 },
+	{ -0.5, 0.44, -0.4, 0.4 },
+	{ -0.26, 0.5, -0.54, 0.42 },
+	{ 0.04, 0.47, -0.6, 0.38 },
+	{ 0.3, 0.54, -0.52, 0.44 },
+	{ 0.54, 0.46, -0.34, 0.42 },
+	{ -0.36, 0.8, -0.34, 0.54 },
+	{ 0.08, 0.86, -0.42, 0.54 },
+	{ 0.44, 0.78, -0.24, 0.52 },
+	{ -0.14, 1.0, -0.08, 0.6 },
+	{ 0.26, 0.96, 0.06, 0.58 },
+	{ -0.56, 0.68, 0.0, 0.56 },
+	{ 0.62, 0.6, 0.08, 0.5 },
+	{ -0.36, 0.86, 0.32, 0.58 },
+	{ 0.18, 0.84, 0.4, 0.6 },
+	{ -0.68, 0.36, 0.16, 0.44 },
+	{ 0.68, 0.3, 0.2, 0.44 },
+	{ -0.46, 0.4, 0.52, 0.56 },
+	{ 0.46, 0.42, 0.52, 0.56 },
+	{ 0, 0.5, 0.64, 0.54 },
+	{ -0.3, 0.04, 0.58, 0.48 },
+	{ 0.28, 0.02, 0.58, 0.5 },
 }
 
 local at, turn = CFrame.new, Build.turn
@@ -127,19 +138,19 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			velvet,
 			"Tail" .. letter
 		)
-		-- The collar: big wings over the lapels, a band round his neck.
+		-- The collar: wings over the lapels, a band round his neck.
 		add(
 			"UpperTorso",
 			"Block",
-			Vector3.new(0.56, 0.3, 0.08),
-			at(0.42 * side, 0.72, -0.66) * turn(0, 0, -32 * side),
+			Vector3.new(0.5, 0.25, 0.08),
+			at(0.42 * side, 0.64, -0.66) * turn(0, 0, -36 * side),
 			IVORY
 		)
 		add(
 			"UpperTorso",
 			"Block",
-			Vector3.new(0.12, 0.34, 0.9),
-			at(0.62 * side, 0.92, -0.06) * turn(0, 0, -16 * side),
+			Vector3.new(0.12, 0.26, 0.9),
+			at(0.64 * side, 0.86, -0.04) * turn(0, 0, -16 * side),
 			IVORY
 		)
 	end
@@ -179,40 +190,35 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	end
 
 	-- Curls: a lot of them.
-	disc("Head", 1.22, 0.4, at(0, 0.48, 0.06), HAIR)
-	add("Head", "Block", Vector3.new(1.06, 0.7, 0.3), at(0, 0.1, 0.44), HAIR)
+	disc("Head", 1.2, 0.3, at(0, 0.54, 0.06), HAIR)
+	add("Head", "Block", Vector3.new(1.06, 0.7, 0.3), at(0, 0.12, 0.44), HAIR)
 	for i, curl in CURLS do
-		for side = -1, 1, 2 do
-			local width = curl[4]
-			add(
-				"Head",
-				"Ball",
-				Vector3.one * width,
-				at(curl[1] * side, curl[2] + (if side > 0 then -0.05 else 0), curl[3]),
-				if (i + side) % 3 == 0 then HAIR_LIGHT else HAIR
-			)
-		end
+		add(
+			"Head",
+			"Ball",
+			Vector3.new(curl[4], curl[4] * 0.92, curl[4]),
+			at(curl[1], curl[2], curl[3]),
+			if i % 3 == 0 then HAIR_LIGHT else HAIR
+		)
 	end
-	-- One of them always falls into his face.
-	add("Head", "Ball", Vector3.new(0.3, 0.42, 0.26), at(-0.16, 0.5, -0.56) * turn(0, 0, 24), HAIR_LIGHT)
+	-- One of them always hangs lower than the rest.
+	add("Head", "Ball", Vector3.new(0.24, 0.4, 0.2), at(-0.12, 0.34, -0.62) * turn(0, 0, 24), HAIR_LIGHT)
 	for side = -1, 1, 2 do
 		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, -0.04, 0.02), skin)
 	end
-	for name, part in Face.build(model, { Brow = HAIR, BrowWidth = 1.05, BrowHeight = 1.1 }) do
+	-- Heavy brows, half a stare: that is his friendly face.
+	for name, part in
+		Face.build(model, {
+			Brow = HAIR,
+			BrowWidth = 1.12,
+			BrowHeight = 1.35,
+			BrowTilt = 7,
+			Lid = skin,
+			LidShare = 0.26,
+			MouthWidth = 0.84,
+		})
+	do
 		pieces[name] = part
-	end
-
-	-- Sunglasses, pushed up. He has never been seen to wear them on his nose.
-	local shades = at(0, 0.8, -0.44) * turn(52, 0, 0)
-	for side = -1, 1, 2 do
-		add("Head", "Block", Vector3.new(0.5, 0.32, 0.08), shades * at(0.29 * side, 0, 0) * turn(0, 0, -5 * side), LENS)
-		add(
-			"Head",
-			"Block",
-			Vector3.new(0.54, 0.06, 0.1),
-			shades * at(0.29 * side, 0.17, 0) * turn(0, 0, -5 * side),
-			gold
-		)
 	end
 
 	-- The lanyard.
@@ -226,7 +232,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		)
 	end
 	add("UpperTorso", "Block", Vector3.new(0.7, 0.88, 0.05), at(0, -0.52, -0.69), gold, "CardFrame", METAL)
-	local card = add("UpperTorso", "Block", Vector3.new(0.62, 0.8, 0.07), at(0, -0.52, -0.7), LENS, "Card")
+	local card = add("UpperTorso", "Block", Vector3.new(0.62, 0.8, 0.07), at(0, -0.52, -0.7), CARD, "Card")
 	Card.keep(model, card, maid)
 	Habits.keep(model, card, maid)
 	return pieces

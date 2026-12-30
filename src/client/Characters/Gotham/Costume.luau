@@ -1,18 +1,40 @@
 --!strict
--- Rookie Coach's clothes: varsity jacket, headset round the neck, whistle, a rolled lesson sheet. docs/v3/characters/gotham.md
+--[[
+	Rookie Coach's clothes: round dark glasses, a tuft of curls over shaved sides, a full short beard; a varsity jacket over a
+	lavender hoodie, headset round the neck, whistle, a rolled lesson sheet. docs/v3/characters/gotham.md
+]]
 
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local Glasses = require("../../Model/Glasses")
 local Pieces = require("../../Model/Pieces")
 
 local IVORY = Color3.fromRGB(242, 232, 213)
 local TROUSERS = Color3.fromRGB(44, 42, 58)
-local HAIR = Color3.fromRGB(46, 32, 28)
-local BEARD = Color3.fromRGB(62, 43, 36)
+local HAIR = Color3.fromRGB(38, 29, 29)
+local HAIR_LIGHT = Color3.fromRGB(62, 47, 44)
+local SHAVED = Color3.fromRGB(98, 76, 66) -- the sides: more skin than hair
+local BEARD = Color3.fromRGB(50, 37, 34)
+local FRAMES = Color3.fromRGB(30, 26, 34)
+local LENS = Color3.fromRGB(240, 214, 190)
 local HEADSET = Color3.fromRGB(34, 30, 44)
 local METAL = Enum.Material.Metal
 local FABRIC = Enum.Material.Fabric
+
+-- The tuft: middle of each curl, seen from the head, and its width. Highest at the front, nothing at the sides.
+local CURLS: { { number } } = {
+	{ -0.34, 0.74, -0.36, 0.38 },
+	{ -0.06, 0.8, -0.44, 0.42 },
+	{ 0.24, 0.79, -0.4, 0.4 },
+	{ 0.42, 0.7, -0.22, 0.34 },
+	{ -0.44, 0.7, -0.06, 0.36 },
+	{ -0.18, 0.86, -0.14, 0.46 },
+	{ 0.16, 0.88, -0.12, 0.46 },
+	{ 0.4, 0.72, 0.12, 0.4 },
+	{ -0.32, 0.74, 0.22, 0.44 },
+	{ 0.08, 0.76, 0.28, 0.5 },
+}
 
 local at, turn = CFrame.new, Build.turn
 
@@ -57,9 +79,11 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 	paint(TROUSERS, "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg")
 	paint(IVORY, "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftFoot", "RightFoot")
 
-	-- Jacket: open in front, so that the shirt shows. The two fronts are named because they fly when he awakens.
-	add("UpperTorso", "Block", Vector3.new(0.62, 1.5, 0.06), at(0, 0.02, -0.5), IVORY)
-	add("UpperTorso", "Block", Vector3.new(0.14, 0.62, 0.05), at(0, 0.32, -0.54), colors.Accent) -- lanyard
+	-- The hoodie, and the jacket open over it. The two fronts are named because they fly when he awakens.
+	local hoodie = Build.lighter(colors.Accent, 0.34)
+	local strings = Build.lighter(colors.Accent, 0.8)
+	add("UpperTorso", "Block", Vector3.new(0.62, 1.5, 0.06), at(0, 0.02, -0.5), hoodie, nil, FABRIC)
+	add("UpperTorso", "Block", Vector3.new(0.56, 0.34, 0.06), at(0, -0.5, -0.52), Build.darker(hoodie, 0.14)) -- its pocket
 	for side = -1, 1, 2 do
 		local front = if side < 0 then "FrontL" else "FrontR"
 		add("UpperTorso", "Block", Vector3.new(0.74, 1.62, 0.14), at(0.69 * side, 0, -0.52), jacket, front, FABRIC)
@@ -95,23 +119,45 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		add(`{sideName}Foot`, "Block", Vector3.new(0.97, 0.1, 1.4), at(0, -0.12, -0.14), knit)
 	end
 
-	-- Head: short hair with a wave at the front, strong brows, a beard like one brush stroke.
-	disc("Head", 1.27, 0.34, at(0, 0.5, 0.02), HAIR)
-	disc("Head", 1.14, 0.12, at(0, 0.7, 0.03), HAIR)
-	add("Head", "Block", Vector3.new(1.1, 0.7, 0.34), at(0, 0.14, 0.46), HAIR)
-	-- The wave, combed over to one side.
-	add("Head", "Block", Vector3.new(0.94, 0.24, 0.5), at(0, 0.6, -0.38) * turn(14, 0, 6), HAIR)
-	add("Head", "Block", Vector3.new(0.6, 0.2, 0.5), at(0.16, 0.78, -0.26) * turn(16, 0, 11), HAIR)
-	for side = -1, 1, 2 do
-		add("Head", "Block", Vector3.new(0.12, 0.5, 0.3), at(0.57 * side, 0.12, 0.04), BEARD) -- sideburns
-		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, 0, 0.14), Build.rgb(Costume.Skin)) -- ears
+	-- Head: a high forehead, shaved sides, all the hair on top; the beard goes all the way round.
+	local skin = Build.rgb(Costume.Skin)
+	disc("Head", 1.24, 0.2, at(0, 0.54, 0.03), SHAVED)
+	disc("Head", 1.12, 0.14, at(0, 0.66, 0.02), HAIR)
+	add("Head", "Block", Vector3.new(1.06, 0.66, 0.3), at(0, 0.14, 0.46), SHAVED)
+	for i, curl in CURLS do
+		add(
+			"Head",
+			"Ball",
+			Vector3.one * curl[4],
+			at(curl[1], curl[2], curl[3]),
+			if i % 3 == 2 then HAIR_LIGHT else HAIR
+		)
 	end
-	disc("Head", 1.25, 0.34, at(0, -0.4, 0), BEARD)
-	disc("Head", 1.16, 0.08, at(0, -0.61, 0), BEARD)
-	add("Head", "Ball", Vector3.new(0.5, 0.2, 0.1), at(0, -0.28, -0.6), Build.rgb(Costume.Skin)) -- the beard leaves the lips free
-	for name, part in Face.build(model, { Brow = HAIR, BrowWidth = 1.12, BrowHeight = 1.5, Radius = 0.64 }) do
+	for side = -1, 1, 2 do
+		add("Head", "Block", Vector3.new(0.1, 0.5, 0.44), at(0.575 * side, 0.26, 0.14), SHAVED) -- sideburns
+		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.63 * side, 0, 0.18), skin) -- ears
+	end
+	disc("Head", 1.25, 0.32, at(0, -0.42, 0), BEARD)
+	disc("Head", 1.14, 0.1, at(0, -0.61, 0), BEARD)
+	add("Head", "Block", Vector3.new(0.5, 0.16, 0.16), at(0, -0.62, -0.5), BEARD) -- fuller at the chin
+	add("Head", "Block", Vector3.new(0.5, 0.09, 0.12), at(0, -0.17, -0.595), BEARD) -- moustache
+	add("Head", "Ball", Vector3.new(0.4, 0.15, 0.1), at(0, -0.29, -0.6), skin) -- the beard leaves the lips free
+	for name, part in
+		Face.build(model, {
+			Brow = HAIR,
+			BrowWidth = 1.05,
+			BrowHeight = 1.35,
+			BrowUp = Glasses.BrowUp,
+			EyeOut = Glasses.EyeOut,
+			MouthWidth = 0.96,
+			Radius = 0.64,
+		})
+	do
 		pieces[name] = part
 	end
+	local glasses = Glasses.make({ Frame = FRAMES, Lens = LENS })
+	Build.attach(glasses, limbs.Head, CFrame.identity)
+	pieces.Glasses = glasses
 
 	-- The headset: round his neck, and a second one on his ears that shows when he awakens.
 	local worn = Pieces.prop("Headphones", 1.62, { Color = HEADSET, Trim = colors.Main })
@@ -126,14 +172,14 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		end
 	end
 
-	-- Whistle on a string.
+	-- Whistle on the string of the hoodie.
 	for side = -1, 1, 2 do
 		add(
 			"UpperTorso",
 			"Block",
 			Vector3.new(0.05, 0.72, 0.05),
 			at(0.17 * side, 0.36, -0.6) * turn(0, 0, 24 * side),
-			colors.Accent
+			strings
 		)
 	end
 	local whistle = Pieces.prop("Whistle", 0.34, { Color = colors.Main, Trim = IVORY })

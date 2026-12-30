@@ -55,6 +55,9 @@ a jolt. The server moves dummies with the same module.
 | Bodies | Fighters don't collide; closer than 2.2 studs they drift apart. Steps and slides stop 3.8 studs in front of somebody | A solid body in a brawl is a wall you can't see |
 | Vault | A sprint into something up to 4.5 studs goes over it in 16f, up to 8.5 you pull yourself up in 28f | Off in duels and domains, and in the settings |
 
+**Rolls, hops and climbs** are seen by everybody without a message: each client reads them off the bodies (`Control/Stunts`): a fall that ended,
+a rise faster than a jump with a wall in front. Their animations are in `Control/StuntPoses`; dust and a thud come with a high landing.
+
 **Sprint ends** when you attack, block, are hit, or move more than 55° away from forward with the lock on. After an attack it builds up again
 from the walk, 0.25 s later.
 

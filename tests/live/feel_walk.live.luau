@@ -151,6 +151,75 @@ return function(T: any)
 		end)
 	end)
 
+	T.describe("what the place makes of them", function()
+		-- Plays while A is moved about, on which screens?
+		local function acted(duel: any, script: string, seconds: number): (boolean, boolean)
+			local own, other = false, false
+			duel.a:script(script)
+			for _ = 1, math.ceil(seconds / FRAME) do
+				duel:run(FRAME)
+				for _, side in { duel.a, duel.b } do
+					local playing = duel.stage
+						:module(side.player, "Anim.Animator")
+						.isPlaying(side.modules.Bodies.get(duel.a.fighter.Id), "Action")
+					own, other = own or (playing and side == duel.a), other or (playing and side == duel.b)
+				end
+			end
+			T.eq(duel:problems(), "")
+			return own, other
+		end
+		local function onTower(): any
+			local duel = Duel.new({ ping = 0.08, distance = 60, lock = true })
+			for _, machine in { duel.stage.server, duel.a.player.client, duel.b.player.client } do
+				local block = machine.globals.Instance.new("Part")
+				block.Anchored = true
+				block.Size = roblox.Vector3.new(20, 20, 20)
+				block.CFrame = roblox.CFrame.new(0, 10, 0)
+				block.Parent = machine:service("Workspace")
+			end
+			duel.stage.server.scheduler:spawn(function()
+				duel.stage:module("server", "Fight.Fighters").place(duel.a.fighter, roblox.CFrame.new(0, 20, -6))
+			end)
+			duel:run(0.5)
+			return duel
+		end
+		T.it("a high landing on the run is a roll, for everybody to see, and costs no speed", function()
+			local duel = onTower()
+			local own, other = acted(duel, "0.1 W:2", 1.6)
+			T.truthy(own, "no roll on the own screen")
+			T.truthy(other, "no roll on the other one")
+			T.truthy(speed(duel.a, duel:now()) > Feel.Walk.Speed, "stopped by the landing")
+		end)
+		T.it("and standing it takes a moment", function()
+			local duel = onTower()
+			duel.a:script("0.1 W:0.45")
+			duel:run(1.5)
+			duel.a:script("0 W:1")
+			local before = duel.a:at("own", duel:now()).at
+			local down
+			for _, one in duel.a.own do
+				down = down or (one.at.Y < 3.1 and one.t > 0.6 and one.t)
+			end
+			T.truthy(down, `still at {before}`)
+			T.near(duel.a:covered("own", down + 2 * FRAME, down + 9 * FRAME), 0, 0.4, "studs while crouching")
+		end)
+		T.it("a hop and a climb are drawn on both screens", function()
+			for _, height in { 4, 8 } do
+				local duel = Duel.new({ ping = 0.08, distance = 200, lock = true })
+				for _, machine in { duel.stage.server, duel.a.player.client, duel.b.player.client } do
+					local block = machine.globals.Instance.new("Part")
+					block.Anchored = true
+					block.Size = roblox.Vector3.new(20, height, 4)
+					block.CFrame = roblox.CFrame.new(0, height / 2, -20)
+					block.Parent = machine:service("Workspace")
+				end
+				local own, other = acted(duel, "0.1 W:1.6", 1.8)
+				T.truthy(own, `nothing on the own screen at {height}`)
+				T.truthy(other, `nothing on the other screen at {height}`)
+			end
+		end)
+	end)
+
 	T.it("a body that really cheats is put back", function()
 		local duel = Duel.new({ ping = 0.08, distance = 200 })
 		local a = duel.a

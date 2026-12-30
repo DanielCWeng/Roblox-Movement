@@ -21,6 +21,7 @@ local Own = require("./Own")
 local Predict = require("./Predict")
 local Settings = require("../Modes/Settings")
 local ShiftLock = require("./ShiftLock")
+local Stunts = require("./Stunts")
 local Vibration = require("./Vibration")
 
 local function become(body: any)
@@ -38,6 +39,7 @@ local function frame(dt: number)
 	Predict.step()
 	Movement.step(dt)
 	Facing.step(dt)
+	Stunts.step()
 end
 
 return {

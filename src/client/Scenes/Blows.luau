@@ -84,4 +84,39 @@ function Blows.collide(a: Body?, b: Body?, point: ClientTypes.Spot): { Picture }
 	return list
 end
 
+-- Two worlds meet over everybody's heads: nobody is in these pictures, only the line between two colours.
+function Blows.seam(a: Body?, b: Body?): { Picture }
+	local mainA, _, inkA = Blows.colors(a)
+	local mainB, _, inkB = Blows.colors(b)
+	local function halves(left: Color3, right: Color3, line: Color3, wide: number): ClientTypes.Drawing
+		return function(canvas)
+			canvas:Block(1, 2.6, 0, 5.2, 6, 14, right)
+			canvas:Block(1, -2.6, 0, 5.2, 6, 14, left)
+			canvas:Block(12, 0, 0, wide, 6, 14, line)
+		end
+	end
+	return {
+		{
+			Paper = EBONY,
+			Ink = EBONY,
+			Cast = {},
+			Draw = Marks.all({
+				halves(inkA, inkB, IVORY, 0.05),
+				Marks.squares(mainA, { Size = 0.3, Out = true, Layer = 6 }),
+			}),
+		},
+		{
+			Paper = mainA,
+			Ink = EBONY,
+			Cast = {},
+			Draw = Marks.all({
+				halves(mainA, mainB, IVORY, 0.16),
+				Marks.cracks(IVORY, { Count = 12, Wide = 0.1, Layer = 14 }),
+				Marks.lines(EBONY, { Inner = 0.7, Layer = 8 }),
+			}),
+			Seconds = 0.1,
+		},
+	}
+end
+
 return Blows

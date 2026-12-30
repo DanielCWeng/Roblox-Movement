@@ -315,6 +315,7 @@ return Types.character({
 			Startup = 24,
 			Active = 8,
 			Recovery = 20,
+			Cut = true,
 			Cooldown = 14,
 			Hit = {
 				Damage = 17,
@@ -383,10 +384,15 @@ return Types.character({
 		},
 	},
 	Scenes = {
-		Ultimate = { Full = 5.2, Short = 2.7, WindUp = 1.25, Marks = { Hit = 3.5 }, ShortMarks = { Hit = 1.95 } },
-		Awakening = { Full = 3.1, Short = 1.6, Marks = {}, ShortMarks = {} },
-		BreakIn = { Full = 4.8, Short = 1, Marks = {}, ShortMarks = {} },
-		Finisher = { Full = 3.7, Short = 1.6, Marks = { Hit = 0.9 }, ShortMarks = { Hit = 0.7 } },
+		Ultimate = { Full = 5.59, Short = 2.99, WindUp = 1.25, Marks = { Hit = 3.59 }, ShortMarks = { Hit = 2.04 } },
+		Awakening = { Full = 3.25, Short = 1.75, Marks = {}, ShortMarks = {} },
+		BreakIn = { Full = 4.9, Short = 1, Marks = {}, ShortMarks = {} },
+		Finisher = { Full = 4.8, Short = 1.8, Marks = { Hit = 1.66 }, ShortMarks = { Hit = 1.31 } },
+		Strike = { Full = 1.8, Cut = true, Marks = {}, ShortMarks = {} },
+		Answer = { Full = 1.2, Cut = true, Marks = {}, ShortMarks = {} },
+		LastHit = { Full = 2.2, Cut = true, Marks = {}, ShortMarks = {} },
+		Entrance = { Full = 2.25, Cut = true, Marks = {}, ShortMarks = {} },
+		Victory = { Full = 2.25, Cut = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
 		Awakening = "No cameras.",

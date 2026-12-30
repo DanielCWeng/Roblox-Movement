@@ -174,7 +174,7 @@ return function(T)
 				end
 			end)
 			arena:frames(20)
-			assert(arena:cast(b, "M1", a))
+			assert(arena:cast(b, "M1_1", a))
 			local clashed = false
 			for _ = 1, 40 do
 				arena:frames(1)

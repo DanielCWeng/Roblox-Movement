@@ -118,13 +118,23 @@ export type Colors = { Body: Color3, Mark: Color3?, Ink: Color3? }
 --[[
 	The whole figure shrunk towards the lens by `share`: it looks the same and lies in front of everything else.
 	grow: studs added on every side, for the edge behind the ink. further: 1, or more for what lies behind.
+	keep: only what lies this near to a place, so that no raised hand hides a face in a close-up.
 ]]
-function Figures.flat(figure: Figure, lens: CFrame, share: number, colors: Colors, grow: number?, further: number?)
+function Figures.flat(
+	figure: Figure,
+	lens: CFrame,
+	share: number,
+	colors: Colors,
+	grow: number?,
+	further: number?,
+	keep: { At: Vector3, Studs: number }?
+)
 	figure.Shown = true
 	local wide, k = (grow or 0) * 2, share * (further or 1)
 	for _, one in figure.Copies do
 		local color = if one.Role == "Mark" then colors.Mark elseif one.Role == "Ink" then colors.Ink else colors.Body
-		if not color or not shown(one.Of) then
+		local off = keep ~= nil and (one.Of.Position - keep.At).Magnitude > keep.Studs
+		if not color or off or not shown(one.Of) then
 			one.Part.CFrame = Pool.Away
 			continue
 		end

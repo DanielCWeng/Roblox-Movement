@@ -19,7 +19,7 @@ local IVORY = Color3.fromRGB(243, 234, 214)
 ------------------------------------------------------------------------------------------------
 
 local PINS_AT = 0.42
-local PINNED = CFrame.new(0.9, 2.7, -5.4) * CFrame.Angles(math.rad(-66), math.rad(-14), 0)
+local PINNED = CFrame.new(0.5, 2.7, -3.3) * CFrame.Angles(math.rad(-64), math.rad(-10), 0)
 
 local function pointer(stage: Stage): Model
 	local pin = Pointer()
@@ -29,7 +29,7 @@ local function pointer(stage: Stage): Model
 end
 
 local function theThrow(stage: Stage)
-	stage:Impact(PINS_AT, Impacts.pin(Vector3.new(0.6, 1.5, -5.6)))
+	stage:Impact(PINS_AT, Impacts.pin(Vector3.new(0.6, 0.3, -4.7)))
 	stage:Strike(1, "ThePin", PINS_AT, { Fade = 0 })
 	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.5 })
 	stage:Pose(2, "Struck", { At = PINS_AT, Fade = 0, Speed = 0.4 })
@@ -45,7 +45,7 @@ local function theThrow(stage: Stage)
 		Vector3.new(12, 8, 12),
 		{ Color = BRASS, Glow = true, Count = 26, Size = 0.08 }
 	)
-	Air.dust(stage, PINS_AT, Vector3.new(0.6, 0, -5.8), 4)
+	Air.dust(stage, PINS_AT, Vector3.new(0.6, 0, -4.8), 3, { Count = 12 })
 	if not stage.Close then
 		return
 	end
@@ -66,18 +66,17 @@ end
 -- It still quivers. Nobody is hurt: it went through the shadow.
 local function pinned(stage: Stage)
 	stage:Pose(2, "Trapped")
-	stage:Pose(1, "ThePin", { From = 0.45, Speed = 0.3 })
 	stage:Rim(2, VIOLET, { Side = -1 })
 	stage:Focus(5, 3, 0.5)
 	Air.motes(stage, Vector3.new(0, 3, -5), Vector3.new(8, 7, 8), { Count = 30 })
 	stage:Once(0, function()
-		Fx.crack((stage.Origin * CFrame.new(0.8, 0, -6)).Position, 5)
+		Fx.crack((stage.Origin * CFrame.new(0.6, 0, -4.8)).Position, 5)
 	end)
 	if not stage.Close then
 		return
 	end
 	local pin = pointer(stage)
-	local shadow = Pool.take("Block", Vector3.new(1.7, 0.04, 6), stage.Origin * CFrame.new(0.4, 0.06, -7.6), {
+	local shadow = Pool.take("Block", Vector3.new(1.7, 0.04, 6), stage.Origin * CFrame.new(0.2, 0.06, -3.2), {
 		Color = Color3.fromRGB(26, 17, 48),
 	})
 	stage.Maid:Add(function()
@@ -118,7 +117,7 @@ local function theSnap(stage: Stage)
 	})
 	Air.shock(stage, SNAPS_AT, Vector3.new(0, 4.1, -2), 6, IVORY, 0.3, CFrame.Angles(math.pi / 2, 0, 0))
 	stage:Each(function(t)
-		stage:Place(2, CFrame.new(0, 0, -4.4 - 1.5 * Props.smooth((t - SNAPS_AT) / 0.6)) * CFrame.Angles(0, math.pi, 0))
+		stage:Place(2, CFrame.new(0, 0, -4.8 - 1.5 * Props.smooth((t - SNAPS_AT) / 0.6)) * CFrame.Angles(0, math.pi, 0))
 	end)
 end
 
@@ -143,6 +142,9 @@ local function theLastMove(stage: Stage)
 	stage:Shake(LAST_AT, Vector3.new(-0.5, 0.2, 0), 0.3, 6)
 	stage:Grade({ Saturation = -0.4, Contrast = 0.25, Brightness = -0.05 })
 	stage:Sound("SceneStop", LAST_AT)
+	stage:Each(function(t)
+		stage:Place(2, CFrame.new(0, 0, -5.6 - 2.4 * Props.out((t - LAST_AT) / 0.3)) * CFrame.Angles(0, math.pi, 0))
+	end)
 	Air.motes(stage, Vector3.new(0, 4, -2), Vector3.new(10, 7, 10), { Count = 34 })
 end
 

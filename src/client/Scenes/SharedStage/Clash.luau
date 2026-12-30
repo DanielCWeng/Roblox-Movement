@@ -1,6 +1,8 @@
 --!strict
 -- Two Boards and One Board: two domains at once, and how it ends. Everything is in the colours of whoever they are.
 
+local Air = require("../Air")
+local Blows = require("../Blows")
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Dome = require("../../Model/Dome")
@@ -45,6 +47,8 @@ local function sameTime(stage: Stage)
 	stage:Sound("Riser")
 	for index = 1, 2 do
 		stage:Pose(index, "Domain")
+		-- Each in the light of the other one's world.
+		stage:Rim(index, (Blows.colors(stage.Cast[3 - index])), { Side = if index == 1 then -1 else 1 })
 	end
 	if not stage.Close then
 		return
@@ -82,6 +86,9 @@ end
 local ROWS, SHUT = 6, 0.72 -- seconds until the two lids meet
 local function twoLids(stage: Stage)
 	stage:World("Open")
+	stage:Impact(SHUT, Blows.seam(stage.Cast[1], stage.Cast[2]))
+	stage:Shake(SHUT, Vector3.new(0.2, 1.4, 0), 0.4, 3)
+	Air.dust(stage, SHUT, Vector3.new(0, 0, MIDDLE), 20, { Count = 26, Size = 4 })
 	stage:Pose(1, "Domain", { From = 1 })
 	stage:Pose(2, "Domain", { From = 1 })
 	if not stage.Close then
@@ -143,6 +150,7 @@ end
 local function lineUp(stage: Stage)
 	for index = 1, 2 do
 		stage:Pose(index, "Fists")
+		stage:Rim(index, WARM, { Side = if index == 1 then 1 else -1 })
 	end
 	stage:Sound("ClockSlap", 0.3)
 	if not stage.Close then
@@ -169,6 +177,10 @@ end
 
 -- The winner is the first of the cast.
 local function itGives(stage: Stage)
+	stage:Impact(0, Blows.hit(stage.Cast[1], { Of = 2, Part = "UpperTorso" }))
+	stage:Shake(0, Vector3.new(-0.5, 0.1, 0), 0.3, 4)
+	stage:Rim(1, WARM, { Side = -1 })
+	stage:Rim(2, WARM, { Side = 1 })
 	stage:Pose(1, "Stare")
 	stage:Pose(2, "Struck", { Speed = 0.4 })
 	stage:Sound("BoardGroan")

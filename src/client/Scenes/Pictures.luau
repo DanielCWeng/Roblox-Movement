@@ -36,6 +36,7 @@ export type Sheet = {
 
 local BRIGHT = 0.35 -- a paper at least this bright counts as a flash
 local FIGURES_AT, FIGURES_DEEP = Canvas.depth(Canvas.BEHIND + 4), 1.08 -- the farthest limb; the edge lies this much deeper
+local AROUND = 1.2 -- studs: what a close-up shows around its part
 local EDGE = 0.12
 local EBONY = Color3.fromRGB(30, 27, 34)
 
@@ -117,6 +118,29 @@ function Pictures.sheet(
 		return figure
 	end
 
+	-- In a close-up the lens may stand inside a raised hand: the figures themselves are out of the picture meanwhile.
+	local gone: { BasePart } = {}
+	local function clearTheWay(yes: boolean)
+		if yes and #gone == 0 then
+			for _, body in cast :: { [number]: Body } do
+				for _, part in body.Model:GetDescendants() do
+					if part:IsA("BasePart") and part.LocalTransparencyModifier == 0 then
+						part.LocalTransparencyModifier = 1
+						table.insert(gone, part)
+					end
+				end
+			end
+		elseif not yes and #gone > 0 then
+			for _, part in gone do
+				part.LocalTransparencyModifier = 0
+			end
+			gone = {}
+		end
+	end
+	maid:Add(function()
+		clearTheWay(false)
+	end)
+
 	local function hideFigures()
 		for _, list in { inks, edges } do
 			for _, figure in list do
@@ -147,12 +171,16 @@ function Pictures.sheet(
 				end
 			end
 		end
+		local close = picture.Close
+		local body = close and cast[close.Of]
+		local part = body and body.Model:FindFirstChild((close :: any).Part, true) :: BasePart?
+		local keep = if close and part then { At = part.Position, Studs = close.Around or AROUND } else nil
 		for index, figure in there do
 			local share = FIGURES_AT / FIGURES_DEEP / far
-			Figures.flat(figure, lens, share, { Body = ink, Mark = eyes, Ink = ink })
+			Figures.flat(figure, lens, share, { Body = ink, Mark = eyes, Ink = ink }, nil, nil, keep)
 			if edge then
 				local outline = figureOf(edges, index, figure.Body, false)
-				Figures.flat(outline, lens, share, { Body = edge }, picture.EdgeWidth or EDGE, FIGURES_DEEP)
+				Figures.flat(outline, lens, share, { Body = edge }, picture.EdgeWidth or EDGE, FIGURES_DEEP, keep)
 			end
 		end
 	end
@@ -160,6 +188,7 @@ function Pictures.sheet(
 	return {
 		Begin = function(_, lens, fov)
 			begin(lens, fov)
+			clearTheWay(false)
 			hideFigures()
 		end,
 		Finish = function()
@@ -186,6 +215,7 @@ function Pictures.sheet(
 				paper, ink = EBONY, picture.Paper -- too many bright ones in this second: the negative of it
 			end
 			canvas:Fill(Screen.calm(paper))
+			clearTheWay(picture.Close ~= nil)
 			drawFigures(picture, lens, ink, picture.Edge, picture.Eyes or paper)
 			if picture.Draw then
 				self:Draw(picture.Draw, picture.Point, index * 7 + 3, u, lens, fov)

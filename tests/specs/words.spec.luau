@@ -138,6 +138,14 @@ return function(T)
 			for _, task in Config.Game.Tasks do
 				look("Tasks", task.Text)
 			end
+			for _, good in Config.Goods do
+				look("Goods", good.Name)
+				look("Goods", good.Hint)
+			end
+			for _, badge in Config.Game.Badges do
+				look("Badges", badge.Name)
+				look("Badges", badge.Task)
+			end
 			for _, badge in Config.Art.Badges do
 				look("Badges", badge.Name)
 			end

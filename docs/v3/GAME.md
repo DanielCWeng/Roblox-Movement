@@ -1,0 +1,252 @@
+# The game around the fight
+
+From joining to leaving. Owners: MODES (rules, server, `client/Modes`), INTERFACE (`client/Screens`). Numbers: `Config/Game.luau`, `Config/Goods.luau`, `Config/Settings.luau`.
+How screens look: [ART.md](ART.md), section 7.
+
+## 1. In one paragraph
+
+You land on a table full of people who are fighting, as a character that is easy, next to a dummy. No menu stands in front of it. Beat somebody, get a streak, get a paper crown, get hunted. If you like somebody,
+shake hands and settle it on a board of your own. All six characters are free, from the first second. What you earn is for show: titles, emotes, colours. Nothing makes you stronger, nothing is random.
+
+**The three loops:** 20 to 40 s: one fight. 10 min: a streak, three tasks, a duel. Weeks: ranks, titles for each character, duel rating, secrets.
+
+## 2. States
+
+`ClientState.State.Phase` says which; each has a screen.
+
+| Phase | What you see | What you can do | How it ends |
+|---|---|---|---|
+| Loading | The logo (a chess clock ticking), a line of advice, a bar that is honest | Wait. Never longer than 8 s, then in with what is there | Body and profile are ready |
+| Title | *First visit only:* 2.5 s flight over the Table to your body, the logo, "Press anything" | Skip at once | Any button |
+| Choosing | Character select over a live picture of the stage; the world goes on | Look at characters, play | Fight or Back |
+| Playing | HUD | Everything | |
+| KnockedOut | K.O. card over a slow camera around where you fell | Again, change character, watch | 3 s, or "Again" from 1.2 s |
+| Watching | Somebody else's back, their name and vitals | Next, previous, back in | Back in |
+
+Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `Training`, `Tutorial`) and add their own strips to the HUD.
+
+## 3. Joining and choosing
+
+1. The server accepts, loads the profile (at most 20 s; you play meanwhile) and puts you on the map **right away** with your last character. First time: Rookie Coach at the edge of the Board, tower ahead, the lone king 28 studs in front of you.
+2. First time: the flight and the logo, then an offer in a small panel at the edge, not in the middle: **"New here? One minute."** *Show me* / *I know how this goes*. It goes away by itself after 12 s or with the first hit.
+3. Returning: a line "Welcome back, Knight" with today's tasks for 6 s.
+4. Safe for 4 s after each spawn, a thin paper frame around the body; ends at your first attack.
+
+**Character select** (from the menu, the K.O. card, a bust in the Rotunda, or before a duel). Not during a fight: 5 s without a hit; in between the button counts down.
+- All six stand side by side on a shelf in the light of the lamp, drawn as their figures. The chosen one steps forward, does its pose, says one line as subtitle.
+- Right: name, role, one sentence, difficulty in one to five pawns, the four skills + special + passive with sign, name, hint, labels. Pointing at a skill plays it on the figure (`MovePlayer.preview`). Tab "Awakened" shows the second kit.
+- Below: your K.O.s and titles with them, their other set of colours if owned.
+- **Fight** changes at once: in town you reappear at the nearest free spot; in a duel it counts for the next round.
+- Order: Rookie Coach, Knight Visitor, Bored King, Quick Draw, Cold Warrior, Wild Card (`Order`). Nothing is locked, no "coming soon".
+
+## 4. In town
+
+- **Up to 20 players**, everybody against everybody. Friends can hurt each other. Safe only: right after spawning, in menus that cover the picture (max. 30 s, not within 5 s after a hit), in scenes.
+- **K.O.:** goes to whoever did the most damage in the last 15 s; 20 damage or more is an assist. Leaving or resetting within 10 s of a hit is a K.O. for them.
+- **What the winner gets:** `#` badge, sound, +1, Pawns and XP small at the edge, 25 health. No forced pause. A finisher scene only if the K.O. move is one.
+- **What the loser gets:** 3 s. The K.O. card: by whom, with which move, how much damage each move did (three lines), one useful sentence (section 5). *Again* (big), *Change*, *Watch*. After 3 s it's *Again* by itself; the setting isn't needed because "Change" and "Watch" stop the clock.
+- **Spawn:** the point farthest from other fighters of twelve, at least 45 studs from the nearest.
+- **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
+- **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
+- **Running away:** the chase dash. Healing starts only after 8 s without a fight.
+- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating.
+
+## 5. After a K.O.: one useful sentence
+
+Picked by the server from what happened, first match wins: guard broken → "You blocked for four seconds. Blocks break. Dash out sideways." · hit from behind while blocking → "Blocks only cover the front." · hit by CAN'T BLOCK → "{Move} goes through blocks. Jump or dash." · escape not used with ≥ 6 s → "You had {n} s on your clock.
+Dash while you're down." · awakening ready and unused → "Your meter was full. G." · big move whiffed right before → "They waited for {Move} to miss." · two attackers → "Two of them? Dash even while stunned: that's the burst." · otherwise nothing. Never the same twice in a row; none after 50 K.O.s against you with this character.
+
+## 6. Duels
+
+One against one, on a board of your own, in the same server.
+
+**Asking.** Hold E for 0.4 s next to somebody (25 studs), or the player list → *Duel*. The other gets a card at the edge with your name, character, rating: **Shake hands** / **Not now**, 15 s. It never covers the middle and never takes the mouse. Ask again after 8 s. A setting decides who may ask. Whoever is in a fight sees the card only once the fight is over.
+Gamepad: D-pad left accepts while the card is visible; on touch the card is a button.
+
+| Stage | Seconds | What happens |
+|---|---|---|
+| Asked | ≤ 15 | Asker sees "Waiting for {name}" and can take it back |
+| Waiting | until a board is free | Both go on playing in town: "Board free in about {n}" |
+| Countdown | 1.2 + 3 | A tile curtain closes, both stand 36 studs apart, hands are shaken in the distance (2 poses), 3, 2, 1 on the big clock, **"Start the clocks."** Both can turn, not move |
+| Fighting | ≤ 99 | Full health, cooldowns ready, clocks full. Eval 0 in the first round and carried over later |
+| (time over) | ≤ 20 | **Sudden death:** both lose 5 health per second, blocking doesn't matter |
+| BetweenRounds | 3 | Winner of the round poses, score on the board. Changing character is possible |
+| Result | ≤ 12 | "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
+
+- Best of 3. Both fall on the same tick: the round is a draw and is played again; after two of those the duel is ½-½.
+- Cutscenes are always short (CUTSCENES.md). The K.O. of the last round is shown in full to both.
+- Leaving: loss, nobody waits. Disconnect in the countdown: no result. If the server closes: no result.
+- **Watching:** from the player list or the big board in the Playing Hall: free camera behind either one. Spectators are heard as paper crowd.
+- **Rating** starts at 1000, floor 100, K 32 (16 after 30 games), normal Elo formula, at most 3 rated duels against the same player per day. In the interface it's called "Duel rating". Not rated: private servers with changed rules, sparring partners.
+- After it: back to where you were, 4 s safe.
+- A duel with a sparring partner: at a board in the Bays, three strengths, same rules, no rating.
+
+## 7. Training
+
+The place is described in MAP.md. Rules here:
+- Board at each bay, hold E: *Dummy does:* Stand, Block, Block after first hit, Hit back, Dash, Throw, Jump. *Partner:* Easy, Normal, Hard, any character. *For me:* no cooldowns, full meter, endless awakening. *Show:* frame bar, hit boxes, damage and stun numbers. All only valid inside the bay and only for you.
+- Frame bar: the last two moves as coloured strips (wind-up, active, recovery), with "you're free {n} frames earlier/later".
+- **Combo lessons:** three verified routes per character (`tests/Combos.luau` → list on the move page). Each shows the buttons, lights them up when it's time, and says at which step it broke. No reward except a tick.
+- Dummies heal when left alone for 5 s. K.O.s here count for nothing.
+
+## 8. The tutorial
+
+Offered once, playable again from the menu any time. **60 s**, at the lone king, in the running world, with real buttons in the language of your device. Every step waits for you, offers help after 10 s, ends by itself after 40 s and can be skipped. One line of text at a time.
+
+| Step | Line | Done when |
+|---|---|---|
+| Hit | "Hit him. Hold it." | 4 hits in a string |
+| Lock | "Press Shift. Now you look where you hit." (touch: the lock button; gamepad: R3) | Lock switched on |
+| Launch | "Again, and hold jump on the last one." | An uppercut |
+| Skill | "Your best trick is on 2." | THE ROOOOK! hits |
+| Block | "He hits back now. Hold F." | One hit blocked |
+| Parry | "Press F just before it lands." | One parry, or 4 tries ("That comes with time.") |
+| Escape | "When you're down: Q. It costs you clock." | One escape |
+| Awaken | "Your meter is full. G." | Awakened, then 10 s of fun with it |
+
+Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them.
+
+## 9. What stays
+
+- **Rank** from K.O.s: Pawn 0, Knight 50, Bishop 200, Rook 500, Queen 1000, King 2500, Grandmaster 10 000. Shown as a piece next to the name.
+- **Level** from XP; each one 100 Pawns. Level n → n + 1 costs 200 + 40 n: level 10 after about an evening. XP per K.O. 50, assist 20, duel 120 / 40, task 150. The same victim counts fully 5 times in 10 minutes, then a tenth.
+- **Three tasks a day**, the same for all, new at 00:00 UTC. 50 Pawns and 150 XP each, counted by the server, paid at once. No streak for coming back daily, no punishment for being away.
+- **Titles:** four per character in their data files, plus the ranks and: *Paper Crown* (streak 5), *Handshake* (first duel won), *Half a Point Each* (Double King Walk), *Looked Under the Table* (all secrets). One is worn over the name, in its colour.
+  A character's plug-in reports with `Events.Deed`; those with `Duel = true` are counted by `server/Modes/Titles`.
+- **Boards in the Playing Hall and in the menu:** K.O.s, longest streak, duel rating, top 50 of all time, refreshed every 90 s; plus "this server".
+- **Roblox badges:** `Config.Game.Badges`, eight. They work without ids as cards of our own; when the owner enters an id, the Roblox badge is given too.
+
+**Pawns:** K.O. 5, assist 2, duel 15 / 5, task 50, level 100, secret 200, tutorial 150, first visit of the day 100. That's about 600 on a good evening: two emotes, or one thing with weight.
+
+## 10. The Pawn Shop, emotes
+
+- Five shelves: emotes, title colours, K.O. effects, trails, costume colours. Everything can be tried on the figure first. A price, a button, no countdown, no "only today", no random boxes.
+- Robux: products (three sizes of Pawns) and passes are prepared. **Without an id they aren't shown at all.** `server/Modes/Purchases` handles `ProcessReceipt` exactly once per receipt, stored in the profile.
+- **Emotes:** hold B (gamepad D-pad right, touch the button): wheel with 8 fields; let go on a field to play. Moving, attacking, jumping or being hit ends it. Shared emotes are free or in the shop. Of a character's own four the first two are free, the third comes at 10 and the fourth at 25 K.O.s with them.
+  Two-person emotes (Handshake, Curtain Call, King Shuffle, A Present, Autograph) show the other a small "E".
+- K.O. effects and trails are drawn by `client/Modes/Cosmetics` from the profile's `Worn`, which the server puts on the model as attributes. They're never larger than 8 studs and never last longer than 1.5 s, and stay off in duels for the opponent if they chose Effects Low.
+- **Win pose:** after a streak announcement or a won round the character's `Win`.
+
+## 11. Screens
+
+Each is one module in `client/Screens/`; the frame of the interface (`Screens/Kit`) gives panels, tiles, lists, sliders, focus for gamepad, sizes. All work with mouse, gamepad and touch. Esc / B always goes one step back.
+
+| Screen | Opens with | Contains |
+|---|---|---|
+| Loading | by itself | Logo, bar, advice |
+| Title | first visit | Logo, "Press anything" |
+| Hud | Playing | ART.md, section 7 |
+| Touch | device Touch | Buttons, and the editor for moving them |
+| Reticle | lock, gamepad | Reticle, sign over the lock-on target |
+| WorldTags | always | Name plates, health, badges, damage numbers, status signs, edge arrow to the crown |
+| Subtitles | always | Lines, scene titles, letterbox bars |
+| Announce | events | Streaks, district names (first time only), Express warning, ends of domains |
+| Toasts | events | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
+| KnockoutCard | KnockedOut | Section 4 |
+| Characters | menu, card, bust | Section 3 |
+| Menu | M / Start | Tiles: Fight on, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
+| Moves | menu, Bays | Every move of the character with numbers in plain words, combos, labels explained, statuses |
+| Players | Tab / View | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
+| DuelCard | request | Shake hands / Not now |
+| DuelHud | duel | Two health bars at the top, score as squares, big clock, countdown |
+| DuelResult | end | Section 6 |
+| Watch | Watching | Name, vitals small, next/previous, Back in |
+| Training | board in the bay | Section 7; strip with the frame bar |
+| Lesson | tutorial | One line, key picture, progress in squares, skip |
+| Tasks, Titles, Shop, Boards | menu | Lists |
+| EmoteWheel | B | 8 fields; from the menu: fill the fields |
+| Settings | menu | Four pages from `Config/Settings`; every change works at once; "Back to normal" per page |
+| PrivateServer | menu, owner | `Config.Game.PrivateServer.Options` |
+| Problem | trouble | One sentence and what you can do: profile not loaded ("Nothing will be saved this time"), server closing, lost connection |
+
+**Rule for menus in a running fight:** the menu covers the right 60 % at most; you keep standing there and can be hit within 5 s of the last blow. Characters, Shop, Settings protect you after that, for 30 s at most.
+
+## 12. Words
+
+| We say | not |
+|---|---|
+| K.O., "takes" | kill, killed, dead |
+| Eval, meter; full = M1 | ultimate, energy |
+| Awaken | transform |
+| "Set the board." | any call from an anime |
+| Domain only in code and docs; in the game "the inside", or its name | domain expansion |
+| Chess clock, escape | evasive |
+| Pawns | cash, coins |
+| Lesson | tutorial |
+| Again | respawn |
+| Shake hands | accept |
+
+Buttons are verbs in sentence case. Numbers as digits. No exclamation mark except where a character speaks or a badge does. Errors say what you can do. All text in English for now, collected in data files and `Screens/Words.luau` so that it can be translated.
+
+## 13. Between client and server
+
+**Fields of `ClientState.State`** (server → client, channel `Mode`: `{ Field = name, Value = value }`, or `{ Toast = kind, Data = {...} }`). `ClientState.Changed` fires with the field's name. Always the entire field, never parts of it.
+
+| Field | Contents |
+|---|---|
+| Phase | Section 2 |
+| Profile, ProfileSafe | What this player may see of `Config.Game.NewProfile`; false = nothing is saved |
+| Players | One row per player; sent on change, at most once a second |
+| Character | The one played now or next |
+| Knockout | Last K.O. against me: By, ByName, Move, Damage, ReadyAt, `Moves` (three lines), `Tip` |
+| Duel, Requests | Section 6; Requests: incoming, oldest first |
+| Training | InBay, Dummy, Difficulty |
+| Tutorial | Step (names of section 8), Progress, Goal; nil when not running |
+| Tasks | Today's three |
+| Boards | `Knockouts`, `Streak`, `Rating`: up to 50 lines each |
+| Watching | Fighter id |
+| PrivateServer | Only there |
+
+Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?, Id, Name}, `Secret` {Id, Found, Of}, `Badge` {Id, Name}, `Streak` {Name, Count}, `Crown` {Name, On}, `Offer` {} (tutorial), `Error` {Text}.
+
+**Requests with `ClientState.ask(name, value)`.** The server answers with changed fields or an `Error` toast. Unknown names and impossible wishes are ignored.
+
+| Name | Value | Allowed when |
+|---|---|---|
+| Ready | | Once, when the client has drawn its first picture |
+| OpenChoosing / CloseChoosing | | Not in a fight |
+| Play | character id | Choosing, KnockedOut, between rounds |
+| Again | | KnockedOut, after 1.2 s |
+| Watch | user id, 0 = stop | KnockedOut, Watching, or 5 s without a fight |
+| WatchNext | 1 or -1 | Watching |
+| Duel | user id | Both in town, setting of the other allows it |
+| DuelAnswer | true / false (oldest request) | A request is open |
+| DuelCancel | | I asked |
+| DuelRematch | true / false | Result |
+| Dummy | mode of `Practice.Dummy.Modes` | In a bay |
+| Sparring | "Easy", "Normal", "Hard", "Stop" | In a bay or at a board there |
+| SparringCharacter | character id | same |
+| TrainingOption | "NoCooldowns", "FullMeter", "EndlessAwakening" (switches) | In a bay |
+| PracticeTogether | | In a bay with another player |
+| Lesson | "Start", "Skip", "Stop" | Not in a duel |
+| Emote | id | Alive, owned, not in a fight move |
+| JoinEmote | fighter id | Within 8 studs |
+| WheelSet | "slot:id", e.g. "3:Think" | Owned |
+| Buy | id from `Config.Goods` | Enough Pawns, not owned |
+| Wear | "kind:id", empty id takes off; costume colours "CostumeColors/Gotham:ColorsGotham" | Owned |
+| TitleSet | title id or "" | Earned |
+| Setting | "id=value" with the value as JSON, at most 64 characters | Id exists, value within its range |
+| ButtonPlace | "Button:x:y" in thousandths of the safe area | Known button |
+| PrivateOption | "id=value" | Owner of the private server |
+
+## 14. Saved data
+
+- `ProfileStore` with session lock, store "Players", key = user id, version 1. New fields come from `NewProfile` by `Reconcile`; old ones are never renamed. Changes in shape are done by numbered steps in `server/Modes/Profiles`.
+- Only `server/Modes` writes. Everything a player gets goes through `Profiles.give(player, reward)`, which also writes the toast.
+- Could not be loaded within 20 s: an empty profile that never saves, and `ProfileSafe = false`. In Studio without API access: a mock store, no warning, no waiting.
+- Personal data: user id only. On a deletion request the entry under this key is removed (`Profiles.erase`, run from the server console).
+- Boards: three `OrderedDataStore`s, written when somebody leaves and every 5 minutes.
+
+## 15. Servers
+
+- 20 players, preferred 16. Private servers free of charge, options for the owner; with changed options nothing is earned.
+- Before a shutdown: a card for 10 s, everything saved, duels end without result.
+- Nobody writes free text anywhere. Names of players appear as Roblox gives them (display name), hidden by the streamer setting ("Player 3").
+- Nobody is kicked for lag. Kicked are only clients that send broken messages by the thousand.
+- No links out, no codes from outside, no chat commands.
+
+## 16. How it's checked
+
+1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune.
+2. **Viewer:** every screen at 1280×720, 844×390 and 1024×768 (tablet) with the longest names and in the setting for colour blindness; no overlap, nothing under 48 px on touch, everything reachable by gamepad focus.
+3. **By a person in Studio:** the first five minutes as a stranger; a duel with a friend; buying with test products as soon as ids exist.

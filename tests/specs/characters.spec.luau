@@ -66,6 +66,9 @@ return function(T)
 				T.truthy(moves[character.Special], "special")
 				T.truthy(character.Health >= 90 and character.Health <= 110, "health")
 				T.truthy(#character.Emotes == 4 and #character.Titles == 4, "four emotes, four titles")
+				for _, title in character.Titles do
+					T.truthy(title.Goal >= 1, `{title.Id} needs a Goal`)
+				end
 				T.truthy(character.Domain ~= nil or character.Ultimate ~= nil, "a domain or an ultimate")
 				if character.Domain then
 					T.truthy(moves.Domain and moves.Domain.Kind == "Domain", "the cast of the domain")

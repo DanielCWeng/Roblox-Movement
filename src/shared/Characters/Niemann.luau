@@ -348,10 +348,10 @@ return Types.character({
 		{ Id = "CollarFlick", Name = "Collar Flick", Hint = "Dust. Not anymore." },
 	},
 	Titles = {
-		{ Id = "WildCard", Name = "Wild Card", Task = "Win a K.O. with each of the five cards" },
-		{ Id = "StillLeading", Name = "Still Leading", Task = "Lose three rounds and win the fourth" },
-		{ Id = "Speaks", Name = "Speaks for Itself", Task = "Land the tap 100 times and never look back" },
-		{ Id = "Encore", Name = "Encore", Task = "Win two rounds of the show in a row" },
+		{ Id = "WildCard", Name = "Wild Card", Task = "Win a K.O. with each of the five cards", Goal = 5 },
+		{ Id = "StillLeading", Name = "Still Leading", Task = "Lose three rounds and win the fourth", Goal = 1 },
+		{ Id = "Speaks", Name = "Speaks for Itself", Task = "Land the tap 100 times and never look back", Goal = 100 },
+		{ Id = "Encore", Name = "Encore", Task = "Win two rounds of the show in a row", Goal = 1 },
 	},
 	Sparring = {
 		Range = 9,

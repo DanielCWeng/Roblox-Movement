@@ -1,0 +1,115 @@
+--!strict
+--[[
+	Goods: everything the Pawn Shop sells, in the order it is shown. Looks only. Owner: MODES.
+	Prices are in Pawns. A good evening of play earns about 600. Free things cost 0 and are owned from the start.
+]]
+
+export type Good = {
+	Id: string, -- saved in profiles: never rename
+	Kind: "Emote" | "TitleColor" | "KnockoutEffect" | "WalkTrail" | "CostumeColors",
+	Name: string,
+	Hint: string,
+	Price: number,
+	Character: string?, -- for costume colours
+	Colors: { { number } }?, -- title colour, or Main, Accent and Ink of a costume
+}
+
+local function costume(character: string, name: string, hint: string, main, accent, ink): Good
+	return {
+		Id = `Colors{character}`,
+		Kind = "CostumeColors",
+		Name = name,
+		Hint = hint,
+		Price = 600,
+		Character = character,
+		Colors = { main, accent, ink },
+	}
+end
+
+local Goods: { Good } = {
+	-- Emotes for everybody. Each character's own four are in its data file.
+	{ Id = "Wave", Kind = "Emote", Name = "Wave", Hint = "Hello, opponent.", Price = 0 },
+	{ Id = "Bow", Kind = "Emote", Name = "Bow", Hint = "Before or after.", Price = 0 },
+	{ Id = "Clap", Kind = "Emote", Name = "Polite Clap", Hint = "Three claps. No more.", Price = 0 },
+	{ Id = "Handshake", Kind = "Emote", Name = "Handshake", Hint = "Someone may take it.", Price = 0 },
+	{
+		Id = "Resign",
+		Kind = "Emote",
+		Name = "I Resign",
+		Hint = "Tips over a king. Then picks it up again.",
+		Price = 300,
+	},
+	{
+		Id = "Think",
+		Kind = "Emote",
+		Name = "Long Think",
+		Hint = "Sits on nothing, chin on hand. Forever.",
+		Price = 300,
+	},
+	{ Id = "DrawOffer", Kind = "Emote", Name = "Draw?", Hint = "Holds up a sign. Nobody ever says yes.", Price = 300 },
+	{ Id = "Spectator", Kind = "Emote", Name = "Popcorn", Hint = "For other people's fights.", Price = 300 },
+	{ Id = "Statue", Kind = "Emote", Name = "Just a Pawn", Hint = "Stands very still as a wooden piece.", Price = 450 },
+	{ Id = "CanCan", Kind = "Emote", Name = "Caro-Can-Can", Hint = "A solid opening. With kicks.", Price = 450 },
+	{ Id = "TrioBow", Kind = "Emote", Name = "Curtain Call", Hint = "Up to four people can join in.", Price = 450 },
+
+	{ Id = "TitleMint", Kind = "TitleColor", Name = "Mint", Hint = "", Price = 150, Colors = { { 92, 184, 142 } } },
+	{ Id = "TitleSky", Kind = "TitleColor", Name = "Sky", Hint = "", Price = 150, Colors = { { 126, 178, 206 } } },
+	{
+		Id = "TitleRaspberry",
+		Kind = "TitleColor",
+		Name = "Raspberry",
+		Hint = "",
+		Price = 150,
+		Colors = { { 214, 96, 146 } },
+	},
+	{ Id = "TitleBrass", Kind = "TitleColor", Name = "Brass", Hint = "", Price = 400, Colors = { { 217, 164, 65 } } },
+
+	{
+		Id = "KoTopple",
+		Kind = "KnockoutEffect",
+		Name = "Topple",
+		Hint = "They turn into a piece and fall over.",
+		Price = 0,
+	},
+	{ Id = "KoBox", Kind = "KnockoutEffect", Name = "Back in the Box", Hint = "A lid closes over them.", Price = 800 },
+	{
+		Id = "KoStamp",
+		Kind = "KnockoutEffect",
+		Name = "0-1",
+		Hint = "The result is stamped on the floor.",
+		Price = 800,
+	},
+	{
+		Id = "KoPigeons",
+		Kind = "KnockoutEffect",
+		Name = "Pigeons",
+		Hint = "They become six paper pigeons.",
+		Price = 800,
+	},
+	{
+		Id = "KoPromotion",
+		Kind = "KnockoutEffect",
+		Name = "Fanfare",
+		Hint = "A pawn is crowned. Not theirs.",
+		Price = 1200,
+	},
+
+	{
+		Id = "TrailSquares",
+		Kind = "WalkTrail",
+		Name = "Squares",
+		Hint = "Two colours, one after the other.",
+		Price = 500,
+	},
+	{ Id = "TrailNotes", Kind = "WalkTrail", Name = "Scoresheet", Hint = "Leaves your moves behind.", Price = 500 },
+	{ Id = "TrailHoofs", Kind = "WalkTrail", Name = "Hoof Prints", Hint = "Always two and one.", Price = 500 },
+
+	costume("Gotham", "Red Pen", "The strict version.", { 224, 96, 72 }, { 240, 214, 170 }, { 52, 24, 28 }),
+	costume("Witty", "Moon Shift", "He works nights there.", { 150, 214, 255 }, { 128, 92, 190 }, { 22, 22, 50 }),
+	costume("Magnus", "Winter", "Even less interested.", { 206, 222, 232 }, { 120, 146, 170 }, { 20, 28, 40 }),
+	costume("Hikaru", "Night Bus", "The late, late stream.", { 255, 170, 90 }, { 120, 220, 255 }, { 26, 16, 34 }),
+	costume("Fischer", "Brown Suit", "The other good one.", { 206, 190, 168 }, { 96, 60, 40 }, { 40, 32, 28 }),
+	costume("Niemann", "Second Night", "Sold out as well.", { 130, 232, 214 }, { 232, 90, 90 }, { 20, 30, 50 }),
+}
+
+return Goods

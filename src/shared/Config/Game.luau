@@ -93,16 +93,9 @@ Game.Tasks = {
 Game.TasksPerDay = 3
 
 --[[
-	The Pawn Shop. Price is in Pawns, the currency you earn by playing. Product and Pass stay empty until Daniel
-	makes them; anything without a number simply isn't offered. No random boxes, ever.
+	The Pawn Shop sells the things in Config.Goods for Pawns, the currency you earn by playing. What costs Robux has no
+	id until the owner makes the product; anything without an id simply isn't offered. No random boxes, ever.
 ]]
-Game.Shop = {
-	Emotes = { Price = 300 },
-	TitleColors = { Price = 150 },
-	KnockoutEffects = { Price = 800 },
-	WalkTrails = { Price = 500 },
-	CostumeColors = { Price = 600 },
-}
 Game.Products = {
 	PawnsSmall = { Id = nil :: number?, Pawns = 500 },
 	PawnsMedium = { Id = nil :: number?, Pawns = 1500 },
@@ -146,12 +139,13 @@ Game.NewProfile = {
 	Assists = 0,
 	BestStreak = 0,
 	Duels = { Won = 0, Lost = 0, Drawn = 0, Rating = 1000 },
-	Characters = {} :: { [string]: { Knockouts: number, Falls: number, Titles: { string } } },
+	-- Deeds: progress towards each title, or the keys already counted.
+	Characters = {} :: { [string]: { Knockouts: number, Falls: number, Deeds: { [string]: any } } },
 	LastCharacter = "Gotham",
-	Titles = {} :: { string },
-	Title = "",
+	Titles = {} :: { string }, -- earned, by id
+	Title = "", -- worn
 	Owned = {} :: { string },
-	Worn = {} :: { [string]: string },
+	Worn = {} :: { [string]: string }, -- kind of goods to id; costume colours by "CostumeColors/<character>"
 	Wheel = { "Wave", "Bow", "Clap", "Handshake" },
 	Tasks = { Day = 0, Progress = {} :: { [string]: number }, Paid = {} :: { string } },
 	Badges = {} :: { string },

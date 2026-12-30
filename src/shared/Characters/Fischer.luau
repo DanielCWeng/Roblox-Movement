@@ -374,10 +374,16 @@ return Types.character({
 		{ Id = "CheckLights", Name = "Too Bright", Hint = "Looks at every lamp. Is not happy with any." },
 	},
 	Titles = {
-		{ Id = "BestByTest", Name = "Best by Test", Task = "Land Best by Test 500 times" },
-		{ Id = "SixNil", Name = "Six-Nil", Task = "Take six points without a K.O. against you" },
-		{ Id = "BackRoomTitle", Name = "Back Room", Task = "Walk into 20 domains that weren't yours" },
-		{ Id = "Ovation", Name = "Standing Ovation", Task = "Win a duel without losing a round, 25 times" },
+		{ Id = "BestByTest", Name = "Best by Test", Task = "Land Best by Test 500 times", Goal = 500 },
+		{ Id = "SixNil", Name = "Six-Nil", Task = "Take six points without a K.O. against you", Goal = 1 },
+		{ Id = "BackRoomTitle", Name = "Back Room", Task = "Walk into 20 domains that weren't yours", Goal = 20 },
+		{
+			Id = "Ovation",
+			Name = "Standing Ovation",
+			Task = "Win a duel without losing a round, 25 times",
+			Goal = 25,
+			Duel = true,
+		},
 	},
 	Sparring = {
 		Range = 7,

@@ -38,7 +38,16 @@ export type State = {
 	ProfileSafe: boolean, -- false: could not be loaded, nothing will be saved; say so
 	Players: { PlayerRow },
 	Character: string,
-	Knockout: { By: number?, ByName: string, Move: string, Damage: number, ReadyAt: number }?, -- my last one
+	-- The last K.O. against me. Moves: the three that hurt most. Tip: one useful sentence, GAME.md, section 5
+	Knockout: {
+		By: number?,
+		ByName: string,
+		Move: string,
+		Damage: number,
+		ReadyAt: number,
+		Moves: { { Name: string, Damage: number } },
+		Tip: string?,
+	}?,
 	Duel: Duel?,
 	Requests: { { From: number, Name: string, Rating: number, EndsAt: number } },
 	Training: { InBay: number?, Dummy: string?, Difficulty: string? },
@@ -51,7 +60,7 @@ export type State = {
 
 local ClientState = {
 	Changed = Signal.new() :: Signal.Signal<string>, -- the name of the field
-	Toast = Signal.new() :: Signal.Signal<string, { [string]: any }>, -- kind, data: Rewards, Level, Title, Secret, Badge, Error
+	Toast = Signal.new() :: Signal.Signal<string, { [string]: any }>, -- kind and its data
 }
 
 ClientState.State = {

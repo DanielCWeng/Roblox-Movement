@@ -321,10 +321,16 @@ return Types.character({
 		{ Id = "GiftBox", Name = "A Present", Hint = "Hands over a knight. Someone may take it." },
 	},
 	Titles = {
-		{ Id = "FullPieceDown", Name = "Full Piece Down", Task = "Win a duel round below 10 health" },
-		{ Id = "OneScream", Name = "One Scream", Task = "Awaken 25 times" },
-		{ Id = "GiantSlayer", Name = "Giant Slayer", Task = "Defeat someone else's Big King" },
-		{ Id = "Unionised", Name = "The Knights Have Unionised", Task = "Sacrifice 200 knights" },
+		{
+			Id = "FullPieceDown",
+			Name = "Full Piece Down",
+			Task = "Win a duel round below 10 health",
+			Goal = 1,
+			Duel = true,
+		},
+		{ Id = "OneScream", Name = "One Scream", Task = "Awaken 25 times", Goal = 25 },
+		{ Id = "GiantSlayer", Name = "Giant Slayer", Task = "Defeat someone else's Big King", Goal = 1 },
+		{ Id = "Unionised", Name = "The Knights Have Unionised", Task = "Sacrifice 200 knights", Goal = 200 },
 	},
 	Sparring = {
 		Range = 18,

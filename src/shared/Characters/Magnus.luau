@@ -335,10 +335,10 @@ return Types.character({
 		{ Id = "KingShuffle", Name = "King Shuffle", Hint = "Two people. One step forward, one step back." },
 	},
 	Titles = {
-		{ Id = "Principle", Name = "Matter of Principle", Task = "Shrug off 100 hits with armour" },
-		{ Id = "TenThreats", Name = "Ten Threats", Task = "Make 50 skills slip" },
-		{ Id = "Denim", Name = "Denim", Task = "Win ten duels" },
-		{ Id = "BareBoard", Name = "Bare Board", Task = "Trade off all four skills in one Endgame" },
+		{ Id = "Principle", Name = "Matter of Principle", Task = "Shrug off 100 hits with armour", Goal = 100 },
+		{ Id = "TenThreats", Name = "Ten Threats", Task = "Make 50 skills slip", Goal = 50 },
+		{ Id = "Denim", Name = "Denim", Task = "Win ten duels", Goal = 10, Duel = true },
+		{ Id = "BareBoard", Name = "Bare Board", Task = "Trade off all four skills in one Endgame", Goal = 1 },
 	},
 	Sparring = {
 		Range = 7,

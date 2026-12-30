@@ -354,10 +354,16 @@ return Types.character({
 		{ Id = "KingFlip", Name = "King Flip", Hint = "Flips a king and catches it. Mostly." },
 	},
 	Titles = {
-		{ Id = "ThirtyMinutes", Name = "Thirty Minutes Late", Task = "Awaken with a minute left in a duel" },
-		{ Id = "ArrowArtist", Name = "Arrow Artist", Task = "Hit three people with one Fifteen Arrows" },
-		{ Id = "Premover", Name = "Premover", Task = "Dodge 100 punches with Time Edge" },
-		{ Id = "FiftyTwo", Name = "Fifty-Two", Task = "Land all 52 hits of Bullet Brawl 52 times" },
+		{
+			Id = "ThirtyMinutes",
+			Name = "Thirty Minutes Late",
+			Task = "Awaken with a minute left in a duel",
+			Goal = 1,
+			Duel = true,
+		},
+		{ Id = "ArrowArtist", Name = "Arrow Artist", Task = "Hit three people with one Fifteen Arrows", Goal = 1 },
+		{ Id = "Premover", Name = "Premover", Task = "Dodge 100 punches with Time Edge", Goal = 100 },
+		{ Id = "FiftyTwo", Name = "Fifty-Two", Task = "Land all 52 hits of Bullet Brawl 52 times", Goal = 52 },
 	},
 	Sparring = {
 		Range = 5,

@@ -9,6 +9,7 @@ return {
 	Fight = require("@self/Fight"), -- health, eval, awakenings, domains, scenes, K.O.s
 	Practice = require("@self/Practice"), -- dummies and the sparring partner
 	Game = require("@self/Game"), -- streaks, duels, levels, prices, saved data
+	Goods = require("@self/Goods"), -- what the Pawn Shop sells
 	Place = require("@self/Place"), -- where things are on the map
 	Art = require("@self/Art"), -- colours, fonts, badges
 	Settings = require("@self/Settings"), -- what a player can change

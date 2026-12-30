@@ -376,10 +376,16 @@ return Types.character({
 		{ Id = "Pointer", Name = "Read the Board", Hint = "Points at the sign: it says ROOK." },
 	},
 	Titles = {
-		{ Id = "RookDonor", Name = "Rook Donor", Task = "Miss THE ROOOOK! 50 times" },
-		{ Id = "TotallyWinning", Name = "Totally Winning", Task = "Lose a duel after being 60 health ahead" },
-		{ Id = "Teacher", Name = "The Teacher", Task = "Land three Stunners in one En Passant" },
-		{ Id = "ThreeHundred", Name = "Three Hundred?!", Task = "Bring someone down to 300" },
+		{ Id = "RookDonor", Name = "Rook Donor", Task = "Miss THE ROOOOK! 50 times", Goal = 50 },
+		{
+			Id = "TotallyWinning",
+			Name = "Totally Winning",
+			Task = "Lose a duel after being 60 health ahead",
+			Goal = 1,
+			Duel = true,
+		},
+		{ Id = "Teacher", Name = "The Teacher", Task = "Land three Stunners in one En Passant", Goal = 1 },
+		{ Id = "ThreeHundred", Name = "Three Hundred?!", Task = "Bring someone down to 300", Goal = 1 },
 	},
 	Sparring = {
 		Range = 5,

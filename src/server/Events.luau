@@ -16,6 +16,8 @@ return {
 	HitLanded = Signal.new() :: Signal.Signal<FightTypes.Blow>, -- every outcome, also blocked and dodged
 	KnockedOut = Signal.new() :: Signal.Signal<Fighter, Fighter?, { Fighter }>, -- victim, who gets it, assists
 	Awakened = Signal.new() :: Signal.Signal<Fighter>,
+	-- Counts towards the title of that id (Character.Titles). With a key it counts once per key, e.g. one per card.
+	Deed = Signal.new() :: Signal.Signal<Fighter, string, number, string?>,
 	DomainOpened = Signal.new() :: Signal.Signal<FightTypes.Domain>,
 	DomainClosed = Signal.new() :: Signal.Signal<FightTypes.Domain, string>,
 	SceneStarted = Signal.new() :: Signal.Signal<string, { Fighter }>, -- name, who is locked in it

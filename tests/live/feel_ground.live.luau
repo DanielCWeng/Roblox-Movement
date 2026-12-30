@@ -94,9 +94,17 @@ return function(T: any)
 				T.near(duel.a:covered("own", duel.start + 0.8, duel.start + 1.5) / 0.7, Feel.Walk.SprintSpeed, 2.5)
 			end)
 			T.it(`a front dash {name} goes as far as on the flat, and isn't a leap`, function()
-				local duel, most = along(way.Build, down, "0.05 Q+W", 0.7)
+				local duel, most = along(way.Build, down, "0.05 Q+W", 0.9)
 				T.truthy(most <= 1.4, `{most} studs over the floor`)
 				T.near(duel.a:covered("own", duel.start, duel:now()), Feel.Dash.Front.Distance + 0.5, 1)
+				-- B sees them run ahead of their body, but on the floor.
+				local ground = duel.stage:module("server", "Body.Ground")
+				for _, one in duel.a.seen do
+					if one.t > duel.start then
+						local floor = ground.under(one.at + Vector3.new(0, 5, 0), 60)
+						T.near(one.at.Y - FEET - floor.Y, 0, 1.5, `on B's screen, feet over the floor at {one.t}`)
+					end
+				end
 			end)
 		end
 	end
@@ -135,20 +143,6 @@ return function(T: any)
 						T.truthy(one.at.Z > WALL + 0.6, `{WALL - one.at.Z} studs into the wall at {one.t}`)
 					end
 					T.near(b.seen[#b.seen].at.Z, b.own[#b.own].at.Z, 0.05)
-				end)
-			end
-		end
-		for _, way in WAYS do
-			for _, down in { false, true } do
-				T.it(`a dash {if down then "down" else "up"} {way.Name} has its feet on the floor`, function()
-					local duel = along(way.Build, down, "0.05 Q+W", 0.9)
-					local ground = duel.stage:module("server", "Body.Ground")
-					for _, one in duel.a.seen do
-						if one.t > duel.start then
-							local floor = ground.under(one.at + Vector3.new(0, 5, 0), 60)
-							T.near(one.at.Y - FEET - floor.Y, 0, 1.5, `feet over the floor at {one.t}`)
-						end
-					end
 				end)
 			end
 		end

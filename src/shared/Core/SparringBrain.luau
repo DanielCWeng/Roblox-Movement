@@ -46,6 +46,7 @@ export type Phase = "Off" | "Neutral" | "Approach" | "Attack" | "Pause"
 export type View = {
 	now: number,
 	distance: number, -- flat distance to the player
+	punchRange: number?, -- from here its first punch lands; nil: AttackRangeStuds
 	selfCanAct: boolean, -- not stunned, in hitstop, ragdolled, getting up, cutscene-locked or dead
 	selfStunned: boolean, -- stunned / ragdolled / getting up (got hit), as opposed to its own hitstop
 	selfBusy: boolean, -- in the middle of a move
@@ -277,6 +278,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 	end
 	local cfg = b.cfg
 	local now = view.now
+	local near: number = view.punchRange or cfg.AttackRangeStuds
 
 	-- Knocked down: maybe ragdoll-escape (one roll per knockdown, acted on a reaction later, Clock permitting).
 	if view.selfRagdolled then
@@ -305,7 +307,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 	local targetOpen = not view.targetDown and now >= b.wakeReactAt
 
 	-- Stepping into range.
-	if view.distance <= cfg.AttackRangeStuds then
+	if view.distance <= near then
 		if not b.inRangeSince then
 			b.inRangeSince = now
 			b.rangeReactAt = now + delay(b)
@@ -450,7 +452,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 			b.opener, b.skillReactAt = rollSkill(b), nil
 		end
 	elseif b.phase == "Approach" then
-		table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.AttackRangeStuds * 0.8 })
+		table.insert(out, { Type = "Walk", Mode = "Range", Range = near * 0.8 })
 		if not targetOpen or guarding or now - b.phaseSince > cfg.ApproachGiveUpSeconds then
 			toNeutral(b, now)
 		else
@@ -483,8 +485,8 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		end
 	elseif b.phase == "Attack" then
 		local swings = view.selfSwingSerial - b.swingsAtStart
-		if view.distance > cfg.AttackRangeStuds then
-			table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.AttackRangeStuds * 0.8 })
+		if view.distance > near then
+			table.insert(out, { Type = "Walk", Mode = "Range", Range = near * 0.8 })
 		else
 			table.insert(out, { Type = "Walk", Mode = "Hold" })
 		end
@@ -502,7 +504,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		elseif not view.selfBusy and swings >= cfg.ComboHits then
 			setPhase(b, "Pause", now)
 			b.pauseUntil = now + cfg.PostComboPauseSeconds
-		elseif not view.selfBusy and (not targetOpen or view.distance > cfg.AttackRangeStuds + cfg.ChaseSlackStuds) then
+		elseif not view.selfBusy and (not targetOpen or view.distance > near + cfg.ChaseSlackStuds) then
 			-- Knocked them down, or they got away: stop the string and give them a moment.
 			setPhase(b, "Pause", now)
 			b.pauseUntil = now + cfg.PostComboPauseSeconds

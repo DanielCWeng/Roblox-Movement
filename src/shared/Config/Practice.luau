@@ -70,6 +70,7 @@ Practice.Sparring = {
 
 	WalkSpeed = 16,
 	AttackRangeStuds = 4.5,
+	PunchInsideStuds = 5, -- whoever has a longer punch begins farther out: so far inside its reach
 	ChaseSlackStuds = 3,
 	SpacingStuds = 10,
 	SpacingToleranceStuds = 2,

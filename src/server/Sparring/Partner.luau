@@ -142,6 +142,12 @@ local function skillsOf(fighter: Fighter): { Skill }
 	return skills
 end
 
+-- A little inside the reach of the punch it would start with.
+local function punchRange(fighter: Fighter): number
+	local style = if fighter.Style then `:{fighter.Style}` else ""
+	return MoveReach.of(Characters.move(fighter.Character.Id, `M1_1{style}`)) - RULES.PunchInsideStuds
+end
+
 local function awakenWithin(fighter: Fighter): number?
 	local rules = Config.Fight.Awakening
 	local now = Fighters.time(fighter)
@@ -184,6 +190,7 @@ local function view(partner: Partner, target: Fighter): SparringBrain.View
 	return {
 		now = os.clock(),
 		distance = Driver.flat(target.Root.Position - own.Root.Position).Magnitude,
+		punchRange = punchRange(own),
 		selfCanAct = Driver.isFree(own),
 		selfStunned = isRagdolled or FighterState.isGettingUp(own.State, now) or FighterState.isStunned(own.State, now),
 		selfBusy = own.Cast ~= nil,

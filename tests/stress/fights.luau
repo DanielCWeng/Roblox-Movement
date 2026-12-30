@@ -75,10 +75,11 @@ local lengths: { number } = {}
 local sources: { [string]: { [string]: { Damage: number, Used: number, Hit: number } } } = {}
 local combos: { { Text: string, Damage: number, Seconds: number } } = {}
 local odd: { string } = {}
-local totals: { [string]: { Fights: number, Won: number, Seconds: number, Awakened: number, Domains: number } } = {}
+local totals: { [string]: { Fights: number, Won: number, Seconds: number, Awakened: number, Domains: number, Left: number } } =
+	{}
 for _, id in CHARACTERS do
 	wins[id], sources[id] = {}, {}
-	totals[id] = { Fights = 0, Won = 0, Seconds = 0, Awakened = 0, Domains = 0 }
+	totals[id] = { Fights = 0, Won = 0, Seconds = 0, Awakened = 0, Domains = 0, Left = 0 }
 	for _, other in CHARACTERS do
 		wins[id][other] = { Won = 0, Lost = 0, Drawn = 0 }
 	end
@@ -182,6 +183,9 @@ events.KnockedOut:Connect(function(victim)
 	if side and other and fight and not fight.Winner then
 		fight.Winner = table.find(fight.Sides, other)
 		fight.EndedAt = stage:now()
+		local left = other.Fighter.State.hp / other.Fighter.State.maxHp
+		totals[other.Id].Left += left
+		totals[side.Id].Left -= left
 	end
 end)
 
@@ -368,7 +372,9 @@ print(
 		share(0.9)
 	)
 )
-print("\nwon against (rows beat columns)")
+print(
+	"\nwon against (rows beat columns); then won in all, and how much health they had more at the end, in % of a life"
+)
 print(string.format("%-9s", "") .. table.concat(CHARACTERS, "  "))
 for _, id in CHARACTERS do
 	local cells = {}
@@ -382,8 +388,9 @@ for _, id in CHARACTERS do
 		string.format("%-9s", id)
 			.. table.concat(cells, "  ")
 			.. string.format(
-				"   %3.0f %%  awakened %d, domains %d",
+				"   %3.0f %%  %+3.0f  awakened %d, domains %d",
 				100 * sum.Won / math.max(1, sum.Fights),
+				100 * sum.Left / math.max(1, sum.Fights),
 				sum.Awakened,
 				sum.Domains
 			)

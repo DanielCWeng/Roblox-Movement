@@ -36,7 +36,7 @@ The last playable version (one character, two dummies) is `ChessShenanigans.rbxl
 | Special | R | D-pad up | Button |
 | Awaken, then domain | G | D-pad down | Button when ready |
 | Shift lock | Left Shift | R3 | Button |
-| Emotes, players, menu | B, Tab, M | D-pad right, View, Start | Buttons |
+| Emotes, menu, players | B, M, Tab | D-pad right, D-pad left, in the menu | Buttons |
 
 ## For people who write code
 

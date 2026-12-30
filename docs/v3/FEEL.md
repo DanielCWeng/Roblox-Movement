@@ -212,8 +212,8 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
 | Jump | Space | A | Roblox's place, ours to draw |
 | Lock | Left Shift | R3; with an enemy near the middle: lock on to them | Small button over the arc |
 | Emotes | B | D-pad right | Small, top right |
-| Players and duels | Tab | View | Small, top right |
-| Menu | M | Start | Small, top right |
+| Players and duels | Tab | in the menu | Small, top right |
+| Menu | M | D-pad left | Small, top right |
 | Use | E | hold X at a prompt | Tap the prompt |
 
 - Lock-on for gamepad: strength 6, range 85, lets go at 100 studs, when they are hidden for 1 s, or on R3. Right stick flicks to the next enemy.

@@ -61,7 +61,7 @@ Dash while you're down." · awakening ready and unused → "Your meter was full.
 One against one, on a board of your own, in the same server.
 
 **Asking.** Hold E for 0.4 s next to somebody (25 studs), or the player list → *Duel*. The other gets a card at the edge with your name, character, rating: **Shake hands** / **Not now**, 15 s. It never covers the middle and never takes the mouse. Ask again after 8 s. A setting decides who may ask. Whoever is in a fight sees the card only once the fight is over.
-Gamepad: D-pad left accepts while the card is visible; on touch the card is a button.
+Gamepad: while the card is visible, D-pad left accepts instead of opening the menu; on touch the card is a button.
 
 | Stage | Seconds | What happens |
 |---|---|---|
@@ -129,7 +129,8 @@ Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Pla
 
 ## 11. Screens
 
-Each is one module in `client/Screens/`; the frame of the interface (`Screens/Kit`) gives panels, tiles, lists, sliders, focus for gamepad, sizes. All work with mouse, gamepad and touch. Esc / B always goes one step back.
+Each is one module in `client/Screens/`; the frame of the interface (`Screens/Kit`) gives panels, tiles, lists, sliders, focus for gamepad, sizes. All work with mouse, gamepad and touch. Backspace, gamepad B or the key that opened a screen always goes one step back. **Esc and the gamepad's Start and View buttons belong to Roblox's own menu; nothing of ours may depend on them.**
+When it starts, `ScreensSystem` switches off Roblox's player list, health bar, backpack and emote wheel (`StarterGui:SetCoreGuiEnabled`); the chat stays, moved so that it covers nothing of ours, and Roblox's menu button top left stays free.
 
 | Screen | Opens with | Contains |
 |---|---|---|
@@ -144,9 +145,9 @@ Each is one module in `client/Screens/`; the frame of the interface (`Screens/Ki
 | Toasts | events | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
-| Menu | M / Start | Tiles: Fight on, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
+| Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
 | Moves | menu, Bays | Every move of the character with numbers in plain words, combos, labels explained, statuses |
-| Players | Tab / View | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
+| Players | Tab, menu | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
 | DuelCard | request | Shake hands / Not now |
 | DuelHud | duel | Two health bars at the top, score as squares, big clock, countdown |
 | DuelResult | end | Section 6 |

@@ -8,6 +8,7 @@
 local Clocks = require("./Clocks")
 local ComboChain = require("@game/ReplicatedStorage/Shared/Core/ComboChain")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local ExpectedHit = require("./ExpectedHit")
 local Facing = require("./Facing")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Motion = require("./Motion")
@@ -82,9 +83,9 @@ end
 -- The first active frame: does it touch somebody on this screen? Then stop for a moment and show a small flash.
 local function strike(cast: Own.Cast)
 	cast.Struck = true
-	local own, victim = Own.Body, Tries.touched(cast)
+	local own, victim = Own.Body, ExpectedHit.touched(cast)
 	if own and victim then
-		local stop = Tries.stopFrames(cast, victim.Body)
+		local stop = ExpectedHit.stopFrames(cast, victim.Body)
 		Clocks.expectStop(own.Id, stop / FPS)
 		OwnCast.Touched(cast.Id, cast.MoveId, victim.Body, victim.At)
 	elseif cast.Move.Kind == "FrontDash" then

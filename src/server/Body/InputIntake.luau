@@ -25,7 +25,7 @@ local Statuses = require("../Fight/Statuses")
 local Tell = require("../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
-type Press = { Button: string, Seq: number?, Until: number }
+type Press = { Button: string, Seq: number?, Until: number, Aim: FightTypes.Aim }
 type Hands = {
 	Waiting: Press?,
 	LastSeq: number, -- the newest press that has already been dealt with
@@ -56,13 +56,14 @@ end
 -- What a press does
 ------------------------------------------------------------------------------------------------
 
-local function dash(fighter: Fighter, seq: number?): (boolean, string?)
+-- By the stick as it was when the button went down: a flick to the side is over before a waiting press gets its turn.
+local function dash(fighter: Fighter, press: Press): (boolean, string?)
 	local state, now = fighter.State, Fighters.time(fighter)
 	local down = FighterState.isRagdolled(state, now)
 	if down or (FighterState.isStunned(state, now) and Escapes.canBurst(fighter)) then
-		return Escapes.press(fighter, fighter.Aim, seq)
+		return Escapes.press(fighter, press.Aim, press.Seq)
 	end
-	return Dashes.press(fighter, fighter.Aim, seq)
+	return Dashes.press(fighter, press.Aim, press.Seq)
 end
 
 local function move(fighter: Fighter, button: string, seq: number?): (boolean, string?)
@@ -99,7 +100,7 @@ end
 local function try(fighter: Fighter, press: Press): (boolean, string?)
 	local button = press.Button
 	if button == "Dash" or button == "Escape" then
-		return dash(fighter, press.Seq)
+		return dash(fighter, press)
 	elseif button == "Awaken" then
 		return awaken(fighter)
 	end
@@ -196,7 +197,12 @@ local function take(fighter: Fighter, button: string, down: boolean, seq: number
 		if old and old.Seq ~= seq then
 			refuse(fighter, old, "Replaced")
 		end
-		local press = { Button = button, Seq = seq, Until = now + Feel.Buffer.Frames / Feel.FPS }
+		local press: Press = {
+			Button = button,
+			Seq = seq,
+			Until = now + Feel.Buffer.Frames / Feel.FPS,
+			Aim = fighter.Aim,
+		}
 		own.Waiting = press
 		if button == "Dash" then
 			LateDefence.press(fighter, button, function()

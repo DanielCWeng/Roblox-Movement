@@ -192,8 +192,9 @@ function Input.listen()
 		end
 	end)
 	UserInputService.WindowFocusReleased:Connect(letGo)
-	ContextActionService:BindActionAtPriority("LockOn", function(_, state)
+	ContextActionService:BindActionAtPriority("LockOn", function(_, state, input)
 		if state == Enum.UserInputState.Begin then
+			setDevice(input.UserInputType) -- bound actions hear of a button before InputBegan does
 			Input.press("Lock", true)
 		end
 		return Enum.ContextActionResult.Sink

@@ -24,7 +24,8 @@ local Settings = require("../Modes/Settings")
 local ShiftLock = require("./ShiftLock")
 local Tries = require("./Tries")
 
-type Press = { Button: string, Seq: number, Until: number }
+-- Stick: as it was when the button went down, seen from the camera. The server goes by the same moment.
+type Press = { Button: string, Seq: number, Until: number, Stick: Vector3 }
 
 local Feel = Config.Feel
 local FPS = Feel.FPS
@@ -85,7 +86,7 @@ end
 local function attempt(press: Press): boolean
 	local button, seq = press.Button, press.Seq
 	if button == "Dash" or button == "Escape" then
-		local kind, direction, escapes = Tries.dash()
+		local kind, direction, escapes = Tries.dash(press.Stick)
 		if kind and direction then
 			dashesUnanswered += 1
 			if escapes then
@@ -138,7 +139,12 @@ function Predict.press(button: string, down: boolean)
 	-- Hammering a button that is still waiting repeats the same press, so the server doesn't count it twice.
 	local seq = if waiting and waiting.Button == button then waiting.Seq else lastSeq + 1
 	lastSeq = math.max(lastSeq, seq)
-	waiting = { Button = button, Seq = seq, Until = Own.time() + Feel.Buffer.Frames / FPS }
+	waiting = {
+		Button = button,
+		Seq = seq,
+		Until = Own.time() + Feel.Buffer.Frames / FPS,
+		Stick = Movement.stick(),
+	}
 	local look, target = Tries.aimOf(button)
 	Report.button(button, true, seq, look, target and target.Id)
 	try()
@@ -151,7 +157,7 @@ end
 -- Could this button do something now, as far as this client knows? Used for the look of the HUD as well.
 function Predict.canPress(button: string): boolean
 	if button == "Dash" or button == "Escape" then
-		return (Tries.dash()) ~= nil
+		return (Tries.dash(Movement.stick())) ~= nil
 	elseif button == "Block" then
 		return Tries.mayBlock()
 	end

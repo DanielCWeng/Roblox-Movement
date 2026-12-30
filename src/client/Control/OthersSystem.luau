@@ -10,10 +10,10 @@ local ClientTypes = require("../ClientTypes")
 local Clocks = require("./Clocks")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
+local Neighbours = require("./Neighbours")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Overlay = require("./Overlay")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
-local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
 type Body = ClientTypes.Body
@@ -24,17 +24,7 @@ local KICK = 14 -- studs per second a blow throws the upper body
 
 local function roomFor(body: Body): (Vector3, number) -> number
 	return function(direction, gap)
-		local here = Overlay.position(body)
-		local others = {}
-		for _, other in Bodies.all() do
-			if other ~= body and other.Model:GetAttribute("Downed") ~= true then
-				local way = Overlay.position(other) - here
-				if math.abs(way.Y) < 5 then
-					table.insert(others, { X = way.X, Z = way.Z })
-				end
-			end
-		end
-		return RoomAhead.studs(direction.X, direction.Z, others, gap)
+		return Neighbours.room(body, direction, gap)
 	end
 end
 

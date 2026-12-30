@@ -30,6 +30,7 @@ export type Mover = {
 	step: (Mover, dt: number, rate: number, walking: Vector3) -> (),
 	play: (Mover, path: Paths.Path, direction: Vector3, options: Options?) -> (),
 	stop: (Mover, reason: string?) -> (),
+	speed: (Mover) -> Vector3,
 	destroy: (Mover) -> (),
 }
 
@@ -113,6 +114,11 @@ function Mover.stop(self: any, reason: string?)
 		end
 		finish(self, reason or "Stopped")
 	end
+end
+
+-- The body's speed; right after a path, the speed that is left of it.
+function Mover.speed(self: any): Vector3
+	return self.left or self.root.AssemblyLinearVelocity
 end
 
 local function drive(self: any, velocity: Vector3, flatOnly: boolean)

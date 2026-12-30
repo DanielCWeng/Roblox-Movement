@@ -59,7 +59,7 @@ Feel.SpeedDuring = { M1 = 0.55, Skill = 0.35, Recovery = 0.55, Block = 0.45, Hit
 ]]
 Feel.M1 = {
 	SpareFrames = 10,
-	ChainWindowFrames = 24, -- press the next one this long after a swing ends, or the string starts over
+	ChainWindowFrames = 36, -- press the next one this long after a swing ends, or the string starts over
 	StringEndLockFrames = 60, -- after hit 4
 	BlockedRecoveryMultiplier = 2, -- a blocked swing recovers this much slower: the blocker gets a turn
 	StepStuds = 2.2, -- the step forward, added to the speed you already have

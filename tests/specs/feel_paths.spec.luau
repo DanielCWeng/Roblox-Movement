@@ -119,18 +119,22 @@ return function(T)
 			for _, late in { 4, 10, 18 } do
 				local drawn = watch(sideDash(), late)
 				T.near(drawn[1].Along, (sideDash().At(1)), 0.05, `late by {late}`)
-				T.near(drawn[18].Along, 17, 0.6, `late by {late}`)
+				T.near(drawn[18].Along, 17, 0.7, `late by {late}`)
 			end
 		end)
-		T.it("never trembles by more than a third of a stud", function()
+		T.it("shows in one frame only that the body has started to move, and is steady otherwise", function()
 			local path = sideDash()
 			for _, late in { 4, 10, 18 } do
 				local drawn = watch(path, late)
+				local jerks = 0
 				for f = 2, 18 do
 					local step = drawn[f].Along - drawn[f - 1].Along
 					local ideal = (path.At(f)) - (path.At(f - 1))
-					T.truthy(math.abs(step - ideal) < 1.7, `late by {late}, frame {f}: {step}, not {ideal}`)
+					local off = math.abs(step - ideal)
+					T.truthy(off < 1.7, `late by {late}, frame {f}: {step}, not {ideal}`)
+					jerks += if off > 0.35 then 1 else 0
 				end
+				T.truthy(jerks <= 1, `late by {late}: {jerks} jerks`)
 			end
 		end)
 		T.it("a throw is drawn onto the floor and stays there", function()

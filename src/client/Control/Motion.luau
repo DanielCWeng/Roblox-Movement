@@ -4,24 +4,21 @@
 	Owner: CORE_FEEL. A new motion replaces the old one; there is never more than one. The work is done by shared/Mover.
 ]]
 
-local Bodies = require("../Bodies")
 local Camera = require("../View/Camera")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Mover = require("@game/ReplicatedStorage/Shared/Mover")
+local Neighbours = require("./Neighbours")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Overlay = require("./Overlay")
 local Own = require("./Own")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
-local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
 type Body = ClientTypes.Body
 
 local Feel = Config.Feel
-local NEAR = 40
-local SAME_LEVEL = 5
 local AIM_AGAIN = 8 -- a throw may be bent this many studs to end where the server says it ends
 
 local Motion = {
@@ -31,35 +28,9 @@ local Motion = {
 local mover: Mover.Mover?
 local owner: number? -- the cast that started what is running
 
--- Somebody one can bump into: alive and on their feet.
-local function stands(body: Body, arena: any): boolean
-	local model = body.Model
-	return model:GetAttribute("Arena") == arena
-		and ((model:GetAttribute("Health") :: number?) or 1) > 0
-		and model:GetAttribute("Downed") ~= true
-end
-
--- Everybody near on the same level, seen from the own body, as they are drawn.
-function Motion.around(): { { X: number, Z: number } }
-	local list = {}
-	local own = Own.Body
-	if own then
-		local here = own.Root.Position
-		local arena = own.Model:GetAttribute("Arena")
-		for _, body in Bodies.all() do
-			if body ~= own and stands(body, arena) then
-				local way = Overlay.position(body) - here
-				if way.Magnitude < NEAR and math.abs(way.Y) < SAME_LEVEL then
-					table.insert(list, { X = way.X, Z = way.Z })
-				end
-			end
-		end
-	end
-	return list
-end
-
 local function room(direction: Vector3, gap: number?): number
-	return if gap then RoomAhead.studs(direction.X, direction.Z, Motion.around(), gap) else math.huge
+	local own = Own.Body
+	return if gap and own then Neighbours.room(own, direction, gap) else math.huge
 end
 
 local function lookFlat(): Vector3
@@ -111,6 +82,10 @@ end
 -- Is the body carried, so that the feet have no say? A step forward only adds to them.
 function Motion.isCarried(): boolean
 	return mover ~= nil and mover.Path ~= nil and mover.Path.Mode ~= "Add"
+end
+
+function Motion.speed(): Vector3
+	return if mover then mover:speed() else Vector3.zero
 end
 
 function Motion.direction(): Vector3

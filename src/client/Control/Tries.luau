@@ -24,7 +24,6 @@ local Movement = require("./Movement")
 local Overlay = require("./Overlay")
 local Own = require("./Own")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
-local Shapes = require("@game/ReplicatedStorage/Shared/Core/Shapes")
 local SoftTarget = require("@game/ReplicatedStorage/Shared/Core/SoftTarget")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
@@ -34,10 +33,7 @@ export type Plan = { MoveId: string, Move: Types.Move, Target: Body?, CooldownKe
 
 local Feel = Config.Feel
 local FPS = Feel.FPS
-local HALF = Config.Fight.Health.HurtboxHalfSize
-local RADIUS = (HALF[1] + HALF[3]) / 2
 local TARGET_RANGE, TARGET_DEGREES = 14, 60 -- as in Fight/Moves
-local MOST_STOP = 3 -- frames of hitstop we dare to show before the server has decided
 
 local Tries = {}
 
@@ -199,49 +195,6 @@ function Tries.aheadOf(cast: Own.Cast): number?
 	return nil
 end
 
-------------------------------------------------------------------------------------------------
--- The expected hit
-------------------------------------------------------------------------------------------------
-
--- The nearest body that the attack touches on this screen, and where.
-function Tries.touched(cast: Own.Cast): { Body: Body, At: Vector3 }?
-	local move, own = cast.Move, Own.Body
-	local hit = move.Hit or (move.Hits and move.Hits[1])
-	local shape = hit and hit.Shape
-	if not shape or not own or move.Family == "Projectile" then
-		return nil
-	end
-	local from = own.Root.Position
-	local at = CFrame.lookAt(from, from + Facing.direction())
-	local nearest, best = nil, math.huge
-	for _, body in Bodies.all() do
-		if not Aim.mayHurt(body) or (body.Model:GetAttribute("Downed") and not (hit :: Types.Hit).Grounded) then
-			continue
-		end
-		local there = Overlay.position(body)
-		local p = at:PointToObjectSpace(there)
-		local scale = body.Character.Scale or 1
-		local distance = (there - from).Magnitude
-		if distance < best and Shapes.touches(shape, p.X, p.Y, p.Z, RADIUS * scale, HALF[2] * scale) then
-			nearest, best = body, distance
-		end
-	end
-	if not nearest then
-		return nil
-	end
-	local there = Overlay.position(nearest)
-	return { Body = nearest, At = there + (from - there).Unit * 0.9 + Vector3.new(0, 0.4, 0) }
-end
-
-function Tries.stopFrames(cast: Own.Cast, victim: Body): number
-	local hit = cast.Move.Hit or (cast.Move.Hits and cast.Move.Hits[1])
-	local frames = (hit and hit.Stop) or 0
-	if victim.Model:GetAttribute("Blocking") then
-		frames *= Feel.Hitstop.BlockedMultiplier
-	end
-	return math.min(math.floor(frames + 0.5), MOST_STOP)
-end
-
 -- How much longer a blocked punch or strike leaves us open.
 function Tries.blockedExtra(cast: Own.Cast): number
 	if cast.Move.Kind == "FrontDash" then
@@ -294,12 +247,13 @@ local function mayLeaveCast(kind: string): boolean
 end
 
 -- What the dash button would do now: the kind and the direction. Third result: it is a way out of a stun or a fall.
-function Tries.dash(): (string?, Vector3?, boolean?)
+-- stick: as it was when the button went down.
+function Tries.dash(stick: Vector3): (string?, Vector3?, boolean?)
 	local state, now = Own.State, Own.time()
 	if not Own.Body or Own.Held or FighterState.isLocked(state, now) or state.dead then
 		return nil, nil, nil
 	end
-	local wish = Movement.wish()
+	local wish = Movement.inWorld(stick)
 	local down = FighterState.isRagdolled(state, now)
 	local stunned = FighterState.isStunned(state, now)
 	if (down or stunned) and now < Own.Burst then

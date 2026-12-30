@@ -49,7 +49,7 @@ a jolt. The server moves dummies with the same module.
 | Turning round | keeps 60 % of the speed and skids | |
 | Turning the body, lock off | 720° per second | |
 | Jump | 44 power: 4.9 studs, 0.45 s | Clears nothing by accident, dodges JUMP IT moves |
-| Forgiveness | 6f after an edge, 8f before landing | |
+| Forgiveness | 6f after an edge, 8f before landing; held, it jumps again on landing | |
 | In the air | You keep your speed; the stick changes it by 45 studs/s² | Momentum from a sprint jump is the reward for sprinting |
 | Landing from 14 studs or more | 10f crouch, or a roll without loss if you are moving | |
 | Bodies | Fighters don't collide; closer than 2.2 studs they drift apart. Steps and slides stop 3.8 studs in front of somebody | A solid body in a brawl is a wall you can't see |
@@ -107,7 +107,7 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 
 - **It is a real combo.** From contact to contact the attacker needs 24 to 30f; the stun is always at least 10f longer. That is 160 ms of
   spare for bad connections. A test checks it for every character.
-- **Chain window:** 24f after a swing's active frames. Holding the button keeps going (setting). After hit 4, 60f until the next string.
+- **Chain window:** 36f after a swing's active frames: time enough to jump after hit 3 and come down with hit 4. Holding the button keeps going (setting). After hit 4, 60f until the next string.
 - **The step** (2.2 studs over 8f) is **added** to your speed. A punch never brakes a running attacker.
 - **The pull:** a landed hit draws the victim up to 1 stud towards 4 studs of distance, so strings don't drift apart.
 - **Blocked:** no damage, and your recovery doubles.

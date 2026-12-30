@@ -10,6 +10,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Gait = require("@game/ReplicatedStorage/Shared/Core/Gait")
 local Motion = require("./Motion")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
+local Neighbours = require("./Neighbours")
 local Own = require("./Own")
 local Players = game:GetService("Players")
 local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
@@ -65,7 +66,7 @@ function Movement.walking(): Vector3
 end
 
 -- Roblox's own controls read the keys, the thumbstick and the touch stick; we only turn what they say into the world.
-local function stick(): Vector3
+function Movement.stick(): Vector3
 	if Movement.Halted then
 		return Vector3.zero
 	end
@@ -80,9 +81,8 @@ local function stick(): Vector3
 	return controls:GetMoveVector()
 end
 
--- Stick or keys, in the world, length 0 to 1.
-function Movement.wish(): Vector3
-	local held = stick()
+-- A stick seen from the camera as it is now, in the world, length 0 to 1.
+function Movement.inWorld(held: Vector3): Vector3
 	local look = Camera.look()
 	local ahead = Vector3.new(look.X, 0, look.Z)
 	if held.Magnitude < 0.05 or ahead.Magnitude < 0.01 then
@@ -91,6 +91,10 @@ function Movement.wish(): Vector3
 	ahead = ahead.Unit
 	local wish = Vector3.new(-ahead.Z, 0, ahead.X) * held.X - ahead * held.Z
 	return if wish.Magnitude > 1 then wish.Unit else wish
+end
+
+function Movement.wish(): Vector3
+	return Movement.inWorld(Movement.stick())
 end
 Motion.Wish = Movement.wish
 
@@ -140,8 +144,7 @@ local function sprintAsked(held: Vector3): (boolean, boolean)
 end
 
 local function walk(body: Body, wish: Vector3, dt: number)
-	local root = body.Root
-	local real = root.AssemblyLinearVelocity
+	local real = Motion.speed()
 	local moving = Motion.isCarried()
 	if carried and not moving then
 		Gait.take(gait, real.X, real.Z, Vector3.new(real.X, 0, real.Z).Magnitude > Feel.Walk.Speed + 3)
@@ -154,7 +157,7 @@ local function walk(body: Body, wish: Vector3, dt: number)
 	end
 	carried = moving
 
-	local allowed, full = sprintAsked(stick())
+	local allowed, full = sprintAsked(Movement.stick())
 	local look = Camera.look()
 	local ahead = Vector3.new(look.X, 0, look.Z)
 	local locked = ShiftLock.facesCamera() and ahead.Magnitude > 0.01
@@ -174,7 +177,7 @@ local function walk(body: Body, wish: Vector3, dt: number)
 	}, dt)
 	local px, pz = 0, 0
 	if not Own.isDown() then
-		px, pz = RoomAhead.pushOut(Motion.around(), Feel.Walk.BodyRadius, Feel.Walk.MakeRoomSpeed)
+		px, pz = RoomAhead.pushOut(Neighbours.around(body), Feel.Walk.BodyRadius, Feel.Walk.MakeRoomSpeed)
 	end
 	walking = Vector3.new(x + px, 0, z + pz)
 	local humanoid = body.Humanoid
@@ -198,8 +201,8 @@ function Movement.isJumpHeld(): boolean
 end
 
 local function mayJump(): boolean
-	local now = os.clock()
-	if jumping or now - lastGround > Feel.Jump.CoyoteFrames / FPS or not Own.canAct() then
+	local late = os.clock() - lastGround > Feel.Jump.CoyoteFrames / FPS
+	if jumping or late or not Own.canAct() or Own.time() < crouchUntil then
 		return false
 	end
 	-- In the recovery of a punch you may leave; everything else holds you on the ground.
@@ -227,6 +230,9 @@ end
 
 local function land(fallen: number)
 	jumping = false
+	if jumpHeld then
+		jumpAsked = os.clock() -- holding the button hops on
+	end
 	if fallen < Feel.Jump.HardLandingStuds or not Own.canAct() then
 		Movement.Landed:Fire(fallen, false)
 		return

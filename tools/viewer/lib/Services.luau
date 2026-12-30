@@ -46,7 +46,9 @@ ClassDb.methods("DataModel", {
 	IsLoaded = function()
 		return true
 	end,
-	BindToClose = function() end,
+	BindToClose = function(self, fn)
+		table.insert(self[MACHINE].closers, fn)
+	end,
 	GetJobsInfo = function()
 		return {}
 	end,
@@ -839,7 +841,7 @@ local function store(self: any, name: string, scope: any): any
 	local key = name .. "/" .. (if type(scope) == "string" then scope else "global")
 	if not all[key] then
 		local s = Instances.create(self[MACHINE], "DataStore")
-		s[DATA] = { values = {} }
+		s[DATA] = { values = {}, notes = {} }
 		s.Name = name
 		all[key] = s
 	end
@@ -878,20 +880,43 @@ ClassDb.methods("MessagingService", {
 	end,
 })
 
+-- What Roblox hands back beside every value: whose data it is and what was noted with it.
+local function keyInfo(data: any, key: string): any
+	if data.values[key] == nil then
+		return nil
+	end
+	local note = data.notes[key] or {}
+	return Types.record("DataStoreKeyInfo", {
+		Version = "1",
+		CreatedTime = 0,
+		UpdatedTime = 0,
+		GetUserIds = function()
+			return plain(note.userIds or {})
+		end,
+		GetMetadata = function()
+			return plain(note.metadata or {})
+		end,
+	})
+end
+
 ClassDb.methods("GlobalDataStore", {
 	GetAsync = function(self, key)
-		return plain(self[DATA].values[key])
+		return plain(self[DATA].values[key]), keyInfo(self[DATA], key)
 	end,
-	SetAsync = function(self, key, value)
+	SetAsync = function(self, key, value, userIds)
 		self[DATA].values[key] = plain(value)
+		self[DATA].notes[key] = { userIds = userIds }
 		return "1"
 	end,
 	UpdateAsync = function(self, key, fn)
-		local new = fn(plain(self[DATA].values[key]), nil)
-		if new ~= nil then
-			self[DATA].values[key] = plain(new)
+		local data = self[DATA]
+		local new, userIds, metadata = fn(plain(data.values[key]), keyInfo(data, key))
+		if new == nil then
+			return nil
 		end
-		return new
+		data.values[key] = plain(new)
+		data.notes[key] = { userIds = userIds, metadata = metadata }
+		return plain(new), keyInfo(data, key)
 	end,
 	IncrementAsync = function(self, key, delta)
 		local values = self[DATA].values

@@ -6,7 +6,22 @@
 
 local Game = {}
 
-Game.Server = { MaxPlayers = 20, PreferredPlayers = 16, PrivateMaxPlayers = 20 }
+Game.Server = {
+	MaxPlayers = 20,
+	PreferredPlayers = 16,
+	PrivateMaxPlayers = 20,
+	ClosingSeconds = 10, -- the card "this server closes" before everybody has to leave
+	-- Only a client that sends broken messages by the thousand is asked to leave; a bad connection never gets near this.
+	KickAfterRefused = 1500, -- within RefusedWindowSeconds
+	RefusedWindowSeconds = 10,
+}
+
+-- From joining to playing.
+Game.Join = {
+	WaitForProfileSeconds = 2, -- the first body waits this long for the saved character, then it comes without
+	ReadyWithinSeconds = 15, -- a client that never says it is ready counts as ready
+	TitleSeconds = 12, -- the first visit's title goes on by itself
+}
 
 Game.Spawn = {
 	SafeSeconds = 4, -- ends early when you attack
@@ -19,6 +34,34 @@ Game.Spawn = {
 
 -- Leaving inside this time after a hit counts as a K.O. for whoever hit you.
 Game.CombatLogSeconds = 10
+
+-- The K.O. card and its one sentence (GAME.md, section 5).
+Game.KnockoutCard = {
+	Lines = 3, -- the moves that hurt most
+	EscapeClock = 6, -- seconds on the clock from which not escaping is worth a word
+	WhiffSeconds = 1.5, -- a big move that hit nothing this long before
+	GuardBreakSeconds = 4,
+	QuietAfterFalls = 50, -- with this character
+	TracksMargin = 4, -- studs beside the rails that still are the Express's
+	Punches = "Punches",
+	-- What isn't a move of anybody, by the word the fight uses for it.
+	Sources = {
+		RookExpress = "The Rook Express",
+		DoubleKingWalk = "Double King Walk",
+		Reset = "Resigned",
+		Left = "Left the board",
+		Other = "The table itself",
+	} :: { [string]: string },
+	Tips = {
+		GuardBroken = "Blocks break after a while. Dash out sideways before they do.",
+		FromBehind = "Blocks only cover the front.",
+		CantBlock = "{Move} goes through blocks. Jump or dash.",
+		Escape = "You had {Seconds} s on your clock. Dash while you're down.",
+		Awakening = "Your meter was full. {Awaken}.",
+		Whiff = "They waited for {Move} to miss.",
+		TwoAttackers = "Two of them? Dash even while stunned: that's the burst.",
+	},
+}
 
 Game.Streaks = {
 	CrownAt = 5, -- the paper crown; everybody sees where you are
@@ -41,6 +84,7 @@ Game.Ranks = {
 Game.Duel = {
 	RequestSeconds = 15, -- to answer
 	RequestCooldownSeconds = 8, -- before asking the same player again
+	RequestHoldSeconds = 30, -- how long it waits unseen for somebody to finish their fight
 	RequestRange = 25, -- for holding E next to somebody; the player list has no range
 	BestOf = 3,
 	RoundSeconds = 99,
@@ -53,6 +97,13 @@ Game.Duel = {
 	SuddenDeathSeconds = 20, -- time ran out: both lose their whole health over this time, until one falls
 	MaxRematches = 5,
 	DrawnRoundsAreADraw = 2, -- both fell on the same tick this often
+	CalmSeconds = 3, -- without a blow, before one is taken out of town to a board
+	CurtainSeconds = 1.2, -- before the countdown: the board comes up, hands are shaken
+	SceneWaitSeconds = 12, -- a round's end waits at most this long for a finisher to play out
+	WarnSeconds = 15, -- the last seconds of a round have their own music
+	WaitGuessSeconds = 90, -- how long a duel is thought to go on for "Board free in about"
+	AheadHealth = 60, -- "Totally Winning": lost after having been this far ahead
+	LastHealth = 10, -- "A Full Piece Down": won a round with less than this
 	Rating = { Start = 1000, Floor = 100, K = 32, KAfter = 16, KAfterGames = 30, SamePlayerPerDay = 3 },
 }
 
@@ -62,7 +113,9 @@ Game.Xp = {
 	DuelWin = 120,
 	DuelLoss = 40,
 	Task = 150,
-	SamePlayerFull = 5, -- K.O.s on the same player per 10 minutes that count fully; then a tenth
+	SamePlayerFull = 5, -- K.O.s on the same player per SamePlayerSeconds that count fully
+	SamePlayerSeconds = 600,
+	SamePlayerRest = 0.1, -- what the others are worth; they don't count towards the rank either
 	LevelBase = 200, -- level n to n + 1 costs LevelBase + LevelStep * n
 	LevelStep = 40,
 }
@@ -124,6 +177,11 @@ Game.Emotes = {
 	WheelSlots = 8,
 	CancelOnMove = true,
 	CooldownSeconds = 1.5,
+	MoveStuds = 1.5, -- from here on it counts as walking away
+	PeaceSeconds = 1, -- since the last blow
+	JoinApart = 4, -- how far apart two people stand for it
+	-- Emotes somebody else can join, and how many can.
+	Joinable = { Handshake = 1, TrioBow = 3, KingShuffle = 1, GiftBox = 1, SignAutograph = 1 } :: { [string]: number },
 	CharacterUnlocks = { 0, 0, 10, 25 }, -- K.O.s with a character for each of its four own emotes
 	JoinRange = 8,
 }
@@ -137,31 +195,80 @@ Game.Titles = {
 }
 
 -- Full-screen menus protect you, but not as a way out of a fight.
-Game.MenuSafe = { AfterCombatSeconds = 5, MaxSeconds = 30 }
+Game.MenuSafe = { AfterCombatSeconds = 5, MaxSeconds = 30, AgainAfterSeconds = 20 }
 
 -- Hardly anybody here: partners walk round the Board until enough people have come.
-Game.LonelyServer =
-	{ FewerThan = 3, AfterSeconds = 20, Partners = { "Clockwork Bishop", "Clockwork Rook" }, LeaveAt = 4 }
+Game.LonelyServer = {
+	FewerThan = 3,
+	AfterSeconds = 20,
+	LeaveAt = 4,
+	Partners = {
+		{ Name = "Clockwork Bishop", Character = "Gotham", Difficulty = "Easy", At = { -30, 0 } },
+		{ Name = "Clockwork Rook", Character = "Magnus", Difficulty = "Normal", At = { 30, 0 } },
+	},
+}
 
-Game.Tutorial = { OfferSeconds = 12, HelpAfterSeconds = 10, MaxSecondsPerStep = 40 }
+-- The lesson (GAME.md, section 8). Every learner has a king of their own on one of the Spots, and nobody else can interfere.
+Game.Tutorial = {
+	OfferSeconds = 12,
+	HelpAfterSeconds = 10,
+	MaxSecondsPerStep = 40,
+	PauseSeconds = 1, -- between two steps
+	FarewellSeconds = 3,
+	KingStuds = 9, -- in front of the learner
+	LeaveStuds = 70, -- from the spot: whoever walks off has had enough
+	HealBelow = 0.5, -- share of health at which the learner is patched up
+	Character = "Gotham",
+	Spots = { { 0, -14 }, { -36, -14 }, { 36, -14 }, { -36, 22 }, { 36, 22 }, { 0, 30 } },
+	-- Goal: how often. The king does what Dummy says; Tries: so many failures are enough.
+	Steps = {
+		{ Id = "Hit", Goal = 4, Dummy = "Stand" },
+		{ Id = "Lock", Goal = 1, Dummy = "Stand" },
+		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
+		{ Id = "Skill", Goal = 1, Dummy = "Stand" },
+		{ Id = "Block", Goal = 1, Dummy = "Hit back" },
+		{ Id = "Parry", Goal = 1, Dummy = "Hit back", Tries = 4 },
+		{ Id = "Escape", Goal = 1, Dummy = "Stand" },
+		{ Id = "Awaken", Goal = 1, Dummy = "Stand" },
+	} :: { { Id: string, Goal: number, Dummy: string, Tries: number? } },
+	SkillMove = "TheRook",
+	KnockDownEverySeconds = 3.5, -- in "Escape"
+	KnockDown = { Damage = 2, Down = 90, Launch = { Distance = 10, Height = 4 } },
+	FunSeconds = 10, -- awakened, at the end
+}
+
+Game.Watching = { PeaceSeconds = 5 }
+Game.Roster = { EverySeconds = 1 }
+Game.Practice = {
+	LookEverySeconds = 0.2, -- who stands in which bay
+	TidyAfterSeconds = 15, -- an empty bay goes back to what its sign says
+	Options = { "NoCooldowns", "FullMeter", "EndlessAwakening" },
+}
 
 Game.Data = {
 	StoreName = "Players",
 	Version = 1,
 	LoadTimeoutSeconds = 20, -- after that you play with an empty profile that is never saved
 	LeaderboardRefreshSeconds = 90,
+	LeaderboardWriteSeconds = 300,
 	LeaderboardSize = 50,
+	KeepReceipts = 100, -- the latest purchases, so that none is paid out twice
+	SaveWaitSeconds = 15, -- a purchase waits this long to be really saved; otherwise Roblox asks again
 }
 
 -- What a new player starts with. MODES owns the shape; add fields, never rename them.
 Game.NewProfile = {
+	Version = 1,
+	Visits = 0,
+	LastDay = 0, -- UTC day of the last visit
 	Pawns = 0,
 	Xp = 0,
 	Knockouts = 0,
 	Falls = 0,
 	Assists = 0,
 	BestStreak = 0,
-	Duels = { Won = 0, Lost = 0, Drawn = 0, Rating = 1000 },
+	Duels = { Won = 0, Lost = 0, Drawn = 0, Rating = 1000, Rated = 0 },
+	RatedToday = { Day = 0, With = {} :: { [string]: number } }, -- rated duels against each user id
 	-- Deeds: progress towards each title, or the keys already counted.
 	Characters = {} :: { [string]: { Knockouts: number, Falls: number, Deeds: { [string]: any } } },
 	LastCharacter = "Gotham",
@@ -173,6 +280,7 @@ Game.NewProfile = {
 	Tasks = { Day = 0, Progress = {} :: { [string]: number }, Paid = {} :: { string } },
 	Badges = {} :: { string },
 	Secrets = {} :: { string },
+	Receipts = {} :: { string }, -- purchases that have been paid out; never sent to the client
 	Settings = {} :: { [string]: any },
 	TutorialDone = false,
 }

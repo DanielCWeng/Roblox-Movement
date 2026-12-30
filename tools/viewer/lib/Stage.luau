@@ -100,7 +100,8 @@ end
 	options: project (repo folder), players (names, or join settings { name, ping, fps, screen }), ping (seconds, both
 	ways together), jitter, loss, screen, studio (true gives the players the game's developer tools), echo (print game output),
 	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
-	joints, signals (see World.new)
+	joints, signals (see World.new), dataStores (another stage's world.dataStores: the same saved data, seen by a
+	second server)
 ]]
 function Stage.new(options: { [string]: any }?): any
 	local o = options or {}
@@ -115,6 +116,7 @@ function Stage.new(options: { [string]: any }?): any
 		clientFps = o.clientFps,
 		joints = o.joints,
 		signals = o.signals,
+		dataStores = o.dataStores,
 	})
 	world:loadProject(o.project or ".")
 	local unused = tune(world, o.set or {})
@@ -132,13 +134,7 @@ function Stage.new(options: { [string]: any }?): any
 			settings = { name = settings }
 		end
 		settings.screen = settings.screen or o.screen
-		local client = world:join(settings)
-		local player =
-			setmetatable({ stage = self, client = client, name = settings.name, plans = {}, captures = {} }, Player)
-		client.onFrame = function()
-			player:frame()
-		end
-		table.insert(self.players, player)
+		self:join(settings)
 	end
 	world.onStep = function(machine)
 		if self.tracer then
@@ -150,6 +146,24 @@ function Stage.new(options: { [string]: any }?): any
 		error(`--set {change.text}: the game never loaded a module called {change.module}`, 0)
 	end
 	return self
+end
+
+-- Lets somebody in: join settings as in World:join. Advance the stage before using them.
+function Stage:join(settings: { [string]: any }): any
+	local client = self.world:join(settings)
+	local player =
+		setmetatable({ stage = self, client = client, name = settings.name, plans = {}, captures = {} }, Player)
+	client.onFrame = function()
+		player:frame()
+	end
+	table.insert(self.players, player)
+	return player
+end
+
+-- The player's connection ends, as when somebody closes the game.
+function Stage:leave(player: any)
+	table.remove(self.players, table.find(self.players, player) :: number)
+	self.world:leave(player.client)
 end
 
 function Stage:player(name: string?): any

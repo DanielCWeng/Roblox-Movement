@@ -85,6 +85,7 @@ function Machine.new(world: any, kind: string, name: string, screen: any?): any
 	self.lastInput = if self.screen.touch then Enum.UserInputType.Touch else Enum.UserInputType.Keyboard
 	self.random = Types.Random.new(if kind == "server" then 7 else 11 + #world.clients)
 	self.modules = {}
+	self.closers = {} -- what the game bound with BindToClose
 	self.touching = {}
 	self.emitters = Fx.newState()
 	self.frameCount = 0

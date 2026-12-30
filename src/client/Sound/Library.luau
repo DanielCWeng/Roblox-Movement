@@ -1,0 +1,93 @@
+--!strict
+--[[
+	Library: the shared sounds by name. Owner: CORE_KIT. Characters add their own in client/Characters/<Id>/Sounds.luau.
+
+	Ids: free sounds by Pro Sound Effects (Roblox user 7462895450), each looked up on its public page
+	create.roblox.com/store/asset/<id> in December 2026. Nobody has heard them yet: choose by ear, change freely.
+	Several ids: one is picked at random, never the same twice in a row. Layers play together.
+]]
+
+export type Layer = { Ids: { number }, Volume: number?, Pitch: number?, Delay: number? }
+export type Sound = { Group: string, Range: number?, PitchSpread: number?, Layers: { Layer } }
+
+local punch = { 9117969584, 9117969687, 9117969717, 9117969878 }
+local swing = { 9120728815, 9120728883, 9120729007 }
+local whoosh = { 9120704978, 9120704709, 9126229255 }
+local clang = { 9119072660, 9119072674, 9119747138 }
+local crack = { 9125869797, 9125869504 }
+local click = { 9119717523 }
+local wood = { 9126267420 }
+
+local Library: { [string]: Sound } = {
+	-- Hits: a crack you notice, a body you feel, wood because everything here is a chess piece.
+	HitTiny = {
+		Group = "Fight",
+		Layers = { { Ids = punch, Volume = 0.6 }, { Ids = wood, Volume = 0.35, Pitch = 1.3 } },
+	},
+	HitLight = {
+		Group = "Fight",
+		Layers = { { Ids = punch, Volume = 0.8 }, { Ids = wood, Volume = 0.45, Pitch = 1.1 } },
+	},
+	HitMedium = {
+		Group = "Fight",
+		Layers = { { Ids = punch }, { Ids = { 9118612665 }, Volume = 0.5 }, { Ids = wood, Volume = 0.5, Pitch = 0.9 } },
+	},
+	HitHeavy = {
+		Group = "Fight",
+		Range = 160,
+		Layers = {
+			{ Ids = crack, Volume = 0.8 },
+			{ Ids = { 9119661508 }, Volume = 0.8, Delay = 0.02 },
+			{ Ids = { 9120871244 }, Volume = 0.6 },
+		},
+	},
+	Blocked = {
+		Group = "Fight",
+		Layers = { { Ids = wood, Volume = 0.8, Pitch = 0.8 }, { Ids = clang, Volume = 0.25 } },
+	},
+	Parry = {
+		Group = "Fight",
+		Range = 140,
+		PitchSpread = 0.02,
+		Layers = { { Ids = clang, Pitch = 1.25 }, { Ids = click } },
+	},
+	GuardBreak = { Group = "Fight", Range = 140, Layers = { { Ids = { 9114591515 } }, { Ids = crack, Volume = 0.6 } } },
+
+	Swing = { Group = "Fight", Layers = { { Ids = swing, Volume = 0.45 } } },
+	SwingHeavy = { Group = "Fight", Layers = { { Ids = swing, Volume = 0.7, Pitch = 0.8 } } },
+	Dash = { Group = "Fight", Layers = { { Ids = whoosh, Volume = 0.55 } } },
+	PerfectDodge = { Group = "Fight", Layers = { { Ids = whoosh, Pitch = 0.6 }, { Ids = click, Volume = 0.8 } } },
+	BodyFall = { Group = "Fight", Layers = { { Ids = { 9113480915 }, Volume = 0.7 } } },
+	Wall = { Group = "Fight", Layers = { { Ids = { 9113502506 } }, { Ids = crack, Volume = 0.5 } } },
+
+	KnockOut = {
+		Group = "Fight",
+		Range = 200,
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9120871244 } },
+			{ Ids = click, Delay = 0.12 },
+			{ Ids = { 9113804436 }, Volume = 0.4, Delay = 0.12 },
+		},
+	},
+	Awaken = {
+		Group = "Fight",
+		Range = 250,
+		Layers = { { Ids = { 9119661508 } }, { Ids = { 9113804573 }, Volume = 0.6 } },
+	},
+
+	Debris = { Group = "World", Layers = { { Ids = { 9114221862 }, Volume = 0.6 } } },
+	WoodBreak = { Group = "World", Layers = { { Ids = { 9120871244 }, Volume = 0.8 }, { Ids = crack, Volume = 0.4 } } },
+	GlassBreak = { Group = "World", Layers = { { Ids = { 9114591515 }, Volume = 0.8 } } },
+	Bell = { Group = "World", Range = 400, PitchSpread = 0, Layers = { { Ids = { 9113804436 } } } },
+
+	-- Interface: small wooden and paper things. The clock's click is the signature sound of the game.
+	Press = { Group = "Interface", Layers = { { Ids = click, Volume = 0.5 } } },
+	Choose = { Group = "Interface", Layers = { { Ids = wood, Volume = 0.6 }, { Ids = click, Volume = 0.4 } } },
+	Refused = { Group = "Interface", PitchSpread = 0, Layers = { { Ids = wood, Volume = 0.4, Pitch = 0.6 } } },
+	Ready = { Group = "Interface", PitchSpread = 0, Layers = { { Ids = click, Volume = 0.35, Pitch = 1.4 } } },
+	Cheer = { Group = "World", Range = 200, Layers = { { Ids = { 9112766176 }, Volume = 0.6 } } },
+	Crowd = { Group = "World", Range = 90, Layers = { { Ids = { 9120974515 }, Volume = 0.3 } } },
+}
+
+return Library

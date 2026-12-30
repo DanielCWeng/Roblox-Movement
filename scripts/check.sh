@@ -17,13 +17,16 @@ TYPES="${ROBLOX_TYPES:-${TOOLS:-}/types/globalTypes.d.luau}"
 echo "== Unit tests (Lune)"
 lune run tests/run
 
+echo "== Tables in docs/v3/characters match the data"
+lune run scripts/kit_tables check
+
 echo "== Static analysis (luau-lsp)"
 rojo sourcemap default.project.json --output sourcemap.json
 luau-lsp analyze --definitions="$TYPES" --sourcemap=sourcemap.json --flag:LuauSolverV2=false \
 	--settings=scripts/luau-lsp.json --ignore='**/Vendor/**' src
 
 echo "== Formatting (stylua)"
-stylua --check src tests --glob '**/*.luau' --glob '!**/Vendor/**'
+stylua --check src tests scripts --glob '**/*.luau' --glob '!**/Vendor/**'
 
 echo "== Rojo build"
 mkdir -p build

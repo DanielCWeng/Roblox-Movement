@@ -25,10 +25,12 @@ local function CreateInfo(character: Model, rig_type: string): CharacterRagdollI
 end
 
 function RagdollBuilder.Validate(character: Model, rig_type: string): boolean
-	if rig_type == "Generic" then return true end
+	if rig_type == "Generic" then
+		return true
+	end
 	local config = RigConfigs[rig_type]
 	if not config then
-		warn(`[RagdollService]: Unknown rig type: {rig_type}`)	
+		warn(`[RagdollService]: Unknown rig type: {rig_type}`)
 		return false
 	end
 	for name, path in config.Limbs do
@@ -55,7 +57,9 @@ function RagdollBuilder.Validate(character: Model, rig_type: string): boolean
 			end
 		elseif joint:IsA("AnimationConstraint") then
 			if not (joint.Attachment0 and joint.Attachment1) then
-				Util.StudioWarn(`AnimationConstraint joint is missing Attachment0 or Attachment1: {table.concat(path, ".")}`)
+				Util.StudioWarn(
+					`AnimationConstraint joint is missing Attachment0 or Attachment1: {table.concat(path, ".")}`
+				)
 				return false
 			end
 		else
@@ -63,7 +67,7 @@ function RagdollBuilder.Validate(character: Model, rig_type: string): boolean
 			return false
 		end
 	end
-	
+
 	for _, no_collision_config in config.NoCollisionConstraints do
 		local limb0 = config.Limbs[no_collision_config[1]]
 		local limb1 = config.Limbs[no_collision_config[2]]
@@ -72,14 +76,14 @@ function RagdollBuilder.Validate(character: Model, rig_type: string): boolean
 			return false
 		end
 	end
-	
+
 	return true
 end
 
 local function BuildGeneric(info: CharacterRagdollInfo)
 	local character = info.Character
 	local root_part = character.PrimaryPart
-	
+
 	local humanoid = character:FindFirstChildWhichIsA("Humanoid", true)
 	if humanoid then
 		root_part = humanoid.RootPart
@@ -87,17 +91,21 @@ local function BuildGeneric(info: CharacterRagdollInfo)
 		humanoid.RequiresNeck = false
 		info.Humanoid = humanoid
 	end
-	
+
 	info.Animator = character:FindFirstChildWhichIsA("Animator", true)
 	info.RootPart = root_part
 
-	local limb_cache = {} :: {[BasePart]: boolean}
-	local motor6ds: {Motor6D} = character:QueryDescendants("Motor6D") :: any
+	local limb_cache = {} :: { [BasePart]: boolean }
+	local motor6ds: { Motor6D } = character:QueryDescendants("Motor6D") :: any
 	for _, motor6d in motor6ds do
-		if motor6d.Name:lower():find("root", nil, true) then continue end
+		if motor6d.Name:lower():find("root", nil, true) then
+			continue
+		end
 		local part0 = motor6d.Part0
 		local part1 = motor6d.Part1
-		if not part0 or not part1 then continue end
+		if not part0 or not part1 then
+			continue
+		end
 
 		Util.RegisterRootNoCollision(limb_cache, part0, info)
 		Util.RegisterRootNoCollision(limb_cache, part1, info)
@@ -108,32 +116,39 @@ local function BuildGeneric(info: CharacterRagdollInfo)
 		table.insert(info.NoCollisionConstraints, Util.NewNoCollision(part0, part1))
 		table.insert(info.Attachments, attachment0)
 		table.insert(info.Attachments, attachment1)
-		
+
 		info.Joints[motor6d.Name] = motor6d
 		info.Sockets[motor6d.Name] = Util.NewSocket(attachment0, attachment1)
 	end
-	
-	local animation_constraints: {AnimationConstraint} = character:QueryDescendants("AnimationConstraint") :: any
+
+	local animation_constraints: { AnimationConstraint } = character:QueryDescendants("AnimationConstraint") :: any
 	for _, animation_constraint in animation_constraints do
-		if animation_constraint.Name:lower():find("root", nil, true) then continue end
+		if animation_constraint.Name:lower():find("root", nil, true) then
+			continue
+		end
 		local joint_attachment0 = animation_constraint.Attachment0
 		local joint_attachment1 = animation_constraint.Attachment1
-		if not joint_attachment0 or not joint_attachment1 then warn("OH NO") continue end
-		
+		if not joint_attachment0 or not joint_attachment1 then
+			warn("OH NO")
+			continue
+		end
+
 		local part0 = joint_attachment0.Parent
 		local part1 = joint_attachment1.Parent
-		if not part0 or not part1 or not part0:IsA("BasePart") or not part1:IsA("BasePart") then continue end
-		
+		if not part0 or not part1 or not part0:IsA("BasePart") or not part1:IsA("BasePart") then
+			continue
+		end
+
 		local attachment0 = joint_attachment0:Clone()
 		local attachment1 = joint_attachment1:Clone()
-		
+
 		attachment0.Parent = joint_attachment0.Parent
 		attachment1.Parent = joint_attachment1.Parent
 
 		--table.insert(info.NoCollisionConstraints, Util.NewNoCollision(part0, part1))
 		table.insert(info.Attachments, attachment0)
 		table.insert(info.Attachments, attachment1)
-		
+
 		info.Joints[animation_constraint.Name] = animation_constraint
 	end
 end
@@ -141,7 +156,7 @@ end
 local function BuildFromConfig(info: CharacterRagdollInfo)
 	local character = info.Character
 	local config = RigConfigs[info.RigType] :: RigConfig
-	
+
 	info.RootPart = Util.QueryInstance(character, config.RootPart) :: BasePart?
 	info.Animator = Util.QueryInstance(character, config.Animator) :: Animator?
 
@@ -158,20 +173,20 @@ local function BuildFromConfig(info: CharacterRagdollInfo)
 
 	for name, path in config.Joints do
 		local joint = InstanceQuery:Get(character, path) :: Motor6D | AnimationConstraint
-		
+
 		local attachment0: Attachment
 		local attachment1: Attachment
-		
+
 		if joint:IsA("Motor6D") then
 			attachment0 = Util.NewAttachment(joint.C0, joint.Part0 :: BasePart)
 			attachment1 = Util.NewAttachment(joint.C1, joint.Part1 :: BasePart)
 		elseif joint:IsA("AnimationConstraint") then
 			local joint_attachment0 = joint.Attachment0 :: Attachment
 			local joint_attachment1 = joint.Attachment1 :: Attachment
-			
+
 			attachment0 = joint_attachment0:Clone()
 			attachment1 = joint_attachment1:Clone()
-			
+
 			attachment0.Parent = joint_attachment0.Parent
 			attachment1.Parent = joint_attachment1.Parent
 		else
@@ -180,11 +195,11 @@ local function BuildFromConfig(info: CharacterRagdollInfo)
 
 		table.insert(info.Attachments, attachment0)
 		table.insert(info.Attachments, attachment1)
-		
+
 		if config.Sockets[name] then
 			info.Sockets[name] = Util.NewSocket(attachment0, attachment1, config.Sockets[name])
 		end
-		
+
 		info.Joints[name] = joint
 	end
 

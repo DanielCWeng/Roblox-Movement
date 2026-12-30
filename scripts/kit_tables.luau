@@ -127,7 +127,9 @@ local function tables(character): string
 	end
 	local walk = character.Walk or Config.Feel.Walk.Speed
 	local sprint = character.Sprint or Config.Feel.Walk.SprintSpeed
-	add(`**{character.Health} health, walks {walk}, sprints {sprint}, difficulty {character.Difficulty} of 5.** Frames at 60 per second.`)
+	add(
+		`**{character.Health} health, walks {walk}, sprints {sprint}, difficulty {character.Difficulty} of 5.** Frames at 60 per second.`
+	)
 	add("")
 	local punches = {}
 	for _, hit in Roster.string(character) do

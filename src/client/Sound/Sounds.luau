@@ -5,6 +5,8 @@
 	silent and never an error.
 ]]
 
+local Library = require("./Library")
+
 export type Options = { Volume: number?, Pitch: number?, Group: string?, Delay: number?, Character: string? }
 
 local Sounds = {}
@@ -17,5 +19,9 @@ function Sounds.music(_reason: string, _name: string?, _priority: number?) end
 
 -- For the silence before a hit in a scene. Every reason has to be taken back.
 function Sounds.hush(_reason: string, _on: boolean) end
+
+function Sounds.exists(name: string): boolean
+	return Library[name] ~= nil
+end
 
 return Sounds

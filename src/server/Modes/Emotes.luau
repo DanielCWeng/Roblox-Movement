@@ -10,7 +10,7 @@ local FightTypes = require("../Fight/FightTypes")
 local Fighters = require("../Fight/Fighters")
 
 type Fighter = FightTypes.Fighter
-export type Showing = { Id: string, At: Vector3, Place: number, With: Fighter?, Joined: number, Since: number }
+export type Showing = { Id: string, At: Vector3, Place: number, Joined: number, StaysUntil: number }
 
 local RULES = Config.Game.Emotes
 
@@ -41,15 +41,20 @@ local function tell(fighter: Fighter)
 	fighter.Model:SetAttribute("Emote", `{own.Id}/{serial}/{own.Place}/{Emotes.room(fighter)}`)
 end
 
-local function put(fighter: Fighter, id: string, place: number, with: Fighter?)
-	showing[fighter] =
-		{ Id = id, At = fighter.Root.Position, Place = place, With = with, Joined = 0, Since = os.clock() }
+local function put(fighter: Fighter, id: string, place: number, hasArrived: boolean)
+	showing[fighter] = {
+		Id = id,
+		At = fighter.Root.Position,
+		Place = place,
+		Joined = 0,
+		StaysUntil = if hasArrived then os.clock() + ARRIVE_SECONDS else 0,
+	}
 	tell(fighter)
 end
 
--- "Win" is the character's own win pose.
-function Emotes.show(fighter: Fighter, id: string)
-	put(fighter, id, 1, nil)
+-- "Win" is the character's own win pose. hasArrived: the server has put them there just now.
+function Emotes.show(fighter: Fighter, id: string, hasArrived: boolean?)
+	put(fighter, id, 1, hasArrived == true)
 end
 
 function Emotes.stop(fighter: Fighter)
@@ -73,7 +78,7 @@ function Emotes.join(joiner: Fighter, first: Fighter)
 		at = feet * CFrame.new(side * math.ceil(own.Joined / 2) * rule.Apart, 0, 0)
 	end
 	Fighters.place(joiner, at)
-	put(joiner, own.Id, own.Joined + 1, first)
+	put(joiner, own.Id, own.Joined + 1, true)
 	-- The first one starts again, so that both do it together.
 	tell(first)
 end
@@ -83,7 +88,7 @@ function Emotes.look()
 	for fighter, own in table.clone(showing) do
 		if Fighters.get(fighter.Id) ~= fighter then
 			showing[fighter] = nil
-		elseif os.clock() - own.Since < ARRIVE_SECONDS then
+		elseif os.clock() < own.StaysUntil then
 			continue
 		elseif (fighter.Root.Position - own.At).Magnitude > RULES.MoveStuds and not fighter.Safe then
 			Emotes.stop(fighter)

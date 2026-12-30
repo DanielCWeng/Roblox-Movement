@@ -26,6 +26,7 @@ local KEYS = {
 	"Four",
 	"R",
 	"G",
+	"G",
 	"E",
 	"Space",
 	"LeftShift",
@@ -69,6 +70,7 @@ local function referee(world: any, random: any, characters: { string }, seen: { 
 			end
 			if random:NextNumber() < FILLS then
 				fighter.Eval.value = full
+				fighter.Score = fighter.Character.Passive.Params.PointsToAwaken or fighter.Score
 				fighter.Model:SetAttribute("Eval", full)
 			end
 			local first = all[1]

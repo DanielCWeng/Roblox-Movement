@@ -185,12 +185,12 @@ void Triangles::build() {
 	if (count) split(0, count);
 }
 
-static bool hitAabb(Vec3 lo, Vec3 hi, Vec3 o, Vec3 inv, float tmax) {
-	float near = 0, far = tmax;
-	for (int i = 0; i < 3; i++) {
-		float a = (lo[i] - o[i]) * inv[i], b = (hi[i] - o[i]) * inv[i];
-		near = std::max(near, std::min(a, b)), far = std::min(far, std::max(a, b));
-	}
+static inline bool hitAabb(const Vec3& lo, const Vec3& hi, const Vec3& o, const Vec3& inv, float tmax) {
+	float ax = (lo.x - o.x) * inv.x, bx = (hi.x - o.x) * inv.x;
+	float ay = (lo.y - o.y) * inv.y, by = (hi.y - o.y) * inv.y;
+	float az = (lo.z - o.z) * inv.z, bz = (hi.z - o.z) * inv.z;
+	float near = std::max(std::max(std::min(ax, bx), std::min(ay, by)), std::max(std::min(az, bz), 0.0f));
+	float far = std::min(std::min(std::max(ax, bx), std::max(ay, by)), std::min(std::max(az, bz), tmax));
 	return near <= far * 1.00001f;
 }
 
@@ -402,11 +402,13 @@ struct Sky {
 		// The sun's path leans by the axial tilt less the latitude.
 		float tilt = (23.44f - e.latitude) * PI / 180;
 		trueSun = normalize(s * std::cos(tilt) - Vec3(0, 0, 1) * std::sin(tilt));
-		day = smooth(-0.12f, 0.18f, trueSun.y);
-		dusk = std::exp(-trueSun.y * trueSun.y * 28);
-		sun = trueSun.y > -0.03f ? trueSun : -trueSun;
+		if (e.studio) trueSun = e.sun;
+		day = e.studio ? 1 : smooth(-0.12f, 0.18f, trueSun.y);
+		dusk = e.studio ? 0 : std::exp(-trueSun.y * trueSun.y * 28);
+		bool up = e.studio || trueSun.y > -0.03f;
+		sun = up ? trueSun : -trueSun;
 		Vec3 white(1.0f, 0.97f, 0.91f), orange(1.0f, 0.62f, 0.36f), moon(0.16f, 0.2f, 0.32f);
-		sunColor = trueSun.y > -0.03f ? mix(white, orange, dusk) * smooth(-0.03f, 0.14f, trueSun.y) : moon * smooth(0.03f, 0.2f, -trueSun.y);
+		sunColor = up ? mix(white, orange, dusk) * (e.studio ? 1 : smooth(-0.03f, 0.14f, trueSun.y)) : moon * smooth(0.03f, 0.2f, -trueSun.y);
 		sunColor = sunColor * (e.brightness * SUN_SCALE);
 		air = toLinear(e.airColor) * mix(0.12f, 1.0f, day);
 	}
@@ -556,7 +558,7 @@ static Shaded shade(const Picture& pic, const Tree& tree, const Sky& sky, Vec3 o
 	if (nl > 0 && dot(flat, sky.sun) > 0) {
 		float open = 1;
 		if (e.shadows) {
-			float r = std::sqrt(rng.next()) * 0.012f, a = rng.next() * 2 * PI;
+			float r = std::sqrt(rng.next()) * 0.006f, a = rng.next() * 2 * PI;
 			Vec3 side = normalize(cross(sky.sun, Vec3(0.3f, 0.1f, 0.9f)));
 			Vec3 l = normalize(sky.sun + side * (r * std::cos(a)) + cross(sky.sun, side) * (r * std::sin(a)));
 			open = tree.open(start, l, 2000);

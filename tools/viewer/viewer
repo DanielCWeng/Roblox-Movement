@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# tools/viewer/viewer <command> ...   (see README.md). Paths are relative to where you call it from.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$PATH:$(cd "$here/../../.." && pwd)/tools/bin:/home/ubuntu/side/tools/bin"
+[[ -f default.project.json ]] || { echo "viewer: run this from the root of the repo" >&2; exit 1; }
+exec nice -n 10 lune run "$here/cli" "$@"

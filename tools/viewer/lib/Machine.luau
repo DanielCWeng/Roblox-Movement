@@ -407,7 +407,7 @@ function Machine:inputObject(name: string, state: string, position: any?): any
 		else Enum.UserInputType.Keyboard
 	local at = position or self.mousePosition
 	local fields = {
-		KeyCode = if isMouse or name == "Touch" then Enum.KeyCode.Unknown else (Enum.KeyCode :: any)[name],
+		KeyCode = if isMouse or name == "Touch" then Types.UnknownKey else (Enum.KeyCode :: any)[name],
 		UserInputType = kind,
 		UserInputState = (Enum.UserInputState :: any)[state],
 		Position = roblox.Vector3.new(at.X, at.Y, 0),

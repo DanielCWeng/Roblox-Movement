@@ -196,6 +196,7 @@ static Environment readEnvironment(const Json& j) {
 		e.airColor = vec(air["color"], Vec3(0.78f)), e.airDecay = vec(air["decay"], Vec3(0.42f, 0.44f, 0.49f));
 	}
 	e.fogStart = j["fogStart"].num(0), e.fogEnd = j["fogEnd"].num(100000), e.fogColor = vec(j["fogColor"], Vec3(0.75f));
+	if (j["sun"].present()) e.studio = true, e.sun = normalize(vec(j["sun"]));
 	e.stars = j["stars"].num(1), e.clouds = j["clouds"].num(0.35f);
 	return e;
 }

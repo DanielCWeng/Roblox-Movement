@@ -17,6 +17,8 @@ local fs = require("@lune/fs")
 local roblox = require("@lune/roblox")
 local serde = require("@lune/serde")
 
+local Enum = roblox.Enum :: any
+
 local ClassDb = {}
 
 local HERE = debug.info(1, "s"):match('([^"%[%]]*)/[^/]*$') or "tools/viewer/lib"
@@ -84,6 +86,17 @@ local EXTRA_DEFAULTS: { [string]: any } = {
 	UDim2 = roblox.UDim2.new(),
 }
 
+-- Enum properties the reflection database leaves out and whose engine default is not the enum's lowest value (which
+-- is what Instances falls back to). Values are those of Instance.new, not of Studio's Insert menu.
+local ENUM_DEFAULTS: { [string]: { [string]: any } } = {
+	UIGridStyleLayout = { HorizontalAlignment = Enum.HorizontalAlignment.Left, VerticalAlignment = Enum.VerticalAlignment.Top },
+	UIListLayout = { FillDirection = Enum.FillDirection.Vertical },
+	UITableLayout = { FillDirection = Enum.FillDirection.Vertical },
+	BasePart = { Material = Enum.Material.Plastic },
+	Decal = { Face = Enum.NormalId.Front },
+	SurfaceGui = { Face = Enum.NormalId.Front },
+}
+
 local function definition(name: string): any?
 	local ok, class = pcall(function()
 		return reflection:GetClass(name)
@@ -148,6 +161,9 @@ function ClassDb.get(name: string): Info?
 		for key, value in class.DefaultProperties do
 			info.defaults[key] = value
 		end
+	end
+	for key, value in ENUM_DEFAULTS[name] or {} do
+		info.defaults[key] = value
 	end
 	if members then
 		for key, declared in members.props or {} do

@@ -95,6 +95,8 @@ struct Environment {
 	bool skyBox = true;
 	float stars = 1;
 	float clouds = 0.35f;
+	bool studio = false; // light from `sun` instead of the time of day
+	Vec3 sun;
 };
 
 struct Post {

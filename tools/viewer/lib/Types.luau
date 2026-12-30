@@ -255,6 +255,31 @@ do
 	Types.globals[name] = roblox[name]
 end
 
+-- Lune's enum table has no KeyCode.Unknown, which mouse input carries.
+Types.UnknownKey = Types.record("EnumItem", { Name = "Unknown", Value = 0, EnumType = roblox.Enum.KeyCode })
+local keyCodes = setmetatable({ [Types.TYPE] = "Enum" }, {
+	__index = function(_, key)
+		if key == "Unknown" then
+			return Types.UnknownKey
+		elseif key == "GetEnumItems" then
+			return function()
+				local items = roblox.Enum.KeyCode:GetEnumItems()
+				table.insert(items, 1, Types.UnknownKey)
+				return items
+			end
+		end
+		return (roblox.Enum.KeyCode :: any)[key]
+	end,
+	__tostring = function()
+		return "Enum.KeyCode"
+	end,
+})
+Types.globals.Enum = setmetatable({ [Types.TYPE] = "Enums" }, {
+	__index = function(_, name)
+		return if name == "KeyCode" then keyCodes else (roblox.Enum :: any)[name]
+	end,
+})
+
 -- Piecewise-linear lookups shared by particles, beams, trails and gradients.
 function Types.sampleNumber(sequence: any, t: number): number
 	local keys = sequence.Keypoints

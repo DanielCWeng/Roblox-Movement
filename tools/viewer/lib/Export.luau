@@ -658,6 +658,7 @@ end
 	  gui     = false        leave out every screen interface; "world" keeps billboards only
 	  core    = true         also draw the engine's own buttons
 	  samples = 1..4         rays per pixel side (2)
+	  quick   = true         draw the 3D part at half size: four times faster, a little soft
 	  only    = { model }    show just these, on a plain backdrop
 	  width, height          picture size (the client's screen)
 ]]
@@ -671,7 +672,7 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 	local fov = if o.camera then (o.camera.fov or 70) else current.FieldOfView
 	local w, h = o.width or screen.width, o.height or screen.height
 	local out: any = {
-		w = w, h = h, ss = o.samples or 2, camera = { cf = frameOf(cf), fov = fov }, parts = {}, screens = {}, lights = {}, quads = {}, overlays = {},
+		w = w, h = h, ss = o.samples or 2, quick = o.quick, camera = { cf = frameOf(cf), fov = fov }, parts = {}, screens = {}, lights = {}, quads = {}, overlays = {},
 		env = environment(lighting), post = if o.only then { grades = {} } else postEffects(world, lighting, current), backdrop = o.backdrop,
 	}
 	local function picture(id: string)
@@ -695,6 +696,8 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 		end
 		out.backdrop = o.backdrop or { 0.42, 0.45, 0.5 }
 		out.env.atmosphere = nil
+		-- A lamp over the photographer's left shoulder instead of the time of day.
+		out.env.sun = vector((cf:VectorToWorldSpace(Vector3.new(-0.55, 0.45, 0.7)) + Vector3.new(0, 0.6, 0)).Unit)
 	else
 		collect(state, workspace)
 	end
@@ -768,9 +771,6 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 	end
 	if o.gui ~= "world" and not o.only then
 		local context = { ops = ops, viewport = state.viewport, image = picture }
-		if o.core then
-			coreInterface(context, machine)
-		end
 		local rank = {}
 		for i, layer in screens do
 			rank[layer] = i
@@ -784,6 +784,9 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 		for _, layer in screens do
 			local area = Gui.screenArea(layer)
 			ExportGui.layer(context, layer, area.x, area.y, area.w, area.h)
+		end
+		if o.core then
+			coreInterface(context, machine)
 		end
 	end
 	out.gui = ops

@@ -37,6 +37,27 @@ static void save(const Canvas& c, const std::string& path) {
 	if (!stbi_write_png(path.c_str(), c.w, c.h, 3, bytes.data(), c.w * 3)) throw std::runtime_error("cannot write " + path);
 }
 
+// Doubles a half-size picture, for quick strips: the interface is still drawn at full size on top.
+static Canvas doubled(const Canvas& from, int w, int h) {
+	Canvas to;
+	to.w = w, to.h = h;
+	to.rgba.resize((size_t)w * h * 4), to.depth.resize((size_t)w * h);
+	parallel(h, [&](int y) {
+		float fy = std::clamp((y + 0.5f) * from.h / h - 0.5f, 0.0f, from.h - 1.0f);
+		int y0 = (int)fy, y1 = std::min(y0 + 1, from.h - 1);
+		for (int x = 0; x < w; x++) {
+			float fx = std::clamp((x + 0.5f) * from.w / w - 0.5f, 0.0f, from.w - 1.0f);
+			int x0 = (int)fx, x1 = std::min(x0 + 1, from.w - 1);
+			for (int k = 0; k < 4; k++) {
+				auto at = [&](int px, int py) { return from.rgba[((size_t)py * from.w + px) * 4 + k]; };
+				to.rgba[((size_t)y * w + x) * 4 + k] = mix(mix(at(x0, y0), at(x1, y0), fx - x0), mix(at(x0, y1), at(x1, y1), fx - x0), fy - y0);
+			}
+			to.depth[(size_t)y * w + x] = from.depth[(size_t)std::lround(fy) * from.w + std::lround(fx)];
+		}
+	});
+	return to;
+}
+
 int main(int argc, char** argv) try {
 	std::string scene, fonts, metrics, assetFolder;
 	for (int i = 1; i < argc; i++) {
@@ -70,7 +91,11 @@ int main(int argc, char** argv) try {
 			continue;
 		}
 		auto picture = readPicture(j, assets, done);
+		int w = picture->w, h = picture->h;
+		bool quick = j["quick"].flag();
+		if (quick) picture->w = (w + 1) / 2, picture->h = (h + 1) / 2;
 		Canvas c = renderPicture(*picture);
+		if (quick) c = doubled(c, w, h);
 		if (picture->gui) drawGui(*picture->gui, c, assets, done);
 		std::vector<float>().swap(c.depth);
 		done.push_back(std::move(c));

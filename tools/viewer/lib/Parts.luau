@@ -357,7 +357,7 @@ ClassDb.created("BasePart", function(self)
 	local props = self[PROPS]
 	props.CFrame = IDENTITY
 	props.Size = self[INFO].defaults.Size or Vector3.new(4, 1.2, 2)
-	self[DATA] = {}
+	self[DATA] = { order = self[MACHINE].nextId }
 end)
 
 ClassDb.zone("BasePart", function(self, zone, old)
@@ -1007,13 +1007,20 @@ local function overlapping(self: any, cf: any, half: any, params: any, precise: 
 	local out = {}
 	local limit = if params and params.MaxParts > 0 then params.MaxParts else math.huge
 	Parts.near(space, x - ex, y - ey, z - ez, x + ex, y + ey, z + ez, function(part)
-		if #out < limit and accept(part) then
+		if accept(part) then
 			local hit = if precise then precise(part) else Shapes.boxesOverlap(cf, half, part[PROPS].CFrame, part[DATA].half)
 			if hit then
 				table.insert(out, part)
 			end
 		end
 	end)
+	-- The grid hands parts over in memory order, which differs from run to run.
+	table.sort(out, function(a, b)
+		return a[DATA].order < b[DATA].order
+	end)
+	for i = #out, limit + 1, -1 do
+		out[i] = nil
+	end
 	return out
 end
 

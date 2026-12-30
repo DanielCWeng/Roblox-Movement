@@ -66,13 +66,13 @@ function Carriage.solids(): { Solid }
 	return solids
 end
 
--- Is a body with its middle here inside a train whose floor's middle is at `train`? more: studs beyond its walls.
+-- Is a body with its middle here inside a train whose floor's middle is at `train`? more: studs beyond its walls and under it.
 function Carriage.holds(train: Vector3, at: Vector3, more: number?): boolean
 	local own = at - train
 	local reach = more or 0
 	return math.abs(own.X) < LONG / 2 + reach
 		and math.abs(own.Z) < WIDE / 2 - WALL / 2 + reach
-		and own.Y > 0
+		and own.Y > -reach
 		and own.Y < TRAIN.Height + 6
 end
 

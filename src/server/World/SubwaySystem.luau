@@ -30,6 +30,7 @@ local FLOOR, LINE, TIME = PLAN.Floor, PLAN.Line, PLAN.Timetable
 local RUN_OVER = { Source = "Subway", Damage = PLAN.Damage, Launch = PLAN.Launch }
 local FEET = 3
 local ARRIVES = 1 -- seconds a shift may take to come back from the player's client
+local LEFT_BEHIND = 4.4 -- studs: when the train has gone from under somebody, they stand on the bed
 local FROM_WALL = 1.4 -- studs: a body in the door when it shuts is taken in
 local SLOW = 5 -- studs per second at which it only nudges
 
@@ -97,7 +98,7 @@ local function shift(fighter: Fighter, from: Vector3, to: Vector3)
 	local own = fighter.Root.Position - from
 	local wide = PLAN.Train.Width / 2 - PLAN.Train.Wall - FROM_WALL
 	local long = PLAN.Train.Length / 2 - PLAN.Train.Wall - FROM_WALL
-	local high = math.min(own.Y, PLAN.Train.Room - FEET) -- somebody stood on the roof
+	local high = math.clamp(own.Y, FEET, PLAN.Train.Room - FEET) -- somebody lay on the bed or stood on the roof
 	local into = Vector3.new(math.clamp(own.X, -long, long), high, math.clamp(own.Z, -wide, wide))
 	shifted[fighter] = os.clock() + ARRIVES
 	Fighters.shift(fighter, to - from + into - own)
@@ -169,7 +170,7 @@ local function look(fighter: Fighter, train: Train, boarding: boolean)
 		missed[fighter] = nil
 		from = docks[late]
 	end
-	if from and Carriage.holds(from, at) then
+	if from and Carriage.holds(from, at, if late then LEFT_BEHIND else 0) then
 		missed[fighter] = train.Stands and train.Station or late
 		shift(fighter, from, CARRIAGE)
 	elseif not train.Stands then

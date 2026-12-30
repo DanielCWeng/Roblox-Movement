@@ -120,16 +120,24 @@ function Underground.at(at: Vector3, margin: number?): Room?
 end
 
 -- The room nearest to a point that is in none, and the point on its floor to come back to, `inside` studs from the walls.
+-- Never on the track: from the tunnel one comes into a niche, in a station onto a platform.
 function Underground.wayBack(at: Vector3, inside: number): (Room, Vector3)
 	local best, distance = rooms[1], math.huge
 	for _, room in rooms do
 		local away = (nearestPoint(room, at) - at).Magnitude
-		if room.Kind ~= "Stairs" and away < distance then
+		if room.Kind ~= "Stairs" and room.Kind ~= "Tunnel" and away < distance then
 			best, distance = room, away
 		end
 	end
 	local margin = Vector3.new(inside, 0, inside)
 	local point = at:Max(best.Low + margin):Min(best.High - margin)
+	if best.Station and best.Kind == "Station" then
+		local own = point.Z - LINE.Z
+		local platforms = PLAN.Stations[best.Station].Platforms
+		local side = if table.find(platforms, math.sign(own)) then math.sign(own) else platforms[1]
+		local z = LINE.Z + side * math.max(math.abs(own), LINE.HalfWidth + inside)
+		return best, Vector3.new(point.X, PLAN.Floor, z)
+	end
 	return best, Vector3.new(point.X, best.Low.Y, point.Z)
 end
 

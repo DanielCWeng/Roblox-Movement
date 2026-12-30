@@ -131,8 +131,7 @@ Feel.PerfectDodge = {
 
 Feel.Block = {
 	FrontArcDegrees = 180,
-	DamageReduction = 1, -- blocked M1s do nothing
-	SkillChip = 0.25, -- blocked skills still do this share of their damage
+	SkillChip = 0.25, -- blocked skills still do this share of their damage; blocked M1s do nothing
 	GuardMeterMax = 100,
 	GuardRegenDelaySeconds = 1.5,
 	GuardRegenPerSecond = 30,

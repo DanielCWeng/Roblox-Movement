@@ -1,0 +1,85 @@
+--!strict
+--[[
+	Practice: the dummies in the training bays and the sparring partner. The partner plays any character: its openers,
+	punishes and finishers come from Sparring in the character's data file.
+]]
+
+local Practice = {}
+
+Practice.Dummy = {
+	Health = 100,
+	AutoHealAfterSeconds = 5, -- full again when nobody has hit it for this long
+	RespawnSeconds = 2,
+	-- What a training dummy can be told to do. The interface lists them in this order.
+	Modes = { "Stand", "Block", "Block after first hit", "Hit back", "Dash", "Throw", "Jump" },
+	Block = { RepressIntervalSeconds = 2.5, ReleaseSeconds = 0.25 },
+	HitBack = { IntervalSeconds = 1.6 },
+	Throw = { IntervalSeconds = 2, Damage = 8, Speed = 70, Range = 90, Radius = 1.5, Stun = 30 },
+	Dash = { IntervalSeconds = 1.4 },
+}
+
+Practice.Sparring = {
+	DefaultDifficulty = "Normal",
+	-- ReactionSeconds: delay before it answers anything, with jitter. The three chances: what it does when you attack;
+	-- the rest of the time it takes the hit. Aggression 2 waits half as long between attacks.
+	Difficulties = {
+		Easy = {
+			ReactionSeconds = 0.38,
+			BlockChance = 0.15,
+			DashChance = 0.07,
+			ParryChance = 0.02,
+			Aggression = 0.6,
+			EscapeChance = 0.25,
+			SkillChance = 0.25,
+		},
+		Normal = {
+			ReactionSeconds = 0.25,
+			BlockChance = 0.30,
+			DashChance = 0.15,
+			ParryChance = 0.05,
+			Aggression = 1.0,
+			EscapeChance = 0.5,
+			SkillChance = 0.5,
+		},
+		Hard = {
+			ReactionSeconds = 0.17,
+			BlockChance = 0.40,
+			DashChance = 0.20,
+			ParryChance = 0.10,
+			Aggression = 1.5,
+			EscapeChance = 0.8,
+			SkillChance = 0.75,
+		},
+	},
+	DifficultyOrder = { "Easy", "Normal", "Hard" },
+
+	ReactionJitter = 0.3,
+	MinReactionSeconds = 0.1,
+	NewExchangeAfterSeconds = 0.6, -- attacks closer together than this are one string: one defence choice each
+	BlockHoldSeconds = 0.6,
+	ParryLeadSeconds = 0.05,
+	ParryReleaseSeconds = 0.2,
+	DefenceGiveUpSeconds = 0.5,
+
+	WalkSpeed = 16,
+	AttackRangeStuds = 4.5,
+	ChaseSlackStuds = 3,
+	SpacingStuds = 10,
+	SpacingToleranceStuds = 2,
+	StrafeStepStuds = 5,
+	StrafeSwitchSeconds = { 0.8, 1.8 },
+	NeutralSeconds = { 0.8, 2.0 },
+	ApproachGiveUpSeconds = 3,
+	FrontDashMinStuds = 16,
+	FrontDashChance = 0.35,
+	ComboHits = 4,
+	PostComboPauseSeconds = 0.6, -- your turn
+
+	PromptHoldSeconds = 1.0,
+	PromptRangeStuds = 12,
+	StopDistanceStuds = 60,
+	HomeToleranceStuds = 1.5,
+	ReturnTimeoutSeconds = 6,
+}
+
+return Practice

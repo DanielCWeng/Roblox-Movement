@@ -1,7 +1,7 @@
 local Config = require("../../src/shared/Config")
 local SparringBrain = require("../../src/shared/Core/SparringBrain")
 
-local S = Config.Sparring
+local S = Config.Practice.Sparring
 local DT = 1 / 60
 
 -- Small deterministic random number generator (so failures are reproducible).
@@ -115,7 +115,8 @@ return function(T)
 				local first = nil
 				while t < t0 + 1.5 do
 					local serial = if t >= t0 then 1 else 0
-					local cmds = SparringBrain.update(b, view(t, { targetAttackSerial = serial, targetActiveAt = t0 + 0.3 }))
+					local cmds =
+						SparringBrain.update(b, view(t, { targetAttackSerial = serial, targetActiveAt = t0 + 0.3 }))
 					if t < t0 then
 						T.falsy(has(cmds, isDefence), "defended before any attack")
 					elseif not first and has(cmds, isDefence) then
@@ -126,7 +127,10 @@ return function(T)
 				if first then
 					defended += 1
 					local floor = math.max(S.MinReactionSeconds, N.ReactionSeconds * (1 - S.ReactionJitter))
-					T.truthy(first - t0 >= floor - 1e-6, string.format("seed %d reacted after %.3f s", seed, first - t0))
+					T.truthy(
+						first - t0 >= floor - 1e-6,
+						string.format("seed %d reacted after %.3f s", seed, first - t0)
+					)
 				end
 			end
 			T.truthy(defended > 100, "it defended in some runs (" .. defended .. ")")
@@ -162,7 +166,12 @@ return function(T)
 				local t = 0
 				while t < 12 do
 					local canAct = rng() < 0.5
-					local v = view(t, { distance = 3, selfCanAct = canAct, selfStunned = not canAct and rng() < 0.5, frontDashReady = true })
+					local v = view(t, {
+						distance = 3,
+						selfCanAct = canAct,
+						selfStunned = not canAct and rng() < 0.5,
+						frontDashReady = true,
+					})
 					local cmds = SparringBrain.update(b, v)
 					if not canAct then
 						T.falsy(has(cmds, isAttack), string.format("attacked while unable to act at %.2f", t))
@@ -214,7 +223,10 @@ return function(T)
 						comboEnded = sim.busyUntil -- the 4th swing finishes here
 					end
 					if comboEnded and sim.serial > S.ComboHits then
-						T.truthy(t - comboEnded >= S.PostComboPauseSeconds - 1e-6, string.format("only paused %.3f s", t - comboEnded))
+						T.truthy(
+							t - comboEnded >= S.PostComboPauseSeconds - 1e-6,
+							string.format("only paused %.3f s", t - comboEnded)
+						)
 						checked = true
 					end
 					t += DT
@@ -351,7 +363,10 @@ return function(T)
 			end
 			T.truthy(pressed, "pressed")
 			T.truthy(due - pressed <= S.ParryLeadSeconds + 1e-6 and due - pressed >= -DT, "inside the parry window")
-			T.truthy(due - pressed < Config.Parry.WindowFrames / Config.FPS, "the hit lands inside the 6f window")
+			T.truthy(
+				due - pressed < Config.Feel.Parry.WindowFrames / Config.Feel.FPS,
+				"the hit lands inside the parry window"
+			)
 		end)
 	end)
 
@@ -404,7 +419,10 @@ return function(T)
 			end
 			for i = 60, 150 do
 				local t = i * DT
-				local cmds = SparringBrain.update(b, view(t, { selfRagdolled = true, selfCanEscape = canEscape, selfCanAct = false, selfStunned = true }))
+				local cmds = SparringBrain.update(
+					b,
+					view(t, { selfRagdolled = true, selfCanEscape = canEscape, selfCanAct = false, selfStunned = true })
+				)
 				if has(cmds, isEscape) then
 					return t
 				end
@@ -446,10 +464,16 @@ return function(T)
 				local b = SparringBrain.new(S, "Hard", lcg(seed))
 				SparringBrain.activate(b, 0)
 				for i = 0, 240 do
-					local cmds = SparringBrain.update(b, view(i * DT, { distance = 3, targetAttackSerial = math.floor(i / 60), selfCanBlock = false }))
-					T.falsy(has(cmds, function(c)
-						return c.Type == "Block" and c.Down == true
-					end), "blocked in Zugzwang")
+					local cmds = SparringBrain.update(
+						b,
+						view(i * DT, { distance = 3, targetAttackSerial = math.floor(i / 60), selfCanBlock = false })
+					)
+					T.falsy(
+						has(cmds, function(c)
+							return c.Type == "Block" and c.Down == true
+						end),
+						"blocked in Zugzwang"
+					)
 				end
 			end
 		end)

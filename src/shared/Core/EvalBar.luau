@@ -1,8 +1,9 @@
 --!strict
 --[[
-	EvalBar: the awakening meter (combat systems v2), shown as a chess evaluation.
+	EvalBar: the awakening meter, shown as a chess evaluation.
 
-	  - Fills from damage you deal (PerDamageDealt per point), dips a little when you take damage (PerDamageTaken).
+	  - Fills from damage you deal (PerDamageDealt per point) and, more slowly, from damage you take (PerDamageTaken),
+	    so whoever is losing gets their awakening too. A K.O. does not empty it.
 	  - Shown as "+0.0" ... "+9.9"; full = "M1" (mate in one).
 	  - At "M1", G awakens you for DurationSeconds. The bar empties and doesn't fill while you're awakened.
 	  - While awakened, G opens your domain (once per awakening). If the domain's wind-up is hit, it's cancelled
@@ -60,10 +61,10 @@ function EvalBar.onDamageDealt(e: Eval, damage: number, cfg: EvalConfig, now: nu
 	return e.value
 end
 
--- Damage you took: the bar swings back a little.
-function EvalBar.onDamageTaken(e: Eval, damage: number, cfg: EvalConfig): number
-	if damage > 0 then
-		e.value = math.max(0, e.value - damage * cfg.PerDamageTaken)
+-- Damage you took. No gain while awakened.
+function EvalBar.onDamageTaken(e: Eval, damage: number, cfg: EvalConfig, now: number): number
+	if damage > 0 and not EvalBar.isAwakened(e, now) then
+		e.value = math.min(cfg.Max, e.value + damage * cfg.PerDamageTaken)
 	end
 	return e.value
 end

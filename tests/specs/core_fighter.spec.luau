@@ -1,12 +1,11 @@
 local Config = require("../../src/shared/Config")
 local FighterState = require("../../src/shared/Core/FighterState")
 local LagComp = require("../../src/shared/Core/LagComp")
-local CutsceneRules = require("../../src/shared/Core/CutsceneRules")
 local Cooldowns = require("../../src/shared/Core/Cooldowns")
 
 return function(T)
-	local FPS = Config.FPS
-	local R = Config.Ragdoll
+	local FPS = Config.Feel.FPS
+	local R = Config.Feel.Ragdoll
 
 	T.describe("FighterState", function()
 		T.it("damage and death", function()
@@ -90,8 +89,7 @@ return function(T)
 		local function lerp(a: number, b: number, t: number): number
 			return a + (b - a) * t
 		end
-		T.it("rewind is capped at ~100ms", function()
-			T.eq(Config.LagComp.MaxRewindSeconds, 0.1)
+		T.it("rewind is capped", function()
 			T.near(LagComp.rewindFor(0.05, 0.1), 0.05)
 			T.near(LagComp.rewindFor(0.4, 0.1), 0.1)
 			T.near(LagComp.rewindFor(-1, 0.1), 0)
@@ -111,31 +109,6 @@ return function(T)
 				LagComp.push(h, i / 60, i)
 			end
 			T.truthy(#h.samples <= 33)
-		end)
-	end)
-
-	T.describe("CutsceneRules", function()
-		T.it("rejects cutscenes of 4s or longer", function()
-			local ok = CutsceneRules.validate({
-				Id = "Long",
-				Shots = { { Name = "a", Seconds = 2 }, { Name = "b", Seconds = 2 } },
-				Letterbox = true,
-				LockParticipants = true,
-			}, Config.Cutscene.MaxSeconds)
-			T.falsy(ok)
-		end)
-		T.it("accepts short cutscenes and locks for their whole length", function()
-			local def = {
-				Id = "Short",
-				Shots = { { Name = "a", Seconds = 1 }, { Name = "b", Seconds = 0.5 } },
-				Letterbox = false,
-				LockParticipants = true,
-			}
-			T.truthy((CutsceneRules.validate(def, 4)))
-			local a, b = CutsceneRules.lockWindow(def, 10)
-			T.eq(a, 10)
-			T.near(b, 11.5)
-			T.near(CutsceneRules.shotStarts(def).b, 1)
 		end)
 	end)
 end

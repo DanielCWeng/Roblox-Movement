@@ -1,11 +1,10 @@
 --!nonstrict
 --[[
 	Witty's scenes: camera, timing and words. What happens in each shot is staged in Stage.luau, following
-	docs/v3/scenes/witty.md. Lengths must match Scenes in shared/Characters/Witty.luau (a test checks).
+	docs/v3/scenes/witty.md. Lengths must match Scenes in
+	shared/Characters/Witty.luau (a test checks). The shape of this table is Types.Scene, by name.
 ]]
-local Types = require("@game/ReplicatedStorage/Shared/Types")
-
-return Types.scenes({
+return {
 	Domain = {
 		Shots = {
 			{
@@ -196,4 +195,4 @@ return Types.scenes({
 			{ Shot = 5, Seconds = 0.3 },
 		},
 	},
-})
+}

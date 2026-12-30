@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ChessClock: every fighter's clock (combat systems v2). It replaces an "evasive bar".
+	ChessClock: every fighter's clock: the price of getting up early.
 
 	  - A ragdoll escape spends EscapeCostSeconds; you need at least that much time to escape.
 	  - Landing a hit adds IncrementSeconds (a chess increment). The clock also refills slowly on its own.

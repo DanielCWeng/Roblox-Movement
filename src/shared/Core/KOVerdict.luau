@@ -1,6 +1,6 @@
 --!strict
 --[[
-	KOVerdict: how a K.O. is presented (combat systems v2).
+	KOVerdict: how a K.O. is presented.
 	  - A K.O. is a "Checkmate": the fallen fighter's king topples.
 	  - Two fighters who K.O. each other within StalemateWindowSeconds are a double K.O.: "Stalemate".
 	The server records every K.O., waits the window, then asks for the verdict (so a second K.O. can still turn a

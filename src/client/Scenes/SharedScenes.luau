@@ -1,8 +1,7 @@
 --!nonstrict
 -- The scenes that belong to nobody: the domain clash and the Double King Walk. Staging notes: docs/v3/scenes/shared.md
-local Types = require("@game/ReplicatedStorage/Shared/Types")
-
-return Types.scenes({
+-- The shape of this table is Types.Scene, by name.
+return {
 	ClashOpen = {
 		Shots = {
 			{
@@ -133,4 +132,4 @@ return Types.scenes({
 		},
 		Short = { { Shot = 2, Seconds = 0.6 }, { Shot = 6, Seconds = 0.6 }, { Shot = 7, Seconds = 0.4 } },
 	},
-})
+}

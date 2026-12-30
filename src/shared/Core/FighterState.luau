@@ -31,7 +31,6 @@ export type State = {
 	iframes: { IFrameWindow },
 	ragdollStart: number, -- when the current/last knockdown started
 	ragdollUnescapable: boolean, -- that knockdown can't be ragdoll-escaped (move data)
-	zugzwangUntil: number, -- Zugzwang: can't block until then (the one status effect)
 }
 
 function FighterState.new(maxHp: number): State
@@ -48,7 +47,6 @@ function FighterState.new(maxHp: number): State
 		iframes = {},
 		ragdollStart = -math.huge,
 		ragdollUnescapable = false,
-		zugzwangUntil = -math.huge,
 	}
 end
 
@@ -64,7 +62,6 @@ function FighterState.reset(s: State)
 	table.clear(s.iframes)
 	s.ragdollStart = -math.huge
 	s.ragdollUnescapable = false
-	s.zugzwangUntil = -math.huge
 end
 
 ------------------------------------------------------------------------------------------------
@@ -240,20 +237,8 @@ function FighterState.escapeRagdoll(s: State, now: number)
 end
 
 ------------------------------------------------------------------------------------------------
--- Zugzwang (the one status effect): can't block, so you have to act
+-- Scene lock and hitstop
 ------------------------------------------------------------------------------------------------
-
-function FighterState.applyZugzwang(s: State, now: number, seconds: number)
-	s.zugzwangUntil = math.max(s.zugzwangUntil, now + seconds)
-end
-
-function FighterState.inZugzwang(s: State, now: number): boolean
-	return now < s.zugzwangUntil
-end
-
-function FighterState.canBlock(s: State, now: number): boolean
-	return not FighterState.inZugzwang(s, now)
-end
 
 function FighterState.lock(s: State, now: number, duration: number)
 	s.lockedUntil = math.max(s.lockedUntil, now + duration)

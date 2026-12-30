@@ -1,0 +1,77 @@
+local Config = require("../../src/shared/Config")
+local Roster = require("../Roster")
+local SharedScenes = require("../../src/client/Scenes/SharedScenes")
+
+local EASES = { "In", "Out", "InOut", "Linear", "Hold" }
+local OUTS = { "Cut", "Through", "Blend" }
+
+return function(T)
+	local function check(where: string, timing, scene)
+		T.truthy(scene, `{where} has a length but no shots`)
+		local full, windUp = 0, 0
+		for i, shot in scene.Shots do
+			full += shot.Seconds
+			windUp += if shot.WindUp then shot.Seconds else 0
+			T.truthy(table.find(EASES, shot.Ease) and table.find(OUTS, shot.Out), `{where} shot {i}`)
+			T.truthy(shot.From or i == #scene.Shots, `{where}: only the last shot may have no camera`)
+			for _, key in { shot.From, shot.To } do
+				T.truthy(key.Fov >= 10 and key.Fov <= 120, `{where} shot {i} field of view`)
+				T.truthy(key.Pos[2] > 0, `{where} shot {i} is under the floor`)
+			end
+		end
+		local short = 0
+		for _, part in scene.Short do
+			T.truthy(scene.Shots[part.Shot], `{where}: short version shows shot {part.Shot}`)
+			short += part.Seconds
+		end
+		T.near(full, timing.Full, 0.001, `{where} full length`)
+		T.near(short, timing.Short, 0.001, `{where} short length`)
+		T.near(windUp, timing.WindUp or 0, 0.001, `{where} wind-up`)
+		T.truthy(full <= Config.Fight.Scenes.MaxSeconds, `{where} is too long`)
+		T.truthy(short <= full, `{where}: short is longer than full`)
+		for name, at in timing.Marks do
+			T.truthy(at >= (timing.WindUp or 0) - 0.001 and at <= full, `{where} mark {name}`)
+			T.truthy(timing.ShortMarks[name] and timing.ShortMarks[name] <= short, `{where} short mark {name}`)
+		end
+		if timing.Marks.Swap and timing.Marks.Return then
+			T.truthy(
+				timing.Marks.Swap <= timing.Marks.Rule and timing.Marks.Rule <= timing.Marks.Return,
+				`{where} order of marks`
+			)
+		end
+	end
+
+	for id, character in Roster.All do
+		T.describe(`{id}'s scenes`, function()
+			T.it("fit the lengths the server keeps", function()
+				for name, timing in character.Scenes do
+					check(`{id}.{name}`, timing, Roster.Scenes[id][name])
+				end
+				for name in Roster.Scenes[id] do
+					T.truthy(character.Scenes[name], `{id}.{name} has shots but no length`)
+				end
+			end)
+			T.it("include everything the character needs", function()
+				T.truthy(character.Scenes.Awakening and character.Scenes.Finisher)
+				T.truthy(if character.Domain then character.Scenes.Domain else character.Scenes.Ultimate)
+			end)
+		end)
+	end
+	T.describe("Shared scenes", function()
+		T.it("fit the lengths the server keeps", function()
+			for name, timing in Config.Fight.Scenes.Shared do
+				check(name, timing, SharedScenes[name])
+			end
+		end)
+	end)
+	T.describe("The domain wind-up", function()
+		T.it("is the same for everyone and matches the move", function()
+			for id, character in Roster.All do
+				local timing = character.Scenes.Domain or character.Scenes.Ultimate
+				local move = character.Moves.Domain or character.Moves[character.Ultimate]
+				T.eq(timing.WindUp, Config.Fight.Domain.WindUpSeconds, id)
+				T.near(move.Startup / Config.Feel.FPS, timing.WindUp, 0.001, id)
+			end
+		end)
+	end)
+end

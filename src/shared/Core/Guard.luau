@@ -2,10 +2,8 @@
 --[[
 	Guard: block, parry window and the guard meter.
 
-	Spec (docs/mvp.md section 2):
-	  Block (hold) cuts damage by 80% and fills a guard meter.
-	  Guard break: M1 hit 4 or a full guard meter -> 60f stun.
-	  Parry: the first 6f of a block press. Stuns the attacker 30f.
+	Blocking stops M1s completely and most of a skill, and fills a meter; a full meter breaks the guard. The first frames of
+	a press are a parry, unless block was let go just before (no parry by mashing). Numbers: Config.Feel.Block and Parry.
 	Pure module.
 ]]
 
@@ -21,7 +19,7 @@ export type State = {
 }
 
 export type BlockConfig = {
-	DamageReduction: number,
+	SkillChip: number, -- share of a skill's damage that goes through; M1s do nothing
 	GuardMeterMax: number,
 	GuardRegenDelaySeconds: number,
 	GuardRegenPerSecond: number,
@@ -97,18 +95,15 @@ function Guard.coversAngle(angleDegrees: number, cfg: BlockConfig): boolean
 	return math.abs(angleDegrees) <= cfg.FrontArcDegrees / 2
 end
 
--- Absorb a blocked hit. Returns (damage after reduction, guardBroken).
-function Guard.absorb(g: State, damage: number, guardDamage: number, now: number, cfg: BlockConfig): (number, boolean)
+-- A blocked hit fills the meter. True if that broke the guard.
+function Guard.absorb(g: State, guardDamage: number, now: number, cfg: BlockConfig): boolean
 	Guard.update(g, now, cfg)
-	local reduced = damage * (1 - cfg.DamageReduction)
 	g.meter += guardDamage
 	if g.meter >= cfg.GuardMeterMax then
-		g.meter = 0
-		g.blocking = false
-		g.lastRelease = now
-		return reduced, true
+		Guard.breakGuard(g, now)
+		return true
 	end
-	return reduced, false
+	return false
 end
 
 -- Force a guard break (M1 hit 4). Empties the meter and drops the block.

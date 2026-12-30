@@ -1,0 +1,149 @@
+--[[
+	The words a player can read, against docs/guardrails.md: no real names in the public version, no words that Roblox
+	or the people behind the characters would mind, nothing from somebody else's series.
+]]
+
+local Config = require("../../src/shared/Config")
+local Roster = require("../Roster")
+local SharedScenes = require("../../src/client/Scenes/SharedScenes")
+
+-- Whole words, lower case. Only the Real version of a text may use the first list.
+local REAL_NAMES = {
+	"gotham",
+	"gothamchess",
+	"levy",
+	"rozman",
+	"magnus",
+	"carlsen",
+	"hikaru",
+	"nakamura",
+	"gmhikaru",
+	"bobby",
+	"fischer",
+	"hans",
+	"niemann",
+	"volen",
+	"dyulgerov",
+	"witty",
+	"alien",
+	"spassky",
+	"reykjavik",
+}
+local NEVER = {
+	-- accusations, gambling, drugs, sex, politics, lawsuits
+	"cheat",
+	"cheater",
+	"cheating",
+	"beads",
+	"engine",
+	"stockfish",
+	"lawsuit",
+	"sue",
+	"casino",
+	"bet",
+	"gamble",
+	"slot",
+	"jackpot",
+	"lottery",
+	"bongcloud",
+	"bong",
+	"wine",
+	"beer",
+	"sexy",
+	"jew",
+	"jewish",
+	"1992",
+	-- other people's marks
+	"jujutsu",
+	"kaisen",
+	"sukuna",
+	"gojo",
+	"void",
+	"shrine",
+	"mahoraga",
+	"hakari",
+	"toji",
+	"megumi",
+	"itadori",
+	"fide",
+	"freestyle",
+	"lichess",
+	"netflix",
+}
+
+return function(T)
+	local function look(where: string, text: string, realAllowed: boolean?)
+		for word in string.gmatch(string.lower(text), "[%a%d]+") do
+			T.falsy(table.find(NEVER, word), `{where} says "{word}"`)
+			if not realAllowed then
+				-- "Alien Gambit" and "Knight Visitor" are about aliens, not about a person.
+				T.falsy(word ~= "alien" and table.find(REAL_NAMES, word), `{where} says "{word}"`)
+			end
+		end
+	end
+	local function text(where: string, value: any)
+		if type(value) == "string" then
+			look(where, value)
+		elseif value then
+			look(where, value.Parody)
+			look(where, value.Real, true)
+		end
+	end
+
+	T.describe("Words", function()
+		for id, character in Roster.All do
+			T.it(`{id} says nothing we would regret`, function()
+				text("Name", character.Name)
+				look("Role", character.Role)
+				look("Tagline", character.Tagline)
+				for _, part in { character.Passive, character.Awakening, character.Domain or {} } do
+					look("Name", (part :: any).Name or "")
+					look("Hint", (part :: any).Hint or "")
+				end
+				for name, move in character.Moves do
+					text(name, move.Name)
+					look(name, move.Hint)
+				end
+				for name, line in character.Lines do
+					text(`Lines.{name}`, line)
+				end
+				for name, line in character.Meets or {} do
+					text(`Meets.{name}`, line)
+				end
+				for _, list in { character.Emotes, character.Titles } do
+					for _, entry in list :: any do
+						look(entry.Id, entry.Name)
+						look(entry.Id, entry.Hint or entry.Task)
+					end
+				end
+				for name, scene in Roster.Scenes[id] do
+					for _, shot in scene.Shots do
+						text(`{name}.{shot.Name}`, shot.Caption)
+						look(`{name}.{shot.Name}`, shot.Title or "")
+						look(`{name}.{shot.Name}`, shot.Name)
+					end
+				end
+			end)
+		end
+		T.it("nor does anything shared", function()
+			for name, scene in SharedScenes do
+				for _, shot in scene.Shots do
+					text(name, shot.Caption)
+					look(name, shot.Title or "")
+				end
+			end
+			for _, district in Config.Place.Districts do
+				look("Place", district.Name)
+			end
+			for _, task in Config.Game.Tasks do
+				look("Tasks", task.Text)
+			end
+			for _, badge in Config.Art.Badges do
+				look("Badges", badge.Name)
+			end
+			for _, setting in Config.Settings do
+				look("Settings", setting.Name)
+			end
+		end)
+	end)
+end

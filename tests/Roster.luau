@@ -1,0 +1,77 @@
+--[[
+	Roster: the six data files for the specs, and small sums about them. Loaded one by one, because the game's own loader
+	(shared/Characters) looks for instances, which Lune doesn't have.
+]]
+
+local Config = require("../src/shared/Config")
+
+local Roster = {}
+
+Roster.All = {
+	Gotham = require("../src/shared/Characters/Gotham"),
+	Witty = require("../src/shared/Characters/Witty"),
+	Magnus = require("../src/shared/Characters/Magnus"),
+	Hikaru = require("../src/shared/Characters/Hikaru"),
+	Fischer = require("../src/shared/Characters/Fischer"),
+	Niemann = require("../src/shared/Characters/Niemann"),
+}
+
+Roster.Scenes = {
+	Gotham = require("../src/client/Characters/Gotham/Scenes"),
+	Witty = require("../src/client/Characters/Witty/Scenes"),
+	Magnus = require("../src/client/Characters/Magnus/Scenes"),
+	Hikaru = require("../src/client/Characters/Hikaru/Scenes"),
+	Fischer = require("../src/client/Characters/Fischer/Scenes"),
+	Niemann = require("../src/client/Characters/Niemann/Scenes"),
+}
+
+-- Every hit in a move, with where it was found: single, listed, last of a barrage, special cases in Params.
+function Roster.hits(move): { { Where: string, Hit: any } }
+	local found = {}
+	if move.Hit then
+		table.insert(found, { Where = "Hit", Hit = move.Hit })
+	end
+	for i, hit in move.Hits or {} do
+		table.insert(found, { Where = `Hits[{i}]`, Hit = hit })
+	end
+	for key, value in move.Params or {} do
+		if type(value) == "table" and value.Damage and value.Down then
+			table.insert(found, { Where = `Params.{key}`, Hit = value })
+		end
+	end
+	return found
+end
+
+-- What a move does if all of it lands on one person.
+function Roster.damage(move): number
+	local sum = 0
+	for _, hit in move.Hits or {} do
+		sum += hit.Damage
+	end
+	if move.Hit then
+		local params = move.Params or {}
+		local times = if move.Every then params.Hits or params.Pawns or math.floor(move.Active / move.Every) else 1
+		sum += move.Hit.Damage * times
+		if params.Last then
+			sum += params.Last.Damage - (if move.Every then 0 else move.Hit.Damage)
+		end
+	end
+	return sum
+end
+
+-- The M1 string of a character: the shared one with the character's changes.
+function Roster.string(character, addStartup: number?, addDamage: number?): { any }
+	local string = {}
+	for i, base in Config.Feel.M1.Hits do
+		local hit = table.clone(base)
+		for key, value in (character.M1 and character.M1.Hits and character.M1.Hits[i]) or {} do
+			hit[key] = value
+		end
+		hit.Startup += addStartup or 0
+		hit.Damage += addDamage or 0
+		string[i] = hit
+	end
+	return string
+end
+
+return Roster

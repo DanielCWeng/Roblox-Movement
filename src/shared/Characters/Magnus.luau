@@ -64,7 +64,7 @@ return Types.character({
 			Startup = 24,
 			Active = 10,
 			Recovery = 22,
-			Cooldown = 14,
+			Cooldown = 15,
 			Family = "Area",
 			Hit = {
 				Damage = 14,
@@ -142,7 +142,7 @@ return Types.character({
 		},
 		KingBump = {
 			Name = "King Bump",
-			Hint = "Excuse me.",
+			Hint = "Excuse me. Coming through.",
 			Kind = "Strike",
 			Startup = 6,
 			Active = 4,

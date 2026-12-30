@@ -1,16 +1,16 @@
 --!strict
 --[[
-	SparringBrain: every decision the sparring dummy makes. The Roblox side (src/server/Dummy/Sparring.luau)
+	SparringBrain: every decision the sparring dummy makes. The Roblox side (server/Sparring)
 	describes the situation each tick in a View, calls `update`, and carries out the Commands it gets back by
-	pressing the dummy's buttons through Combat.handle, exactly like a player.
+	pressing the dummy's buttons through Body/InputIntake, exactly like a player.
 
-	How it fights (Config.Sparring):
+	How it fights (Config.Practice.Sparring):
 	  - Human reactions: anything the player does (starting an attack, stepping into range, getting up) is only
 	    acted on after a reaction delay (the difficulty's ReactionSeconds +/- jitter, never under a floor). It
 	    never reacts on the first frame.
 	  - Defence by chance: one roll per player attack string: block, side-dash, parry, or take the hit.
-	    In Zugzwang it can't block or parry, so those rolls become "take the hit".
-	  - Ragdoll escape (combat systems v2): one roll per knockdown (the difficulty's EscapeChance); if it wins, a
+	    When selfCanBlock is false, block and parry rolls become "take the hit".
+	  - Ragdoll escape: one roll per knockdown (the difficulty's EscapeChance); if it wins, a
 	    reaction later it side-dashes out, but only when the knockdown is escapable and its Clock allows it.
 	  - Spacing: circles at SpacingStuds, walks in, swings the 4-hit string, then backs off.
 	  - Fair offence: never presses an attack while it can't act (stun, hitstop, ragdoll), never attacks a downed
@@ -51,7 +51,7 @@ export type View = {
 	frontDashReady: boolean,
 	selfRagdolled: boolean?, -- knocked down
 	selfCanEscape: boolean?, -- a ragdoll escape would be accepted right now (escapable knockdown + Clock time)
-	selfCanBlock: boolean?, -- false while in Zugzwang (nil = true)
+	selfCanBlock: boolean?, -- false when it had better not (nil = true)
 }
 
 -- What the brain asks the Roblox side to do.

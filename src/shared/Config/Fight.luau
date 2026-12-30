@@ -80,6 +80,12 @@ Fight.Scenes = {
 	LateSkipSeconds = 1,
 	LetterboxHeight = 0.11,
 	LetterboxSeconds = 0.12,
+	-- The scenes that belong to nobody, like Character.Scenes.
+	Shared = {
+		ClashOpen = { Full = 4, Short = 1.4, Marks = { Swap = 1.8 }, ShortMarks = { Swap = 0.4 } },
+		ClashEnd = { Full = 1.7, Short = 1.7, Marks = { Rule = 0.95 }, ShortMarks = { Rule = 0.95 } },
+		DoubleKingWalk = { Full = 5.3, Short = 1.6, Marks = { Hit = 4.2 }, ShortMarks = { Hit = 0.6 } },
+	},
 	BystanderRadius = 60,
 }
 

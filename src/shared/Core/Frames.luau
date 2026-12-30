@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Frames: conversions between frame counts (at Config.FPS) and seconds.
+	Frames: conversions between frame counts (at Config.Feel.FPS) and seconds.
 
 	Frame numbering convention used everywhere in this project:
 	  frame 1 is the first frame of an action and covers the time [0, 1/fps).

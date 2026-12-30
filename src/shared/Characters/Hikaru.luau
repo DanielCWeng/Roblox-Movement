@@ -70,7 +70,7 @@ return Types.character({
 				{
 					Damage = 7,
 					At = 18,
-					Down = 40,
+					Down = 44,
 					Stop = 8,
 					Guard = 15,
 					Launch = { Distance = 3, Height = 9 },

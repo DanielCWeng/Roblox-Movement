@@ -2,13 +2,9 @@
 --[[
 	ComboChain: which M1 of the 4-hit string a click becomes.
 
-	Rules (docs/mvp.md section 2):
-	  - The next M1 must be pressed within ChainWindowFrames of the last swing's active frames ending, or the
-	    string resets to hit 1.
-	  - Hit 4 ends the string. After it, a short StringEndCooldown stops infinite loops.
-	  - Clicks during the current swing are buffered if they come within InputBufferFrames of the swing ending
-	    (handled by the caller with `shouldBuffer`).
-	Pure module.
+	The next punch must be pressed within ChainWindowFrames of the last swing's active frames ending, or the string
+	starts over. Hit 4 ends the string and locks it for StringEndLockFrames. Presses during a swing are held by the input
+	buffer (Body/InputIntake). Pure module.
 ]]
 
 local ComboChain = {}
@@ -23,8 +19,7 @@ export type Chain = {
 
 export type M1Config = {
 	ChainWindowFrames: number,
-	InputBufferFrames: number,
-	StringEndCooldownFrames: number,
+	StringEndLockFrames: number,
 	Hits: { any },
 }
 
@@ -70,7 +65,7 @@ function ComboChain.onSwingStart(c: Chain, index: number, now: number, totalSeco
 	-- Until the active frames end, the deadline is open-ended (buffered presses are always valid).
 	c.chainDeadline = math.huge
 	if index >= #cfg.Hits then
-		c.stringLockedUntil = now + totalSeconds + cfg.StringEndCooldownFrames / fps
+		c.stringLockedUntil = now + totalSeconds + cfg.StringEndLockFrames / fps
 	end
 end
 
@@ -97,11 +92,6 @@ function ComboChain.takeBack(c: Chain, index: number, now: number, cfg: M1Config
 	if index >= #cfg.Hits then
 		c.stringLockedUntil = -math.huge
 	end
-end
-
--- Should a press that arrives while a swing is still running be buffered?
-function ComboChain.shouldBuffer(remainingSeconds: number, cfg: M1Config, fps: number): boolean
-	return remainingSeconds <= cfg.InputBufferFrames / fps
 end
 
 return ComboChain

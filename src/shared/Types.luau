@@ -166,17 +166,13 @@ export type Scene = {
 }
 
 ------------------------------------------------------------------------------------------------
--- Data files are too deeply nested for the type checker, so they go through these two and are checked by
+-- Character files are too deeply nested for the type checker, so they go through this and are checked by
 -- tests/specs/characters.spec.luau instead, which gives better messages anyway.
 ------------------------------------------------------------------------------------------------
 
 local Types = {}
 
 function Types.character(data: any): Character
-	return data
-end
-
-function Types.scenes(data: any): { [string]: Scene }
 	return data
 end
 

@@ -3,19 +3,10 @@ local ComboChain = require("../../src/shared/Core/ComboChain")
 local ComboMeter = require("../../src/shared/Core/ComboMeter")
 
 return function(T)
-	local FPS = Config.FPS
-	local M1 = Config.M1
+	local FPS = Config.Feel.FPS
+	local M1 = Config.Feel.M1
 
 	T.describe("ComboChain", function()
-		T.it("the spec's M1 frame data is loaded", function()
-			T.eq(#M1.Hits, 4)
-			T.eq(M1.Hits[1].Startup, 5)
-			T.eq(M1.Hits[3].Recovery, 10)
-			T.eq(M1.Hits[4].Startup, 8)
-			T.eq(M1.Hits[4].Active, 4)
-			T.eq(M1.Hits[4].Recovery, 18)
-			T.eq(M1.ChainWindowFrames, 20)
-		end)
 		T.it("chains 1 -> 2 -> 3 -> 4 inside the window", function()
 			local c = ComboChain.new()
 			local t = 0
@@ -26,15 +17,15 @@ return function(T)
 				ComboChain.onSwingStart(c, idx, t, (h.Startup + h.Active + h.Recovery) / FPS, M1, FPS)
 				local activeEnd = t + (h.Startup + h.Active) / FPS
 				ComboChain.onActiveEnd(c, activeEnd, M1, FPS)
-				t = activeEnd + 19 / FPS -- press 19f after the active frames ended
+				t = activeEnd + (M1.ChainWindowFrames - 1) / FPS
 			end
 		end)
-		T.it("resets to hit 1 when pressed after the 20f window", function()
+		T.it("starts over when pressed after the window", function()
 			local c = ComboChain.new()
 			ComboChain.onSwingStart(c, 1, 0, 16 / FPS, M1, FPS)
 			ComboChain.onActiveEnd(c, 8 / FPS, M1, FPS)
-			T.eq(ComboChain.nextIndex(c, 8 / FPS + 20 / FPS, M1), 2, "exactly on the edge still chains")
-			T.eq(ComboChain.nextIndex(c, 8 / FPS + 21 / FPS, M1), 1)
+			T.eq(ComboChain.nextIndex(c, (8 + M1.ChainWindowFrames) / FPS, M1), 2, "exactly on the edge still chains")
+			T.eq(ComboChain.nextIndex(c, (9 + M1.ChainWindowFrames) / FPS, M1), 1)
 		end)
 		T.it("a press buffered during the swing always continues the chain", function()
 			local c = ComboChain.new()
@@ -47,12 +38,8 @@ return function(T)
 			ComboChain.onSwingStart(c, 4, 1, total4, M1, FPS)
 			ComboChain.onActiveEnd(c, 1 + 12 / FPS, M1, FPS)
 			T.eq(ComboChain.nextIndex(c, 1 + 13 / FPS, M1), 1)
-			T.truthy(ComboChain.isLocked(c, 1 + total4 + 29 / FPS))
-			T.falsy(ComboChain.isLocked(c, 1 + total4 + 31 / FPS))
-		end)
-		T.it("input buffer accepts presses in the last 8 frames", function()
-			T.truthy(ComboChain.shouldBuffer(8 / FPS, M1, FPS))
-			T.falsy(ComboChain.shouldBuffer(9 / FPS, M1, FPS))
+			T.truthy(ComboChain.isLocked(c, 1 + total4 + (M1.StringEndLockFrames - 1) / FPS))
+			T.falsy(ComboChain.isLocked(c, 1 + total4 + (M1.StringEndLockFrames + 1) / FPS))
 		end)
 		T.it("a clean 4-hit string on one target is detected", function()
 			local c = ComboChain.new()

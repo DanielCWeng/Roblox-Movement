@@ -1,0 +1,26 @@
+local Boot = require("../../src/shared/Boot")
+local TokenBucket = require("../../src/shared/Core/TokenBucket")
+
+return function(T)
+	T.describe("Boot", function()
+		T.it("starts what others need first, and always in the same order", function()
+			local order = Boot.order({ C = {}, A = { Needs = { "B" } }, B = { Needs = { "C" } }, D = {} })
+			T.eq(table.concat(order, " "), "C B A D")
+		end)
+		T.it("refuses circles and names that don't exist", function()
+			T.falsy(pcall(Boot.order, { A = { Needs = { "B" } }, B = { Needs = { "A" } } }))
+			T.falsy(pcall(Boot.order, { A = { Needs = { "Z" } } }))
+		end)
+	end)
+	T.describe("TokenBucket", function()
+		T.it("allows a burst, then the steady rate", function()
+			local bucket = TokenBucket.new(3, 0)
+			for _ = 1, 3 do
+				T.truthy(TokenBucket.take(bucket, 0, 10, 3))
+			end
+			T.falsy(TokenBucket.take(bucket, 0, 10, 3))
+			T.falsy(TokenBucket.take(bucket, 0.05, 10, 3))
+			T.truthy(TokenBucket.take(bucket, 0.11, 10, 3))
+		end)
+	end)
+end

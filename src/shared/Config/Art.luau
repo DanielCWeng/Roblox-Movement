@@ -1,0 +1,54 @@
+--!strict
+--[[
+	Art: the colours, fonts and badges of the whole game. The look they belong to is described in docs/v3/ART.md.
+	Colours are { red, green, blue }, 0 to 255. Characters bring their own in shared/Characters/<Id>.luau.
+]]
+
+local Art = {}
+
+Art.Colors = {
+	Ivory = { 242, 232, 213 }, -- paper, light squares, white pieces
+	Ebony = { 30, 27, 34 }, -- ink, dark pieces, outlines
+	Felt = { 47, 93, 80 }, -- table cloth, calm panels
+	Brass = { 217, 164, 65 }, -- the one bright metal: frames, focus, rewards
+	Walnut = { 107, 68, 48 }, -- dark squares, furniture
+	Maple = { 201, 154, 98 }, -- floors, wooden tiles
+	Flag = { 217, 72, 59 }, -- danger, low health, a clock running out
+	Ink = { 39, 48, 74 }, -- shadows, night, quiet text
+	Mint = { 92, 184, 142 }, -- good for you: ready, healed, saved
+	Sky = { 126, 178, 206 }, -- far away things, blocked hits
+}
+
+-- Status, team and rating colours again for players who mix up red and green. The interface swaps them.
+Art.ColorsForColorBlind = {
+	Flag = { 213, 94, 0 },
+	Mint = { 0, 114, 178 },
+}
+
+Art.Fonts = {
+	Display = { Family = "rbxasset://fonts/families/DenkOne.json", Weight = "Regular" }, -- titles, names of moves
+	Text = { Family = "rbxasset://fonts/families/TitilliumWeb.json", Weight = "Bold" }, -- everything else
+	Clock = { Family = "rbxasset://fonts/families/RobotoMono.json", Weight = "Bold" }, -- anything that counts
+}
+
+--[[
+	Badges: our own move annotations. A square tile, never a circle. The way the tile lies says good, neutral or bad;
+	the sign says which one; so they can be told apart without seeing colours.
+]]
+Art.Badges = {
+	Stunner = { Sign = "!!", Name = "Stunner", Tile = "Point", Color = "Brass" }, -- a signature hit landed
+	Sharp = { Sign = "!", Name = "Sharp", Tile = "Point", Color = "Mint" }, -- parry, perfect dodge
+	Check = { Sign = "+", Name = "Check", Tile = "Point", Color = "Ivory" }, -- they are one hit from a K.O.
+	Mate = { Sign = "#", Name = "Mate", Tile = "Point", Color = "Flag" }, -- K.O.
+	Takes = { Sign = "×", Name = "Takes", Tile = "Flat", Color = "Ivory" }, -- counter, trade, capture
+	OnlyMove = { Sign = "□", Name = "Only Move", Tile = "Flat", Color = "Sky" }, -- escape, burst
+	Spicy = { Sign = "!?", Name = "Spicy", Tile = "Flat", Color = "Brass" }, -- a full string with a twist
+	Shaky = { Sign = "?!", Name = "Shaky", Tile = "Cracked", Color = "Maple" }, -- seen before, armoured, half blocked
+	Slip = { Sign = "?", Name = "Slip", Tile = "Cracked", Color = "Walnut" }, -- a big move that hit nothing
+	Oops = { Sign = "??", Name = "Oops", Tile = "Cracked", Color = "Flag" }, -- guard broken, countered, own rook
+}
+
+-- How long a badge stays over the fighter who earned it, and how many may be on screen.
+Art.BadgeShow = { PopSeconds = 0.12, HoldSeconds = 0.7, FadeSeconds = 0.2, HeightAboveHead = 2.6, MaxOnScreen = 6 }
+
+return Art

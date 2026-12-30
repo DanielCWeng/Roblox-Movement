@@ -1,0 +1,53 @@
+--!strict
+--[[
+	MoveClass: small questions about moves that the server and the predicting client must answer alike. Owner: CORE_KIT.
+	Pure module.
+]]
+
+local Punches = require("./Punches")
+local Types = require("../Types")
+
+local MoveClass = {}
+
+-- "M1" for everything the punch button and the front dash do, "Skill" for the rest. The words of Move.Chain.Into.
+function MoveClass.of(moveId: string): string
+	local plain = Punches.plain(moveId)
+	return if string.sub(plain, 1, 3) == "M1_" or plain == "DashStrike" then "M1" else "Skill"
+end
+
+local bases: { [Types.Character]: { [string]: string } } = {}
+
+-- Air versions share the cooldown of the skill they stand in for.
+function MoveClass.cooldownKey(character: Types.Character, moveId: string): string
+	if not bases[character] then
+		local own: { [string]: string } = {}
+		for id, move in character.Moves do
+			if move.Air then
+				own[move.Air] = id
+			end
+		end
+		bases[character] = own
+	end
+	return bases[character][moveId] or moveId
+end
+
+-- Move.Chain: after it has hit, a move may be left for these from a certain frame on.
+function MoveClass.chains(move: Types.Move, frame: number, hasHit: boolean, into: string): boolean
+	local chain = move.Chain
+	return chain ~= nil and hasHit and frame >= chain.From and table.find(chain.Into, into) ~= nil
+end
+
+--[[
+	Moves that may cut into the fighter's own running move say when in Params.CutsInto:
+	"Startup" while the other one winds up, "Hit" as soon as it has hit somebody.
+]]
+function MoveClass.cutsIn(move: Types.Move, running: Types.Move, frame: number, hasHit: boolean): boolean
+	local when = move.Params and move.Params.CutsInto
+	if not when then
+		return false
+	end
+	return (table.find(when, "Startup") ~= nil and frame <= running.Startup)
+		or (table.find(when, "Hit") ~= nil and hasHit)
+end
+
+return MoveClass

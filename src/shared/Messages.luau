@@ -21,9 +21,11 @@ export type Fight =
 		Look: Vector3,
 		Target: number?,
 		Seq: number?,
+		Startup: number?, -- frames, when this cast is quicker or slower than the data says
 	}
-	| { Kind: "Turn", Fighter: number, Cast: number, Move: string, At: number } -- goes on as another move
-	| { Kind: "End", Fighter: number, Cast: number, Reason: string } -- "Done", "Hit", "Dash", "Takeback", "Scene", "Knockout"
+	-- Goes on as another move
+	| { Kind: "Turn", Fighter: number, Cast: number, Move: string, At: number, Target: number? }
+	| { Kind: "End", Fighter: number, Cast: number, Reason: string } -- "Done", "Hit", "Chain", "Dash", "Takeback", "Scene", "Knockout"
 	| {
 		Kind: "Hit",
 		Attacker: number,
@@ -39,6 +41,7 @@ export type Fight =
 		Shake: string?,
 		Badge: string?,
 		Killed: boolean,
+		Perfect: boolean?, -- with "Dodged": a perfect dodge
 	}
 	| { Kind: "Show", Fighter: number, Cast: number, Cue: string, Data: { [string]: any }? }
 	| { Kind: "Say", Fighter: number, Line: string } -- a key of Character.Lines, or "Meets/<Id>"

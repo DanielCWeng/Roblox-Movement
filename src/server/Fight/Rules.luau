@@ -13,4 +13,9 @@ return {
 
 	-- Asked last by Fighters.canHurt. Modes says no for people in the lesson and for strangers in the practice bays.
 	MayFight = nil :: ((attacker: FightTypes.Fighter, victim: FightTypes.Fighter) -> boolean)?,
+
+	-- The player's choice in the setting "Scenes": "Full", "Short" or "Off". Modes knows the saved settings.
+	SceneSetting = nil :: ((player: Player) -> string)?,
+	-- Is this the finisher of a deciding round? Everywhere else duels show the short version.
+	DecidesDuel = nil :: ((victim: FightTypes.Fighter) -> boolean)?,
 }

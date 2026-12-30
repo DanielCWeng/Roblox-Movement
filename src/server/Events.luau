@@ -13,6 +13,8 @@ return {
 	FighterSpawned = Signal.new() :: Signal.Signal<Fighter>,
 	FighterRemoved = Signal.new() :: Signal.Signal<Fighter>,
 	MoveStarted = Signal.new() :: Signal.Signal<FightTypes.Cast>,
+	-- "M1", "Skill" (Fight/Moves), "Dash", "Block" (Body): somebody did something. Domains and statuses listen.
+	Acted = Signal.new() :: Signal.Signal<Fighter, string>,
 	HitLanded = Signal.new() :: Signal.Signal<FightTypes.Blow>, -- every outcome, also blocked and dodged
 	KnockedOut = Signal.new() :: Signal.Signal<Fighter, Fighter?, { Fighter }>, -- victim, who gets it, assists
 	Awakened = Signal.new() :: Signal.Signal<Fighter>,

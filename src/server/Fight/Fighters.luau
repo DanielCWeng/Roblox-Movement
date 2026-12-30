@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Fighters: who is in the fight. Owner: CORE_KIT. Spawning is asked for by Modes and Sparring, never done by them.
-	The bodies are complete; what CORE_KIT adds is protection, regeneration, statuses and messages.
+	Here are the bodies, the arenas, everybody's own time and the protection of whoever has just arrived.
 ]]
 
 local Players = game:GetService("Players")
@@ -21,6 +21,7 @@ local MoveBudget = require("../Body/MoveBudget")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Rules = require("./Rules")
 local SlowMotion = require("../Body/SlowMotion")
+local Tell = require("./Tell")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 type Fighter = FightTypes.Fighter
@@ -39,8 +40,9 @@ local MAPLE = Color3.fromRGB(unpack(Config.Art.Colors.Maple))
 
 local Fighters = {}
 
-local byId: { [number]: Fighter } = {}
-local times: { [Fighter]: number } = {}
+local byId = Tell.Everybody
+local times = Tell.Times
+local protectedUntil: { [Fighter]: number } = {} -- os.clock
 local lastId = 0
 
 local folder = Instance.new("Folder")
@@ -70,6 +72,18 @@ end
 
 local function rootAt(root: BasePart, humanoid: Humanoid, feet: CFrame): CFrame
 	return feet * CFrame.new(0, humanoid.HipHeight + root.Size.Y / 2, 0)
+end
+
+-- Where the root has to be for the feet to stand here, and the other way round.
+function Fighters.rootAt(fighter: Fighter, feet: CFrame): CFrame
+	return rootAt(fighter.Root, fighter.Humanoid, feet)
+end
+
+function Fighters.feet(fighter: Fighter): CFrame
+	local at, look = fighter.Root.Position, fighter.Root.CFrame.LookVector
+	local low = at - Vector3.new(0, fighter.Humanoid.HipHeight + fighter.Root.Size.Y / 2, 0)
+	local level = Vector3.new(look.X, 0, look.Z)
+	return CFrame.lookAt(low, low + (if level.Magnitude > 0.01 then level else Vector3.new(0, 0, -1)))
 end
 
 -- Builds the body, loads the character's plug-in and puts it on the map. Replaces the player's old body.
@@ -117,6 +131,7 @@ function Fighters.spawn(spawn: Spawn): Fighter
 			Locked = false,
 			Target = nil,
 		},
+		Held = {},
 		Training = {},
 		Memory = {},
 		Maid = Trove.new() :: any,
@@ -148,6 +163,9 @@ function Fighters.spawn(spawn: Spawn): Fighter
 		root:SetNetworkOwner(nil)
 	end
 	MoveBudget.forgive(fighter, 1)
+	if spawn.SafeSeconds and spawn.SafeSeconds > 0 then
+		Fighters.protect(fighter, spawn.SafeSeconds)
+	end
 
 	if fighter.Kit.Spawned then
 		fighter.Kit.Spawned(fighter)
@@ -160,9 +178,13 @@ function Fighters.remove(fighter: Fighter)
 	if byId[fighter.Id] ~= fighter then
 		return
 	end
-	byId[fighter.Id] = nil
+	if fighter.Cast then
+		fighter.Cast:Stop("Removed")
+	end
 	Events.FighterRemoved:Fire(fighter)
+	byId[fighter.Id] = nil
 	times[fighter] = nil
+	protectedUntil[fighter] = nil
 	fighter.Maid:Clean()
 	fighter.Model:Destroy()
 end
@@ -230,6 +252,7 @@ end
 function Fighters.place(fighter: Fighter, at: CFrame)
 	MoveBudget.forgive(fighter, 1)
 	fighter.Root.CFrame = rootAt(fighter.Root, fighter.Humanoid, at)
+	Tell.body(fighter, { Kind = "Place", At = fighter.Root.CFrame })
 end
 
 function Fighters.setArena(fighter: Fighter, arena: string)
@@ -248,13 +271,28 @@ function Fighters.time(fighter: Fighter): number
 	return times[fighter] or 0
 end
 
--- 60 per second, called by FightSystem: own time, then the plug-in's Step.
+-- Safe for so long, or until they attack.
+function Fighters.protect(fighter: Fighter, seconds: number)
+	protectedUntil[fighter] = os.clock() + seconds
+	Fighters.setSafe(fighter, true)
+	Tell.body(fighter, { Kind = "Protected", Seconds = seconds })
+end
+
+function Fighters.endProtection(fighter: Fighter)
+	if protectedUntil[fighter] then
+		protectedUntil[fighter] = nil
+		Fighters.setSafe(fighter, false)
+	end
+end
+
+-- 60 per second, called by FightSystem: everybody's own time goes on. The rest of the step is in Upkeep.
 function Fighters.step(dt: number)
+	local now = os.clock()
 	for _, fighter in byId do
-		local passed = dt * SlowMotion.rateOf(fighter)
-		times[fighter] += passed
-		if passed > 0 and fighter.Kit.Step then
-			fighter.Kit.Step(fighter, passed)
+		times[fighter] += dt * SlowMotion.rateOf(fighter)
+		local safeUntil = protectedUntil[fighter]
+		if safeUntil and now >= safeUntil then
+			Fighters.endProtection(fighter)
 		end
 	end
 end

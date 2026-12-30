@@ -47,6 +47,7 @@ export type Fighter = {
 	Style: string?, -- one of Character.Styles; changes the punches. Written by the plug-in together with Slots
 	Cast: Cast?, -- the move being done
 	Aim: Aim, -- the latest from this fighter
+	Held: { [string]: boolean }, -- buttons that are down right now; written by Body/InputIntake
 	Training: { [string]: boolean }, -- NoCooldowns, FullMeter, EndlessAwakening; set by Modes, only in the bays
 	Memory: { [string]: any }, -- free for the character plug-in; emptied on a K.O. unless the name starts with "Keep"
 	Maid: Maid, -- cleaned on a K.O. or when the fighter is removed
@@ -72,6 +73,11 @@ export type Cast = {
 	Air: boolean,
 	Maid: Maid,
 	Landed: { [Fighter]: string }, -- everybody touched so far and the outcome
+	Target: Fighter?, -- who the move is about: the one in the sights, later the first one hit. Facing "Target" looks at them
+	Instead: Cast?, -- the cast of the same fighter that this one cut short
+	Paid: { Health: number, Eval: number }, -- what it cost, for moves that give it back
+	Caught: Fighter?, -- an open counter caught this attacker
+	CaughtFamily: string?,
 
 	Startup: (Cast) -> (), -- waits until the first active frame
 	Wait: (Cast, frames: number) -> (),
@@ -88,7 +94,14 @@ export type Cast = {
 	Say: (Cast, line: string) -> (), -- subtitle, by its name in Character.Lines
 	Again: (Cast) -> boolean, -- has the button been pressed again inside Move.Again's window?
 	Turn: (Cast, moveId: string) -> (), -- go on as another move, without returning; the cooldown stays the first one's
+	Become: (Cast, moveId: string) -> (), -- Turn, then run that move's own behaviour to its end
 	Finish: (Cast) -> (), -- end now, without the rest of the recovery
+	Stop: (Cast, reason: string) -> (), -- somebody else ends it: "Hit", "Dash", "Takeback", "Scene", "Knockout", "Removed"
+	Frame: (Cast) -> number, -- how far it is, from 1
+	Here: (Cast) -> CFrame, -- the middle of the body, turned the way the attack goes now
+	-- Where a shot leaves the body, looking at what is in the middle of the screen. Default: chest height, 2 studs ahead.
+	Muzzle: (Cast, offset: Vector3?) -> CFrame,
+	Holding: (Cast) -> boolean, -- is the button of this move still down?
 }
 
 export type Shot = {
@@ -126,7 +139,10 @@ export type Behaviour = (Cast) -> ()
 export type Kit = {
 	Moves: { [string]: Behaviour }, -- by Move.Kind
 	CanStart: ((Fighter, moveId: string) -> (boolean, string?))?, -- extra conditions; the text goes to the player
+	-- Before the first frame: cast.Move is a copy for this cast alone, so its numbers may be changed here.
+	Starting: ((Fighter, Cast) -> ())?,
 	Spawned: ((Fighter) -> ())?,
+	ParryFrames: ((Fighter, attacker: Fighter, moveId: string) -> number?)?, -- a longer parry against this move
 	Step: ((Fighter, dt: number) -> ())?, -- 60 per second on the fighter's own time; keep it cheap
 	BeforeHit: ((Fighter, Blow) -> ())?, -- called for the attacker, then for the victim
 	AfterHit: ((Fighter, Blow) -> ())?, -- the same, once everything has happened

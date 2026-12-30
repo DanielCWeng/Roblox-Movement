@@ -29,6 +29,16 @@ function Buttons.slotMove(situation: Situation, button: string): string?
 	return if index then situation.Slots[index] else nil
 end
 
+-- Is this the button of the move being done? The air version and the second press of a move are still "its" button.
+function Buttons.isOwn(character: Types.Character, situation: Situation, button: string): boolean
+	local id, casting = Buttons.slotMove(situation, button), situation.Casting
+	local slot = id and character.Moves[id]
+	if not (slot and casting) then
+		return false
+	end
+	return casting == id or slot.Air == casting or (slot.Again ~= nil and slot.Again.Move == casting)
+end
+
 function Buttons.meaning(character: Types.Character, situation: Situation, button: string): Meaning?
 	local id = Buttons.slotMove(situation, button)
 	if not id then
@@ -39,12 +49,7 @@ function Buttons.meaning(character: Types.Character, situation: Situation, butto
 	if casting then
 		local frame = situation.Frame or 0
 		local again = casting.Again
-		-- The air version and the second press of a move are still "its" button.
-		local ownAgain = moves[id].Again
-		local own = situation.Casting == id
-			or moves[id].Air == situation.Casting
-			or (ownAgain ~= nil and ownAgain.Move == situation.Casting)
-		if again and own and frame >= again.From and frame <= again.To then
+		if again and Buttons.isOwn(character, situation, button) and frame >= again.From and frame <= again.To then
 			return { Move = again.Move, How = "Again" }
 		end
 		local with = casting.With and casting.With[button]

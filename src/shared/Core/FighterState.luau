@@ -8,7 +8,7 @@
 
 local FighterState = {}
 
-export type StunKind = "Hitstun" | "GuardBreak" | "Parried" | "Ragdoll" | "GetUp" | "Stun"
+export type StunKind = "Hitstun" | "GuardBreak" | "Parried" | "Ragdoll" | "GetUp" | "Stun" | "Blockstun"
 
 export type IFrameWindow = {
 	From: number, -- clock time the window opens

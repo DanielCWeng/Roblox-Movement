@@ -1,12 +1,14 @@
 --!strict
 -- All the Stars Aligned, shot by shot. docs/v3/scenes/niemann.md
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Costume = require("../Costume")
 local Fx = require("../../../Fx/Fx")
 local Glitter = require("../Glitter")
 local HeroHand = require("../../../Model/HeroHand")
+local Impacts = require("./Impacts")
 local Lamps = require("../World/Lamps")
 local Props = require("./Props")
 local Results = require("../World/Results")
@@ -20,12 +22,25 @@ type Stage = ClientTypes.Stage
 type Body = ClientTypes.Body
 
 local SNAP_AT = 0.36
+local ARRIVES = 0.03 -- into "Snap": the pictures
 local RULES = { "FOUR ROUNDS", "HE LANDS TWO SKILLS", "   HE WINS THE ROUND", "YOU STOP TWO", "   YOU WIN THE ROUND" }
 
 local function collar(stage: Stage)
 	stage:Pose(1, "Collar", { Speed = 0.72 })
 	Props.everyVictim(stage, "Stand")
+	stage:Rim(1, Glitter.Gold, { Side = 1 })
+	stage:Twos(0, SNAP_AT - 0.04)
+	stage:Smear(1, "RightHand", SNAP_AT - 0.05, 0.12, Glitter.Gold)
+	stage:Shake(SNAP_AT, Vector3.new(0, 0.05, 0), 0.14, 3)
+	stage:Focus(6, 2.4, 0.5)
+	stage:Grade(Props.Dusk)
 	stage:Sound("SceneSnap", SNAP_AT)
+	Air.motes(stage, Vector3.new(0, 4, -1), Vector3.new(9, 6, 9), {
+		Color = Color3.fromRGB(255, 232, 170),
+		Glow = true,
+		Count = 24,
+		Size = 0.06,
+	})
 	local own = stage.Cast[1]
 	local hand = own and own.Model:FindFirstChild("RightHand") :: BasePart?
 	local snapped = false
@@ -43,6 +58,14 @@ local TURNS = { { 0.04, 0.12 }, { 0.14, 0.26 }, { 0.3, 0.52 } } -- seconds from 
 local function namePlate(stage: Stage)
 	stage:World("Table")
 	stage:Sound("ScenePlate", 0.04)
+	stage:Shake(TURNS[3][2], Vector3.new(0, 0.06, 0), 0.18, 2)
+	stage:Focus(6, 2, 0.5)
+	Air.motes(stage, Vector3.new(0, 4, 0), Vector3.new(8, 4, 8), {
+		Color = Color3.fromRGB(255, 232, 170),
+		Glow = true,
+		Count = 26,
+		Size = 0.035,
+	})
 	if not stage.Close then
 		return
 	end
@@ -96,6 +119,9 @@ end
 -- No travelling. It is just there.
 local function snap(stage: Stage)
 	stage:Pose(1, "Collar", { From = 0.36, Speed = 0.3 })
+	stage:Impact(ARRIVES, Impacts.show())
+	stage:Rim(1, Glitter.Gold, { Side = 1 })
+	stage:Shake(ARRIVES, Vector3.new(0, 0.3, 0), 0.25, -4)
 	Props.everyVictim(stage, "Stand")
 	stage:Sound("SceneBand")
 	local show = Props.show(stage)
@@ -113,6 +139,8 @@ local function theShow(stage: Stage)
 	stage:Pose(1, "Welcomes", { From = 0.15 })
 	Props.everyVictim(stage, "LookAround")
 	stage:Sound("SceneShow")
+	stage:Rim(1, Glitter.Gold, { Side = 1 })
+	stage:Whip(stage.Seconds * 0.24, 0.2, 180)
 	local show = Props.show(stage)
 	if not show then
 		return
@@ -161,6 +189,16 @@ local function inTheSpotlight(stage: Stage)
 	stage:Sound("SceneApplause", 0.1)
 	stage:Sound("SceneLight", 0)
 	stage:Sound("SceneThud", BOLTS)
+	stage:Impact(BOLTS, Impacts.caught(2))
+	stage:Shake(BOLTS, Vector3.new(0, 0.6, 0), 0.35, 4)
+	Props.everyVictim(stage, "Shield", { At = BOLTS + 0.1, Fade = 0.12 })
+	for index in stage.Cast :: { [number]: Body } do
+		if index > 1 then
+			stage:Rim(index, Glitter.Gold, { Side = 1, At = LIFTS })
+			stage:Face(index, "Shock", BOLTS)
+		end
+	end
+	Air.dust(stage, BOLTS, Vector3.new(0, 0, -16), 7, { Count = 16, Size = 0.9 })
 	Props.everyVictim(stage, "Trapped", { From = 0.1 })
 	local show = Props.show(stage)
 	if show then
@@ -229,6 +267,8 @@ local PUSH_AT = 0.66 -- he pushes the microphone over
 
 local function noComment(stage: Stage)
 	stage:Pose(1, "LeansToMic")
+	stage:Rim(1, Glitter.Gold, { Side = 1 })
+	stage:Shake(PUSH_AT + 0.3, Vector3.new(0, 0.12, 0), 0.2, 2)
 	stage:Sound("SceneBreath", 0.18)
 	stage:Sound("SceneMicFalls", PUSH_AT + 0.1)
 	local show = Props.show(stage)
@@ -239,33 +279,7 @@ local function noComment(stage: Stage)
 	if not stage.Close then
 		return
 	end
-	local stand = Build.model("MicStand", {
-		Build.part(
-			"Cylinder",
-			Vector3.new(3.7, 0.12, 0.12),
-			CFrame.new(0, 1.85, 0) * Build.turn(0, 0, 90),
-			Glitter.Gold,
-			{
-				Material = Enum.Material.Metal,
-			}
-		),
-		Build.part(
-			"Cylinder",
-			Vector3.new(0.16, 1.5, 1.5),
-			CFrame.new(0, 0.08, 0) * Build.turn(0, 0, 90),
-			Glitter.Night
-		),
-	})
-	stand.Parent = stage.Folder
-	stage.Maid:Add(stand)
-	local mic = Props.microphone(stage.Folder, stage.Maid, 1.1)
-	local foot = stage.Origin * CFrame.new(0.12, 0, -2.35)
-	stage:Each(function(t)
-		local fall = Props.part(t, PUSH_AT, PUSH_AT + 0.3) ^ 2
-		local at = foot * Build.turn(-88 * fall, 12 * fall, 0)
-		stand:PivotTo(at)
-		mic:PivotTo(at * CFrame.new(0, 3.9, 0.15) * Build.turn(34, 0, 0))
-	end)
+	Props.micStand(stage, CFrame.new(0.12, 0, -2.35), PUSH_AT)
 end
 
 return {

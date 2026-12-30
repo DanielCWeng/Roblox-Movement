@@ -386,7 +386,8 @@ local function cutFirst(blow: Blow, from: Vector3): boolean
 		if Cuts.clash(attacker, victim) then
 			return true
 		end
-		name = if move and move.Cut then "Strike" else nil
+		-- A blow that only takes hold of somebody does no damage; the cut belongs to the one that does.
+		name = if move and move.Cut and blow.Damage > 0 then "Strike" else nil
 	elseif blow.Outcome == "Parried" then
 		name, hero, other = "Answer", victim, attacker
 	end

@@ -20,7 +20,10 @@ local INSIDE = X - WALL
 local BACK = -Z + WALL -- inner face of the back wall
 local GLASS = { Transparency = 0.45, Material = Enum.Material.Glass, Shadow = false }
 
-local function walls(bench: Bench)
+local WOOD: Bench.Brittle = { Look = "Wood" }
+
+local function walls(hall: Bench)
+	local bench = hall:brittle(WOOD)
 	local boards = { Vary = true }
 	for i = -2, 2 do
 		bench:stand(X * 2 / 5 - 0.1, CEILING, WALL, i * X * 2 / 5, 0, -Z + WALL / 2, "Walnut+", boards)
@@ -40,9 +43,14 @@ local function walls(bench: Bench)
 	bench:stand(X * 2, 0.5, 0.24, 0, 15, -Z - 0.05, "Brass", DRAWN)
 end
 
-local function front(bench: Bench)
+-- Six columns carry the beam and the front third of the lid: without most of them it comes down.
+local FRONT: Bench.Brittle = { Look = "Wood", Section = "HallFront", Role = "Load" }
+
+local function front(hall: Bench)
+	local bench = hall:brittle(FRONT)
+	local columns = hall:brittle({ Look = "Stone", Section = "HallFront", Role = "Support" })
 	for i = 0, 5 do
-		Carpentry.column(bench:at(-33 + i * 13.2, 0, 26), 2.6, CEILING - 1, "Ivory", "Maple")
+		Carpentry.column(columns:at(-33 + i * 13.2, 0, 26), 2.6, CEILING - 1, "Ivory", "Maple")
 	end
 	bench:stand(X * 2 + 1, 5, 3, 0, CEILING - 1, 27, "Walnut")
 	bench:stand(X * 2 + 2, 0.7, 4, 0, CEILING - 1.4, 27, "Brass", DRAWN)
@@ -57,26 +65,19 @@ end
 -- The lid, with three panes of glass one can crash through.
 local function lid(bench: Bench)
 	local thick = ROOF - CEILING
-	local function piece(x0: number, x1: number, z0: number, z1: number)
-		bench:stand(
-			x1 - x0 - 0.1,
-			thick,
-			z1 - z0 - 0.1,
-			(x0 + x1) / 2,
-			CEILING,
-			(z0 + z1) / 2,
-			"Walnut",
-			{ Vary = true }
-		)
+	local rear, fore = bench:brittle(WOOD), bench:brittle(FRONT)
+	local function piece(own: Bench, x0: number, x1: number, z0: number, z1: number)
+		own:stand(x1 - x0 - 0.1, thick, z1 - z0 - 0.1, (x0 + x1) / 2, CEILING, (z0 + z1) / 2, "Walnut", { Vary = true })
 	end
 	local edge = X + 0.8
-	for _, z in { { -Z - 0.8, -6 }, { 6, 25.4 } } do
-		piece(-edge, -14, z[1], z[2])
-		piece(-14, 14, z[1], z[2])
-		piece(14, edge, z[1], z[2])
+	for i, z in { { -Z - 0.8, -6 }, { 6, 25.4 } } do
+		local own = if i == 1 then rear else fore
+		piece(own, -edge, -14, z[1], z[2])
+		piece(own, -14, 14, z[1], z[2])
+		piece(own, 14, edge, z[1], z[2])
 	end
 	for _, x in { { -edge, -30 }, { -18, -6 }, { 6, 18 }, { 30, edge } } do
-		piece(x[1], x[2], -6, 6)
+		piece(rear, x[1], x[2], -6, 6)
 	end
 	for i = -1, 1 do
 		local pane = bench:breakable({ Id = `Skylight{i + 2}`, Strength = 1, Look = "Glass" })
@@ -86,14 +87,18 @@ local function lid(bench: Bench)
 			pane:stand(12, 0.5, 0.3, i * 24, ROOF - 0.75, k, "Walnut--", { Shadow = false })
 		end
 	end
-	local label =
-		bench:slab(30, 14, 0, 16, ROOF + 0.05, "Ivory", { Shadow = false, Material = Enum.Material.SmoothPlastic })
+	local label = fore:slab(30, 14, 0, 16, ROOF + 0.05, "Ivory", {
+		Drawn = true, -- half in the lid, half a hair above it
+		Shadow = false,
+		Material = Enum.Material.SmoothPlastic,
+	})
 	Signs.write(label, Enum.NormalId.Top, "PLEASE DO NOT\nFIGHT ON THE BOX", { Lines = 2, Fill = 0.8 })
 end
 
-local function galleries(bench: Bench)
+local function galleries(hall: Bench)
+	local bench, rails = hall:brittle(WOOD), hall:brittle(WOOD)
 	for side = -1, 1, 2 do
-		local own = bench:at(side * (INSIDE - 4), 0, 0)
+		local own, rail = bench:at(side * (INSIDE - 4), 0, 0), rails:at(side * (INSIDE - 4), 0, 0)
 		for i = 0, 2 do
 			own:stand(
 				8,
@@ -107,22 +112,22 @@ local function galleries(bench: Bench)
 			)
 		end
 		-- The rail and what holds the floor up.
-		own:stand(0.5, 0.4, 38, -side * 3.7, GALLERY + 2, 2.6, "Walnut-", { Shadow = false })
+		rail:stand(0.5, 0.4, 38, -side * 3.7, GALLERY + 2, 2.6, "Walnut-", { Shadow = false })
 		own:stand(0.5, 1.2, 38, -side * 3.7, GALLERY - 1.1, 2.6, "Walnut-", { Shadow = false })
 		for i = 0, 6 do
-			own:stand(0.4, 2, 0.4, -side * 3.7, GALLERY, -15.5 + i * 6.1, "Brass", { Shadow = false })
+			rail:stand(0.4, 2, 0.4, -side * 3.7, GALLERY, -15.5 + i * 6.1, "Brass", { Shadow = false })
 		end
 		for _, z in { -8, 8, 20 } do
 			own:stand(1, GALLERY - 1, 1, -side * 3.4, 0, z, "Walnut-", { Shadow = false })
 		end
 		-- Stairs from the stage end, up towards the street.
-		Carpentry.stairs(bench:at(side * (INSIDE - 3.6), 0, BACK, 180), 6.4, GALLERY, 11.4, "Maple-")
+		Carpentry.stairs(hall:at(side * (INSIDE - 3.6), 0, BACK, 180), 6.4, GALLERY, 11.4, "Maple-")
 	end
 	bench:stand(INSIDE * 2 - 16, 1, 5, 0, GALLERY - 1, 19.4, "Maple", { Material = Enum.Material.WoodPlanks })
 	for side = -1, 1, 2 do
-		bench:stand(INSIDE * 2 - 16, 0.4, 0.4, 0, GALLERY + 1.4, 19.4 + side * 2.3, "Walnut-", { Shadow = false })
+		rails:stand(INSIDE * 2 - 16, 0.4, 0.4, 0, GALLERY + 1.4, 19.4 + side * 2.3, "Walnut-", { Shadow = false })
 		for i = -3, 3 do
-			bench:stand(0.35, 1.4, 0.35, i * 9, GALLERY, 19.4 + side * 2.3, "Brass", { Shadow = false })
+			rails:stand(0.35, 1.4, 0.35, i * 9, GALLERY, 19.4 + side * 2.3, "Brass", { Shadow = false })
 		end
 	end
 end

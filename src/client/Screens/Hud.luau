@@ -41,6 +41,7 @@ type Plan = {
 local TILE, SPECIAL, GAP = 74, 60, 10
 local ROW = 4 * TILE + 3 * GAP
 local NAMED = 18
+local TOUCH_WIDE = 470 -- eval bar, health and clock without the skills
 local DASH = 46
 local LABELS_LIFT = 42 -- over the health bar
 local LABELS_SECONDS = 5 -- in training, after a skill was used
@@ -328,7 +329,7 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		local free = shape.Width - math.min(shape.Width * Look.PanelShare, Look.PanelWidth + 2 * Look.Margin)
 		local size = if isAside then math.min(1, free / (ROW + 2 * 210)) else math.min(1, shape.Width / (ROW + 2 * 210))
 		if shape.Touch then
-			size = 1
+			size = if isAside then math.min(1, free / TOUCH_WIDE) else 1
 		end
 		scale.Scale = size
 		-- Scaled from the upper left corner: the frame grows to match, so that its lower edge stays put.

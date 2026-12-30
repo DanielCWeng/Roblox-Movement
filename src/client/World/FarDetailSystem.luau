@@ -1,8 +1,8 @@
 --!strict
 --[[
 	FarDetailSystem: what is too small to be missed from here isn't drawn. Owner: MAP. From a corner of the table one looks
-	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Parts are switched in groups: those of
-	one cube of the room that are about as large.
+	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Nor what is under the table when one stands
+	on it, or the other way round. Parts are switched in groups: those of one cube of the room that are about as large.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -11,10 +11,19 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Hidden = require("./Hidden")
 local Quality = require("../Fx/Quality")
 
-type Group = { Middle: Vector3, Reach: number, Away: boolean, Parts: { [BasePart]: true } }
+-- Across: from how far it is drawn for somebody on the other side of the table top.
+type Group = {
+	Middle: Vector3,
+	Reach: number,
+	Across: number,
+	Below: boolean,
+	Away: boolean,
+	Parts: { [BasePart]: true },
+}
 
 local RULE = Config.Place.FarDetail
 local WHY = "Far"
+local TABLE = -Config.Place.Table.Depth
 
 local groups: { [string]: Group } = {}
 local groupOf: { [BasePart]: Group } = {}
@@ -37,22 +46,44 @@ local function reachOf(part: BasePart, detail: number): number?
 	return reach
 end
 
+-- What no stairs look down to isn't there at all for the town.
+local function isDeep(item: Instance): boolean
+	local node = item.Parent
+	while node do
+		if node:GetAttribute("Deep") then
+			return true
+		end
+		node = node.Parent
+	end
+	return false
+end
+
 local function add(item: Instance, detail: number)
 	if not item:IsA("BasePart") or groupOf[item] or item.Transparency >= 1 then
 		return
 	end
-	local reach = reachOf(item, detail)
+	-- What belongs to the subway is never seen from everywhere, however large it is.
+	local below = item.Position.Y + item.Size.Y / 2 < 0.2 and item.Position.Y < TABLE
+	local reach = reachOf(item, detail) or if below then RULE.Always else nil
 	local model = item:FindFirstAncestorWhichIsA("Model")
-	if not reach or (model and CollectionService:HasTag(model, "Throwable")) then
+	if not reach or (model and not below and CollectionService:HasTag(model, "Throwable")) then
 		return
 	end
+	local across = if below and isDeep(item) then -math.huge else math.min(reach, RULE.Below)
 	local cell = RULE.Cell
 	local at = item.Position / cell
 	local x, y, z = math.round(at.X), math.round(at.Y), math.round(at.Z)
-	local key = `{x} {y} {z} {reach}`
+	local key = `{x} {y} {z} {reach} {across} {below}`
 	local group = groups[key]
 	if not group then
-		group = { Middle = Vector3.new(x, y, z) * cell, Reach = reach, Away = false, Parts = {} }
+		group = {
+			Middle = Vector3.new(x, y, z) * cell,
+			Reach = reach,
+			Across = across,
+			Below = below,
+			Away = false,
+			Parts = {},
+		}
 		groups[key] = group
 	end
 	group.Parts[item], groupOf[item] = true, group
@@ -78,21 +109,25 @@ local function sortAll(place: Instance, detail: number)
 	end
 end
 
--- Switches what has come near or gone far, but only so much in one frame.
+local function shouldBeAway(group: Group, eye: Vector3): boolean
+	local far = (eye - group.Middle).Magnitude - RULE.Cell * 0.75
+	local reach = if group.Below == (eye.Y < TABLE) then group.Reach else group.Across
+	return far > reach + (if group.Away then 0 else RULE.Slack)
+end
+
+-- What has come near is there at once: somebody may just have been put on the other side of the table. What has gone far goes
+-- bit by bit.
 local function look(eye: Vector3)
-	local switched = 0
+	local gone = 0
 	for _, group in groups do
-		local far = (eye - group.Middle).Magnitude - RULE.Cell * 0.75
-		local away = far > group.Reach + (if group.Away then 0 else RULE.Slack)
-		if away ~= group.Away then
-			group.Away = away
-			for part in group.Parts do
-				Hidden.set(part, WHY, away)
-				switched += 1
-			end
-			if switched > RULE.PerFrame then
-				return
-			end
+		local away = shouldBeAway(group, eye)
+		if away == group.Away or (away and gone > RULE.PerFrame) then
+			continue
+		end
+		group.Away = away
+		for part in group.Parts do
+			Hidden.set(part, WHY, away)
+			gone += if away then 1 else 0
 		end
 	end
 end

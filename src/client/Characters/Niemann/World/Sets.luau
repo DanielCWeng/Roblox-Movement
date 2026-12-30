@@ -95,6 +95,8 @@ return {
 					)
 				end
 			end
+			-- A ceiling, for cameras that look up from the floor. Neon, so that it takes no light from the room.
+			add(Vector3.new(100, 1, 100), CFrame.new(0, 44, 0), Color3.fromRGB(20, 10, 36), true)
 			for i = 0, 47 do
 				local turn = CFrame.Angles(0, i / 48 * math.pi * 2, 0)
 				add(

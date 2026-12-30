@@ -83,15 +83,17 @@ local function hill(bench: Bench)
 	local y = HILL.Steps
 	own:disc(26, 0.3, CFrame.new(0, y + 0.1, 0), "Walnut", { Shadow = false })
 	own:disc(24.6, 0.3, CFrame.new(0, y + 0.16, 0), "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
+	local posts = own:brittle({ Look = "Wood", Section = "Bandstand", Role = "Support" })
+	local top = own:brittle({ Look = "Wood", Section = "Bandstand", Role = "Load" })
 	for i = 0, 7 do
 		local at = CFrame.Angles(0, math.rad(22.5 + i * 45), 0) * CFrame.new(0, 0, -12)
-		own:disc(0.9, 9.4, at * CFrame.new(0, y + 4.9, 0), "Ivory")
-		own:disc(1.7, 0.6, at * CFrame.new(0, y + 0.5, 0), "Brass", DRAWN)
-		own:disc(1.5, 0.5, at * CFrame.new(0, y + 9.2, 0), "Brass", DRAWN)
+		posts:disc(0.9, 9.4, at * CFrame.new(0, y + 4.9, 0), "Ivory")
+		posts:disc(1.7, 0.6, at * CFrame.new(0, y + 0.5, 0), "Brass", DRAWN)
+		posts:disc(1.5, 0.5, at * CFrame.new(0, y + 9.2, 0), "Brass", DRAWN)
 	end
 	-- A roof like a spinning top.
 	for i, width in { 28, 24, 19, 13, 7 } do
-		own:disc(
+		top:disc(
 			width,
 			1.1,
 			CFrame.new(0, y + 9.6 + i * 1.05, 0),
@@ -99,9 +101,9 @@ local function hill(bench: Bench)
 			{ Material = FELT }
 		)
 	end
-	own:disc(26.4, 0.7, CFrame.new(0, y + 9.8, 0), "Brass", DRAWN)
-	own:ball(2, CFrame.new(0, y + 16.2, 0), "Brass", { Drawn = true })
-	local lamp = own:ball(
+	top:disc(26.4, 0.7, CFrame.new(0, y + 9.8, 0), "Brass", DRAWN)
+	top:ball(2, CFrame.new(0, y + 16.2, 0), "Brass", { Drawn = true })
+	local lamp = top:ball(
 		1.6,
 		CFrame.new(0, y + 8.6, 0),
 		"Lamp",

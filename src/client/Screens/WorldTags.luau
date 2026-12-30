@@ -125,7 +125,8 @@ local function update(tag: Tag, eye: Vector3, dt: number)
 	local gone = health <= 0 or model:GetAttribute("Hidden") == true or Doubles.isCovered(body)
 	tag.Frame.Enabled = not gone and model:GetAttribute("Safe") == true and not model:GetAttribute("Arena")
 	-- One's own name is no news.
-	tag.Board.Enabled = not gone and not body.IsLocal
+	-- In a duel both names stand beside the clock, and the countdown needs the place over their heads.
+	tag.Board.Enabled = not gone and not body.IsLocal and not Now.State.InDuel
 	if not tag.Board.Enabled then
 		return
 	end

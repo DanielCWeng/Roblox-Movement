@@ -54,7 +54,7 @@ local SUGAR: { { any } } = {
 	{ -30, -70, 0, { 3, 2, 1 } },
 	{ 34, -72, 25, { 3, 2 } },
 	{ -96, -20, 70, { 3, 2, 1 } },
-	{ -96, 34, 100, { 2, 1 } },
+	{ -182, 38, 100, { 2, 1 } },
 	{ 112, -70, 15, { 3, 2, 1 } },
 	{ 176, 22, 60, { 3, 2 } },
 	{ -140, 86, 10, { 3, 2, 1 } },
@@ -71,7 +71,7 @@ local SUGAR: { { any } } = {
 local DOMINOES = {
 	{ -36, -128, 90, 8 },
 	{ 38, -112, 70, 8 },
-	{ 144, 40, 90, 9 },
+	{ 160, 34, 90, 9 },
 	{ -150, 96, 90, 6 },
 	{ -176, -190, 90, 8 },
 	{ 24, 194, 90, 8 },
@@ -80,15 +80,15 @@ local DOMINOES = {
 
 local CRATES: { { any } } = {
 	{ -104, -34, 14, 6, 4, 5, "Felt", "TACKS" },
-	{ -88, 26, -20, 6, 4, 5, "Flag--", "TACKS" },
+	{ -88, 48, -20, 6, 4, 5, "Flag--", "TACKS" },
 	{ 48, -90, 8, 7, 4, 5, "Ink+", "STAPLES" },
 	{ 26, -138, 30, 6, 4, 5, "Maple", "CLIPS" },
 	{ 170, -76, -12, 7, 4, 5, "Felt+", "LABELS" },
-	{ 126, 34, 22, 6, 4, 5, "Maple-", "TWINE" },
+	{ 152, 22, 22, 6, 4, 5, "Maple-", "TWINE" },
 	{ 108, 190, 40, 7, 4, 5, "Sky--", "CHALK" },
 	{ 178, 176, -15, 7, 4, 5, "Felt", "CORKS" },
 	{ -193, 106, 12, 6, 4, 5, "Ink", "WAX" },
-	{ -120, 170, 28, 7, 4, 5, "Flag--", "STAMPS" },
+	{ -146, 158, 28, 7, 4, 5, "Flag--", "STAMPS" },
 	{ -40, -192, 10, 7, 4, 5, "Walnut+", "KEYS" },
 	{ 190, -178, 25, 7, 4, 5, "Brass-", "BRASS" },
 }
@@ -144,7 +144,7 @@ local function furniture(bench: Bench)
 	Stationery.button(bench:at(-142, 0, -60), 6, "Ivory-")
 	Stationery.button(bench:at(36, 0, -170), 8, "Sky-")
 	Stationery.button(bench:at(184, 0, -40), 9, "Felt+")
-	Stationery.button(bench:at(130, 0, 26), 7, "Brass-")
+	Stationery.button(bench:at(146, 0, 50), 7, "Brass-")
 	Stationery.button(bench:at(-190, 0, 24), 8, "Felt-")
 
 	Stationery.clip(bench:at(-22, 0, -94, 30), 12, "Brass")
@@ -153,7 +153,7 @@ local function furniture(bench: Bench)
 	Stationery.clip(bench:at(116, 0, -186, 60), 13, "Flag-")
 	Stationery.clip(bench:at(-154, 0, -180, 100), 14, "Brass")
 
-	Stationery.eraser(bench:at(-108, 0, 12, 12), 7, 4, 13)
+	Stationery.eraser(bench:at(-109, 0, -17, 12), 7, 4, 13)
 
 	-- A pack of index cards by the northern street, a tower of coins would be money: tokens of wood instead.
 	for i = 0, 3 do
@@ -196,7 +196,7 @@ local function furniture(bench: Bench)
 		{ Title = "Excuses, L to Z", Cover = "Flag--", Spine = Enum.NormalId.Front }
 	)
 	Stationery.book(
-		bench:at(-140, 0, 190, -8),
+		bench:at(-146, 0, 192, -4),
 		24,
 		4,
 		14,
@@ -231,7 +231,7 @@ end
 
 local function throwables(bench: Bench)
 	for i, at in Config.Place.Throwables.At do
-		local own = bench:at(at[1], 0, at[2]):model(`Throwable{i}`)
+		local own = bench:at(at[1], at[3] or 0, at[2]):model(`Throwable{i}`)
 		Standing.piece(
 			own,
 			"Pawn",

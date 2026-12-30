@@ -1,6 +1,6 @@
 --[[
 	Live tests: the real game code in the viewer's stand-in for Roblox. Slower than tests/run, so not part of check.sh.
-	From the repo root:  lune run tests/live/run [part of a spec's name]
+	From the repo root:  lune run tests/live/run [part of a spec's name] [parts of the names of its tests ...]
 ]]
 
 local fs = require("@lune/fs")
@@ -15,6 +15,26 @@ for _, file in fs.readDir("tests/live") do
 	end
 end
 table.sort(names)
+
+-- These take minutes: say how each one went as soon as it is known.
+local it = T.it
+local function wanted(name: string): boolean
+	for i = 2, #process.args do
+		if string.find(name, process.args[i], 1, true) then
+			return true
+		end
+	end
+	return #process.args < 2
+end
+function T.it(name: string, fn: () -> ())
+	if not wanted(name) then
+		return
+	end
+	local failed, started = T.failed, os.clock()
+	it(name, fn)
+	local seconds = math.round(os.clock() - started)
+	print(`  {if T.failed == failed then "ok  " else "FAIL"} {name} ({seconds} s)`)
+end
 
 for _, name in names do
 	local before = #T.failures

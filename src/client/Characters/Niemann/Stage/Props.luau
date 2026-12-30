@@ -1,8 +1,7 @@
 --!strict
 -- What several of his shots use: easing, his microphone, holding the show still.
 
-local Bodies = require("../../../Bodies")
-local Camera = require("../../../View/Camera")
+local Build = require("../../../Model/Build")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../../../ClientTypes")
 local Glitter = require("../Glitter")
@@ -12,9 +11,16 @@ local Show = require("../World/Show")
 type Stage = ClientTypes.Stage
 
 local SELF = Characters.get("Niemann")
-local REJOIN = { From = Vector3.new(1.8, 1, -8), Behind = Vector3.new(0, 4, 13), At = Vector3.new(0, 1.2, 0) } -- seen from his body
 
 local Props = {}
+
+-- The colours of his shots on the map: the evening of a show.
+Props.Dusk = {
+	Brightness = -0.03,
+	Contrast = 0.16,
+	Saturation = 0.05,
+	TintColor = Color3.fromRGB(212, 188, 240),
+}
 
 function Props.smooth(t: number): number
 	t = math.clamp(t, 0, 1)
@@ -48,32 +54,6 @@ function Props.feet(stage: Stage, index: number, inShot: CFrame): CFrame
 		else stage.Origin:ToObjectSpace(body.Root.CFrame * CFrame.new(0, -3, 0))
 end
 
---[[
-	Before the camera is given back at the end of a shot that played somewhere else (a set, or the room of a domain that is gone).
-	Without this it would fly from there to the player, over the whole sky. He is seen from the front once more; everybody else is
-	simply back in their own view.
-]]
-function Props.rejoin(stage: Stage)
-	if not stage.Close then
-		return
-	end
-	-- The figures of the scene would stand in the middle of the real ones from here on.
-	for _, double in stage.Cast :: { [number]: ClientTypes.Body } do
-		double.Model.Parent = nil
-	end
-	local mine, own = Bodies.mine(), stage.Cast[1]
-	if mine and own and mine.Id == own.Id then
-		local root = mine.Root.CFrame
-		workspace.CurrentCamera.CFrame = CFrame.lookAt(root * REJOIN.From, root * REJOIN.At)
-	else
-		if mine then -- the set is gone already, and their own camera only looks from the next picture on
-			local root = mine.Root.CFrame
-			workspace.CurrentCamera.CFrame = CFrame.lookAt(root * REJOIN.Behind, root * REJOIN.At)
-		end
-		Camera.give("Scene", 0)
-	end
-end
-
 -- One of his poses on somebody else. A pose is looked up by the character of the double, so for this shot it is one of him.
 -- Whoever only watches sees the real body, which nobody may touch: that one gets a pose everybody has.
 function Props.lend(stage: Stage, index: number, pose: string, plain: string, options: ClientTypes.PoseOptions?)
@@ -97,6 +77,34 @@ function Props.microphone(folder: Instance, maid: ClientTypes.Maid, size: number
 	mic.Parent = folder
 	maid:Add(mic)
 	return mic
+end
+
+-- A microphone on a stand; from `pushed` on (seconds) it falls over. foot: in scene coordinates.
+function Props.micStand(stage: Stage, foot: CFrame, pushed: number)
+	local stand = Build.model("MicStand", {
+		Build.part(
+			"Cylinder",
+			Vector3.new(3.7, 0.12, 0.12),
+			CFrame.new(0, 1.85, 0) * Build.turn(0, 0, 90),
+			Glitter.Gold,
+			{ Material = Enum.Material.Metal }
+		),
+		Build.part(
+			"Cylinder",
+			Vector3.new(0.16, 1.5, 1.5),
+			CFrame.new(0, 0.08, 0) * Build.turn(0, 0, 90),
+			Glitter.Night
+		),
+	})
+	stand.Parent = stage.Folder
+	stage.Maid:Add(stand)
+	local mic = Props.microphone(stage.Folder, stage.Maid, 1.1)
+	stage:Each(function(t)
+		local fall = Props.part(t, pushed, pushed + 0.3) ^ 2
+		local at = stage.Origin * foot * Build.turn(-88 * fall, 12 * fall, 0)
+		stand:PivotTo(at)
+		mic:PivotTo(at * CFrame.new(0, 3.9, 0.15) * Build.turn(34, 0, 0))
+	end)
 end
 
 -- The show round this scene, held still for as long as the scene lasts; nil on a client that isn't in there.

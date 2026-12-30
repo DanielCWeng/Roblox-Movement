@@ -14,9 +14,9 @@ local Theme = require("../Kit/Theme")
 local RouteSteps = {
 	Size = 46,
 	Gap = 8,
-	Below = 12, -- how far the key caps hang over the lower edge
 }
 
+local CAP = 12 -- how far a key hangs over the lower edge
 local KEYED = 34 -- a smaller square has no room for a key
 
 local function isPunch(step: string): boolean
@@ -36,6 +36,11 @@ local function buttonOf(character: any, step: string): string?
 		end
 	end
 	return nil
+end
+
+-- How high a row is with the keys below it, where the device has any.
+function RouteSteps.height(): number
+	return RouteSteps.Size + (if KeyCap.text("M1") == "" then 0 else CAP)
 end
 
 -- room: how wide it may be.

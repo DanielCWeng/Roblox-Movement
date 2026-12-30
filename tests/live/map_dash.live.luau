@@ -22,7 +22,11 @@ return function(T: any)
 		map = true,
 		players = { "Ann" },
 		ping = 0.05,
-		set = { "Feel.Dash.Front.Cooldown=0.1", "Place.Express.EverySeconds=100000" },
+		set = {
+			"Feel.Dash.Front.Cooldown=0.1",
+			"Place.Express.EverySeconds=100000",
+			"Place.Subway.Timetable.StandSeconds=1000000",
+		},
 	})
 	arena:frames(20)
 	local ann = arena.stage:player("Ann")
@@ -51,15 +55,16 @@ return function(T: any)
 		return true
 	end
 
-	T.it("dashes go their full way over streets, mats, joints, frames and stairs", function()
+	-- pick: somewhere above a floor.
+	local function dashes(tries: number, pick: () -> any)
 		local wrong, done, height = {}, 0, 0
-		for _ = 1, TRIES * 30 do
-			local at = Vector3.new(random:NextNumber(-190, 190), 12, random:NextNumber(-190, 190))
+		for _ = 1, tries * 30 do
+			local at = pick()
 			local angle = random:NextInteger(0, 15) / 16 * 2 * math.pi
 			local look = Vector3.new(math.cos(angle), 0, math.sin(angle))
 			local hit = walker:floor(at.X, at.Y, at.Z)
 			local from = hit and Vector3.new(at.X, hit.Position.Y, at.Z)
-			if done >= TRIES or not from or not open(from, look) then
+			if done >= tries or not from or not open(from, look) then
 				continue
 			end
 			done += 1
@@ -85,8 +90,27 @@ return function(T: any)
 			end
 		end
 		print(`  {done} dashes, up to {height} up or down`)
-		T.truthy(done >= TRIES * 0.7)
+		T.truthy(done >= tries * 0.7)
 		T.eq(table.concat(wrong, "\n"), "")
+	end
+
+	T.it("dashes go their full way over streets, mats, joints, frames and stairs", function()
+		dashes(TRIES, function()
+			return Vector3.new(random:NextNumber(-190, 190), 12, random:NextNumber(-190, 190))
+		end)
+	end)
+	T.it("and under the table: on the platforms, in the halls and on the stairs", function()
+		local rooms = {}
+		for _, room in arena:get("Core.Underground").rooms() do
+			if room.Kind == "Station" or room.Kind == "Hall" or room.Kind == "Stairs" then
+				table.insert(rooms, room)
+			end
+		end
+		dashes(TRIES // 2, function()
+			local room = rooms[random:NextInteger(1, #rooms)]
+			local x, z = random:NextNumber(room.Low.X, room.High.X), random:NextNumber(room.Low.Z, room.High.Z)
+			return Vector3.new(x, room.High.Y - 1, z)
+		end)
 	end)
 	T.eq(table.concat(arena:errors(), "\n"), "")
 end

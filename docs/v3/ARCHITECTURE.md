@@ -135,6 +135,7 @@ end
 - Why a press was refused goes to the client as one word: Cooldown, Busy, Stunned, Airborne, Meter, NoTarget, Nothing, NotNow, Locked, Pinned, Zugzwang, Misfire, DomainUsed, NoDomain, and Missing for a Kind that nobody has written yet.
 
 **Order in one blow** (`Fight/Hits.deal`): canHurt → fifty-point rule → `Core/HitResolver` (dodged, blocked, parried, broken) → armour → domain rule → attacker's BeforeHit → victim's BeforeHit → damage → stun or ragdoll → push → hitstop → statuses → eval and clock → AfterHit (both) → `Events.HitLanded` → clients.
+Every loss of health, also from a wall, the Express, a clause or a flag that fell, is `Events.Hurt:Fire(victim, amount, source, by?)`: that is what Modes counts and what the K.O. card tells. A cast that its own blow has ended (a counter, somebody leaving) stops at its next step; its blow may still be dealt again for a block that arrived late.
 
 ## 5. A character on the client
 
@@ -185,7 +186,8 @@ Channels are in `shared/Net.luau`, shapes in `shared/Messages.luau`. Nobody make
 | FighterId, Character, Arena, Safe | number, string, string, boolean | Fighters |
 | Health, MaxHealth, Eval, Awake | number, number, number, boolean | Fighters, Hits, Awakenings |
 | Blocking, Downed | boolean | InputIntake, Ragdoll |
-| Title, TitleColor, Streak, Crown, Rank, KnockoutEffect, WalkTrail, CostumeColors, Emote | string or number | Modes |
+| Title, TitleColor, Streak, Crown, Rank, KnockoutEffect, WalkTrail, CostumeColors | string or number | Modes |
+| Emote | "id/serial/place/room": who began it has place 1; so many more can join | Modes |
 
 The model lies in `workspace.Fighters`, has a normal R15 build with a `Humanoid` (`BreakJointsOnDeath` off, `RequiresNeck` off, health always 100: real health is ours), is `Persistent` for its owner.
 

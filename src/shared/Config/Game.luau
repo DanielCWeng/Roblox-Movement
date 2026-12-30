@@ -89,7 +89,8 @@ Game.Duel = {
 	RequestSeconds = 15, -- to answer
 	RequestCooldownSeconds = 8, -- before asking the same player again
 	RequestHoldSeconds = 30, -- how long it waits unseen for somebody to finish their fight
-	RequestRange = 25, -- for holding E next to somebody; the player list has no range
+	RequestRange = 12, -- studs, for holding E next to somebody; the player list has no range
+	RequestHeldSeconds = 0.4, -- a shorter press joins an emote
 	BestOf = 3,
 	RoundSeconds = 99,
 	CountdownSeconds = 3,
@@ -102,7 +103,7 @@ Game.Duel = {
 	MaxRematches = 5,
 	DrawnRoundsAreADraw = 2, -- both fell on the same tick this often
 	CalmSeconds = 3, -- without a blow, before one is taken out of town to a board
-	CurtainSeconds = 1.2, -- before the countdown: the board comes up, hands are shaken
+	CurtainSeconds = 1.2, -- before the countdown: the board comes up, they bow
 	SceneWaitSeconds = 12, -- a round's end waits at most this long for a finisher to play out
 	WarnSeconds = 15, -- the last seconds of a round have their own music
 	WaitGuessSeconds = 90, -- how long a duel is thought to go on for "Board free in about"
@@ -183,9 +184,14 @@ Game.Emotes = {
 	CooldownSeconds = 1.5,
 	MoveStuds = 1.5, -- from here on it counts as walking away
 	PeaceSeconds = 1, -- since the last blow
-	JoinApart = 4, -- how far apart two people stand for it
-	-- Emotes somebody else can join, and how many can.
-	Joinable = { Handshake = 1, TrioBow = 3, KingShuffle = 1, GiftBox = 1, SignAutograph = 1 } :: { [string]: number },
+	-- Emotes somebody else can join: how many, and how many studs apart they stand. One stands opposite, more in a row.
+	Joinable = {
+		Handshake = { Others = 1, Apart = 3 },
+		TrioBow = { Others = 3, Apart = 3.2 },
+		KingShuffle = { Others = 1, Apart = 5.5 },
+		GiftBox = { Others = 1, Apart = 4.5 },
+		SignAutograph = { Others = 1, Apart = 4 },
+	} :: { [string]: { Others: number, Apart: number } },
 	CharacterUnlocks = { 0, 0, 10, 25 }, -- K.O.s with a character for each of its four own emotes
 	JoinRange = 8,
 }
@@ -241,7 +247,6 @@ Game.Tutorial = {
 	FunSeconds = 10, -- awakened, at the end
 }
 
-Game.Watching = { PeaceSeconds = 5 }
 Game.Roster = { EverySeconds = 1 }
 Game.Practice = {
 	LookEverySeconds = 0.2, -- who stands in which bay

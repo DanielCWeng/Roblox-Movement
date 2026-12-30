@@ -22,13 +22,16 @@ Guest.__index = Guest
 
 --[[
 	options: guests (how many, or a list of names or join settings), notReady (true: they don't say that they can see), and
-	what Stage takes. Nobody is made of clockwork unless `lonely` is set.
+	what Stage takes. Nobody is made of clockwork unless `lonely` is set, and there is only the table unless `map` is.
 ]]
 function Crowd.new(options: { [string]: any }?): any
 	local o = table.clone(options or {})
 	local guests = o.guests or 1
 	o.players = {}
 	o.set = table.clone(o.set or {})
+	if not o.map then
+		table.insert(o.set, "Place.Empty=true")
+	end
 	if not o.lonely then
 		table.insert(o.set, "Game.LonelyServer.FewerThan=0")
 	end

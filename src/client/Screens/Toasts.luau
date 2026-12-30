@@ -73,6 +73,18 @@ local READ: { [string]: (data: any) -> Toast } = {
 	end,
 }
 
+-- Somebody who presses the wrong thing five times wants to read the last answer, not all five one after the other.
+local function say(toast: Toast)
+	if toast.Wraps then
+		for i = #waiting, 1, -1 do
+			if waiting[i].Wraps then
+				table.remove(waiting, i)
+			end
+		end
+	end
+	table.insert(waiting, toast)
+end
+
 function Toasts.start()
 	ClientState.Toast:Connect(function(kind, data)
 		if kind == "Rewards" then
@@ -82,11 +94,11 @@ function Toasts.start()
 			now.Reason = now.Reason or data.Reason
 			reward = now
 		elseif READ[kind] then
-			table.insert(waiting, READ[kind](data))
+			say(READ[kind](data))
 		end
 	end)
 	Notice.Said:Connect(function(text)
-		table.insert(waiting, READ.Error({ Text = text }))
+		say(READ.Error({ Text = text }))
 	end)
 end
 
@@ -138,7 +150,7 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 				1,
 				if beside then -74 else -8,
 				0,
-				if beside then shape.Top + 4 else shape.Top + 58 + TopPlace.Taken
+				if beside then shape.Top + 4 else shape.Top + 82 + TopPlace.Taken
 			)
 		elseif narrow then
 			return UDim2.new(1, -190, 0, 6 + TopPlace.Taken)
@@ -211,8 +223,13 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 				end
 			end
 		end
-		if #shown < most and waiting[1] then
-			draw(table.remove(waiting, 1) :: Toast)
+		-- On a phone it would lie on top of a card or a menu: there good news waits, what went wrong doesn't.
+		local quiet = shape.Compact and (Now.State.Card or Now.State.Page ~= nil)
+		for i, toast in waiting do
+			if #shown < most and (toast.Wraps or not quiet) then
+				draw(table.remove(waiting, i) :: Toast)
+				break
+			end
 		end
 	end
 end

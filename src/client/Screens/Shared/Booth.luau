@@ -28,7 +28,8 @@ export type Booth = {
 	Folder: Folder,
 	Figures: { [string]: Figure },
 	choose: (Booth, character: string, pose: string?) -> (),
-	aim: (Booth, x: number, y: number, distance: number) -> (),
+	-- beside: studs to the right of the figure that should be in the middle of it all, instead of the figure
+	aim: (Booth, x: number, y: number, distance: number, beside: number?) -> (),
 	preview: (Booth, moveId: string) -> (),
 	-- Lets the chosen one do something that goes on until the next thing; nil: stop
 	act: (Booth, begin: ((body: ClientTypes.Body) -> (() -> ())?)?) -> (),
@@ -84,7 +85,7 @@ local function scenery(folder: Folder, count: number)
 		end
 	end
 	block(0, -0.45, 8.5, Vector3.new(wide + STEP, 0.7, 0.4), brass, Enum.Material.Metal)
-	block(0, -2.6, 8.2, Vector3.new(wide + STEP, 3.6, 0.6), ebony)
+	block(0, -14, 8.2, Vector3.new(wide + 60, 26.4, 0.6), ebony)
 	-- The wall: felt panels between walnut posts, a rail with the row of pieces above it.
 	for i = -1, count do
 		local x = (i - (count - 1) / 2) * STEP
@@ -141,7 +142,7 @@ function Booth.open(characters: { string }, chosen: string): Booth
 		Forward = {},
 		Colors = {},
 		Chosen = chosen,
-		Aim = { X = 0, Y = 0, Distance = 14 },
+		Aim = { X = 0, Y = 0, Distance = 14, Beside = 0 },
 		HasCamera = false,
 		Eye = nil,
 		Order = characters,
@@ -235,8 +236,8 @@ function Booth.preview(self: any, moveId: string)
 end
 
 -- Where in the picture the figure should be, from -1 to 1 each way, and how many studs away.
-function Booth.aim(self: any, x: number, y: number, distance: number)
-	self.Aim = { X = x, Y = y, Distance = distance }
+function Booth.aim(self: any, x: number, y: number, distance: number, beside: number?)
+	self.Aim = { X = x, Y = y, Distance = distance, Beside = beside or 0 }
 end
 
 function Booth._step(self: any, dt: number)
@@ -260,12 +261,17 @@ function Booth._step(self: any, dt: number)
 	local size = camera.ViewportSize
 	local aim = self.Aim
 	local half = math.tan(math.rad(Look.Booth.Fov / 2)) * aim.Distance
+	-- Seen a little from above. It is turned down, not moved down, to put the figure higher in the picture: from below, the
+	-- edge of the shelf would hide the feet.
+	local above = aim.Distance * Look.Booth.Above
+	local down = math.atan(Look.Booth.Above) + math.atan(aim.Y * half / aim.Distance)
 	local goal = ORIGIN
 		* CFrame.new(
-			self.Places[self.Chosen] - aim.X * half * size.X / math.max(size.Y, 1),
-			FEET + 0.3 - aim.Y * half,
+			self.Places[self.Chosen] + aim.Beside - aim.X * half * size.X / math.max(size.Y, 1),
+			FEET + 0.3 + above,
 			Look.Booth.Forward + aim.Distance
 		)
+		* CFrame.Angles(-down, 0, 0)
 	self.Eye = if self.Eye then self.Eye:Lerp(goal, math.min(1, dt * 8)) else goal
 	camera.FieldOfView = Look.Booth.Fov
 	camera.CFrame = self.Eye

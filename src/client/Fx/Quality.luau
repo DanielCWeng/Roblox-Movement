@@ -53,7 +53,9 @@ local function level(): string
 	return if ok and saved > 0 and saved <= 5 then "Medium" else "High"
 end
 
-function Quality.limits(): { Emitters: number, LooseSquares: number, Parts: number, Detail: number }
+type Limits = { Emitters: number, LooseSquares: number, Parts: number, Detail: number, Rubble: number, Scars: number }
+
+function Quality.limits(): Limits
 	return (LIMITS :: any)[level()]
 end
 

@@ -30,6 +30,8 @@ local WINS = math.ceil(Config.Game.Duel.BestOf / 2)
 local START_SHOWN_SECONDS = 1.2 -- "Start the clocks." stays this long
 local HURRY_SECONDS = 10
 
+local BIG = 132 -- high enough for the countdown's numbers
+
 local DuelHud = { Order = Look.Layers.Strips, Top = HIGH + 6 }
 
 type Side = {
@@ -161,15 +163,15 @@ function DuelHud.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape)
 		Name = "Middle",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, if shape.Compact then 0.36 else 0.34),
-		Size = UDim2.new(1, 0, 0, 150),
+		Size = UDim2.new(1, 0, 0, BIG + 40),
 		Parent = root,
 	})
 	local scale = Make("UIScale", { Parent = middle })
-	local big = Write.over(middle, "", { Name = "Big", Font = "Display", Size = UDim2.new(1, 0, 0, 100) })
+	local big = Write.over(middle, "", { Name = "Big", Font = "Display", Size = UDim2.new(1, 0, 0, BIG) })
 	local below = Write.over(middle, "", {
 		Name = "Below",
 		TextSize = Look.Big,
-		Position = UDim2.fromOffset(0, 100),
+		Position = UDim2.fromOffset(0, BIG - 10),
 		Size = UDim2.new(1, 0, 0, 30),
 	})
 	local huge = if shape.Compact then 72 else 104

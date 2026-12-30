@@ -12,7 +12,17 @@ local Place = require("../../src/shared/Config/Place")
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local EDGE = 192
-local SPOTS = { { EDGE, EDGE }, { -EDGE, -EDGE }, Place.Spawns[8], Place.Spawns[10], { 0, 0 } }
+-- x, z, and the height of the floor if it isn't the table.
+local SPOTS = {
+	{ EDGE, EDGE },
+	{ -EDGE, -EDGE },
+	Place.Spawns[8],
+	Place.Spawns[10],
+	{ 0, 0 },
+	{ -62, 29 },
+	{ -165, 72, Place.Subway.Floor },
+	{ 183, 74, Place.Subway.Floor },
+}
 local LOOKS = 16 -- directions
 local DOWN = 0.12
 local TAN_UP = math.tan(math.rad(35))
@@ -34,15 +44,19 @@ return function(T: any)
 	local cast = Cast.find(arena.stage)
 	local space = ann.client:service("Workspace")
 
-	local function most(spot: { number }): (number, number)
-		local at = Vector3.new(spot[1], 0.5, spot[2])
-		cast:become(ann, "Gotham", CFrame.lookAt(at, Vector3.new(0, 0.5, -1)))
-		arena:frames(120)
+	local function most(spot: { number }): (number, number, number)
+		local y = (spot[3] or 0) + 0.5
+		local at = Vector3.new(spot[1], y, spot[2])
+		cast:become(ann, "Gotham", CFrame.lookAt(at, Vector3.new(0, y, -1)))
+		arena:frames(150) -- until everything far away has gone
 		local eye = space.CurrentCamera.CFrame.Position
-		local drawn, worst = {}, 0
+		local drawn, worst, across = {}, 0, 0
+		local below = eye.Y < -1
 		for _, part in space:GetDescendants() do
 			if part:IsA("BasePart") and part.Transparency < 1 and part.LocalTransparencyModifier < 1 then
 				table.insert(drawn, part)
+				local other = part:FindFirstAncestor("Place") and (part.Position.Y < -5) ~= below
+				across += if other then 1 else 0
 			end
 		end
 		for i = 1, LOOKS do
@@ -54,14 +68,16 @@ return function(T: any)
 			end
 			worst = math.max(worst, count)
 		end
-		return worst, #drawn
+		return worst, #drawn, across
 	end
 
 	T.it("on a phone there are never too many parts in the picture", function()
 		arena.stage:module(ann, "Modes.Settings").set("Effects", "Low")
 		for _, spot in SPOTS do
-			local worst, drawn = most(spot)
-			print(`  {spot[1]}, {spot[2]}: {drawn} parts drawn, at most {worst} in the picture`)
+			local worst, drawn, across = most(spot)
+			print(
+				`  {spot[1]}, {spot[2]}: {drawn} parts drawn, {across} of them on the other side of the table, at most {worst} in the picture`
+			)
 			T.truthy(worst <= Place.Budget.InView, `{worst} parts from {spot[1]}, {spot[2]}`)
 		end
 	end)

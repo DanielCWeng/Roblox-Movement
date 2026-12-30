@@ -69,9 +69,10 @@ Art.BadgeShow = {
 
 -- How much may be drawn at once, by the Effects setting. Parts: of effects; from there on every new one is drawn small. Auto picks Low on phones and Medium or High elsewhere.
 Art.Limits = {
-	Low = { Emitters = 10, LooseSquares = 120, Parts = 300, Detail = 0.4 },
-	Medium = { Emitters = 18, LooseSquares = 260, Parts = 600, Detail = 0.7 },
-	High = { Emitters = 24, LooseSquares = 400, Parts = 1000, Detail = 1 },
+	Low = { Emitters = 10, LooseSquares = 120, Parts = 300, Detail = 0.4, Rubble = 40, Scars = 60 },
+	Medium = { Emitters = 18, LooseSquares = 260, Parts = 600, Detail = 0.7, Rubble = 90, Scars = 130 },
+	High = { Emitters = 24, LooseSquares = 400, Parts = 1000, Detail = 1, Rubble = 150, Scars = 240 },
+	-- Rubble: pieces of the map in the air or on the floor. Scars: parts of cracks, broken edges and craters.
 	SmallEffectsWithin = 150, -- studs
 	TinyEffectsWithin = 60,
 	CrowdFrom = 8, -- with more fighters than this within TinyEffectsWithin everything is drawn smaller,

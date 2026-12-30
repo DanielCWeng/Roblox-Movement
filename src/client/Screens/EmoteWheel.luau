@@ -57,7 +57,7 @@ return {
 		local holder = Make("Frame", {
 			Name = "Middle",
 			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, if shape.Compact and not shape.Portrait then 0.5 else 0.46),
+			Position = UDim2.fromScale(0.5, if shape.Compact and not shape.Portrait then 0.5 else 0.42),
 			Size = UDim2.fromOffset(whole, whole),
 			Parent = page.Root,
 		})
@@ -95,7 +95,7 @@ return {
 				page:close()
 			end,
 		})
-		local beside = shape.Compact and not shape.Portrait
+		local beside = not shape.Portrait
 		hint = Write.over(holder, Words.WheelHint, {
 			Name = "Hint",
 			TextSize = Look.Body,
@@ -103,7 +103,7 @@ return {
 			AnchorPoint = Vector2.new(0.5, 1),
 			Position = UDim2.new(0.5, 0, 0, -8),
 			Size = UDim2.fromOffset(420, 24),
-			Visible = not beside,
+			Visible = shape.Portrait or not shape.Compact,
 		})
 		Tile.new({
 			Parent = holder,

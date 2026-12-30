@@ -1,16 +1,21 @@
 --!strict
 -- The Big King, shot by shot. docs/v3/scenes/witty.md
 
+local Air = require("../../../Scenes/Air")
 local ClientTypes = require("../../../ClientTypes")
 local Colossus = require("./Colossus")
 local Fx = require("../../../Fx/Fx")
 local Glow = require("../Glow")
+local Impacts = require("./Impacts")
+local Marks = require("../../../Scenes/Marks")
 local Paint = require("../Paint")
 local Props = require("./Props")
 
 type Stage = ClientTypes.Stage
 
 local MOUTH = Vector3.new(0, 4.7, -0.9)
+local SCREAMS_AT = 0.14
+local EYES_OPEN = 0.72 -- share of "The sheet"
 local DUCKS = 0.3 -- seconds in which he is gone again
 
 -- The one of this scene; the first shot that needs him sends for him.
@@ -26,8 +31,12 @@ end
 
 -- Leaves, dust, a bit of paper: everything loose goes in at his mouth.
 local function breathIn(stage: Stage)
-	Props.remember(stage)
 	stage:Pose(1, "BreathesIn")
+	stage:Twos(0, stage.Seconds)
+	stage:Rim(1, Paint.Green, { Side = 1 })
+	stage:Focus(5.4, 1.6, 0.5)
+	stage:Grade(Props.Dusk)
+	stage:Draw(stage.Seconds - 0.16, 0.16, Marks.lines(Paint.Bone, { Inner = 1, Wide = 0.03, Count = 30 }))
 	stage:Sound("SceneInhale")
 	local random = Random.new(9)
 	local bits = {}
@@ -53,6 +62,10 @@ end
 -- Nothing. Rings go out from his mouth and nobody hears them.
 local function noSound(stage: Stage)
 	stage:Pose(1, "Screams", { From = 0.05 })
+	stage:Impact(SCREAMS_AT, Impacts.scream())
+	stage:Rim(1, Paint.Green, { Side = -1 })
+	stage:Shake(SCREAMS_AT, Vector3.new(0.12, 0.12, 0), 0.5, 5)
+	stage:Grade({ Brightness = -0.12, Contrast = 0.2, Saturation = -0.75, TintColor = Color3.fromRGB(196, 220, 236) })
 	if not stage.Close then
 		return
 	end
@@ -67,16 +80,17 @@ local function noSound(stage: Stage)
 			local at = stage.Origin
 				* CFrame.new(MOUTH + Vector3.new(0, -0.95, -0.3 - 3 * u))
 				* CFrame.Angles(math.pi / 2, 0, 0)
-			ring.Place(at, 0.3 + 2.6 * u, 0.06, 0.35 + 0.65 * u)
+			ring.Place(at, 0.3 + 2.6 * u, 0.06, if t <= SCREAMS_AT then 1 else 0.35 + 0.65 * u)
 		end
 	end)
 end
 
 local function itRises(stage: Stage)
-	Props.remember(stage)
 	stage:Pose(1, "Screams", { From = 0.3, Speed = 0.8 })
+	stage:Rim(1, Paint.Green, { Side = 1 })
+	stage:Grade(Props.Dusk)
 	stage:Sound("SceneFarScream")
-	Props.clearsLens(stage)
+	Air.dust(stage, 0.05, Vector3.new(0, 0, 14), 20, { Count = 26, Size = 2.4, Up = 0.7 })
 	local giant = colossus(stage)
 	Props.floats(stage, Vector3.new(0, 0, 0), 14, 30, 5)
 	stage:Each(function(t)
@@ -92,12 +106,17 @@ end
 
 local function theSheet(stage: Stage)
 	stage:Pose(1, "Admires", { From = 0.15 })
+	local looks = (stage.Seconds - 0.17) * EYES_OPEN
+	stage:Impact(looks, Impacts.eyes())
+	stage:Shake(looks, Vector3.new(0, 0.6, 0), 0.4, 3)
+	stage:Rim(1, Paint.Green, { Side = 1 })
+	stage:Grade(Props.Dusk)
 	stage:Sound("SceneCloth")
-	Props.clearsLens(stage)
+	stage:Sound("ScenePressure", looks)
 	local giant = colossus(stage)
 	stage:Each(function(t)
-		local u = t / stage.Seconds
-		local opens = math.clamp((u - 0.62) / 0.16, 0, 1)
+		local u = t / (stage.Seconds - 0.17) -- the pictures stop the clock for that long
+		local opens = math.clamp((u - EYES_OPEN) / 0.1, 0, 1)
 		giant.Pose({
 			Up = 1,
 			Bare = math.clamp((u - 0.04) / 0.66, 0, 1),
@@ -110,10 +129,20 @@ local function theSheet(stage: Stage)
 end
 
 local function isntHeGreat(stage: Stage)
-	Props.remember(stage)
 	stage:Pose(1, "OpensArms", { From = 0.1 })
+	stage:Face(1, "Grin")
+	stage:Rim(1, Paint.Green, { Side = 1, Width = 0.09 })
+	stage:Shake(0.05, Vector3.new(0, 0.4, 0), 0.3, 3)
+	stage:Draw(0.05, 0.16, Marks.lines(Paint.Green, { Inner = 1.15, Wide = 0.05, Count = 36 }))
+	stage:Grade(Props.Dusk)
 	stage:Sound("SceneChoir")
-	Props.clearsLens(stage)
+	Air.motes(stage, Vector3.new(0, 4, 0), Vector3.new(14, 9, 10), {
+		Color = Paint.Green,
+		Glow = true,
+		Count = 34,
+		Size = 0.1,
+		Wind = Vector3.new(0, 3, 0),
+	})
 	local giant = colossus(stage)
 	stage:Each(function(t)
 		local u = t / stage.Seconds
@@ -133,7 +162,7 @@ local function isntHeGreat(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.handsBack(stage, "OpensArms", 0.5)
+	stage:Pose(1, "OpensArms", { From = 0.5, Fade = 0 })
 	local giant = colossus(stage)
 	stage:Each(function(t)
 		local u = math.clamp(t / DUCKS, 0, 1)

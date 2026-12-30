@@ -1,10 +1,12 @@
 --!strict
 -- Still Leading, shot by shot: three lamps red, and then somebody counts again. docs/v3/scenes/niemann.md
 
+local Air = require("../../../Scenes/Air")
 local ClientTypes = require("../../../ClientTypes")
 local Costume = require("../Costume")
 local Fx = require("../../../Fx/Fx")
 local Glitter = require("../Glitter")
+local Impacts = require("./Impacts")
 local Lamps = require("../World/Lamps")
 local Props = require("./Props")
 local Results = require("../World/Results")
@@ -17,6 +19,8 @@ local Tent = require("../World/Tent")
 type Stage = ClientTypes.Stage
 
 local LAMP_AT = 0.16
+local GRINS_AT = 0.42
+local CROWN_AT = 0.66 -- share of "The stars line up"
 local TINT = "Awakening"
 
 local function darken(stage: Stage, look: { [string]: any }?, seconds: number)
@@ -35,6 +39,8 @@ local function lastLamp(stage: Stage)
 	stage:Pose(1, "Beaten")
 	Props.everyVictim(stage, "Stand")
 	stage:Sound("SceneDark", LAMP_AT)
+	stage:Shake(LAMP_AT, Vector3.new(0, 0.3, 0), 0.3, 3)
+	stage:Rim(1, Glitter.Raspberry, { Side = -1, At = LAMP_AT })
 	local show = Props.show(stage)
 	if not show then
 		return
@@ -58,6 +64,9 @@ end
 
 local function alone(stage: Stage)
 	stage:Pose(1, "LaughsQuietly")
+	stage:Rim(1, Glitter.Raspberry, { Side = -1 })
+	stage:Impact(GRINS_AT, Impacts.grin())
+	stage:Focus(6, 3, 0.4)
 	darken(stage, { Brightness = -0.16, Contrast = 0.24, Saturation = -0.3 }, 0.1)
 	local show = Props.show(stage)
 	if show then
@@ -72,6 +81,7 @@ end
 local function recount(stage: Stage)
 	stage:Sound("SceneFlaps")
 	stage:Sound("SceneFlaps", stage.Seconds * 0.45)
+	stage:Shake(stage.Seconds * 0.82, Vector3.new(0, 0.35, 0), 0.25, 3)
 	stage:Sound("SceneDing", stage.Seconds * 0.86)
 	darken(stage, nil, 0.1)
 	local show = Props.show(stage)
@@ -103,6 +113,11 @@ local function theStarsLineUp(stage: Stage)
 	stage:Pose(1, "Welcomes", { From = 0.1 })
 	Props.everyVictim(stage, "LookUp")
 	stage:Sound("SceneStars")
+	local seconds = stage.Seconds - 0.2 -- the pictures stop the clock for that long
+	local joined = seconds * CROWN_AT
+	stage:Impact(joined, Impacts.crowned())
+	stage:Shake(joined, Vector3.new(0, 0.7, 0), 0.5, 4)
+	stage:Rim(1, Glitter.Gold, { Side = 1, Width = 0.09 })
 	darken(stage, nil, 0.1)
 	local show = Props.show(stage)
 	if not show then
@@ -121,11 +136,10 @@ local function theStarsLineUp(stage: Stage)
 		Sky.crown(show.Sky, 0)
 	end)
 	local own, dressed = stage.Cast[1], false
-	local seconds = stage.Seconds
 	stage:Each(function(t)
-		Sky.crown(show.Sky, t / (seconds * 0.72))
+		Sky.crown(show.Sky, t / (seconds * 0.62))
 		Ride.put(show.Ride, Ride.Crest + 190 * (t / seconds) ^ 1.4)
-		if own and stage.Close and not dressed and t > seconds * 0.55 then
+		if own and stage.Close and not dressed and t >= joined then
 			dressed = true
 			Costume.Awaken(own)
 			Glitter.confetti(stage.Origin * CFrame.new(0, 1, 0) * CFrame.Angles(math.pi / 2, 0, 0), 30, 34, 0.8)
@@ -139,6 +153,10 @@ local TENT_AT = CFrame.new(0, 0, 42)
 local function out(stage: Stage)
 	stage:Pose(1, "Runway")
 	stage:Sound("SceneTent", 0.05)
+	stage:Rim(1, Glitter.Gold, { Side = 1, Width = 0.09 })
+	stage:Shake(0.45, Vector3.new(0, 0.3, 0), 0.4, 2)
+	stage:Grade({ Contrast = 0.12, Brightness = -0.05, TintColor = Color3.fromRGB(255, 236, 206) })
+	Air.dust(stage, 0.4, Vector3.new(0, 0, 34), 22, { Count = 20, Size = 2 })
 	darken(stage, nil, 0.05)
 	stage:World("Field")
 	local own = stage.Cast[1]
@@ -175,5 +193,4 @@ return {
 	Recount = recount,
 	["The stars line up"] = theStarsLineUp,
 	Out = out,
-	["Hand back"] = Props.rejoin,
 }

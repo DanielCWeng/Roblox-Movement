@@ -27,8 +27,17 @@ local TOPS = {
 }
 
 return function(T: any)
-	local arena = Arena.new({ map = true, players = {} })
+	-- The train stays where it is, and what is broken stays broken.
+	local arena = Arena.new({
+		map = true,
+		players = {},
+		set = { "Place.Subway.Timetable.StandSeconds=1000000", "Place.Breakables.ReturnSeconds=1000" },
+	})
 	arena:frames(5)
+	local breaks, underground = arena:get("World.Breaks"), arena:get("Core.Underground")
+	arena:run(function()
+		breaks.smash({ breaks.named("LooseBoards") }, Vector3.zero, 1, nil)
+	end)
 	local walker = Walker.new(arena.server)
 	local board = walker:at(6, 6)
 	walker:explore(board)
@@ -87,12 +96,44 @@ return function(T: any)
 	T.it("from the middle of every district and every street one gets everywhere", function()
 		local reached, all = 0, 0
 		for _, spot in walker.spots do
-			if spot.Y < 1 then
+			if spot.Y < 1 and spot.Y > -1 then
 				all += 1
 				reached += if spot.Reached then 1 else 0
 			end
 		end
 		T.truthy(reached >= all * 0.999, `{all - reached} of {all} spots on the ground can't be reached`)
+	end)
+	T.it("every stair, hall, platform and niche of the subway can be reached, and one gets up again", function()
+		local list = {}
+		for _, room in underground.rooms() do
+			if room.Kind == "Drawer" or room.Kind == "Carriage" then
+				continue -- one gets into these in other ways
+			end
+			local all, reached = 0, 0
+			for _, spot in walker.spots do
+				local at = Vector3.new(spot.X, spot.Y + 1, spot.Z)
+				if at:Max(room.Low) == at and at:Min(room.High) == at then
+					all += 1
+					reached += if spot.Reached and (spot.Back or walker:escapes(spot)) then 1 else 0
+				end
+			end
+			table.insert(list, `{room.Kind} {reached}/{all}`)
+			T.truthy(reached >= math.max(3, all * 0.7), `{room.Kind} at {room.Low}: {reached} of {all} spots`)
+		end
+		print(`  {table.concat(list, ", ")}`)
+	end)
+	T.it("a flight of stairs is open over its full width", function()
+		for _, entrance in Place.Subway.Entrances do
+			local top = entrance.Street[1] + entrance.Way * Place.Subway.Stairs.Apron
+			for step = 1, Place.Subway.Stairs.Run - 1 do
+				local x, y = top + entrance.Way * step, Place.Subway.Floor * step / Place.Subway.Stairs.Run
+				for z = -7.5, 7.5, 2.5 do
+					local hit = walker:floor(x, y + 5, entrance.Street[2] + z)
+					T.near(hit.Position.Y, y, 1.3, `{x}, {entrance.Street[2] + z}`)
+					T.truthy(walker:free(x, hit.Position.Y, entrance.Street[2] + z), `{x}, {entrance.Street[2] + z}`)
+				end
+			end
+		end
 	end)
 	T.it("nobody can get out, not even through the tunnels or over the rim", function()
 		local wrong = {}

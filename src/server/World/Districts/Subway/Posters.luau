@@ -1,0 +1,213 @@
+--!strict
+-- Posters: what hangs on the walls of the subway. Owner: MAP. Words, one large shape, two colours. Read docs/guardrails.md first.
+
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+
+type Bench = Bench.Bench
+type Poster = { Big: string, Small: string, Ground: string, Ink: string, Shape: string }
+
+local WIDE, HIGH = 6.4, 8.6
+local PIXELS = 24 -- per stud
+
+local POSTERS: { [string]: Poster } = {
+	Gap = {
+		Big = "MIND\nTHE GAP",
+		Small = "in your preparation",
+		Ground = "Brass",
+		Ink = "Ebony",
+		Shape = "Gap",
+	},
+	Queen = {
+		Big = "HAVE YOU SEEN THIS QUEEN?",
+		Small = "Last seen on d8. Left without a word.",
+		Ground = "Ivory",
+		Ink = "Ebony",
+		Shape = "Queen",
+	},
+	Pawns = {
+		Big = "ISOLATED?",
+		Small = "Talk to the pawn next to you. Oh.",
+		Ground = "Sky--",
+		Ink = "Ivory",
+		Shape = "Pawn",
+	},
+	Pieces = {
+		Big = "UNATTENDED PIECES",
+		Small = "will be taken.",
+		Ground = "Felt-",
+		Ink = "Ivory",
+		Shape = "Rook",
+	},
+	Move = {
+		Big = "TOUCHED IT?",
+		Small = "Then you're taking this train.",
+		Ground = "Flag--",
+		Ink = "Ivory",
+		Shape = "Pawn",
+	},
+	Bishop = {
+		Big = "THE BISHOP LINE",
+		Small = "Runs straight. Please don't tell him.",
+		Ground = "Ink",
+		Ink = "Ivory",
+		Shape = "Bishop",
+	},
+	Gym = {
+		Big = "NEVER RESIGN",
+		Small = "Gym on the Queenside. First push free.",
+		Ground = "Maple",
+		Ink = "Ebony",
+		Shape = "Pawn",
+	},
+	Rook = {
+		Big = "WORK WITH US",
+		Small = "Open files. Long hours. Corner office.",
+		Ground = "Ivory",
+		Ink = "Felt-",
+		Shape = "Rook",
+	},
+	Draw = {
+		Big = "DRAW?",
+		Small = "Offer it at the counter. Expect a look.",
+		Ground = "Brass-",
+		Ink = "Ebony",
+		Shape = "Board",
+	},
+	Passing = {
+		Big = "YOU ARE ONLY PASSING",
+		Small = "and somebody saw it.",
+		Ground = "Sky--",
+		Ink = "Ivory",
+		Shape = "Pawn",
+	},
+}
+
+-- Outlines from below: how wide each course is, as a share of the picture, how high, and whether it is round.
+type Course = { Wide: number, High: number, Round: boolean? }
+local SHAPES: { [string]: { Course } } = {
+	Pawn = {
+		{ Wide = 0.6, High = 0.13 },
+		{ Wide = 0.44, High = 0.08 },
+		{ Wide = 0.24, High = 0.3 },
+		{ Wide = 0.42, High = 0.07 },
+		{ Wide = 0.4, High = 0.36, Round = true },
+	},
+	Rook = {
+		{ Wide = 0.62, High = 0.13 },
+		{ Wide = 0.46, High = 0.08 },
+		{ Wide = 0.36, High = 0.42 },
+		{ Wide = 0.54, High = 0.09 },
+		{ Wide = 0.54, High = 0.12 },
+	},
+	Bishop = {
+		{ Wide = 0.6, High = 0.12 },
+		{ Wide = 0.42, High = 0.07 },
+		{ Wide = 0.22, High = 0.32 },
+		{ Wide = 0.4, High = 0.06 },
+		{ Wide = 0.32, High = 0.34, Round = true },
+		{ Wide = 0.1, High = 0.09, Round = true },
+	},
+	Queen = {
+		{ Wide = 0.58, High = 0.12 },
+		{ Wide = 0.42, High = 0.07 },
+		{ Wide = 0.2, High = 0.4 },
+		{ Wide = 0.36, High = 0.06 },
+		{ Wide = 0.5, High = 0.14 },
+		{ Wide = 0.6, High = 0.07 },
+		{ Wide = 0.13, High = 0.1, Round = true },
+	},
+}
+
+local Posters = {}
+
+local function frame(parent: Instance, paint: string, x: number, y: number, wide: number, high: number): Frame
+	local one = Instance.new("Frame")
+	one.BorderSizePixel = 0
+	one.BackgroundColor3 = Paint.color(paint)
+	one.AnchorPoint = Vector2.new(0.5, 1)
+	one.Position = UDim2.fromScale(x, y)
+	one.Size = UDim2.fromScale(wide, high)
+	one.Parent = parent
+	return one
+end
+
+local function picture(gui: Instance, poster: Poster)
+	local box = Instance.new("Frame")
+	box.Name = "Picture"
+	box.BackgroundTransparency = 1
+	box.AnchorPoint = Vector2.new(0.5, 0.5)
+	box.Position = UDim2.fromScale(0.5, 0.42)
+	box.Size = UDim2.fromScale(0.72, 0.46)
+	box.Parent = gui
+	local ink, ground = poster.Ink, poster.Ground
+	if poster.Shape == "Gap" then
+		-- Two platforms and nothing between them.
+		frame(box, ink, 0.17, 0.9, 0.42, 0.34)
+		frame(box, ink, 0.83, 0.9, 0.42, 0.34)
+		for i = 0, 2 do
+			frame(box, ink, 0.5, 0.86 - i * 0.12, 0.05, 0.06)
+		end
+		return
+	elseif poster.Shape == "Board" then
+		frame(box, ink, 0.5, 0.98, 0.72, 0.94)
+		for row = 0, 3 do
+			for column = row % 2, 3, 2 do
+				frame(box, ground, 0.5 + (column - 1.5) * 0.165, 0.92 - row * 0.21, 0.165, 0.21)
+			end
+		end
+		return
+	end
+	local y = 1
+	for i, course in SHAPES[poster.Shape] do
+		local piece = frame(box, ink, 0.5, y, course.Wide, course.High + 0.005)
+		if course.Round then
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0.5, 0)
+			corner.Parent = piece
+		elseif poster.Shape == "Rook" and i == #SHAPES.Rook then
+			for _, x in { 0.36, 0.64 } do
+				frame(piece, ground, x, 0.72, 0.13, 0.76)
+			end
+		end
+		if poster.Shape == "Bishop" and i == 5 then
+			local slit = frame(piece, ground, 0.62, 0.62, 0.12, 0.5)
+			slit.Rotation = 35
+		end
+		y -= course.High
+	end
+end
+
+-- Hangs at the origin of the bench, `high` studs over its floor (the middle), and looks to -z.
+function Posters.hang(bench: Bench, name: string, high: number?)
+	local poster = POSTERS[name]
+	local at = CFrame.new(0, high or 8.2, 0)
+	bench:block(Vector3.new(WIDE + 0.6, HIGH + 0.6, 0.3), at, "Brass-", { Drawn = true, Shadow = false })
+	local sheet = bench:block(
+		Vector3.new(WIDE, HIGH, 0.3),
+		at * CFrame.new(0, 0, -0.12),
+		poster.Ground,
+		{ Drawn = true, Shadow = false, Material = Enum.Material.SmoothPlastic, Name = "Poster" }
+	)
+	local gui = Signs.canvas(sheet, Enum.NormalId.Front, PIXELS, "Poster")
+	gui.MaxDistance = 130
+	Signs.label(
+		gui,
+		poster.Big,
+		UDim2.fromScale(0.5, 0.115),
+		UDim2.fromScale(0.9, 0.2),
+		{ Color = poster.Ink, Lines = 2 }
+	)
+	picture(gui, poster)
+	frame(gui, poster.Ink, 0.5, 0.71, 0.86, 0.01)
+	Signs.label(
+		gui,
+		poster.Small,
+		UDim2.fromScale(0.5, 0.84),
+		UDim2.fromScale(0.86, 0.22),
+		{ Color = poster.Ink, Lines = 3, Font = "Text" }
+	)
+end
+
+return Posters

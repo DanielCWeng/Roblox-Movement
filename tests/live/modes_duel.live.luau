@@ -65,7 +65,7 @@ return function(T)
 			T.eq(stage(a), "Countdown")
 			T.eq(stage(b), "Countdown")
 			T.eq(#b.state.Requests, 0)
-			T.truthy(a:fighter().Model:GetAttribute("Emote"), "they shake hands")
+			T.truthy(a:fighter().Model:GetAttribute("Emote"), "they bow to each other")
 			T.eq(
 				crowd:run(function()
 					return crowd.fighters.canHurt(c:fighter(), a:fighter())

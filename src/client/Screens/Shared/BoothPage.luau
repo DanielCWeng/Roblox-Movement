@@ -37,7 +37,7 @@ function BoothPage.places(shape: Shape.Shape): Places
 				Height = shape.Height - top - margin - Look.Shadow,
 			},
 			Free = { X = shape.Width / 2, Y = top - 14, Width = shape.Width - 2 * margin },
-			Aim = { X = 0, Y = 0.52, Distance = 25 },
+			Aim = { X = 0, Y = 0.57, Distance = 37 },
 		}
 	end
 	local width = math.min(shape.Width * (if shape.Compact then 0.55 else 0.47), 600)

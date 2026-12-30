@@ -60,8 +60,10 @@ local function place(shape: Shape.Shape): UDim2
 		return UDim2.new(0.22, 0, 1, if shape.Compact then -72 else -Look.Margin - 120)
 	elseif now.Phase == "KnockedOut" then
 		return UDim2.new(0.5, 0, 0, 200)
+	elseif shape.Compact and not shape.Portrait then
+		return UDim2.new(0.44, 0, 1, -150) -- left of the skills
 	end
-	return UDim2.new(0.5, 0, 1, if shape.Portrait then -410 elseif shape.Compact then -132 else -216)
+	return UDim2.new(0.5, 0, 1, if shape.Portrait then -410 else -216)
 end
 
 function Subtitles.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()

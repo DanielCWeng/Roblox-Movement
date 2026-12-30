@@ -134,6 +134,7 @@ return function(T)
 			local crowd = Crowd.new({
 				guests = { { name = "Owner", userId = 50 }, { name = "Friend", userId = 51 } },
 				privateOwner = 50,
+				map = true, -- partners only come where there is a town
 			})
 			local owner, friend = crowd.guests[1], crowd.guests[2]
 			owner:ask("Begin")
@@ -149,8 +150,10 @@ return function(T)
 			T.eq(owner.state.PrivateServer.Options.Health, 1)
 			owner:ask("PrivateOption", "Health=2")
 			owner:ask("PrivateOption", "Bots=2")
+			owner:ask("PrivateOption", "Breakables=false")
 			crowd:wait(0.3)
 			T.eq(friend.state.PrivateServer.Options.Health, 2)
+			T.eq(crowd:get("Fight.Rules").ThingsBreak, false)
 			T.eq(friend.state.PrivateServer.Counts, false)
 			local before, health = owner:data().Pawns, friend:fighter().State.maxHp
 			owner:knockOut(friend)
@@ -165,7 +168,7 @@ return function(T)
 					partners += 1
 				end
 			end
-			T.truthy(partners >= 2, "partners came")
+			T.truthy(partners >= 3, "two partners came, and one lives in the bays")
 			clean(crowd)
 		end)
 	end)

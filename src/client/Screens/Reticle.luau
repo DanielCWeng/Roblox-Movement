@@ -24,7 +24,7 @@ local REACH_DEGREES = 20
 local Reticle = { Order = Look.Layers.World, Whole = true }
 
 function Reticle.Shows(now: Now.Now): boolean
-	return now.Phase == "Playing" and now.HasBody and not now.InScene and now.Page == nil
+	return now.Phase == "Playing" and now.HasBody and not now.InScene and not now.Card and now.Page == nil
 end
 
 function Reticle.build(root: Frame, maid: ClientTypes.Maid, _shape: Shape.Shape): (number) -> ()

@@ -167,7 +167,7 @@ local function redraw(self: any, character: any, slot: Vitals.Slot)
 	end
 	for i, label in slot.Labels do
 		Make("TextLabel", {
-			Text = label,
+			Text = KeyCap.spell(label),
 			TextSize = Look.Tiny - 1,
 			TextColor3 = "Ivory",
 			BackgroundColor3 = "Ebony",

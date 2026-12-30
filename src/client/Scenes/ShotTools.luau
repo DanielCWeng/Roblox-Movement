@@ -68,6 +68,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 	local after: { (number, CFrame, number) -> () } = {}
 	local sheet: Pictures.Sheet? = nil
 	local flat = false
+	local grades: { ColorCorrectionEffect } = {} -- off while an impact frame shows: its colours are its own
 	local tools: Tools
 
 	local function find(spot: ClientTypes.Spot?): Vector3?
@@ -221,7 +222,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 	end
 	stage.Grade = function(_, properties)
 		if stage.Close then
-			effect("ColorCorrectionEffect", stage, properties)
+			table.insert(grades, effect("ColorCorrectionEffect", stage, properties))
 		end
 	end
 	stage.Focus = function(_, studs, radius, far, near)
@@ -306,6 +307,9 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 			local pictures, index, u = picture(raw)
 			if (pictures ~= nil) ~= flat then
 				flat = pictures ~= nil
+				for _, grade in grades do
+					grade.Enabled = not flat
+				end
 				if flat then
 					Light.push("Impact", FLAT)
 				else

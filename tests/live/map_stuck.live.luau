@@ -30,7 +30,7 @@ return function(T: any)
 		ping = 0.08,
 		set = {
 			"Place.Express.EverySeconds=100000",
-			"Place.Subway.Timetable.StandSeconds=1000000",
+			"Place.Subway.EverySeconds=100000",
 			"Place.Walls.ReturnSeconds=100000",
 			"Place.Breakables.ReturnSeconds=100000",
 		},

@@ -55,6 +55,11 @@ return function(T)
 
 	-- What a scene changes on the screen of whoever is in it.
 	local function look(): { [string]: any }
+		-- Roblox keeps the camera with its player; here nobody does. From far away a costume has only its large parts.
+		local root = watcher:character().HumanoidRootPart
+		watcher.client:service("Workspace").CurrentCamera.CFrame =
+			CFrame.lookAt(root.Position + Vector3.new(0, 6, 14), root.Position)
+		arena:frames(40)
 		local seen: { [string]: any } = {
 			ClockTime = lighting.ClockTime,
 			Brightness = lighting.Brightness,

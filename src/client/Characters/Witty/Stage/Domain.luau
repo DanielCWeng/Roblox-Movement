@@ -313,7 +313,7 @@ local function perfect(stage: Stage)
 	stage:Sound("SceneHoof", 0.1)
 	stage:Sound("SceneGiggle", 0.2)
 	Air.shatter(stage, 0, Vector3.new(0, 0, 1), 7)
-	Air.dust(stage, 0, Vector3.new(0, 0, 1), 9, { Color = Paint.Leaf, Count = 24, Size = 1.2 })
+	Air.dust(stage, 0, Vector3.new(0, 0, 3), 7, { Color = Paint.Leaf, Count = 18, Size = 0.7, Up = 0.4 })
 	if not stage.Close then
 		return
 	end

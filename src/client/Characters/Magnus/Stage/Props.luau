@@ -1,9 +1,11 @@
 --!strict
 -- What several of his shots use: easing, his own close-up hands, the chair, shadows that are longer than what throws them.
 
+local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
+local Doubles = require("../../../Scenes/Doubles")
 local HeroHand = require("../../../Model/HeroHand")
 local Marble = require("../Marble")
 local Pool = require("../../../Fx/Pool")
@@ -13,6 +15,7 @@ type Body = ClientTypes.Body
 
 local SLEEVE, SKIN = Color3.fromRGB(38, 40, 48), Color3.fromRGB(236, 198, 170)
 local SHADE = Color3.fromRGB(44, 41, 39)
+local LENS = 3.6 -- studs: closer than this a body is in the way of the camera
 
 local Props = {}
 
@@ -57,6 +60,35 @@ function Props.filmed(stage: Stage): (number, Body?)
 	return index, stage.Cast[index]
 end
 
+-- The camera flies home to behind somebody's back, and that way may lead through their head: until it has passed, they are
+-- not there.
+local function keepOffTheLens(stage: Stage)
+	local gone: { [Body]: boolean } = {}
+	stage:Each(function()
+		local eye = workspace.CurrentCamera.CFrame.Position
+		for _, double in stage.Cast :: { [number]: Body } do
+			local body = Bodies.get(double.Id)
+			if not body then
+				continue
+			end
+			local away = eye - body.Root.Position
+			local inTheWay = Vector3.new(away.X, math.max(0, math.abs(away.Y) - 2), away.Z).Magnitude < LENS
+			if inTheWay and not gone[body] then
+				gone[body] = true
+				Doubles.hide(body)
+			elseif gone[body] and not inTheWay then
+				gone[body] = nil
+				Doubles.unhide(body)
+			end
+		end
+	end)
+	stage.Maid:Add(function()
+		for body in gone do
+			Doubles.unhide(body)
+		end
+	end)
+end
+
 -- The real people are back, on the same spots: the doubles have to go, or everybody is there twice.
 function Props.leave(stage: Stage)
 	stage:Pose(1, "Idle")
@@ -65,6 +97,9 @@ function Props.leave(stage: Stage)
 			stage:Place(index, CFrame.new(0, -90, 0))
 		end
 	end)
+	if stage.Close then
+		keepOffTheLens(stage)
+	end
 end
 
 function Props.pose(stage: Stage, pose: string, options: ClientTypes.PoseOptions?)

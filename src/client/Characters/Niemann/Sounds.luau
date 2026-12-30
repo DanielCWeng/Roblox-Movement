@@ -191,17 +191,6 @@ return {
 	MoveLands = world({ { Ids = bell, Pitch = 1.5, Volume = 0.8 }, { Ids = cheer, Volume = 0.4 } }),
 	MoveStops = world({ { Ids = low, Pitch = 2, Volume = 0.7 }, { Ids = crowd, Pitch = 1.2, Volume = 0.6 } }),
 	ClockTicks = world({ { Ids = click, Pitch = 1.1, Volume = 0.7 } }),
-	RoundWon = world({
-		{ Ids = bell, Pitch = 1, Volume = 0.8 },
-		{ Ids = bell, Pitch = 1.26, Volume = 0.8, Delay = 0.1 },
-		{ Ids = bell, Pitch = 1.5, Volume = 0.8, Delay = 0.2 },
-		{ Ids = cheer, Volume = 0.8 },
-	}),
-	RoundLost = world({
-		{ Ids = low, Pitch = 2.4, Volume = 0.7 },
-		{ Ids = low, Pitch = 2.1, Volume = 0.7, Delay = 0.2 },
-		{ Ids = low, Pitch = 1.7, Volume = 0.8, Delay = 0.4 },
-	}),
 	LightsOff = world({ { Ids = low, Pitch = 1.4 }, { Ids = click, Pitch = 0.6 } }),
 	Flaps = world(row(click, 10, 0.045, 1.5, 1.9, 0.4), 160),
 

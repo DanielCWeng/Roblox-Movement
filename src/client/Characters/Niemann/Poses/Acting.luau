@@ -72,7 +72,7 @@ local TO_MIC = with(TALL, {
 	Root = { -10, 0, 0, 0, -0.14, -0.1 },
 	Waist = { -8, 0, 0 },
 	Look = { -2, 0, 4 },
-	RightHand = { 0.45, 3.9, -1.55, 1, -0.4, 0.1 },
+	RightHand = { 1.35, 3.0, -1.0, 1, -0.3, 0.3 },
 	LeftHand = { -0.95, 2.6, 0.1, -1, 0.1, 0.5 },
 })
 local LeansToMic = clip(52, {
@@ -80,7 +80,7 @@ local LeansToMic = clip(52, {
 	{ 10, TO_MIC, "InOut" },
 	{ 20, with(TO_MIC, { Root = { -4, 0, 0, 0, -0.02, -0.1 }, Waist = { 2, 0, 0 }, Look = { 4, 0, 4 } }), "InOut" },
 	{ 32, with(TO_MIC, { Look = { 0, -8, 9 } }), "InOut" },
-	{ 40, with(TO_MIC, { RightHand = { 0.2, 4.2, -2.15, 1, -0.4, 0.1 }, Look = { 2, -14, 10 } }), "In" },
+	{ 40, with(TO_MIC, { RightHand = { 0.75, 3.5, -2.15, 1, -0.4, 0.1 }, Look = { 2, -14, 10 } }), "In" },
 	{ 52, with(TALL, { Look = { 4, -18, 10 } }), "Out" },
 }, { Faces = { { 0, "Calm" }, { 14, "Shock" }, { 24, "Shut" }, { 29, "Smug" } } })
 
@@ -187,6 +187,68 @@ local HearsIt = clip(90, {
 	{ 90, with(TALL, { Look = { 8, -8, 10 } }), "InOut" },
 }, { Faces = { { 0, "Shut" }, { 26, "Smug" } } })
 
+-- For whoever has been tapped: pats the place, looks at the hand, finds nothing.
+local PATS = with(OPEN, {
+	Root = { -4, 0, 0, 0, -0.14, 0 },
+	Waist = { -10, 0, 0 },
+	Look = { -34, 0, 0 },
+	LeftHand = { -0.3, 3.5, -1.05, -1, -0.5, 0.1 },
+	RightHand = { 0.3, 3.9, -1.05, 1, -0.5, 0.1 },
+})
+local ChecksChest = clip(66, {
+	{ 0, PATS },
+	{ 8, with(PATS, { LeftHand = { -0.45, 3.0, -1.0, -1, -0.5, 0.1 } }), "InOut" },
+	{ 16, with(PATS, { RightHand = { 0.55, 3.2, -1.0, 1, -0.5, 0.1 } }), "InOut" },
+	{ 24, PATS, "InOut" },
+	{ 38, with(SHRUGS, { Look = { -20, 14, 0 }, Waist = { -2, 0, 0 } }), "Out" },
+	{ 66, with(SHRUGS, { Look = { 2, 0, -12 } }), "InOut" },
+}, { Faces = { { 0, "Shock" }, { 30, "Calm" } } })
+-- For whoever is tapped: arms down, a little back, one look at the finger.
+local Tapped = clip(24, {
+	{
+		0,
+		with(OPEN, {
+			LeftHand = { -1.25, 2.3, 0.1, -1, 0, 0.3 },
+			RightHand = { 1.25, 2.3, 0.1, 1, 0, 0.3 },
+			Look = { 0, 0, 0 },
+		}),
+	},
+	{
+		6,
+		with(OPEN, {
+			LeftHand = { -1.25, 2.3, 0.1, -1, 0, 0.3 },
+			RightHand = { 1.25, 2.3, 0.1, 1, 0, 0.3 },
+			Look = { 0, 0, 0 },
+		}),
+		"Linear",
+	},
+	{
+		10,
+		with(OPEN, {
+			Root = { 6, 0, 0, 0, -0.1, 0.1 },
+			Waist = { 6, 0, 0 },
+			LeftHand = { -1.4, 2.45, -0.2, -1, 0, 0.3 },
+			RightHand = { 1.4, 2.45, -0.2, 1, 0, 0.3 },
+			Look = { -26, 0, 0 },
+		}),
+		"Out",
+	},
+}, { Faces = { { 0, "Calm" }, { 7, "Shock" } } })
+local Flies = clip(30, {
+	{
+		0,
+		{
+			Root = { 24, 0, 0, 0, 0.1, 0 },
+			Waist = { -34, 0, 0 },
+			Look = { -14, 0, 0 },
+			LeftArm = { 84, 0, -22, 14 },
+			RightArm = { 84, 0, 22, 14 },
+			LeftLeg = { 70, 0, -8, -20, 0 },
+			RightLeg = { 58, 0, 10, -30, 0 },
+		},
+	},
+}, { Face = "Hurt" })
+
 -- Taps the microphone. Is this on? It is. He has nothing to say.
 local MIC_UP = with(OPEN, {
 	Root = { 2, -8, 0, 0, -0.12, 0 },
@@ -279,6 +341,9 @@ return {
 	}, { Face = "Smug" }),
 	LetsGo = LetsGo,
 	HearsIt = HearsIt,
+	ChecksChest = ChecksChest,
+	Flies = Flies,
+	Tapped = Tapped,
 	MicTap = MicTap,
 	SignAutograph = SignAutograph,
 	Domain = Domain,

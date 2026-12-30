@@ -10,6 +10,7 @@ local Timeline = require("../../Fx/Timeline")
 
 local PLAIN = Characters.get("Niemann").Colors
 local NEON = Enum.Material.Neon
+local OVER_HEADS = 6.8 -- studs
 
 local Glitter = {}
 
@@ -64,11 +65,11 @@ end
 
 --[[
 	A light from above: a square on the floor and a beam that narrows upwards. at: on the floor. Returns a function that
-	moves it, and one that switches it off.
+	moves it, and one that switches it off. height 0: only the square, for cameras that would look at the beam from below.
 ]]
 function Glitter.spotlight(at: CFrame, width: number, height: number): ((CFrame, number) -> (), () -> ())
 	local layers: { { Part: BasePart, Share: number } } = {}
-	for i = 1, 3 do
+	for i = 1, if height > 0 then 3 else 0 do
 		local part =
 			Pool.take("Block", Vector3.one, Pool.Away, { Color = Color3.fromRGB(255, 232, 170), Material = NEON })
 		part.Transparency = 0.9
@@ -79,10 +80,11 @@ function Glitter.spotlight(at: CFrame, width: number, height: number): ((CFrame,
 		floor.Size = Vector3.new(width, 0.06, width)
 		floor.CFrame = where * CFrame.new(0, 0.05, 0)
 		floor.Transparency = 1 - 0.45 * brightness
+		-- The beam ends over their heads: it may not lie like fog on whoever stands in it.
 		for i, layer in layers do
 			local tall = height * (0.55 + 0.15 * i)
 			layer.Part.Size = Vector3.new(width * layer.Share, tall, width * layer.Share)
-			layer.Part.CFrame = where * CFrame.new(0, tall / 2, 0)
+			layer.Part.CFrame = where * CFrame.new(0, OVER_HEADS + tall / 2, 0)
 			layer.Part.Transparency = 1 - 0.035 * brightness
 		end
 	end

@@ -353,14 +353,14 @@ return Types.character({
 		Awakening = {
 			Full = 4.3,
 			Short = 1.5,
-			Marks = { Out = 3.3, Return = 3.9 },
-			ShortMarks = { Out = 0.5, Return = 1.1 },
+			Marks = { Out = 3.2, Return = 3.9 },
+			ShortMarks = { Out = 0.55, Return = 1.2 },
 		},
 		AwakeningEarly = {
 			Full = 3,
 			Short = 1.5,
-			Marks = { Out = 2, Return = 2.6 },
-			ShortMarks = { Out = 0.5, Return = 1.1 },
+			Marks = { Out = 1.9, Return = 2.6 },
+			ShortMarks = { Out = 0.55, Return = 1.2 },
 		},
 		Finisher = { Full = 3.4, Short = 1.6, Marks = { Hit = 2.2 }, ShortMarks = { Hit = 0.9 } },
 	},

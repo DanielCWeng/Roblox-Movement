@@ -17,6 +17,7 @@ export type Options = {
 
 local PIXELS = 80 -- per stud
 local MOST = 1000
+local TALLEST = 96 -- pixels: Roblox doesn't scale text beyond 100, so a big board gets a coarser canvas
 
 local Sign = {}
 
@@ -28,7 +29,8 @@ function Sign.write(part: BasePart, words: string, color: Color3, options: Optio
 	local isFlat = face == Enum.NormalId.Top or face == Enum.NormalId.Bottom
 	local wide = if isSide then part.Size.Z else part.Size.X
 	local high = if isFlat then part.Size.Z else part.Size.Y
-	local scale = math.min(PIXELS, MOST / math.max(wide, high))
+	local fill = o.Fill or UDim2.fromScale(0.88, 0.76)
+	local scale = math.min(PIXELS, MOST / math.max(wide, high), TALLEST / (high * fill.Y.Scale))
 	local name = "Sign" .. face.Name
 	local gui = part:FindFirstChild(name) :: SurfaceGui?
 	if not gui then
@@ -46,7 +48,7 @@ function Sign.write(part: BasePart, words: string, color: Color3, options: Optio
 	label.BackgroundTransparency = 1
 	label.AnchorPoint = Vector2.new(0.5, 0.5)
 	label.Position = o.At or UDim2.fromScale(0.5, 0.5)
-	label.Size = o.Fill or UDim2.fromScale(0.88, 0.76)
+	label.Size = fill
 	label.Text = words
 	label.TextScaled = true
 	label.TextColor3 = color

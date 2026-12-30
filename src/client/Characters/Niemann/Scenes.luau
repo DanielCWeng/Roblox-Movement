@@ -47,8 +47,8 @@ local Scenes = {
 			{
 				Name = "The rules",
 				Seconds = 0.95,
-				From = { Pos = { -3, 6, -13 }, Look = { 0, 9.5, 12 }, Fov = 58 },
-				To = { Pos = { 3, 6, -12 }, Look = { 0, 9.5, 12 }, Fov = 54 },
+				From = { Pos = { -8, 9, -6 }, Look = { 0, 21, 58 }, Fov = 54 },
+				To = { Pos = { -3, 11, 6 }, Look = { 0, 21, 58 }, Fov = 50 },
 				Stand = {},
 				Ease = "InOut",
 				Out = "Cut",
@@ -101,17 +101,17 @@ local Scenes = {
 			{
 				Name = "The climb",
 				Seconds = 1,
-				From = { Pos = { -22, 26, -12 }, Look = { -30, 18, 30 }, Fov = 52 },
-				To = { Pos = { -42, 31, -6 }, Look = { -44, 29, 28 }, Fov = 46 },
-				Stand = { { At = { -26.6, 24.6, 20.4 }, To = { -44.1, 31.8, 28.7 } } },
-				Ease = "Linear",
+				From = { Pos = { -32, 45, 26 }, Look = { -58, 45, 55 }, Fov = 50 },
+				To = { Pos = { -10, 58, 48 }, Look = { -31, 60, 66 }, Fov = 48 },
+				Stand = {},
+				Ease = "Out",
 				Out = "Cut",
 			},
 			{
 				Name = "The board",
 				Seconds = 0.55,
-				From = { Pos = { 0, 7, -16 }, Look = { 0, 10, 13 }, Fov = 56 },
-				To = { Pos = { 0, 7, -13 }, Look = { 0, 10, 13 }, Fov = 52 },
+				From = { Pos = { 6, 9, 0 }, Look = { 0, 21, 58 }, Fov = 54 },
+				To = { Pos = { 4, 11, 10 }, Look = { 0, 22, 58 }, Fov = 50 },
 				Stand = {},
 				Ease = "In",
 				Out = "Cut",
@@ -150,8 +150,8 @@ local Scenes = {
 			{
 				Name = "Recount",
 				Seconds = 0.9,
-				From = { Pos = { 0, 6, -15 }, Look = { 0, 11, 14 }, Fov = 54 },
-				To = { Pos = { 0, 7, -10 }, Look = { 0, 14, 14 }, Fov = 50 },
+				From = { Pos = { 0, 10, 8 }, Look = { 0, 20, 58 }, Fov = 50 },
+				To = { Pos = { 0, 20, 22 }, Look = { 0, 31, 58 }, Fov = 46 },
 				Stand = {},
 				Ease = "In",
 				Out = "Cut",
@@ -184,14 +184,14 @@ local Scenes = {
 				Out = "Blend",
 			},
 		},
-		Short = { { Shot = 3, Seconds = 0.5 }, { Shot = 4, Seconds = 0.6 }, { Shot = 6, Seconds = 0.4 } },
+		Short = { { Shot = 3, Seconds = 0.5 }, { Shot = 4, Seconds = 0.7 }, { Shot = 6, Seconds = 0.3 } },
 	},
 	Finisher = {
 		Shots = {
 			{
 				Name = "Tap",
 				Seconds = 0.35,
-				From = { Pos = { 7.5, 4.4, -2 }, Look = { 0, 4.2, -1.8 }, Fov = 40 },
+				From = { Pos = { 9, 5, -2.4 }, Look = { 0, 3.9, -1.8 }, Fov = 42 },
 				Stand = { { At = { 0, 0, 0 } }, { At = { 0, 0, -3.6 }, Yaw = 180 } },
 				Ease = "Hold",
 				Out = "Cut",
@@ -201,7 +201,7 @@ local Scenes = {
 				Seconds = 0.9,
 				From = { Pos = { 1.6, 4.2, 11 }, Look = { 0, 4, -3 }, Fov = 46 },
 				To = { Pos = { 1.6, 4.2, 12 }, Look = { -0.3, 4, -3 }, Fov = 46 },
-				Stand = { { At = { 0.6, 0, 0 }, Yaw = 180, To = { 2, 0, 5 } }, { At = { -2, 0, -6 }, Yaw = 180 } },
+				Stand = { { At = { 0.6, 0, 0 }, Yaw = 180, To = { 2, 0, 5 } }, { At = { -4.4, 0, -7 }, Yaw = 180 } },
 				Ease = "Linear",
 				Out = "Cut",
 			},
@@ -219,7 +219,7 @@ local Scenes = {
 				Seconds = 1.15,
 				From = { Pos = { 1.8, 3.8, -6.5 }, Look = { 0, 4.2, 3 }, Fov = 44 },
 				To = { Pos = { 1.6, 3.8, -6 }, Look = { 0, 4.2, 3 }, Fov = 42 },
-				Stand = { { At = { 0, 0, 3 } }, { At = { -6, 0, 14 }, Yaw = 180, To = { -6, 2.5, 19 } } },
+				Stand = { { At = { 0, 0, 3 } }, { At = { -9, 0, 14 }, Yaw = 180 } },
 				Ease = "Out",
 				Out = "Cut",
 				Caption = { Parody = "It speaks. I don't.", Real = "Speaks for itself." },
@@ -261,8 +261,8 @@ table.remove(Scenes.AwakeningEarly.Shots, 2)
 table.remove(Scenes.AwakeningEarly.Shots, 1)
 Scenes.AwakeningEarly.Short = {
 	{ Shot = 1, Seconds = 0.5 },
-	{ Shot = 2, Seconds = 0.6 },
-	{ Shot = 4, Seconds = 0.4 },
+	{ Shot = 2, Seconds = 0.7 },
+	{ Shot = 4, Seconds = 0.3 },
 }
 
 return Scenes

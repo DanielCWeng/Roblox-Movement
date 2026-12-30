@@ -18,6 +18,7 @@ export type Options = { Height: number, Radius: number, NoLamp: boolean?, NoShaf
 local PLANES = 9
 local PATCHES = { { 1, 0.9 }, { 0.93, 0.86 }, { 0.84, 0.84 }, { 0.6, 0.88 } } -- share of the radius, transparency
 local SHAFT = 0.978 -- transparency of one plane
+local BEHIND = 1.5 -- studs from the middle to the axis of the shaft: a chair's back must not stand in it
 local LAMP = 2.2 -- studs wide
 local NEON = Enum.Material.Neon
 
@@ -51,7 +52,9 @@ function Spot.new(parent: Instance, maid: ClientTypes.Maid, options: Options): (
 	end
 	for i = 1, if options.NoShaft then 0 else PLANES do
 		local size = Vector3.new(0.03, high, radius)
-		local at = CFrame.Angles(0, math.pi / 2 + i / (PLANES + 1) * math.pi, 0) * CFrame.new(0, high / 2, -radius / 2)
+		local at = CFrame.new(0, high / 2, BEHIND)
+			* CFrame.Angles(0, math.pi / 2 + i / (PLANES + 1) * math.pi, 0)
+			* CFrame.new(0, 0, -radius / 2)
 		add(Build.part("Wedge", size, Pool.Away, Look.Lamp, look), at, SHAFT)
 	end
 	model.Parent = parent

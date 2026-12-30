@@ -199,16 +199,6 @@ function KeyframeSampler.mirror(anim: Anim, name: string): Anim
 	return { Name = name, Length = anim.Length, Looped = anim.Looped, Keyframes = kfs }
 end
 
--- Time of the first keyframe whose pose is `pose` (by identity). Used by tests to check strike timing.
-function KeyframeSampler.timeOfPose(anim: Anim, pose: Pose): number?
-	for _, k in anim.Keyframes do
-		if k.Pose == pose then
-			return k.T
-		end
-	end
-	return nil
-end
-
 KeyframeSampler.ZERO = ZERO
 
 return KeyframeSampler

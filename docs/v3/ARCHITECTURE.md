@@ -88,7 +88,7 @@ A system that fails is reported and left out; the others run. Only `*System` mod
 
 **Who owns what on the server:** health `Fight/Hits` · position and speed `Body/Push` and `Fighters.place` · a fighter's time `Body/SlowMotion` · starting and stopping moves `Fight/Moves` · Arena and Safe `Fighters` (Modes and Domains ask) · saved data `Modes/Profiles`.
 
-**Time.** A fighter's own time (`Fighters.time`, `Bodies.time`) runs slower in slow motion and stops in hitstop. Moves, stuns, cooldowns, poses and effects follow it. `os.clock()` is only for things that concern nobody's body. Frames are 1/60 s; `Core/Frames` converts.
+**Time.** A fighter's own time (`Fighters.time`, `Bodies.time`) runs slower in slow motion and stops in hitstop. Moves, stuns, cooldowns, poses and effects follow it. `os.clock()` is only for things that concern nobody's body. Frames are 1/60 s.
 
 **Arenas.** A fighter is in "Town", "Duel1" to "Duel4" or "Domain1" to "Domain4". Two fighters meet only in the same one. `Fighters.canHurt` is the only place that asks.
 
@@ -196,7 +196,7 @@ The model lies in `workspace.Fighters`, has a normal R15 build with a `Humanoid`
 Data (`Types.Scene`) → camera, titles, subtitles by themselves. Staging (`Stage.luau`) → figures, scenery, sound. Server (`Fight/Scenes`) → who is locked, marks, end.
 
 **Camera path.** Each shot has `From` and `To` with position, look point, FOV, roll in the scene's own coordinates: origin = floor under `Cast[1]`, who faces negative z; the mark of `Cast[2]` is (0, 0, -16) facing back. Position and look point are eased separately with `Ease`; FOV and roll too. `Out`: *Cut*, *Through* (the next shot starts from the current camera) or *Blend* (to the live camera).
-A shot without `From` is the hand-back. `ScenePlayer.cameraAt` is pure: same time, same picture. It also feeds the viewer.
+A shot without `From` is the hand-back.
 On the clash and the break-in the same coordinates hold: `Cast[1]` is the first owner (clash) or the owner of the domain (break-in), `Cast[2]` the second owner or the intruder, `Cast[3]` in the break-in whoever the owner is fighting.
 
 **Figures.** Whoever watches a scene sees **doubles** (`Bodies.double`), not the real bodies: ScenePlayer makes one per member of the cast, hides the real ones on this client only (`LocalTransparencyModifier`, emitters off) and shows them again in the hand-back shot. So a stage can put a figure anywhere without asking who controls its physics, and the server moves nobody for a picture. People outside the scene see the real bodies all along.

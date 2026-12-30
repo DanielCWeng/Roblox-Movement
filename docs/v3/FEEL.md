@@ -18,13 +18,13 @@ everybody else asks it.
 
 | Thing | Owner (client) | Everybody else |
 |---|---|---|
-| The speed of the feet, jump | `Control/Movement`, by the rules of `Core/Gait` | `Movement.slow(reason, share)` |
+| The speed of the feet, jump | `Control/Movement`, by the rules of `Core/Gait` | the server says how fast (`server/Body/Pace`) |
 | Which way the body points | `Control/Facing` | `Facing.push(reason, rule)` |
 | The body's velocity | `Control/Motion`, through `shared/Mover` | `Motion.play(motion, direction)` |
 | Camera place, FOV, shake | `View/Camera` | `Camera.shake`, `kick`, `take`, `give` |
 | Joint `Transform` | `Anim/Animator`; right after it `Control/Overlay` for limp bodies, hitstop shake and other people's flights | `Animator.play(body, pose, layer)` |
 | What this client knows about its own fighter | `Control/Own` | read it |
-| What a press would do now | `Control/Tries` | `Predict.canPress(button)` |
+| What a press would do now | `Control/Tries` | `Tries.move(button)`, `dash`, `mayBlock` |
 | `Humanoid.AutoRotate` | nobody: always off | |
 | Anchoring a root part | nobody, never | hitstop holds speed near zero instead |
 

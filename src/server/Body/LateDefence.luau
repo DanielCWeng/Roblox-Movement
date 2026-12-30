@@ -118,10 +118,9 @@ function LateDefence.press(fighter: Fighter, button: string, act: () -> ())
 	local state = fighter.State
 	local before = table.clone(state)
 	FighterState.clearStun(state)
-	state.hitstopUntil = -math.huge
 	act()
 	if not backdate(fighter, button, lead) then
-		state.stunUntil, state.stunKind, state.hitstopUntil = before.stunUntil, before.stunKind, before.hitstopUntil
+		state.stunUntil, state.stunKind = before.stunUntil, before.stunKind
 		return
 	end
 	for _, window in state.iframes do

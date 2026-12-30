@@ -177,7 +177,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 - Floors overlap by nothing and differ in height by at least 0.05: no flickering surfaces. One collision group `Place`; decoration doesn't collide.
 - Everything is deterministic: fixed seed 64. Same place on each server.
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
-- `Place.spawnPoint`, `freeSpot`, `breakAt`, `throwableNear`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
+- `Place.spawnPoint`, `freeSpot`, `breakAt`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
 
 **Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 477, Rim 114, Tracks 210, Fill 854, Drawer 129, Subway 1056, riddles 121: 5586. A duel board 311. On each client 998 more: the study 601, the subway train 139, props 122, clockwork 84, tram 48. 22 lamps, two of them with shadows (reading lamp, Cold Room), and two on the subway train. In the picture of a phone at once: at most 2477 on the table (from the spawn beside the Cold Room), 2299 on a platform (`map_view`).
 

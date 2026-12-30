@@ -2,6 +2,7 @@
 -- What stays on people: the pawns of Ten Threats around somebody's feet, the squares of Matter of Principle around him, the
 -- crown and the pale world while he is awakened; and the one hand of his string.
 
+local Animator = require("../../../Anim/Animator")
 local Bodies = require("../../../Bodies")
 local Crown = require("../Crown")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
@@ -193,8 +194,9 @@ end
 
 local PALE_WITHIN = 14
 local DUST_EVERY = 0.35
+local STRAIGHTENS = 0.35 -- seconds
 
--- A thin crown, drawn with a ruler, and no colour left near him.
+-- He stands straight, under a thin crown drawn with a ruler, and there is no colour left near him.
 local function aura(cue: Cue)
 	local body = cue.Body
 	local crown = Crown.new()
@@ -202,6 +204,10 @@ local function aura(cue: Cue)
 	local pale = false
 	local began, dusted = os.clock(), 0
 	local loop = RunService.RenderStepped:Connect(function()
+		-- Blocking takes the same layer; afterwards he straightens up again.
+		if not Animator.isPlaying(body, "Stance") then
+			Animator.play(body, "Upright", "Stance", { Upper = true, FadeSeconds = STRAIGHTENS })
+		end
 		local camera = workspace.CurrentCamera
 		local own = Bodies.mine()
 		local near = own ~= nil and own ~= body and (own.Root.Position - body.Root.Position).Magnitude < PALE_WITHIN
@@ -226,6 +232,7 @@ local function aura(cue: Cue)
 	end)
 	cue.Maid:Add(function()
 		loop:Disconnect()
+		Animator.stop(body, "Stance", STRAIGHTENS)
 		crown.Free()
 		if pale then
 			Fx.tint(reason, nil, 0.35)

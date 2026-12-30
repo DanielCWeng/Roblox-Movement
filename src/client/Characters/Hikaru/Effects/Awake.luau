@@ -90,10 +90,11 @@ end
 
 local KING = 3.6 -- studs
 
+-- Only its trim glows: all of it in neon would be a yellow blot without a shape.
 local function glowingKing(height: number): Model
 	local king = Pieces.piece("King", height, { Color = AMBER, Trim = PAPER })
 	for _, part in king:GetDescendants() do
-		if part:IsA("BasePart") and part.Color == AMBER then
+		if part:IsA("BasePart") and part.Color == PAPER then
 			part.Material = Enum.Material.Neon
 		end
 	end

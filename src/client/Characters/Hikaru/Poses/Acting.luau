@@ -17,6 +17,7 @@ local LOOSE = {
 	LeftFoot = { -0.5, -0.12, 0, 0, 10 },
 	RightFoot = { 0.55, 0.12, 0, 0, -14 },
 }
+local Waits = clip(60, { { 0, LOOSE } }, { Looped = true, Face = "Shut" })
 local function stands(d)
 	return with(LOOSE, d)
 end
@@ -376,6 +377,7 @@ return {
 	Domain = HandFalls,
 	HandFalls = HandFalls,
 	Slapped = Slapped,
+	Waits = Waits,
 	PhonesOff = PhonesOff,
 	StrollsIn = StrollsIn,
 	FlicksClock = FlicksClock,

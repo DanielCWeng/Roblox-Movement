@@ -4,6 +4,8 @@
 	where he is going to be. Belongs to the clothes, so it works for whatever body wears them.
 ]]
 
+local Bodies = require("../../Bodies")
+local Casts = require("../../Moves/Casts")
 local ClientTypes = require("../../ClientTypes")
 local Pool = require("../../Fx/Pool")
 local Quality = require("../../Fx/Quality")
@@ -13,7 +15,7 @@ local Timeline = require("../../Fx/Timeline")
 local SPRINTS = 24 -- studs per second: from here on it is no walk
 local DASHES = 44
 local BLINKS = 200 -- nobody runs like this: he has been put somewhere else
-local AHEAD_SECONDS = 0.09 -- how far ahead of him the shape stands
+local AHEAD_SECONDS, MOST_AHEAD = 0.09, 4.5 -- how far ahead of him the shape stands, in studs at most
 local GHOST_EVERY = 0.5 -- seconds: one for each dash
 local LINES = {
 	{ Limb = "UpperTorso", Up = 0.5, Across = -0.7 },
@@ -37,6 +39,16 @@ local function line(part: BasePart, up: number, across: number, color: Color3): 
 	trail.Enabled = false
 	trail.Parent = part
 	return trail
+end
+
+-- A move that carries him has its own picture.
+local function isCasting(model: Model): boolean
+	for _, body in Bodies.all() do
+		if body.Model == model then
+			return Casts.of(body) ~= nil
+		end
+	end
+	return false
 end
 
 local function ghostAhead(model: Model, shift: Vector3, color: Color3)
@@ -93,8 +105,8 @@ function Haste.wear(model: Model, color: Color3, maid: ClientTypes.Maid)
 		local now = os.clock()
 		if fast > DASHES and fast < BLINKS and now > nextGhost and model:GetAttribute("Downed") ~= true then
 			nextGhost = now + GHOST_EVERY
-			if Quality.at(root.Position) > 0 then
-				ghostAhead(model, speed * AHEAD_SECONDS, color)
+			if Quality.at(root.Position) > 0 and not isCasting(model) then
+				ghostAhead(model, speed.Unit * math.min(MOST_AHEAD, fast * AHEAD_SECONDS), color)
 			end
 		end
 	end)

@@ -53,8 +53,8 @@ function KingToss.run(cast: Cast)
 	end
 	local at = cast.Params.HoldOffset
 	cast:Say("KingToss")
-	cast:Show("KingTossHold", { Victim = victim.Id })
 	if Grabs.hold(cast, victim, CFrame.new(at[1], at[2], at[3]) * CFrame.Angles(0, math.pi, 0)) then
+		cast:Show("KingTossHold", { Victim = victim.Id })
 		letHang(cast, victim)
 		cast:Wait(hold)
 		Grabs.release(cast, victim)

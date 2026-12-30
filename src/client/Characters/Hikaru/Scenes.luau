@@ -10,8 +10,8 @@ return {
 			{
 				Name = "Headphones off",
 				Seconds = 0.6,
-				From = { Pos = { 3.6, 4.8, -3.4 }, Look = { 0, 4.7, 0 }, Fov = 30 },
-				To = { Pos = { 3, 4.8, -3.2 }, Look = { 0, 4.7, 0 }, Fov = 28 },
+				From = { Pos = { -2.9, 4.5, -4.4 }, Look = { 0.1, 4.55, -0.2 }, Fov = 34 },
+				To = { Pos = { -2.3, 4.5, -4.2 }, Look = { 0.1, 4.5, -0.2 }, Fov = 31 },
 				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "Out",
 				Out = "Cut",
@@ -20,9 +20,9 @@ return {
 			{
 				Name = "The hand",
 				Seconds = 0.65,
-				From = { Pos = { 0, 3.4, 6.5 }, Look = { 0.2, 3.6, 0 }, Fov = 40 },
-				To = { Pos = { 0, 3.3, 5.2 }, Look = { 0.3, 3.3, 0 }, Fov = 38 },
-				Stand = {},
+				From = { Pos = { -1.6, 3.6, -8.6 }, Look = { 0, 4.4, -3.2 }, Fov = 44 },
+				To = { Pos = { -1.3, 3.7, -8.1 }, Look = { 0.1, 4, -3.2 }, Fov = 40 },
+				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "In",
 				Out = "Cut",
 				WindUp = true,
@@ -31,7 +31,7 @@ return {
 			{
 				Name = "The slap",
 				Seconds = 0.2,
-				From = { Pos = { 0, 3.3, 5.2 }, Look = { 0.3, 3.2, 0 }, Fov = 38 },
+				From = { Pos = { -1.3, 3.7, -8.1 }, Look = { 0.1, 4, -3.2 }, Fov = 38 },
 				Stand = {},
 				Ease = "Hold",
 				Out = "Cut",
@@ -176,9 +176,12 @@ return {
 			{
 				Name = "Into the crowd",
 				Seconds = 1.2,
-				From = { Pos = { 3, 6, 12 }, Look = { 0, 4, -14 }, Fov = 54 },
-				To = { Pos = { 2.6, 6, 10 }, Look = { 0, 4, -14 }, Fov = 52 },
-				Stand = { { At = { 0, 0, 0 }, Yaw = 180 }, { At = { 2, 0, -9 }, Yaw = 180 } },
+				From = { Pos = { 3.4, 3.4, 11 }, Look = { 0.4, 5.4, -20 }, Fov = 40 },
+				To = { Pos = { 3, 3.2, 10.4 }, Look = { 0.4, 5, -20 }, Fov = 38 },
+				Stand = {
+					{ At = { -1.6, 0, -3 }, To = { -1.1, 0, 2.6 }, Yaw = 180 },
+					{ At = { 5, 0, -11 }, Yaw = 150 },
+				},
 				Ease = "InOut",
 				Out = "Cut",
 			},

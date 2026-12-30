@@ -2,6 +2,7 @@
 -- Hikaru's four skills, their follow-ups, Premove and King Walk. Frames are those of shared/Characters/Hikaru.
 
 local Clip = require("../../../Anim/Clip")
+local KeyframeSampler = require("@game/ReplicatedStorage/Shared/Core/KeyframeSampler")
 local Posture = require("../../../Anim/Posture")
 local READY = require("./Ready")
 
@@ -131,23 +132,23 @@ local THROWN = {
 	LeftFoot = { -0.5, 1.4, 0.5, -60, 10 },
 	RightFoot = { 0.5, -1.25, 0, 0, 6 },
 }
--- From the catch on: 22 frames of holding, then the throw. The turn itself is the hips' Spin.
+-- From the catch on: 22 frames of holding, then the throw. Spin comes on top of the short way from the key before, so two
+-- thirds of the turn have to be said and the last one doesn't.
 local TURNS = with(LIFTS, { Root = { 6, 0, -12, 0, -0.45, 0.1 }, LeftFoot = { -0.8, 0, 0, -20, 30 } })
 local KingTossHold = clip(42, {
 	{ 0, REACHES },
 	{ 6, LIFTS, "Out" },
 	{ 11, with(TURNS, { Spin = { -120 } }), "In" },
 	{ 16, with(TURNS, { Spin = { -240 } }), "Linear" },
-	{ 20, with(LIFTS, { Root = { 10, 0, 0, 0, -0.4, 0.3 }, Spin = { -350 } }), "Linear" },
-	{ 23, with(THROWN, { Spin = { -360 } }), "In" },
-	{ 29, with(THROWN, { Root = { -36, 34, 0, 0, -0.64, -1 }, Spin = { -360 } }), "Out" },
+	{ 20, with(LIFTS, { Root = { 10, 10, 0, 0, -0.4, 0.3 } }), "Linear" },
+	{ 23, THROWN, "In" },
+	{ 29, with(THROWN, { Root = { -36, 34, 0, 0, -0.64, -1 } }), "Out" },
 	-- Dusts his hands off.
 	{
 		35,
 		with(READY, {
 			LeftHand = { -0.12, 3.5, -1.5, -1, -0.3, 0.2 },
 			RightHand = { 0.14, 3.7, -1.5, 1, -0.3, 0.2 },
-			Spin = { -360 },
 		}),
 		"InOut",
 	},
@@ -156,15 +157,14 @@ local KingTossHold = clip(42, {
 		with(READY, {
 			LeftHand = { -0.12, 3.75, -1.5, -1, -0.3, 0.2 },
 			RightHand = { 0.14, 3.45, -1.5, 1, -0.3, 0.2 },
-			Spin = { -360 },
 		}),
 		"InOut",
 	},
-	{ 42, with(READY, { Spin = { -360 } }), "InOut" },
+	{ 42, READY, "InOut" },
 }, { Contact = 22, Faces = { { 0, "Fierce" }, { 26, "Smug" }, { 40, "Calm" } } })
--- The other end of it.
+-- The other end of it: hanging from his hands, once round him. Their root stays where he holds it, three studs in front,
+-- and only the picture goes round; so this pose has to know where his hips have turned to.
 local HANGS = {
-	Root = { 14, 0, 0, 0, 0.25, 0 },
 	Waist = { -18, 0, 0 },
 	Look = { 14, 0, 0 },
 	LeftHand = { -0.3, 4.5, -1.1, -1, -0.4, 0 },
@@ -172,10 +172,19 @@ local HANGS = {
 	LeftLeg = { 38, 0, -8, -50, -20 },
 	RightLeg = { 4, 0, 8, -26, -30 },
 }
-local KingTossHeld = clip(16, {
-	{ 0, HANGS, "Spline" },
-	{ 8, with(HANGS, { LeftLeg = { 2, 0, -8, -24, -30 }, RightLeg = { 40, 0, 8, -54, -20 } }), "Spline" },
-}, { Looped = true, Face = "Shock" })
+local HOLD_FRAMES = 22
+local HELD_AT = CFrame.new(0, 0, -3) * CFrame.Angles(0, math.pi, 0) -- as in the move's HoldOffset
+local round = {}
+local turned = 0
+for frame = 0, HOLD_FRAMES do
+	local hips = KeyframeSampler.sample(KingTossHold, frame / 60).Root or { 0, 0, 0 }
+	local look = CFrame.Angles(math.rad(hips[1]), math.rad(hips[2]), math.rad(hips[3])).LookVector
+	local now = math.deg(math.atan2(-look.X, -look.Z))
+	turned += (now - turned + 180) % 360 - 180 -- goes on past half a turn
+	local way = HELD_AT:Inverse() * CFrame.Angles(0, math.rad(turned), 0) * HELD_AT
+	table.insert(round, { frame, with(HANGS, { Root = { 0, turned, 0, way.X, 0.25, way.Z } }), "Linear" })
+end
+local KingTossHeld = clip(HOLD_FRAMES, round, { Face = "Shock" })
 
 -- Out of the pouch, and away like a coin.
 local SpareKing = clip(25, {
@@ -275,7 +284,6 @@ local CHAMBER = with(KICK, {
 local HIGH = with(Posture.mirror(KICK), {
 	Root = { 30, 80, 0, 0, 0.12, -0.45 },
 	RightFoot = { 0, -2.4, 3.9, 40, 60 },
-	Spin = { 360 },
 })
 local Increment = clip(51, {
 	{ 0, READY },
@@ -286,9 +294,9 @@ local Increment = clip(51, {
 	-- A beat of nothing.
 	{ 24, with(READY, { Root = { -10, 10, 0, 0, -0.44, -0.2 }, Waist = { 0, 20, 0 } }), "InOut" },
 	{ 29, with(READY, { Root = { -4, 60, 0, 0, -0.2, -0.2 }, Spin = { 170 }, Look = { 0, 50, 0 } }), "In" },
-	{ 33, HIGH, "Linear" },
+	{ 33, with(HIGH, { Spin = { 360 } }), "Linear" },
 	{ 37, with(HIGH, { Root = { 32, 86, 0, 0, 0.12, -0.55 } }), "Out" },
-	{ 51, with(READY, { Spin = { 360 } }), "InOut" },
+	{ 51, READY, "InOut" },
 }, { Contact = 13, Faces = { { 8, "Fierce" }, { 18, "Calm" }, { 28, "Fierce" }, { 44, "Calm" } } })
 
 ------------------------------------------------------------------------------------------------

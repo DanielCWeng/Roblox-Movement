@@ -40,7 +40,7 @@ local function takes(cue: Cue)
 			rings[i] = Ink.frame({ Color = if i == 2 then PAPER else MINT, Material = Enum.Material.Neon })
 		end
 		local warning = if victim.IsLocal then Ink.frame({ Color = FLAG, Material = Enum.Material.Neon }) else nil
-		local line = Look.arrow(MINT)
+		local line, over = Look.arrow(MINT), Look.arrow(MINT)
 		cue.Maid:Add(Hands.draw(body, startup, function(frame)
 			local floor = Hands.feet(victim) + Vector3.new(0, 0.12, 0)
 			for i, ring in rings do
@@ -55,6 +55,9 @@ local function takes(cue: Cue)
 			local from = Hands.at(body, "Right")
 			local reached = math.clamp(frame / 7, 0, 1)
 			line.Place(from, from:Lerp(floor, 1 - (1 - reached) ^ 3), 0.16)
+			-- From behind him the square is hidden by his own back: an arrow over their head as well.
+			local head = victim.Root.Position + Vector3.new(0, 3.4 + 1.6 * (1 - reached) ^ 2, 0)
+			over.Place(head + Vector3.new(0, 2.4, 0), head, 0.3)
 		end, function()
 			for _, ring in rings do
 				Ink.release(ring)
@@ -63,6 +66,7 @@ local function takes(cue: Cue)
 				Ink.release(warning)
 			end
 			line.Give()
+			over.Give()
 		end))
 	end
 	-- The kick, 18 frames after the catch; it only comes if there was one.
@@ -127,42 +131,21 @@ local function kingToss(cue: Cue)
 	Look.ribbon(cue, { "LeftHand", "RightHand" }, 1, MINT)
 end
 
--- How far the hips have turned in the pose, so that whoever hangs from his hands goes round with them.
-local function turnAt(seconds: number): number
-	local root = Animator.sample(Poses.KingTossHold, seconds).Root
-	if not root then
-		return 0
-	end
-	local look = CFrame.Angles(math.rad(root[1]), math.rad(root[2]), math.rad(root[3])).LookVector
-	return math.atan2(-look.X, -look.Z)
-end
-
-local HOLD = 22 -- frames, as long as the server holds them (HoldFrames)
-
 local function kingTossHold(cue: Cue)
 	local body, victim = cue.Body, cue.Victim
 	Animator.play(body, "KingTossHold", "Action", { FadeSeconds = 0.04 })
 	if not victim then
 		return
 	end
-	-- The victim's own character doesn't know this pose.
+	-- Their own character doesn't know this pose. In it they fly round him, while their root hangs still in front of him.
 	Animator.playAnim(victim, Poses.KingTossHeld, "Reaction", { Hold = true, FadeSeconds = 0.05 })
-	local weld = body.Root:FindFirstChild("Hold") :: Weld?
-	local hangs = weld and weld.C0
 	local feet = Hands.feet(body)
 	Fx.dust(feet, 3)
-	cue.Maid:Add(Hands.draw(body, HOLD, function(frame)
-		if weld and hangs and weld.Parent then
-			weld.C0 = CFrame.Angles(0, turnAt(frame / 60), 0) * hangs
-		end
-	end, function()
-		if weld and hangs and weld.Parent then
-			weld.C0 = hangs
-		end
-	end))
 	cue:Wait(6)
 	for i = 0, 3 do
-		Fx.afterimage(victim, if i % 2 == 0 then MINT else PAPER, 0.2)
+		if i % 2 == 0 then
+			Fx.afterimage(victim, MINT, 0.12)
+		end
 		Fx.ring(Fx.down(feet + Vector3.new(0, 0.4 + i * 0.9, 0)), 9, 0.2, MINT)
 		cue:Wait(4)
 	end
@@ -296,11 +279,11 @@ local function bulletBrawlHit(cue: Cue)
 	end
 	local hits = (count.Hits[victim] or 0) + 1
 	count.Hits[victim] = hits
-	if hits <= count.Best then
-		return
+	local of = if move then (move.Params :: any).Hits else 52
+	if hits <= count.Best or hits > of then
+		return -- somebody else is ahead, or it is the kick at the end
 	end
 	count.Best = hits
-	local of = if move then (move.Params :: any).Hits else 52
 	countText(count, of)
 	local share = hits / of
 	count.Number.Text.TextColor3 = PAPER:Lerp(AMBER, share)

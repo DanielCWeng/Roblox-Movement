@@ -99,6 +99,10 @@ return function(T)
 				{ Owner = "Gotham", Name = "Awakening", Seconds = 3.4, Alone = true },
 				{ Owner = "Shared", Name = "DoubleKingWalk", Seconds = 5.3 },
 				{ Owner = "Gotham", Name = "Domain", Seconds = 8 },
+				{ Owner = "Fischer", Name = "Ultimate", Seconds = 5.2 },
+				{ Owner = "Fischer", Name = "Awakening", Seconds = 3.1, Alone = true },
+				{ Owner = "Fischer", Name = "BreakIn", Seconds = 4.8 },
+				{ Owner = "Fischer", Name = "Finisher", Seconds = 3.7 },
 			} :: { any }
 		do
 			T.it(`{scene.Owner}'s {scene.Name} can be broken off anywhere`, function()
@@ -109,7 +113,8 @@ return function(T)
 				while at < scene.Seconds do
 					for _, role in if scene.Alone then { "Watcher" } else { "Caster", "Victim" } do
 						round += 1
-						local other = arena:fighter("Gotham", 100, 92, Vector3.new(100, 0, 100))
+						local who = if scene.Owner == "Shared" then "Gotham" else scene.Owner
+						local other = arena:fighter(who, 100, 92, Vector3.new(100, 0, 100))
 						arena:frames(20)
 						local caster, victim = own(), other
 						if role ~= "Caster" then

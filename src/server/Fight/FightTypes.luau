@@ -130,6 +130,7 @@ export type Blow = {
 	Damage: number,
 	Outcome: string, -- "Hit", "Blocked", "Parried", "GuardBreak", "Dodged", "Countered", "Armoured", "Clashed"
 	FromBehind: boolean,
+	Perfect: boolean, -- "Dodged" at the last moment
 	Killed: boolean, -- only true in AfterHit
 }
 

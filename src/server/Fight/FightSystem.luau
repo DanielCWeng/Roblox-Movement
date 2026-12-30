@@ -7,6 +7,7 @@
 local RunService = game:GetService("RunService")
 
 local Clash = require("./Clash")
+local Delayed = require("./Delayed")
 local Domains = require("./Domains")
 local Fighters = require("./Fighters")
 local History = require("../Body/History")
@@ -29,6 +30,7 @@ local function step(dt: number)
 	Upkeep.step() -- statuses, regeneration, awakenings, plug-ins
 	Moves.step(dt) -- move threads that wait for their frame
 	Projectiles.step(dt)
+	Delayed.step()
 	Minions.step(dt)
 	Scenes.step() -- marks and ends
 	Domains.step(dt)

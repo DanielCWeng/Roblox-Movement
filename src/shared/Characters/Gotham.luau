@@ -37,6 +37,7 @@ return Types.character({
 			Floor = 300,
 			Drops = { M1 = 60, Finisher = 110, Skill = 140, Whiff = 75, GuardBreak = 200 },
 			Gains = { Hit = 40, Block = 25, Parry = 120, PerfectDodge = 120 },
+			FirstDrop = 150, -- the guaranteed effect
 			MaxDropPerSecond = 250,
 			Tiers = {
 				{ Min = 1500, Damage = 1 },
@@ -166,7 +167,7 @@ return Types.character({
 			Motion = { { Kind = "Rush", At = 6, Frames = 9, Distance = 13, Exit = 0 } },
 			Again = { Move = "Stunner", From = 27, To = 35 },
 			Labels = { "TIMED" },
-			Params = { CaptureRadius = 8, CaptureCountsAsStunner = true },
+			Params = { CaptureFrames = 30, CaptureDamage = 7, WhiffFrame = 36, OnTheFlash = true },
 		},
 		Stunner = {
 			Name = "En Passant!!",
@@ -187,7 +188,11 @@ return Types.character({
 			Again = { Move = "Stunner", From = 24, To = 31 },
 			Motion = { { Kind = "Blink", At = 3, Behind = true } },
 			Finisher = true,
-			Params = { MaxInARow = 3, Last = { Damage = 7, Down = 50, Launch = { Distance = 12, Height = 5 } } },
+			Params = {
+				MaxInARow = 3,
+				OnTheFlash = true,
+				Last = { Damage = 7, Down = 50, Launch = { Distance = 12, Height = 5 } },
+			},
 		},
 		CounterGambit = {
 			Name = "Counter-Gambit",
@@ -232,6 +237,7 @@ return Types.character({
 			Recovery = 3,
 			Cooldown = 2.5,
 			Cost = { Eval = 4 },
+			Params = { CutsInto = { "Startup" } },
 		},
 		ChatStorm = {
 			Name = "Chat Storm",

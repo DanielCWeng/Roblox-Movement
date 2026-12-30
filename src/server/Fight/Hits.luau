@@ -396,6 +396,7 @@ function Hits.deal(attacker: Fighter, victim: Fighter, hit: any, options: Option
 		Damage = verdict.damage,
 		Outcome = verdict.outcome,
 		FromBehind = angle > 100,
+		Perfect = verdict.perfect,
 		Killed = false,
 	}
 	if blow.Outcome == "Hit" and armourTakes(blow) then

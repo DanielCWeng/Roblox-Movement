@@ -14,35 +14,37 @@ tells something the person is really known for.
 | [Cold Warrior](docs/v3/characters/fischer.md) | Assassin | 4 |
 | [Quick Draw](docs/v3/characters/hikaru.md) | Speed | 5 |
 
-## Where things stand
+## Playing it in Roblox Studio
 
-Version 3 is a new start. This branch holds the complete design, all numbers of all six characters, the tested rules and the frame of the code; the parts that move, hit and look good are being built on it. **Pressing Play here shows a bare floor and a body that can't fight yet.**
-The last playable version (one character, two dummies) is `ChessShenanigans.rbxl` on the branch `main`.
-
-## Opening it in Roblox Studio
-
-1. On GitHub, click `ChessShenanigans.rbxl`, then "Download raw file".
+1. On GitHub, open the branch `v3/main`, click `ChessShenanigans.rbxl`, then "Download raw file".
 2. Double-click the file, or in Studio: File, Open from File.
-3. Press **Play** (F5).
+3. Press **Play** (F5). The title appears; any key or click goes on.
+4. The first time, a short lesson shows you how to move, hit and block. You can skip it.
+
+You then stand in a town on a chess table. A lone king on the Board lets you hit it, more dummies stand in the training bays, and after 20 seconds alone two sparring partners come out who hit back.
+**With several players:** in Studio, tab Test, choose "Local Server" and 2 players, then Start. Each window is one player.
+**Progress is only saved in a published game** with "Enable Studio Access to API Services" switched on. Without it everything works, but starts from zero each time.
 
 ## Controls
 
 | | Keyboard and mouse | Gamepad | Touch |
 |---|---|---|---|
-| Punch (hold) | Left click | R2 | Big button |
-| Block; just before a hit: parry | F | L2 | Button |
+| Walk; run by keeping on | W A S D | Left stick | Left thumb |
+| Punch (hold) | Left click | RT | Big button |
+| Block; just before a hit: parry | F | LT | Button |
 | Dash; when knocked down: escape | Q | B | Button |
-| Skills | 1 2 3 4 | X, Y, L1, R1 | Buttons |
+| Skills | 1 2 3 4 | X, Y, LB, RB | Buttons |
 | Special | R | D-pad up | Button |
 | Awaken, then domain | G | D-pad down | Button when ready |
-| Shift lock | Left Shift | R3 | Button |
+| Shift lock | Left Shift (or Ctrl: settings) | Press the right stick | Button |
+| Use, pick up | E | Press the left stick | Tap the card |
 | Change character | C | In the menu | In the menu |
 | Emotes, menu, players | B, M, Tab | D-pad right, D-pad left, in the menu | Buttons |
 
 ## For people who write code
 
-- Work happens on the branch `v3/main`; who builds what, on which branch: [PLAN.md](docs/v3/PLAN.md).
-- Design: [docs/v3](docs/v3/README.md). Start with [ARCHITECTURE.md](docs/v3/ARCHITECTURE.md) and [PLAN.md](docs/v3/PLAN.md).
+- Work happens on the branch `v3/main`. Where to look for what: [PLAN.md](docs/v3/PLAN.md).
+- Design: [docs/v3](docs/v3/README.md). Start with [ARCHITECTURE.md](docs/v3/ARCHITECTURE.md).
 - Content rules, before adding anything: [docs/guardrails.md](docs/guardrails.md).
 - All checks: `scripts/check.sh` (needs lune, luau-lsp, stylua, rojo).
 - Numbers: `src/shared/Config/` and `src/shared/Characters/`.

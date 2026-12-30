@@ -40,6 +40,7 @@ export type Brittle = {
 	Strength: number?, -- default: Config.Place.Walls.Strength
 	Section: string?, -- one of Config.Place.Sections: the part of a house that comes down as a whole
 	Role: string?, -- in it: "Support" or "Load"
+	Backed: boolean?, -- something firm stands right behind it: it breaks, but nobody gets through
 }
 
 export type Bench = {
@@ -131,6 +132,7 @@ function Bench.brittle(self: any, plan: Brittle): Bench
 	model:SetAttribute("Strength", plan.Strength)
 	model:SetAttribute("Section", plan.Section)
 	model:SetAttribute("Role", plan.Role)
+	model:SetAttribute("Backed", plan.Backed)
 	CollectionService:AddTag(model, "Brittle")
 	return bench
 end

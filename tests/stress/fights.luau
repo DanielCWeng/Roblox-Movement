@@ -3,7 +3,7 @@
 	takes, what does the damage, the longest combos, and whether anybody ever hangs. Prints numbers, judges nothing.
 	From the repo root:
 	  lune run tests/stress/fights [fights for each pairing] [seed] [characters, e.g. Gotham,Magnus] [difficulty] [meter]
-	With characters given, only pairings in which one of them takes part. meter: the share of a full meter everybody
+	With characters given, only pairings in which one of them takes part; Gotham+Magnus: only this pairing. meter: the share of a full meter everybody
 	starts with, 0 to 1; the brain rarely lives long enough to awaken from nothing.
 	The brain plays every character by the same few rules and combines little, so its win rates say which kit is easy to
 	win with, not which one is strongest in good hands.
@@ -88,13 +88,32 @@ for _ = 1, ROUNDS do
 	for i, a in CHARACTERS do
 		for j = i + 1, #CHARACTERS do
 			local b = CHARACTERS[j]
-			if not ONLY or table.find(ONLY, a) or table.find(ONLY, b) then
+			if
+				not ONLY
+				or table.find(ONLY, a)
+				or table.find(ONLY, b)
+				or table.find(ONLY, `{a}+{b}`)
+				or table.find(ONLY, `{b}+{a}`)
+			then
 				table.insert(waiting, if random:NextNumber() < 0.5 then { a, b } else { b, a })
 			end
 		end
 	end
 end
 local total = #waiting
+
+-- Same words in a row, counted.
+local function short(words: { string }): string
+	local list, count = {}, 0
+	for i, word in words do
+		count += 1
+		if words[i + 1] ~= word then
+			table.insert(list, if count == 1 then word else `{word} x{count}`)
+			count = 0
+		end
+	end
+	return table.concat(list, " ")
+end
 
 local fights: { [number]: Fight } = {}
 
@@ -201,7 +220,7 @@ local function endCombo(side: Side, other: Side)
 	side.Combo = nil
 	if combo and combo.Damage > 0 then
 		table.insert(combos, {
-			Text = `{other.Id} on {side.Id}: {table.concat(combo.Moves, " ")}`,
+			Text = `{other.Id} on {side.Id}: {short(combo.Moves)}`,
 			Damage = combo.Damage,
 			Seconds = (side.FreeSince or stage:now()) - combo.From,
 		})
@@ -254,7 +273,11 @@ local function finish(fight: Fight)
 	else
 		wins[a.Id][b.Id].Drawn += 1
 		wins[b.Id][a.Id].Drawn += 1
-		note(fight, `nobody has won ({math.floor(a.Fighter.State.hp)} : {math.floor(b.Fighter.State.hp)})`)
+		local apart = (a.Fighter.Root.Position - b.Fighter.Root.Position).Magnitude
+		note(
+			fight,
+			`nobody has won ({math.floor(a.Fighter.State.hp)} : {math.floor(b.Fighter.State.hp)}), {math.floor(apart)} studs apart`
+		)
 	end
 	for _, side in fight.Sides do
 		totals[side.Id].Fights += 1

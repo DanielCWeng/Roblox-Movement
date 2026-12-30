@@ -1,6 +1,6 @@
 # Architecture
 
-How the code is cut up so that eleven lanes can write it at the same time and it reads as if one person had written it. Who owns which file: [PLAN.md](PLAN.md).
+How the code is cut up so that it reads as if one person had written it. What belongs to which subject: [PLAN.md](PLAN.md).
 
 ## 1. Six rules
 
@@ -127,7 +127,7 @@ end
 - Moving somebody only through the data (`Motion`, `Launch`, `Push`), `Body/Push` or `Fight/Grabs`.
 - `fighter.Memory` is free for the plug-in, and only for the plug-in of that character. A key beginning with "Keep" survives a K.O.
 - `BeforeHit` may change the numbers of the blow; it's called for the attacker's kit, then for the victim's. `AfterHit` may start things. `Step` runs 60 times per second per fighter: compare a time, leave.
-- **Shared behaviours** in `Fight/Behaviours` (CORE_KIT): `Strike`, `Barrage`, `Grab`, `Counter`, `Projectile`, `Domain`; by CORE_FEEL through `Moves.register`: `M1`, `FrontDash`. They read everything from the data (`Every`, `Counter`, `Params.Hold` ...). Every other `Kind` in a data file is written by that character's lane in its own folder; a Kind there overrides a shared one of the same name.
+- **Shared behaviours** in `Fight/Behaviours`: `Strike`, `Barrage`, `Grab`, `Counter`, `Projectile`, `Domain`; from `server/Body/Moves`, through `Moves.register`: `M1`, `FrontDash`. They read everything from the data (`Every`, `Counter`, `Params.Hold` ...). Every other `Kind` in a data file is written by that character's lane in its own folder; a Kind there overrides a shared one of the same name.
 - **Punches are moves too.** `Core/Punches` makes them from `Config.Feel.M1` and the character's `M1`: M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashStrike. `Characters.move(id, moveId)` finds skills and punches alike, on both sides. Fischer's two pieces are `Styles` in his data: his plug-in writes `fighter.Style` and `fighter.Slots`, the ids become `M1_2:Rook`; poses, effects and sounds are looked up with, then without the part after the colon.
 - Statuses `Statuses.give`, minions `Minions.add`, second kit automatic from `Awakening.Slots`, dynamic slots by writing `fighter.Slots` and nothing else (the runner tells the client).
 - Titles: `Events.Deed:Fire(fighter, "RookDonor", 1)`.
@@ -174,7 +174,7 @@ Channels are in `shared/Net.luau`, shapes in `shared/Messages.luau`. Nobody make
 | Vitals | server → one player | Moves, Awakenings, Fighters (KIT); InputIntake: Confirm, Refuse, Clock (FEEL) → client/Vitals (KIT), Predict (FEEL) |
 | Scene | server → involved and near | Scenes, Domains (KIT) → ScenePlayer (KIT) |
 | World | server → all | World (MAP) → client/World (MAP) |
-| Mode | server → one player or all | Modes → client/Modes (MODES) |
+| Mode | server → one player or all | Modes → client/Modes |
 | Ask | client → server | ClientState.ask → Modes; `Dummy` and `Sparring` are passed on to Sparring |
 
 - A client's message is checked by `Net` for shape and rate. The handler then only asks: may this player do this now?
@@ -221,7 +221,7 @@ Where the **real** bodies are: in domains on their marks from *Swap* on, 16 stud
 
 ## 8. Dummies, sparring, minions
 
-- MODES asks for them through `Sparring/Sparring`.
+- The modes ask for them through `Sparring/Sparring`.
 - `setDummy(bay, mode)` (modes: `Config.Practice.Modes`), `setBayPartner(bay, character, difficulty)`, `addPartner({ Character, Difficulty, At, Name?, Arena?, Target?, StaysDown? })` → fighter, `removePartner(fighter)`. A partner that is knocked out comes back as a new fighter (`Events.FighterSpawned`) unless `StaysDown`.
 - Dummies and partners are normal fighters without a `Player`. They press buttons through `InputIntake.press` (`Sparring/Driver`), so nobody writes special cases. What a partner does is decided by `Core/SparringBrain` from what a player could see, late by `Config.Practice.AimLagSeconds`, and from the character's `Sparring` data; how far a move reaches it reads from the move (`Core/MoveReach`).
 - The training dummy is a character too (`shared/Characters/Dummy`), without `Order`, so nobody can choose it. The one on the plaza is the Lone King: the same dummy, called `Config.Practice.KingName`. The server moves their bodies (`Push`, `Humanoid:MoveTo`), and Facing has a server version in `Body/`.
@@ -232,44 +232,20 @@ Where the **real** bodies are: in domains on their marks from *Swap* on, 16 stud
 - `scripts/check.sh` runs everything: Lune tests, tables in the docs, luau-lsp, stylua, rojo build. Green before every push.
 - `tests/specs/*.spec.luau` are found by themselves. Existing ones check data: characters, combos, balance, scenes, words, place, goods.
 - After changing numbers of a character: `lune run scripts/kit_tables` writes the tables in its page.
-- **The viewer** (`tools/viewer`, branch v3/viewer) runs server and clients in a pretend Roblox and draws pictures and clips. Everything that is supposed to look like something is looked at there before it's called done.
+- **The viewer** (`tools/viewer`) runs server and clients in a pretend Roblox and draws pictures and clips. Everything that is supposed to look like something is looked at there before it's called done.
 
 ## 10. Style
 
 - Small modules, one job, 300 lines at most; `--!strict` (data files `--!nonstrict`). Names say what a thing is in the game: `Push`, not `PhysicsManagerService`.
-- A file begins with what it is and who owns it. Comments only for the why. No dead code, no TODO, no version history in comments.
+- A file begins with what it is. Comments only for the why. No dead code, no TODO, no version history in comments.
 - Events for "this happened", calls for "do this". No global tables, no `_G`, no `wait()`, `spawn()`, `delay()`; `task` instead.
 - Errors: a plug-in that fails must not take the game along; the runner catches, warns once with character and move, ends the cast.
 - Text a player reads goes through `Names.text` or a data file.
 
 ## 11. If something shared doesn't do what you need
 
-You own your files and nobody else's. In this order:
 1. Look whether it can be done with what's there (`Params`, `Memory`, own behaviour, own effect).
-2. Build it in your own folder.
-3. Write it in `out/KITREQ_<LANE>.md`: what, why, the exact signature you'd like. Carry on with 2 until then. The integration lane puts it in place.
+2. If only one character needs it, build it in that character's folder.
+3. If a second one needs it, too, it belongs into the shared module, and the first one's version goes.
 
-Never copy a shared module into your folder to change it, and never edit `Types`, `Messages`, `Net`, `Config` or other people's data.
-
-## 12. From the old code to the new
-
-The old game is on the branch `main` (`git show main:<path>`). It's there to look things up, not to be brought back: movement, joints and prediction were wrong in principle.
-
-| Old | New | Worth reading |
-|---|---|---|
-| server/Combat/Fighter, Registry | server/Fight/Fighters | Order in which things are built and removed |
-| server/Combat/MoveRunner, MoveKinds/* | server/Fight/Moves, Behaviours/ | Phase logic; behaviours are now functions |
-| server/Combat/HitService, Hooks | server/Fight/Hits, Kit.BeforeHit / AfterHit | Yes |
-| server/Combat/Hitbox | server/Fight/Hitbox | Shape tests; "best of both positions" |
-| server/Combat/Physics | server/Body/Push | No: server-side velocity |
-| server/Combat/CutsceneService, shared/Core/CutsceneRules | server/Fight/Scenes, Config.Fight.Scenes | The clean end |
-| server/Combat/Broadcast | Net.tell | No |
-| server/Dummy/* | server/Sparring/ | Brain driving, yes |
-| server/Characters/Gotham/* | server/Characters/Gotham/ | Rules yes, form no |
-| client/Controller/* | client/Control/ | Buffering yes, movement no |
-| client/Animation/AnimPlayer, shared/Animations/* | client/Anim/Animator, SharedPoses | Poses as a starting point; the player no (Motor6D) |
-| client/Effects/*, Visuals/* | client/Fx, client/Characters/<Id>/Effects | Ideas; colours and shapes are new |
-| client/Cutscene/CutscenePlayer | client/Scenes/ScenePlayer | Order of restoring |
-| client/UI/* | client/Screens/ | No |
-| shared/Config.luau, Characters/Gotham* | shared/Config/, shared/Characters/ | No, everything has been set anew |
-| shared/Core/* | shared/Core/ | Taken over, renamed or removed |
+Never copy a shared module to change the copy.

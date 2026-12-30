@@ -46,13 +46,13 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 
 ### Studio Row · north-east, 104 × 44, roofs 13, 21 and 29 · *up and down*
 - Three houses made of a microphone box, a camera box and a stack of shoe boxes; between them alleys of 14. Roofs reached by awnings, crates and a cable drum; the roofs stick out 2 studs over the alleys, so from roof to roof it is a jump of 10 at a run.
-- Rooms are open to the street: **a studio** with a ring light as big as a gate and an "ON AIR" sign that lights up when someone inside is fighting; **a streaming corner** with three screens showing the K.O. feed; **a café** with tables outside, awning in Flag and Ivory stripes.
+- Rooms are open to the street: **a studio** with a ring light as big as a gate and an "ON AIR" sign that lights up when someone inside is fighting; **a streaming corner** with three screens showing the K.O. feed; **a café** with tables outside, awning in Flag and Ivory stripes, three lamps over the counter.
 - *Breaks:* windows, awnings, crates, café chairs. *Joke:* a sign "Today's guest: you". *Neon* is allowed here, small.
 - The character-specific corners of the six are spread across the map, not only here: a marker board for the Coach in the café, a landing mark with a small VISITORS PARK HERE sign on the highest roof for the Visitor.
 
 ### The Trophy Rotunda · east, 56 × 56, 18 high · *the round one*
 - A round hall of 12 columns under an open ring roof (you can walk on the ring, 6 wide, at 18). Marble floor with a star. In the middle a cup of 14 studs, Brass, slightly dented: the only object on the map that reflects.
-- Around it 6 niches with the busts (chess pieces with one typical thing each) of the six characters. Standing in front of one shows a card with your numbers and titles for them. That is also a place to change character without the menu.
+- Around it 6 niches with the busts (chess pieces with one typical thing each) of the six characters; outside, the back of each niche shows the same bust half sunk in the marble, with the name on brass. Standing in front of one shows a card with your numbers and titles for them. That is also a place to change character without the menu.
 - *Breaks:* rope posts, small cups on plinths (24, they roll). *Joke:* the plate on the big cup: "2nd place".
 
 ### Opening Theory · west, 60 × 96, up to 26 · *terraces*
@@ -62,7 +62,7 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 - *Breaks:* pencils as beams, piles of loose pages, erasers. *Come back:* here is the best route for getting on and off rooftops, because the ribbon at 26 reaches out over the street until 10 studs before the roof of the Playing Hall.
 
 ### The Cold Room · south-west, 56 × 44, 16 high · *the quiet one*
-- A bare white hall. One table, two chairs, one of them a swivel chair that turns away from you when you come in. Four lamps in the ceiling; one flickers.
+- A fridge: icicles and snow over the lettering, a thermometer that has given up beside each door, the cooling pipes on the long sides, one word on the wall ("QUIET."). Inside, a bare white hall. One table, two chairs, one of them a swivel chair that turns away from you when you come in. Four lamps in the ceiling; one flickers.
 - Sound: outside goes quiet, a fan, your own steps. Light: cold; the only place where a shadow is hard. No windows; two doors opposite each other, 10 wide.
 - *Breaks:* the lamps (each one makes it darker, they return with the rest). *Joke:* a paper on the door with 14 demands about lighting, chairs, distance and crisps. Invented, about a tournament hall, never about people.
 - Fighting here feels different on purpose: 48 × 36 free, everything rebounds from the walls.
@@ -145,11 +145,11 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
 - `Place.spawnPoint`, `freeSpot`, `breakAt`, `throwableNear`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
 
-**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 269, Rotunda 409, Opening Theory 215, Cold Room 64, Park 378, Bays 102, Ground 463, Rim 114, Tracks 210, Fill 824, Drawer 90: 4068. A duel board 311. On each client 850 more: the study 592, props 122, clockwork 84, tram 48. 15 lamps, two of them with shadows (reading lamp, Cold Room).
+**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 463, Rim 114, Tracks 210, Fill 824, Drawer 129: 4365. A duel board 311. On each client 850 more: the study 592, props 122, clockwork 84, tram 48. 16 lamps, two of them with shadows (reading lamp, Cold Room).
 
 ## 9. How it is checked
 
 1. `tests/specs/place.spec.luau`: the plan (streets, rails, spawns) and the clockwork.
-2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_life`: breaking, throwing, Express, pendulum, secrets, duel boards, falling off.
+2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_life`: breaking, throwing, Express, pendulum, secrets, duel boards, falling off.
 3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau`.
 4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.

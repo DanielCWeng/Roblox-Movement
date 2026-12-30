@@ -63,7 +63,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Scenes/Shared
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
 | 1 | 0 to 0.75 | Both strike | Both wind up on twos and swing at each other, each lit by the colour of the other one. | **Impact frames**: ink on both colours, a dark seam down the middle; the negative; the colours swapped. A ring stands where the fists meet. | One heavy hit. |  |
-| 2 | 0.75 to 1.25 | Nobody gives way | Fist against fist, both shouting, nothing moves on but the trembling. | Sparks rise straight up between them. |  |  |
+| 2 | 0.75 to 1.25 | Nobody gives way | Fist against fist, seen from the floor below them: two faces against the light, both shouting. Nothing moves but the trembling. | Sparks rise straight up between them. |  |  |
 | 3 | 1.25 to 1.6 | Apart | Both skid backwards on their feet, looking at each other. | The floor breaks up between them; the camera is thrown back. |  |  |
 | 4 | 1.6 to 1.7 | Hand back |  | Live map. |  |  |
 

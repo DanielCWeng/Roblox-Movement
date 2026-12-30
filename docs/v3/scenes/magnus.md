@@ -125,7 +125,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.2 | Still sitting | Sprawled on his chair, not looking. The eyes come round. | Dust in the light. | Fingers on wood. |  |
+| 1 | 0 to 1.2 | Still sitting | Hangs on his chair, cheek on fist, eyes shut. Then he sits up, and the camera comes round to his face. | Dust in the light. | Fingers on wood, one low string. | "Fine. I'll play." |
 | 2 | 1.2 to 2.1 | The other one | Over his shoulder at the opponent, who stands ready. |  |  |  |
 | 3 | 2.1 to 2.25 | Hand back |  |  |  |  |
 
@@ -135,8 +135,8 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.05 | The king | Close: the other one's king wobbles and falls over. | **One impact frame** when it lies. | Tok. Rolling. |  |
-| 2 | 1.05 to 2.1 | Stands again | He sets it up again, properly, a quarter turn, and shrugs. |  | Felt on wood. |  |
+| 1 | 0 to 1.05 | The king | Seen past the other one's king, which lies on the floor in front of the lens. He is on his way out, stops, and bends down. | **One impact frame** when it lies. | Wind. |  |
+| 2 | 1.05 to 2.1 | Stands again | He sets it up again, properly. Then he goes. | **One impact frame** when it stands: the king, alone. | Felt on wood, one tok. |  |
 | 3 | 2.1 to 2.25 | Hand back |  |  |  |  |
 
 ## What was flat before 30-12, and what changed

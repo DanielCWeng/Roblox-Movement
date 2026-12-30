@@ -121,8 +121,8 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.25 | The empty chair | Nobody. The chair turns, slowly; when its back has passed, he sits in it. | Colours down. | Leather creak, a clock. |  |
-| 2 | 1.25 to 2.1 | The other side | Past his shoulder at the opponent. |  | The clock stops. |  |
+| 1 | 0 to 1.25 | The empty chair | Nobody. The chair turns, slowly. **One impact frame**: his eyes in a slit. Then he sits in it. | A black room, one lamp, the clock on its little table. | Leather creak, a clock. |  |
+| 2 | 1.25 to 2.1 | The other side | Past his back at the opponent, small. | Colours down. | One pair of hands claps once. |  |
 | 3 | 2.1 to 2.25 | Hand back |  |  |  |  |
 
 ## Victory: Time's up
@@ -131,8 +131,8 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1 | Time's up | He looks at his watch. | Colours down, dust. | The flag of a clock drops. |  |
-| 2 | 1 to 2.1 | Next | He has already turned and walks out of the picture. |  | Footsteps. |  |
+| 1 | 0 to 1 | Time's up | Close, from a little below: he looks at his watch. | Colours down, dust in the light. | A clock, very near. |  |
+| 2 | 1 to 2.1 | Next | He walks away from us, briefcase in his hand, through a door that wasn't there before. | White light behind the door, a white strip on the floor. It shuts behind him. **One impact frame**: the gap of light, just before it is gone. | Footsteps, a latch. |  |
 | 3 | 2.1 to 2.25 | Hand back |  |  |  |  |
 
 ## What was flat before 30-12, and what changed

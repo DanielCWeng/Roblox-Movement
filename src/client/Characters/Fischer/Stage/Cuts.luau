@@ -3,6 +3,7 @@
 -- docs/v3/scenes/fischer.md
 
 local Air = require("../../../Scenes/Air")
+local Case = require("../Case")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local Door = require("../Door")
@@ -216,7 +217,10 @@ end
 local LEAVES_BY = CFrame.new(0, 0, 9)
 
 local function next(stage: Stage)
-	emptyHands(stage)
+	local own = stage.Cast[1]
+	if own and own.Character.Id == "Fischer" then
+		Case.empty(own, stage.Maid, true) -- he takes the briefcase with him, nothing else
+	end
 	stage:Pose(1, "Walk", { Fade = 0 })
 	stage:Rim(1, Look.White, { Side = -1 })
 	stage:Sound("SceneStep", 0.12)

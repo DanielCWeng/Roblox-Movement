@@ -21,7 +21,7 @@ local ARROWS_STAY = 1
 
 local TICKS_AT = 0.3
 -- The light of the windows only; the hall itself lies in the dark.
-local EMPTY_HALL = { Brightness = -0.2, Contrast = 0.55, Saturation = -0.35, TintColor = Color3.fromRGB(196, 222, 228) }
+local EMPTY_HALL = { Brightness = -0.14, Contrast = 0.32, Saturation = -0.3, TintColor = Color3.fromRGB(206, 226, 234) }
 
 -- Everything waits for him; only his clock doesn't.
 local function noShow(stage: Stage)
@@ -186,7 +186,7 @@ local function justWinning(stage: Stage)
 		Props.phones(own, (t * 1.15 - 0.13) / 0.27)
 		local eyes = stage.Origin * CFrame.new(0, 4.5, -0.7)
 		for i, arrow in arrows do
-			local u = math.clamp((t - i * 0.014) / 0.22, 0, 1)
+			local u = math.clamp((t - i * 0.009) / 0.2, 0, 1)
 			local side = if i % 2 == 0 then 1 else -1
 			local from = eyes * Vector3.new(side * (1.4 + i * 0.22), ((i * 5) % 7 - 3) * 0.5, -5 + i % 3)
 			local to = eyes * Vector3.new(side * 0.28, 0, 0)

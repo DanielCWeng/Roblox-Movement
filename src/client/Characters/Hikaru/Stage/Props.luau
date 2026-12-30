@@ -31,10 +31,10 @@ end
 
 -- The colours of his shots on the map: daylight held down to a cold evening, so that mint can glow.
 Props.Dusk = {
-	Brightness = -0.13,
-	Contrast = 0.3,
-	Saturation = -0.2,
-	TintColor = Color3.fromRGB(158, 208, 220),
+	Brightness = -0.05,
+	Contrast = 0.12,
+	Saturation = -0.12,
+	TintColor = Color3.fromRGB(206, 226, 236),
 }
 
 -- Speeds up all the way, for what is thrown or falls.
@@ -58,6 +58,15 @@ function Props.plain(body: Body)
 	for _, item in body.Model:GetDescendants() do
 		if item:IsA("Trail") then
 			item.Enabled = false
+		end
+	end
+end
+
+-- Nobody in this shot draws lines behind them.
+function Props.plainAll(stage: ClientTypes.Stage)
+	if stage.Close then
+		for _, body in stage.Cast :: { [number]: Body } do
+			Props.plain(body)
 		end
 	end
 end

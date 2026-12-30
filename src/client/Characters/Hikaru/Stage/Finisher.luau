@@ -103,7 +103,7 @@ local function heTakesIt(stage: Stage)
 	end
 	stage:Shake(GRIPS, Vector3.new(0, 0.09, 0), 0.2, 2)
 	stage:Draw(GRIPS, 0.1, Marks.lines(PAPER, { Inner = 1.1, Wide = 0.04, Count = 40 }))
-	stage:Grade({ Contrast = 0.2, Brightness = -0.04 })
+	stage:Grade({ Contrast = 0.08 })
 	stage:Focus(3.4, 0.9, 0.7, 0.7)
 	Air.motes(
 		stage,
@@ -157,11 +157,11 @@ local function up(stage: Stage)
 	stage:Shake(THROWS, Vector3.new(0, 0.2, 0), 0.2, 3)
 	stage:Grade({ Contrast = 0.25, Brightness = -0.08, TintColor = Color3.fromRGB(196, 226, 232) })
 	stage:Draw(THROWS + 0.16, 0.45, Marks.lines(PAPER, { Inner = 0.95, Wide = 0.035, Count = 34 }))
-	local king = Kings.of(stage, 1.5)
+	local king = Kings.of(stage, 2.3)
 	stage.Maid:Add(king)
 	stage:Each(function(t)
 		local since = t - THROWS
-		local held = stage.Origin * CFrame.new(0.85, 2.7, -1.7)
+		local held = stage.Origin * CFrame.new(0.85, 2.3, -1.7)
 		if since < 0 then
 			king:PivotTo(held * CFrame.new(0.2 * t, 3 * math.max(0, t - 0.12) * 9, 0))
 		else
@@ -185,8 +185,8 @@ local function intoTheCrowd(stage: Stage)
 	stage:Shake(hitsAt, Vector3.new(0, 0.5, 0), 0.5, 3)
 	stage:Grade({ Contrast = 0.22, Brightness = -0.07, TintColor = Color3.fromRGB(206, 232, 236) })
 	stage:Focus(28, 26, 0.2)
-	Air.shatter(stage, hitsAt, LANDS.Position, 7, { Hang = 0.4, Color = PAPER })
-	Air.dust(stage, hitsAt, LANDS.Position, 13, { Count = 30, Size = 3, Seconds = 1.3 })
+	Air.shatter(stage, hitsAt, LANDS.Position, 5, { Hang = 0.4, Color = PAPER })
+	Air.dust(stage, hitsAt, LANDS.Position, 12, { Count = 30, Size = 1.6, Seconds = 1, Up = 0.6 })
 	Air.shock(stage, hitsAt, LANDS.Position + Vector3.new(0, 0.4, 0), 26, MINT)
 	Air.motes(
 		stage,

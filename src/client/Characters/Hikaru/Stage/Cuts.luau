@@ -46,7 +46,7 @@ local function catchThis(stage: Stage)
 		return
 	end
 	Props.plain(own)
-	local king = Kings.of(stage, 2.2)
+	local king = Kings.of(stage, 1.9)
 	stage.Maid:Add(king)
 	stage:Draw(
 		THROWS_AT,
@@ -62,16 +62,17 @@ local function catchThis(stage: Stage)
 		local held = hand.Position + Vector3.new(0, 0.2, 0)
 		if t < THROWS_AT then
 			king:PivotTo(
-				CFrame.new(held) * stage.Origin.Rotation * CFrame.Angles(0.5, 0, -0.4) * CFrame.new(0, -1.1, 0)
+				CFrame.new(held) * stage.Origin.Rotation * CFrame.Angles(-0.35, 0, -0.35) * CFrame.new(0, -0.9, 0)
 			)
 		else
-			local u = ((t - THROWS_AT) / 0.2) ^ 1.3
-			local to = (lens * CFrame.new(0.1, -0.2, -0.9)).Position
+			-- Over and over, and its cross comes first.
+			local u = math.min(1, (t - THROWS_AT) / 0.22) ^ 1.3
+			local to = (lens * CFrame.new(0.05, -0.1, -1.1)).Position
 			king:PivotTo(
-				CFrame.new(held:Lerp(to, math.min(1, u)))
+				CFrame.new(held:Lerp(to, u))
 					* lens.Rotation
-					* CFrame.Angles(-1.5, 0, u * 3)
-					* CFrame.new(0, -1.1, 0)
+					* CFrame.Angles(0.9 - 8.2 * u, 0, 0.5)
+					* CFrame.new(0, -0.9, 0)
 			)
 		end
 	end)
@@ -90,16 +91,16 @@ local function itLands(stage: Stage)
 	stage:Grade(Props.Dusk)
 	stage:Sound("SceneCatch", LANDS_AT)
 	stage:Sound("SceneSlap", LANDS_AT)
-	Air.dust(stage, LANDS_AT, SPOT, 13, { Count = 28, Size = 2.8 })
+	Air.dust(stage, LANDS_AT, SPOT, 12, { Count = 26, Size = 1.3, Up = 0.6 })
 	Air.shatter(stage, LANDS_AT, SPOT, 7, { Hang = 0.35 })
-	Air.shock(stage, LANDS_AT, SPOT + Vector3.new(0, 0.4, 0), 22, MINT)
+	Air.shock(stage, LANDS_AT, SPOT + Vector3.new(0, 0.2, 0), 13, MINT, 0.28)
 	embers(stage, Vector3.new(0, 4, -8), AMBER, Vector3.new(0, 3, 5))
 	stage:Each(function(t)
 		-- Off his feet and towards us; the pressure does it, the king only stands there.
 		local u = Props.smooth((t - LANDS_AT) / 0.5)
 		stage:Place(
 			2,
-			CFrame.new(-0.6 * u, 3.4 * u * (1.6 - u), -6.5 + 3.4 * u)
+			CFrame.new(-2.2 - 0.8 * u, 3.4 * u * (1.6 - u), -6.5 + 3 * u)
 				* FACING
 				* CFrame.Angles(math.rad(-38 * u), 0, math.rad(14 * u))
 		)
@@ -136,10 +137,11 @@ local function notLooking(stage: Stage)
 	stage:Sound("SceneSip")
 	stage:Sound("SceneSlap", CAUGHT_AT)
 	stage:Sound("SceneTick", CAUGHT_AT + 0.3)
-	Air.shock(stage, CAUGHT_AT, Vector3.new(0.2, 4.1, -2), 7, MINT, 0.32, CFrame.Angles(math.pi / 2, 0, 0))
+	Air.shock(stage, CAUGHT_AT, Vector3.new(0.2, 4.1, -2), 4, PAPER, 0.18, CFrame.Angles(math.pi / 2, 0, 0))
 	-- The wind of the punch goes past him.
 	Air.dust(stage, CAUGHT_AT, Vector3.new(0, 0.2, -1), 6, { Way = Vector3.new(0, 0.1, 1), Count = 16 })
 	embers(stage, Vector3.new(0, 4, -2), MINT, Vector3.new(0, 0.6, 5))
+	Props.plainAll(stage)
 	local own = stage.Cast[1]
 	if stage.Close and own then
 		Props.can(own, "Left", stage.Maid)
@@ -160,6 +162,7 @@ local BEATS = {
 }
 
 local function wholeGame(stage: Stage)
+	Props.plainAll(stage)
 	stage:Hold(KICKS_AT - 0.04, 0.09)
 	stage:Impact(KICKS_AT, Impacts.kick(1, "RightFoot", 8))
 	for i = 1, 3 do
@@ -195,6 +198,7 @@ end
 
 -- He is on his way already. Behind him it takes somebody a whole second to fall.
 local function flag(stage: Stage)
+	Props.plainAll(stage)
 	stage:Pose(1, "Win", { From = 1.86, Speed = 0.7, Fade = 0 })
 	stage:Pose(2, "Struck", { Fade = 0, Speed = 0.3 })
 	stage:Rim(1, MINT, { Side = 1 })
@@ -203,12 +207,12 @@ local function flag(stage: Stage)
 	stage:Sound("SceneBeat", 0.1)
 	stage:Sound("SceneCheer", 0.35)
 	embers(stage, Vector3.new(0, 4, -1), AMBER, Vector3.new(0.5, 1.4, 1))
-	Air.dust(stage, 0.42, Vector3.new(-2.6, 0, -9), 6, { Seconds = 0.9 })
+	Air.dust(stage, 0.42, Vector3.new(-6, 0, -9.5), 5, { Seconds = 0.9, Size = 1 })
 	stage:Each(function(t)
 		local u = math.clamp(t / 0.46, 0, 1)
 		stage:Place(
 			2,
-			CFrame.new(-2.6, 0.5 + 5 * u * (1 - u) + 2.4 * (1 - u), -7 - 2 * u)
+			CFrame.new(-6, 0.5 + 5 * u * (1 - u) + 2.4 * (1 - u), -7 - 2 * u)
 				* CFrame.Angles(0, 0.6, 0)
 				* CFrame.Angles(math.rad(30 + 52 * u), 0, 0)
 		)

@@ -107,10 +107,10 @@ function Impacts.kick(by: number, part: string, turn: number): { Picture }
 			EdgeWidth = 0.2,
 			Eyes = INK,
 			Point = point,
-			Zoom = 1.3,
+			Zoom = 1.1,
 			Roll = 8,
 			Draw = Marks.all({
-				Impacts.dial(PAPER, AMBER, 1, 38),
+				Impacts.dial(PAPER, AMBER, 1.05, 38),
 				Marks.burst({ AMBER, PAPER }, 0.34, { Count = 11 }),
 			}),
 		},
@@ -120,7 +120,7 @@ function Impacts.kick(by: number, part: string, turn: number): { Picture }
 			Edge = PAPER,
 			EdgeWidth = 0.09,
 			Point = point,
-			Zoom = 1.12,
+			Zoom = 0.95,
 			Roll = -5,
 			Seconds = 0.09,
 			Draw = Marks.all({
@@ -141,13 +141,10 @@ function Impacts.overload(of: number): { Picture }
 			Ink = MINT,
 			Edge = INK,
 			Eyes = PAPER,
-			Close = { Of = of, Part = "Head", Studs = 2.6, Fov = 42, Side = -10, Up = 0.1, Roll = -8 },
+			Close = { Of = of, Part = "Head", Studs = 4.2, Fov = 42, Side = -28, Up = -0.6, Roll = -8 },
 			Point = head,
 			Seconds = 0.09,
-			Draw = Marks.all({
-				Impacts.arrows({ PAPER, MINT, AMBER }, 20, 0.95, 0.06),
-				Marks.slit(INK, 0.42, -8),
-			}),
+			Draw = Impacts.arrows({ PAPER, MINT, AMBER }, 20, 0.95, 0.06),
 		},
 		{
 			Paper = PAPER,

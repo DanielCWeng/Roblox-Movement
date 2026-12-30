@@ -100,7 +100,7 @@ smaller one a half.
 
 - **Where it holds.** Anything solid of the map that isn't somebody and isn't see-through: walls, columns, roofs, bridges, lamp posts, trees.
   At least 9 studs over her, at most 62 away. The marker shows the very point before the button is pressed: a small ring on people, a square
-  on stone, nothing at all when there is nothing. The search is generous (Core/HookChoice): it looks along the camera first and then above
+  on stone, nothing at all when there is nothing. The search is generous (`client/Control/Grip`): it looks along the camera first and then above
   it, so nobody has to aim at a cornice.
 - **How it feels.** Long arcs with less gravity than usual, reeled in to 84 % of the length so that she never scrapes the ground, up to 66
   studs a second. The stick pushes. She turns with the travel, not with the camera.

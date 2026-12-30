@@ -208,6 +208,28 @@ return function(T)
 		end)
 	end)
 
+	T.it("a stranger in front of the camera is out of the picture, and back afterwards", function()
+		cast:become(watcher, "Gotham")
+		clear()
+		local stranger = arena:fighter("Magnus", 100, 95.5, Vector3.new(100, 0, 100))
+		arena:frames(20)
+		local mine: any
+		for _, thing in watcher.client:service("Workspace"):GetDescendants() do
+			if thing.Name == stranger.Model.Name and thing:FindFirstChild("Head") then
+				mine = thing
+			end
+		end
+		assert(mine, "the stranger isn't on this client")
+		T.eq(mine.Head.LocalTransparencyModifier, 0)
+		arena:run(function()
+			assert(scenes.play("Gotham", "Awakening", { own() }, arena.fighters.feet(own()), {}), "did not start")
+		end)
+		arena.stage:advance(0.4)
+		T.eq(mine.Head.LocalTransparencyModifier, 1)
+		arena.stage:advance(arena:get("Shared.Characters.Gotham").Scenes.Awakening.Full + 0.5)
+		T.eq(mine.Head.LocalTransparencyModifier, 0)
+	end)
+
 	T.it("nothing went wrong on the way", function()
 		T.eq(table.concat(arena:errors(), "\n"), "")
 	end)

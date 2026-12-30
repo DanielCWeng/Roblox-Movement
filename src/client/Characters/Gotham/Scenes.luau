@@ -112,8 +112,8 @@ return {
 			{
 				Name = "One message",
 				Seconds = 0.6,
-				From = { Pos = { -0.6, 5.2, -6.3 }, Look = { 0.9, 4.4, 0 }, Fov = 38 },
-				To = { Pos = { -0.5, 5, -6 }, Look = { 0.9, 4.4, 0 }, Fov = 36 },
+				From = { Pos = { -1.2, 4.6, -7 }, Look = { 0.7, 3.9, 0 }, Fov = 42 },
+				To = { Pos = { -1, 4.4, -6.6 }, Look = { 0.7, 3.8, 0 }, Fov = 40 },
 				Ease = "Linear",
 				Out = "Cut",
 			},

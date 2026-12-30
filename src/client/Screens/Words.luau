@@ -98,6 +98,7 @@ Words.Touch = {
 	Special = "Special",
 	Awaken = "Awaken",
 } :: { [string]: string }
+Words.ThrowIt = "Throw it"
 Words.MoveButtons = "Drag a button to where your thumb is."
 Words.ButtonsBack = "All back"
 Words.Done = "Done"

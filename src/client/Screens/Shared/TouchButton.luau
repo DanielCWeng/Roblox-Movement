@@ -18,6 +18,7 @@ export type TouchButton = {
 	Button: TextButton,
 	Block: Frame,
 	light: (TouchButton, on: boolean) -> (),
+	say: (TouchButton, word: string?) -> (), -- for as long as it does something else; nil: its own word
 }
 
 local COLORS: { [string]: string } = { M1 = "Brass", Dash = "Sky", Jump = "Ivory", Lock = "Felt", Awaken = "Brass" }
@@ -107,7 +108,7 @@ function TouchButton._sign(self: any, sign: string)
 		Parent = self.Face,
 	}, { Paper = ink, Main = if self.Color == "Brass" then "Walnut" elseif ink == "Ivory" then "Brass" else "Walnut" })
 	Make("TextLabel", {
-		Text = Words.Touch[self.Name],
+		Text = self.Word or Words.Touch[self.Name],
 		TextSize = Look.Tiny,
 		TextColor3 = ink,
 		AnchorPoint = Vector2.new(0.5, 1),
@@ -124,6 +125,13 @@ function TouchButton.light(self: any, on: boolean)
 		self.Color = if on then "Brass" else COLORS[self.Name]
 		self.Face.BackgroundColor3 = Theme.color(self.Color)
 		self:_sign(if on then "Lock" else SIGNS[self.Name])
+	end
+end
+
+function TouchButton.say(self: any, word: string?)
+	if self.Word ~= word then
+		self.Word = word
+		self:_sign(SIGNS[self.Name])
 	end
 end
 

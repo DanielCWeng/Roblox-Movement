@@ -51,7 +51,7 @@ local function micTap(cue: Cue)
 		if TAPS[heard + 1] and frame >= TAPS[heard + 1] then
 			heard += 1
 			local head = (at * CFrame.new(0, 0.7, 0)).Position
-			Fx.ring(CFrame.lookAlong(head, body.Root.CFrame.LookVector), 4 + heard, 0.35, GOLD)
+			Fx.ring(CFrame.lookAlong(head, body.Root.CFrame.LookVector), 1.6 + heard * 0.6, 0.3, GOLD)
 			play("MicThump", head)
 		end
 	end))

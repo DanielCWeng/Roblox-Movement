@@ -452,14 +452,14 @@ local function bow(frames: number)
 	}, { Faces = { { 0, "Grin" }, { 50, "Shut" }, { frames - 36, "Smug" }, { frames - 10, "Grin" } } })
 end
 
--- Card between two fingers, held up to be read; the other hand at the lapel.
+-- A palm up beside his head: was that all the applause? The other hand at the lapel.
 local HOLDS_UP = with(OPEN, {
 	Root = { 4, -24, 0, 0.08, -0.12, 0.05 },
 	Waist = { 7, -2, -4 },
 	Look = { 1, 8, 6 },
-	RightHand = { 1.35, 4.75, -1.35, 0.9, -0.6, 0.2 },
-	RightWrist = { 20, 0, 0 },
-	LeftHand = { -0.52, 3.35, -0.92, -1, -0.2, 0.3 },
+	RightHand = { 2.1, 4.65, -0.55, 0.4, -0.9, 0.2 },
+	RightWrist = { 40, 0, 24 },
+	LeftHand = { -0.62, 2.95, -0.95, -1, -0.1, 0.3 },
 })
 local Portrait = clip(200, {
 	{ 0, HOLDS_UP, "Spline" },
@@ -469,7 +469,7 @@ local Portrait = clip(200, {
 			Root = { 5, -24, 0, 0.08, -0.07, 0.05 },
 			Waist = { 9, 0, -4 },
 			Look = { 3, 5, 7 },
-			RightHand = { 1.38, 4.86, -1.32, 0.9, -0.6, 0.2 },
+			RightHand = { 2.12, 4.75, -0.55, 0.4, -0.9, 0.2 },
 		}),
 		"Spline",
 	},

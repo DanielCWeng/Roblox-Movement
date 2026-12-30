@@ -254,16 +254,16 @@ local MIC_UP = with(OPEN, {
 	Root = { 2, -8, 0, 0, -0.12, 0 },
 	Waist = { 2, 0, 0 },
 	Look = { -12, 0, 0 },
-	LeftHand = { -0.28, 4.05, -1.2, -1, -0.5, 0.1 },
-	RightHand = { 0.5, 4.7, -1.35, 1, -0.4, 0.1 },
+	LeftHand = { -0.5, 3.7, -1.25, -1, -0.5, 0.1 },
+	RightHand = { 0.6, 4.35, -1.35, 1, -0.4, 0.1 },
 	RightWrist = { 0, 0, 0 },
 })
 local MicTap = clip(170, {
 	{ 0, OPEN },
 	{ 18, MIC_UP, "InOut" },
-	{ 28, with(MIC_UP, { RightHand = { 0.18, 4.72, -1.3, 1, -0.4, 0.1 } }), "In" },
+	{ 28, with(MIC_UP, { RightHand = { 0.02, 4.4, -1.35, 1, -0.4, 0.1 } }), "In" },
 	{ 34, MIC_UP, "Out" },
-	{ 42, with(MIC_UP, { RightHand = { 0.18, 4.72, -1.3, 1, -0.4, 0.1 } }), "In" },
+	{ 42, with(MIC_UP, { RightHand = { 0.02, 4.4, -1.35, 1, -0.4, 0.1 } }), "In" },
 	{ 50, MIC_UP, "Out" },
 	{
 		72,

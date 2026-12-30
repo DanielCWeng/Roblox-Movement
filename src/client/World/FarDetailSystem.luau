@@ -2,7 +2,8 @@
 --[[
 	FarDetailSystem: what is too small to be missed from here isn't drawn. From a corner of the table one looks
 	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Nor what is under the table when one stands
-	on it, or the other way round. Parts are switched in groups: those of one cube of the room that are about as large.
+	on it, or the other way round: near the stairs one sees a little of the other side, and at their foot a curtain of dark hangs
+	for whoever is above. Parts are switched in groups: those of one cube of the room that are about as large.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -27,6 +28,7 @@ local TABLE = -Config.Place.Table.Depth
 
 local groups: { [string]: Group } = {}
 local groupOf: { [BasePart]: Group } = {}
+local curtains: { [BasePart]: true } = {}
 
 -- How far away a part of this size is drawn, in steps, so that groups stay few. nil: always.
 local function reachOf(part: BasePart, detail: number): number?
@@ -62,11 +64,14 @@ local function add(item: Instance, detail: number)
 	if not item:IsA("BasePart") or groupOf[item] or item.Transparency >= 1 then
 		return
 	end
-	-- What belongs to the subway is never seen from everywhere, however large it is.
+	if item:GetAttribute("Curtain") then
+		curtains[item] = true
+		return
+	end
 	local below = item.Position.Y + item.Size.Y / 2 < 0.2 and item.Position.Y < TABLE
-	local reach = reachOf(item, detail) or if below then RULE.Always else nil
+	local reach = reachOf(item, detail) or math.huge -- the large ones only go when one is on the other side of the table
 	local model = item:FindFirstAncestorWhichIsA("Model")
-	if not reach or (model and not below and CollectionService:HasTag(model, "Throwable")) then
+	if model and not below and CollectionService:HasTag(model, "Throwable") then
 		return
 	end
 	local across = if below and isDeep(item) then -math.huge else math.min(reach, RULE.Below)
@@ -91,6 +96,7 @@ local function add(item: Instance, detail: number)
 end
 
 local function remove(item: Instance)
+	curtains[item :: BasePart] = nil
 	local group = groupOf[item :: BasePart]
 	if group then
 		groupOf[item :: BasePart] = nil
@@ -104,6 +110,7 @@ local function sortAll(place: Instance, detail: number)
 	end
 	table.clear(groups)
 	table.clear(groupOf)
+	table.clear(curtains)
 	for _, item in place:GetDescendants() do
 		add(item, detail)
 	end
@@ -119,6 +126,9 @@ end
 -- bit by bit.
 local function look(eye: Vector3)
 	local gone = 0
+	for part in curtains do
+		Hidden.set(part, WHY, eye.Y < TABLE)
+	end
 	for _, group in groups do
 		local away = shouldBeAway(group, eye)
 		if away == group.Away or (away and gone > RULE.PerFrame) then

@@ -94,7 +94,6 @@ export type Body =
 	| { Kind: "Pace", Reason: string, Share: number } -- walks this much slower or faster; 1 ends it. server/Body/Pace
 	| { Kind: "Held", By: number?, Offset: CFrame? } -- grabbed; nil: free again
 	| { Kind: "Place", At: CFrame } -- a teleport; the camera turns with it
-	| { Kind: "Shift", By: Vector3, From: Vector3 } -- the same place in another room; nothing else changes
 	| { Kind: "Correct", At: CFrame, Velocity: Vector3 } -- the movement check disagrees
 	| { Kind: "Protected", Seconds: number } -- i-frames without a dash: get-up, spawn
 

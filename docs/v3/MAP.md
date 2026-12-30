@@ -106,7 +106,7 @@ The town gives way where it is hit, and grows back. No statics, no loose physics
 | Kind | What | How it breaks |
 |---|---|---|
 | Things (tag `Breakable`) | Crates, lamps, statues, stands, tables | As a whole. `Strength` 1 (skills, launched bodies) or 2 (awakened skills, domains). `Flimsy` ones also give way to a punch, and to a dash or a run at 45 studs/s without slowing down (the own screen doesn't wait for the server) |
-| Walls (made on `bench:brittle`) | Walls, columns, roofs, rails, fences, gallery floors: 240 parts of the Hall, Studio Row, Cold Room, Rotunda, Bandstand, Bays, tower terrace, tram stops, and the walls of the subway | In panels, about 3.5 studs wide, where they are hit |
+| Walls (made on `bench:brittle`) | Walls, columns, roofs, rails, fences, gallery floors: 240 parts of the Hall, Studio Row, Cold Room, Rotunda, Bandstand, Bays, tower terrace, tram stops, and the tiles and bridge rails of the subway | In panels, about 3.5 studs wide, where they are hit |
 | Floor | Any level ground | Never opens. A crater: a few tilted tiles around a dark patch for 16 s, at most 14 of them |
 
 **What it takes.** A blow counts 1 (a skill, a slow body), 2 (a skill with 14 damage or 18 studs of launch; anything while awakened; a body at 42 studs/s or thrown 18 studs), 3 (a domain) or 4 (a falling roof). A wall holds 2. A panel that is hit too weakly is cracked for 18 s and then takes one less: two ordinary skills on the same place go through. The bite has a radius of 3.5, 4.8 or 7 studs. A wall behind another is safe, unless the first one already has a hole there.
@@ -168,7 +168,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 | `server/World/*System.luau` | One thing each: Break, Throw, Express, Pendulum, Secret, Rescue |
 | `client/World/*System.luau` | Backdrop (the study), Clockwork (hands, gears, pendulum), Props (`Props/*`: pigeons, arbiter, chair, festoon, crown square), Break (flying pieces), Express (tram), Boards (lists, screens), Prompt (cards), Crowd (spectators), Cue (what one hears and sees when something answers), Ambience (sound beds, dust, `Events.RegionEntered`) |
 | `client/World/FarDetailSystem.luau`, `Hidden.luau` | From far away small parts aren't drawn: a cube up to 112 studs for each stud of its side, on phones up to 45 (`Config.Place.FarDetail`). `Hidden` keeps the reasons why a part isn't seen, so that "far" and "broken" don't undo each other |
-| `server/World/Districts/Subway/*`, `shared/MapKit/Carriage.luau`, `shared/Core/Underground.luau`, `server/World/{SubwaySystem,RunOver}.luau`, `client/World/{SubwaySystem,SubwayCar,Passing,Gloom}.luau` | The subway: section 10 |
+| `server/World/Districts/Subway/*`, `shared/Core/{WaysDown,Underground}.luau`, `server/World/{SubwaySystem,RunOver}.luau`, `client/World/{SubwaySystem,SubwayCar,Lamplight,Gloom}.luau` | The subway: section 10 |
 | `client/World/MapSounds.luau` | Every sound of the map by id, and how loud it is in which district |
 
 **Cards that open a page:** `Hands.on("Bust", fn)` and `Hands.on("Bay", fn)` (`client/World/Hands`) say what the card at a bust and at a board of the Bays does; the screens Characters and Training answer them. `Overlook.at(seconds)` is a camera flight over the town for a title screen. The label `Time` on a part tagged `DuelClock` (attribute `Board`) belongs to whoever runs the round.
@@ -184,32 +184,49 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 ## 9. How it is checked
 
 1. `tests/specs/place.spec.luau`: the plan (streets, rails, spawns) and the clockwork.
-2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: riding, doors, track, rescue (section 10). `map_break`: section 5, at 200 ms as well. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers.
+2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers.
 3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau`; `viewer run tests/screens/breaking.luau --out <folder>` for everything that breaks.
 4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.
 
 ## 10. The Bishop Line
 
-A subway under the table: two stations, three ways down, one train that goes to and fro. Numbers: `Place.Subway`. Platforms at y = -26, 19.5 high; the bed 3.6 lower; the underside of the table is the ceiling.
+One hall under the whole table, from rim to rim, with a track through the middle and one train that comes through every once in a while. Not a row of stations: one platform, one look, no station names. Daniel, 30-12: "Do the entire map edge to edge. Make it much taller, much wider. But don't make a bigger train. It should be just like one massive platform." Numbers: `Place.Subway`; how the stairs run: `Core/WaysDown`.
 
-| | Where | What |
+| | Studs |
+|---|---|
+| The hall | 400 long (x), 172 wide (z), floor at y = -60, 51.5 high over the track, 46 over the outer half of the platforms |
+| Platforms | One on each side of the track, 77 deep, without a step from end to end |
+| Columns | A row of nine on each side, 40 apart, 44 from the middle of the track: 34 of free floor before them, 38 behind them |
+| Track | 16.8 wide, 4 deep: one hops out of it anywhere |
+| Bridges | Four, 12 wide, deck at 15: at x = -60 and 60 from platform to platform, at x = -139 and 168 from the landing of a staircase |
+
+**Why like this.** People fight in a place like this for three reasons: a floor that never ends, something overhead, and a danger that comes by the clock. So nothing stands between the track and the columns; the height is enough for every uppercut and for the camera behind it; and the track lies in the middle of everything instead of at the edge.
+
+**Six ways down**, 18 wide, none farther than 151 studs from a spawn (6 s at a sprint). In front of every hole stands a sign over the whole width and two pawns whose heads are the lamps.
+
+| | From | How |
 |---|---|---|
-| Way down W | Street between the Board and Opening Theory, from (-76, 29) westwards | Hall, then the north platform of **Zugzwang** |
-| Way down SW | Street south of the Cold Room, from (-100, 169) westwards | Hall, then the south platform of **Zugzwang** |
-| Way down E | Street between the Rotunda and the Bays, from (105, 33) eastwards | Hall, then the platform of **En Passant** |
-| Zugzwang | x -172 to -62, z 64 to 120 | The main station, platforms on both sides of the track, 20 deep. Green tiles |
-| En Passant | x 118 to 188, z 66 to 100 | The small one, one platform. Blue tiles |
-| The tunnel | x -62 to 118 along z = 92 | 15.6 wide, six lit niches, 26 apart, by turns on both sides; lit boards between them that are read through the windows |
+| West | Street between the Board and Opening Theory, (-76, 29) | Hangs free in the hall; halfway a landing with a bridge over the track |
+| East | Street between the Rotunda and the Bays, (105, 29) | The same |
+| Northeast | Between Studio Row and the Rotunda, (172, -70) | Hangs free |
+| North | The northern street, between the Playing Hall and the Tower, (-36, -152) | Through the table, out of the northern wall |
+| Southwest | South of the Cold Room, (-100, 169) | Down, round a corner, down, a corridor to the southern wall |
+| Southeast | South of the Practice Bays, (92, 181) | The same |
 
-- **Stairs** are 18 wide and rise 26 over 36: 36 degrees, 25 steps a little lower than a knee. A hall is 18 wide and turns the corner. In front of every hole stands a sign over the whole width and two pawns whose heads are the lamps.
-- **On the platforms**, chequered in the colour of the station, nothing stands in the middle. Along the walls: benches, a kiosk (*The Daily Blunder*), a machine that sells one cube of sugar, luggage, ticket gates; all of it breaks, the gates give way to a run. The tiles come off the walls where somebody hits them, in the tunnel the dark panels; behind them is the raw wood of the table, which holds (`Tiles.clad`). A throwable pawn on every platform. A hanging chess clock counts down to the next train.
-- **The timetable** (`Clockwork.subway`, the same function on server and clients): stands 12 s, drives 11 s, stands at the other station, drives back. 4 s before it stops: two strokes of a bell, the signals over the tunnel mouths blink, the light of the train comes out of the tunnel, the rails hum, the clock says "stand back, it won't".
-- **On the track** the rule is that of the Express (`server/World/RunOver`): 25 damage and a launch, once per ride, block doesn't help, i-frames do. In a station it throws you up onto a platform, in the tunnel along the line. A niche is safe. Whoever still lies under the train when it stands is put on the platform.
-- **Riding.** The riders don't travel. When the doors are shut, the server moves everybody inside from the train at the platform into a carriage of the same shape that stands still ((18, 0), under the Board), and their clients draw the stations and the tunnel going past its windows (`Passing`: copies of the real slices). When the train has stopped, they are moved back into it before the doors open. For the physics, a fight on board is a fight in a room: nobody slides, nobody is squeezed, a bad line changes nothing.
-  Whoever stands in a door when it shuts is taken in. Whoever is in a cutscene stays where the scene is and follows when it is over; whoever comes back from a domain into the empty track stands on the bed and can walk out through the tunnel or climb.
-  Move somebody without a stop: `Fighters.shift(fighter, by)`; the client keeps speed, camera and animation.
-- **Camera:** inside the train `Camera.within` keeps it between the walls, whose windows the usual camera would go through.
-- **Light:** `client/World/Gloom` takes the afternoon away between y = -5 and -17 of the camera (`Scenes/Light` lends it, so a scene has its own light). Six real lamps on the server (three in Zugzwang, one in En Passant, one in each western hall) and two on the train; everything else that shines is Neon.
-- **Not drawn:** stations, tunnel, train and drawer aren't drawn at all while the camera is above the table (attribute `Deep` on their models); stairs and halls only within 50 studs or so (`FarDetail.Below`). From below, the small parts of the town follow the same rule; its large ones stay, one sees them up the stairs.
-- **A small secret**, not on the list of section 6: behind loose boards in the third niche is the lost property, and in it the other sock. Whoever takes it finds the pair together in the drawer for two minutes.
-- `Place.districtAt` and `Events.RegionEntered` say "Subway" down there.
+- **Stairs** rise 1.25 over 1.5: 40 degrees, a step just low enough to be walked and dashed over (`Walk.StepUp`). They and the bridges' decks never break.
+- **What breaks:** the tiles of all walls up to 16, the tiles of the columns up to 13, the bridges' rails (one skill, or a body thrown at them), kiosks, benches, sugar machines, luggage. Behind the tiles is the wood that carries the table: it holds. Three pawns to throw.
+- **The look:** ivory tiles over green, a chequered floor, dark wood, a chess piece as tall as a house on the wall of every bay, a clock over both tunnels. Large parts instead of many: squares, sleepers, stripes and pieces are painted on (`SurfaceGui`), a bay of the vault is three boards.
+
+**The train** (`Clockwork.subway`, the same function on server and clients) has the size it always had: 56 long, 15 wide, 12.4 high.
+- Every 64 s, by turns from the west and from the east, 100 studs/s: 5.7 s from tunnel to tunnel. The rest of the time the track is a trench to fight in.
+- 5 s before: three strokes of a bell, two lights far down the tunnel that grow, the rails turn red from that end on, the lamps at the mouths blink, the rails hum, the floor trembles, the clocks say "stand back, it won't".
+- It doesn't stop. Whoever is in its way: 25 damage and a throw onto the nearer platform, once per ride, by the rule of the Express (`server/World/RunOver`). Block doesn't help, i-frames do. Everybody is judged by where they saw the train themselves (half their ping ago), so a jump at the last moment counts with a bad line, too.
+- **Its roof can be ridden**, like that of the Express: it lies 2.6 under the bridges. The gate at the end sweeps riders off, back into the hall.
+- Nobody gets farther than 5 studs into the tunnels.
+
+**Not drawn, not lit**
+- **Light:** `client/World/Gloom` takes the afternoon away between y = -5 and -26 of the camera. The hall has no lamp of the server's: some thirty strips glow, and `client/World/Lamplight` hangs seven real lights (four on phones) on those nearest to the eye.
+- **From above** nothing of the hall is drawn (attribute `Deep` on its models), stairs only within 50 studs or so (`FarDetail.Below`), and a curtain of dark (`Curtain`) hangs in every stairwell. **From below** nothing of the town and of the study is drawn, except near the stairs.
+- **Sound:** in the hall everything echoes (`MapSounds.Echo`).
+- **A small secret**, not on the list of section 6: behind loose boards in the southern wall (x = 20) is the lost property, and in it the other sock. Whoever takes it finds the pair together in the drawer for two minutes.
+- `Place.districtAt` and `Events.RegionEntered` say "Subway" down there. A new room under the table must be added to `Core/Underground`, or whoever is in it counts as fallen off the map.

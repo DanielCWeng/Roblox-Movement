@@ -167,14 +167,6 @@ local function place(at: CFrame, turned: boolean)
 	end
 end
 
--- From one room into its twin. If the body is already nearer to where it should be, it has been moved before.
-local function shift(by: Vector3, from: Vector3)
-	local own = Own.Body
-	if own and (own.Root.Position - from).Magnitude < (own.Root.Position - from - by).Magnitude then
-		own.Root.CFrame += by
-	end
-end
-
 -- Called once, by ControlSystem.
 function Motion.listen()
 	Net.listen("Body", function(message: any)
@@ -182,8 +174,6 @@ function Motion.listen()
 			push(message.Push)
 		elseif message.Kind == "Place" then
 			place(message.At, true)
-		elseif message.Kind == "Shift" then
-			shift(message.By, message.From)
 		elseif message.Kind == "Correct" then
 			place(message.At, false)
 		elseif message.Kind == "Held" then

@@ -80,7 +80,7 @@ function Mover.new(root: BasePart, humanoid: Humanoid): Mover
 			held = nil :: Vector3?, -- the speed to give back after a hitstop
 			fall = nil :: number?, -- own falling speed in slow motion
 			due = nil :: Vector3?, -- where the last step along the path should have brought the body
-			behind = Vector3.zero, -- how far walls have kept it from there since the path began
+			behind = Vector3.zero, -- how far it has been kept from there since the path began: X ahead, Y up
 			left = nil :: Vector3?, -- what the body keeps when the path is over
 		}, Mover) :: any
 	) :: Mover
@@ -199,11 +199,14 @@ local function steer(self: any, path: Paths.Path, seconds: number)
 	end
 end
 
--- Has something held the body up for so long that this path leads nowhere?
+-- Has something stopped the body, so that this path leads nowhere? Only ahead and upwards count: on the way down the feet
+-- may touch what they go over, and along a corner the body is pushed aside.
 local function blocked(self: any): boolean
-	if self.options.GiveUp and self.due then
-		self.behind += self.due - self.root.Position
-		return self.behind.Magnitude > self.options.GiveUp
+	local most = self.options.GiveUp
+	if most and self.due then
+		local short = self.due - self.root.Position
+		self.behind += Vector3.new(short:Dot(self.Direction), math.max(short.Y, 0), 0)
+		return self.behind.X > most or self.behind.Y > most
 	end
 	return false
 end

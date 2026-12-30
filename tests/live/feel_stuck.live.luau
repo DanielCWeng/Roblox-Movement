@@ -136,23 +136,24 @@ return function(T: any)
 		tins()
 		T.near(height(Vector3.new(-16, 0, 6), EAST), 8, 0.2, "the free box")
 		T.near(height(Vector3.new(-16, 0, 1.2), EAST), 8, 0.2, "close beside the stack")
-		T.near(height(Vector3.new(0, 8, 11), NORTH), 15, 0.2, "from the box onto the stack")
+		T.truthy(height(Vector3.new(0, 8, 11), NORTH) > 14.8, "from the box onto the stack and on")
 		T.near(height(Vector3.new(-16, 0, -6), EAST), 0, 0.6, "and the side without any room isn't")
 	end)
 
 	T.it("a low thing is hopped over if there is room behind it, else one stays on it or before it", function()
-		local function past(gap: number?): any
+		-- Four studs high and so deep; wall: a high one right behind it.
+		local function past(deep: number, wall: boolean): any
 			runner:clear()
-			stand(Vector3.new(20, 4, 2), 0, 0, -12)
-			if gap then
-				stand(Vector3.new(20, 14, 2), 0, 0, -14 - gap)
+			stand(Vector3.new(20, 4, deep), 0, 0, -12 - deep / 2)
+			if wall then
+				stand(Vector3.new(20, 14, 2), 0, 0, -13 - deep)
 			end
 			T.eq(trouble(Vector3.zero, NORTH, "0 W:1.3", 1.5), nil)
 			return runner:feet()
 		end
-		T.truthy(past(nil).Z < -14, "over it")
-		T.near(past(1).Y, 4, 0.2, "on it")
-		T.truthy(past(0).Z > -13.1, "a wall right behind it")
+		T.truthy(past(2, false).Z < -28, "over it without losing any speed")
+		T.near(past(4, true).Y, 4, 0.2, "on it")
+		T.truthy(past(0.8, true).Z > -12, "before it: no room")
 	end)
 
 	T.it("a way that turns out to be blocked is given up, and not tried again at once", function()

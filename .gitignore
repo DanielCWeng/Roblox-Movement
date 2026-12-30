@@ -3,3 +3,4 @@ sourcemap.json
 *.rbxl.lock
 *.rbxlx.lock
 roblox.d.luau
+/tools/viewer/.build/

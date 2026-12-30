@@ -28,7 +28,7 @@ Nine beats. A scene may stretch or skip one, but never change the order, and nev
 **Finisher:** 3.4 to 4.3 s: contact held still, a detour, the end lands late, the winner has already turned away. No blood, no broken bodies: kings fall over.
 
 **Style of the camera:** hard cuts on the beat; a move only when it says something (arrive, reveal, close in). Few long shots rather than many short ones. Wide FOV 80 to 95 for scale, 25 to 45 for faces and hands. Never both a strong turn and a strong zoom.
-Text sits calm. No lens flares, no slow-motion blood drops, no speed lines without a reason: at most one shot per scene.
+Text sits calm. No lens flares, no slow-motion blood drops. Speed lines only where something is fast: they come from the point of contact or run along the way it flies.
 
 ## 2. All scenes
 
@@ -49,6 +49,7 @@ Seconds. "Free again": when those involved can act.
 | Two Boards (clash) | 4.0 | 1.4 | 4.0 | Swap 1.8 / 0.4 |
 | One Board (clash ends) | 1.7 | 1.7 | 1.7 | Rule 0.95 |
 | Double King Walk | 5.3 | 1.6 | 5.3 | Hit 4.2 / 0.6 |
+| Signature cuts, section 9 | 0.5 to 2.4 | none | both | |
 
 **Marks:** *Swap*: bodies move to the domain slot, always while the picture is covered. *Rule*: the guaranteed effect starts. *Hit*: the damage. *Return*: everybody can act (the last blend runs on). The server acts on its own clock at the marks, whatever a client shows.
 
@@ -100,7 +101,7 @@ Each owner builds only his own half (`World.Side`): five halves make all ten pai
 
 ## 6. Comfort and phones
 
-- **Flashes:** at most two full-screen flashes per second (safe line is three), never saturated red. "Bright flashes" off: negative frames, white fades and slaps become a quiet grey hold.
+- **Flashes:** at most two full-screen flashes per second (safe line is three), never saturated red; impact frames and `Fx.flash` count together. "Bright flashes" off: impact frames, white fades and slaps become a quiet dark hold.
 - **Reduced motion** or shake at 0: no roll, no shake, FOV changes of at most 10°, flights become cuts.
 - **Text:** at least 5 % of the height of the picture, inside the safe area, at least 1.2 s; stays over the hand-back if needed.
 - Letterbox 11 % at top and bottom, in 0.12 s. On phones wider than 2:1 none at the sides.
@@ -138,7 +139,71 @@ Each owner builds only his own half (`World.Side`): five halves make all ten pai
 Names from the anime appear nowhere, not even in names of files that reach the client. Nothing in the Wild Card's or Bored King's scenes refers to the 2022 affair, "for no reason" least of all. No gambling machine, no imitation of a real voice.
 **Look twice:** One Plus Zero, shots 5 and 6, and The Endgame, shots 5 and 7: they are closest to their models. If a person thinks "that's just that scene", make the chess object bigger and the dark space smaller.
 
-## 9. How it's checked
+## 9. Signature cuts
+
+Scenes of 0.5 to 2 seconds that interrupt a fight at its best moment (`server/Fight/Cuts.luau`, numbers in `Config.Fight.Cuts`).
+
+| Name | When | Hero (`Cast[1]`) |
+|---|---|---|
+| `Strike` | An awakened move with `Cut = true` lands and doesn't kill. The cut plays first, then the blow lands with all its force | Attacker |
+| `Answer` | A parry. The stagger of the attacker comes after it | Who parried |
+| `LastHit` | The blow that decides a duel, if the finisher doesn't play | Attacker |
+| `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back | Whoever was first |
+| `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them | |
+
+- **Only for the people in it, and seldom:** 40 s between two cuts of a player, 100 s for the same one, never if a third fighter is within 35 studs, never for somebody with cutscenes on Short or Off, in duels only `LastHit`. If a cut doesn't play, the blow lands as always.
+- **To give a character one:** shots in `Scenes.luau` under that name (a last shot `Hand back` of 0.1 to 0.2 s), the length in the data file (`Strike = { Full = 1.2, Cut = true, Marks = {}, ShortMarks = {} }`), a table of that name in `Stage/`. No short version. For `Strike` also `Cut = true` on the move. A name that isn't there never plays.
+
+## 10. The kit: how to make a shot hit
+
+Everything here is a function of the `Stage` (`client/ClientTypes.luau`), made by `Scenes/ShotTools`. **All times count in the shot's own time**, and that stands still during a `Hold` or an `Impact`: after an impact at 0.3 that lasts 0.2 s, 0.4 is still 0.1 after the blow. The shot has to be longer by the time it stands still; `stage.Seconds` is what is left. Say `Hold` and `Impact` first.
+
+```lua
+local function theBlow(stage: Stage)
+	stage:Impact(0.3, Impacts.hit(1, "RightHand"))        -- 2 to 4 drawn pictures; everything stands still meanwhile
+	stage:Strike(1, "M1_4", 0.3)                          -- the contact pose of an attack falls on 0.3
+	stage:Twos(0, 0.22)                                   -- the wind-up moves 12 times a second
+	stage:Smear(1, "RightHand", 0.2, 0.15, SKIN)          -- the fast limb leaves a pointed smear
+	stage:Shake(0.3, Vector3.new(0.4, 0.2, 0), 0.25, 4)   -- a jolt to the right and up, 4 degrees of roll, swings out
+	stage:Rim(1, BRASS, { Side = -1 })                    -- hard light along his left edge
+	stage:Grade({ Saturation = -0.3, Contrast = 0.2 })    -- the colours of this shot
+	Air.dust(stage, 0.3, Vector3.new(0, 0, -3), 6)
+	Air.shatter(stage, 0.3, Vector3.new(0, 0, -3), 5)     -- the floor tilts up, pieces hang in the air
+end
+```
+
+| | |
+|---|---|
+| `Impact(at, pictures)` | Impact frames, see below |
+| `Hold(at, seconds)` | Hitstop, or the silence before the blow: figures, camera and everything drawn with `Each` stand still |
+| `Strike(index, pose, at, options?)` | An attack that makes contact at `at` |
+| `Twos(from, to, perSecond?)` | Poses in steps, for a wind-up. Never for the camera |
+| `Smear(index, part, at, seconds, color, wide?)` | Along the way that part has just come. Only 0.1 to 0.2 s around the contact |
+| `Rim(index, color, { Side, Width, At, To }?)` | Light from behind, on one side. One colour per shot; about 40 parts, so two figures at most |
+| `Shake(at, way, seconds, turn?)` | `way` is the direction of the blow in the picture: a slam shakes down, a cross sideways |
+| `Whip(at, seconds, turn?)` | Blur and streaks while the camera is fast. Move it with `Keys` in the same time |
+| `Draw(at, seconds, drawing, point?)` | `Marks` over the running picture: focus lines around a face, streaks behind a flying body |
+| `Grade`, `Focus(studs, radius, far?, near?)` | Colours and depth of field of this shot. Both are gone with it |
+| `After(draw)` | Like `Each`, but the figures are placed and posed and the camera stands. For things on a hand |
+| `Once(at, act)` | For `Fx`, which runs by itself |
+
+**Camera stops.** Instead of `To` a shot may have `Keys = { { At = 0.3, Pos, Look, Fov, Roll, Ease }, ... }`: stops at seconds of the shot. `Ease` is how it gets there (`In` for a crash zoom, `Out` for a whip that arrives, `Hold` for a jump cut inside the shot, `Over` goes a little too far).
+
+**Air** (`client/Scenes/Air.luau`): `motes` (dust in the light, or embers with `Glow`), `dust` (a cloud from the floor, or along `Way`), `shatter` (slabs and lifted pieces), `shock` (a ring of pressure). Computed from the shot's time, so they freeze with it.
+
+**Impact frames** (`Scenes/Pictures`, strokes in `Scenes/Marks`). A picture is a sheet of coloured paper with everybody in it as an ink silhouette (`Ink`, `Edge` around it, `Eyes`) and a drawing around the point of contact:
+```lua
+{ Paper = CREAM, Ink = INK, Edge = BRASS, Point = { Of = 1, Part = "RightHand" }, Zoom = 1.2, Roll = -6, Seconds = 0.07,
+	Draw = Marks.all({ Marks.lines(INK), Marks.burst({ INK, BRASS, CREAM }, 0.8) }) }
+```
+- `Close = { Of = 1, Part = "Head", Studs = 2, Fov = 34, Side = 20 }` gives a picture its own camera: an eye, a fist. The same faces and hands as always, only huge and flat.
+- Marks: `lines`, `burst`, `cracks`, `streaks`, `squares` (our halftone is a chessboard), `slash`, `slit`. Your own shapes: a function `(canvas, x, y, random, u)` with `Spike`, `Block` and `Disc`; `Gotham/Stage/Impacts.luau` draws a "!!" and an analysis arrow.
+- **Rules.** Two to four pictures, each clearly different: light, then dark, then your colour. 0.05 to 0.1 s each. One sequence per shot, and not in every shot: two or three in a full scene, one in a cut. The pose under it must be the contact, not the way there. Each character has their own shapes and colours; `Scenes/Blows` makes a plain set from the data's colours.
+- **Light-sensitive people:** a bright picture counts as a flash. The two per second are shared with `Fx.flash`; one more is shown as its negative. Reds are toned down. With "Bright flashes" off, shake at 0, effects on Low or Roblox's reduced motion, the whole sequence is one soft dark still.
+
+**After a scene** the kit does everything: the doubles are gone, the camera eases back to where the player looked before (or cuts, if the last shot was in a set, far away or facing the other way) and goes round their head. A hand-back shot needs no `Stand`; `stage:Pose` in it plays on the real body.
+
+## 11. How it's checked
 
 **Machine:** times and marks match the data; each scene ends with a hand-back; short < full; breaking off at any shot, with any participant leaving, leaves nothing behind (camera, lighting, sound, parts, controls compared before and after); flashes per second counted.
 **Viewer:** first, middle and last picture of every shot, with the real costumes and poses, with 1 and with 5 victims, beside a wall; seen by a person or at least by the lane itself and noted in its report.

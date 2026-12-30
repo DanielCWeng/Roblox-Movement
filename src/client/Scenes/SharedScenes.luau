@@ -77,6 +77,56 @@ return {
 		},
 		Short = { { Shot = 1, Seconds = 0.45 }, { Shot = 2, Seconds = 0.95 }, { Shot = 3, Seconds = 0.3 } },
 	},
+	-- Two awakened fighters hit each other in the same moment.
+	Collide = {
+		Shots = {
+			{
+				Name = "Both strike",
+				Seconds = 0.75,
+				From = { Pos = { 9.5, 1.3, -1.6 }, Look = { 0, 3.6, -2.2 }, Fov = 46, Roll = -6 },
+				Keys = {
+					{
+						At = 0.3,
+						Pos = { 8.6, 1.3, -1.9 },
+						Look = { 0, 3.7, -2.2 },
+						Fov = 44,
+						Roll = -5,
+						Ease = "Linear",
+					},
+					{ At = 0.38, Pos = { 6.2, 2.4, -2.2 }, Look = { 0, 4.1, -2.2 }, Fov = 40, Roll = 3, Ease = "In" },
+				},
+				Stand = {
+					{ At = { 0, 0, 2.2 }, To = { 0, 0, -0.2 } },
+					{ At = { 0, 0, -6.6 }, To = { 0, 0, -4.2 }, Yaw = 180 },
+				},
+				Ease = "In",
+				Out = "Cut",
+			},
+			{
+				Name = "Nobody gives way",
+				Seconds = 0.5,
+				From = { Pos = { 1.9, 4.9, 2.6 }, Look = { -0.35, 4.5, -4 }, Fov = 34, Roll = 5 },
+				To = { Pos = { 1.6, 4.8, 2 }, Look = { -0.25, 4.5, -4 }, Fov = 30, Roll = 7 },
+				Stand = { { At = { 0, 0, -0.2 } }, { At = { 0, 0, -4.2 }, Yaw = 180 } },
+				Ease = "Linear",
+				Out = "Cut",
+			},
+			{
+				Name = "Apart",
+				Seconds = 0.35,
+				From = { Pos = { -11, 1.1, -2.2 }, Look = { 0, 3, -2.2 }, Fov = 56 },
+				To = { Pos = { -15, 1.6, -2.2 }, Look = { 0, 3, -2.2 }, Fov = 64 },
+				Stand = {
+					{ At = { 0, 0, 0 }, To = { 0, 0, 6 } },
+					{ At = { 0, 0, -4.4 }, To = { 0, 0, -10.4 }, Yaw = 180 },
+				},
+				Ease = "Out",
+				Out = "Cut",
+			},
+			{ Name = "Hand back", Seconds = 0.1, Ease = "InOut", Out = "Blend" },
+		},
+		Short = {},
+	},
 	DoubleKingWalk = {
 		Shots = {
 			{

@@ -133,6 +133,8 @@ export type Stage = {
 	-- Time. Everything above counts in the shot's own time, and that stands still during a Hold and an Impact.
 	Hold: (Stage, at: number, seconds: number) -> (), -- hitstop: say it before anything that comes later in the shot
 	Impact: (Stage, at: number, pictures: { Picture }) -> (), -- impact frames; a Hold as long as they are
+	-- An attack whose contact pose falls on `at`. Put the Impact there, or a frame later
+	Strike: (Stage, index: number, pose: string, at: number, options: PoseOptions?) -> (),
 	Twos: (Stage, from: number, to: number, perSecond: number?) -> (), -- poses change 12 times a second only, for a wind-up
 
 	-- Camera and air. See docs/v3/CUTSCENES.md, section 10.

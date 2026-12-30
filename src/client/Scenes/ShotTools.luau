@@ -10,6 +10,7 @@
 local GuiService = game:GetService("GuiService")
 local Lighting = game:GetService("Lighting")
 
+local Animator = require("../Anim/Animator")
 local Canvas = require("./Canvas")
 local ClientTypes = require("../ClientTypes")
 local Figures = require("./Figures")
@@ -108,6 +109,19 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 				hold.Pictures = pictures
 			end
 		end
+	end
+	stage.Strike = function(self, index, pose, at, options)
+		local body = stage.Cast[index]
+		local anim = body and Animator.find(body.Character.Id, pose)
+		if not anim then
+			return
+		end
+		local o: ClientTypes.PoseOptions = table.clone(options or {})
+		local speed = o.Speed or 1
+		local contact = anim.Contact or anim.Length / 2
+		o.At = math.max(0, at - contact / speed)
+		o.From = math.max(0, contact - at * speed)
+		self:Pose(index, pose, o)
 	end
 	stage.Twos = function(_, from, to, perSecond)
 		table.insert(twos, { From = from, To = to, Rate = perSecond or 12 })

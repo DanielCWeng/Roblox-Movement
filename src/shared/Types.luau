@@ -87,6 +87,7 @@ export type Move = {
 	Cost: { Eval: number?, HealthShare: number?, Clock: number? }?,
 	Labels: { string }?, -- shown on the button; see Labels in docs/v3/CHARACTERS.md
 	Finisher: boolean?, -- a K.O. by this move plays the character's finisher scene
+	Cut: boolean?, -- when it lands, the signature cut Strike may play first (server/Fight/Cuts)
 	Counter: { Catches: { string }, Into: string }?, -- active frames catch these attack families
 	Family: string?, -- "Melee", "Projectile", "Grab", "Area", "Summon"; default Melee
 	Params: { [string]: any }?, -- anything only this move's own behaviour reads
@@ -100,6 +101,7 @@ export type SceneTiming = {
 	Full: number,
 	Short: number,
 	WindUp: number?, -- the part before anybody is locked
+	Cut: boolean?, -- a signature cut: has no short version
 	Marks: { [string]: number }, -- seconds into the full scene: Swap, Rule, Hit, Return
 	ShortMarks: { [string]: number },
 }

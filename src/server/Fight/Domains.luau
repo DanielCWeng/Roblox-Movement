@@ -352,7 +352,9 @@ function Domains.enter(domain: Domain, intruder: Fighter)
 	end
 	local owner = domain.Owner
 	local cast = { owner, intruder, domain.Inside[1] }
-	local origin = Fighters.feet(owner)
+	-- The room's own marks, not where the owner happens to stand: the door of the scene is part of the picture
+	-- and has to stand inside the room even if the owner is looking at a wall.
+	local origin = state.Room.Center * CFrame.new(0, 0, RULES.MarkDistance / 2)
 	local scene = Scenes.play(intruder.Character.Id, "BreakIn", cast, origin, { ShortLocks = { intruder } })
 	if not scene then
 		return
@@ -360,7 +362,11 @@ function Domains.enter(domain: Domain, intruder: Fighter)
 	domain.EndsAt += if scene.Short then 0 else scene.EndsAt - Tell.now()
 	local mark = origin * CFrame.new(0, 0, -RULES.MarkDistance)
 	local feet = Interiors.inside(state.Room, mark.Position)
-	local toOwner = Vector3.new(origin.X, feet.Y, origin.Z)
+	local stands = Fighters.feet(owner).Position
+	local toOwner = Vector3.new(stands.X, feet.Y, stands.Z)
+	if (toOwner - feet).Magnitude < 1 then
+		toOwner = Vector3.new(origin.X, feet.Y, origin.Z)
+	end
 	Domains.bringIn(state, intruder, CFrame.lookAt(feet, toOwner))
 	table.insert(domain.Inside, intruder)
 	announce(state, Tell.now() + secondsLeft(domain))

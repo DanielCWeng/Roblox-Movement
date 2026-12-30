@@ -151,7 +151,9 @@ return Types.character({
 				},
 				{ Damage = 5, Down = 44, Stop = 8, Launch = { Distance = 8, Height = 3 }, Shake = "Medium" },
 			},
-			Motion = { { Kind = "Rush", At = 16, Frames = 26, Distance = 32, Exit = 0, Steer = 40 } },
+			Motion = {
+				{ Kind = "Rush", At = 16, Frames = 26, Distance = 32, Exit = 0, Steer = 40, StopAtTarget = true },
+			},
 			Armour = { From = 12, To = 42, Hits = 1, Damage = 0.7 },
 			Labels = { "WALL +6", "ARMOUR" },
 			Params = {

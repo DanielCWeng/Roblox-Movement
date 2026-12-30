@@ -1,7 +1,7 @@
 --!strict
 --[[
-	BackRank: shoulder first, and whoever is met comes along until something stops them. The victims slide on the same curve as
-	he rushes, so a single order per victim keeps them in front of the hammer on every screen.
+	BackRank: shoulder first, and whoever is met comes along until something stops them. He and they slide on the same curve, so
+	a single order for each keeps them in front of the hammer on every screen.
 ]]
 
 local FightTypes = require("../../Fight/FightTypes")
@@ -44,6 +44,10 @@ return function(cast: Cast)
 		local ahead = (victim.Root.Position - here.Position):Dot(here.LookVector)
 		local studs = studsLeft(rush, framesLeft) + math.max(0, params.Ahead - ahead)
 		Push.slide(victim, here.LookVector, studs, framesLeft)
+		if #carried == 0 then
+			-- On his own screen the rush ends in front of the first one he meets. From here they go together.
+			Push.slide(fighter, here.LookVector, studsLeft(rush, framesLeft), framesLeft)
+		end
 		table.insert(carried, victim)
 	end
 
@@ -54,6 +58,9 @@ return function(cast: Cast)
 			local wall = wallAhead(victim.Root.Position, look, params.WallReach)
 			if wall then
 				table.remove(carried, i)
+				if #carried == 0 then
+					Push.stop(fighter)
+				end
 				cast:Give(victim, params.Wall)
 				cast:Show("BackRankWall", { At = CFrame.lookAt(wall.Position, wall.Position + wall.Normal) })
 				Place.breakAt(wall.Position, DENT_RADIUS, 1, fighter)

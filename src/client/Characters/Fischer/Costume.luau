@@ -9,6 +9,7 @@ local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
 local Pieces = require("../../Model/Pieces")
+local Presence = require("./Presence")
 local Weapons = require("./Weapons")
 
 local SHIRT = Color3.fromRGB(236, 236, 232)
@@ -253,6 +254,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	case.Name, pieces.Case = "Case", case
 	Build.attach(case, limbs.LeftHand, CASE)
 
+	Presence.begin(model, maid)
 	arrange(pieces, model)
 	maid:Connect(model:GetAttributeChangedSignal("Style"), function()
 		arrange(pieces, model)

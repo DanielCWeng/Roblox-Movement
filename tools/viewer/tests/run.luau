@@ -571,6 +571,63 @@ T.describe("input", function()
 	end)
 end)
 
+T.describe("menus with a gamepad", function()
+	-- Three buttons: two side by side in a group, one below, outside of it.
+	local function menu(stops: boolean): ((string) -> (), any, { [string]: any })
+		local world, clients = joined(nil, { "A" })
+		local client = clients[1]
+		local new = client.Instance.new
+		local gui = new("ScreenGui")
+		gui.Parent = client.player.PlayerGui
+		local group = new("Frame")
+		group.Size, group.Parent = UDim2.fromOffset(300, 100), gui
+		group.SelectionGroup = true
+		if stops then
+			group.SelectionBehaviorDown = Enum.SelectionBehavior.Stop
+		end
+		local buttons = {}
+		for name, place in { Left = { 0, 0, group }, Right = { 150, 0, group }, Below = { 0, 200, gui } } do
+			local button = new("TextButton")
+			button.Position, button.Size = UDim2.fromOffset(place[1], place[2]), UDim2.fromOffset(100, 50)
+			button.Parent = place[3]
+			buttons[name] = button
+		end
+		local service = client:service("GuiService")
+		service.SelectedObject = buttons.Left
+		local function press(key: string)
+			client:input(key, true)
+			client:input(key, false)
+			world:advance(0.05)
+		end
+		return press, service, buttons
+	end
+
+	T.it("the D-pad goes to the nearest button on that side, A presses it", function()
+		local press, service, buttons = menu(false)
+		local pressed = 0
+		buttons.Right.Activated:Connect(function()
+			pressed += 1
+		end)
+		press("DPadRight")
+		T.eq(service.SelectedObject, buttons.Right)
+		press("ButtonA")
+		T.eq(pressed, 1)
+		press("DPadRight")
+		T.eq(service.SelectedObject, buttons.Right, "nothing further right")
+		press("DPadLeft")
+		press("DPadDown")
+		T.eq(service.SelectedObject, buttons.Below)
+	end)
+	T.it("a group that stops keeps the selection, and hidden buttons are passed over", function()
+		local press, service, buttons = menu(true)
+		press("DPadDown")
+		T.eq(service.SelectedObject, buttons.Left)
+		buttons.Right.Visible = false
+		press("DPadRight")
+		T.eq(service.SelectedObject, buttons.Left)
+	end)
+end)
+
 T.describe("the game", function()
 	T.it("runs two players pressing every key for twenty seconds without a script error", function()
 		local errors = Smoke.run({ seconds = 20 })

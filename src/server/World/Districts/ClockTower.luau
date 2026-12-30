@@ -262,10 +262,11 @@ end
 local function roof(bench: Bench)
 	local y = ROOF
 	local x, z = WIDE / 2 + 0.3, DEEP / 2 + 0.3
-	bench:stand(WIDE, 1, 0.6, 0, y, z, "Brass", { Shadow = false })
-	bench:stand(WIDE - 4, 1, 0.6, -2, y, -z, "Brass", { Shadow = false })
+	local rail = bench:brittle({ Look = "Metal" })
+	rail:stand(WIDE, 1, 0.6, 0, y, z, "Brass", { Shadow = false })
+	rail:stand(WIDE - 4, 1, 0.6, -2, y, -z, "Brass", { Shadow = false })
 	for side = -1, 1, 2 do
-		bench:stand(0.6, 1, DEEP + 1.2, side * x, y, 0, "Brass", { Shadow = false })
+		rail:stand(0.6, 1, DEEP + 1.2, side * x, y, 0, "Brass", { Shadow = false })
 	end
 	-- The two buttons of the clock: one is always pressed.
 	bench:disc(5, 1, CFrame.new(-10, y + 0.5, 0), "Brass")

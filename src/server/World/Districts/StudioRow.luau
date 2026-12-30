@@ -23,24 +23,28 @@ local WALL = 1.2
 local OUT = 2 -- how far a lid stands out over the alley
 
 -- The lowest box of a house: back, two sides, ceiling. Its lid is what one walks on.
-local function room(bench: Bench, high: number, paint: string, lid: string)
-	bench:slab(WIDE, DEEP, 0, MIDDLE, 0, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
+-- section: its lid comes down when the walls are gone. Not where another box stands on it.
+local function room(house: Bench, high: number, paint: string, lid: string, section: string?)
+	local bench = house:brittle({ Look = "Paper", Section = section, Role = if section then "Support" else nil })
+	local top = house:brittle({ Look = "Wood", Section = section, Role = if section then "Load" else nil })
+	house:slab(WIDE, DEEP, 0, MIDDLE, 0, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
 	bench:stand(WIDE, high - 1, WALL, 0, 0, REAR + WALL / 2, paint)
 	for side = -1, 1, 2 do
 		bench:stand(WALL, high - 1, DEEP - WALL, side * (WIDE - WALL) / 2, 0, MIDDLE + WALL / 2, paint)
 		bench:stand(1, high - 2.4, 0.5, side * (WIDE / 2 - 0.8), 0, FRONT + 0.2, lid, DRAWN)
 	end
-	bench:stand(WIDE + OUT * 2, 1, DEEP + 1, 0, high - 1, MIDDLE, lid)
-	bench:stand(WIDE + OUT * 2, 2.6, 0.5, 0, high - 2.6, FRONT + 0.6, lid)
-	bench:stand(WIDE + OUT * 2, 2.6, 0.5, 0, high - 2.6, REAR - 0.6, lid)
+	top:stand(WIDE + OUT * 2, 1, DEEP + 1, 0, high - 1, MIDDLE, lid)
+	top:stand(WIDE + OUT * 2, 2.6, 0.5, 0, high - 2.6, FRONT + 0.6, lid)
+	top:stand(WIDE + OUT * 2, 2.6, 0.5, 0, high - 2.6, REAR - 0.6, lid)
 end
 
 -- A closed box on top of it, a little askew.
-local function box(bench: Bench, y: number, high: number, paint: string, lid: string, label: string)
+local function box(house: Bench, y: number, high: number, paint: string, lid: string, label: string)
+	local bench, top = house:brittle({ Look = "Paper" }), house:brittle({ Look = "Wood" })
 	bench:stand(WIDE - 0.6, high - 0.5, DEEP - 0.6, 0, y, MIDDLE, paint)
-	bench:stand(WIDE + OUT * 2, 1, DEEP + 1, 0, y + high - 1, MIDDLE, lid)
-	bench:stand(WIDE + OUT * 2, 2.4, 0.5, 0, y + high - 2.4, FRONT + 0.6, lid)
-	bench:stand(WIDE + OUT * 2, 2.4, 0.5, 0, y + high - 2.4, REAR - 0.6, lid)
+	top:stand(WIDE + OUT * 2, 1, DEEP + 1, 0, y + high - 1, MIDDLE, lid)
+	top:stand(WIDE + OUT * 2, 2.4, 0.5, 0, y + high - 2.4, FRONT + 0.6, lid)
+	top:stand(WIDE + OUT * 2, 2.4, 0.5, 0, y + high - 2.4, REAR - 0.6, lid)
 	local sticker = bench:stand(12, high - 4.4, 0.2, -5, y + 0.8, FRONT - 0.2, "Ivory", DRAWN)
 	Signs.write(sticker, Enum.NormalId.Back, label, { Lines = 2, Fill = 0.8 })
 	bench:stand(1, high - 4.4, 0.24, 2.4, y + 0.8, FRONT - 0.2, "Brass", DRAWN)
@@ -63,7 +67,7 @@ local function awning(bench: Bench, wide: number, y: number)
 end
 
 local function cafe(bench: Bench)
-	room(bench, 13, "Ivory-", "Walnut")
+	room(bench, 13, "Ivory-", "Walnut", "CafeRoof")
 	local shade = bench:breakable({ Id = "CafeAwning", Strength = 1, Look = "Felt" })
 	awning(shade, 24, 8.6)
 	local name = bench:stand(20, 2.2, 0.3, 0, 10.5, FRONT + 1, "Ebony", DRAWN)

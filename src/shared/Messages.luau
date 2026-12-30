@@ -141,9 +141,12 @@ export type Scene =
 
 -- Channel "World".
 export type World =
-	{ Kind: "Break", Ids: { string }, From: Vector3, Power: number }
+	-- One message for all that breaks in one step. Walls: { number, panels, number, panels, ... }, see Core/Panels.write.
+	{ Kind: "Break", Blows: { { Things: { string }?, Walls: { any }?, From: Vector3, Power: number } } }
+	| { Kind: "Ahead", Walls: { any } } -- to one player: your throw will go through these
+	| { Kind: "Creak", Wall: number } -- a roof is about to come down; this is a piece of it
 	| { Kind: "Return", Ids: { string } }
-	| { Kind: "Wall", At: CFrame, Power: number } -- somebody hit a wall that doesn't break
+	| { Kind: "Wall", At: CFrame, Power: number } -- somebody hit a wall that didn't break
 	| { Kind: "Throwable", Id: string, Fighter: number?, At: CFrame? } -- picked up, or lying there again
 	| { Kind: "Cue", Name: string, Data: { [string]: any }? } -- bell, tower, secrets
 

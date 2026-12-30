@@ -261,6 +261,8 @@ local function expand(windUp: WindUp)
 	Awakenings.pause(owner, scene.EndsAt - Tell.now())
 	announce(state, scene.EndsAt + (owner.Character.Domain :: any).Seconds)
 	scene:Mark("Swap")
+	-- The shell grows into whatever stands around the caster.
+	Place.breakAt(scene.Origin.Position + Vector3.new(0, 2, 0), RULES.ShellRadius, 3, nil)
 	for i, fighter in table.clone(scene.Cast) do
 		Domains.bringIn(state, fighter, Interiors.mark(windUp.Room, i))
 	end

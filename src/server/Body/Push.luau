@@ -33,6 +33,9 @@ function Push.launch(victim: Fighter, direction: Vector3, launch: Types.Launch, 
 	MoveBudget.allow(victim, path.Reach + Config.Feel.Ragdoll.LandingSteerStuds)
 	Puppets.play(victim, path, direction)
 	WallHits.expect(victim, path, direction)
+	if launch.Height < 0 then
+		WallHits.Slammed:Fire(victim)
+	end
 	order(victim, { Kind = "Launch", Direction = direction, Launch = launch, DownFrames = downFrames })
 end
 

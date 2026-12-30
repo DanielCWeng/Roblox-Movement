@@ -18,7 +18,6 @@ local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Place = require("../World/Place")
 local Projectiles = require("./Projectiles")
 local Push = require("../Body/Push")
-local Shapes = require("@game/ReplicatedStorage/Shared/Core/Shapes")
 local Tell = require("./Tell")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
@@ -335,9 +334,7 @@ local function touch(cast: Cast, hit: Types.Hit?, at: CFrame, already: { [any]: 
 	end
 	if not run.Broke and cast.Move.Kind ~= "M1" then
 		run.Broke = true
-		local reach = Shapes.reach(shape)
-		local power = if cast.Fighter.Model:GetAttribute("Awake") then 2 else 1
-		Place.breakAt(at.Position + at.LookVector * reach / 2, reach / 2 + 1, power, cast.Fighter)
+		Place.breakIn(at, shape, Place.powerOf(cast.Fighter, hit or cast.Move.Hit), cast.Fighter)
 	end
 	return struck
 end

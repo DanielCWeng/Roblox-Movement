@@ -41,7 +41,7 @@ function Blasts.now(cast: Cast, at: Vector3, hit: Types.Hit, moveId: string?)
 	for _, thing in Hitbox.things(fighter, shape, middle) do
 		thing.Struck(fighter, hit.Damage, at)
 	end
-	Place.breakAt(middle.Position, shape.Radius, if fighter.Model:GetAttribute("Awake") then 2 else 1, fighter)
+	Place.breakAt(middle.Position, shape.Radius, Place.powerOf(fighter, hit), fighter)
 end
 
 function Blasts.after(cast: Cast, at: Vector3, hit: Types.Hit, frames: number): Blast

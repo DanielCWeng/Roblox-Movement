@@ -109,7 +109,34 @@ Place.BoardDummy = { 0, -34 } -- the lone king on the Board that everybody hits 
 Place.DuelBoards = { First = { 1500, 60, 0 }, Apart = 260, Size = 96, WallHeight = 60, StartApart = 36 }
 Place.DomainSlots = { First = { -900, 1200, 0 }, Apart = 600, FloorRadius = 60, WallHeight = 80 }
 
-Place.Breakables = { ReturnSeconds = 25, DebrisSeconds = 4, MaxFlyingPieces = 40, WarnBeforeReturnSeconds = 1.5 }
+Place.Breakables = { ReturnSeconds = 25, WarnBeforeReturnSeconds = 1.5 }
+
+-- Walls, columns, roofs, rails: whatever stands on a brittle bench (MapKit/Bench). Cut into panels by Core/Panels.
+Place.Walls = {
+	Strength = 2, -- blows: 1 from a skill or a slow body, 2 from a big skill or a fast body. A cracked panel needs one less
+	HardThrow = { Speed = 42, Distance = 18 }, -- studs per second or studs: from either on a body goes through
+	BigSkill = { Damage = 14, Launch = 18 }, -- a skill that hurts or throws this much counts as 2 as well
+	BodyHole = { Wide = 4.6, Over = 2.6, Under = 2.4 }, -- what a body takes along, from its middle
+	Bite = { 3.5, 4.8, 7 }, -- radius of what a blow of 1, 2 or 3 (a domain) takes
+	Through = 3, -- walls one throw can go through
+	CrackSeconds = 18,
+	ReturnSeconds = 24, -- after the last blow
+	QuietSeconds = 9, -- instead, when nobody is within Quiet studs
+	Quiet = 70,
+	GrowEvery = 0.3, -- seconds between two panels of the same wall
+	WarnSeconds = 0.9, -- a panel is seen coming this long
+	Margin = 1.2, -- studs around a panel that must be free of people
+	Foresee = 0.35, -- seconds: where people will be by then must be free as well
+	MostExtraParts = 300,
+}
+-- What comes down when fewer than Least of its supports stand (server/World/Collapse).
+Place.Sections = {
+	HallFront = { Least = 3 },
+	Bandstand = { Least = 4 },
+	CafeRoof = { Least = 2 },
+	CreakSeconds = 0.8,
+} :: { [string]: any }
+Place.Craters = { Seconds = 16, Most = 14, Apart = 5, Radius = { 3.2, 5.5, 9 } }
 -- Pawns that stand about to be thrown. Eight guard the streets to the Board.
 Place.Throwables = {
 	Damage = 10,

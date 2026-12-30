@@ -2,7 +2,9 @@
 --[[
 	Breaks: what can break, and that it comes back. Owner: MAP. docs/v3/MAP.md, section 5.
 	A breakable thing is a model with the tag "Breakable" (MapKit/Bench makes them). Broken, it leaves the world for
-	Config.Place.Breakables.ReturnSeconds; the clients are told first and draw the pieces.
+	Config.Place.Breakables.ReturnSeconds. What houses are made of breaks in panels instead: see Walls.
+	All that breaks in one step goes to the clients as one message, and only then leaves the world: they still see what is
+	about to break and draw the pieces.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -10,9 +12,12 @@ local CollectionService = game:GetService("CollectionService")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
-local Fighters = require("../Fight/Fighters")
+local Nearby = require("./Nearby")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")
+local People = require("./People")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
+local Walls = require("./Walls")
 
 type Fighter = FightTypes.Fighter
 
@@ -30,8 +35,12 @@ export type Thing = {
 	Announced: boolean,
 }
 
+-- One blow, as the clients hear of it: things by name, walls by number, each followed by its panels (Core/Panels.write).
+type Blow = { Things: { string }?, Walls: { any }?, From: Vector3, Power: number }
+
 local RULES = Config.Place.Breakables
-local ROOM = 1.5 -- studs around it that must be free of people before it returns
+local ROOM = 1 -- studs around it that must be free of people before it returns
+local MOST_BLOWS = 40 -- in one message
 
 local Breaks = {
 	Broken = Signal.new() :: Signal.Signal<Thing, Fighter?>,
@@ -39,6 +48,11 @@ local Breaks = {
 }
 
 local things: { [string]: Thing } = {}
+local index = Nearby.new()
+local gone: { [Thing]: true } = {}
+local blows: { Blow } = {}
+local leaving: { Thing } = {}
+local changed: { [Walls.Wall]: true } = {}
 
 -- Finds everything breakable in the place. Called once it is built.
 function Breaks.gather()
@@ -51,7 +65,7 @@ function Breaks.gather()
 		assert(not things[model.Name], `two breakable things are called {model.Name}`)
 		local middle, size = model:GetBoundingBox()
 		model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
-		things[model.Name] = {
+		local thing: Thing = {
 			Id = model.Name,
 			Model = model,
 			Home = model.Parent,
@@ -63,7 +77,10 @@ function Breaks.gather()
 			Part = part,
 			Announced = false,
 		}
+		things[model.Name] = thing
+		index:add(thing, middle, size / 2)
 	end
+	Walls.gather(workspace:WaitForChild("Place"))
 end
 
 function Breaks.named(id: string): Thing?
@@ -86,6 +103,11 @@ function Breaks.isWhole(thing: Thing): boolean
 	return thing.BackAt == nil
 end
 
+-- Does it break under a blow of this power without being meant?
+function Breaks.yields(thing: Thing, power: number): boolean
+	return thing.Strength <= power and not thing.Alone
+end
+
 local function gap(thing: Thing, at: Vector3): number
 	local own = thing.Middle:PointToObjectSpace(at)
 	return (own - own:Max(-thing.Half):Min(thing.Half)).Magnitude
@@ -94,7 +116,7 @@ end
 -- Everything whole within the radius that this power breaks. power 0: only what is flimsy.
 function Breaks.near(at: Vector3, radius: number, power: number): { Thing }
 	local found = {}
-	for _, thing in things do
+	for _, thing: Thing in index:find(at, radius) do
 		local enough = thing.Strength <= power or (thing.Flimsy and power == 0)
 		if enough and not thing.Alone and not thing.BackAt and gap(thing, at) <= radius then
 			table.insert(found, thing)
@@ -109,45 +131,72 @@ function Breaks.smash(list: { Thing }, from: Vector3, power: number, by: Fighter
 		if not thing.BackAt then
 			thing.BackAt = os.clock() + RULES.ReturnSeconds
 			thing.Announced = false
+			gone[thing] = true
 			table.insert(ids, thing.Id)
+			table.insert(leaving, thing)
+			Events.PlaceBroken:Fire(thing.Part, by)
+			Breaks.Broken:Fire(thing, by)
 		end
 	end
-	if #ids == 0 then
+	if #ids > 0 then
+		table.insert(blows, { Things = ids, From = from, Power = power })
+	end
+end
+
+-- Strikes walls. Returns whether anything broke; what didn't has cracked.
+function Breaks.strike(list: { Walls.Struck }, from: Vector3, force: number, by: Fighter?): boolean
+	local message: { any } = {}
+	for _, struck in list do
+		local through = Walls.strike(struck, force)
+		if through then
+			local set: Panels.Set = {}
+			for _, panel in through.Panels do
+				set[panel] = true
+			end
+			table.insert(message, through.Wall.Id)
+			table.insert(message, Panels.write(set))
+			changed[through.Wall] = true
+			Events.PlaceBroken:Fire(through.Wall.Part, by)
+		end
+	end
+	if #message > 0 then
+		table.insert(blows, { Walls = message, From = from, Power = force })
+	end
+	return #message > 0
+end
+
+-- The end of a step: one message, then the change.
+function Breaks.flush()
+	if #blows == 0 then
 		return
 	end
-	-- First the message, then the change: the clients still see what is about to break.
-	Net.tell("World", nil, { Kind = "Break", Ids = ids, From = from, Power = power })
-	for _, id in ids do
-		local thing = things[id]
-		Events.PlaceBroken:Fire(thing.Part, by)
+	for i = 1, #blows, MOST_BLOWS do
+		local some = table.move(blows, i, math.min(i + MOST_BLOWS - 1, #blows), 1, {})
+		Net.tell("World", nil, { Kind = "Break", Blows = some })
+	end
+	table.clear(blows)
+	for _, thing in leaving do
 		thing.Model.Parent = nil
-		Breaks.Broken:Fire(thing, by)
 	end
+	table.clear(leaving)
+	for wall in changed do
+		Walls.settle(wall)
+	end
+	table.clear(changed)
 end
 
-local function somebodyIn(thing: Thing): boolean
-	for _, fighter in Fighters.all() do
-		if gap(thing, fighter.Root.Position) < ROOM + 1 then
-			return true
-		end
-	end
-	return false
-end
-
-function Breaks.step()
+function Breaks.step(mayGrow: (Walls.Wall) -> boolean)
 	local now = os.clock()
 	local soon: { string } = {}
-	for _, thing in things do
-		local back = thing.BackAt
-		if not back then
-			continue
-		end
+	for thing in table.clone(gone) do
+		local back = thing.BackAt :: number
 		if not thing.Announced and now >= back - RULES.WarnBeforeReturnSeconds then
 			thing.Announced = true
 			table.insert(soon, thing.Id)
 		end
-		if now >= back and not somebodyIn(thing) then
+		if now >= back and People.clear(thing.Middle, thing.Half + Vector3.one * ROOM, 0) then
 			thing.BackAt = nil
+			gone[thing] = nil
 			thing.Model.Parent = thing.Home
 			Breaks.Returned:Fire(thing)
 		end
@@ -155,6 +204,7 @@ function Breaks.step()
 	if #soon > 0 then
 		Net.tell("World", nil, { Kind = "Return", Ids = soon })
 	end
+	Walls.step(now, mayGrow)
 end
 
 return Breaks

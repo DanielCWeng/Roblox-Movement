@@ -1,6 +1,8 @@
--- Wild Card's two pure modules, and that his data keeps the promises of docs/v3/characters/niemann.md.
+-- Wild Card's pure modules, and that his data keeps the promises of docs/v3/characters/niemann.md.
 local CardBag = require("../../src/shared/Core/CardBag")
+local Flaps = require("../../src/shared/Core/Flaps")
 local Niemann = require("../../src/shared/Characters/Niemann") :: any
+local Paced = require("../../src/shared/Core/Paced")
 local Scenes = require("../../src/client/Characters/Niemann/Scenes") :: any
 local ShowRounds = require("../../src/shared/Core/ShowRounds")
 
@@ -129,6 +131,42 @@ return function(T)
 			end
 			T.falsy(lastWords("Round") == lastWords("RoundLost"))
 			T.eq(#Scenes.Awakening.Shots, 6, "the reworded scene left the first one alone")
+		end)
+	end)
+
+	T.describe("Wild Card's results board", function()
+		T.it("starts with the old line and ends with the new one, however long they are", function()
+			for _, pair in { { "ROUND 1", "ROUND 1 LOST" }, { "KNIGHT VISITOR", "BYE" }, { "", "WILD CARD" } } do
+				T.eq(Flaps.text(pair[1], pair[2], 0), pair[1])
+				T.eq(Flaps.text(pair[1], pair[2], 1), pair[2])
+			end
+		end)
+		T.it("turns from the left, and a letter that stays the same doesn't turn", function()
+			local half = Flaps.text("AAAAAAAAAA", "BBBBBBBBBB", 0.5)
+			T.eq(half:sub(1, 1), "B")
+			T.eq(half:sub(-1), "A")
+			for step = 1, 9 do
+				T.eq(Flaps.text("ROUND 1", "ROUND 2", step / 10):sub(1, 6), "ROUND ")
+			end
+		end)
+		T.it("shows the same letters to everybody", function()
+			T.eq(Flaps.text("BORED KING", "WILD CARD", 0.4), Flaps.text("BORED KING", "WILD CARD", 0.4))
+		end)
+	end)
+
+	T.describe("The card that makes him faster", function()
+		local plain = { Id = "Somebody", Sprint = 30 }
+
+		T.it("changes how fast he is and nothing else", function()
+			local fast = Paced.of(plain, 1.1, 16, 26)
+			T.near(fast.Walk, 17.6)
+			T.near(fast.Sprint, 33)
+			T.eq(fast.Id, "Somebody")
+			T.eq(plain.Walk, nil)
+		end)
+		T.it("gives the same copy every time, and himself at the ordinary speed", function()
+			T.eq(Paced.of(plain, 1.1, 16, 26), Paced.of(plain, 1.1, 16, 26))
+			T.eq(Paced.of(plain, 1, 16, 26), plain)
 		end)
 	end)
 end

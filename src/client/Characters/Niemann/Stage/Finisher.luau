@@ -37,7 +37,7 @@ local function tap(stage: Stage)
 			touched = true
 			local finger = Hands.at(own, "Right")
 			Fx.star(finger, 1.6, GOLD)
-			Fx.ring(CFrame.lookAlong(finger, stage.Origin.LookVector), 3, 0.3, GOLD)
+			Fx.ring(CFrame.lookAlong(finger, stage.Origin.LookVector), 2.2, 0.18, GOLD)
 		end
 	end)
 end

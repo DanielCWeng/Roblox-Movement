@@ -156,12 +156,4 @@ return {
 	CurtainCall = CurtainCall,
 	Rollercoaster = Rollercoaster,
 	Swagger = Swagger,
-	RidesUp = clip(60, { { 0, SITS, "Spline" }, { 30, with(SITS, { Look = { 8, -14, 6 } }), "Spline" } }, {
-		Looped = true,
-		Face = "Grin",
-	}),
-	RidesDown = clip(60, { { 0, HANDS_UP, "Spline" }, { 30, with(HANDS_UP, { Look = { 14, 0, 0 } }), "Spline" } }, {
-		Looped = true,
-		Face = "Shout",
-	}),
 }

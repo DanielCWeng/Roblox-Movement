@@ -20,13 +20,15 @@ export type Tent = {
 
 local STRIPES = { Color3.fromRGB(98, 58, 178), Color3.fromRGB(255, 200, 84) }
 local OPEN = math.rad(116) -- how far a petal falls outwards
+local INWARDS = math.rad(88)
 local WALL, PEAK = 0.5, 1.42 -- heights, as shares of the radius
 local TIERS = 4
 local THICK = 0.6
 
 local Tent = {}
 
-function Tent.new(parent: Instance, radius: number, simple: boolean): Tent
+-- away: so many petals left and right of the front one fall inwards, for a camera that stands close in front of the tent.
+function Tent.new(parent: Instance, radius: number, simple: boolean, away: number?): Tent
 	local columns = if simple then 16 else 24
 	local pieces: { Piece } = {}
 	local tent: Tent = { Draw = nil :: any, Lamps = {}, Words = {}, Bulbs = {} }
@@ -131,8 +133,10 @@ function Tent.new(parent: Instance, radius: number, simple: boolean): Tent
 			local own = math.clamp(share * 1.5 - (piece.Column * 5 % columns) / columns * 0.5, 0, 1)
 			own = own * own * (3 - 2 * own)
 			local foot = at * CFrame.Angles(0, turn, 0) * CFrame.new(0, 0, -radius)
+			local fromFront = math.min(piece.Column - 1, columns + 1 - piece.Column)
+			local open = if away and fromFront <= away then -INWARDS else OPEN
 			table.insert(parts, piece.Part)
-			table.insert(frames, foot * CFrame.Angles(-OPEN * (1 - own), 0, 0) * piece.Offset)
+			table.insert(frames, foot * CFrame.Angles(-open * (1 - own), 0, 0) * piece.Offset)
 			piece.Part.Transparency = if piece.Order <= (keep or 1) then piece.Part.Transparency else 1
 		end
 		workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)

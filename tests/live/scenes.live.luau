@@ -78,7 +78,17 @@ return function(T)
 	end
 
 	local function start(scene: any, caster: any, victim: any)
-		if scene.Name == "Domain" then
+		if scene.Name == "Domain" and caster.Character.Awakening.Opens == "Domain" then
+			while arena:get("Fight.Domains").refusal(caster) do
+				arena.stage:advance(1)
+			end
+			arena:run(function()
+				caster.Eval.value = arena:get("Shared.Config").Fight.Eval.Max
+				caster.Eval.domainRetryAt = 0
+				assert(arena:get("Fight.Awakenings").press(caster))
+			end)
+			return
+		elseif scene.Name == "Domain" then
 			arena:run(function()
 				arena:get("Fight.Awakenings").give(caster)
 			end)
@@ -92,6 +102,22 @@ return function(T)
 		end)
 	end
 
+	-- The one with the screen plays the character whose scene it is.
+	local function become(id: string)
+		local mine = own()
+		if mine.Character.Id ~= id then
+			arena:run(function()
+				arena.fighters.spawn({
+					Player = mine.Player,
+					Character = id,
+					At = arena.fighters.feet(mine),
+					SafeSeconds = 0,
+				})
+			end)
+			arena.stage:advance(1)
+		end
+	end
+
 	T.describe("live scenes", function()
 		for _, scene in
 			{
@@ -99,9 +125,15 @@ return function(T)
 				{ Owner = "Gotham", Name = "Awakening", Seconds = 3.4, Alone = true },
 				{ Owner = "Shared", Name = "DoubleKingWalk", Seconds = 5.3 },
 				{ Owner = "Gotham", Name = "Domain", Seconds = 8 },
+				{ Owner = "Niemann", Name = "Finisher", Seconds = 3.4 },
+				{ Owner = "Niemann", Name = "Round", Seconds = 2.6 },
+				{ Owner = "Niemann", Name = "Awakening", Seconds = 4.3 },
+				{ Owner = "Niemann", Name = "Domain", Seconds = 6.55 },
 			} :: { any }
 		do
 			T.it(`{scene.Owner}'s {scene.Name} can be broken off anywhere`, function()
+				local who = if scene.Owner == "Shared" then "Gotham" else scene.Owner
+				become(who)
 				clear()
 				local before = look()
 				local round = 0
@@ -109,7 +141,7 @@ return function(T)
 				while at < scene.Seconds do
 					for _, role in if scene.Alone then { "Watcher" } else { "Caster", "Victim" } do
 						round += 1
-						local other = arena:fighter("Gotham", 100, 92, Vector3.new(100, 0, 100))
+						local other = arena:fighter(who, 100, 92, Vector3.new(100, 0, 100))
 						arena:frames(20)
 						local caster, victim = own(), other
 						if role ~= "Caster" then

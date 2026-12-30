@@ -17,8 +17,6 @@ local at = CFrame.new
 
 local Coaster = {}
 
-Coaster.Seat = 1.15 -- studs from the rail to the middle of somebody who sits in it, minus their legs
-
 -- Its root is between the rails under the middle of the car; it runs towards -z.
 function Coaster.car(parent: Instance?): Model
 	local parts: { BasePart } = {}

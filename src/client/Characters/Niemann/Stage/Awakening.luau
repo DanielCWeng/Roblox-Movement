@@ -152,7 +152,7 @@ local function out(stage: Stage)
 	folder.Name = "Tent"
 	folder.Parent = stage.Folder
 	stage.Maid:Add(folder)
-	local tent = Tent.new(folder, 24, false)
+	local tent = Tent.new(folder, 24, false, 4)
 	Tent.tell(tent, stage.Memory.Lamps or "LLLL", true)
 	Tent.say(tent, "STILL LEADING")
 	local at = stage.Origin * TENT_AT

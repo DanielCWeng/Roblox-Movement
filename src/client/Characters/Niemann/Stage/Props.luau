@@ -12,11 +12,9 @@ local Show = require("../World/Show")
 type Stage = ClientTypes.Stage
 
 local SELF = Characters.get("Niemann")
-local REJOIN = { From = Vector3.new(1.8, 1, -8), At = Vector3.new(0, 1.2, 0) } -- seen from his body
+local REJOIN = { From = Vector3.new(1.8, 1, -8), Behind = Vector3.new(0, 4, 13), At = Vector3.new(0, 1.2, 0) } -- seen from his body
 
 local Props = {}
-
-Props.Dark = Color3.fromRGB(12, 8, 26)
 
 function Props.smooth(t: number): number
 	t = math.clamp(t, 0, 1)
@@ -68,6 +66,10 @@ function Props.rejoin(stage: Stage)
 		local root = mine.Root.CFrame
 		workspace.CurrentCamera.CFrame = CFrame.lookAt(root * REJOIN.From, root * REJOIN.At)
 	else
+		if mine then -- the set is gone already, and their own camera only looks from the next picture on
+			local root = mine.Root.CFrame
+			workspace.CurrentCamera.CFrame = CFrame.lookAt(root * REJOIN.Behind, root * REJOIN.At)
+		end
 		Camera.give("Scene", 0)
 	end
 end

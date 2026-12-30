@@ -35,12 +35,12 @@ return Types.character({
 		Special = "Swagger",
 		Seconds = 30,
 		Params = {
-			HealPerSecond = 3,
+			HealPerSecond = 1.5, -- about half of what one opponent takes from him: it helps, it doesn't save him
 			DamageToEnd = 120, -- it ends early when so much has got through
 			Bulbs = 12,
 			-- What All the Stars Aligned adds when he comes home from it.
-			Won = { Seconds = 20, HealPerSecond = 9 },
-			Lost = { Seconds = 10, HealPerSecond = 5 },
+			Won = { Seconds = 10, HealPerSecond = 9 },
+			Lost = { Seconds = 5, HealPerSecond = 4 },
 		},
 	},
 	Domain = {

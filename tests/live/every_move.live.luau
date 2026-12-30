@@ -18,7 +18,7 @@ return function(T)
 	local kb: any
 
 	local function keyboard(): any
-		kb = kb or Keyboard.new({ ping = 0.05, fps = 12, title = false })
+		kb = kb or Keyboard.new({ ping = 0.05, fps = 20, title = false })
 		return kb
 	end
 

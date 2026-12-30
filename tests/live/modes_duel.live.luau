@@ -142,8 +142,16 @@ return function(T)
 			local function open(guest: any)
 				crowd:run(function()
 					awakenings.give(guest:fighter())
-					assert(awakenings.press(guest:fighter()))
 				end)
+				local why
+				local done = crowd:waitFor(2, function() -- as soon as their feet are on the board
+					return crowd:run(function()
+						local ok, reason = awakenings.press(guest:fighter())
+						why = reason
+						return ok
+					end)
+				end)
+				T.truthy(done, tostring(why))
 			end
 			local function isFree(): boolean
 				return #crowd.server.globals.workspace.Interiors:GetChildren() == 0

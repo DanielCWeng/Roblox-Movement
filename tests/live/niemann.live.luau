@@ -12,6 +12,7 @@ return function(T)
 	local fighters = arena.fighters
 	local globals = arena.server.globals
 	local events = arena:get("Events")
+	local PAYS = arena:get("Shared.Characters").get("Niemann").Awakening.Params
 
 	local deeds: { any } = {}
 	events.Deed:Connect(function(fighter, id, count, key)
@@ -377,7 +378,7 @@ return function(T)
 			local before = a.State.hp
 			deal(b, a, { Damage = 10, Stun = 5 }, "Squeeze") -- no ordinary healing beside his own
 			arena:frames(60)
-			T.near(a.State.hp - before, 3 - 10, 0.4)
+			T.near(a.State.hp - before, PAYS.HealPerSecond - 10, 0.4)
 			for i = 2, 11 do
 				arena:run(function()
 					a.State.hp = a.State.maxHp
@@ -539,8 +540,8 @@ return function(T)
 			home(a)
 			T.eq(b.Arena, "Town")
 			T.eq(a.Model:GetAttribute("Awake"), true)
-			T.near(left(a) - before, 20, 0.2, "the clock stood still, and 20 seconds more")
-			T.near(a.Memory.Leading.Heals, 9, 0.01)
+			T.near(left(a) - before, PAYS.Won.Seconds, 0.2, "the clock stood still, and then some more")
+			T.eq(a.Memory.Leading.Heals, PAYS.Won.HealPerSecond)
 			T.eq(a.Model:GetAttribute("Bulbs"), 12)
 			arena:frames(5)
 			T.eq(lamps(a), nil)
@@ -573,8 +574,8 @@ return function(T)
 			end
 			home(a)
 			T.eq(a.Model:GetAttribute("Awake"), true)
-			T.near(a.Memory.Leading.Heals, 5, 0.01)
-			T.near(left(a) - before, 10, 0.2)
+			T.eq(a.Memory.Leading.Heals, PAYS.Lost.HealPerSecond)
+			T.near(left(a) - before, PAYS.Lost.Seconds, 0.2)
 		end)
 
 		T.it("a blocked show move is a stop, and the clock ends a round", function()
@@ -636,8 +637,8 @@ return function(T)
 				return a.Arena == "Town"
 			end)
 			T.truthy(took <= 91, `{took} frames`)
-			T.near(left(a) - before, 20, 0.2)
-			T.eq(a.Memory.Leading.Heals, 9)
+			T.near(left(a) - before, PAYS.Won.Seconds, 0.2)
+			T.eq(a.Memory.Leading.Heals, PAYS.Won.HealPerSecond)
 		end)
 
 		T.it("they leave in the middle: no audience, no prize, home within a second and a half", function()
@@ -652,7 +653,7 @@ return function(T)
 			end)
 			T.eq(a.Model:GetAttribute("Awake"), true)
 			T.near(left(a), before, 0.2, "his own time is still there")
-			T.eq(a.Memory.Leading.Heals, 3)
+			T.eq(a.Memory.Leading.Heals, PAYS.HealPerSecond)
 		end)
 
 		T.it("he is knocked out in his own show: everybody goes home and nothing is paid", function()

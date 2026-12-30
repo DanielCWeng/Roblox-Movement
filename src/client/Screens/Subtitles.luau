@@ -63,7 +63,7 @@ local function place(shape: Shape.Shape): UDim2
 	elseif shape.Compact and not shape.Portrait then
 		return UDim2.new(0.44, 0, 1, -150) -- left of the skills
 	end
-	return UDim2.new(0.5, 0, 1, if shape.Portrait then -410 else -216)
+	return UDim2.new(0.5, 0, 1, if shape.Portrait then -410 else -250)
 end
 
 function Subtitles.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()

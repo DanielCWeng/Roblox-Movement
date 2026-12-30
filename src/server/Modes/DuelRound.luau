@@ -5,6 +5,7 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cuts = require("../Fight/Cuts")
 local Domains = require("../Fight/Domains")
 local DuelBoard = require("./DuelBoard")
 local Duels = require("./Duels")
@@ -157,9 +158,16 @@ function DuelRound.countdown(duel: Duel)
 			Emotes.show(fighter, "Bow", true) -- they stand too far apart to shake hands
 		end
 	end
-	local nextHold = 0
+	local nextHold, introduced = 0, duel.Score.Round ~= 1
 	DuelRound.waitUntil(duel, ends, nil, function()
 		local left = ends - Tell.now()
+		if not introduced and left <= RULES.CountdownSeconds then
+			introduced = true
+			local first, second = DuelRound.alive(duel.Sides[1]), DuelRound.alive(duel.Sides[2])
+			if first and second then
+				Cuts.entrance(first, second)
+			end
+		end
 		DuelBoard.write(duel.Board, `{math.clamp(math.ceil(left), 1, RULES.CountdownSeconds)}`)
 		if os.clock() >= nextHold then
 			nextHold = os.clock() + HOLD_AGAIN

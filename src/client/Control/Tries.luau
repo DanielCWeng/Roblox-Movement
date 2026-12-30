@@ -191,6 +191,14 @@ function Tries.sideOf(cast: Own.Cast): number
 	return 1
 end
 
+-- How far the target is along the way the body looks.
+function Tries.aheadOf(cast: Own.Cast): number?
+	if cast.Target and Own.Body then
+		return (cast.Target.Root.Position - Own.Body.Root.Position):Dot(Tries.lookOf(cast))
+	end
+	return nil
+end
+
 ------------------------------------------------------------------------------------------------
 -- The expected hit
 ------------------------------------------------------------------------------------------------

@@ -12,6 +12,7 @@ for _, part in
 		require("./Shared/Guarding"),
 		require("./Shared/Hurting"),
 		require("./Shared/Showing"),
+		require("./Shared/Acting"),
 	}
 do
 	for name, anim in part do

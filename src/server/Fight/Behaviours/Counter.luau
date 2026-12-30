@@ -44,6 +44,9 @@ return function(cast: FightTypes.Cast)
 			elseif not params.SendsProjectilesBack or cast.CaughtFamily ~= "Projectile" then
 				local into = (move.Counter :: any).Into
 				cast:Show(cast.MoveId .. "Caught", { Attacker = attacker.Id })
+				if cast.Fighter.Character.Lines.Counter then
+					cast:Say("Counter")
+				end
 				cast:Become(into)
 				return
 			end

@@ -192,4 +192,17 @@ function Paths.of(motion: Types.Motion): Path?
 	return nil
 end
 
+--[[
+	The leap somebody really makes. side: 1 or -1. ahead: how far his target is in front of him, nil without one.
+	The server and the client that jumps both ask here, so they agree.
+]]
+function Paths.leap(motion: any, side: number, ahead: number?): any
+	local leap = table.clone(motion)
+	leap.Side = (motion.Side or 0) * side
+	if motion.Beside and ahead then
+		leap.Distance = math.clamp(ahead, motion.Distance / 3, motion.Distance)
+	end
+	return leap
+end
+
 return Paths

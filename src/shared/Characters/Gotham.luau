@@ -70,7 +70,7 @@ return Types.character({
 				{ Damage = 5, At = 12, Stun = 44, Stop = 8, Guard = 15, KeepsString = true, Shake = "Medium" },
 			},
 			Facing = { Startup = "Camera", Active = "Target" },
-			Motion = { { Kind = "Leap", At = 3, Frames = 11, Distance = 12, Height = 1.5, Side = 6 } },
+			Motion = { { Kind = "Leap", At = 3, Frames = 11, Distance = 12, Height = 1.5, Side = 5, Beside = true } },
 			Air = "ForkStomp",
 			Chain = { From = 30, Into = { "M1", "Skill" } },
 			Labels = { "KEEPS M1" },

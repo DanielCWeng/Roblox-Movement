@@ -12,6 +12,7 @@ local Facing = require("./Facing")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Motion = require("./Motion")
 local Own = require("./Own")
+local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Players = game:GetService("Players")
 local Tries = require("./Tries")
 
@@ -72,8 +73,7 @@ local function motions(cast: Own.Cast, frame: number)
 		local motion = list[cast.NextMotion]
 		cast.NextMotion += 1
 		if motion.Kind == "Leap" and motion.Side then
-			motion = table.clone(motion)
-			motion.Side = (motion.Side :: number) * Tries.sideOf(cast)
+			motion = Paths.leap(motion, Tries.sideOf(cast), Tries.aheadOf(cast))
 		end
 		Motion.play(motion, Tries.lookOf(cast), cast.Id)
 	end

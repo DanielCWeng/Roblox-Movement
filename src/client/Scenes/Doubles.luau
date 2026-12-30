@@ -16,7 +16,7 @@ type Pose = KeyframeSampler.Pose
 
 export type Beat = { Pose: string, At: number, Speed: number, Fade: number, Mirror: boolean, From: number }
 
-local AWAY = CFrame.new(0, -3500, 0)
+local AWAY = CFrame.new(0, 12000, 0)
 
 local Doubles = {}
 

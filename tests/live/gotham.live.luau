@@ -34,6 +34,16 @@ return function(T)
 	end
 
 	T.describe("live Gotham", function()
+		T.it("the knight lands beside them, turns round and hits three times", function()
+			for _, distance in { 6, 10, 13, 16 } do
+				local a, b = pair(distance)
+				local full = b.State.hp
+				arena:cast(a, "KnightFork", b)
+				arena:finish(a, 120)
+				T.near(b.State.hp, full - 9, 0.6, `from {distance} studs`)
+			end
+		end)
+
 		T.it("the rook slams whoever is close and pays back what it cost", function()
 			local a, b = pair(3.5)
 			local full = b.State.hp
@@ -153,13 +163,8 @@ return function(T)
 			arena:finish(a)
 			local before = b.State.hp
 			T.eq(before, full, "out of reach")
+			a, b = pair(11)
 			awake(a)
-			arena:frames(60)
-			arena:run(function()
-				arena.fighters.place(a, CFrame.new(0, 0, 0))
-				arena.fighters.place(b, CFrame.new(0, 0, -11))
-			end)
-			arena:frames(2)
 			arena:cast(a, "M1_1", b)
 			arena:finish(a)
 			assert(b.State.hp < full, "still out of reach")

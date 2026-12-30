@@ -52,10 +52,11 @@ export type Hit = {
 export type FacingRule = "Camera" | "Locked" | "Target" | "Travel" | "Free"
 
 -- How a move carries its owner. Times are frames from the start of the move.
+-- Beside: a leap with a target goes only as far as the target is, and lands next to it.
 export type Motion =
 	{ Kind: "Step", At: number, Frames: number, Distance: number }
 	| { Kind: "Rush", At: number, Frames: number, Distance: number, Exit: number?, Steer: number?, StopAtTarget: boolean? }
-	| { Kind: "Leap", At: number, Frames: number, Distance: number, Height: number, Side: number? }
+	| { Kind: "Leap", At: number, Frames: number, Distance: number, Height: number, Side: number?, Beside: boolean? }
 	| { Kind: "Blink", At: number, Distance: number?, Behind: boolean? }
 	| { Kind: "Dive", At: number, Speed: number, Forward: number }
 	| { Kind: "Walk", At: number, Frames: number, Speed: number }

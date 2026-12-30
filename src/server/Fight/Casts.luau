@@ -14,6 +14,7 @@ local Fighters = require("./Fighters")
 local Hitbox = require("./Hitbox")
 local Hits = require("./Hits")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
+local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Place = require("../World/Place")
 local Projectiles = require("./Projectiles")
 local Push = require("../Body/Push")
@@ -169,6 +170,11 @@ local function sideOf(run: Run): number
 	return 1
 end
 
+local function aheadOf(run: Run): number?
+	local target = run.Cast.Target
+	return target and (target.Root.Position - run.Cast.Fighter.Root.Position):Dot(run.Look)
+end
+
 local function blink(run: Run, motion: any)
 	local cast = run.Cast
 	local fighter = cast.Fighter
@@ -202,9 +208,8 @@ local function carry(run: Run)
 		if motion.Kind == "Blink" then
 			blink(run, motion)
 		else
-			if motion.Side then
-				motion = table.clone(motion)
-				motion.Side *= sideOf(run)
+			if motion.Kind == "Leap" and motion.Side then
+				motion = Paths.leap(motion, sideOf(run), aheadOf(run))
 			end
 			Push.motion(cast.Fighter, motion, run.Look)
 		end

@@ -47,6 +47,20 @@ local function watch(path: any, late: number, stays: boolean?): { { Along: numbe
 end
 
 return function(T)
+	T.describe("a leap with a side", function()
+		local leap = { Kind = "Leap", At = 3, Frames = 11, Distance = 12, Height = 1.5, Side = 5, Beside = true }
+		T.it("goes as far as the target is, and never farther than it can", function()
+			T.eq(Paths.leap(leap, -1, 8).Distance, 8)
+			T.eq(Paths.leap(leap, -1, 8).Side, -5)
+			T.eq(Paths.leap(leap, 1, 40).Distance, 12)
+			T.eq(Paths.leap(leap, 1, 0).Distance, 4)
+		end)
+		T.it("goes all the way when nobody is there, and leaves the data alone", function()
+			T.eq(Paths.leap(leap, 1, nil).Distance, 12)
+			T.eq(leap.Side, 5)
+		end)
+	end)
+
 	T.describe("paths", function()
 		T.it("every dash covers its distance and only gets slower", function()
 			for kind, dash in

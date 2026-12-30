@@ -25,7 +25,7 @@ local GHOST_EVERY = 3 / FPS
 
 local Bearing = {}
 
-local blocking: { [Body]: boolean } = {}
+local blocking: { [Body]: ClientTypes.Maid } = {}
 local ghosts: { [Body]: Ghosts } = {}
 local marks: { [Body]: { [string]: Drawn } } = {}
 local auras: { [Body]: ClientTypes.Maid } = {}
@@ -68,13 +68,16 @@ end
 
 local function stance(body: Body)
 	local up: boolean = if body.IsLocal then Predict.isBlocking() else body.Model:GetAttribute("Blocking") == true
-	if up ~= (blocking[body] or false) then
-		blocking[body] = up
-		if up then
-			Animator.play(body, "Block", "Stance", { Upper = true, Hold = true, FadeSeconds = 0.05 })
-		else
-			Animator.stop(body, "Stance", 0.1)
-		end
+	local maid = blocking[body]
+	if up and not maid then
+		maid = Trove.new() :: any
+		blocking[body] = maid
+		Animator.play(body, "Block", "Stance", { Upper = true, Hold = true, FadeSeconds = 0.05 })
+		Cues.run({ Body = body, Name = "Block", At = body.Root.CFrame, Mine = body.IsLocal, Maid = maid })
+	elseif maid and not up then
+		blocking[body] = nil
+		Animator.stop(body, "Stance", 0.1)
+		maid:Clean()
 	end
 end
 
@@ -206,6 +209,9 @@ function Bearing.step(dt: number)
 end
 
 function Bearing.forget(body: Body)
+	if blocking[body] then
+		blocking[body]:Clean()
+	end
 	blocking[body], ghosts[body] = nil, nil
 	for _, drawn in marks[body] or {} :: { [string]: Drawn } do
 		drawn.Maid:Clean()

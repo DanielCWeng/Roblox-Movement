@@ -50,7 +50,7 @@ function Floor.crack(at: Vector3, radius: number, seconds: number?)
 			local direction = CFrame.Angles(0, math.rad(90 * (way + side)), 0) * Vector3.new(0, 0, -1)
 			local nextPoint = point + direction * GRID * random:NextNumber(0.7, 1.15)
 			table.insert(lines, {
-				Part = Pool.take("Block", Vector3.one * 0.05, CFrame.new(0, -4000, 0), { Color = dark }),
+				Part = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = dark }),
 				From = point,
 				To = nextPoint,
 				Wide = 0.34 * (1 - (step - 1) / steps) + 0.08,
@@ -68,7 +68,7 @@ function Floor.crack(at: Vector3, radius: number, seconds: number?)
 			local size = Vector3.new(1, 0.5, 1) * (radius * random:NextNumber(0.13, 0.24) + 0.3)
 			local place = CFrame.Angles(0, angle, 0) * CFrame.new(0, 0, -radius * random:NextNumber(0.62, 0.95))
 			table.insert(slabs, {
-				Part = Pool.take("Block", size, CFrame.new(0, -4000, 0), {
+				Part = Pool.take("Block", size, Pool.Away, {
 					Color = ground.Color:Lerp(EBONY, random:NextNumber(0.05, 0.3)),
 					Material = ground.Material,
 				}),
@@ -122,8 +122,7 @@ function Floor.dust(at: Vector3, size: number)
 		local far = size * random:NextNumber(0.55, 1.1)
 		local big = size * random:NextNumber(0.16, 0.34)
 		local spin = random:NextNumber(-2, 2)
-		local part =
-			Pool.take("Block", Vector3.one * 0.1, CFrame.new(0, -4000, 0), { Color = color, Transparency = 0.5 })
+		local part = Pool.take("Block", Vector3.one * 0.1, Pool.Away, { Color = color, Transparency = 0.5 })
 		Timeline.add(random:NextNumber(0.35, 0.6), function(t)
 			local grow = 0.4 + 0.6 * out(t)
 			part.Size = Vector3.new(big * grow, big * grow * 0.75, big * grow)

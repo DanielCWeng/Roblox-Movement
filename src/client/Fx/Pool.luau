@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Pool: the parts effects are drawn with. Owner: CORE_KIT. Making and destroying hundreds of parts a second would stutter,
-	so they are kept and lent out. Whoever takes one gives it back; a part that is not in use waits far below the map.
+	so they are kept and lent out. Whoever takes one gives it back; what is not in use waits at Pool.Away.
 ]]
 
 export type Kind = "Block" | "Ball" | "Cylinder" | "Wedge"
@@ -11,10 +11,12 @@ export type Look = {
 	Transparency: number?,
 }
 
-local AWAY = CFrame.new(0, -4000, 0)
 local KEEP = 220 -- of each kind; more than that are destroyed when they come back
 
 local Pool = {}
+
+-- Far above the map, out of everyone's sight. Not below it: whatever falls that deep is destroyed by the engine.
+Pool.Away = CFrame.new(0, 20000, 0)
 
 local free: { [string]: { BasePart } } = { Block = {}, Ball = {}, Cylinder = {}, Wedge = {} }
 local kindOf: { [BasePart]: Kind } = {}
@@ -66,7 +68,7 @@ function Pool.give(part: BasePart)
 		kindOf[part] = nil
 		part:Destroy()
 	else
-		part.CFrame = AWAY
+		part.CFrame = Pool.Away
 		part.Transparency = 1
 		table.insert(free[kind], part)
 	end

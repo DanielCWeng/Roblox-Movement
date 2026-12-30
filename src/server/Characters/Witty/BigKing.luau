@@ -168,6 +168,7 @@ end
 
 function BigKing.awakened(fighter: Fighter)
 	fighter.Memory.KingDue = true
+	Events.Deed:Fire(fighter, "OneScream", 1)
 end
 
 function BigKing.calmed(fighter: Fighter)

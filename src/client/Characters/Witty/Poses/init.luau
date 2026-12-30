@@ -7,6 +7,7 @@ local PARTS = {
 	require("@self/Skills"),
 	require("@self/Awake"),
 	require("@self/Acting"),
+	require("@self/Show"),
 }
 
 local all = {}

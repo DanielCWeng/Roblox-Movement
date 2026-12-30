@@ -148,8 +148,7 @@ local function drop(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.looksBack(stage)
-	stage:Pose(1, "PatsKnight")
+	Props.handsBack(stage, "PatsKnight")
 end
 
 return {

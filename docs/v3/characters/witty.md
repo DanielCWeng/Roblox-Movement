@@ -65,25 +65,42 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Pawn Storm** | Blows a small horn made of a pawn | Six knee-high pawns with antennae run in a wedge, jump on ankles, hang on | Tiny feet on wood. Each pops into squares when hit: any M1 clears one | Survivors salute him and run home |
+| **Pawn Storm** | Blows a small horn made of a pawn | Six knee-high pawns with antennae run in a wedge, jump on ankles, hang on: a bite each and a slow walk, never a stagger | Tiny feet on wood. Each pops into squares when hit: one M1 clears everyone that hangs on | Survivors salute him and run home |
 | **from below** | (inside the pool) bubbles rise | The pawns lift him out as a fountain | Green ring, splash of squares | He stands on their shoulders for a moment |
-| **Alien Gambit** | Kisses the knight on the head and throws it like a paper plane | The ghost knight jumps in an L through the air, lands, looks at them, goes off | Three clicks speeding up, then a soft WHUMP and a green dome. From behind: `!!` | One horseshoe spinning on the floor |
+| **Alien Gambit** | Kisses the knight on the head and throws it like a paper plane | The ghost knight jumps in an L, drawn on the floor as an arrow, lands, looks at them, goes off. One second of walking gets you out | Three clicks speeding up, then a soft WHUMP and a green dome. From behind: `!!` | One horseshoe spinning on the floor |
 | **Ride the Knight** | Grabs the tail | Sits backwards on it, one arm up | The camera swings low along the jump | A small hop off, bow |
 | **Tractor Beam** | Points at the sky, then at them | A narrow green cone from above drags them on tiptoe towards him | Wavering tone going up; grass and dust lift in the beam | The mark fades: a crop circle the size of a plate |
 | **Martian Gambit** | Both hands: beam in one, knight in the other | They are pulled into the jump | "Second idea!" Two effects cross in an X at the point of contact, FOV punch | A smoking L on the floor |
 | **Loyal Knight** | Whistles, pats his leg | A waist-high ghost knight trots beside him; on order it charges, the third time it does not come back | Order 1 hoof kick, 2 head butt, 3 it looks back at him, bows, jumps | "Still... a good sacrifice." A small wreath of squares |
-| **Bonjour** | Tips an invisible hat | Sinks into a flat pool of green light; only the antennae stick out and travel | Muffled underwater sound for him; the antennae are the tell for everybody else | Comes up behind someone, "Bonjour." |
+| **Bonjour** | Tips an invisible hat | Sinks into a flat pool of green light; only the antennae stick out and travel | Muffled underwater sound for him; the antennae are the tell for everybody else | Comes up behind someone, "Bonjour." Skill 1 in the pool brings the pawns up under him |
 
-**Awakened, The Big King.** A dark wooden king, 15 studs tall, brass cross, two green eyes. In the scene it is as tall as the sky; then it
-squeezes itself down with a cork-pop to fit the board. It is a body in the world: 150 health, walks to where he points at 13
-studs per second with a step every 0.55 s that everyone near feels. Small hits do less to it if you repeat them (25 %
-less each time the same move hits, at most 60 %): use different moves. If it is destroyed the awakening ends. It does not like
-its owner at its feet: 6 damage if he stands there.
+### His helpers
+
+Everything he calls is a chess piece with short legs and its own idea of the job, so that nobody has to read a label to know what is
+coming:
+
+- **Pawns** (bone white, on their own two feet) are a crowd: they slow and annoy, and wait until the victim has finished what it is doing.
+- **Ghost knights** (green glass) are messages: they gallop, and go off or go home.
+- **The loyal knight** (green glass, blue bridle) is a dog: it trots at his side, does as it is told three times and stays there the third time.
+  Its cooldown starts when it is gone and is never shorter than 8 s.
+- **The Big King** (ebony) is weather.
+
+A guard stops a helper like any other hit. A parry pops the helper, and its owner doesn't stagger: he stood somewhere else.
+
+Order of buttons: **3 then 2** turns the beam into Martian Gambit if skill 2 is ready; if it isn't, the beam simply goes on. **2 then 2**
+(frames 21 to 35) is the ride.
+
+**Awakened, The Big King.** A dark wooden king, 15 studs tall, brass cross, two green eyes, white moustache, and two mitten hands that float
+beside him. In the scene he is as tall as the sky; then he ducks, and comes up on the board in a size that fits. His health hangs under the moustache; grey
+means he shrugged that one off. In front of his friend's own camera he turns to glass, and the bar goes. He is a body in the world: 150 health, walks to where he points at 13
+studs per second with a step every 0.55 s that everyone near feels. Small hits do less to him if you repeat them (25 %
+less each time the same move hits, at most 60 %): use different moves. Beaten, he goes over like a tree and the awakening ends; when time is
+up he sinks, waving. He does not like his friend at his feet: 6 damage for standing there.
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Stomp!** | The king rocks back on its rim | The base comes down | A round shadow grows for 26 frames; Heavy shake by distance; plates and glasses jump all over town | A ring of cracked squares, 3 s |
-| **Sweep!** | Takes the cross off its head like a hat | One slow swing at knee height | Air bends in front of it; jump it | Puts the cross back on, crooked |
+| **Stomp!** | The king rocks back on his rim and hops to the point | The base comes down | A round shadow grows for 26 frames; Heavy shake by distance; plates and glasses jump all over town | A ring of cracked squares, 3 s |
+| **Sweep!** | Takes the cross off his head like a hat | One slow swing at knee height | Air bends in front of it; jump it | Puts the cross back on, crooked |
 | **Throw Me!** | Bends down, he climbs into the hand | He flies, arms spread, screaming without sound | The silence is the joke: 20 frames with no sound, then the hit | He gets up first and is thrilled |
 | **Castling** | Both turn to each other | They have swapped places | A clean double "tock" | Two squares glow where they stood |
 
@@ -91,18 +108,19 @@ its owner at its feet: 6 damage if he stands there.
 
 Up to 25 % more damage the closer he is to nothing, full at a fifth of his health. The antennae show it: they stand up
 straighter and glow. Things that belong to him go on when he is hit; that is his whole defence. Every knight that gives itself up adds a
-wreath (at most three) under his health bar; in his domain they count towards the finisher.
+wreath (at most three) to his lanyard, where everybody can count them; in his domain they count towards the five.
 
 ## Domain, scenes
 
 The Mothership: rules in [CHARACTERS.md](../CHARACTERS.md#4-domains-in-play), staging in [scenes/witty.md](../scenes/witty.md). Squares the
-beam will cross glow 0.8 s before. Gravity is low only inside the beam.
+beam will cross glow 0.8 s before. Gravity is low only inside the beam. Knights that hit somebody count towards the five as well; the great
+knight that comes for the fifth never kills by itself. The Big King comes along if he is on the board.
 
 ## Win, emotes, first words
 
-- **Win pose:** offers the knight to the loser with both hands, then to the camera. Nobody takes it. He is happy anyway.
+- **Win pose:** offers the knight to the loser with both hands, then to the camera. Nobody takes it. He hugs it, happy anyway.
 - **Emotes:** Silent Scream (total silence within 10 studs for its two seconds, music included), Feed the Knight, Beam Me Up (hovers), A
-  Present (holds out a knight; another player can take it with E and gets a small bow).
+  Present (a box with a bow; a small knight jumps out and moves in on top of the nearest person's head).
 
 ## Playing him, playing against him
 

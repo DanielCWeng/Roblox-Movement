@@ -85,6 +85,7 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.8,
+				Stand = {}, -- the fighters themselves are there again
 				Ease = "InOut",
 				Out = "Blend",
 			},
@@ -145,6 +146,7 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.4,
+				Stand = {}, -- the fighters themselves are there again
 				Ease = "InOut",
 				Out = "Blend",
 			},
@@ -197,6 +199,7 @@ return {
 			{
 				Name = "Hand back",
 				Seconds = 0.4,
+				Stand = {}, -- the fighters themselves are there again
 				Ease = "InOut",
 				Out = "Blend",
 			},

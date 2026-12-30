@@ -6,7 +6,9 @@ for _, part in
 	{
 		require("@self/Body"),
 		require("@self/Storm"),
+		require("@self/Bonjour"),
 		require("@self/Gambits"),
+		require("@self/Beam"),
 		require("@self/Loyal"),
 		require("@self/King"),
 		require("@self/Orders"),

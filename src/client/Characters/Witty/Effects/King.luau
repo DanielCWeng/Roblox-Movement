@@ -1,10 +1,10 @@
 --!strict
 -- The Big King in the fight: how he walks, hops, sweeps, picks somebody up, and falls over.
 
-local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
 local Camera = require("../../../View/Camera")
 local ClientTypes = require("../../../ClientTypes")
+local Company = require("../Company")
 local Doubles = require("../../../Scenes/Doubles")
 local Fx = require("../../../Fx/Fx")
 local Giant = require("../Giant")
@@ -21,7 +21,6 @@ local SWAY = 5 -- degrees he rolls from rim to rim as he walks
 local BAR_AT = 0.4 -- of his height
 local STOUT = 3.6 -- studs from his middle that a line of sight has to keep away
 local SEE_THROUGH = 0.75
-local OWN_CAMERA = 40 -- studs; further off the camera is in a scene, not behind the player
 local rest = Giant.Rest
 
 local function sound(name: string, at: Vector3)
@@ -104,24 +103,6 @@ end
 -- The body in the world
 ------------------------------------------------------------------------------------------------
 
--- He is as wide as a door and stands next to his friend: whoever has him between the camera and their own fighter
--- looks through him.
-local function blocksView(feet: Vector3): boolean
-	local own = Bodies.mine()
-	if not own then
-		return false
-	end
-	local flat = Vector3.new(1, 0, 1)
-	local eye = workspace.CurrentCamera.CFrame.Position * flat
-	local way = own.Root.Position * flat - eye
-	local far = way.Magnitude
-	if far < 0.1 or far > OWN_CAMERA then
-		return false
-	end
-	local along = math.clamp((feet * flat - eye):Dot(way.Unit), 0, far)
-	return along < far and (eye + way.Unit * along - feet * flat).Magnitude < STOUT
-end
-
 type Act = { Name: string, At: number, Data: any }
 
 local function bigKing(cue: Cue)
@@ -130,6 +111,7 @@ local function bigKing(cue: Cue)
 	cue.Maid:Add(king.Model)
 	local bar = KingBar.on(king.Model, cue.Body)
 	cue.Maid:Add(bar.Gui)
+	local isHere = Company.keep(cue.Body, king.Model)
 	local age, foot = 0, 1
 	local last, walked = cue.At.Position, 0
 	local act: Act = { Name = "KingArrives", At = 0, Data = {} }
@@ -158,6 +140,9 @@ local function bigKing(cue: Cue)
 	end)
 	cue.Data.Each(function(where: CFrame, dt: number)
 		age += dt
+		if not isHere(where.Position) then
+			return
+		end
 		walked += ((where.Position - last) * Vector3.new(1, 0, 1)).Magnitude
 		last = where.Position
 		local feet = where
@@ -230,7 +215,7 @@ local function bigKing(cue: Cue)
 		bar.Place(feet.Position + Vector3.new(0, BAR_AT * height + (stance.Lift or 0), 0))
 		-- A scene of his friend's is his friend's.
 		local isOff = Doubles.isCovered(cue.Body)
-		local blocks = blocksView(feet.Position)
+		local blocks = Company.isInFront(feet.Position, STOUT)
 		bar.Gui.Enabled = not isOff and not blocks
 		king:Fade(if isOff then 1 elseif blocks then SEE_THROUGH else 0)
 		king:Tint(if age - hurt < 0.09 and hurt >= 0 then 0.7 else 0)

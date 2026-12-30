@@ -45,6 +45,22 @@ return function(T)
 		arena:frames(150)
 	end
 
+	-- The player who watches plays this character from here on.
+	local function become(character: string)
+		local current = own()
+		if current.Character.Id ~= character then
+			arena:run(function()
+				arena.fighters.spawn({
+					Player = current.Player,
+					Character = character,
+					At = CFrame.new(100, 0, 100),
+				})
+				arena.fighters.endProtection(own())
+			end)
+			arena:frames(60)
+		end
+	end
+
 	-- What a scene changes on the screen of whoever is in it.
 	local function look(): { [string]: any }
 		local seen: { [string]: any } = {
@@ -99,17 +115,22 @@ return function(T)
 				{ Owner = "Gotham", Name = "Awakening", Seconds = 3.4, Alone = true },
 				{ Owner = "Shared", Name = "DoubleKingWalk", Seconds = 5.3 },
 				{ Owner = "Gotham", Name = "Domain", Seconds = 8 },
+				{ Owner = "Witty", Name = "Finisher", Seconds = 3.6 },
+				{ Owner = "Witty", Name = "Awakening", Seconds = 3.8, Alone = true },
+				{ Owner = "Witty", Name = "Domain", Seconds = 8 },
 			} :: { any }
 		do
 			T.it(`{scene.Owner}'s {scene.Name} can be broken off anywhere`, function()
 				clear()
+				local character = if scene.Owner == "Shared" then "Gotham" else scene.Owner
+				become(character)
 				local before = look()
 				local round = 0
 				local at = 0.3
 				while at < scene.Seconds do
 					for _, role in if scene.Alone then { "Watcher" } else { "Caster", "Victim" } do
 						round += 1
-						local other = arena:fighter("Gotham", 100, 92, Vector3.new(100, 0, 100))
+						local other = arena:fighter(character, 100, 92, Vector3.new(100, 0, 100))
 						arena:frames(20)
 						local caster, victim = own(), other
 						if role ~= "Caster" then

@@ -379,8 +379,14 @@ return function(T)
 		end)
 
 		T.it("the Big King comes with the awakening and leaves with it", function()
+			local screams = 0
+			local link = events.Deed:Connect(function(_, name)
+				screams += if name == "OneScream" then 1 else 0
+			end)
 			local a, _, king = giant(30)
+			link:Disconnect()
 			assert(king, "no giant")
+			T.eq(screams, 1, "for the title")
 			arena:run(function()
 				awakenings.stop(a)
 			end)

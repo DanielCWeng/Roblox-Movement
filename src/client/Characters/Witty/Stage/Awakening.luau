@@ -133,8 +133,7 @@ local function isntHeGreat(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.looksBack(stage)
-	stage:Pose(1, "OpensArms", { From = 0.5 })
+	Props.handsBack(stage, "OpensArms", 0.5)
 	local giant = colossus(stage)
 	stage:Each(function(t)
 		local u = math.clamp(t / DUCKS, 0, 1)

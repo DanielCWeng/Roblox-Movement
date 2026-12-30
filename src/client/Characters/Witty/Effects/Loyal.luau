@@ -3,6 +3,7 @@
 
 local Bodies = require("../../../Bodies")
 local ClientTypes = require("../../../ClientTypes")
+local Company = require("../Company")
 local Fx = require("../../../Fx/Fx")
 local Glow = require("../Glow")
 local Hands = require("../../../Moves/Hands")
@@ -52,6 +53,7 @@ local function loyalKnight(cue: Cue)
 	cue.Maid:Add(steed.Model)
 	local age, walked, last, slow = 0, 0, cue.At.Position, 0
 	local act: string?, actAt, data = nil, 0, {} :: any
+	local isHere = Company.keep(cue.Body, steed.Model)
 	Glow.cropCircle(cue.At.Position, 2.2, 0.8)
 	Fx.squares(CFrame.lookAlong(cue.At.Position, Vector3.yAxis), 9, 13, Paint.Green)
 	sound("Neigh", cue.At.Position)
@@ -63,6 +65,9 @@ local function loyalKnight(cue: Cue)
 	end)
 	cue.Data.Each(function(at: CFrame, dt: number)
 		age += dt
+		if not isHere(at.Position) then
+			return
+		end
 		local moved = ((at.Position - last) * Vector3.new(1, 0, 1)).Magnitude
 		last = at.Position
 		walked += moved * STRIDE

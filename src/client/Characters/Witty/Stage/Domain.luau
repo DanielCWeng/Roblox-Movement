@@ -258,7 +258,9 @@ local function perfect(stage: Stage)
 end
 
 return {
-	["Hand back"] = Props.looksBack,
+	["Hand back"] = function(stage)
+		Props.handsBack(stage)
+	end,
 	["He's laughing"] = laughing,
 	["A gift"] = aGift,
 	["It falls up"] = itFallsUp,

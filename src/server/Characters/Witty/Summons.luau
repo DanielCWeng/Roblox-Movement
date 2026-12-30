@@ -44,7 +44,7 @@ function Summons.connected(outcome: string): boolean
 	return outcome == "Hit" or outcome == "GuardBreak"
 end
 
--- Knights given since the last K.O. The Mothership counts them; the wreaths under his health bar are the attribute.
+-- Knights given since the last K.O. The Mothership counts them; the wreaths on his lanyard are the attribute.
 function Summons.given(fighter: Fighter): number
 	return fighter.Memory.Given or 0
 end

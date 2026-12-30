@@ -92,7 +92,7 @@ A tram shaped like a rook on its side, 12 wide, 14 high, 30 long, on a dead stra
 ## 4. Edges and backdrop
 
 - **Rim** 6 high, 8 wide: you can walk on it. Behind it the invisible wall, 160 high. Nobody falls off by walking; launched fighters bounce off the wall (that counts as a wall hit).
-- If somebody still gets below y = -40, they are put back at the nearest free spot without a K.O.
+- Whoever still gets off the map (3 studs behind the rim, or below y = -10 outside the drawer) is knocked out at once and comes back like after any K.O.; dummies and partners are put back.
 - **The study around it**, only on clients, about 600 parts (most of them books on shelves), no collision, no shadows: a table edge and a carpet far below, a bookshelf wall 700 studs away, a window in the west with the low sun (this is the "sky": dusty light), a table lamp of 180 studs in the north-east,
   a mug in the south-east with steam, two notebooks and a pencil as hills in the south, four pieces of the real size in the north, a cat's tail that hangs into the picture from above once in ten minutes and then goes away again.
 - Fill between districts: pencils, dominoes, paper clips, buttons, spools as benches and fences. No empty area larger than 40 × 40 outside the Board.
@@ -106,7 +106,7 @@ A tram shaped like a rook on its side, 12 wide, 14 high, 30 long, on a dead stra
 
 ## 6. Secrets
 
-Each gives 200 Pawns once, a card and a line in the album; all five: the badge and the title "Looked Under the Table".
+Each gives 200 Pawns once, a card and a line in the album; all nine: the badge and the title "Looked Under the Table".
 
 | Id | Where | How |
 |---|---|---|
@@ -115,6 +115,10 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 | WrongRook | The crooked rook at the Board | Straighten it: hit it four times from the south, then it stands straight for a minute and all others are crooked |
 | ColdLight | The Cold Room with all four lamps broken: something is written on the wall that can only be read in the dark: "Good. Now we can play." | |
 | LastPage | The highest book in Opening Theory: the last page can be opened. It's empty, except for a small drawing of six pieces holding hands and drawn while you watch | Hold E for 3 s, during which someone will usually hit you |
+| Promotion | The Board | Walk one file from the first rank to the last without leaving it, at the pace of a pawn (5 to 40 s: a sprint is too fast, stop now and then) |
+| MateInOne | A table at the north edge, behind Flagfall | "White to move": play the rook to the last rank, and the black king tips over |
+| Stalemate | A table in the north-east corner, behind Studio Row | Black has no move and isn't in check: shake hands |
+| Resigned | A king lying on his side in the south-west corner, behind the Cold Room | Stand him up. Nobody should resign that early |
 
 ## 7. Duel boards and domain slots
 
@@ -129,7 +133,7 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 | `server/World/PlaceSystem.luau` | Calls the builders, all at once before anybody is there; keeps the model `workspace.Place`. `Config.Place.Empty` leaves only table and Board, for tests of the fight |
 | `shared/MapKit/*.luau` | How things are made: `Paint` (colours by name and shade: "Maple-"), `Bench` (blocks, discs, rods at a place; what breaks), `Carpentry`, `Signs`, `Stationery`. Shared, because the client builds backdrop, tram and gears with it |
 | `server/World/Standing.luau` | Chess pieces that stand on the map, from the outlines of `client/Model/Pieces` |
-| `server/World/Districts/<Key>.luau` | One file per district, returns `function(folder, at: CFrame)`. Named like the keys in `Config.Place.Districts`; `Ground`, `Rim`, `Tracks`, `Fill`, `Drawer` belong to none |
+| `server/World/Districts/<Key>.luau` | One file per district, returns `function(folder, at: CFrame)`. Named like the keys in `Config.Place.Districts`; `Ground`, `Rim`, `Tracks`, `Fill`, `Drawer`, `Riddles` belong to none |
 | `shared/Core/Clockwork.luau` | Where Express, pendulum and weights are at a given server time. Server and client ask the same function |
 | `shared/Core/Regions.luau` | Which district a point is in |
 | `server/World/Breaks.luau`, `Throwables.luau`, `FreeSpot.luau`, `DuelBoards.luau`, `Prompts.luau` | What there is and what may be done with it; `Place.luau` is the door for other lanes |
@@ -146,7 +150,7 @@ Each gives 200 Pawns once, a card and a line in the album; all five: the badge a
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
 - `Place.spawnPoint`, `freeSpot`, `breakAt`, `throwableNear`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` keep their form; other lanes call them.
 
-**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 463, Rim 114, Tracks 210, Fill 824, Drawer 129: 4365. A duel board 311. On each client 850 more: the study 592, props 122, clockwork 84, tram 48. 16 lamps, two of them with shadows (reading lamp, Cold Room). In the picture of a phone at once, from the corners and edges: at most 2496 (`map_view`; without far detail it would be 5134).
+**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Ground 463, Rim 114, Tracks 210, Fill 824, Drawer 129, Training 102, Riddles 121: 4486. A duel board 311. On each client 850 more: the study 592, props 122, clockwork 84, tram 48. 16 lamps, two of them with shadows (reading lamp, Cold Room). In the picture of a phone at once, from the corners and edges: at most 2496 (`map_view`; without far detail it would be 5134).
 
 ## 9. How it is checked
 

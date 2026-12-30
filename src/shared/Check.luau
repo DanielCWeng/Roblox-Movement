@@ -22,6 +22,11 @@ function Check.integer(value: any): boolean
 	return finite(value) and value % 1 == 0
 end
 
+-- User ids have long since passed ten billion, far more than any position or time in the game.
+function Check.id(value: any): boolean
+	return type(value) == "number" and value % 1 == 0 and math.abs(value) < 2 ^ 53
+end
+
 function Check.boolean(value: any): boolean
 	return type(value) == "boolean"
 end

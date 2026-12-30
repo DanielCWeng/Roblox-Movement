@@ -150,6 +150,7 @@ function Health.take(victim: Fighter, amount: number, source: string, mayKill: b
 			note(victim, by, taken)
 			gainEval(by, taken, true)
 		end
+		Events.Hurt:Fire(victim, taken, source, by)
 	end
 	return taken, killed
 end

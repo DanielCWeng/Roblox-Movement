@@ -77,12 +77,12 @@ function Stationery.book(bench: Bench, width: number, height: number, depth: num
 	end
 	if book.Title then
 		local plate = bench:block(
-			Vector3.new(long * 0.7, height * 0.62, 0.1),
+			Vector3.new(long * 0.8, height * 0.86, 0.1),
 			face * CFrame.new(0, 0, -back / 2 - 0.03),
 			Paint.darker(Paint.darker(book.Cover)),
 			DRAWN
 		)
-		Signs.write(plate, Enum.NormalId.Front, book.Title, { Color = book.Ink or "Ivory", Fill = 0.74 })
+		Signs.write(plate, Enum.NormalId.Front, book.Title, { Color = book.Ink or "Ivory", Fill = 0.92 })
 	end
 	shell.Name = "Spine"
 end

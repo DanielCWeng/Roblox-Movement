@@ -1,0 +1,377 @@
+--!strict
+--[[
+	Characters: all six on the shelf under the lamp; the chosen one steps forward and says something. Beside them who that
+	is and what they can do, and every move is shown on the figure when one points at it. Fight changes at once.
+
+	It opens before the server has answered. Only Fight needs the server, and that button says how long a fight still keeps
+	you from changing.
+]]
+
+local Ask = require("./Shared/Ask")
+local Bodies = require("../Bodies")
+local Booth = require("./Shared/Booth")
+local BoothPage = require("./Shared/BoothPage")
+local CharacterData = require("@game/ReplicatedStorage/Shared/Characters")
+local Choosers = require("./Kit/Choosers")
+local ClientState = require("../Modes/ClientState")
+local Combat = require("./Shared/Combat")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Emblem = require("./Shared/Emblem")
+local Events = require("../Events")
+local Look = require("./Kit/Look")
+local Make = require("./Kit/Make")
+local Mine = require("./Shared/Mine")
+local MoveFacts = require("./Shared/MoveFacts")
+local MoveRows = require("./Shared/MoveRows")
+local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Pages = require("./Kit/Pages")
+local Progress = require("./Shared/Progress")
+local Scroll = require("./Kit/Scroll")
+local Shape = require("./Kit/Shape")
+local Sign = require("./Kit/Sign")
+local Signs = require("./Signs")
+local Tile = require("./Kit/Tile")
+local Words = require("./Words")
+local Write = require("./Kit/Write")
+
+local PAGE = "Characters"
+local PAWNS = 5
+local HEAD = 122
+local HEAD_COMPACT = 92
+local HEAD_NARROW = 68
+local NAMED = 76 -- from this width on there is room for a name under the emblem
+local NAME_HIGH = 20
+local STATS_HIGH = 64
+local KIT_COMPACT = 200 -- on a phone held sideways it stands beside the name, or two moves would be all one sees
+
+local booth: Booth.Booth? = nil
+local leaving = false
+
+local function openChoosing()
+	if ClientState.State.Phase == "Playing" and Combat.left() == 0 then
+		ClientState.ask("OpenChoosing")
+	end
+end
+
+-- A line of theirs, at the moment they step forward. Whatever they'd say when they win suits everybody.
+local function speak(character: any)
+	local line = character.Lines.Win or character.Tagline
+	Events.Said:Fire(
+		if booth and booth.Figures[character.Id] then booth.Figures[character.Id].Body else nil,
+		Names.text(line),
+		2.4
+	)
+end
+
+-- Six emblems to choose from: always there, so that one can go straight to anybody.
+local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pick: (string) -> ())
+	local all = CharacterData.all()
+	local gap = if page.Shape.Compact then 6 else 10
+	local size = math.min((at.Free.Width - (#all - 1) * gap) / #all, if page.Shape.Compact then 52 else 104)
+	size = math.floor(size)
+	local whole = #all * size + (#all - 1) * gap
+	local named = size >= NAMED
+	local high = if named then 68 + NAME_HIGH else math.min(size, 68)
+	for i, character in all do
+		local isChosen = character.Id == chosen
+		local tile = Tile.new({
+			Parent = page.Root,
+			Name = `Pick{character.Id}`,
+			Chosen = isChosen,
+			AnchorPoint = Vector2.new(0, 1),
+			Position = UDim2.fromOffset(at.Free.X - whole / 2 + (i - 1) * (size + gap), at.Free.Y),
+			Size = UDim2.fromOffset(size, high),
+			OnPress = function()
+				pick(character.Id)
+			end,
+			OnPoint = function(on)
+				-- With a gamepad going there is choosing.
+				if on and page.Shape.Gamepad and not isChosen then
+					pick(character.Id)
+				end
+			end,
+		})
+		local inner = (if named then 68 else high) - 6 - 8
+		Emblem(character.Id, inner, {
+			AnchorPoint = Vector2.new(0.5, if named then 0 else 0.5),
+			Position = if named then UDim2.new(0.5, 0, 0, 4) else UDim2.fromScale(0.5, 0.5),
+			Parent = tile.Face,
+		})
+		if named then
+			Write.fit(tile.Face, Names.text(character.Name), 10, {
+				Name = "Who",
+				TextSize = Look.Tiny,
+				TextXAlignment = Enum.TextXAlignment.Center,
+				AnchorPoint = Vector2.new(0, 1),
+				Position = UDim2.new(0, 2, 1, -1),
+				Size = UDim2.new(1, -4, 0, NAME_HIGH),
+			})
+		end
+	end
+end
+
+local function header(face: Frame, character: any, width: number, shape: Shape.Shape)
+	local compact = shape.Compact
+	local narrow = compact and not shape.Portrait
+	local side = Look.TileHeight + 12 + (if narrow then KIT_COMPACT + 8 else 0)
+	Write.fit(face, Names.text(character.Name), 18, {
+		Name = "Name",
+		Font = "Display",
+		TextSize = if compact then Look.Title else 42,
+		Position = UDim2.fromOffset(16, if compact then 4 else 10),
+		Size = UDim2.new(1, -32 - side, 0, if compact then 36 else 48),
+	})
+	Write.line(face, character.Role, {
+		Name = "Role",
+		TextSize = Look.Body,
+		Position = UDim2.fromOffset(16, if compact then 40 else 60),
+		Size = UDim2.fromOffset(110, 24),
+	})
+	for i = 1, PAWNS do
+		Sign(Signs.button("Pawn"), {
+			Position = UDim2.fromOffset(110 + (i - 1) * 22, if compact then 39 else 59),
+			Size = 24,
+			Parent = face,
+		}, { Paper = if i <= character.Difficulty then "Ebony" else "Rule" })
+	end
+	if width > 380 and not narrow then
+		Write.line(face, Words.Difficulty, {
+			TextSize = Look.Tiny,
+			TextColor3 = "Quiet",
+			Position = UDim2.fromOffset(110 + PAWNS * 22 + 10, if compact then 42 else 62),
+			Size = UDim2.new(1, -110 - PAWNS * 22 - 26, 0, 20),
+		})
+	end
+	if narrow then
+		return
+	end
+	Write.fit(face, character.Tagline, 12, {
+		Name = "Tagline",
+		TextSize = Look.Body,
+		TextColor3 = "Quiet",
+		Position = UDim2.fromOffset(16, if compact then 64 else 88),
+		Size = UDim2.new(1, -32, 0, 24),
+	})
+end
+
+-- Four numbers to compare them by, all from the data files.
+local function stats(scroll: Instance, character: any)
+	local skills = 0
+	for _, entry in MoveFacts.skills(character, false) do
+		if entry.Button ~= "Special" then
+			skills += entry.Damage or 0
+		end
+	end
+	local row = Make("Frame", {
+		Name = "Stats",
+		LayoutOrder = 0,
+		Size = UDim2.new(1, 0, 0, STATS_HIGH),
+		Parent = scroll,
+	})
+	local list = {
+		{ Words.Stats.Health, character.Health },
+		{ Words.Stats.Speed, character.Walk or Config.Feel.Walk.Speed },
+		{ Words.Stats.Punches, MoveFacts.punches(character).Damage },
+		{ Words.Stats.Skills, skills },
+	}
+	for i, stat in list do
+		local left = UDim2.fromScale((i - 1) / #list, 0)
+		Write.line(row, tostring(math.floor((stat[2] :: number) + 0.5)), {
+			Font = "Clock",
+			TextSize = Look.Big,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			Position = left + UDim2.fromOffset(0, 2),
+			Size = UDim2.new(1 / #list, 0, 0, 28),
+		})
+		Write.fit(row, stat[1] :: string, 10, {
+			TextSize = Look.Tiny,
+			TextColor3 = "Quiet",
+			TextXAlignment = Enum.TextXAlignment.Center,
+			Position = left + UDim2.fromOffset(0, 29),
+			Size = UDim2.new(1 / #list, 0, 0, 18),
+		})
+	end
+end
+
+-- Below the moves: what you have done with this one, and their other colours if you own them.
+local function record(scroll: Instance, page: Pages.Page, character: any)
+	local own = Mine.with(character.Id)
+	Write.text(scroll, Words.record(Progress.number(own.Knockouts), Progress.number(own.Falls)), {
+		Name = "Record",
+		TextSize = Look.Small,
+		TextColor3 = "Quiet",
+		LayoutOrder = 900,
+	})
+	for _, good in Config.Goods do
+		if good.Kind == "CostumeColors" and good.Character == character.Id and Mine.owns(good) then
+			local kind = `CostumeColors/{character.Id}`
+			local wears = Mine.worn(kind) == good.Id
+			Choosers.choice(
+				{ Name = "Colours", Parent = scroll, LayoutOrder = 901 },
+				{ false, true },
+				wears,
+				function(new)
+					Ask("Wear", `{kind}:{if new then good.Id else ""}`, { "Profile" })
+					if booth then
+						booth:dress(character.Id, if new then good.Id else "")
+					end
+				end,
+				{ Words.OwnColors, good.Name }
+			)
+		end
+	end
+end
+
+local function opened(page: Pages.Page)
+	local first = page.Args or ClientState.State.Character
+	page.Keep.Chosen = if type(first) == "string"
+			and CharacterData.has(first)
+			and CharacterData.get(first).Order
+		then first
+		else CharacterData.all()[1].Id
+	local ids = {}
+	for _, character in CharacterData.all() do
+		table.insert(ids, character.Id)
+	end
+	booth = Booth.open(ids, page.Keep.Chosen)
+	page.Keep.Focus = "Fight"
+	openChoosing()
+end
+
+local function closed()
+	if booth then
+		booth:close()
+		booth = nil
+	end
+	if ClientState.State.Phase == "Choosing" and not leaving then
+		ClientState.ask("CloseChoosing")
+	end
+	leaving = false
+end
+
+local function draw(page: Pages.Page)
+	local shape = page.Shape
+	local chosen = page.Keep.Chosen
+	local character = CharacterData.get(chosen)
+	local at = BoothPage.places(shape)
+	if booth then
+		booth:aim(at.Aim.X, at.Aim.Y, at.Aim.Distance)
+		booth:choose(chosen)
+	end
+	local function pick(id: string)
+		if id ~= page.Keep.Chosen then
+			page.Keep.Chosen = id
+			page.Keep.Move = nil
+			page.Keep.Scroll = Vector2.zero
+			page:redraw()
+			speak(CharacterData.get(id))
+		end
+	end
+	shelf(page, at, chosen, pick)
+
+	local compact = shape.Compact
+	local face = BoothPage.panel(page, at)
+	local narrow = compact and not shape.Portrait
+	header(face, character, at.Panel.Width, shape)
+	local head = if compact then HEAD_COMPACT else HEAD
+	Choosers.choice(
+		{
+			Name = "Kit",
+			Position = if narrow
+				then UDim2.new(1, -Look.TileHeight - 14 - KIT_COMPACT, 0, 6)
+				else UDim2.fromOffset(12, head),
+			Size = if narrow
+				then UDim2.fromOffset(KIT_COMPACT, Look.TileHeight)
+				else UDim2.new(1, -24, 0, Look.TileHeight),
+			Parent = face,
+		},
+		{ false, true },
+		page.Keep.Awakened == true,
+		function(awakened)
+			page.Keep.Awakened = awakened
+			page.Keep.Move = nil
+			page.Keep.Scroll = Vector2.zero
+			page:redraw()
+		end,
+		Words.Kits
+	)
+	local top = if narrow then HEAD_NARROW else head + Look.TileHeight + 8
+	local scroll = Scroll({
+		Position = UDim2.fromOffset(10, top),
+		Size = UDim2.new(1, -20, 1, -top - BoothPage.Foot),
+		Gap = 0,
+		Parent = face,
+	}, page.Keep)
+	stats(scroll, character)
+	MoveRows.fill(scroll, {
+		Character = character,
+		Awakened = page.Keep.Awakened == true,
+		Open = page.Keep.Move,
+		OnPick = function(id, move)
+			page.Keep.Move = if page.Keep.Move == id then nil else id
+			page:redraw()
+			if booth and move and page.Keep.Move then
+				booth:preview(move)
+			end
+		end,
+	})
+	record(scroll, page, character)
+	local fight = BoothPage.main(face, shape, {
+		Name = "Fight",
+		Text = Words.Fight,
+		OnPress = function()
+			if chosen ~= ClientState.State.Character or ClientState.State.Phase == "KnockedOut" then
+				leaving = true -- "Play" ends the choosing by itself
+				Ask("Play", chosen, { "Character", "Phase" })
+			end
+			page:close()
+		end,
+	})
+	-- How long a fight still keeps you from changing; after a K.O. nothing does.
+	local shown = 0
+	page.Maid:Connect(game:GetService("RunService").Heartbeat, function()
+		local free = ClientState.State.Phase == "KnockedOut" or chosen == ClientState.State.Character
+		local left = if free then 0 else math.ceil(Combat.left())
+		if left ~= shown then
+			shown = left
+			if left > 0 then
+				fight:set({ Text = Words.waitForFight(left), Reason = "" })
+			else
+				fight:set({ Text = Words.Fight })
+				fight:allow()
+				openChoosing()
+			end
+		end
+	end)
+	-- Whoever is hit here has other worries.
+	page.Maid:Connect(Events.HitSeen, function(hit: any)
+		local own = Bodies.mine()
+		if own and hit.Victim == own.Id and hit.Damage > 0 then
+			page:close()
+		end
+	end)
+	page.Maid:Connect(ClientState.Changed, function(field: string)
+		if field == "Profile" then
+			page:redraw()
+		end
+	end)
+end
+
+return {
+	Title = Words.Pages.Characters,
+	Kind = "Whole",
+	-- The server opens it as well: at a bust, before a duel. And closes it, when it is time to go.
+	start = function()
+		ClientState.Changed:Connect(function(field)
+			if field == "Phase" then
+				local wants = ClientState.State.Phase == "Choosing"
+				if wants and Pages.top() ~= PAGE then
+					Pages.open(PAGE)
+				end
+			end
+		end)
+	end,
+	Opened = opened,
+	Closed = closed,
+	page = draw,
+}

@@ -37,7 +37,6 @@ return Types.character({
 		Hint = "He is paying attention now. That is the whole transformation.",
 		Slots = { "TableQuake", "Simplify", "QueenTrade", "Zugzwang" },
 		Special = "MatterOfPrinciple",
-		Opens = "Awakening",
 		Params = { ArmourOnSkills = 1, ArmourDamage = 0.5, ThreatsPerHit = 2 },
 	},
 	Domain = {

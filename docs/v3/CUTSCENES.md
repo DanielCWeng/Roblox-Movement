@@ -146,10 +146,10 @@ Each owner builds only his own half (`World.Side`): five halves make all ten pai
 
 | Case | What happens |
 |---|---|
-| Hit during the wind-up | Gesture breaks, a wooden "clack", one square falls. Half the meter stays, again after 4 s |
+| Hit during the wind-up | Gesture breaks, a wooden "clack", one square falls. The domain is not used up, again after 4 s |
 | The caster leaves or falls during the scene | It ends at once; everybody back, 1 s safe, no damage |
 | ... during the domain | The world breaks in 0.6 s with live cameras, everybody returns |
-| A victim leaves | The scene goes on without them (`Cast[2]` is nil). Nobody left: end, 75 % of the meter back |
+| A victim leaves | The scene goes on without them (`Cast[2]` is nil). Nobody left: it ends, and the owner may open another |
 | A client is late | Joins in the middle (server start time). More than 1 s too late: straight to the last shot |
 | A client says nothing | The server doesn't wait. Marks and the end follow its clock |
 | Something in a stage throws an error | That shot shows only its camera. Everything else goes on. The error is logged once |

@@ -131,7 +131,6 @@ export type Character = {
 		Slots: { string },
 		Special: string?,
 		Seconds: number?,
-		Opens: "Awakening" | "Domain", -- what a full meter and G does first
 		Params: { [string]: any }?,
 	},
 	Domain: { Id: string, Name: string, Hint: string, Seconds: number, Params: { [string]: any } }?,

@@ -60,6 +60,13 @@ function ShowRounds.stop(show: Show): Result?
 	return if show.Stops >= show.Params.StopsToWin then decide(show, "Lost") else nil
 end
 
+-- Nobody is left to stop him: whatever round runs is his.
+function ShowRounds.clear(show: Show)
+	if ShowRounds.isRunning(show) then
+		decide(show, "Won")
+	end
+end
+
 function ShowRounds.tick(show: Show, now: number): Result?
 	return if ShowRounds.isRunning(show) and now >= show.EndsAt then decide(show, "Lost") else nil
 end

@@ -60,7 +60,6 @@ return Types.character({
 		Hint = "The cameras are gone, the jacket is off, and both pieces are out.",
 		Slots = { "BestAndBest", "FortressBreaker", "Windmill", "NoCameras" },
 		Special = "SwapPiece",
-		Opens = "Awakening",
 		Params = { SwapAlwaysQuick = true },
 	},
 	Ultimate = "EmptyChair",

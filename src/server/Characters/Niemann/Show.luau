@@ -2,7 +2,8 @@
 --[[
 	Show: the rules inside All the Stars Aligned. Rounds of ten seconds (Core/ShowRounds): he wins one by landing two different
 	show moves, the people inside by stopping two: a block, a parry, a counter, or a hit that breaks his wind-up. One round won
-	pays the whole awakening at once; after the last one he gets half of it even if he lost them all.
+	ends the show and pays, and so does losing them all, only less (Leading.pay). He is awakened when it begins; the clock of
+	the awakening stands still until everybody is home.
 
 	How it stands is on his model as the attribute "ShowLamps" ("LLR-"), so that the tent outside, the scenes and the
 	world inside all show the same. The rest goes to the client's World module with domain:Show.
@@ -30,13 +31,11 @@ type Night = {
 	SceneAt: number, -- not before; his own time
 	Guests: { Fighter }, -- inside in the last step
 	Cleared: boolean, -- he knocked the last of them out
-	Paid: boolean,
 	LastSeconds: number, -- told to the clock on the board
 }
 
 local SELF = Characters.get("Niemann")
 local BEAT = 0.3 -- seconds between the blow that decides a round and its scene
-local NOBODY_SECONDS = 1.1 -- the lamps go off, then he is back on the map
 local LONG = 60 -- seconds: the rounds end this domain, not the clock of the shared rules
 
 local Show = {}
@@ -52,7 +51,6 @@ local function nightOf(domain: Domain): Night
 			SceneAt = 0,
 			Guests = {},
 			Cleared = false,
-			Paid = false,
 			LastSeconds = -1,
 		}
 		domain.Memory.Night = fresh
@@ -69,41 +67,51 @@ local function showLamps(domain: Domain)
 	domain.Owner.Model:SetAttribute("ShowLamps", ShowRounds.lamps(nightOf(domain).Show))
 end
 
--- Which of his four skills this is, if any: the air version counts as the skill it stands in for.
+-- Which of his skills this is, if any: the air version counts as the skill it stands in for.
 local function showMove(moveId: string): string?
 	local key = MoveClass.cooldownKey(SELF, moveId)
-	return if table.find(SELF.Slots, key) then key else nil
+	return if table.find(SELF.Awakening.Slots, key) or table.find(SELF.Slots, key) then key else nil
 end
 
 ------------------------------------------------------------------------------------------------
 -- The end
 ------------------------------------------------------------------------------------------------
 
-local function leave(domain: Domain, reason: string)
+-- Who was still inside a step ago, and is not any more?
+local function watchGuests(domain: Domain): boolean
 	local night = nightOf(domain)
-	night.Phase = "Over"
-	domain.EndsAt = Fighters.time(domain.Owner)
-	domain:Close(reason)
+	for _, guest in night.Guests do
+		if not table.find(domain.Inside, guest) then
+			night.Cleared = guest.State.dead
+		end
+	end
+	night.Guests = table.clone(domain.Inside)
+	return #domain.Inside > 0
 end
 
--- Once per show, whatever becomes of the scene that belongs to it.
-local function pay(domain: Domain, seconds: number)
-	local night, owner = nightOf(domain), domain.Owner
-	if night.Paid or owner.State.dead or Fighters.get(owner.Id) ~= owner then
+-- Won, lost, or neither, because it never came to that.
+local function outcome(domain: Domain): ShowRounds.Result?
+	local night = nightOf(domain)
+	if night.Cleared then
+		return "Won"
+	end
+	return if ShowRounds.isOver(night.Show) then night.Show.Results[#night.Show.Results] else nil
+end
+
+local function pay(domain: Domain)
+	local owner, result = domain.Owner, outcome(domain)
+	if not result or owner.State.dead or Fighters.get(owner.Id) ~= owner then
 		return
 	end
-	night.Paid = true
-	local results = night.Show.Results
-	local hasWon = results[#results] == "Won" or night.Cleared
-	if hasWon and #results >= domain.Params.Rounds then
+	local hasWon = result == "Won"
+	if hasWon and #nightOf(domain).Show.Results >= domain.Params.Rounds then
 		Events.Deed:Fire(owner, "StillLeading", 1)
 	end
 	if hasWon and owner.Memory.KeepWonLastShow then
 		Events.Deed:Fire(owner, "Encore", 1)
 	end
 	owner.Memory.KeepWonLastShow = hasWon
-	leave(domain, if hasWon then "Won" else "Lost")
-	Leading.pay(owner, not hasWon, seconds)
+	Leading.pay(owner, hasWon)
 end
 
 local function cast(domain: Domain): { Fighter }
@@ -112,24 +120,19 @@ local function cast(domain: Domain): { Fighter }
 	return list
 end
 
--- The awakening is what the show pays, so its scene begins on the stage and ends on the map.
-local function finale(domain: Domain)
-	local night = nightOf(domain)
-	-- With nobody left inside the shared rules close the room soon: then only the short version fits.
-	local options = if #domain.Inside == 0 then { Short = true } else nil
-	local scene = Scenes.play("Niemann", "Awakening", cast(domain), origin(domain), options)
-	if not scene then
-		pay(domain, 0)
-		return
+-- He has knocked out everybody who could have stopped him, and that wins it; or they have gone, and then there is no show.
+-- The shared rules close the room.
+local function nobodyLeft(domain: Domain)
+	local night, owner = nightOf(domain), domain.Owner
+	night.Phase = "Over"
+	if night.Cleared then
+		ShowRounds.clear(night.Show)
+		showLamps(domain)
+		domain:Show("Result", { Won = true, Number = night.Show.Number })
+	else
+		domain:Show("NoAudience", {})
 	end
-	night.Phase = "Scene"
-	scene.Ended = function(_)
-		pay(domain, 0)
-	end
-	task.spawn(function()
-		scene:Mark("Return")
-		pay(domain, scene.EndsAt - Tell.now())
-	end)
+	Tell.near(owner, { Kind = "Say", Fighter = owner.Id, Line = if night.Cleared then "RoundWon" else "NoAudience" })
 end
 
 ------------------------------------------------------------------------------------------------
@@ -141,7 +144,7 @@ local function nextRound(domain: Domain)
 	ShowRounds.begin(night.Show, Fighters.time(owner))
 	night.Phase, night.Result = "Round", nil
 	-- Every round he has all four to choose from, or the first round would decide the other three.
-	for _, id in SELF.Slots do
+	for _, id in owner.Slots do
 		Moves.cooldown(owner, id, 0)
 	end
 	showLamps(domain)
@@ -187,38 +190,13 @@ local function playRound(domain: Domain): boolean
 			if night.Phase ~= "Scene" or domain.Owner.State.dead then
 				return
 			elseif ShowRounds.isOver(night.Show) then
-				finale(domain)
+				domain:Close(night.Result or "Done")
 			else
 				nextRound(domain)
 			end
 		end)
 	end
 	return true
-end
-
-local function noAudience(domain: Domain)
-	local night, owner = nightOf(domain), domain.Owner
-	night.Phase = "Over"
-	domain:Show("NoAudience", {})
-	Tell.near(owner, { Kind = "Say", Fighter = owner.Id, Line = "NoAudience" })
-	task.delay(NOBODY_SECONDS, function()
-		if Fighters.get(owner.Id) == owner and not owner.State.dead then
-			local refund = domain.Params.NoAudienceRefund * Config.Fight.Eval.Max
-			owner.Eval.value = math.max(owner.Eval.value, refund)
-			leave(domain, "NoAudience")
-		end
-	end)
-end
-
-local function watchGuests(domain: Domain): boolean
-	local night = nightOf(domain)
-	for _, guest in night.Guests do
-		if not table.find(domain.Inside, guest) then
-			night.Cleared = guest.State.dead
-		end
-	end
-	night.Guests = table.clone(domain.Inside)
-	return #domain.Inside > 0
 end
 
 local function tellClock(domain: Domain)
@@ -257,15 +235,8 @@ Show.Rules = {
 			return
 		end
 		if not watchGuests(domain) then
-			-- He has knocked out everybody who could have stopped him: that wins the round as well.
-			if night.Cleared or night.Result == "Won" then
-				finale(domain)
-			else
-				noAudience(domain)
-			end
-			return
-		end
-		if night.Phase == "Waiting" then
+			nobodyLeft(domain)
+		elseif night.Phase == "Waiting" then
 			nextRound(domain)
 		elseif night.Result == nil then
 			tellClock(domain)
@@ -277,14 +248,14 @@ Show.Rules = {
 
 	Hit = function(domain, blow)
 		local night, owner = nightOf(domain), domain.Owner
-		local outcome = blow.Outcome
+		local how = blow.Outcome
 		local running = night.Phase == "Round" and night.Result == nil
 		if not running then
 			return
 		end
 		if blow.Victim == owner then
 			local own = owner.Cast
-			local broken = outcome == "Hit" or outcome == "GuardBreak"
+			local broken = how == "Hit" or how == "GuardBreak"
 			if
 				broken
 				and own
@@ -302,13 +273,13 @@ Show.Rules = {
 		if blow.Attacker ~= owner or not id or not own or night.Judged[own] or (blow.Hit :: any).IsTap then
 			return
 		end
-		if outcome == "Hit" or outcome == "GuardBreak" then
+		if how == "Hit" or how == "GuardBreak" then
 			if domain:Affects(blow.Victim) > 0 then
 				night.Judged[own] = true
 				decided(domain, ShowRounds.land(night.Show, id))
 				tellMove(domain, "Landed", id)
 			end
-		elseif outcome == "Blocked" or outcome == "Parried" or outcome == "Countered" then
+		elseif how == "Blocked" or how == "Parried" or how == "Countered" then
 			night.Judged[own] = true
 			decided(domain, ShowRounds.stop(night.Show))
 			tellMove(domain, "Stopped", id)
@@ -316,19 +287,17 @@ Show.Rules = {
 	end,
 
 	Closed = function(domain, reason)
-		local night, owner = nightOf(domain), domain.Owner
-		night.Phase = "Over"
+		local owner = domain.Owner
+		watchGuests(domain)
+		nightOf(domain).Phase = "Over"
 		if reason == "Broken" then
 			owner.Memory.KeepWonLastShow = false
 		end
+		pay(domain)
 		-- The lamps keep their last word while the tent comes down.
 		task.delay(Config.Fight.Domain.CloseSeconds, function()
 			owner.Model:SetAttribute("ShowLamps", nil)
 		end)
-		if reason == "Empty" and night.Cleared and not night.Paid then
-			night.Paid = true
-			Leading.pay(owner, false, 0)
-		end
 	end,
 } :: FightTypes.DomainRules
 

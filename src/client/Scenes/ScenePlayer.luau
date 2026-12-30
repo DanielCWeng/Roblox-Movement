@@ -362,6 +362,16 @@ function ScenePlayer.isPlaying(): boolean
 	return own ~= nil
 end
 
+-- Is a scene running that opens this slot, whoever is in it?
+function ScenePlayer.opens(slot: number): boolean
+	for _, scene in playing do
+		if scene.Slot == slot then
+			return true
+		end
+	end
+	return false
+end
+
 -- The slot of the domain that the running scene opens.
 function ScenePlayer.slot(): number?
 	return if own then own.Slot else nil

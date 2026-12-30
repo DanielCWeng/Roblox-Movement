@@ -30,25 +30,29 @@ return Types.character({
 	Special = "NoComment",
 	Awakening = {
 		Name = "Still Leading",
-		Hint = "Three lost and still first. He heals faster than you can hurt him, until the applause runs out.",
+		Hint = "Three lost and still first. He heals until the applause runs out, and every blow puts out lamps behind him.",
 		Slots = { "RapidPawns", "CurtainCall", "Louder", "Rollercoaster" },
 		Special = "Swagger",
-		Opens = "Domain",
-		Seconds = 20,
-		Params = { HealPerSecond = 9, DamageToEnd = 120, Bulbs = 12, HalfSeconds = 10, HalfHeal = 5 },
+		Seconds = 30,
+		Params = {
+			HealPerSecond = 3,
+			DamageToEnd = 120, -- it ends early when so much has got through
+			Bulbs = 12,
+			-- What All the Stars Aligned adds when he comes home from it.
+			Won = { Seconds = 20, HealPerSecond = 9 },
+			Lost = { Seconds = 10, HealPerSecond = 5 },
+		},
 	},
 	Domain = {
 		Id = "StarsAligned",
 		Name = "All the Stars Aligned",
-		Hint = "Four rounds. He wins one by landing two different show moves, you win it by stopping two. The fourth always pays him half.",
+		Hint = "Four rounds. Landing two different skills wins him one, and the show. Stopping two of them wins it for you. Even four lost pay him a little.",
 		Seconds = 40,
 		Params = {
 			Rounds = 4,
 			RoundSeconds = 10,
 			ShowMovesToWin = 2,
 			StopsToWin = 2,
-			FourthPaysHalf = true,
-			NoAudienceRefund = 0.75,
 		},
 	},
 	Moves = {
@@ -334,7 +338,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "All the Stars Aligned",
-			Hint = "Press G with a full bar. The show starts at once.",
+			Hint = "Awakened, press G again. Win a round and the applause starts over.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,

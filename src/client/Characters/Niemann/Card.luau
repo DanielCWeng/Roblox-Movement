@@ -14,6 +14,7 @@ local Sign = require("./Sign")
 export type Print = { Word: string, Color: Color3, Ink: Color3, Name: string }
 
 local WALK = Config.Feel.Walk
+local UNDRAWN = "PLAYER" -- until he draws, the pass every tournament hangs round a neck
 local EBONY, IVORY = Color3.fromRGB(30, 22, 44), Color3.fromRGB(250, 243, 228)
 
 -- What is printed on each: one word that says what it does.
@@ -55,7 +56,7 @@ function Card.keep(model: Model, holder: BasePart, maid: ClientTypes.Maid)
 		local id = model:GetAttribute("Card")
 		local print = PRINTS[id :: any]
 		holder.Color = if print then print.Color else EBONY
-		word.Text = if print then print.Word else "..."
+		word.Text = if print then print.Word else UNDRAWN
 		word.TextColor3 = if print then print.Ink else IVORY
 		pace(model, id)
 	end

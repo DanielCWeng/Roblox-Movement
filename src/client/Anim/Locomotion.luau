@@ -8,6 +8,7 @@
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local KeyframeSampler = require("@game/ReplicatedStorage/Shared/Core/KeyframeSampler")
+local Movement = require("../Control/Movement")
 local PoseLayers = require("@game/ReplicatedStorage/Shared/Core/PoseLayers")
 
 type Pose = KeyframeSampler.Pose
@@ -32,7 +33,12 @@ local WALK, SPRINT = Config.Feel.Walk.Speed, Config.Feel.Walk.SprintSpeed
 local SMOOTH = 14 -- per second
 local LEAN_PER_ACCELERATION = 0.09 -- degrees for each stud/s²
 local MAX_LEAN = 13
-local AIR_SPEED = 7 -- up or down, for bodies whose floor this client doesn't know
+local AIR_SPEED = 7 -- up or down: slower than this, other people's bodies stand on something
+local ON_FLOOR = 0.8 -- studs from the feet to the floor that still count as standing
+
+local down = RaycastParams.new()
+down.FilterType = Enum.RaycastFilterType.Exclude
+down.RespectCanCollide = true
 
 local Locomotion = {}
 
@@ -56,11 +62,18 @@ local function approach(from: number, to: number, share: number): number
 	return from + (to - from) * share
 end
 
+local function hasFloor(body: ClientTypes.Body): boolean
+	down.FilterDescendantsInstances = { body.Model.Parent :: Instance }
+	local reach = body.Humanoid.HipHeight + body.Root.Size.Y / 2 + ON_FLOOR
+	return workspace:Raycast(body.Root.Position, Vector3.new(0, -reach, 0), down) ~= nil
+end
+
+-- Whoever runs up or down a staircase moves fast enough upwards to look like a jump: only the floor tells.
 local function inAir(body: ClientTypes.Body, vertical: number): boolean
 	if body.IsLocal then
-		return body.Humanoid.FloorMaterial == Enum.Material.Air
+		return Movement.isAirborne()
 	end
-	return math.abs(vertical) > AIR_SPEED
+	return math.abs(vertical) > AIR_SPEED and not hasFloor(body)
 end
 
 local function follow(state: State, body: ClientTypes.Body, dt: number): (number, number)

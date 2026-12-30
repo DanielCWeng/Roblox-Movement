@@ -103,7 +103,7 @@ end
 local function punch(fighter: Fighter): string
 	local hits = Config.Feel.M1.Hits
 	local index = ComboChain.nextIndex(fighter.Chain, Fighters.time(fighter), Config.Feel.M1 :: any)
-	local rising = fighter.Root.AssemblyLinearVelocity.Y
+	local rising = Ground.rise(fighter)
 	local held = fighter.Memory.JumpHeld == true
 	local air: any = M1Variant.now(Moves.isAirborne(fighter), rising, held, Config.Feel.M1 :: any)
 	local id = M1Variant.moveId(index, #hits, air)

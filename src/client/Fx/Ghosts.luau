@@ -38,6 +38,7 @@ function Ghosts.afterimage(body: ClientTypes.Body, color: Color3, seconds: numbe
 			limb:IsA("BasePart")
 			and limb ~= body.Root
 			and limb.Transparency < 1
+			and limb.LocalTransparencyModifier < 1 -- first person: nothing right in front of the eye
 			and not (detail < SIMPLE_UNDER and isSmall(limb))
 		then
 			table.insert(

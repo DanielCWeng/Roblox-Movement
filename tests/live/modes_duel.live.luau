@@ -251,6 +251,7 @@ return function(T)
 				end)
 				crowd:wait(1)
 			end
+			T.truthy(toResult(crowd, a))
 			T.eq(a.state.Duel.Result, "Won")
 			T.eq(a.state.Profile.Duels.Rating, RULES.Rating.Start)
 			a:ask("DuelRematch", false)

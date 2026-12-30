@@ -49,7 +49,7 @@ local LOCAL_ONLY =
 local PHYSICS_SECONDS = 1 / 20
 local EPOCH = 1700000000
 
--- options: ping (seconds, round trip), jitter, serverFps, clientFps, studio, echo, project,
+-- options: ping (seconds, round trip), jitter (seconds), loss (0.05 = five packets in a hundred), serverFps, clientFps, studio, echo, project,
 --   joints = "motor6d" (avatars as before the Avatar Joint Upgrade), signals = "deferred" or "immediate"
 function World.new(options: { [string]: any }?): any
 	local self = setmetatable({}, World)
@@ -63,7 +63,7 @@ function World.new(options: { [string]: any }?): any
 	self.keyframes, self.keyframeCount = {}, 0
 	self.warned = {}
 	self.unmodelledList = {}
-	self.jitterRandom = Types.Random.new(99)
+	self.jitterRandom, self.lossRandom = Types.Random.new(99), Types.Random.new(7)
 	self.server = Machine.new(self, "server", "server")
 	self.schedule = {}
 	return self
@@ -228,17 +228,40 @@ local function halfPing(self: any, client: any): number
 	return client.ping / 2 + (if jitter > 0 then self.jitterRandom:NextNumber(0, jitter) else 0)
 end
 
--- Queue something for a client, keeping order (a late packet holds back the ones behind it).
-function World:queue(client: any, fn: () -> ())
-	local at = math.max(self.time + halfPing(self, client), client.lastIn or 0)
-	client.lastIn = at
-	table.insert(client.inbox, { at = at, fn = fn })
+-- When something sent now arrives, or nil if it never does. What Roblox guarantees is sent again after a loss and holds
+-- back everything behind it; "physics" and "unreliable" are simply gone. Unreliable events also overtake the queue.
+local RESEND_SECONDS = 0.05 -- on top of the round trip it takes to notice
+
+local function arrival(self: any, client: any, last: number?, kind: string?): number?
+	local loss = self.options.loss or 0
+	local at = self.time + halfPing(self, client)
+	while loss > 0 and self.lossRandom:NextNumber() < loss do
+		if kind then
+			return nil
+		end
+		at += client.ping + RESEND_SECONDS
+	end
+	return if kind == "unreliable" then at else math.max(at, last or 0)
 end
 
-function World:queueServer(client: any, fn: () -> ())
-	local at = math.max(self.time + halfPing(self, client), client.lastOut or 0)
-	client.lastOut = at
-	table.insert(self.server.inbox, { at = at, fn = fn })
+function World:queue(client: any, fn: () -> (), kind: string?)
+	local at = arrival(self, client, client.lastIn, kind)
+	if at then
+		if kind ~= "unreliable" then
+			client.lastIn = at
+		end
+		table.insert(client.inbox, { at = at, fn = fn })
+	end
+end
+
+function World:queueServer(client: any, fn: () -> (), kind: string?)
+	local at = arrival(self, client, client.lastOut, kind)
+	if at then
+		if kind ~= "unreliable" then
+			client.lastOut = at
+		end
+		table.insert(self.server.inbox, { at = at, fn = fn })
+	end
 end
 
 function World:receive(machine: any)
@@ -335,7 +358,7 @@ local function noteTraffic(self: any, direction: string, remote: any)
 	self.traffic[key] = (self.traffic[key] or 0) + 1
 end
 
-function World:toServer(remote: any, _reliable: boolean, ...: any)
+function World:toServer(remote: any, reliable: boolean, ...: any)
 	local client = remote[MACHINE]
 	if client.kind ~= "client" then
 		error("FireServer can only be called from the client", 3)
@@ -347,10 +370,10 @@ function World:toServer(remote: any, _reliable: boolean, ...: any)
 		if target then
 			Instances.fire(target, "OnServerEvent", client.serverPlayer, unpackAll(args, self.server))
 		end
-	end)
+	end, if reliable then nil else "unreliable")
 end
 
-function World:toClient(remote: any, player: any, _reliable: boolean, ...: any)
+function World:toClient(remote: any, player: any, reliable: boolean, ...: any)
 	if remote[MACHINE].kind ~= "server" then
 		error("FireClient can only be called from the server", 3)
 	end
@@ -371,7 +394,7 @@ function World:toClient(remote: any, player: any, _reliable: boolean, ...: any)
 						signal:fire(unpackAll(args, client))
 					end
 				end
-			end)
+			end, if reliable then nil else "unreliable")
 		end
 	end
 end
@@ -843,15 +866,15 @@ function World:sendPhysics(machine: any)
 					if other ~= machine then
 						self:queue(other, function()
 							deliver(other)
-						end)
+						end, "physics")
 					end
 				end
-			end)
+			end, "physics")
 		else
 			for _, client in self.clients do
 				self:queue(client, function()
 					deliver(client)
-				end)
+				end, "physics")
 			end
 		end
 	end

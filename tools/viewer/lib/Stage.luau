@@ -98,7 +98,7 @@ end
 
 --[[
 	options: project (repo folder), players (names, or join settings { name, ping, fps, screen }), ping (seconds, both
-	ways together), jitter, screen, studio (true gives the players the game's developer tools), echo (print game output),
+	ways together), jitter, loss, screen, studio (true gives the players the game's developer tools), echo (print game output),
 	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
 	joints, signals (see World.new)
 ]]
@@ -108,6 +108,7 @@ function Stage.new(options: { [string]: any }?): any
 	local world = World.new({
 		ping = o.ping or 0.05,
 		jitter = o.jitter,
+		loss = o.loss,
 		studio = o.studio == true,
 		echo = o.echo,
 		serverFps = o.serverFps,

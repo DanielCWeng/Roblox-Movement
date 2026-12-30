@@ -38,12 +38,18 @@ local KEYS = {
 local DIRECTIONS = { "W", "A", "S", "D" }
 
 --[[
-	options: project, seconds, seed, ping, players (how many), studio (developer tools on), remotes: a list of
+	options: project, seconds, seed, ping, jitter, loss, players (how many), studio (developer tools on), remotes: a list of
 	{ name, ... } that players fire now and then. Returns the errors as text.
 ]]
 function Smoke.run(options: any): { string }
 	local random = Types.Random.new(options.seed or 1)
-	local world = World.new({ ping = options.ping or 0.08, studio = options.studio == true, echo = options.echo })
+	local world = World.new({
+		ping = options.ping or 0.08,
+		jitter = options.jitter,
+		loss = options.loss,
+		studio = options.studio == true,
+		echo = options.echo,
+	})
 	world:loadProject(options.project or ".")
 	world:start()
 	local clients = {}

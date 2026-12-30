@@ -496,6 +496,9 @@ end
 
 -- Press or release a key, mouse button, gamepad button or finger. `position` is for clicks and touches.
 function Machine:input(name: string, down: boolean, position: any?)
+	if self.onInput then
+		self.onInput(name, down)
+	end
 	local input = self:inputObject(name, if down then "Begin" else "End", position)
 	self.keys[name] = if down then true else nil
 	self.lastInput = input.UserInputType

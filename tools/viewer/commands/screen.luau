@@ -1,12 +1,17 @@
 --[[
 	viewer screen                    what a player sees right after spawning, on a laptop-sized screen
-	--device phone,tablet,desktop    one picture per device (scenes/devices.luau); "all" for every one
+	--device phone,tablet,desktop    one picture per device (scenes/devices.luau); "all" for every one;
+	                                 also a size, 1024x768 or 1024x768touch
 	--script "0 M"  --at 0.5         press things first, and when to take the picture
 	--core                           also draw Roblox's own buttons, to check that nothing hides under them
+	Lists what the picture shows to be wrong: things cut off, overlapping, unreadable, under Roblox's buttons or too
+	small for a finger.
 ]]
 local roblox = require("@lune/roblox")
 
 local DEVICES = require("../scenes/devices")
+local deviceNamed = require("../lib/Devices")
+local ScreenCheck = require("../lib/ScreenCheck")
 local Stage = require("../lib/Stage")
 
 return function(args: any)
@@ -19,14 +24,7 @@ return function(args: any)
 		table.sort(names)
 	end
 	for _, name in names do
-		local screen = DEVICES[name]
-		if not screen then
-			local w, h = string.match(name, "^(%d+)x(%d+)$")
-			screen = if w
-				then { width = tonumber(w), height = tonumber(h), topInset = 58, keyboard = true, mouse = true }
-				else error(`unknown device "{name}"`, 0)
-		end
-		local stage = Stage.new(args:stage({ screen = screen }))
+		local stage = Stage.new(args:stage({ screen = deviceNamed(name) }))
 		local player = stage:player()
 		if args.options.target then
 			local target = stage:model(args.options.target)
@@ -41,6 +39,11 @@ return function(args: any)
 		local path = string.gsub(args:text("out", "out/screen.png"), "%.png$", "") .. suffix .. ".png"
 		stage:still(path, player:shot({ core = args.options.core }))
 		stage:draw()
+		local problems = ScreenCheck.run(player.client)
+		print(`{name}: {#problems} problem(s)`)
+		for _, problem in problems do
+			print("  " .. problem)
+		end
 		stage:report()
 	end
 end

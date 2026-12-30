@@ -7,7 +7,7 @@ local roblox = require("@lune/roblox")
 
 local MOVES = require("../scenes/moves")
 local Cast = require("../lib/Cast")
-local DEVICES = require("../scenes/devices")
+local deviceNamed = require("../lib/Devices")
 local Stage = require("../lib/Stage")
 
 local Vector3 = roblox.Vector3
@@ -26,7 +26,7 @@ return function(args: any)
 	local stage = Stage.new(args:stage({
 		studio = recipe.studio or hitboxes or args.options.studio,
 		ping = args:number("ping", 50) / 1000,
-		screen = DEVICES[args:text("device", "laptop")],
+		screen = deviceNamed(args:text("device", "laptop")),
 		set = args:list("set", recipe.set),
 	}))
 	local player = stage:player()

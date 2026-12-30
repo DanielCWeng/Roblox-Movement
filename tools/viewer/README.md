@@ -23,7 +23,7 @@ you make**: the commands only fail when a script fails, never because something 
 | `fight` | Two clients fighting over a network, with a trace | `viewer fight trade --ping 120` |
 | `scene` | Every shot of a cutscene, first, middle and last picture | `viewer scene Gotham.Finisher` |
 | `run` | Your own scene script | `viewer run my_scene.luau` |
-| `smoke` | Players mashing every key; lists every script error | `viewer smoke --seconds 60` |
+| `smoke` | Players mashing every key; lists every script error | `viewer smoke --seconds 60 --ping 200 --loss 5` |
 | `list` | Every name the other commands accept | `viewer list` |
 
 A still takes 2 to 5 seconds, a 16-frame strip 10 to 20, `--quick` strips a third of that.
@@ -97,20 +97,25 @@ viewer map --from "0,10,40" --to "0,3,0" --clock 18  from anywhere, at six in th
 ```
 viewer screen --device all                      phone, small phone, portrait, tablet, laptop, desktop, TV
 viewer screen --device phone --script "0 M" --at 0.5 --core
+viewer screen --device 1024x768touch,1280x720  any size, held in the hands or with a mouse
 ```
 
-`--core` draws Roblox's menu buttons, jump button and thumbstick on top, to see what they cover.
+`--core` draws Roblox's menu buttons, jump button and thumbstick on top, to see what they cover. Under each picture's
+name comes a list of slips: cut off by the edge or the notch, panels over panels, writing over writing, text that
+doesn't fit, is under 10 px or hardly differs from its background, anything under Roblox's buttons, buttons under 48 px
+on touch, buttons a gamepad can't reach. An empty list doesn't mean the screen looks good.
 
 ### fight
 
 ```
 viewer fight trade --ping 80
 viewer fight --a "0 W:0.5, 0.6 M1:1" --b "0.4 F:0.8" --distance 12 --pingA 40 --pingB 200 --jitter 20
+viewer fight clash --ping 200 --jitter 40 --loss 5 --lock      a bad line, five packets in a hundred lost; shift lock on
 ```
 
-`--characterA Gotham --characterB Hikaru` choose who they are. Writes `fight-….png` (what each player saw at the same moments), `-chart.png` (positions, speeds, states),
-`-trace.csv` (every frame) and `-summary.txt` (hits, dashes, corrections, how far screens disagree). The same command
-always gives the same fight.
+`--characterA Gotham --characterB Hikaru` choose who they are. Writes `fight-….png` (what each player saw at the same
+moments), `-chart.png` (positions, speeds, states), `-trace.csv` (every frame, facing included) and `-summary.txt`
+(presses, hits, dashes, corrections, how far screens disagree). The same command always gives the same fight.
 
 ### scene
 
@@ -205,6 +210,8 @@ Approximations: near enough to judge shape, size, timing, layout and colour, not
 - **Joints.** `AnimationConstraint` rigs follow the documentation. The name of the ball sockets beside them
   (`<Joint>BallSocket`) is a guess, and forces on them are not simulated.
 - **Input Action System.** Keys, mouse buttons, pad buttons and `UIButton`; no analog sticks, triggers or drags.
+- **Network.** Ping, jitter and loss as asked for; a lost reliable message comes one round trip and 50 ms later and holds
+  back those behind it. No bandwidth limit, no throttling of remotes.
 - **Sound** is silent, but loading, `TimeLength` and `Ended` work. DataStores and MessagingService live in memory.
 - **Old effects** (`Fire`, `Smoke`, `Sparkles`, `ForceField`, `Explosion`) draw nothing.
 

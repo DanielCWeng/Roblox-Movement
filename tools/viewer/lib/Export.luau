@@ -5,6 +5,7 @@
 
 local roblox = require("@lune/roblox")
 
+local EngineControls = require("./EngineControls")
 local ExportGui = require("./ExportGui")
 local Fx = require("./Fx")
 local Gui = require("./Gui")
@@ -792,37 +793,26 @@ end
 
 -- The parts of the engine's own interface that a game's HUD has to live with.
 local function coreInterface(context: any, machine: any)
-	local screen = machine.screen
 	local white, dark = ExportGui.White, Color3.fromRGB(18, 18, 21)
-	if screen.tv then
-		return
-	end
-	local safe = screen.safe or { left = 0, right = 0, top = 0, bottom = 0 }
-	-- Menu button and chat button in the top bar.
-	local top = screen.topInset - 47
-	for i = 0, 1 do
-		local x = safe.left + 16 + i * 52
-		ExportGui.box(context, x, top, 44, 44, 22, dark, 0.55)
-		for row = -1, 1 do
-			if i == 0 then
-				ExportGui.box(context, x + 13, top + 21 + row * 6, 18, 2, 1, white, 0.95)
-			else
-				ExportGui.box(context, x + 20 + row * 7, top + 20, 4, 4, 2, white, 0.95)
+	for name, b in EngineControls(machine.screen) do
+		local radius = b.w / 2
+		if name == "Menu" then
+			ExportGui.box(context, b.x, b.y, b.w, b.h, radius, dark, 0.55)
+			for row = -1, 1 do
+				ExportGui.box(context, b.x + 13, b.y + 21 + row * 6, 18, 2, 1, white, 0.95)
 			end
+		elseif name == "Chat" then
+			ExportGui.box(context, b.x, b.y, b.w, b.h, radius, dark, 0.55)
+			for dot = -1, 1 do
+				ExportGui.box(context, b.x + 20 + dot * 7, b.y + 20, 4, 4, 2, white, 0.95)
+			end
+		elseif name == "Jump" then
+			ExportGui.box(context, b.x, b.y, b.w, b.h, radius, white, 0.35, 2)
+			ExportGui.text(context, "^", b.x + radius, b.y + b.w * 0.6, b.w * 0.5, "Arimo-Bold", white, 0.4)
+		else
+			ExportGui.box(context, b.x, b.y, b.w, b.h, radius, white, 0.25, 2)
+			ExportGui.box(context, b.x + radius / 2, b.y + radius / 2, radius, radius, radius / 2, white, 0.25)
 		end
-	end
-	if screen.touch then
-		-- The jump button and thumbstick of Roblox's touch controls (sizes from its PlayerModule).
-		local small = math.min(screen.width, screen.height) <= 500
-		local size = if small then 70 else 120
-		local x = screen.width - (size * 1.5 - 10) - safe.right
-		local y = if small then screen.height - size - 20 else screen.height - size * 1.75
-		ExportGui.box(context, x, y, size, size, size / 2, white, 0.35, 2)
-		ExportGui.text(context, "^", x + size / 2, y + size / 2 + size * 0.1, size * 0.5, "Arimo-Bold", white, 0.4)
-		local r = if small then 34 else 50
-		local cx, cy = safe.left + (if small then 100 else 150), screen.height - (if small then 80 else 140)
-		ExportGui.box(context, cx - r, cy - r, r * 2, r * 2, r, white, 0.25, 2)
-		ExportGui.box(context, cx - r / 2, cy - r / 2, r, r, r / 2, white, 0.25)
 	end
 end
 

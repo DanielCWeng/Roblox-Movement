@@ -9,7 +9,7 @@
 local roblox = require("@lune/roblox")
 
 local Cast = require("../lib/Cast")
-local DEVICES = require("../scenes/devices")
+local deviceNamed = require("../lib/Devices")
 local Stage = require("../lib/Stage")
 
 local CFrame = roblox.CFrame
@@ -45,7 +45,7 @@ return function(args: any)
 	if not table.find({ "Caster", "Victim", "Watcher" }, viewer) then
 		error("--as is Caster, Victim or Watcher", 0)
 	end
-	local stage = Stage.new(args:stage({ ping = 0, screen = DEVICES[args:text("device", "laptop")] }))
+	local stage = Stage.new(args:stage({ ping = 0, screen = deviceNamed(args:text("device", "laptop")) }))
 	local cast = Cast.find(stage)
 		or error("this game has no Fighters module; scenes work from v3 on (use viewer move)", 0)
 	local player = stage:player()

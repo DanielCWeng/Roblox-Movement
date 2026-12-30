@@ -1,6 +1,6 @@
 --[[
 	Trace: writes down what every machine believes about every fighter, step by step, and sums it up: where they were,
-	how fast, in which state, how far the machines disagree, and every sudden correction of a player's own character.
+	how fast, in which state, what they pressed, how far the machines disagree, and every sudden correction of a player's own character.
 ]]
 
 local fs = require("@lune/fs")
@@ -26,11 +26,25 @@ function Trace.start(stage: any, models: { [string]: any }): any
 	stage.tracer = function(machine)
 		self:step(machine)
 	end
+	for _, player in stage.players do
+		player.client.onInput = function(name, down)
+			if down then
+				local t = stage:now() - self.began
+				table.insert(
+					self.events,
+					{ t = t, view = player.name, who = player.name, kind = "input", text = `presses {name}` }
+				)
+			end
+		end
+	end
 	return self
 end
 
 function Trace:stop()
 	self.stage.tracer = nil
+	for _, player in self.stage.players do
+		player.client.onInput = nil
+	end
 end
 
 local function seen(machine: any, model: any): any
@@ -157,7 +171,7 @@ function Trace:summary(): string
 	table.sort(self.events, function(a, b)
 		return a.t < b.t
 	end)
-	table.insert(out, "Events (server state and damage; sudden corrections on every machine):")
+	table.insert(out, "Events (what each presses; server state and damage; sudden corrections on every machine):")
 	for _, e in self.events do
 		if e.kind ~= "state" or e.view == "server" then
 			table.insert(out, string.format("  %6.3f  %-8s %-14s %s", e.t, e.view, e.who, e.text))

@@ -1,6 +1,6 @@
 --[[
 	viewer smoke   two players mash every key (also the training-dummy commands) and every script error is listed.
-	--seconds 60  --players 3  --seed 7  --ping 150
+	--seconds 60  --players 3  --seed 7  --ping 150  --jitter 40  --loss 5
 ]]
 local process = require("@lune/process")
 
@@ -31,6 +31,8 @@ return function(args: any)
 		seed = args:number("seed", 1),
 		players = args:number("players", 2),
 		ping = args:number("ping", 80) / 1000,
+		jitter = args:number("jitter", 0) / 1000,
+		loss = args:number("loss", 0) / 100,
 		studio = true,
 		remotes = REMOTES,
 	})

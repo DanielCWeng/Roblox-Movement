@@ -11,11 +11,13 @@ local Gui = require("../lib/Gui")
 local Instances = require("../lib/Instances")
 local Parts = require("../lib/Parts")
 local Rig = require("../lib/Rig")
+local ScreenCheck = require("../lib/ScreenCheck")
 local Smoke = require("../lib/Smoke")
 local Types = require("../lib/Types")
 local World = require("../lib/World")
 
-local Vector3, CFrame, UDim2, Enum = roblox.Vector3, roblox.CFrame, roblox.UDim2, roblox.Enum
+local Vector3, CFrame, UDim2 = roblox.Vector3, roblox.CFrame, roblox.UDim2
+local Color3, Enum = roblox.Color3, roblox.Enum
 
 -- A world with nothing in it but a floor whose top is at height 0.
 local function empty(options: any?): any
@@ -305,6 +307,30 @@ T.describe("network", function()
 		T.near(back[1], 0.2, 0.06)
 		T.eq(back[2], 42)
 	end)
+	T.it("on a bad line guaranteed events come late but in order, and unreliable ones go missing", function()
+		local world, clients = joined({ loss = 0.3 }, { "A" })
+		local sure, maybe = world.server.Instance.new("RemoteEvent"), world.server.Instance.new("UnreliableRemoteEvent")
+		sure.Name, maybe.Name = "Sure", "Maybe"
+		sure.Parent, maybe.Parent = world.server:service("ReplicatedStorage"), world.server:service("ReplicatedStorage")
+		world:advance(2)
+		local got = { Sure = {}, Maybe = {} }
+		for name, list in got do
+			clients[1]:service("ReplicatedStorage")[name].OnClientEvent:Connect(function(i)
+				table.insert(list, i)
+			end)
+		end
+		for i = 1, 50 do
+			sure:FireAllClients(i)
+			maybe:FireAllClients(i)
+			world:advance(0.05)
+		end
+		world:advance(2)
+		T.eq(#got.Sure, 50)
+		for i, value in got.Sure do
+			T.eq(value, i)
+		end
+		T.eq(#got.Maybe > 20 and #got.Maybe < 45, true, `{#got.Maybe} of 50 arrived`)
+	end)
 	T.it("a character's owner is ahead of what the others see", function()
 		local world, clients = joined({ ping = 0.1 }, { "Mover", "Watcher" })
 		local mover, watcher = clients[1], clients[2]
@@ -405,6 +431,44 @@ T.describe("interface layout", function()
 		scale.Scale = 0.5
 		scale.Parent = f
 		T.near(f.AbsoluteSize.X, 100)
+	end)
+end)
+
+T.describe("screen check", function()
+	T.it("finds what is cut off, overlapping, unreadable or too small, and nothing on a tidy screen", function()
+		local _, clients = joined(nil, { "A" })
+		local client = clients[1]
+		client.screen = { width = 800, height = 400, topInset = 58, touch = true }
+		local gui = client.Instance.new("ScreenGui")
+		gui.IgnoreGuiInset = true
+		gui.Parent = client.player.PlayerGui
+		local function add(class: string, name: string, x: number, y: number, w: number, h: number): any
+			local item = client.Instance.new(class)
+			item.Name, item.Position, item.Size = name, UDim2.fromOffset(x, y), UDim2.fromOffset(w, h)
+			if class ~= "Frame" then
+				item.Text, item.TextSize, item.TextColor3 = name, 14, Color3.new(0, 0, 0)
+				item.BackgroundColor3 = Color3.new(1, 1, 1)
+			end
+			item.Parent = gui
+			return item
+		end
+		add("TextButton", "Fine", 300, 100, 80, 60)
+		T.eq(table.concat(ScreenCheck.run(client), "; "), "")
+		add("TextButton", "Tiny", 400, 100, 30, 30)
+		add("Frame", "Edge", 780, 200, 100, 50)
+		add("Frame", "Over", 360, 140, 30, 60)
+		add("TextLabel", "Pale", 500, 100, 80, 40).TextColor3 = Color3.new(0.9, 0.9, 0.9)
+		local found = table.concat(ScreenCheck.run(client), "; ")
+		for _, expected in
+			{
+				"small for a finger: Tiny",
+				"cut off by the edge: Edge",
+				"panels overlap: Fine",
+				"hardly stands out",
+			}
+		do
+			T.eq(string.find(found, expected, 1, true) ~= nil, true, `{expected} in: {found}`)
+		end
 	end)
 end)
 

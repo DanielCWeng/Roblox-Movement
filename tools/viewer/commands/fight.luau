@@ -1,12 +1,13 @@
 --[[
 	viewer fight [name]    two clients fight a script from scenes/fights.luau, or --a "..." --b "..." of your own
-	--ping 120             round trip in milliseconds for both (--pingA, --pingB for each);  --jitter 20
+	--ping 120             round trip in milliseconds for both (--pingA, --pingB for each);  --jitter 20;  --loss 5 (percent)
+	--lock                 both with shift lock
 	--characterA Gotham --characterB Hikaru   who they are, in a game with several characters
 	Writes a strip of what each player saw at the same moments, a chart, trace.csv and a readable summary.
 ]]
 local FIGHTS = require("../scenes/fights")
 local Cast = require("../lib/Cast")
-local DEVICES = require("../scenes/devices")
+local deviceNamed = require("../lib/Devices")
 local Stage = require("../lib/Stage")
 local Trace = require("../lib/Trace")
 local fs = require("@lune/fs")
@@ -24,8 +25,9 @@ return function(args: any)
 	end
 	local ping = args:number("ping", 80)
 	local stage = Stage.new(args:stage({
-		screen = DEVICES.laptop,
+		screen = deviceNamed("laptop"),
 		jitter = args:number("jitter", 0) / 1000,
+		loss = args:number("loss", 0) / 100,
 		players = {
 			{ name = "A", ping = args:number("pingA", ping) / 1000 },
 			{ name = "B", ping = args:number("pingB", ping) / 1000 },

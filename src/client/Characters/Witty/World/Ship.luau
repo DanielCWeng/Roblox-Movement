@@ -29,8 +29,7 @@ local FEW = 0.6 -- below this detail every second rib and light is left out
 local Ship = {}
 Ship.Up = UP
 
--- atOnce: for a set of a scene, which has to be whole in its first picture.
-function Ship.build(folder: Folder, center: CFrame, side: number?, atOnce: boolean?): Ship
+function Ship.build(folder: Folder, center: CFrame, side: number?): Ship
 	local made = 0
 	local all: { { Part: BasePart, At: CFrame, Clear: number } } = {}
 	local function add(shape: Build.Shape, size: Vector3, at: CFrame, color: Color3, neon: boolean?): BasePart
@@ -43,7 +42,7 @@ function Ship.build(folder: Folder, center: CFrame, side: number?, atOnce: boole
 		part.Parent = folder
 		table.insert(all, { Part = part, At = place, Clear = 0 })
 		made += 1
-		if made >= MANY and not atOnce then
+		if made >= MANY then
 			made = 0
 			task.wait()
 		end

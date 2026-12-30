@@ -486,7 +486,7 @@ return Types.character({
 		},
 		Awakening = { Full = 4.4, Short = 2.7, Marks = {}, ShortMarks = {} },
 		Finisher = { Full = 4.3, Short = 2.6, Marks = { Hit = 2.35 }, ShortMarks = { Hit = 1.35 } },
-		Twelve = { Full = 4.9, Short = 2.8, Marks = { Hit = 3.35 }, ShortMarks = { Hit = 1.55 } },
+		Twelve = { Full = 5.1, Short = 2.8, Marks = { Hit = 3.25 }, ShortMarks = { Hit = 1.55 } },
 		Strike = { Full = 1.45, Cut = true, Marks = {}, ShortMarks = {} },
 		Answer = { Full = 1.3, Cut = true, Marks = {}, ShortMarks = {} },
 		LastHit = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },

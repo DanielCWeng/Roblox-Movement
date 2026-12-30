@@ -146,7 +146,6 @@ export type Character = {
 		Slots: { string },
 		Special: string?,
 		Seconds: number?,
-		Opens: "Awakening" | "Domain", -- what a full meter and G does first
 		Params: { [string]: any }?,
 	},
 	Domain: { Id: string, Name: string, Hint: string, Seconds: number, Params: { [string]: any } }?,
@@ -189,6 +188,7 @@ export type Shot = {
 	Title: string?,
 	TitleAt: number?, -- seconds into the shot, for a title that lets the impact frames go first
 	Caption: Text?,
+	CaptionAt: number?, -- the same for the line: said when there is something to say it about
 	By: string?, -- who speaks, when it isn't the caster
 }
 

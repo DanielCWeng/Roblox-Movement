@@ -5,6 +5,7 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Clash = require("../Fight/Clash")
 local Cuts = require("../Fight/Cuts")
 local Domains = require("../Fight/Domains")
 local DuelBoard = require("./DuelBoard")
@@ -133,7 +134,10 @@ function DuelRound.clearUp(duel: Duel)
 	for _, side in duel.Sides do
 		local fighter = DuelRound.alive(side)
 		local domain = fighter and Domains.of(fighter)
-		if domain then
+		if fighter and Clash.of(fighter) then
+			Clash.breakOff(fighter, "Duel")
+			task.wait(Config.Fight.Domain.CloseSeconds + 0.1)
+		elseif domain then
 			domain:Close("Duel")
 			task.wait(Config.Fight.Domain.CloseSeconds + 0.1)
 		end

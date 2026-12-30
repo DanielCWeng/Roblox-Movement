@@ -142,17 +142,9 @@ return function(T)
 		end
 		arena:run(function()
 			caster.Eval.value, caster.Eval.domainRetryAt, caster.Eval.domainsOpened = config.Fight.Eval.Max, 0, 0
-			if caster.Character.Awakening.Opens ~= "Domain" then
-				awakenings.give(caster)
-			end
+			awakenings.give(caster)
 		end)
-		if caster.Character.Awakening.Opens == "Domain" then
-			arena:run(function()
-				assert(awakenings.press(caster))
-			end)
-		else
-			assert(arena:cast(caster, "Domain", victim))
-		end
+		assert(arena:cast(caster, "Domain", victim))
 	end
 
 	local function big(id: string): string -- what this character shows on the largest scale

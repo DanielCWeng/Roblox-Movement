@@ -3,7 +3,6 @@
 
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
-local Ship = require("./Ship")
 
 type Add = (shape: Build.Shape, size: Vector3, at: CFrame, color: Color3, neon: boolean?) -> BasePart
 
@@ -99,40 +98,6 @@ return {
 			Brightness = 1.7,
 			ClockTime = 14,
 			EnvironmentDiffuseScale = 0.2,
-			EnvironmentSpecularScale = 0,
-			Atmosphere = false,
-		},
-	},
-	-- Over the clouds, close under the ship.
-	High = {
-		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
-			local add = adder(folder, origin)
-			backdrop(add, {
-				{ -30, 26, Color3.fromRGB(64, 112, 116) },
-				{ 26, 46, Color3.fromRGB(40, 76, 96) },
-				{ 46, 78, Color3.fromRGB(26, 46, 76) },
-				{ 78, 160, Color3.fromRGB(16, 24, 50) },
-			}, 230)
-			add("Block", Vector3.new(480, 1, 480), CFrame.new(0, -30, 0), Color3.fromRGB(38, 62, 84), true)
-			local random = Random.new(5)
-			for i = 1, 46 do
-				local turn = CFrame.Angles(0, random:NextNumber(0, 6.3), 0)
-				local wide = random:NextNumber(26, 60)
-				add(
-					"Ball",
-					Vector3.new(wide, wide * 0.32, wide * 0.7),
-					turn * CFrame.new(0, random:NextNumber(4, 13), -random:NextNumber(26, 200)),
-					if i % 3 == 0 then Color3.fromRGB(150, 186, 190) else Color3.fromRGB(106, 142, 160)
-				)
-			end
-			Ship.build(folder, origin * CFrame.new(0, 2, 0), nil, true).Light(8)
-		end,
-		Lighting = {
-			Ambient = Color3.fromRGB(120, 144, 156),
-			OutdoorAmbient = Color3.fromRGB(120, 144, 156),
-			Brightness = 1.4,
-			ClockTime = 14,
-			EnvironmentDiffuseScale = 0.3,
 			EnvironmentSpecularScale = 0,
 			Atmosphere = false,
 		},

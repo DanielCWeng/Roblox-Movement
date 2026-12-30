@@ -67,6 +67,11 @@ Words.Refused = {
 	Zugzwang = "Zugzwang: any move costs you",
 	Misfire = "Wrong button. That's the storm.",
 	DomainUsed = "Once per board",
+	DomainsFull = "Every board is taken",
+	NobodyNear = "Nobody near",
+	GotAway = "They got away",
+	JustCameBack = "They have only just come out of one",
+	FistsOnly = "Only fists in here",
 	NoDomain = "This one has no inside",
 	Missing = "Not on the board",
 	Traded = "Traded off",
@@ -210,9 +215,6 @@ Words.Stats = { Health = "Health", Speed = "Speed", Punches = "4 punches", Skill
 Words.ChooseHint = "Changes at once. Your things stay yours."
 Words.Domain = "Inside"
 Words.FirstAwakening = "Set the board"
-function Words.perHit(amount: number): string
-	return `{amount} per hit`
-end
 Words.Kits = { "Normal", "Awakened" }
 Words.Passive = "Always on"
 Words.PunchesName = "Punches"
@@ -405,7 +407,7 @@ Words.SettingHints = {
 	HeadFollow = "How much the picture moves with your head.",
 	Flashes = "Off keeps every flash dim.",
 	Effects = "Less is faster on old phones.",
-	Scenes = "Short plays two seconds. Off keeps your own view.",
+	Scenes = "Short takes under three seconds. Off keeps your own view.",
 	ColorBlind = "Orange and blue instead of red and green.",
 	Streamer = "Everybody else becomes a number.",
 	AimHelp = "Turns a punch a little towards who you look at.",

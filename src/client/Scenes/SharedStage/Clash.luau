@@ -44,9 +44,9 @@ end
 local SLANT = math.rad(14)
 local function sameTime(stage: Stage)
 	stage:World("Spotlight")
-	stage:Sound("Riser")
+	stage:Swell(0.1, stage.Seconds - 0.08)
 	for index = 1, 2 do
-		stage:Pose(index, "Domain")
+		stage:Pose(index, "Domain", { Speed = 0.8 })
 		-- Each in the light of the other one's world.
 		stage:Rim(index, (Blows.colors(stage.Cast[3 - index])), { Side = if index == 1 then -1 else 1 })
 	end
@@ -69,7 +69,7 @@ local function sameTime(stage: Stage)
 	end
 	local line = put(stage, Vector3.new(0.22, 50, 0.4), CFrame.identity, WARM, true)
 	stage:Each(function(t)
-		local shut = 1 - (1 - math.clamp(t / 0.16, 0, 1)) ^ 3
+		local shut = 1 - (1 - math.clamp(t / 0.3, 0, 1)) ^ 3
 		local slant = stage.Origin * CFrame.new(0, 4, 5) * CFrame.Angles(0, 0, SLANT)
 		for i, half in halves do
 			local isPanel = math.abs(half.Side) == 1
@@ -83,7 +83,8 @@ local function sameTime(stage: Stage)
 	end)
 end
 
-local ROWS, SHUT = 6, 0.72 -- seconds until the two lids meet
+local ROWS, SHUT = 6, 1.15 -- seconds until the two lids meet
+-- Two small people, and a world closes over each of them. Where the two meet it grinds, and holds.
 local function twoLids(stage: Stage)
 	stage:World("Open")
 	stage:Impact(SHUT, Blows.seam(stage.Cast[1], stage.Cast[2]))
@@ -125,7 +126,8 @@ local function twoLids(stage: Stage)
 	for row = 1, ROWS do
 		stage:Sound("BoardClack", SHUT * (row / ROWS) ^ 0.75)
 	end
-	stage:Sound("BoardGroan", SHUT)
+	stage:Hold(SHUT - 0.03, 0.12)
+	stage:Blow("BoardGroan", SHUT)
 	stage:Each(function(t)
 		local share = math.clamp(t / SHUT, 0, 1) ^ 1.33 * ROWS / (ROWS + 1)
 		-- They meet, grind for a moment, and stand still.
@@ -140,25 +142,24 @@ local function twoLids(stage: Stage)
 	end)
 end
 
+local FISTS_AT = 0.66 -- share of the shot
+
+-- Both worlds, side by side; then down to the two who stand in them, and up with the fists.
 local function theSeam(stage: Stage)
+	local fists = stage.Seconds * FISTS_AT
 	stage:Sound("SceneImpact")
+	stage:Sound("ClockSlap", fists)
 	for index = 1, 2 do
 		stage:Pose(index, "Stare")
-	end
-end
-
-local function lineUp(stage: Stage)
-	for index = 1, 2 do
-		stage:Pose(index, "Fists")
+		stage:Pose(index, "Fists", { At = fists - 0.12 })
 		stage:Rim(index, WARM, { Side = if index == 1 then 1 else -1 })
 	end
-	stage:Sound("ClockSlap", 0.3)
 	if not stage.Close then
 		return
 	end
 	local light = put(stage, Vector3.one, CFrame.identity, WARM, true)
 	stage:Each(function(t)
-		local pulse = math.exp(-math.max(0, t - 0.3) * 7) * (if t < 0.3 then 0 else 1)
+		local pulse = if t < fists then 0 else math.exp(-(t - fists) * 7)
 		light.Size = Vector3.new(120, 0.12, 0.35 + 2.4 * pulse)
 		light.CFrame = stage.Origin * CFrame.new(0, 0.06, MIDDLE)
 		light.Transparency = 0.1 + 0.5 * pulse
@@ -175,15 +176,25 @@ local function loserFloor(stage: Stage, add: (x: number, row: number, isLight: b
 	end
 end
 
--- The winner is the first of the cast.
+local GIVES_AT = 0.42 -- seconds
+
+-- The winner is the first of the cast. One blow, and the floor under the other one breaks.
 local function itGives(stage: Stage)
-	stage:Impact(0, Blows.hit(stage.Cast[1], { Of = 2, Part = "UpperTorso" }))
-	stage:Shake(0, Vector3.new(-0.5, 0.1, 0), 0.3, 4)
+	stage:Swell(0, GIVES_AT - 0.06)
+	stage:Hold(GIVES_AT - 0.03, 0.1)
+	stage:Impact(GIVES_AT, Blows.hit(stage.Cast[1], { Of = 2, Part = "UpperTorso" }))
+	stage:Shake(GIVES_AT, Vector3.new(-0.5, 0.1, 0), 0.3, 4)
 	stage:Rim(1, WARM, { Side = -1 })
 	stage:Rim(2, WARM, { Side = 1 })
-	stage:Pose(1, "Stare")
-	stage:Pose(2, "Struck", { Speed = 0.4 })
-	stage:Sound("BoardGroan")
+	stage:Strike(1, "M1_4", GIVES_AT, { Speed = 0.8 })
+	stage:Twos(0, GIVES_AT - 0.08)
+	stage:Pose(2, "GuardBreak", { Speed = 0.3 })
+	stage:Pose(2, "Struck", { At = GIVES_AT, Fade = 0, Speed = 0.4 })
+	stage:Blow("BoardGroan", GIVES_AT)
+	stage:Each(function(t)
+		local u = 1 - math.exp(-5 * math.max(0, t - GIVES_AT))
+		stage:Place(2, CFrame.new(0, 0, -13.6 - 5 * u) * CFrame.Angles(0, math.pi, 0))
+	end)
 	if not stage.Close then
 		return
 	end
@@ -199,7 +210,7 @@ local function itGives(stage: Stage)
 	local random = Random.new(11)
 	local cracks: { { Part: BasePart, From: Vector3, To: Vector3, At: number, Width: number } } = {}
 	for branch = 1, 7 do
-		local from = Vector3.new((branch - 4) * 3.2, 0.07, MIDDLE - 1)
+		local from = Vector3.new((branch - 4) * 3.2, 0.07, MIDDLE - 4)
 		for step = 1, 5 do
 			local to = from + Vector3.new(random:NextNumber(-2.4, 2.4), 0, -random:NextNumber(0.9, 3))
 			local part = put(stage, Vector3.one * 0.1, CFrame.identity, WARM, true)
@@ -207,7 +218,7 @@ local function itGives(stage: Stage)
 				Part = part,
 				From = from,
 				To = to,
-				At = step * 0.05 + math.abs(branch - 4) * 0.02,
+				At = GIVES_AT + step * 0.05 + math.abs(branch - 4) * 0.02,
 				Width = 0.26 - step * 0.042,
 			})
 			from = to
@@ -235,7 +246,7 @@ local function thePageTurns(stage: Stage)
 	local main, ink = colorsOf(stage, 1)
 	local lostMain, lostInk = colorsOf(stage, 2)
 	for row = 0, DEEP - 1 do
-		stage:Sound("BoardClack", 0.1 + row * 0.11)
+		stage:Sound("BoardClack", 0.2 + row * 0.13)
 	end
 	if not stage.Close then
 		return
@@ -248,13 +259,13 @@ local function thePageTurns(stage: Stage)
 			Front = put(stage, size, CFrame.identity, if isLight then lostMain:Lerp(lostInk, 0.3) else lostInk),
 			Back = put(stage, size, CFrame.identity, if isLight then main:Lerp(ink, 0.3) else ink),
 			At = CFrame.new(x * CELL, 0, MIDDLE - (row + 0.5) * CELL),
-			Delay = 0.06 + row * 0.1 + math.abs(x) * 0.012,
+			Delay = 0.16 + row * 0.12 + math.abs(x) * 0.012,
 		})
 	end)
 	local edge = put(stage, Vector3.one, CFrame.identity, WARM, true)
 	stage:Each(function(t)
 		for _, tile in tiles do
-			local u = math.clamp((t - tile.Delay) / 0.26, 0, 1)
+			local u = math.clamp((t - tile.Delay) / 0.32, 0, 1)
 			u = u * u * (3 - 2 * u)
 			-- Over its far edge, like a page, and down again in the same place.
 			local at = stage.Origin
@@ -264,10 +275,10 @@ local function thePageTurns(stage: Stage)
 			tile.Front.CFrame = at * CFrame.new(0, 0.18, 0)
 			tile.Back.CFrame = at * CFrame.new(0, -0.18, 0)
 		end
-		local front = MIDDLE - DEEP * CELL * math.clamp((t - 0.06) / 0.62, 0, 1)
+		local front = MIDDLE - DEEP * CELL * math.clamp((t - 0.16) / 0.74, 0, 1)
 		edge.Size = Vector3.new(CELL * 9, 0.14, 0.7)
 		edge.CFrame = stage.Origin * CFrame.new(0, 0.5, front)
-		edge.Transparency = if t > 0.68 then 1 else 0
+		edge.Transparency = if t > 0.9 then 1 else 0
 	end)
 end
 
@@ -276,7 +287,6 @@ return {
 		["Same time"] = sameTime,
 		["Two lids"] = twoLids,
 		["The seam"] = theSeam,
-		["Line up"] = lineUp,
 	},
 	End = {
 		["It gives"] = itGives,

@@ -94,8 +94,7 @@ local function awaken(fighter: Fighter): (boolean, string?)
 	elseif Ground.isAirborne(fighter) then
 		return false, "Airborne"
 	end
-	Awakenings.press(fighter)
-	return true, nil
+	return Awakenings.press(fighter)
 end
 
 local function try(fighter: Fighter, press: Press): (boolean, string?)

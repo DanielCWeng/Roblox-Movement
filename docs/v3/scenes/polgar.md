@@ -55,19 +55,19 @@ Colours in all of them: wine-dark ink, thread red, brass, ivory. Red is thread a
 
 ## At twelve and a half: the thirteenth round
 
-**4.9 s full, 2.8 s short.** Instead of the finisher, when the sheet is full. One big moment: a straight slow line through the dark.
+**5.1 s full, 2.8 s short.** Instead of the finisher, when the sheet is full. One big moment: a straight slow line through the dark.
 
 - **Everybody else sees:** Twenty-two threads that all go through the victim's place, and one figure that walks along them.
-- **Marks the server keeps (full / short):** the damage lands 3.35 / 1.55
+- **Marks the server keeps (full / short):** the damage lands 3.25 / 1.55
 - **Short version:** shot 2 (0.4 s), shot 3 (1.6 s), shot 4 (0.5 s), shot 5 (0.3 s)
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.2 | The sheet | Nobody. A score sheet with thirteen fields: twelve ones, written one after another, and then, in red, a half. | Darkness and dust. | A pencil, twelve times; one low note for the half. |  |
-| 2 | 1.2 to 2.2 | Every thread | The victim small in the middle; every thread in the dark ends at them. She hangs above and behind, quite still. | Threads shoot in one by one. | Reels from everywhere, then one snap. |  |
-| 3 | 2.2 to 3.8 | Half a point | From the side: 0.3 s of nothing, then she glides along the thread, through them, and past. **Two impact frames**: `½`. | The threads stand like the lines of a staff. | Nothing until the cut. |  |
-| 4 | 3.8 to 4.5 | By half a point | She has stopped with her back to them and puts the blade away. Far behind they sink. | Gold paper comes down. | Three warm notes. | "Gold. By half a point." |
-| 5 | 4.5 to 4.9 | Hand back |  | Live map. |  |  |
+| 1 | 0 to 1.1 | The sheet | Nobody. A score sheet with thirteen fields: twelve ones, written one after another, and then, in red, a half. | Darkness and dust. | A pencil, twelve times; one low note for the half. |  |
+| 2 | 1.1 to 2.1 | Every thread | The victim small in the middle; every thread in the dark ends at them. She hangs above and behind, quite still. | Threads shoot in one by one. | Reels from everywhere, then one snap. |  |
+| 3 | 2.1 to 3.7 | Half a point | From the side: 0.3 s of nothing, then she glides along the thread, through them, and past. **Two impact frames**: `½`. | The threads stand like the lines of a staff. | Nothing until the cut. |  |
+| 4 | 3.7 to 4.7 | By half a point | She has stopped with her back to them and puts the blade away. Far behind they sink. | Gold paper comes down. | Three warm notes. | "Gold. By half a point." |
+| 5 | 4.7 to 5.1 | Hand back |  | Live map. |  |  |
 
 ## Strike: The wall comes down
 

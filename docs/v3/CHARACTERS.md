@@ -90,11 +90,17 @@ assist. After 8 s without a fight you regain 2 health a second; a K.O. heals 25.
 Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
 
 1. G while awakened: a wind-up of 1.25 s with the character's gesture and the call **"Set the board."** A ring of 40 studs
-   shows who is in reach. A hit on the caster cancels it: half the meter stays, retry after 4 s.
-2. Everyone still inside the ring is taken along, at most six. Nobody else on the map is locked.
+   shows who is in reach. A hit on the caster cancels it: again after 4 s. **With nobody in the ring it doesn't begin:** the button
+   says "Nobody near" and nothing is spent. A dummy or a sparring partner is somebody. Bots ask the same question before they try.
+2. Everyone still inside the ring is taken along, at most six. Nobody else on the map is locked. If they have all got away by
+   then, nothing opens and nothing is spent ("They got away"); G works again at once.
 3. The scene plays, full or short. Then everybody can move on the same tick, 0.3 s protected.
 4. **The guaranteed effect** is the domain's own rule and never a plain death. Every domain gives the victim something to do.
-5. It ends with its time, when the owner falls, or when people outside break the shell (100 health).
+5. It ends with its time, when the owner falls, or when people outside break the shell (100 health). When nobody but the owner
+   is left it falls within 1.5 s (`EmptySeconds` + `CloseSeconds`), for the people outside too. Only if the owner is still in the
+   picture of a finisher does the room wait for its last frame; the street outside is free all the same.
+   The awakening's clock stands still from the first move of the gesture until the owner is home. If a domain ends before anybody
+   could move in it, it doesn't count, and the owner may open another.
 6. A victim can't be taken into another domain for 20 s.
 
 | Domain | Owner | Time | The rule | What the victim can do |
@@ -103,7 +109,7 @@ Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
 | The Mothership | Witty | 16 s | A beam wanders, lifts and burns; knights fall where it was. Every knight given up counts towards a finisher | Read the glowing squares, knock him into the beam |
 | The Endgame | Magnus | 20 s | Every 4 s a skill is traded off; the floor shrinks from 60 to 35 studs | Hit him with a finisher, a skill or a parry to win one back; use a skill before it is taken |
 | One Plus Zero | Hikaru | 12 s | Everybody has a one-minute clock running six times too fast. Acting stops yours and starts theirs. At zero you freeze for 1.5 s and lose 12, once | Act, always. Standing still for 1.5 s freezes you for half a second |
-| All the Stars Aligned | Niemann | 40 s | Four rounds of 10 s. Two different show moves win him one, two stops win you one. The fourth always pays him half | Stop his show moves: block, parry, hit him out of them |
+| All the Stars Aligned | Niemann | 40 s | Four rounds of 10 s. Two different skills win him one, and with it the show: a longer, stronger awakening. Two stops win you one. Four lost still pay him a little | Stop his show moves: block, parry, hit him out of them |
 | The Hall of Kings | Polgar | 14 s at most | Seven giant kings with threads from crown to crown: she swings, the others stay on the floor. Each hit of hers fells a king and makes the floor smaller (48 to 22 studs); the last one falls into the middle for 9 and ends it | Parry: one king stands up again. Block the last one. Fight on the ground: she has to come down to hit |
 | (none) | Fischer | | He walks into other people's | |
 

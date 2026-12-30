@@ -86,17 +86,7 @@ return function(T)
 	end
 
 	local function start(scene: any, caster: any, victim: any)
-		if scene.Name == "Domain" and caster.Character.Awakening.Opens == "Domain" then
-			while arena:get("Fight.Domains").refusal(caster) do
-				arena.stage:advance(1)
-			end
-			arena:run(function()
-				caster.Eval.value = arena:get("Shared.Config").Fight.Eval.Max
-				caster.Eval.domainRetryAt = 0
-				assert(arena:get("Fight.Awakenings").press(caster))
-			end)
-			return
-		elseif scene.Name == "Domain" then
+		if scene.Name == "Domain" then
 			arena:run(function()
 				arena:get("Fight.Awakenings").give(caster)
 			end)

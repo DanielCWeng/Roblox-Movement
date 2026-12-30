@@ -149,6 +149,11 @@ function Sounds.hush(reason: string, on: boolean)
 	Speakers.hush(reason, on)
 end
 
+-- Whatever this group is playing right now stops. What comes after it is heard.
+function Sounds.cut(group: string)
+	Speakers.cut(group)
+end
+
 local function nearestAwakened(): Sequencer.Player?
 	local eye = workspace.CurrentCamera.CFrame.Position
 	local found, distance = nil :: Sequencer.Player?, AWAKENING_RANGE

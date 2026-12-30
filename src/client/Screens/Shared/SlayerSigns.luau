@@ -9,6 +9,7 @@ local ClientTypes = require("../../ClientTypes")
 local Doubles = require("../../Scenes/Doubles")
 local Look = require("../Kit/Look")
 local Make = require("../Kit/Make")
+local Now = require("./Now")
 local Sign = require("../Kit/Sign")
 local Signs = require("../Signs")
 local Slayer = require("@game/ReplicatedStorage/Shared/Core/Slayer")
@@ -68,7 +69,8 @@ function SlayerSigns.new(folder: Instance, factor: number): () -> ()
 		for id, body in Bodies.all() do
 			local health = (body.Model:GetAttribute("Health") :: number?) or 0
 			local bonus = Slayer.bonus(rules, mine, health)
-			local shows = id > 0
+			local shows = not Now.State.InScene
+				and id > 0
 				and not body.IsLocal
 				and mine > 0
 				and health > 0

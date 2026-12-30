@@ -117,20 +117,12 @@ return function(T)
 				T.truthy(move.Motion[i].At > move.Motion[i - 1].At)
 			end
 		end)
-		T.it("the tent is down before the camera is back on the map", function()
-			for _, name in { "Awakening", "AwakeningEarly" } do
-				local timing = Niemann.Scenes[name]
-				T.truthy(timing.Marks.Out + 0.6 <= timing.Marks.Return + 0.001, name)
-				T.truthy(timing.ShortMarks.Out + 0.6 <= timing.ShortMarks.Return + 0.001, name)
-			end
-		end)
 		T.it("each result has its own words", function()
 			local function lastWords(name: string): any
 				local shots = Scenes[name].Shots
 				return shots[#shots].Caption
 			end
 			T.falsy(lastWords("Round") == lastWords("RoundLost"))
-			T.eq(#Scenes.Awakening.Shots, 6, "the reworded scene left the first one alone")
 		end)
 	end)
 

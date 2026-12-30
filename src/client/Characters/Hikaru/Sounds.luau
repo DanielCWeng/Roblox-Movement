@@ -197,7 +197,6 @@ return {
 		{ Ids = swing, Pitch = 1.1, Volume = 0.35 },
 		{ Ids = click, Pitch = 0.7, Volume = 0.5, Delay = 0.3 },
 	}),
-	SceneHeart = scene({ { Ids = wood, Pitch = 0.5, Volume = 0.6 }, { Ids = low, Pitch = 1, Volume = 0.6 } }),
 	SceneSlap = scene({ { Ids = wood, Pitch = 0.8 }, { Ids = clang, Pitch = 0.7, Volume = 0.7 }, { Ids = drum } }),
 	SceneTick = scene({ { Ids = click, Pitch = 0.9 }, { Ids = wood, Pitch = 1.5, Volume = 0.3 } }),
 	SceneRush = scene({ { Ids = riser, Pitch = 1.3, Volume = 0.8 }, { Ids = whoosh, Pitch = 0.5, Volume = 0.6 } }),
@@ -220,11 +219,6 @@ return {
 	}),
 	SceneStep = scene({ { Ids = wood, Pitch = 0.6, Volume = 0.5 } }),
 	SceneSqueaks = scene(run(swing, 15, 0.03, 2, 3.2, 0.3)),
-	SceneDrop = scene({
-		{ Ids = drum, Pitch = 0.7 },
-		{ Ids = low, Pitch = 0.75 },
-		{ Ids = bell, Pitch = 1.5, Volume = 0.35 },
-	}),
 	SceneTakesKing = scene({
 		{ Ids = wood, Pitch = 1.1, Volume = 0.7 },
 		{ Ids = wood, Pitch = 1.3, Volume = 0.4, Delay = 0.08 },

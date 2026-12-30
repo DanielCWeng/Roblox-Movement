@@ -3,6 +3,7 @@
 	--as Victim                     through whose eyes: Caster (default), Victim or Watcher
 	--victims 5                     how many people it happens to;  --against Witty   who they are
 	--shots "The lid,Ring light"    only these;  --frames 12   more pictures of each
+	--fps 10                        the scene as a moving picture: so many pictures a second, in sheets of four seconds
 	--short                         the short version;  --direct   only the clients' half, without the server's
 	Shared scenes are called Shared.<name>.
 ]]
@@ -16,6 +17,8 @@ local CFrame = roblox.CFrame
 
 local EDGE_SECONDS = 0.03 -- the first and last picture are this far inside the shot
 local CIRCLE_STUDS = 16
+local STRIP_COLUMNS, STRIP_ROWS, STRIP_WIDTH = 6, 7, 320
+local STRIP_LATE = 0.01 -- just inside the shot, not on its first tick
 
 -- { name, from, to } of every shot, in seconds from the start of the scene.
 local function timeline(scene: any, short: boolean): { any }
@@ -34,6 +37,54 @@ local function timeline(scene: any, short: boolean): { any }
 		end
 	end
 	return list
+end
+
+-- The whole scene (or the wanted shots) at an even rate, small, because what counts here is the rhythm.
+local function filmStrip(stage: any, player: any, args: any, shots: { any }, passed: number)
+	local wanted = args:list("shots")
+	local rate, columns = args:number("fps", 10), args:number("columns", STRIP_COLUMNS)
+	local width = args:number("width", STRIP_WIDTH)
+	local screen = player.client.screen
+	local height = math.round(width * screen.height / screen.width)
+	local sheets, last, t = { {} }, 0, 0
+	local index = 1
+	while shots[index] do
+		local shot = shots[index]
+		if t >= shot.to then
+			index += 1
+			continue
+		end
+		if not wanted or table.find(wanted, shot.name) then
+			if #sheets[#sheets] == columns * STRIP_ROWS then
+				table.insert(sheets, {})
+			end
+			last = math.max(0, t + STRIP_LATE - passed)
+			local label = string.format("%.1f  %d %s", t, index, shot.name)
+			local strip = player:strip({ last }, {
+				view = "player",
+				gui = "world", -- the letterbox and the words belong to a screen of full size
+				samples = 1,
+				quick = args.options.quick,
+				width = width,
+				height = height,
+				label = label,
+			})
+			table.insert(sheets[#sheets], { Strip = strip, Label = label })
+		end
+		t += 1 / rate
+	end
+	stage:advance(last + 0.05)
+	local base = string.gsub(args:text("out", `out/strip-{args.words[1]}.png`), "%.png$", "")
+	for i, sheet in sheets do
+		local cells = {}
+		for k, one in sheet do
+			cells[k] = one.Strip[1]
+			cells[k].label = one.Label
+		end
+		stage:sheet(`{base}-{i}.png`, cells, { columns = columns, cellWidth = width })
+	end
+	stage:draw()
+	stage:report()
 end
 
 return function(args: any)
@@ -92,6 +143,10 @@ return function(args: any)
 		direct = args.options.direct == true or short,
 	})
 	local passed = stage:now() - began
+	if args.options.fps then
+		filmStrip(stage, player, args, timeline(scene, short), passed)
+		return
+	end
 	local cells = {}
 	local last = 0
 	for index, shot in timeline(scene, short) do

@@ -185,7 +185,7 @@ return {
 		Shots = {
 			{
 				Name = "The sheet",
-				Seconds = 1.2,
+				Seconds = 1.1,
 				From = { Pos = { 0.4, 4.4, 5.4 }, Look = { 0, 4.4, -1 }, Fov = 48, Roll = -4 },
 				To = { Pos = { 0.1, 4.4, 4.6 }, Look = { 0, 4.4, -1 }, Fov = 44, Roll = -2 },
 				Stand = {},
@@ -221,7 +221,7 @@ return {
 			},
 			{
 				Name = "By half a point",
-				Seconds = 0.7,
+				Seconds = 1,
 				From = { Pos = { 2.6, 2.7, -25.4 }, Look = { -0.5, 4.2, -18.6 }, Fov = 44, Roll = 4 },
 				To = { Pos = { 2.2, 2.8, -24.8 }, Look = { -0.5, 4.3, -18.6 }, Fov = 41, Roll = 3 },
 				Stand = {},

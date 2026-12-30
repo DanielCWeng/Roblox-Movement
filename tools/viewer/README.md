@@ -21,7 +21,7 @@ you make**: the commands only fail when a script fails, never because something 
 | `map` | The arena from named cameras | `viewer map spawn above` |
 | `screen` | The whole screen on a device | `viewer screen --device phone --core` |
 | `fight` | Two clients fighting over a network, with a trace | `viewer fight trade --ping 120` |
-| `scene` | Every shot of a cutscene, first, middle and last picture | `viewer scene Gotham.Finisher` |
+| `scene` | Every shot of a cutscene, first, middle and last picture, or all of it as a film strip | `viewer scene Gotham.Finisher` |
 | `run` | Your own scene script | `viewer run my_scene.luau` |
 | `smoke` | Players mashing every key; lists every script error | `viewer smoke --seconds 60 --ping 200 --loss 5` |
 | `list` | Every name the other commands accept | `viewer list` |
@@ -125,14 +125,15 @@ moments), `-chart.png` (positions, speeds, states), `-trace.csv` (every frame, f
 ```
 viewer scene Gotham.Domain                                 three pictures of every shot, as the caster sees it
 viewer scene Gotham.Domain --as Victim --victims 5         through a victim's eyes, with four more beside them
-viewer scene Witty.Finisher --shots "The seat" --frames 16 one shot, closely
+viewer scene Witty.Finisher --shots "Drop" --frames 16     one shot, closely
 viewer scene Shared.ClashOpen --short --quick
+viewer scene Magnus.Finisher --against Gotham --fps 10     the whole scene as a moving picture, ten a second
 ```
 
 For the cutscenes of v3. Names of shots and their lengths come from `client/Characters/<Id>/Scenes`. The scene is
 started the way the game does it (`Awakenings.give`, `Awakenings.press` or `Scenes.play`). If the server doesn't start it,
 or with `--short` or `--direct`, the player gets only the message on the `Scene` channel: then the pictures are right
-but nobody is moved to their marks. `--against Magnus` chooses the victims, `--device phone` the screen.
+but nobody is moved to their marks. `--against Magnus` chooses the victims, `--device phone` the screen. Judge the pace of a scene by `--fps`, never by three pictures per shot.
 
 ### run
 

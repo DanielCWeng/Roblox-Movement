@@ -122,6 +122,7 @@ Each owner builds only his own half (`World.Side`): five halves make all ten pai
 | Reset, duel ends, server closes | Like leaving; cameras are returned before any other screen appears |
 | Camera hangs | Watchdog: 0.5 s after the planned end the client restores everything whatever happened |
 | A wall in the way (scenes on the map) | If the line from the subject to the camera is blocked: mirror the shot left-right; if still blocked: move closer along the line |
+| Somebody who isn't in the scene in front of the lens | They are hidden for this viewer as long as they stand there. During a domain's wind-up that includes the later victims |
 
 **A clean end always restores:** camera (blend, looks where the body looks), FOV, lighting, colours, volume, letterbox, controls, facing, speed, poses, HeroHand, the world, streaming focus, gravity. Everything a scene creates is in its `Maid`; there is no second list.
 

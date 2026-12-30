@@ -125,7 +125,7 @@ function Pictures.sheet(
 			for _, body in cast :: { [number]: Body } do
 				for _, part in body.Model:GetDescendants() do
 					if part:IsA("BasePart") and part.LocalTransparencyModifier == 0 then
-						part.LocalTransparencyModifier = 1
+						part.LocalTransparencyModifier = Figures.Aside
 						table.insert(gone, part)
 					end
 				end

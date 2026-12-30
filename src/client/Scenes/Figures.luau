@@ -31,6 +31,9 @@ local SKIP: { [string]: boolean } = { FaceTeeth = true, FaceLidL = true, FaceLid
 
 local Figures = {}
 
+-- As good as invisible, but still drawn in pictures. What a costume hides for good (1) stays out of them too.
+Figures.Aside = 0.999
+
 local function copy(part: BasePart, parent: Instance): BasePart
 	local made = part:Clone()
 	for _, child in made:GetChildren() do
@@ -97,7 +100,7 @@ function Figures.hide(figure: Figure)
 end
 
 local function shown(part: BasePart): boolean
-	return part.Transparency < 0.9 and part.Position.Y < 10000
+	return part.Transparency < 0.9 and part.LocalTransparencyModifier < 1 and part.Position.Y < 10000
 end
 
 -- The farthest part that is in front of the lens, in studs; nil: the figure isn't in the picture.

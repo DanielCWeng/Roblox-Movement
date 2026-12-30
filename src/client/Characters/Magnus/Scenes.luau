@@ -162,13 +162,13 @@ return {
 			{
 				Name = "The slam",
 				Seconds = 1.2,
-				From = { Pos = { -3.4, 3.3, -7.8 }, Look = { 0.3, 4.9, 0.6 }, Fov = 50, Roll = 7 },
+				From = { Pos = { -3.6, 5.2, -5.8 }, Look = { 0.2, 4.9, 0.8 }, Fov = 48, Roll = 7 },
 				Keys = {
 					{
 						At = 0.27,
-						Pos = { -3.1, 3.1, -7.2 },
-						Look = { 0.3, 5.2, 0.6 },
-						Fov = 48,
+						Pos = { -3.3, 4.9, -5.3 },
+						Look = { 0.2, 5.3, 0.8 },
+						Fov = 46,
 						Roll = 8,
 						Ease = "Out",
 					},

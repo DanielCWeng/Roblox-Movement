@@ -55,12 +55,12 @@ return {
 		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
 			walls(folder, origin, Color3.fromRGB(66, 67, 74), Color3.fromRGB(44, 45, 52))
 		end,
-		Lighting = light(Color3.fromRGB(150, 148, 150), 2),
+		Lighting = light(Color3.fromRGB(176, 173, 172), 2.6),
 	},
 	-- Behind the fist, and behind the chair he hangs in: nothing at all, but one can see him in it.
 	Dark = {
 		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
-			walls(folder, origin, Color3.fromRGB(12, 13, 17), Color3.fromRGB(20, 21, 27))
+			walls(folder, origin, Color3.fromRGB(16, 16, 19), Color3.fromRGB(34, 33, 36))
 			local square =
 				Build.part("Block", Vector3.new(10, 0.2, 10), origin * CFrame.new(0, 0.02, 0), Marble.Ivory, {
 					Anchored = true,
@@ -69,6 +69,6 @@ return {
 				})
 			square.Parent = folder
 		end,
-		Lighting = light(Color3.fromRGB(112, 108, 104), 1.9),
+		Lighting = light(Color3.fromRGB(168, 163, 156), 2.7),
 	},
 }

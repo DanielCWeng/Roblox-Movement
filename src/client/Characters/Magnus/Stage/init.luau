@@ -3,4 +3,6 @@
 
 return {
 	Domain = require("@self/Domain"),
+	Awakening = require("@self/Awakening"),
+	Finisher = require("@self/Finisher"),
 }

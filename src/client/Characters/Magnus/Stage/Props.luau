@@ -5,6 +5,7 @@ local Build = require("../../../Model/Build")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local HeroHand = require("../../../Model/HeroHand")
+local Marble = require("../Marble")
 local Pool = require("../../../Fx/Pool")
 
 type Stage = ClientTypes.Stage
@@ -22,6 +23,12 @@ end
 
 function Props.out(t: number): number
 	return 1 - (1 - math.clamp(t, 0, 1)) ^ 3
+end
+
+-- The floor under him. On his own screen that is where the shot puts him; for everybody else, where he really stands.
+function Props.feet(stage: Stage, own: CFrame?): CFrame
+	local body = stage.Cast[1]
+	return if stage.Close or not body then stage.Origin * (own or CFrame.identity) else Marble.stand(body)
 end
 
 function Props.everyVictim(stage: Stage, draw: (index: number, body: Body) -> ())
@@ -48,6 +55,16 @@ function Props.filmed(stage: Stage): (number, Body?)
 		end)
 	end)
 	return index, stage.Cast[index]
+end
+
+-- The real people are back, on the same spots: the doubles have to go, or everybody is there twice.
+function Props.leave(stage: Stage)
+	stage:Pose(1, "Idle")
+	stage:Each(function()
+		for index in stage.Cast :: { [number]: Body } do
+			stage:Place(index, CFrame.new(0, -90, 0))
+		end
+	end)
 end
 
 function Props.pose(stage: Stage, pose: string, options: ClientTypes.PoseOptions?)

@@ -331,8 +331,7 @@ end
 
 local function handBack(stage: Stage)
 	Props.noChair(stage)
-	stage:Pose(1, "Waits")
-	Props.pose(stage, "Idle")
+	Props.leave(stage)
 end
 
 return {

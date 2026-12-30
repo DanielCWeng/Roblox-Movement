@@ -3,6 +3,7 @@
 -- crown and the pale world while he is awakened; and the one hand of his string.
 
 local Bodies = require("../../../Bodies")
+local Crown = require("../Crown")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../../../ClientTypes")
 local Doubles = require("../../../Scenes/Doubles")
@@ -196,18 +197,10 @@ local DUST_EVERY = 0.35
 -- A thin crown, drawn with a ruler, and no colour left near him.
 local function aura(cue: Cue)
 	local body = cue.Body
-	local bars = {}
-	for i = 1, 15 do
-		bars[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = GOLD, Material = Enum.Material.Metal })
-	end
+	local crown = Crown.new()
 	local reason = `Pale{body.Id}`
 	local pale = false
 	local began, dusted = os.clock(), 0
-	local function bar(i: number, from: Vector3, to: Vector3)
-		local way = to - from
-		bars[i].Size = Vector3.new(0.07, 0.07, way.Magnitude)
-		bars[i].CFrame = CFrame.lookAlong(from + way / 2, way.Unit)
-	end
 	local loop = RunService.RenderStepped:Connect(function()
 		local camera = workspace.CurrentCamera
 		local own = Bodies.mine()
@@ -219,25 +212,13 @@ local function aura(cue: Cue)
 		local hidden = Doubles.isCovered(body)
 			or body.IsLocal and (camera.Focus.Position - camera.CFrame.Position).Magnitude < 1
 		if hidden then
-			for _, one in bars do
-				one.CFrame = Pool.Away
-			end
+			crown.Draw(nil, 0)
 			return
 		end
 		local head = Hands.limb(body, "Head")
 		local at = CFrame.new(head.Position + Vector3.new(0, 1.35 + 0.04 * math.sin((os.clock() - began) * 1.4), 0))
 			* CFrame.lookAlong(Vector3.zero, Marble.flat(body.Root.CFrame.LookVector))
-		-- Five points: a ring of five sides, and over each side a peak.
-		for i = 1, 5 do
-			local a, b = math.rad(72 * i), math.rad(72 * (i + 1))
-			local from = at * Vector3.new(math.sin(a) * 0.72, 0, math.cos(a) * 0.72)
-			local to = at * Vector3.new(math.sin(b) * 0.72, 0, math.cos(b) * 0.72)
-			local middle = (a + b) / 2
-			local peak = at * Vector3.new(math.sin(middle) * 0.86, 0.62, math.cos(middle) * 0.86)
-			bar(i * 3 - 2, from, to)
-			bar(i * 3 - 1, from, peak)
-			bar(i * 3, peak, to)
-		end
+		crown.Draw(at, 1)
 		if os.clock() - dusted > DUST_EVERY and cue.Detail > 0.5 then
 			dusted = os.clock()
 			Marble.dust(body.Root.Position + Vector3.new(0, 4, 0), 1, 3)
@@ -245,9 +226,7 @@ local function aura(cue: Cue)
 	end)
 	cue.Maid:Add(function()
 		loop:Disconnect()
-		for _, one in bars do
-			Pool.give(one)
-		end
+		crown.Free()
 		if pale then
 			Fx.tint(reason, nil, 0.35)
 		end

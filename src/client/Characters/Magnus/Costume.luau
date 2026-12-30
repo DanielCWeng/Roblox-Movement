@@ -185,7 +185,7 @@ local function eyes(body: ClientTypes.Body, awake: boolean)
 	local head = body.Model:FindFirstChild("Head") :: BasePart?
 	if head then
 		local face = head:GetAttribute("Face")
-		head:SetAttribute("LidShare", if awake then 0.12 else 0.46)
+		head:SetAttribute("LidShare", if awake then 0.24 else 0.46)
 		head:SetAttribute("Face", nil)
 		Face.show(body.Model, if type(face) == "string" then face else "Calm")
 	end

@@ -8,7 +8,7 @@ local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local Cut = require("../Cut")
 local Darkness = require("../Darkness")
-local Door = require("../Door")
+local Doorway = require("../Doorway")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Lamps = require("../Lamps")
@@ -22,7 +22,6 @@ type Cue = ClientTypes.Cue
 type Body = ClientTypes.Body
 
 local OWN = 0.62 -- how much of himself the player doesn't see while nobody else sees him
-local CLEAR = 0.82 -- the door behind him, on his own screen
 local SHADOW = 0.62 -- hidden and about to hit: a shadow, so that there is something to block
 
 local function sound(name: string, at: Vector3 | BasePart)
@@ -33,53 +32,21 @@ local function effects(): Instance
 	return workspace:FindFirstChild("Effects") :: Instance
 end
 
--- Unfolds from the floor like scenery, and falls back flat. up: 1 it stands, 0 it lies on its back.
-local function tipped(floor: CFrame, up: number): CFrame
-	return floor * CFrame.new(0, 0.05, 0.4) * CFrame.Angles(math.pi / 2 * (1 - up), 0, 0) * CFrame.new(0, 0, -0.4)
-end
-
--- One door through its whole life, in frames: up, opens, shuts, falls. at: he comes out of it towards -z.
--- Clear: the player who comes out of it has it between himself and the camera.
-type Plan = { Up: number, Opens: number, Wide: number, Shuts: number, Shut: number, Falls: number, Clear: boolean? }
-local function play(body: Body, floor: CFrame, plan: Plan)
-	local maid: ClientTypes.Maid = Trove.new() :: any
-	local door = Door.new(effects(), maid)
-	local fallen = false
-	if plan.Clear then
-		door.Fade(CLEAR)
-	end
-	Hands.draw(body, plan.Falls + 34, function(frame)
-		local up = Look.share(frame, 0, plan.Up)
-		up = 1 - (1 - up) ^ 3
-		local open = Look.smooth(Look.share(frame, plan.Opens, plan.Wide))
-			- Look.smooth(Look.share(frame, plan.Shuts, plan.Shut))
-		local down = Look.share(frame, plan.Falls, plan.Falls + 14)
-		up *= 1 - down ^ 2.4
-		if down >= 1 and not fallen then
-			fallen = true
-			local back = (floor * CFrame.new(0, 0, 3.5)).Position
-			Fx.dust(back, 5)
-			sound("DoorFalls", back)
-		end
-		-- Lying there it sinks into the floor.
-		local sunk = Look.share(frame, plan.Falls + 24, plan.Falls + 34) * 0.9
-		door.Place(tipped(floor, up) * CFrame.new(0, 0, -sunk), open)
-	end, function()
-		maid:Clean()
-	end)
-end
-
 ------------------------------------------------------------------------------------------------
 -- The Back Room
 ------------------------------------------------------------------------------------------------
 
 local GONE_AT, BACK_AT = 11, 44
+local LATE = 8 -- frames he may stay unseen longer, if this screen doesn't have him at the second door yet
+local AT_DOOR = 8 -- studs
+
+local doors: { [Body]: Vector3 } = {} -- where he will come out
 
 local function backRoom(cue: Cue)
 	local body = cue.Body
 	local at = CFrame.lookAlong(Hands.feet(body), Look.flat(body.Root.CFrame.LookVector))
 	-- To his right, its front to him.
-	play(body, at * CFrame.new(2.7, 0, 0.3) * CFrame.Angles(0, math.pi / 2, 0), {
+	Doorway.play(body, at * CFrame.new(2.7, 0, 0.3) * CFrame.Angles(0, math.pi / 2, 0), {
 		Up = 5,
 		Opens = 4,
 		Wide = 9,
@@ -94,10 +61,18 @@ local function backRoom(cue: Cue)
 	end)
 	cue.Maid:Add(function()
 		Vanish.remove(body, "BackRoom")
+		doors[body] = nil
 	end)
 	sound("DoorShuts", at.Position)
 	sound("CorridorHum", at.Position)
 	cue:Wait(BACK_AT - GONE_AT)
+	for _ = 1, LATE do
+		local door = doors[body]
+		if not door or (body.Root.Position - door).Magnitude < AT_DOOR then
+			break
+		end
+		cue:Wait(1)
+	end
 	Vanish.remove(body, "BackRoom")
 end
 
@@ -105,7 +80,8 @@ end
 local function knock(cue: Cue)
 	local frames: number = cue.Data.Frames or 12
 	local floor: CFrame = cue.Data.At
-	play(cue.Body, floor * CFrame.new(0, 0, 1.1), {
+	doors[cue.Body] = floor.Position
+	Doorway.play(cue.Body, floor * CFrame.new(0, 0, 1.1), {
 		Up = 4,
 		Opens = frames - 4,
 		Wide = frames,
@@ -119,22 +95,6 @@ local function knock(cue: Cue)
 	cue:Wait(frames)
 	sound("DoorOpens", floor.Position)
 	Fx.dust(floor.Position, 3)
-end
-
--- He has walked into somebody's domain. From outside: a door in its wall that wasn't there, and it is closing.
-local function doorInTheWall(cue: Cue)
-	local floor = CFrame.lookAlong(cue.At.Position, Look.flat(cue.At.LookVector))
-	play(cue.Body, floor * CFrame.new(0, 0, -1.4) * CFrame.Angles(0, math.pi, 0), {
-		Up = 2,
-		Opens = 0,
-		Wide = 1,
-		Shuts = 16,
-		Shut = 24,
-		Falls = 44,
-	})
-	sound("DoorOpens", floor.Position)
-	cue:Wait(22)
-	sound("DoorShuts", floor.Position)
 end
 
 ------------------------------------------------------------------------------------------------
@@ -278,7 +238,6 @@ end
 return {
 	BackRoom = backRoom,
 	BackRoomKnock = knock,
-	DoorInTheWall = doorInTheWall,
 	NoCameras = noCameras,
 	NoCamerasEnd = noCamerasEnd,
 	CamerasOff = camerasOff,

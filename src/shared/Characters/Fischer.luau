@@ -243,8 +243,9 @@ return Types.character({
 				Range = 35,
 				AimDegrees = 14,
 				Behind = 5,
-				KnockFramesBefore = 12, -- before he comes out; that is the tell
-				BehindDoorFrames = 4, -- he stands behind the closed door for so long
+				-- Before he comes out: the tell. He stands behind the closed door from then on, so that at 200 ms every screen
+				-- has him there before it opens.
+				KnockFramesBefore = 16,
 				NextHitBonus = 4,
 				NextHitSeconds = 1.5,
 				Forward = 20, -- nobody in his sights: he only leaves

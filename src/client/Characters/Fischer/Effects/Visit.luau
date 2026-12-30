@@ -5,10 +5,12 @@
 ]]
 
 local ClientTypes = require("../../../ClientTypes")
+local Doorway = require("../Doorway")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
 local Pool = require("../../../Fx/Pool")
 local RunService = game:GetService("RunService")
+local Sounds = require("../../../Sound/Sounds")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 type Cue = ClientTypes.Cue
@@ -83,7 +85,24 @@ local function to(share: number): ClientTypes.Effect
 	end
 end
 
+-- He has walked into somebody's domain. From outside: a door in its wall that wasn't there, and it is closing.
+local function doorInTheWall(cue: Cue)
+	local floor = CFrame.lookAlong(cue.At.Position, Look.flat(cue.At.LookVector))
+	Doorway.play(cue.Body, floor * CFrame.new(0, 0, -1.4) * CFrame.Angles(0, math.pi, 0), {
+		Up = 2,
+		Opens = 0,
+		Wide = 1,
+		Shuts = 16,
+		Shut = 24,
+		Falls = 44,
+	})
+	Sounds.play("DoorOpens", floor.Position, { Character = "Fischer" })
+	cue:Wait(22)
+	Sounds.play("DoorShuts", floor.Position, { Character = "Fischer" })
+end
+
 return {
+	DoorInTheWall = doorInTheWall,
 	PlainFloor = plainFloor,
 	PlainFloorFades = to(FADED),
 	PlainFloorOver = to(0),

@@ -43,11 +43,10 @@ return function(T)
 		T.it("the back room: the knock comes before him, and nothing can hit him between the doors", function()
 			local move = Moves.BackRoom
 			local params, free = move.Params, move.IFrames
-			T.truthy(params.KnockFramesBefore >= 12, "time to turn round")
-			T.truthy(params.BehindDoorFrames < params.KnockFramesBefore)
+			T.truthy(params.KnockFramesBefore >= 16, "time to turn round")
 			T.truthy(free.From <= move.Startup + 1, "from the first door")
-			local out = move.Startup + move.Active - params.BehindDoorFrames
-			T.truthy(free.To >= out, "to the second")
+			local there = move.Startup + move.Active - params.KnockFramesBefore
+			T.truthy(free.To >= there + 8, "to the second, and a while behind it")
 			T.truthy(free.To < length(move), "but he can be caught coming out")
 		end)
 

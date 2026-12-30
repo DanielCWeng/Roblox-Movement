@@ -80,7 +80,7 @@ M1s with the Rook: +1 damage, +2 frames wind-up, guard 18 instead of 8, reach 6.
 | **Crush the Mind** (Rook) | Hammer over the head, both hands, long pause | Straight down on the guard | Guard bursts into wooden splinters; the crooked crown of Tilted appears | He breathes out |
 | **The Queen** | Looks at his queen, then lets her go | She flies like a spear and stays in whatever she hits | One bell note | She stands there, 1.5 s |
 | **again** (3 once more, while she stands) | Is behind whoever she hit, or where she landed | Turns once with her in his hand | Seven small checks as ticks | |
-| **The Back Room** | A door stands beside him. He opens it, goes in, closes it | A knock. Another door, behind them | No sound at all between the doors except a corridor hum. The knock comes 12 frames before he does: that is the tell. With nobody in sight the second door stands 20 studs ahead of him | The door falls flat like a stage set |
+| **The Back Room** | A door stands beside him. He opens it, goes in, closes it | A knock. Another door, behind them | No sound at all between the doors except a corridor hum. The knock comes 16 frames before he does: that is the tell. With nobody in sight the second door stands 20 studs ahead of him | The door falls flat like a stage set |
 
 **Awakened, Six-Nil**
 

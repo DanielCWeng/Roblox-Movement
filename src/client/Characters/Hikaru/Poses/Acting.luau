@@ -269,7 +269,7 @@ local LISTENS = stands({
 	Root = { 3, -16, 0, 0, -0.06, 0 },
 	Waist = { 4, -8, 0 },
 	Look = { 0, 4, 6 },
-	RightHand = { 1.1, 4.55, -0.1, 0.6, -1, -0.3 },
+	RightHand = { 1.45, 4.35, 0, 1, -0.4, -0.6 },
 	RightWrist = { 0, 0, 24 },
 })
 local nods = {}

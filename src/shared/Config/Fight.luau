@@ -20,7 +20,7 @@ Fight.Combo = { DamageCap = 50, FreeFramesToReset = 40 }
 -- The Eval bar. Kept on a K.O.; emptied by awakening.
 Fight.Eval = {
 	Max = 100,
-	PerDamageDealt = 0.625,
+	PerDamageDealt = 2.5, -- draft only: four times as fast
 	PerDamageTaken = 0.25,
 	DisplayMaxPawns = 9.9,
 	MateText = "M1",

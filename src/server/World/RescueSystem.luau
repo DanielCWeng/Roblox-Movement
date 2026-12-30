@@ -20,10 +20,11 @@ local OUTSIDE = TABLE.HalfSize + TABLE.RimWidth + RULES.OutsideStuds
 
 local astray: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any -- since when they are in no room
 
--- The floor of the room beside this point, if there is one near.
+-- The floor of the room beside this point, if there is one near, however deep somebody has fallen.
 local function roomBeside(at: Vector3): Vector3?
 	local _, inside = Underground.wayBack(at, RULES.FromWall)
-	return if (inside - at).Magnitude < RULES.RoomWithin then inside else nil
+	local away = (inside - at) * Vector3.new(1, 0, 1)
+	return if away.Magnitude < RULES.RoomWithin then inside else nil
 end
 
 local function knockOut(fighter: Fighter, at: Vector3)

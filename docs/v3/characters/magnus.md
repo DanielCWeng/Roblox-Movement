@@ -79,7 +79,7 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | **Every Table** | Both fists this time | Tables stand up in all four directions and split together | A square wave all round, one beat of silence before | Four halves rocking |
 | **Simplify** | Lines five small pieces up in the air | He flicks them off, one after another, straight ahead | Five clicks, each cuts a slice of the picture to grey for two frames | Five bases on the ground |
 | **Queen Trade** | Puts his own queen on the floor | He is across the board, lifts them by the collar, sets them down hard, exactly on a square | Camera goes low as he lifts | Two queens lying side by side |
-| **Zugzwang** | Takes his hand off, leans back, waits | A quiet ring goes out 18 studs. Nothing else | Everything around goes a shade darker; a clock ticks for the ones inside | Whoever acts gets a `??` and a sting |
+| **Zugzwang** | Takes his hand off, leans back, waits | A quiet ring goes out 20 studs. Nothing else | Everything around goes a shade darker; a clock ticks for the ones inside | Whoever acts gets a `??` and a sting |
 
 ## Passive: Ten Threats
 

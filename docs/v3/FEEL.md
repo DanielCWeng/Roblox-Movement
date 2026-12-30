@@ -1,0 +1,263 @@
+# Feel: how the game answers your hands
+
+Owner of everything here: lane CORE_FEEL. All numbers are in `src/shared/Config/Feel.luau`; this page explains them and says
+how the pieces work together. f = frames at 60 per second. Where both give a number and they differ, the config is right.
+
+**The three promises**
+1. Something happens on the frame you press. Always, at any ping.
+2. You hit where you look.
+3. When you lose control of your body you can see why, and it comes back smoothly.
+
+The old build broke all three; the causes, with measurements, are in the campaign's audit. The most important ones: walking speed came
+from the server a round trip late, poses were written to joints that Roblox no longer uses, punches went where the legs pointed, and every speed jumped.
+
+## 1. Who owns what
+
+Every fault above came from two pieces of code moving the same thing. So each thing has exactly one owner, and
+everybody else asks it.
+
+| Thing | Owner (client) | Everybody else |
+|---|---|---|
+| `Humanoid.WalkSpeed`, jump | `Control/Movement` | `Movement.slow(reason, share)` |
+| Which way the body points | `Control/Facing` | `Facing.push(reason, rule)` |
+| The body's velocity | `Control/Motion` | `Motion.play(motion, direction)` |
+| Camera place, FOV, shake | `View/Camera` | `Camera.shake`, `kick`, `take`, `give` |
+| Joint `Transform` | `Anim/Animator` | `Animator.play(body, pose, layer)` |
+| `Humanoid.AutoRotate` | nobody: always off | |
+| Anchoring a root part | nobody, never | hitstop holds speed near zero instead |
+
+**Order in one drawn frame:** Input (`RenderPriority.Input`) → Movement and Facing (`Character` + 1) → Roblox's camera (`Camera`) →
+our camera (`Camera` + 1) → interface (`Camera` + 2). Physics side: Motion in `PreSimulation`; Animator in `PreSimulation` after Roblox's
+own animation step. Never `RenderStepped` for anything that moves a body.
+
+## 2. Walking, sprinting, jumping
+
+| | Value | Why |
+|---|---|---|
+| Walk | 17 studs/s, away from where you face 14 | Characters override: Magnus 16, Hikaru and Fischer 18 |
+| Sprint | 27; Magnus 24, Fischer 28, Hikaru 29 | |
+| Standing to walking | 130 studs/s²: 0.13 s | At once, but not a jump cut |
+| Walking to sprinting | after 0.25 s of walking forward, in another 0.25 s | No key. The setting "Sprint by itself" off: hold the stick fully, or double-tap W |
+| Letting go | 0.09 s from walking; at a sprint a 0.1 s slide with a braking pose | Weight |
+| Turning round | keeps 60 % of the speed and skids | |
+| Turning the body, lock off | 720° per second | |
+| Jump | 44 power: 4.9 studs, 0.45 s | Clears nothing by accident, dodges JUMP IT moves |
+| Forgiveness | 6f after an edge, 8f before landing | |
+| In the air | You keep your speed; the stick changes it by 45 studs/s² | Momentum from a sprint jump is the reward for sprinting |
+| Landing from 14 studs or more | 10f crouch, or a roll without loss if you are moving | |
+| Vault | A sprint into something up to 4.5 studs goes over it in 16f, up to 8.5 you pull yourself up in 28f | Off in duels and domains, and in the settings |
+
+**Sprint ends** when you attack, block, are hit, or move more than 55° away from forward with the lock on. After an attack it builds up again
+from the walk, 0.25 s later.
+
+**Slowdowns** are shares of walking speed, eased in over 0.08 s and out over 0.18 s: M1 55 %, skills 35 % unless the move says otherwise,
+recovery 55 %, block 45 %, hitstun and counters 0. The client applies them at the press; the server only confirms.
+
+**Legs.** Attacks own the upper body. The legs keep walking in four directions at the speed the body really has, so feet don't
+skate. Only leaps, dives, falls and rooted moves (speed 0) take the whole body.
+
+## 3. Dashes
+
+Speed over time: `(Distance / T - Exit) × 2 × (1 - u) + Exit`, u from 0 to 1. The first frame is the fastest, the last one is
+already walking or sprinting speed, and the distance is exact at any frame rate (`Core/DashCurve`, tested).
+
+| Dash | Distance | Time | Fastest | Ends at | Can't be hit | Cooldown |
+|---|---|---|---|---|---|---|
+| Side | 17 | 18f | 96 studs/s | 17 | frames 2 to 12 | 2 s, shared with back |
+| Back | 15 | 16f | 99 | 14 | frames 2 to 9 | 2 s, shared with side |
+| Front | 24 | 20f | 117 | 27, sprinting | never | 5 s |
+| Chase (front dash not ready, somebody runs within 60 studs and 15° of your view) | 20 | 18f | 106 | 27 | never | 1.2 s |
+
+- **Direction** comes from the stick or keys, seen from the camera: within 50° of forward is front, within 50° of back is back, the rest is
+  side. Nothing held: front.
+- **It bends.** The path follows the camera at up to 180° per second (front 120°, chase 200°) during the first three quarters.
+- **The front dash ends in a strike**: at a fighter in its path it stops 4 studs short and hits (not before frame 6, so it can be seen): 5
+  damage, stun 36. Blocked, you are open for 30f; missed, 22f. It is a way in, not a free hit.
+- **The chase dash has no strike.** It exists so that running away is not a plan.
+- **Cancel.** A side or back dash may cancel the first 6f of your own M1 or skill. Front dashes and later frames may not.
+- **Perfect dodge.** An attack meets your i-frames within 9f of the dash's arrival at the server: both of you go to 35 % speed for 0.35 s,
+  the dash comes back, your next hit within 2 s does 50 % more (at most 8 more). Everybody else sees two people in
+  slow motion and is not slowed.
+- **Look.** Two afterimages in the character's colour, FOV +9 front, +3 side. No i-frames without an afterimage; no afterimage without
+  i-frames (Hikaru's ghost and Fischer's edge are the character versions of the same tell).
+
+## 4. M1s
+
+| Hit | Startup / active / recovery | Damage | Stun | Hitstop | Then |
+|---|---|---|---|---|---|
+| 1 | 11 / 3 / 10 | 3 | 36 | 3 | |
+| 2 | 11 / 3 / 10 | 3 | 38 | 3 | |
+| 3 | 12 / 3 / 12 | 4 | 42 | 4 | |
+| 4 ground | 15 / 4 / 24 | 4 | down 50 | 7 | 14 studs away |
+| 4 holding jump | same | 4 | down 62 | 7 | 12 up, you rise with them |
+| 4 falling | same | 4 | down 56 | 9 | slammed; breaks block, reaches the floor |
+
+- **It is a real combo.** From contact to contact the attacker needs 24 to 30f; the stun is always at least 10f longer. That is 160 ms of
+  spare for bad connections. A test checks it for every character.
+- **Chain window:** 24f after a swing's active frames. Holding the button keeps going (setting). After hit 4, 60f until the next string.
+- **The step** (2.2 studs over 8f) is **added** to your speed. A punch never brakes a running attacker.
+- **The pull:** a landed hit draws the victim up to 1 stud towards 4 studs of distance, so strings don't drift apart.
+- **Blocked:** no damage, and your recovery doubles.
+- **Sprinting M1** is not a separate move. Your speed carries into the step; that is enough.
+
+## 5. Being hit
+
+- **Hitstop** freezes the two fighters involved, nobody else: 3f for a punch, 7 to 9 for enders and skills, 12 to 14 for signature moves,
+  60 % of that when blocked or in a crowd. The attacker's pose creeps on at 6 %. The victim's picture shakes by up to 0.35 studs;
+  its body doesn't. Speed is held and given back.
+- **Hitstun** takes your legs and your turning: you can't spin to change your block side. Buffered presses are kept.
+- **Knockdown.** The body becomes a ragdoll and flies on a plain throw curve that lands exactly where the data says. You can steer the landing by
+  up to 5 studs with the stick. On the floor at least 6f before you may act. Then 16f getting up, safe but helpless, and 30f of
+  protection that ends the moment you attack.
+- **Clock escape** (dash while down, from 10f after the hit): up at once, 14f protected, a dash's length in your direction.
+- Hits on a falling body don't lengthen the fall.
+- **Ragdolls** are simulated by the owner of the body, visual only: the server follows one box. Use `Vendor/RagdollService`; it knows
+  both kinds of joints. It stops animation tracks, so the Animator must be told when it ends.
+
+## 6. Block and parry
+
+- The guard is up on the frame it arrives and covers the front half, seen from where your **camera** looks.
+- **Parry:** the first 9f after the press **reaches the server**. Your ping never shortens it. Attacker 42f stunned, 8f hitstop, `!` badge. Letting go and pressing
+  again within 24f gives a block without a parry. Projectiles can be blocked, not parried.
+- Skills through a block do 25 %. The meter (100) starts to drain after 1.5 s, 30 per second. Full: 60f open, guard-break crack, `??`.
+- On screen the guard is a thin arc of squares that lose their colour one after another; no bar needed.
+
+## 7. Which way you face
+
+**One rule: attacks go where the camera looks, with the lock on or off.** The lock only changes how you walk. Everything is
+one `AlignOrientation` on the root (yaw only, responsiveness 60 to 200), always the same one.
+
+The five rules a move can ask for:
+
+| Rule | Meaning |
+|---|---|
+| Camera | Follows the camera |
+| Locked | Keeps the direction it has; may still turn with the camera at up to 180° per second |
+| Target | Turns to the fighter the move is about |
+| Travel | Looks where the body goes |
+| Free | The move turns the body itself |
+
+### The full table
+
+"Attack direction" is explained below. Ease between rules takes 6f, never a snap.
+
+| State | Lock ON (also first person) | Lock OFF |
+|---|---|---|
+| Standing | Camera | Keeps its direction |
+| Walking | Camera; legs in four directions; backwards 14 | Travel, 720° per second |
+| Sprinting | Camera, only within 55° of forward; otherwise walking speed | Travel, any direction |
+| Jumping, falling | Camera | Travel, half the turning speed |
+| M1 and skill wind-up | Camera, there within 3f, up and down included for aimed moves | Attack direction, there within 3f, follows it until the first active frame |
+| Active frames | Locked: turns with the camera, at most 180° per second | same |
+| Recovery | Camera | Keeps the attack direction for 0.25 s, then Travel |
+| Held moves (block, counter, barrage, King Walk) | Camera, with the move's own limit | Camera, with the move's own limit |
+| Block | Camera; you may walk in any direction | Camera, for as long as you hold it. Walking back never opens your back |
+| Side dash | Camera: a strafe. The path bends with the camera | Camera during the dash, then Travel |
+| Back dash | Camera: you keep looking at them | Camera during the dash, then Travel. Never turns its back |
+| Front and chase dash | Path and body steer with the camera, 120° and 200° per second | same |
+| Dash strike | Target if there is one, else Locked | same |
+| Hitstop | Locked | Locked |
+| Hitstun, guard break, held, ragdoll | Locked, no input | Locked, no input |
+| Getting up | Camera | Keeps its direction |
+| Cutscene | The scene decides; afterwards the camera looks the way the body does | same |
+| Emote | Free; the camera goes round you | Free |
+| Menu open | Keeps its direction; the mouse is released | same |
+
+### The attack direction with the lock off
+Checked at the press and again on the first active frame, on the client; the server checks that it is possible.
+1. An enemy within 10 studs and within 60° of the direction you **hold**: towards that one. (Holding W and A means you want the one there.)
+2. Otherwise an enemy within 10 studs and 60° of the middle of the **screen**.
+3. Otherwise the way the camera looks, flat.
+
+Touch uses 80° for both. Skills never turn to an enemy on the mouse; gamepad gets 10° of pull and touch 16°, less with the setting
+"Aim help". Moves labelled TARGET take the enemy nearest to the middle of the screen in their own range and cone, and show a square under
+that fighter while they are ready.
+
+### Switching in the middle of a move
+The lock can be switched at any moment. The move goes on with its direction; only what happens **after** it (recovery, walking) uses the
+new rule. The shoulder offset eases in 0.2 s. A dash keeps its kind.
+
+### First person
+Zoomed in all the way counts as locked: same column. No shoulder offset, arms stay visible, head and hats of your own body are hidden, own shake halved.
+
+## 8. The camera
+
+- Roblox's camera does orbit, zoom (0.5 to 26 studs, start 12.5), touch and right stick. We add to it afterwards and never replace it, so
+  nothing breaks when Roblox changes its scripts. `EnableMouseLockOption` is off; the lock is ours and works on every device.
+- **Lock on:** 1.75 studs right and 0.3 up, eased, with a sphere test so it never enters a wall. Reticle: a small open square; it closes when
+  somebody is in M1 range. Mouse in the middle. Left Shift by default; Left Ctrl can be added in the settings, R3 on gamepad, a button on touch.
+  The state is remembered. When a menu opens or the window loses focus, the mouse is free; the lock comes back by itself.
+- **Follow:** 50 % of the head's movement (setting 0 to 1), so that leaps and falls are felt without making anyone sick.
+- **FOV:** the player's own value plus: sprint 6 (0.25 s), front dash 9, side dash 3, heavy hit -6 for 0.18 s. In within 2f, out eased. The largest
+  counts; never more than 12 in all.
+- **Shake** is place and roll only, never pitch or yaw: those would turn your aim. Tiny for punches, Light for enders, blocks and parries, Medium for skills,
+  Heavy for signature moves. 30 % for bystanders, nothing beyond 60 studs. Scaled by the setting; off with reduced motion.
+- After a cutscene or a teleport the camera looks the way the body looks.
+
+## 9. Input
+
+**Buttons**
+
+| | Keyboard and mouse | Gamepad | Touch |
+|---|---|---|---|
+| Punch | Left click (hold) | R2 | Big button, low right |
+| Block, parry | F | L2 | Beside it |
+| Dash, escape | Q | B | Beside it |
+| Skills 1 to 4 | 1 2 3 4 | X, Y, L1, R1 | Arc above |
+| Special | R | D-pad up | Smaller, end of the arc |
+| Awaken, domain | G | D-pad down | Appears when ready |
+| Jump | Space | A | Roblox's place, ours to draw |
+| Lock | Left Shift | R3; with an enemy near the middle: lock on to them | Small button over the arc |
+| Emotes | B | D-pad right | Small, top right |
+| Players and duels | Tab | View | Small, top right |
+| Menu | M | Start | Small, top right |
+| Use | E | hold X at a prompt | Tap the prompt |
+
+- Lock-on for gamepad: strength 6, range 85, lets go at 100 studs, when they are hidden for 1 s, or on R3. Right stick flicks to the next enemy.
+- **One buffer for everything: 12f.** A press that can't happen yet is kept and done at the first possible frame: end of a move, of a stun, of a
+  cooldown, of getting up. Only the last press is kept. Block is never buffered; it simply counts while held.
+- Priority if two are due on the same frame: escape, block, dash, skill, M1.
+- A refused press shakes its tile and says why (cooldown, no target, traded). It never fails silently.
+- Vibration: Light 0.1 s when you hit, Medium when you are hit, Heavy for domains.
+
+## 10. Prediction and the server
+
+Your body belongs to your client; hits, health and stuns belong to the server. What each side does when you press:
+
+| At | Client | Server |
+|---|---|---|
+| 0 | Can I? Pose, slowdown, facing, motion, swing sound, first effect. Sends button, look, point, stick, target | |
+| half the ping | | Can they? Starts the move, or refuses with a reason |
+| first active frame | Flash and sound at the contact point if the client's own test touches someone ("expected hit"), no numbers, no stun, own hitstop at most 3f | |
+| first active frame + half the ping | | Rewinds everybody to what the attacker saw, tests, decides, tells everyone near |
+| whole ping later | Real hit: victim reacts, damage number, badge. Nothing there: the small flash stays unanswered | |
+
+- **Rewind** is ping + 0.1 s (how far behind others are drawn), at most 0.35 s. A target counts as hit if the box touches it there **or** now.
+- **Defence counts from arrival.** Parry, perfect dodge and i-frame windows start when the press reaches the server and are never shortened by ping. If a
+  hit and a defence arrive within the attacker's rewind, the defence wins.
+- **Refused:** the pose fades out in 6f, motion stops, speed comes back. Position is not pulled back unless it is more than 8 studs wrong;
+  smaller errors are eased away over 0.12 s.
+- **Knockback** is sent once, with place and time; the victim's client carries it out from the moment of the hit, minus what has passed. Other
+  clients draw the same curve themselves instead of waiting for positions, so nobody sees a stuttering flight. The same for other players' dashes.
+- **The movement check** is a bucket of studs that every permitted movement fills (walk, dash, push, scene) and real movement empties, with 15 % slack.
+  Late packets can't empty it. Too fast: put back to the last good place, softly. Nobody is kicked and nobody is punished for lag; only a
+  body that keeps emptying the bucket for 2 s is held in place for a moment.
+
+## 11. Slow motion
+
+Every fighter has their own clock (`Fighters.time`, `Bodies.time`): 1 normally, 0 in hitstop, 0.35 in a perfect dodge, 0.45 for the two
+people of a K.O. Moves, stuns, cooldowns, poses and effects of that fighter follow it. Projectiles and minions follow their owner's.
+**The world and everybody else never slow down.** A third person who walks into a slow pair simply is faster than them; that is allowed.
+
+## 12. How it is checked
+
+Automatic (viewer, two clients at 0, 80 and 200 ms, lock on and off):
+- Frame of the first visible reaction after any press: 1. Time from M1 press to the attacker's own hit feedback: 11f at any ping.
+- Dash distance within 0.5 studs, speed never rising inside a dash, final speed equal to walk or sprint.
+- Every direction in the table of section 7, within 5°, including a lock switch in each phase of a move.
+- A string at 200 ms with 40 ms of jitter: hits 2 to 4 can't be blocked. A parry pressed 4f before contact on the victim's screen works at 200 ms.
+- Knockback: landing place within 1 stud on all three machines; no change of speed over 20 % between two drawn frames for spectators.
+- 60 s of random fighting: no corrections above 2 studs at 80 ms; no movement flags at 200 ms with 5 % loss.
+
+By a person in Studio: whether the sprint feels fast without feeling loose, the weight of hitstop, the strength of shake, whether the
+soft targeting ever picks the wrong one, touch button places, vibration.

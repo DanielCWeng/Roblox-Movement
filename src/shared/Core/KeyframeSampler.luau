@@ -12,8 +12,11 @@
 	  Waist ry +           = torso turns left.        Root rz + = body tilts left.
 	  Right shoulder rz +  = right arm raises out to the side (left shoulder uses rz -).
 
-	An animation is { Name, Length, Looped, Keyframes = { { T = seconds, Pose = pose, Ease = "Linear" | "In" | "Out" | "InOut" } } }.
-	The easing on a keyframe describes how the motion arrives at that keyframe.
+	An animation is { Name, Length, Looped, Keyframes = { { T = seconds, Pose = pose, Ease = "Out" } } }.
+	The easing on a keyframe describes how the motion arrives at that keyframe:
+	  Linear, In (starts slowly, arrives at full speed: a blow), Out (starts at full speed, settles), InOut,
+	  Over (goes a little past the pose and comes back), Spline (passes through without stopping: walks, idles),
+	  Constant (the pose before stands still, then this one is there).
 	Pure module.
 ]]
 
@@ -22,7 +25,15 @@ local KeyframeSampler = {}
 export type JointPose = { number }
 export type Pose = { [string]: JointPose }
 export type Keyframe = { T: number, Pose: Pose, Ease: string? }
-export type Anim = { Name: string, Length: number, Looped: boolean, Keyframes: { Keyframe } }
+export type Anim = {
+	Name: string,
+	Length: number,
+	Looped: boolean,
+	Keyframes: { Keyframe },
+	Contact: number?, -- seconds: the moment it hits. The player bends time so that this falls on the move's own frame
+	Faces: { { any } }?, -- { seconds, expression }, in order
+	Stride: number?, -- walks: studs per loop
+}
 
 KeyframeSampler.Joints = {
 	"Root",
@@ -54,6 +65,9 @@ local function ease(style: string?, a: number): number
 		end
 		local b = -2 * a + 2
 		return 1 - b * b * b / 2
+	elseif style == "Over" then
+		local b = a - 1
+		return 1 + 2.2 * b * b * b + 1.2 * b * b
 	elseif style == "Constant" then
 		return 0
 	end
@@ -79,6 +93,38 @@ local function lerpJoint(a: JointPose?, b: JointPose?, t: number): JointPose
 	return out
 end
 
+-- Through b and c without stopping; a and d are the neighbours that give the direction.
+local function spline(a: Pose, b: Pose, c: Pose, d: Pose, t: number): Pose
+	local out: Pose = {}
+	local t2, t3 = t * t, t * t * t
+	for _, name in KeyframeSampler.Joints do
+		local ja, jb, jc, jd = a[name], b[name], c[name], d[name]
+		if ja or jb or jc or jd then
+			local joint = table.create(6, 0)
+			for i = 1, 6 do
+				local p0, p1, p2, p3 = comp(ja, i), comp(jb, i), comp(jc, i), comp(jd, i)
+				joint[i] = 0.5
+					* (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (3 * p1 - p0 - 3 * p2 + p3) * t3)
+			end
+			out[name] = joint
+		end
+	end
+	return out
+end
+
+local function between(anim: Anim, i: number, alpha: number): Pose
+	local kfs = anim.Keyframes
+	local n = #kfs
+	local last = i == n
+	local a, b = kfs[i], if last then kfs[1] else kfs[i + 1]
+	if b.Ease ~= "Spline" then
+		return KeyframeSampler.blend(a.Pose, b.Pose, ease(b.Ease, alpha))
+	end
+	local before = if i > 1 then kfs[i - 1] elseif anim.Looped then kfs[n] else a
+	local after = if i + 2 <= n then kfs[i + 2] elseif anim.Looped then kfs[(i + 1) % n + 1] else b
+	return spline(before.Pose, a.Pose, b.Pose, after.Pose, alpha)
+end
+
 -- Pose of `anim` at `t` seconds. Looping animations wrap; others clamp to the last keyframe.
 function KeyframeSampler.sample(anim: Anim, t: number): Pose
 	local kfs = anim.Keyframes
@@ -96,8 +142,7 @@ function KeyframeSampler.sample(anim: Anim, t: number): Pose
 		if anim.Looped and anim.Length > kfs[n].T then
 			-- Blend from the last keyframe back to the first for seamless loops.
 			local span = anim.Length - kfs[n].T
-			local a = ease(kfs[1].Ease, (t - kfs[n].T) / span)
-			return KeyframeSampler.blend(kfs[n].Pose, kfs[1].Pose, a)
+			return between(anim, n, (t - kfs[n].T) / span)
 		end
 		return kfs[n].Pose
 	end
@@ -108,7 +153,7 @@ function KeyframeSampler.sample(anim: Anim, t: number): Pose
 	local a, b = kfs[i], kfs[i + 1]
 	local span = b.T - a.T
 	local alpha = if span > 0 then (t - a.T) / span else 1
-	return KeyframeSampler.blend(a.Pose, b.Pose, ease(b.Ease, alpha))
+	return between(anim, i, alpha)
 end
 
 -- Component-wise blend of two poses (a at 0, b at 1).

@@ -10,7 +10,6 @@ local CollectionService = game:GetService("CollectionService")
 
 local Nearby = require("./Nearby")
 local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")
-local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 local WallBook = require("./WallBook")
 
 type Wall = WallBook.Wall
@@ -21,7 +20,6 @@ local SCRAP = 0.7
 local WallDress = {
 	Extra = 0, -- parts there are now beyond those of the whole town
 	Broken = {} :: { [Wall]: true }, -- those with holes
-	Grown = Signal.new() :: Signal.Signal<Wall>, -- whole again
 }
 
 local function copy(part: BasePart, at: CFrame, size: Vector3): BasePart
@@ -127,7 +125,6 @@ local function becomeWhole(wall: Wall, holes: Model)
 	wall.Holes = nil
 	WallDress.Broken[wall] = nil
 	WallDress.tellState(wall)
-	WallDress.Grown:Fire(wall)
 end
 
 -- Puts into the world what `Gone` says. Pieces that stay as they are aren't touched.

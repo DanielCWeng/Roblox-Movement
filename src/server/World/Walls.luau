@@ -17,7 +17,6 @@ export type Struck = WallBook.Struck
 local RULES = Config.Place.Walls
 
 local Walls = {
-	Grown = WallDress.Grown,
 	gather = WallBook.gather,
 	of = WallBook.of,
 	all = WallBook.all,

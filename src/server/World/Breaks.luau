@@ -45,7 +45,6 @@ local MOST_BLOWS = 40 -- in one message
 local Breaks = {
 	Broken = Signal.new() :: Signal.Signal<Thing, Fighter?>,
 	Returned = Signal.new() :: Signal.Signal<Thing>,
-	WallBroken = Signal.new() :: Signal.Signal<Walls.Wall>,
 }
 
 local things: { [string]: Thing } = {}
@@ -158,7 +157,6 @@ function Breaks.strike(list: { Walls.Struck }, from: Vector3, force: number, by:
 			table.insert(message, Panels.write(set))
 			changed[through.Wall] = true
 			Events.PlaceBroken:Fire(through.Wall.Part, by)
-			Breaks.WallBroken:Fire(through.Wall)
 		end
 	end
 	if #message > 0 then

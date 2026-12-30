@@ -2,8 +2,8 @@
 	A fight without players, for the live tests: the real server and one watching client, run by tools/viewer.
 	Fighters stand on the empty map; the test starts their moves itself. map = true builds the whole town, which takes longer.
 
-	Most of the time goes into the pictures of the client. On a busy machine LIVE_FPS=12 in front of `lune run` makes it draw
-	fewer; the server keeps its sixty steps a second.
+	Most of the time goes into the pictures of the client. On a busy machine LIVE_FPS=15 in front of `lune run` makes it draw
+	fewer; the server keeps its sixty steps a second. Much slower and the client's body falls through the floor.
 ]]
 
 local process = require("@lune/process")

@@ -36,6 +36,13 @@ return function(T)
 		end)
 	end
 
+	-- The winner's own picture comes before the result.
+	local function toResult(crowd: any, guest: any): boolean
+		return crowd:waitFor(5, function()
+			return stage(guest) == "Result"
+		end)
+	end
+
 	local function clean(crowd: any)
 		T.eq(#crowd:errors(), 0, table.concat(crowd:errors(), "\n"))
 	end
@@ -87,8 +94,7 @@ return function(T)
 			T.truthy(toFight(crowd, a))
 			T.eq(b:fighter().Character.Id, "Magnus")
 			a:knockOut(b)
-			crowd:wait(1)
-			T.eq(stage(a), "Result")
+			T.truthy(toResult(crowd, a))
 			T.eq(a.state.Duel.Result, "Won")
 			T.eq(b.state.Duel.Result, "Lost")
 			T.eq(a.state.Duel.RatingChange, 16)
@@ -114,7 +120,7 @@ return function(T)
 				b:knockOut(a)
 				crowd:wait(1)
 			end
-			T.eq(stage(b), "Result")
+			T.truthy(toResult(crowd, b))
 			a:ask("DuelRematch", true)
 			crowd:wait(0.2)
 			T.eq(b.state.Duel.RematchAsked[2], true)
@@ -245,6 +251,7 @@ return function(T)
 				end)
 				crowd:wait(1)
 			end
+			T.truthy(toResult(crowd, a))
 			T.eq(a.state.Duel.Result, "Won")
 			T.eq(a.state.Profile.Duels.Rating, RULES.Rating.Start)
 			a:ask("DuelRematch", false)
@@ -257,6 +264,39 @@ return function(T)
 				end
 			end
 			T.eq(left, 0, "nobody stays on the board")
+			clean(crowd)
+		end)
+	end)
+
+	T.describe("The pictures of a duel", function()
+		T.it("one of each at the start, one of the winner at the end", function()
+			local crowd, guests = town(2)
+			local a, b = guests[1], guests[2]
+			local scenes = crowd:get("Fight.Scenes")
+			local shown: { string } = {}
+			local play = scenes.play
+			scenes.play = function(owner, name, ...)
+				local scene = play(owner, name, ...)
+				if scene then
+					table.insert(shown, `{name} in {stage(a)}`)
+				end
+				return scene
+			end
+			agree(crowd, a, b)
+			T.truthy(toFight(crowd, a))
+			T.eq(table.concat(shown, ", "), "Entrance in Countdown")
+			a:knockOut(b)
+			crowd:wait(1)
+			T.truthy(toFight(crowd, a))
+			T.eq(#shown, 1)
+			a:knockOut(b)
+			T.truthy(toResult(crowd, a))
+			T.eq(#shown, 2)
+			T.truthy(string.find(shown[2], "^Victory"))
+			a:ask("DuelRematch", false)
+			crowd:wait(0.6)
+			isHome(crowd, a)
+			isHome(crowd, b)
 			clean(crowd)
 		end)
 	end)
@@ -287,8 +327,7 @@ return function(T)
 					end
 					if at == "Result" then
 						a:knockOut(b)
-						crowd:wait(1)
-						T.eq(stage(a), "Result")
+						T.truthy(toResult(crowd, a))
 					end
 					local leaver, stays = b, a
 					if who == "the one who asked" then

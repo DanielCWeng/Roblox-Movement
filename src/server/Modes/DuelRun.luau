@@ -6,6 +6,7 @@
 
 local Awakenings = require("../Fight/Awakenings")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cuts = require("../Fight/Cuts")
 local Daily = require("./Daily")
 local DuelBoard = require("./DuelBoard")
 local DuelPay = require("./DuelPay")
@@ -164,6 +165,16 @@ local function goHome(duel: Duel)
 	Place.closeDuelBoard(duel.Board)
 end
 
+-- The winner's own picture; false: there is none, or nobody wants to see it.
+local function showOff(duel: Duel, standing: Fighter, winner: number): boolean
+	local loser = duel.Sides[3 - winner].Session
+	local scene = Cuts.victory(standing, if loser then { loser.Player } else nil)
+	while scene and Tell.now() < scene.EndsAt and not duel.Void do
+		task.wait()
+	end
+	return scene ~= nil
+end
+
 local function play(duel: Duel)
 	repeat
 		DuelRound.countdown(duel)
@@ -176,11 +187,11 @@ local function play(duel: Duel)
 			break
 		end
 		local result = countRound(duel)
-		local winner = duel.Sides[winnerOf(duel) or 1]
+		local index = winnerOf(duel) or 1
 		DuelRound.clearUp(duel)
 		DuelRound.hold(duel, RULES.ResultSeconds + 1)
-		local standing = DuelRound.alive(winner)
-		if standing then
+		local standing = DuelRound.alive(duel.Sides[index])
+		if standing and not (result ~= "Next" and showOff(duel, standing, index)) then
 			Emotes.show(standing, "Win")
 		end
 		if result == "Next" and not duel.Over then

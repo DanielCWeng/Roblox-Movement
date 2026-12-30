@@ -76,6 +76,7 @@ Gamepad: while the card is visible, D-pad left accepts instead of opening the me
 | Result | ≤ 12 | "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
 
 - Best of 3. Both fall on the same tick: the round is a draw and is played again; after two of those the duel is ½-½.
+- **Pictures:** while 3, 2, 1 runs, each fighter's entrance (2.25 s); after the last K.O. the winner's victory, and only then the result card. Characters without them, and players who have switched scenes off, see the bow and the win pose. Nobody waits longer at the start because of them.
 - Cutscenes are always short (CUTSCENES.md). The K.O. of the last round is shown in full to both.
 - A blow within the last 3 s, a scene or a menu: the start waits until both are free. After a K.O. the round ends when a finisher has played out, at most 12 s later.
 - Leaving: loss, nobody waits. Disconnect in the countdown: no result. If the server closes: no result.

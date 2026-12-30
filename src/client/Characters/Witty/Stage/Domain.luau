@@ -123,6 +123,8 @@ local function itFallsUp(stage: Stage)
 end
 
 -- Seen from the hill: two small people, and a round edge that comes over the field.
+local VICTIM_AT = 0.47 -- seconds into "The shadow": the camera stands with the victim
+
 local function theShadow(stage: Stage)
 	stage:World("Field")
 	stage:Pose(1, "Admires", { From = 0.2 })
@@ -142,6 +144,22 @@ local function theShadow(stage: Stage)
 	})
 	shade.Parent = stage.Folder
 	stage.Maid:Add(shade)
+	-- What throws it: the dark underside of something, with a green edge, sliding over the sky behind the victim.
+	local hull = Build.part("Cylinder", Vector3.new(4, 150, 150), CFrame.identity, Paint.Night, {
+		Transparency = 1,
+		Anchored = true,
+		Shadow = false,
+	})
+	local edge = Build.part("Cylinder", Vector3.new(0.8, 153, 153), CFrame.identity, Paint.Green, {
+		Material = Enum.Material.Neon,
+		Transparency = 1,
+		Anchored = true,
+		Shadow = false,
+	})
+	for _, part in { hull, edge } do
+		part.Parent = stage.Folder
+		stage.Maid:Add(part)
+	end
 	stage.Maid:Add(function()
 		Fx.tint("Scene", nil, 0.1)
 	end)
@@ -152,6 +170,12 @@ local function theShadow(stage: Stage)
 		local u = Paint.smooth((t - 0.12) / 1.05)
 		shade.Size = Vector3.new(0.1, 150, 150)
 		shade.CFrame = stage.Origin * CFrame.new(-150 + 146 * u, 0.12, -50 + 42 * u) * Build.turn(0, 0, 90)
+		if t >= VICTIM_AT then
+			local over = Paint.smooth((t - VICTIM_AT) / (stage.Seconds - VICTIM_AT))
+			hull.Transparency, edge.Transparency = 0, 0
+			hull.CFrame = stage.Origin * CFrame.new(-120 + 70 * over, 46, -120 + 40 * over) * Build.turn(0, 0, 90)
+			edge.CFrame = hull.CFrame * CFrame.new(1.8, 0, 0)
+		end
 		if u > 0.55 and not dark then
 			dark = true
 			Fx.tint("Scene", { Brightness = -0.16, Contrast = 0.1, Saturation = -0.1 }, 0.25)

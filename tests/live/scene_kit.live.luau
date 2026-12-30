@@ -116,7 +116,7 @@ return function(T)
 			return cuts.play("Answer", own(), other)
 		end)
 		T.truthy(scene, "no cut")
-		arena.stage:advance(scene.EndsAt - arena.stage:now() + 0.5)
+		arena.stage:advance(arena:get("Shared.Characters.Gotham").Scenes.Answer.Full + 0.5)
 		T.eq(scenes.isLocked(own()), false)
 	end)
 

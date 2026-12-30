@@ -1,7 +1,8 @@
 --!strict
 --[[
 	Face: brows, eyes and a mouth painted on the round toy head. A costume builds one with its own colours;
-	the Animator changes the expression. Never a likeness: six people, one toymaker.
+	the Animator changes the expression. Simple marks and never a portrait: six people, one toymaker. Who it is, one sees by
+	the hair, the glasses, the beard, and by how the brows usually sit.
 ]]
 
 local Build = require("./Build")
@@ -10,10 +11,14 @@ export type Look = {
 	Brow: Color3, -- usually the colour of the hair
 	BrowWidth: number?, -- 1 = normal
 	BrowHeight: number?,
+	BrowTilt: number?, -- degrees on top of every expression: more is sterner
 	Iris: Color3?,
 	EyeWidth: number?,
+	EyeOut: number?, -- how far the eyes stand out, for glasses: they are painted on the lenses
+	BrowUp: number?, -- how much higher the brows sit, for glasses
 	Lid: Color3?, -- skin: half-closed eyes, for the bored
 	LidShare: number?, -- how far the lids hang down, 0 to 1
+	MouthWidth: number?,
 	Radius: number?, -- how far out the mouth sits, for beards
 }
 
@@ -86,15 +91,17 @@ end
 local function layout(head: Instance, name: string): Layout
 	local e = EXPRESSIONS[name] or EXPRESSIONS.Calm
 	local browWidth, browHeight = number(head, "BrowWidth", 1), number(head, "BrowHeight", 1)
+	local eyeOut, browUp = number(head, "EyeOut", 0), number(head, "BrowUp", 0)
+	local browTilt, mouthWidth = number(head, "BrowTilt", 0), number(head, "MouthWidth", 1)
 	local eyeWidth, lids, out = number(head, "EyeWidth", 1), number(head, "LidShare", 0), number(head, "MouthOut", 0)
 	local list: Layout = {}
 	for side = -1, 1, 2 do
 		local letter = if side < 0 then "L" else "R"
 		local raised = name == "Smug" and side > 0 -- one brow only
-		local slant = if raised then 14 else e.Brow[3]
+		local slant = (if raised then 14 else e.Brow[3]) + browTilt
 		list["FaceBrow" .. letter] = {
 			Size = Vector3.new(0.3 * browWidth, 0.085 * browHeight, 0.09),
-			At = on(e.Brow[1] * side, e.Brow[2] + (if raised then 0.09 else 0), 0.02)
+			At = on(e.Brow[1] * side, e.Brow[2] + browUp + (if raised then 0.09 else 0), 0.02)
 				* CFrame.Angles(0, 0, math.rad(slant * side)),
 			Shown = true,
 		}
@@ -102,32 +109,32 @@ local function layout(head: Instance, name: string): Layout
 		local open = height > 0.1
 		list["FaceEye" .. letter] = {
 			Size = Vector3.new(width, height, 0.09),
-			At = on(EYE_X * side, EYE_Y, -0.02),
+			At = on(EYE_X * side, EYE_Y, eyeOut - 0.02),
 			Shown = true,
 			Color = if open then IVORY else EBONY, -- a closed eye is an ink line
 		}
 		local pupil = math.min(0.15, height * 0.75)
 		list["FacePupil" .. letter] = {
 			Size = Vector3.new(pupil * 0.8, pupil * 1.15, 0.05),
-			At = on(EYE_X * side + e.Eye[3] - 0.015 * side, EYE_Y - 0.01, 0.022),
+			At = on(EYE_X * side + e.Eye[3] - 0.015 * side, EYE_Y - 0.01, eyeOut + 0.022),
 			Shown = open,
 		}
 		local lid = height * lids
 		list["FaceLid" .. letter] = {
 			Size = Vector3.new(width + 0.03, lid + 0.02, 0.11),
-			At = on(EYE_X * side, EYE_Y + height / 2 - lid / 2 + 0.012, -0.008),
+			At = on(EYE_X * side, EYE_Y + height / 2 - lid / 2 + 0.012, eyeOut - 0.008),
 			Shown = open and lids > 0,
 		}
 	end
 	local m = e.Mouth
 	list.FaceMouth = {
-		Size = Vector3.new(m[3], m[4], 0.09),
+		Size = Vector3.new(m[3] * mouthWidth, m[4], 0.09),
 		At = on(m[1], m[2], out - 0.012) * CFrame.Angles(0, 0, math.rad(m[5])),
 		Shown = true,
 	}
 	local t = e.Teeth or { 0, 0.1, 0.02 }
 	list.FaceTeeth = {
-		Size = Vector3.new(t[2], t[3], 0.07),
+		Size = Vector3.new(t[2] * mouthWidth, t[3], 0.07),
 		At = on(m[1], m[2] + t[1], out + 0.012),
 		Shown = e.Teeth ~= nil,
 	}
@@ -163,7 +170,11 @@ function Face.build(model: Model, look: Look): { [string]: Instance }
 	end
 	head:SetAttribute("BrowWidth", look.BrowWidth or 1)
 	head:SetAttribute("BrowHeight", look.BrowHeight or 1)
+	head:SetAttribute("BrowTilt", look.BrowTilt or 0)
+	head:SetAttribute("MouthWidth", look.MouthWidth or 1)
 	head:SetAttribute("EyeWidth", look.EyeWidth or 1)
+	head:SetAttribute("EyeOut", look.EyeOut or 0)
+	head:SetAttribute("BrowUp", look.BrowUp or 0)
 	head:SetAttribute("LidShare", look.LidShare or 0)
 	head:SetAttribute("MouthOut", (look.Radius or HEAD_RADIUS) - HEAD_RADIUS)
 	head:SetAttribute("Face", "Calm")

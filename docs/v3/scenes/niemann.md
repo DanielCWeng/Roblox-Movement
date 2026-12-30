@@ -98,7 +98,7 @@ A round he loses is a scene of its own in code (`RoundLost`): the same shots, an
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.15 | Next question | The punch arrives on twos and is waved away. He doesn't even look annoyed. | **Two impact frames**: photographs, with a star at the fist. Flashbulbs go off behind them. | One finger snap. | "Next question." |
+| 1 | 0 to 1.15 | Next question | The punch arrives on twos while he straightens his collar. The flick at the end of it happens to meet the fist. Then a shrug. | **Two impact frames**: photographs, with a star at the fist. Flashbulbs go off behind them. | One finger snap. | "Next question." |
 | 2 | 1.15 to 1.3 | Hand back |  | Live map. |  |  |
 
 ## Last hit: Last act

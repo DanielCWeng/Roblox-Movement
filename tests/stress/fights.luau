@@ -3,7 +3,7 @@
 	takes, what does the damage, the longest combos, and whether anybody ever hangs. Prints numbers, judges nothing.
 	From the repo root:
 	  lune run tests/stress/fights [fights for each pairing] [seed] [characters, e.g. Gotham,Magnus] [difficulty] [meter]
-	With characters given, only pairings in which one of them takes part. meter: the share of a full meter everybody
+	With characters given, only pairings in which one of them takes part; Gotham+Magnus: only this pairing. meter: the share of a full meter everybody
 	starts with, 0 to 1; the brain rarely lives long enough to awaken from nothing.
 	The brain plays every character by the same few rules and combines little, so its win rates say which kit is easy to
 	win with, not which one is strongest in good hands.
@@ -41,16 +41,15 @@ local function run(fn: () -> ())
 	server.scheduler:spawn(fn)
 end
 
-local fighters, scenes, domains = get("Fight.Fighters"), get("Fight.Scenes"), get("Fight.Domains")
-local sparring, events, awakenings = get("Sparring.Sparring"), get("Server.Events"), get("Fight.Awakenings")
+local fighters, scenes = get("Fight.Fighters"), get("Fight.Scenes")
+local sparring, partners, events = get("Sparring.Sparring"), get("Sparring.Partner"), get("Server.Events")
 local config, state = get("Shared.Config"), get("Core.FighterState")
 
 local random = Types.Random.new(SEED)
--- The brains roll their dice with math.random of the game; another seed is another evening.
+for _ = 1, SEED * 7 do
+	server.random:NextNumber() -- the brains roll their dice with it: another seed is another evening
+end
 run(function()
-	for _ = 1, SEED * 7 do
-		server.env.math.random()
-	end
 	for _, fighter in table.clone(fighters.all()) do
 		sparring.removePartner(fighter)
 	end
@@ -59,6 +58,7 @@ end)
 type Side = {
 	Id: string,
 	Fighter: any,
+	Partner: any, -- server/Sparring/Partner: the brain and its hands
 	Dealt: number,
 	Combo: { Damage: number, From: number, Moves: { string } }?,
 	FreeSince: number?,
@@ -88,13 +88,32 @@ for _ = 1, ROUNDS do
 	for i, a in CHARACTERS do
 		for j = i + 1, #CHARACTERS do
 			local b = CHARACTERS[j]
-			if not ONLY or table.find(ONLY, a) or table.find(ONLY, b) then
+			if
+				not ONLY
+				or table.find(ONLY, a)
+				or table.find(ONLY, b)
+				or table.find(ONLY, `{a}+{b}`)
+				or table.find(ONLY, `{b}+{a}`)
+			then
 				table.insert(waiting, if random:NextNumber() < 0.5 then { a, b } else { b, a })
 			end
 		end
 	end
 end
 local total = #waiting
+
+-- Same words in a row, counted.
+local function short(words: { string }): string
+	local list, count = {}, 0
+	for i, word in words do
+		count += 1
+		if words[i + 1] ~= word then
+			table.insert(list, if count == 1 then word else `{word} x{count}`)
+			count = 0
+		end
+	end
+	return table.concat(list, " ")
+end
 
 local fights: { [number]: Fight } = {}
 
@@ -169,17 +188,12 @@ local function begin(spot: number, pair: { string })
 	local x, z = ((spot - 1) % 3 - 1) * APART * 2, (math.floor((spot - 1) / 3) - 0.5) * APART * 2
 	local function add(index: number): Side
 		local at = CFrame.lookAt(Vector3.new(x, 0, z + (if index == 1 then 9 else -9)), Vector3.new(x, 0, z))
-		local fighter = sparring.addPartner({
-			Character = pair[index],
-			Difficulty = DIFFICULTY,
-			At = at,
-			Arena = `Bench{spot}`,
-			StaysDown = true,
-		})
+		local fighter = fighters.spawn({ Character = pair[index], At = at, Arena = `Bench{spot}` })
 		fighter.Eval.value = config.Fight.Eval.Max * METER
 		return {
 			Id = pair[index],
 			Fighter = fighter,
+			Partner = partners.new(fighter, DIFFICULTY, at),
 			Dealt = 0,
 			Combo = nil,
 			FreeSince = nil,
@@ -191,6 +205,7 @@ local function begin(spot: number, pair: { string })
 	end
 	run(function()
 		local a, b = add(1), add(2)
+		a.Partner.Rival, b.Partner.Rival = b.Fighter, a.Fighter
 		fights[spot] = { Spot = spot, Sides = { a, b }, Began = stage:now(), Winner = nil, EndedAt = nil, Told = false }
 	end)
 end
@@ -205,7 +220,7 @@ local function endCombo(side: Side, other: Side)
 	side.Combo = nil
 	if combo and combo.Damage > 0 then
 		table.insert(combos, {
-			Text = `{other.Id} on {side.Id}: {table.concat(combo.Moves, " ")}`,
+			Text = `{other.Id} on {side.Id}: {short(combo.Moves)}`,
 			Damage = combo.Damage,
 			Seconds = (side.FreeSince or stage:now()) - combo.From,
 		})
@@ -258,7 +273,11 @@ local function finish(fight: Fight)
 	else
 		wins[a.Id][b.Id].Drawn += 1
 		wins[b.Id][a.Id].Drawn += 1
-		note(fight, `nobody has won ({math.floor(a.Fighter.State.hp)} : {math.floor(b.Fighter.State.hp)})`)
+		local apart = (a.Fighter.Root.Position - b.Fighter.Root.Position).Magnitude
+		note(
+			fight,
+			`nobody has won ({math.floor(a.Fighter.State.hp)} : {math.floor(b.Fighter.State.hp)}), {math.floor(apart)} studs apart`
+		)
 	end
 	for _, side in fight.Sides do
 		totals[side.Id].Fights += 1
@@ -267,10 +286,20 @@ local function finish(fight: Fight)
 	end
 	fights[fight.Spot] = nil
 	run(function()
-		sparring.removePartner(a.Fighter)
-		sparring.removePartner(b.Fighter)
+		fighters.remove(a.Fighter)
+		fighters.remove(b.Fighter)
 	end)
 end
+
+run(function()
+	server:service("RunService").Heartbeat:Connect(function(dt)
+		for _, fight in fights do
+			for _, side in fight.Sides do
+				partners.step(side.Partner, dt)
+			end
+		end
+	end)
+end)
 
 local began, done = os.clock(), 0
 while #waiting > 0 or next(fights) do

@@ -27,7 +27,6 @@ export type State = {
 	ragdollUntil: number,
 	getUpUntil: number,
 	lockedUntil: number, -- cutscene lock
-	hitstopUntil: number,
 	iframes: { IFrameWindow },
 	ragdollStart: number, -- when the current/last knockdown started
 	ragdollUnescapable: boolean, -- that knockdown can't be ragdoll-escaped (move data)
@@ -43,7 +42,6 @@ function FighterState.new(maxHp: number): State
 		ragdollUntil = -math.huge,
 		getUpUntil = -math.huge,
 		lockedUntil = -math.huge,
-		hitstopUntil = -math.huge,
 		iframes = {},
 		ragdollStart = -math.huge,
 		ragdollUnescapable = false,
@@ -58,7 +56,6 @@ function FighterState.reset(s: State)
 	s.ragdollUntil = -math.huge
 	s.getUpUntil = -math.huge
 	s.lockedUntil = -math.huge
-	s.hitstopUntil = -math.huge
 	table.clear(s.iframes)
 	s.ragdollStart = -math.huge
 	s.ragdollUnescapable = false
@@ -113,6 +110,16 @@ end
 -- I-frames
 ------------------------------------------------------------------------------------------------
 
+local REMEMBERED = 5 -- seconds: nobody asks about protection that ended longer ago
+
+local function forgetOld(s: State, before: number)
+	for i = #s.iframes, 1, -1 do
+		if s.iframes[i].To <= before then
+			table.remove(s.iframes, i)
+		end
+	end
+end
+
 function FighterState.addIFrames(
 	s: State,
 	from: number,
@@ -128,17 +135,9 @@ function FighterState.addIFrames(
 		IsDodge = isDodge,
 		ActionStart = actionStart or from,
 	}
+	forgetOld(s, from - REMEMBERED)
 	table.insert(s.iframes, w)
 	return w
-end
-
--- Drop expired windows (keeps the list short).
-function FighterState.pruneIFrames(s: State, now: number)
-	for i = #s.iframes, 1, -1 do
-		if s.iframes[i].To <= now then
-			table.remove(s.iframes, i)
-		end
-	end
 end
 
 -- Remove every window granted by `source` (e.g. attacking cancels wake-up i-frames).
@@ -237,7 +236,7 @@ function FighterState.escapeRagdoll(s: State, now: number)
 end
 
 ------------------------------------------------------------------------------------------------
--- Scene lock and hitstop
+-- Scene lock
 ------------------------------------------------------------------------------------------------
 
 function FighterState.lock(s: State, now: number, duration: number)
@@ -252,22 +251,12 @@ function FighterState.isLocked(s: State, now: number): boolean
 	return now < s.lockedUntil
 end
 
-function FighterState.setHitstop(s: State, now: number, duration: number)
-	s.hitstopUntil = math.max(s.hitstopUntil, now + duration)
-end
-
-function FighterState.inHitstop(s: State, now: number): boolean
-	return now < s.hitstopUntil
-end
-
 -- Can this fighter start a new action right now? Returns the blocking reason if not.
 function FighterState.canAct(s: State, now: number): (boolean, string?)
 	if s.dead then
 		return false, "Dead"
 	elseif now < s.lockedUntil then
 		return false, "Locked"
-	elseif now < s.hitstopUntil then
-		return false, "Hitstop"
 	elseif now < s.getUpUntil then
 		return false, if now < s.ragdollUntil then "Ragdoll" else "GettingUp"
 	elseif now < s.stunUntil then

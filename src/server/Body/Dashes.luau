@@ -82,9 +82,8 @@ end
 
 -- May a dash replace what the fighter does now? Own wind-ups can be cancelled early by a side or back dash.
 local function free(fighter: Fighter, kind: string): (boolean, string?)
-	local ok, reason = FighterState.canAct(fighter.State, Fighters.time(fighter))
-	if not ok then
-		return false, if reason == "Hitstop" then "Hitstop" else "Stunned"
+	if not FighterState.canAct(fighter.State, Fighters.time(fighter)) then
+		return false, "Stunned"
 	elseif running[fighter] then
 		return false, "Busy"
 	elseif fighter.Cast and not Moves.mayCancel(fighter, "Dash") then

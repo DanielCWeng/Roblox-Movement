@@ -4,10 +4,8 @@
 local Blows = require("./Blows")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local DuelBoards = require("./DuelBoards")
-local FightTypes = require("../Fight/FightTypes")
 local FreeSpot = require("./FreeSpot")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
-local Throwables = require("./Throwables")
 local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")
 
 local Place = {}
@@ -55,12 +53,6 @@ end
 
 -- What blows do to the map: see Blows.
 Place.powerOf, Place.breakAt, Place.breakIn = Blows.powerOf, Blows.breakAt, Blows.breakIn
-
--- The thing this fighter could pick up now, or nil. ThrowSystem's prompt does it; Moves may put it on the M1 button.
-function Place.throwableNear(fighter: FightTypes.Fighter): Instance?
-	local one = Throwables.near(fighter)
-	return if one then one.Model else nil
-end
 
 -- "Training" or a district key of Config.Place.Districts; "Subway" under the table, "Outside" on the streets.
 function Place.districtAt(at: Vector3): string

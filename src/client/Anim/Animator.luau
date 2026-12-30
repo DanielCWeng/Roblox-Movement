@@ -31,6 +31,7 @@ export type Options = {
 	Mirror: boolean?,
 	Startup: number?, -- seconds: together with Seconds, bends time so that the animation's Contact falls here
 	Seconds: number?, -- how long the whole thing lasts
+	Of: string?, -- the character whose pose it is, if not their own: what a grabber does to whoever is held
 	Hold: boolean?, -- stays in its last pose until stopped; otherwise it ends by itself
 }
 
@@ -81,8 +82,8 @@ function Animator.find(character: string, name: string): Anim?
 	return (own and own[name]) or (SharedPoses :: any)[name]
 end
 
-local function lookUp(body: Body, name: string): Anim?
-	local anim = Animator.find(body.Character.Id, name)
+local function lookUp(body: Body, name: string, of: string?): Anim?
+	local anim = Animator.find(of or body.Character.Id, name)
 	if not anim and not unknown[name] then
 		unknown[name] = true
 		warn(`[Animator] nobody has a pose called {name}`)
@@ -162,7 +163,7 @@ end
 
 -- Looks in the character's Poses first, then in SharedPoses. Unknown names warn once and play nothing.
 function Animator.play(body: Body, pose: string, layer: string, options: Options?)
-	local anim = lookUp(body, pose)
+	local anim = lookUp(body, pose, options and options.Of)
 	if anim then
 		begin(stateOf(body), layer, anim, options or {}, uploaded(body, pose))
 	end

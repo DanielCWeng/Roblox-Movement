@@ -109,25 +109,6 @@ local function frameOf(view: ShotList.View, mirrored: boolean?, reach: number?, 
 	return CFrame.lookAt(pos, look) * CFrame.Angles(0, 0, math.rad(roll))
 end
 
--- The camera of any moment, in the scene's own coordinates, without playing anything. For a hand-back: the last one before.
-function ScenePlayer.cameraAt(owner: string, name: string, seconds: number, short: boolean?): (CFrame, number)
-	local scene = sceneOf(owner, name)
-	if not scene then
-		return CFrame.identity, 70
-	end
-	local list = ShotList.of(scene, short == true)
-	local index, t = ShotList.at(list, seconds)
-	local view = ShotList.view(list[index], t)
-	while not view and index > 1 do
-		index -= 1
-		view = ShotList.view(list[index], list[index].Seconds)
-	end
-	if not view then
-		return CFrame.identity, 70
-	end
-	return frameOf(view), view.Fov
-end
-
 ------------------------------------------------------------------------------------------------
 -- Beginning and ending
 ------------------------------------------------------------------------------------------------

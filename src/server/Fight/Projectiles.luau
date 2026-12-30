@@ -121,15 +121,6 @@ local function turn(flight: Flight, by: Fighter, direction: Vector3)
 	tellTurn(flight)
 end
 
--- Sends a shot back: new owner, new direction, damage as before.
-function Projectiles.reflect(shot: Shot, by: Fighter, direction: Vector3)
-	for flight in flights do
-		if flight.Shot == shot then
-			turn(flight, by, direction)
-		end
-	end
-end
-
 -- How near a segment passes to an upright body.
 local function passes(from: Vector3, to: Vector3, body: Vector3, radius: number): boolean
 	local way = to - from

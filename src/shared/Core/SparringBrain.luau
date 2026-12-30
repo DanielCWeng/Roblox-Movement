@@ -150,13 +150,6 @@ function SparringBrain.new(cfg: any, difficulty: string?, rng: (() -> number)?):
 	}
 end
 
-function SparringBrain.setDifficulty(b: Brain, name: string)
-	local d = b.cfg.Difficulties[name]
-	if d then
-		b.diff = d
-	end
-end
-
 ------------------------------------------------------------------------------------------------
 -- Building blocks (exported so they can be tested on their own)
 ------------------------------------------------------------------------------------------------

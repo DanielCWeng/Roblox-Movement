@@ -137,9 +137,7 @@ end
 local function maySwingShield(fighter: Fighter): boolean
 	local state, now = fighter.State, Fighters.time(fighter)
 	local ok, reason = FighterState.canAct(state, now)
-	return (ok or reason == "Hitstop" or reason == "Blockstun")
-		and fighter.Cast == nil
-		and not Dashes.isDashing(fighter)
+	return (ok or reason == "Blockstun") and fighter.Cast == nil and not Dashes.isDashing(fighter)
 end
 
 local function upholdBlock(fighter: Fighter, own: Hands)

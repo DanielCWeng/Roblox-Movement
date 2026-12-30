@@ -204,19 +204,6 @@ function Fighters.ofPlayer(player: Player): Fighter?
 	return nil
 end
 
--- Any part of a body, or the model itself.
-function Fighters.ofInstance(instance: Instance): Fighter?
-	local at: Instance? = instance
-	while at do
-		local id = at:GetAttribute("FighterId")
-		if type(id) == "number" then
-			return byId[id]
-		end
-		at = at.Parent
-	end
-	return nil
-end
-
 function Fighters.all(): { [number]: Fighter }
 	return byId
 end

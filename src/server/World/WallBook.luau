@@ -29,6 +29,7 @@ export type Wall = {
 	Strength: number,
 	Section: string?,
 	Role: string?, -- in its section: "Support" or "Load"
+	Backed: boolean, -- something firm stands right behind it: it breaks, but nobody gets through
 	Trims: { Trim },
 	Firm: Panels.Set, -- these never break: something hangs there that must stay
 	Gone: Panels.Set,
@@ -41,7 +42,7 @@ export type Wall = {
 	Holes: Model?,
 	Pieces: { BasePart },
 }
--- Firm: something there won't break, so this is no way through.
+-- Firm: something there, or right behind it, won't break, so this is no way through.
 export type Struck = { Wall: Wall, Panels: { number }, Firm: boolean? }
 
 local FIRM = { "Board", "Screen", "Dial", "Interest", "Weight" } -- what must keep the wall it hangs on
@@ -108,6 +109,7 @@ local function enter(part: BasePart, group: Instance)
 		Strength = (group:GetAttribute("Strength") :: number?) or Config.Place.Walls.Strength,
 		Section = group:GetAttribute("Section") :: string?,
 		Role = group:GetAttribute("Role") :: string?,
+		Backed = group:GetAttribute("Backed") == true,
 		Trims = {},
 		Firm = {},
 		Gone = {},
@@ -231,7 +233,7 @@ function WallBook.inBox(at: CFrame, half: Vector3): { Struck }
 		local all = reached(wall, at, half, OVERLAP)
 		local panels = WallBook.standing(wall, all)
 		if #panels > 0 then
-			local firm = false
+			local firm = wall.Backed
 			for _, panel in all do
 				firm = firm or wall.Firm[panel] == true
 			end

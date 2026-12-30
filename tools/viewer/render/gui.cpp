@@ -220,24 +220,54 @@ static void drawStroke(const Json& op, const Brush& brush) {
 	});
 }
 
+// One rectangle of a picture stretched over one box.
+static void drawPiece(const Brush& brush, const Bitmap* image, Ink c, float x, float y, float w, float h, const float r[4], const float uv[4], const float* tile) {
+	if (w <= 0 || h <= 0) return;
+	float spanU = tile ? tile[0] : w, spanV = tile ? tile[1] : h;
+	float footprint = std::fabs(uv[2] - uv[0]) * image->w / std::max(1.0f, spanU);
+	brush.cover(x, y, w, h, [&](int px, int py, float lx, float ly) {
+		float cover = clamp01(0.5f - boxDistance(lx, ly, x, y, w, h, r));
+		if (cover <= 0) return;
+		float u = (lx - x) / spanU, v = (ly - y) / spanV, texel[4];
+		if (tile) u -= std::floor(u), v -= std::floor(v);
+		image->sample(mix(uv[0], uv[2], u), mix(uv[1], uv[3], v), footprint, texel);
+		Ink t = brush.colored(c, lx, ly);
+		brush.put(px, py, {t.r * texel[0], t.g * texel[1], t.b * texel[2], t.a * texel[3]}, cover);
+	});
+}
+
 static void drawImage(const Json& op, const Brush& brush, const Bitmap* image) {
 	float x = op["x"].num(), y = op["y"].num(), w = op["w"].num(), h = op["h"].num(), r[4];
 	if (w <= 0 || h <= 0 || !image) return;
 	radii(op, w, h, r);
 	Ink c = ink(op["c"]);
-	const Json &uv = op["uv"], &tile = op["tile"];
-	float u0 = uv[0].num(0), v0 = uv[1].num(0), u1 = uv[2].num(1), v1 = uv[3].num(1);
-	float spanU = tile.present() ? tile[0].num() : w, spanV = tile.present() ? tile[1].num() : h;
-	float footprint = std::fabs(u1 - u0) * image->w / std::max(1.0f, spanU);
-	brush.cover(x, y, w, h, [&](int px, int py, float lx, float ly) {
-		float cover = clamp01(0.5f - boxDistance(lx, ly, x, y, w, h, r));
-		if (cover <= 0) return;
-		float u = (lx - x) / spanU, v = (ly - y) / spanV, texel[4];
-		if (tile.present()) u -= std::floor(u), v -= std::floor(v);
-		image->sample(mix(u0, u1, u), mix(v0, v1, v), footprint, texel);
-		Ink t = brush.colored(c, lx, ly);
-		brush.put(px, py, {t.r * texel[0], t.g * texel[1], t.b * texel[2], t.a * texel[3]}, cover);
-	});
+	const Json &rect = op["rect"], &slice = op["slice"];
+	float rx = rect[0].num(0), ry = rect[1].num(0), rw = rect[2].num(image->w), rh = rect[3].num(image->h);
+	auto uv = [&](float px, float py) { return std::pair<float, float>((rx + px) / image->w, (ry + py) / image->h); };
+	std::string fit = op["fit"].str();
+	if (slice.present()) {
+		float s = op["sliceScale"].num(1), none[4] = {};
+		float us[4] = {0, slice[0].num(), slice[2].num(), rw}, vs[4] = {0, slice[1].num(), slice[3].num(), rh};
+		float xs[4] = {x, x + us[1] * s, x + w - (rw - us[2]) * s, x + w}, ys[4] = {y, y + vs[1] * s, y + h - (rh - vs[2]) * s, y + h};
+		for (int j = 0; j < 3; j++)
+			for (int i = 0; i < 3; i++) {
+				auto a = uv(us[i], vs[j]), b = uv(us[i + 1], vs[j + 1]);
+				float piece[4] = {a.first, a.second, b.first, b.second};
+				drawPiece(brush, image, c, xs[i], ys[j], xs[i + 1] - xs[i], ys[j + 1] - ys[j], none, piece, nullptr);
+			}
+		return;
+	}
+	float u0 = 0, v0 = 0, u1 = rw, v1 = rh;
+	if (fit == "Fit") {
+		float s = std::min(w / rw, h / rh);
+		x += (w - rw * s) / 2, y += (h - rh * s) / 2, w = rw * s, h = rh * s;
+	} else if (fit == "Crop") {
+		float s = std::max(w / rw, h / rh), cw = w / s, ch = h / s;
+		u0 = (rw - cw) / 2, u1 = u0 + cw, v0 = (rh - ch) / 2, v1 = v0 + ch;
+	}
+	auto a = uv(u0, v0), b = uv(u1, v1);
+	float piece[4] = {a.first, a.second, b.first, b.second}, tile[2] = {op["tile"][0].num(), op["tile"][1].num()};
+	drawPiece(brush, image, c, x, y, w, h, r, piece, op["tile"].present() ? tile : nullptr);
 }
 
 static void drawView(const Json& op, const Brush& brush, const std::vector<Canvas>& done) {
@@ -375,6 +405,7 @@ static void drawText(const Json& op, const Brush& brush) {
 						if (p[3] > 0) brush.put(x, y, {p[0] / p[3], p[1] / p[3], p[2] / p[3], c.a}, p[3]);
 					}
 		}
+	if (op["only"].flag()) return;
 	for (const Json& run : op["runs"].items) {
 		Ink c = ink(run["c"]);
 		float x = run["x"].num(), y = run["y"].num(), size = run["s"].num(), w = run["w"].num();

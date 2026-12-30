@@ -8,10 +8,14 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 
 - **Beat we borrow:** The assassin beat: he is beaten to nothing on the senses, everyone relaxes, and the blade comes from behind (Toji's surprise attacks).
 - **Our version:** The empty chair of the second game in Reykjavik: the clock runs, the chair turns, nobody comes. Then he does.
-- **Everybody else sees:** No dome. The lamps within 30 studs click off for the length of the scene and a chair stands there turning.
+- **Everybody else sees:** No dome. The lamps within 30 studs click off for the length of the scene, he is gone, a chair stands there turning, and then one
+  white line goes through the victim.
 - **Marks the server keeps (full / short):** the damage lands 3.5 / 1.95
 - **Short version:** shot 1 (0.6 s), shot 2 (0.65 s), shot 3 (0.45 s), shot 6 (0.25 s), shot 7 (0.45 s), shot 9 (0.3 s)
-- **Extras stand:** the chair is at (0, -4) in every shot, facing back towards the victim when it stops.
+- **Everything after the wind-up** plays in a black room of its own (`World.Black`), lit by one lamp on a cable. The chair turns on one clock through all
+  the shots it is in, so that a cut away from it doesn't stop it.
+- **He himself:** white shirt and rolled sleeves, as he is when awakened, and empty hands except in "The hit".
+- **Extras stand:** the chair is at (0, -4) in every shot, facing back towards the victim when it stops; a chess clock on a small table beside it.
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
@@ -20,10 +24,10 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 | 3 | 1.25 to 2.15 | The chair | Seen from the victim's eyes: a leather swivel chair, empty, turning slowly. | Black, one cone of cold light. | A chess clock ticking. Leather creak. |  |
 | 4 | 2.15 to 2.85 | Where? | The victim checks left, checks right. Room left empty behind their shoulder on purpose. | Only their face is lit. | Ticking gets closer to the microphone. |  |
 | 5 | 2.85 to 3.25 | It stops | The chair is facing us. Still empty. | Nothing moves. | The creak stops. The tick doesn't. |  |
-| 6 | 3.25 to 3.5 | Behind you | Same framing as "Where?", but the empty space is no longer empty. | A grey suit at the edge of the light. | The flag on the clock drops. Click. |  |
+| 6 | 3.25 to 3.5 | Behind you | Same framing as "Where?", but the empty space is no longer empty. | A white shirt at the edge of the light. He doesn't look at them, he looks down on them. | The flag on the clock drops. Click. |  |
 | 7 | 3.5 to 4 | The hit | Side-on lunge through the victim. Damage lands on the first frame. | Inverted for 3 frames: white ground, black figures. | One dry crack, no echo. |  |
 | 8 | 4 to 4.7 | Seated | He sits in the chair, legs crossed, back to the falling victim, facing us. | The lamp again; dust in it. | Leather creak. Body lands. | "I just play the best move." (real names: "Best by test.") |
-| 9 | 4.7 to 5.2 | Hand back | He stands up out of a chair that is no longer there. | Lamps come back on, all at once. | Room tone, then the fight. |  |
+| 9 | 4.7 to 5.2 | Hand back | He stands up out of a chair that is no longer there. | Live map. Lamps come back on, all at once. The camera cuts home and never flies there. | Room tone, then the fight. |  |
 
 ## Awakening: Six-Nil
 
@@ -36,10 +40,10 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 0.6 | The hand | One hand goes up: enough. | A half ring of faceless press figures with camera lamps behind him. | Shutters, murmurs, chair legs. |  |
+| 1 | 0 to 0.6 | The hand | One hand goes up: enough. | A black hall. Nine press figures in a half ring behind him, hats and coats, a camera where the face would be. | Shutters, murmurs, chair legs. |  |
 | 2 | 0.6 to 1.4 | No cameras | He doesn't move. | The lamps go out one after the other round the ring. Each goes with its figure. | Pop, pop, pop... and one less murmur each time. | "No cameras." |
 | 3 | 1.4 to 2 | Jacket | Jacket off, over the back of the swivel chair. White shirt, sleeves already rolled. | One cone of cold light. | Cloth. Leather creak. |  |
-| 4 | 2 to 2.7 | The score | Eyes only. Six jump cuts of 0.1 s, each a hair closer; expression never changes. | Small white score at the bottom: 1-0, 2-0, 3-0, 4-0, 5-0, 6-0. | Six dry wooden knocks, evenly spaced. | "6 - 0" |
+| 4 | 2 to 2.7 | The score | His face, straight on. Six jump cuts of 0.1 s, each a hand closer; expression never changes. | Small white score at the bottom: 1-0, 2-0, 3-0, 4-0, 5-0, 6-0. | Six dry wooden knocks, evenly spaced. | "6 - 0" |
 | 5 | 2.7 to 3.1 | Hand back | Upright, still, hands behind his back. | Live map. | Fight sound returns over 0.2 s. |  |
 
 ## Break-in: Not My Board
@@ -56,7 +60,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 | 1 | 0 to 0.7 | A line in the sky | Owner and victim mid fight, frozen on whatever they were doing. | The domain in full colour. Far away, a thin white upright line appears where nothing should be. | Domain music at full volume. |  |
 | 2 | 0.7 to 1.6 | The door | A man in a grey suit stands in the doorway. No glow, no wind, no pose. | An ordinary wooden door swings in. Flat white corridor light falls across the domain floor. | On the latch click every sound of the domain stops. Only a corridor hum. |  |
 | 3 | 1.6 to 2.5 | Shoes | Two unhurried steps. | Under each step the domain's floor turns into plain brown boards, four studs across, and stays plain. | Leather soles on wood. Nothing else. |  |
-| 4 | 2.5 to 3.2 | The owner | The owner points at him. The effect goes off (tick, trade, beam...) and nothing happens to him. | The domain's name returns as a title and its letters switch off one by one. | The domain's hit sound, muffled, as if in another room. |  |
+| 4 | 2.5 to 3.2 | The owner | The owner throws up both arms at him. Nothing happens. A long stare. | The domain's name stands over the owner's head once more and its letters switch off one by one. | The domain's hit sound, muffled, as if in another room. |  |
 | 5 | 3.2 to 4.2 | Not my board | He buttons his jacket and finally looks up. | He is the only thing lit in plain white light. | Room tone. | "I don't play on your board." |
 | 6 | 4.2 to 4.8 | Hand back | He is already gone from the doorway; the door is shut. | Domain colours return, except inside his four-stud circle. | Domain music slams back in. |  |
 
@@ -69,7 +73,9 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 - **Everybody else sees:** The thrown queen is in the world; the seated audience is only in the scene.
 - **Marks the server keeps (full / short):** the damage lands 0.9 / 0.7
 - **Short version:** shot 1 (0.2 s), shot 2 (0.5 s), shot 4 (0.6 s), shot 6 (0.3 s)
-- **Extras stand:** shot 3: nine seated shadows, 2.6 studs apart, alternating between z = -24 and -26, facing us; the middle one gets up first. Shot 5: the same rows behind him at z = 14 and 16.
+- **The hall** (`World.Hall`) is boards and a pale curtain. The whole scene is tinted like an old photograph.
+- **Extras stand:** shot 3: three rows of seats, 11, 13 and 15 people, each row a step higher (two rows on weak machines); the one in the middle of the
+  first row wears a light coat and gets up first. Shot 5: the same rows behind him.
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|

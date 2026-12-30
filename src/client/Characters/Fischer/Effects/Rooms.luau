@@ -121,6 +121,22 @@ local function knock(cue: Cue)
 	Fx.dust(floor.Position, 3)
 end
 
+-- He has walked into somebody's domain. From outside: a door in its wall that wasn't there, and it is closing.
+local function doorInTheWall(cue: Cue)
+	local floor = CFrame.lookAlong(cue.At.Position, Look.flat(cue.At.LookVector))
+	play(cue.Body, floor * CFrame.new(0, 0, -1.4) * CFrame.Angles(0, math.pi, 0), {
+		Up = 2,
+		Opens = 0,
+		Wide = 1,
+		Shuts = 16,
+		Shut = 24,
+		Falls = 44,
+	})
+	sound("DoorOpens", floor.Position)
+	cue:Wait(22)
+	sound("DoorShuts", floor.Position)
+end
+
 ------------------------------------------------------------------------------------------------
 -- No Cameras
 ------------------------------------------------------------------------------------------------
@@ -262,6 +278,7 @@ end
 return {
 	BackRoom = backRoom,
 	BackRoomKnock = knock,
+	DoorInTheWall = doorInTheWall,
 	NoCameras = noCameras,
 	NoCamerasEnd = noCamerasEnd,
 	CamerasOff = camerasOff,

@@ -132,7 +132,7 @@ local function behindHim(stage: Stage)
 			local u = 1 - math.exp(-since * 2.6)
 			stage:Place(
 				2,
-				feet * CFrame.new(0, 9 * u - 7 * since * since, -8 * u) * CFrame.Angles(since * 3.4, 0, since * 1.2)
+				feet * CFrame.new(6 * u, 9 * u - 7 * since * since, -8 * u) * CFrame.Angles(since * 3.4, 0, since * 1.2)
 			)
 		end
 		if since > 0 and not thrown then

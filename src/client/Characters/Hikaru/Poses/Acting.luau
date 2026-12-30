@@ -167,8 +167,8 @@ local TakesKing = clip(48, {
 }, { Faces = { { 0, "Calm" }, { 30, "Smug" } } })
 -- Without looking: over the shoulder with it.
 local OverShoulder = clip(45, {
-	{ 0, stands({ RightHand = { 0.7, 3.5, -1.6, 1, -0.4, 0.2 }, Look = { 2, 0, 0 } }) },
-	{ 6, stands({ RightHand = { 0.85, 2.8, -1.5, 1, -0.2, 0.4 }, Root = { -4, 0, 0, 0, -0.2, 0 } }), "InOut" },
+	{ 0, stands({ RightHand = { 1.4, 3.6, -1.6, 1, -0.4, 0.2 }, Look = { 2, 0, 0 } }) },
+	{ 6, stands({ RightHand = { 1.5, 3.1, -1.5, 1, -0.2, 0.4 }, Root = { -4, 0, 0, 0, -0.2, 0 } }), "InOut" },
 	{
 		13,
 		stands({

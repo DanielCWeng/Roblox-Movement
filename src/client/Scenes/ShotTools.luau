@@ -83,7 +83,8 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 	end
 
 	local function inner(raw: number): (number, Hold?, number)
-		return ShotTime.own(holds, raw) :: any
+		local t, part, passed = ShotTime.own(holds, raw)
+		return t, part :: Hold?, passed
 	end
 
 	stage.Slow = function(_, at, long, rate)

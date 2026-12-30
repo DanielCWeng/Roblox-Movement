@@ -22,6 +22,7 @@ local MINT, AMBER, PAPER = Look.Mint, Look.Amber, Look.Paper
 local SKIN, SLEEVE = Color3.fromRGB(236, 196, 160), Color3.fromRGB(24, 28, 38)
 local LANDS = CFrame.new(0, 0, -24) -- where the king comes down
 local CROWD, APART, ROW = 7, 3.4, -28 -- how many watch, and where they stand
+local TALL = 10 -- it has grown on the way: nobody can miss where it comes down
 local FULL, SHORT = 1, 0.45 -- seconds into "Into the crowd": the king lands and the damage with it
 
 -- Wooden figures, made while the first shots run, so that nothing stutters when they are needed.
@@ -59,7 +60,6 @@ local LEFT = {
 	{ Kind = "Knight", X = 2, Z = -1, High = 0.66 },
 	{ Kind = "Pawn", X = -1, Z = 2, High = 0.5 },
 	{ Kind = "Pawn", X = -3, Z = -1, High = 0.5 },
-	{ Kind = "Rook", X = 2, Z = -4, High = 0.6 }, -- right before the lens
 }
 -- The wrist, seen from the foot of the king, when the fingers are at its neck.
 local GRIP = CFrame.new(0.42, 1.38, 0.98) * Build.turn(-36, 0, 0)
@@ -133,13 +133,13 @@ local function overHisShoulder(stage: Stage)
 	stage.Maid:Add(king)
 	stage:Each(function(t)
 		local since = t - THROWS
-		local held = stage.Origin * CFrame.new(0.85, 2.3, -1.7)
+		local held = stage.Origin * CFrame.new(1.6, 2.1, -1.7) -- beside his face, not before it
 		if since < 0 then
 			king:PivotTo(held * CFrame.new(0.1 * t, 27 * math.max(0, t - THROWS + 0.1), 0))
 		else
 			king:PivotTo(
 				stage.Origin
-					* CFrame.new(1.1 - since, 6.4 + 17 * since - 8 * since * since, 0.4 + 7 * since)
+					* CFrame.new(1.4 - since, 6.4 + 17 * since - 8 * since * since, 0.4 + 7 * since)
 					* CFrame.Angles(since * 17, 0, since * 5)
 			)
 		end
@@ -170,7 +170,7 @@ local function intoTheCrowd(stage: Stage)
 	stage:Swell(0, hitsAt - 0.12)
 	stage:Blow("SceneCatch", hitsAt)
 	stage:Sound("SceneCheer", hitsAt + 0.12)
-	local king = Kings.of(stage, if stage.Close then 3.4 else 1.6)
+	local king = Kings.of(stage, if stage.Close then TALL else 1.6)
 	stage.Maid:Add(king)
 	local crowd = (stage.Memory.Crowd or {}) :: { Model }
 	stage.Maid:Add(function()
@@ -188,7 +188,7 @@ local function intoTheCrowd(stage: Stage)
 				spot
 					* CFrame.new(3 * left, 46 * left + 1, 10 * left)
 					* CFrame.Angles(left * 16, 0, left * 5)
-					* CFrame.new(0, -1.2, 0)
+					* CFrame.new(0, -TALL / 3, 0)
 			)
 		else
 			-- One bounce, and it stands. It would.

@@ -8,6 +8,7 @@ local Build = require("../Model/Build")
 local Camera = require("../View/Camera")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Fx = require("../Fx/Fx")
+local MapVoice = require("./MapVoice")
 local Paper = require("../Fx/Paper")
 local Pool = require("../Fx/Pool")
 local Quality = require("../Fx/Quality")
@@ -90,6 +91,7 @@ function Shards.outline(at: CFrame, size: Vector3, seconds: number)
 	if Quality.at(at.Position) == 0 then
 		return
 	end
+	MapVoice.once("Sketch", at.Position)
 	local color = Build.rgb(Config.Art.Colors.Ebony)
 	local lines: { BasePart } = {}
 	local half = size / 2

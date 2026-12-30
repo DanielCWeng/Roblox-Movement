@@ -12,7 +12,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 
 local BOARD = Config.Place.Board
 local HALF = BOARD.Squares * BOARD.SquareSize / 2
-local AWAY = CFrame.new(0, -5000, 0)
+local AWAY = CFrame.new(0, 5000, 0)
 local TOO_HIGH = 14
 
 local function crowned(): ClientTypes.Body?

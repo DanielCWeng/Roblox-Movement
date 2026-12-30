@@ -6,21 +6,24 @@
 
 local CollectionService = game:GetService("CollectionService")
 local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
 
 local Camera = require("../View/Camera")
 local Clockwork = require("@game/ReplicatedStorage/Shared/Core/Clockwork")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local MapSounds = require("./MapSounds")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Sounds = require("../Sound/Sounds")
 local Tram = require("./Tram")
 
 local PLAN = Config.Place.Express
-local AWAY = CFrame.new(0, -5000, 0)
+local AWAY = CFrame.new(0, 5000, 0)
 local HEARD = 170 -- studs
 local RUMBLE_EVERY = 0.45
 local BLINKS = 2.5 -- per second
 
 local tram: Model
+local rails: Sound
 local shown = false
 local lit = false
 local lastSecond = -1
@@ -82,10 +85,15 @@ local function step()
 		if shown then
 			shown = false
 			tram:PivotTo(AWAY)
+			rails:Stop()
 		end
 		return
 	end
-	shown = true
+	if not shown then
+		shown = true
+		rails.SoundGroup = SoundService:FindFirstChild("World") :: SoundGroup?
+		rails:Play()
+	end
 	local at = Vector3.new(PLAN.X, 0, ride.Z)
 	-- It runs towards its own -z, and shakes a little on the rails.
 	local sway = math.sin(now * 23) * 0.004
@@ -98,9 +106,22 @@ local function step()
 	end
 end
 
+local function whine(): Sound
+	local sound = Instance.new("Sound")
+	sound.Name = "Rails"
+	sound.SoundId = `rbxassetid://{MapSounds.Rails.Id}`
+	sound.Volume = MapSounds.Rails.Volume
+	sound.RollOffMaxDistance = MapSounds.Rails.Range
+	sound.RollOffMode = Enum.RollOffMode.InverseTapered
+	sound.Looped = true
+	return sound
+end
+
 return {
 	start = function()
 		tram = Tram.build()
+		rails = whine()
+		rails.Parent = tram:FindFirstChild("Roof")
 		tram:PivotTo(AWAY)
 		tram.Parent = workspace
 		RunService.PreSimulation:Connect(step)

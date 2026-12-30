@@ -6,6 +6,7 @@
 
 local Place = {}
 
+Place.Empty = false -- for tests of the fight: true builds nothing but the table and the Board
 Place.Seed = 64 -- everything that looks thrown together is thrown the same way on every server
 
 -- Colours only the map has. The others are those of Config.Art; how they are shaded: shared/MapKit/Paint.

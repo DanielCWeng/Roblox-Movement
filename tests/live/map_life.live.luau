@@ -1,0 +1,284 @@
+--[[
+	What the map does by itself and what one can do with it: breaking, throwing, the Express, the pendulum, the secrets, the
+	duel boards. docs/v3/MAP.md, sections 3 to 7.
+]]
+
+local roblox = require("@lune/roblox")
+
+local Arena = require("./Arena")
+local Cast = require("../../tools/viewer/lib/Cast")
+local Instances = require("../../tools/viewer/lib/Instances")
+local Place = require("../../src/shared/Config/Place")
+
+local Vector3, CFrame = roblox.Vector3, roblox.CFrame
+local RETURN = 4
+local AHEAD = Vector3.new(0, 0, -1)
+
+return function(T: any)
+	-- Everything that takes its time comes round sooner here.
+	local arena = Arena.new({
+		map = true,
+		players = { "Ann", "Ben" },
+		ping = 0.06,
+		clientFps = 30,
+		set = {
+			`Place.Breakables.ReturnSeconds={RETURN}`,
+			"Place.Express.EverySeconds=20",
+		},
+	})
+	arena:frames(40)
+	local stage, server = arena.stage, arena.server
+	local cast = Cast.find(stage)
+	local ann, ben = stage:player("Ann"), stage:player("Ben")
+	local fighters = arena.fighters
+	local breaks, clockwork = arena:get("World.Breaks"), arena:get("Core.Clockwork")
+	local space = server:service("Workspace")
+	local found = {}
+	arena:run(function()
+		arena:get("Server.Events").SecretFound:Connect(function(player, id)
+			found[`{player.Name} {id}`] = true
+		end)
+	end)
+
+	local function stand(player: any, x: number, z: number, y: number?, look: any?): any
+		local at = Vector3.new(x, y or 0, z)
+		local fighter = cast:become(player, "Gotham", CFrame.lookAt(at, at + (look or AHEAD)))
+		arena:frames(30)
+		player:aim(at + (look or AHEAD) * 60 + Vector3.new(0, 3, 0))
+		arena:run(function()
+			fighters.endProtection(fighter)
+		end)
+		arena:frames(4)
+		return fighter
+	end
+	local function thing(id: string): any
+		return assert(breaks.named(id), `there is no {id}`)
+	end
+	-- The prompt of this kind, used by this player.
+	local function use(player: any, kind: string, where: any?)
+		for _, item in (where or space):GetDescendants() do
+			if item.ClassName == "ProximityPrompt" and item.Name == kind then
+				Instances.fire(item, "Triggered", player.client.serverPlayer)
+				return
+			end
+		end
+		error(`there is no prompt {kind}`)
+	end
+	-- Lets time pass until the clock of the map says so.
+	local function untilRide(running: boolean)
+		for _ = 1, 60 * 50 do
+			local ride = clockwork.express(space:GetServerTimeNow())
+			if (ride.Running == true) == running then
+				return
+			end
+			arena:frames(1)
+		end
+		error("the Express never came")
+	end
+	local function seenBy(player: any, name: string): any
+		return player.client:service("Workspace"):FindFirstChild(name, true)
+	end
+
+	T.describe("breaking", function()
+		T.it("a skill breaks a crate, everybody sees it go, and it comes back", function()
+			local crate = thing("RowCrate2")
+			local at = crate.Middle.Position
+			stand(ann, at.X, at.Z + 6)
+			T.truthy(seenBy(ben, "RowCrate2"), "it isn't there to begin with")
+			arena:run(function()
+				arena:get("World.Place").breakAt(at, 2, 1, nil)
+			end)
+			arena:frames(12)
+			T.falsy(breaks.isWhole(crate))
+			T.falsy(seenBy(ben, "RowCrate2"), "Ben still sees it")
+			-- Somebody stands where it was: it waits.
+			stand(ann, at.X, at.Z)
+			arena:frames(60 * (RETURN + 1))
+			T.falsy(breaks.isWhole(crate), "it came back into somebody")
+			stand(ann, at.X, at.Z + 12)
+			arena:frames(20)
+			T.truthy(breaks.isWhole(crate), "it doesn't come back")
+			T.truthy(seenBy(ben, "RowCrate2"), "Ben doesn't see it again")
+		end)
+		T.it("a punch is enough for small things", function()
+			local crate = thing("RowCrate3")
+			local at = crate.Middle.Position
+			stand(ann, at.X, at.Z + 5.5)
+			ann:script("0 M1")
+			arena:frames(30)
+			T.falsy(breaks.isWhole(crate))
+		end)
+		T.it("a dash goes through a crate as if it weren't there", function()
+			local crate = thing("Sugar4")
+			local at = crate.Middle.Position
+			local fighter = stand(ann, at.X, at.Z + 10)
+			local from = fighter.Root.Position
+			ann:script("0 Q+W")
+			arena:frames(50)
+			T.falsy(breaks.isWhole(crate))
+			T.truthy((fighter.Root.Position - from).Magnitude > 18, "it caught the dash")
+		end)
+	end)
+
+	T.describe("throwing", function()
+		T.it("take a pawn, carry it, throw it with a punch", function()
+			local spot = Place.Throwables.At[1]
+			local a = stand(ann, spot[1] + 3, spot[2] - 2)
+			local b = stand(ben, spot[1] + 3, spot[2] - 26, 0, Vector3.new(0, 0, 1))
+			local throwables = arena:get("World.Throwables")
+			local one = arena:run(function()
+				return throwables.near(a)
+			end)
+			T.truthy(one, "nothing to take")
+			use(ann, "PickUp", one.Model)
+			arena:frames(20)
+			T.truthy(throwables.carriedBy(a), "the hands are empty")
+			ann:aim(b.Root.Position)
+			local health = b.State.hp
+			ann:script("0.05 M1")
+			arena:frames(60)
+			T.falsy(throwables.carriedBy(a), "still carried")
+			T.near(b.State.hp, health - Place.Throwables.Damage, 0.6)
+		end)
+		T.it("whoever is hit drops it", function()
+			local spot = Place.Throwables.At[3]
+			local a = stand(ann, spot[1] + 3, spot[2])
+			local throwables = arena:get("World.Throwables")
+			arena:run(function()
+				throwables.take(a, throwables.near(a))
+			end)
+			arena:frames(10)
+			T.truthy(throwables.carriedBy(a))
+			local b = stand(ben, spot[1] + 3, spot[2] - 4, 0, Vector3.new(0, 0, 1))
+			arena:cast(b, "M1_1", a)
+			arena:frames(30)
+			T.falsy(throwables.carriedBy(a))
+		end)
+	end)
+
+	T.describe("the Express", function()
+		T.it("throws whoever stands on its line off it, once", function()
+			untilRide(true)
+			untilRide(false)
+			local fighter = stand(ann, Place.Express.X + 2, 0)
+			local health = fighter.State.hp
+			untilRide(true)
+			arena:frames(60 * 6)
+			T.near(health - fighter.State.hp, Place.Express.Damage, 4)
+			T.truthy(math.abs(fighter.Root.Position.X - Place.Express.X) > 12, `still at {fighter.Root.Position}`)
+		end)
+	end)
+
+	T.it("the pendulum pushes out of the arch", function()
+		local tower = Place.Districts.ClockTower.At
+		local fighter = stand(ann, tower[1], tower[2] + 1)
+		local health = fighter.State.hp
+		arena:frames(60 * 5)
+		T.near(health - fighter.State.hp, Place.Pendulum.Damage, 0.6)
+		T.truthy(fighter.Root.Position.Z > tower[2] + 6, `still at {fighter.Root.Position}`)
+	end)
+
+	T.describe("secrets", function()
+		T.it("under the table, and out again", function()
+			local fighter = stand(ann, -40, 150)
+			use(ann, "Hatch")
+			arena:frames(20)
+			T.near(fighter.Root.Position.Y, Place.Drawer.At[2] + 3, 1)
+			T.truthy(found["Ann UnderTheTable"])
+			arena:frames(120)
+			T.near(fighter.Root.Position.Y, Place.Drawer.At[2] + 3, 1, "fell out of it")
+			use(ann, "Ladder")
+			arena:frames(20)
+			T.near(fighter.Root.Position.Y, 3, 1)
+		end)
+		T.it("the wrong rook", function()
+			local rook = nil
+			for _, item in server:service("CollectionService"):GetTagged("CornerRook") do
+				rook = if item:GetAttribute("Crooked") then item else rook
+			end
+			local at = rook:GetPivot().Position
+			local fighter = stand(ann, at.X, at.Z + 4)
+			local leaning = rook:GetPivot()
+			for _ = 1, 4 do
+				arena:cast(fighter, "M1_1")
+				arena:frames(50)
+			end
+			T.truthy(found["Ann WrongRook"])
+			T.truthy(rook:GetPivot().UpVector.Y > leaning.UpVector.Y + 0.005, "it still leans")
+		end)
+		T.it("the light of the Cold Room", function()
+			local cold = Place.Districts.ColdHall.At
+			stand(ann, cold[1] + 14, cold[2])
+			for _ = 1, 3 do
+				arena:run(function()
+					for i = 1, 4 do
+						breaks.smash({ breaks.named(`ColdLamp{i}`) }, Vector3.new(cold[1], 3, cold[2]), 1, nil)
+					end
+				end)
+				arena:frames(60 * RETURN + 30)
+			end
+			T.truthy(found["Ann ColdLight"])
+		end)
+		T.it("the weight carries up into the tower, and one gets down again", function()
+			local tower, plan = Place.Districts.ClockTower.At, Place.TowerWeights
+			untilRide(true)
+			untilRide(false)
+			while clockwork.weight(space:GetServerTimeNow()) > 0.001 do
+				arena:frames(6)
+			end
+			local fighter = stand(ann, tower[1] + plan.At[1], tower[2] + plan.At[2], plan.Low)
+			untilRide(true)
+			arena:frames(60 * (plan.UpSeconds + 1))
+			T.near(fighter.Root.Position.Y, plan.High + 3, 1.2)
+			T.truthy(found["Ann TowerWeights"])
+		end)
+		T.it("the last page", function()
+			local book = Place.Districts.BookStacks.At
+			stand(ann, book[1] - 18, book[2] - 34, 26)
+			use(ann, "LastPage")
+			arena:frames(60 * 5)
+			T.truthy(found["Ann LastPage"])
+			T.truthy(seenBy(ben, "Drawing"), "nobody draws")
+			arena:frames(60 * 11)
+			T.falsy(seenBy(ben, "Drawing"), "the page stays open")
+		end)
+	end)
+
+	T.it("whoever falls off the table is put back on it", function()
+		local fighter = stand(ann, 0, 0)
+		arena:run(function()
+			fighters.place(fighter, CFrame.new(230, -60, 20))
+		end)
+		arena:frames(90)
+		T.truthy(math.abs(fighter.Root.Position.Y - 3) < 1.5, `at {fighter.Root.Position}`)
+		T.truthy(math.abs(fighter.Root.Position.X) < Place.Table.HalfSize)
+		T.falsy(fighter.State.dead)
+	end)
+
+	T.it("a duel board has room for two and stays small", function()
+		local place = arena:get("World.Place")
+		local a, b = arena:run(function()
+			place.openDuelBoard(1, "Gotham", "Magnus")
+			return place.duelStarts(1)
+		end)
+		local count = 0
+		for _, item in space:GetDescendants() do
+			if item:IsA("BasePart") and (item.Position - a.Position).Magnitude < 130 then
+				count += 1
+			end
+		end
+		print(`  a duel board: {count} parts`)
+		T.truthy(count > 50 and count <= 350, `{count} parts`)
+		T.near((a.Position - b.Position).Magnitude, Place.DuelBoards.StartApart, 0.01)
+		T.truthy(a.LookVector:Dot((b.Position - a.Position).Unit) > 0.99)
+		for _, start in { a, b } do
+			local hit = space:Raycast(start.Position + Vector3.new(0, 5, 0), Vector3.new(0, -10, 0))
+			T.near(hit.Position.Y, start.Position.Y, 0.3)
+		end
+		arena:run(function()
+			place.closeDuelBoard(1)
+		end)
+	end)
+
+	T.eq(table.concat(arena:errors(), "\n"), "")
+end

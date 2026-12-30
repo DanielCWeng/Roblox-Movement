@@ -17,7 +17,7 @@ local WOOD: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Mate
 local CLOTH: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Fabric }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 
-local DESK = -16 -- the desk under the table, which is itself only a box somebody has put there
+local DESK = -21 -- the desk under the table, deep enough for the drawer (Config.Place.Drawer) in between
 local FLOOR, CEILING = -430, 500
 local X, Z = 760, 700 -- half of the room
 

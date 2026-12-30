@@ -13,7 +13,7 @@ local HALL = Config.Place.Districts.TournamentHall.At
 local LASTS = 2.2 -- seconds
 local HIDDEN = -9 -- studs under the floor
 local BESIDE = 6 -- studs from the blow
-local AWAY = CFrame.new(0, -5000, 0)
+local AWAY = CFrame.new(0, 5000, 0)
 
 return {
 	At = Vector3.new(HALL[1], 6, HALL[2]),

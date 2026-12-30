@@ -59,7 +59,7 @@ local SUGAR: { { any } } = {
 	{ 184, 34, 60, { 3, 2 } },
 	{ -140, 86, 10, { 3, 2, 1 } },
 	{ -185, 120, 85, { 3, 2 } },
-	{ 40, -186, 5, { 3, 2, 1 } },
+	{ 40, -191, 5, { 3, 2, 1 } },
 	{ -120, -186, -10, { 2, 1 } },
 	{ 150, -186, 12, { 3, 2, 1 } },
 	{ 120, 182, -8, { 3, 2, 1 } },
@@ -143,7 +143,7 @@ local function furniture(bench: Bench)
 	Stationery.button(bench:at(-128, 0, -66), 9, "Flag-")
 	Stationery.button(bench:at(-142, 0, -60), 6, "Ivory-")
 	Stationery.button(bench:at(36, 0, -170), 8, "Sky-")
-	Stationery.button(bench:at(186, 0, -56), 9, "Felt+")
+	Stationery.button(bench:at(184, 0, -40), 9, "Felt+")
 	Stationery.button(bench:at(130, 0, 26), 7, "Brass-")
 	Stationery.button(bench:at(-190, 0, 24), 8, "Felt-")
 

@@ -45,7 +45,7 @@ function Duel.new(options: any?): any
 		jitter = o.jitter,
 		loss = o.loss,
 		echo = o.echo,
-		set = o.set,
+		set = o.set or { "Place.Empty=true" },
 	})
 	local self = setmetatable({ stage = stage, cast = Cast.find(stage), t0 = 0, errors = 0 }, Duel)
 	local characters = o.characters or { "Gotham", "Gotham" }

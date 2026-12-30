@@ -11,18 +11,26 @@ local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 
 -- Kind, height, x, z.
-local LOST: { { any } } =
-	{ { "Pawn", 5, 6, 3 }, { "Knight", 7, 3, -5 }, { "Pawn", 5, -2, 5 }, { "Bishop", 6, 7, -4 }, { "Pawn", 4, 8, 1 } }
+local LOST: { { any } } = {
+	{ "Pawn", 5, 6, 3 },
+	{ "Knight", 7, 4.4, -5.4 },
+	{ "Pawn", 5, -5, 5.6 },
+	{ "Bishop", 6, 8, -3.4 },
+	{ "Pawn", 4, 8.6, 1.6 },
+	{ "Rook", 5.4, 8.4, 5.6 },
+	{ "Pawn", 4.4, -9, -1 },
+	{ "Queen", 8, -9.2, 2.6 },
+}
 
 return function(folder: Instance, at: CFrame)
 	local plan = Config.Place.Drawer
 	local bench = Bench.new(folder, at * CFrame.new(plan.At[1], plan.At[2], plan.At[3]), Config.Place.Seed)
 	local x, z, high = plan.Size[1], plan.Size[3], plan.Size[2]
-	bench:stand(x + 4, 1, z + 4, 0, -1, 0, "Maple-", { Material = Enum.Material.WoodPlanks })
+	bench:stand(x + 4, 1, z + 4, 0, -1, 0, "Maple", { Material = Enum.Material.WoodPlanks })
 	bench:stand(x + 4, 1, z + 4, 0, high, 0, "Walnut--")
 	for side = -1, 1, 2 do
-		bench:stand(2, high, z + 4, side * (x / 2 + 1), 0, 0, "Walnut")
-		bench:stand(x, high, 2, 0, 0, side * (z / 2 + 1), "Walnut-")
+		bench:stand(2, high, z + 4, side * (x / 2 + 1), 0, 0, "Maple-")
+		bench:stand(x, high, 2, 0, 0, side * (z / 2 + 1), "Maple--")
 	end
 	-- One sock.
 	local sock = bench:at(-6, 0, -4, 25)
@@ -43,7 +51,11 @@ return function(folder: Instance, at: CFrame)
 			{ Detail = 0.3, Solid = not lies }
 		)
 	end
-	Stationery.button(bench:at(-8, 0, 5), 4, "Sky")
+	Stationery.button(bench:at(-7.6, 0, 6), 4, "Sky")
+	for i, dots in { { 5, 2 }, { 3, 6 }, { 1, 1 } } do
+		local tile = bench:on(CFrame.new(2.4 - i * 1.7, 0.4 + (i % 2) * 0.02, -5.4 + i * 0.9))
+		Stationery.domino(tile:on(CFrame.Angles(math.rad(-90), 0, i * 0.7)), 3.4, dots[1], dots[2])
+	end
 	Stationery.clip(bench:at(0, 0, 0, 40), 5, "Brass")
 	local note = Signs.board(
 		bench,
@@ -71,5 +83,5 @@ return function(folder: Instance, at: CFrame)
 		"Lamp",
 		{ Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 	)
-	Carpentry.light(lamp, "Lamp", 1.6, 24)
+	Carpentry.light(lamp, "Lamp", 2.2, 30)
 end

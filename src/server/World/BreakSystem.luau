@@ -8,11 +8,13 @@ local RunService = game:GetService("RunService")
 
 local Breaks = require("./Breaks")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
 local Hits = require("../Fight/Hits")
 local Tell = require("../Fight/Tell")
+local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local WallHits = require("../Body/WallHits")
 
@@ -22,6 +24,7 @@ local WALL = Config.Place.WallHit
 local DASH = Config.Place.DashThrough
 local FPS = Config.Feel.FPS
 local THROWN = 1 -- the power of a body in flight
+local PUNCH = { Reach = 3, Radius = 2 } -- studs: how far in front a fist breaks things
 local LONGEST = 0.25 -- seconds between two looks that still tell a speed
 
 local last: { [Fighter]: { At: Vector3, Clock: number } } = setmetatable({}, { __mode = "k" }) :: any
@@ -77,11 +80,26 @@ local function runThrough(fighter: Fighter, now: number)
 	end
 end
 
+-- Small things don't need a skill: a punch is enough. Skills come in through Place.breakAt.
+local function punched(cast: FightTypes.Cast)
+	local fighter = cast.Fighter
+	if MoveClass.of(cast.MoveId) ~= "M1" or fighter.Arena ~= "Town" then
+		return
+	end
+	task.wait(cast.Move.Startup / FPS)
+	local at = fighter.Root.Position
+	local look = fighter.Root.CFrame.LookVector
+	if fighter.Cast == cast then
+		Breaks.smash(Breaks.near(at + look * PUNCH.Reach, PUNCH.Radius, 0), at, 1, fighter)
+	end
+end
+
 return {
 	Needs = { "PlaceSystem" },
 	start = function()
 		Breaks.gather()
 		WallHits.Hit:Connect(hitWall)
+		Events.MoveStarted:Connect(punched)
 		local turn = 0
 		RunService.Heartbeat:Connect(function()
 			turn += 1

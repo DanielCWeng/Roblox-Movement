@@ -31,7 +31,7 @@ local function cat(parent: Instance): (number, CFrame) -> ()
 	local parts: { BasePart } = {}
 	for i = 1, CAT.Links do
 		parts[i] =
-			bench:ball(CAT.Width - i * 0.7, CFrame.new(0, -5000, 0), if i > CAT.Links - 3 then "Ivory" else "Ebony+", {
+			bench:ball(CAT.Width - i * 0.7, CFrame.new(0, 5000, 0), if i > CAT.Links - 3 then "Ivory" else "Ebony+", {
 				Drawn = true,
 				Shadow = false,
 				Material = Enum.Material.Fabric,
@@ -44,7 +44,7 @@ local function cat(parent: Instance): (number, CFrame) -> ()
 			if not away then
 				away = true
 				for _, part in parts do
-					part.CFrame = CFrame.new(0, -5000, 0)
+					part.CFrame = CFrame.new(0, 5000, 0)
 				end
 			end
 			return

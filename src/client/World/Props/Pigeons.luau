@@ -4,7 +4,7 @@
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Bodies = require("../../Bodies")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Sounds = require("../../Sound/Sounds")
+local MapVoice = require("../MapVoice")
 
 type Wing = { Part: BasePart, Side: number }
 type Bird = { Model: Model, Wings: { Wing }, Home: CFrame, Gone: number, Phase: number }
@@ -62,7 +62,7 @@ local function place(bird: Bird, now: number)
 		* around
 		* CFrame.new(0, rise, 0)
 		* CFrame.Angles(if flying then 0.3 else -peck, bird.Home.LookVector.X * 2, 0)
-	bird.Model:PivotTo(if out >= 1 then CFrame.new(0, -5000, 0) else at)
+	bird.Model:PivotTo(if out >= 1 then CFrame.new(0, 5000, 0) else at)
 	local flap = if flying then math.sin(now * 26 + bird.Phase) * 1.1 else -1.25
 	for _, wing in bird.Wings do
 		wing.Part.CFrame = at
@@ -86,7 +86,7 @@ return {
 				local since = now - bird.Gone
 				if afraid and since > AWAY + FLIGHT then
 					bird.Gone = now + (i - 1) * 0.15
-					Sounds.play("Debris", TABLE, { Pitch = 1.9, Volume = 0.4 })
+					MapVoice.once("Wings", TABLE)
 				elseif afraid and since > FLIGHT and since < AWAY then
 					bird.Gone = now - FLIGHT -- they wait until it is quiet
 				end

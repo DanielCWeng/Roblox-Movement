@@ -90,7 +90,7 @@ return function(T: any)
 			local name = `{if down then "down" else "up"} {way.Name}`
 			T.it(`a sprint {name} stays on the ground and keeps its speed`, function()
 				local duel, most = along(way.Build, down, "0.05 W:1.6", 1.6)
-				T.truthy(most <= 1.05, `{most} studs over the floor`)
+				T.truthy(most <= Feel.Walk.StepDown, `{most} studs over the floor`)
 				T.near(duel.a:covered("own", duel.start + 0.8, duel.start + 1.5) / 0.7, Feel.Walk.SprintSpeed, 2.5)
 			end)
 			T.it(`a front dash {name} goes as far as on the flat, and isn't a leap`, function()

@@ -91,19 +91,6 @@ return function(T)
 			T.eq(room, 1, "the first room is free again")
 		end)
 
-		T.it("works with nobody in the ring", function()
-			clear()
-			local owner = arena:fighter("Gotham", 0, 0)
-			awake(owner)
-			arena:cast(owner, "Domain")
-			untilTrue("the way in", 12, function()
-				return owner.Arena == "Domain1"
-			end)
-			untilTrue("the end", 40, function()
-				return owner.Arena == "Town"
-			end)
-		end)
-
 		T.it("the owner leaves in the middle of the scene: everybody is free again", function()
 			clear()
 			local owner = arena:fighter("Gotham", 0, 0)

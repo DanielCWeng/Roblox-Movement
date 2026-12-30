@@ -36,7 +36,6 @@ return Types.character({
 		Hint = "His clock ran without him. He still has plenty of time, and he can see your moves drawn on the floor.",
 		Slots = { "ArrowStorm", "KingLaunch", "Hyperbullet", "MouseSlip" },
 		Special = "Premove",
-		Opens = "Awakening",
 		Params = { SpeedMultiplier = 1.1, PremoveCooldown = 5, ArrowsShowFrames = 24 },
 	},
 	Domain = {

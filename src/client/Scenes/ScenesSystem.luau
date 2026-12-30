@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Bodies = require("../Bodies")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local DomainWatch = require("./DomainWatch")
 local Events = require("../Events")
 local Interior = require("./Interior")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
@@ -92,5 +93,6 @@ return {
 			ScenePlayer.step()
 		end)
 		RunService.Heartbeat:Connect(ScenePlayer.watchdog)
+		RunService.Heartbeat:Connect(DomainWatch.step)
 	end,
 }

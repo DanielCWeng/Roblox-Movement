@@ -24,7 +24,6 @@ return Types.character({
 		Hint = "A king far too big for this board. Your skills tell him what to do. Don't stand under him.",
 		Slots = { "BigStomp", "BigSweep", "Catch", "Castling" },
 		Special = "Bonjour",
-		Opens = "Awakening",
 		Params = {
 			Height = 15,
 			Health = 150,

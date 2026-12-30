@@ -59,6 +59,7 @@ local function perform(cast: Cast, scene: Scenes.Scene, victim: Fighter)
 	local chair = scene.Origin * CFrame.new(0, 0, -4)
 	EvalBar.domainOpened(fighter.Eval)
 	scene.Ended = function(reason)
+		Awakenings.release(fighter)
 		if reason == "Done" then
 			handBack(cast, victim, chair)
 			Tell.near(fighter, {
@@ -71,7 +72,7 @@ local function perform(cast: Cast, scene: Scenes.Scene, victim: Fighter)
 		end
 	end
 	scene:Join({ victim })
-	Awakenings.pause(fighter, scene.EndsAt - Tell.now())
+	Awakenings.hold(fighter)
 	scene:Mark("Hit")
 	local hit = cast.Move.Hit :: any
 	Hits.hurt(victim, hit.Damage, SOURCE, not hit.NonLethal, fighter)

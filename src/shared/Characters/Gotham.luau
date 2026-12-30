@@ -24,7 +24,6 @@ return Types.character({
 		Hint = "The whole chat fights with you. Longer punches and four new skills.",
 		Slots = { "ChatStorm", "DoubleRook", "DiscoveredAttack", "ThePin" },
 		Special = "Takeback",
-		Opens = "Awakening",
 		Params = { M1Reach = 3, TakebackCooldown = 1.2 },
 	},
 	Domain = {

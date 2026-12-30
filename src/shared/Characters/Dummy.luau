@@ -23,7 +23,6 @@ return Types.character({
 		Name = "Still a Dummy",
 		Hint = "Nothing happens.",
 		Slots = TOSS,
-		Opens = "Awakening",
 	},
 	Moves = {
 		PawnToss = {

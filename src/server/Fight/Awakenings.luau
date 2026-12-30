@@ -24,6 +24,7 @@ local PUSH_STUDS, PUSH_FRAMES = 6, 10
 local Awakenings = {}
 
 local awake: { [Fighter]: boolean } = {}
+local held: { [Fighter]: number } = {} -- whose clock stands still, and the seconds that are left on it
 
 -- Set by Domains: why this fighter can't open one now.
 Awakenings.DomainRefusal = nil :: ((Fighter) -> string?)?
@@ -49,14 +50,14 @@ local function second(fighter: Fighter): string?
 	return fighter.Character.Ultimate or (if fighter.Character.Domain then "Domain" else nil)
 end
 
-local function tellAwake(fighter: Fighter, paused: boolean?)
+local function tellAwake(fighter: Fighter)
 	local now = Fighters.time(fighter)
 	local left = math.max(0, fighter.Eval.awakenedUntil - now)
 	Tell.vitals(fighter, {
 		Kind = "Awake",
 		Awake = Awakenings.isAwake(fighter),
 		EndsAt = Tell.now() + left,
-		Paused = paused == true,
+		Paused = held[fighter] ~= nil,
 		DomainReady = Awakenings.isAwake(fighter)
 			and second(fighter) ~= nil
 			and fighter.Eval.domainsOpened < RULES.DomainsPerAwakening,
@@ -77,7 +78,7 @@ local function clearSpace(fighter: Fighter)
 	end
 end
 
--- For kits whose awakening comes from somewhere else (Niemann's rounds). share scales the time.
+-- The awakening itself, without its scene. share scales the time.
 function Awakenings.give(fighter: Fighter, share: number?)
 	local character = fighter.Character
 	local seconds = secondsOf(fighter) * (share or 1)
@@ -105,7 +106,7 @@ function Awakenings.stop(fighter: Fighter)
 	if not awake[fighter] then
 		return
 	end
-	awake[fighter] = nil
+	awake[fighter], held[fighter] = nil, nil
 	EvalBar.endAwakening(fighter.Eval, Fighters.time(fighter))
 	fighter.Slots = table.clone(fighter.Character.Slots)
 	fighter.Special = fighter.Character.Special
@@ -137,9 +138,8 @@ local function meterFull(fighter: Fighter): boolean
 	return EvalBar.isMate(fighter.Eval, EVAL)
 end
 
--- G was pressed. Decides between awakening, domain, ultimate and "not yet". False and why, if nothing happens.
+-- G was pressed. The first one awakens, the second one opens the domain or the ultimate. False and why, if nothing happens.
 function Awakenings.press(fighter: Fighter): (boolean, string?)
-	local character = fighter.Character
 	if fighter.Cast and not Awakenings.isAwake(fighter) then
 		return false, "Busy"
 	elseif Moves.isAirborne(fighter) then
@@ -148,7 +148,7 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 	local now = Fighters.time(fighter)
 	if Awakenings.isAwake(fighter) then
 		local move = second(fighter)
-		if not move or character.Awakening.Opens == "Domain" then
+		if not move then
 			return false, "NoDomain"
 		elseif fighter.Eval.domainsOpened >= RULES.DomainsPerAwakening then
 			return false, "DomainUsed"
@@ -158,11 +158,6 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 		return openDomain(fighter, move)
 	elseif not meterFull(fighter) then
 		return false, "Meter"
-	elseif character.Awakening.Opens == "Domain" then
-		if now < fighter.Eval.domainRetryAt then
-			return false, "Cooldown"
-		end
-		return openDomain(fighter, "Domain")
 	end
 	local can, why = Moves.canAct(fighter)
 	if not can then
@@ -172,17 +167,38 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 	return true, nil
 end
 
--- A domain stops the clock of the awakening.
-function Awakenings.pause(fighter: Fighter, seconds: number)
+-- The clock of the awakening stands still until `release`: from the gesture of a domain to the way home, however long that is.
+function Awakenings.hold(fighter: Fighter)
+	if awake[fighter] and not held[fighter] then
+		held[fighter] = math.max(0, fighter.Eval.awakenedUntil - Fighters.time(fighter))
+		tellAwake(fighter)
+	end
+end
+
+function Awakenings.isHeld(fighter: Fighter): boolean
+	return held[fighter] ~= nil
+end
+
+function Awakenings.release(fighter: Fighter)
+	if held[fighter] then
+		held[fighter] = nil
+		tellAwake(fighter)
+	end
+end
+
+function Awakenings.lengthen(fighter: Fighter, seconds: number)
 	if awake[fighter] then
 		fighter.Eval.awakenedUntil += seconds
-		tellAwake(fighter, true)
+		held[fighter] = held[fighter] and held[fighter] + seconds
+		tellAwake(fighter)
 	end
 end
 
 function Awakenings.step()
 	for fighter in awake do
-		if fighter.Training.EndlessAwakening then
+		if held[fighter] then
+			fighter.Eval.awakenedUntil = Fighters.time(fighter) + held[fighter]
+		elseif fighter.Training.EndlessAwakening then
 			fighter.Eval.awakenedUntil = math.max(fighter.Eval.awakenedUntil, Fighters.time(fighter) + 1)
 		elseif Fighters.time(fighter) >= fighter.Eval.awakenedUntil then
 			Awakenings.stop(fighter)
@@ -194,7 +210,7 @@ Events.KnockedOut:Connect(function(victim)
 	Awakenings.stop(victim)
 end)
 Events.FighterRemoved:Connect(function(fighter)
-	awake[fighter] = nil
+	awake[fighter], held[fighter] = nil, nil
 end)
 
 return Awakenings

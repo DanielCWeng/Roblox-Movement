@@ -193,7 +193,7 @@ function Impacts.half(point: Spot, turn: number): { Picture }
 			Point = point,
 			Seconds = 0.12,
 			Draw = Marks.all({
-				Impacts.score(BRASS, 1.15, { -0.55, -0.6 }, 2),
+				Impacts.score(BRASS, 1.15, { -1.1, -0.6 }, 2),
 				Marks.slash(PAPER, turn, 0.035),
 			}),
 		},

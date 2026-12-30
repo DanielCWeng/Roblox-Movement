@@ -79,7 +79,9 @@ local function wallComesDown(stage: Stage)
 			-- The nearer to her, the harder it flies.
 			local off = Vector3.new(at.X, at.Y - 3.6, 0)
 			local power = math.clamp(1.5 - off.Magnitude / 6, 0.15, 1.3)
-			local way = Vector3.new(off.X * 2.2, off.Y * 2 + 5, -random:NextNumber(13, 24)) * power
+			-- Fewer towards the side the lens is on, or they would hide the blow.
+			local aside = if off.X > 0 then 0.6 else 2.6
+			local way = Vector3.new(off.X * aside, off.Y * 2 + 5, -random:NextNumber(8, 15)) * power
 			local spin = Vector3.new(random:NextNumber(-6, 6), random:NextNumber(-6, 6), random:NextNumber(-6, 6))
 				* power
 			stage:Each(function(t)
@@ -213,7 +215,7 @@ local function outOfTheSky(stage: Stage)
 	stage:Shake(LANDS, Vector3.new(0, 0.4, 0), 0.3, 3)
 	stage:Rim(1, BRASS, { Side = 1 })
 	stage:Grade(Props.Dusk)
-	Air.dust(stage, LANDS, Vector3.zero, 7, { Count = 22 })
+	Air.dust(stage, LANDS, Vector3.zero, 7, { Count = 18, Way = Vector3.new(0, 0.1, 1) }) -- away from the lens
 	Air.shock(stage, LANDS, Vector3.new(0, 0.3, 0), 15, PAPER, 0.3)
 	Props.sparks(stage, Vector3.new(0, 4, 0), Vector3.new(1, 1, 0), BRASS, LANDS)
 	Props.wind(stage, 1, function(t)

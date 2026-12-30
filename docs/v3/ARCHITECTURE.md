@@ -160,6 +160,7 @@ Every loss of health, also from a wall, the Express, a clause or a flag that fel
 
 **Prediction** (`Control/Predict` ↔ `Moves/MovePlayer`): which move a button means is decided by the same pure function on both sides (`Core/Buttons.meaning`, punches by `Core/ComboChain` and `M1Variant`). On the press Predict calls `Start(moveId, -seq)`. The server's `Start` with the same `Seq` renames this cast to the real id and changes nothing visible if they're less than 4 frames apart; otherwise it eases to the server's time.
 `Refuse` with this `Seq` calls `Undo(-seq)`: 6 frames fade. That should stay rare: `Control/Tries` and `DashTries` ask `Control/Refusals` first, which says why a press can do nothing and how soon that may change; FEEL.md, section 9.
+`Input.Meant` is the move that has begun on the player's screen. If the kit changed while the press was on its way, or the feet have left the floor on one side only, `Fight/Meaning` lets it be that move, within the limits of `Config.Feel.Network`. `Vitals: Longer` tells the player that a grab or a walk keeps their move going beyond its data, so that the next press waits for it here as it does there.
 
 ## 6. Messages
 

@@ -48,6 +48,7 @@ local waiting: Press?
 local held: { [string]: boolean } = {}
 local lastSeq = 0
 local startedSeq = 0 -- the newest press that has done something here
+local toldSeq = 0 -- the newest press whose refusal the player has heard before the server's
 local dashesUnanswered = 0
 
 OwnCast.Undone = function(castId)
@@ -173,6 +174,10 @@ function Predict.press(button: string, down: boolean)
 		Until = Own.time() + BUFFER_SECONDS + ALMOST,
 		Stick = stick,
 	}
+	if no and no.Why == "Misfire" then
+		toldSeq = seq -- it goes to the server all the same, because it is used up by it
+		Events.Refused:Fire(button, no.Why)
+	end
 	local look, target = Tries.aimOf(button)
 	Report.button(button, true, seq, look, target and target.Id, meant)
 	try()
@@ -284,7 +289,7 @@ local function refused(message: any)
 		Cooldowns.clear(Own.Cooldowns, DashChoice.cooldown(dashing.Kind))
 		OwnDash.drop()
 	end
-	if message.Reason ~= "Replaced" then
+	if message.Reason ~= "Replaced" and message.Seq ~= toldSeq then
 		Events.Refused:Fire(message.Button, message.Reason)
 	end
 end

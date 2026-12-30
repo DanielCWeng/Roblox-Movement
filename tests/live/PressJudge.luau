@@ -96,6 +96,9 @@ function Judge.judge(trial: Trial, case: any): { Wrong }
 	-- A front dash strikes when it arrives: that comes later, but not late.
 	local answered = if trial.button == "Dash" then first(log, "ownDash", nil, at) or began else began
 
+	-- A scene of somebody else has taken the player along: that is what they see, and it is an answer.
+	local taken = case.Taken and first(log, "hands", nil, at) ~= nil
+
 	-- What the server made of it.
 	local did: string? = nil
 	if start then
@@ -128,7 +131,7 @@ function Judge.judge(trial: Trial, case: any): { Wrong }
 			end, at))
 		then
 			-- Hit before the server knew of it: the player sees the blow, and that is a reason.
-			local struck = first(log, "stunned", nil, at - trial.lag) or (case.Taken and first(log, "hands", nil, at))
+			local struck = taken or first(log, "stunned", nil, at - trial.lag)
 			if not struck then
 				wrong("taken back", `{if began then began.move else "dash"}: {if no then no.reason else "no reason"}`)
 			end
@@ -140,7 +143,7 @@ function Judge.judge(trial: Trial, case: any): { Wrong }
 			else
 				wrong("eaten", case.Why or "")
 			end
-		elseif no and no.t - at > AT_ONCE then
+		elseif no and no.t - at > AT_ONCE and not taken then
 			wrong("no said late", `{no.reason} after {ms(no.t)}`)
 		end
 		if case.Works and ((handsFull and not case.Kept) or (no and TIMING[no.reason])) then
@@ -198,7 +201,7 @@ function Judge.judge(trial: Trial, case: any): { Wrong }
 			local blow = first(log, "blow", function(e)
 				return e.mine and e.move == touch.move
 			end, touch.t - trial.lag - 0.3)
-			if not blow and not first(log, "stunned", nil, at) then
+			if not blow and not taken and not first(log, "stunned", nil, at) then
 				wrong("flash without a hit", touch.move)
 			end
 		end

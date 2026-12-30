@@ -80,9 +80,12 @@ local function targetOf(move: Types.Move): (Body?, boolean)
 	return target, needed
 end
 
--- What the server answers with a price, a trick or both: nothing of it starts here before it has.
-local function isRisky(class: string): boolean
-	return Vitals.has("Zugzwang") or (class == "Skill" and Vitals.has("Misfire"))
+-- What the server answers with a price or a trick: it is asked, and nothing starts here before it has said so.
+local function risk(class: string): string?
+	return if Vitals.has("Zugzwang")
+		then "NotNow"
+		elseif class == "Skill" and Vitals.has("Misfire") then "Misfire"
+		else nil
 end
 
 local function judged(id: string): (Plan?, Refusals.No?)
@@ -112,8 +115,9 @@ local function judged(id: string): (Plan?, Refusals.No?)
 		end
 		plan.Target = target
 	end
-	if isRisky(class) then
-		return nil, Refusals.no("NotNow", 0)
+	local risky = risk(class)
+	if risky then
+		return nil, Refusals.no(risky, 0)
 	end
 	return plan, nil
 end

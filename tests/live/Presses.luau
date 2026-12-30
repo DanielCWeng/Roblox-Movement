@@ -56,7 +56,7 @@ local IDLE = {
 	"SecretSystem",
 	"SparringSystem",
 }
-local LOOKS = { "ScreensSystem", "CostumesSystem", "AnimatorSystem" }
+local LOOKS = { "ScreensSystem", "AnimatorSystem" }
 
 local Presses = {}
 Presses.__index = Presses
@@ -71,7 +71,7 @@ Presses.Connections = {
 Presses.Buttons = { "M1", "Skill1", "Skill2", "Skill3", "Skill4", "Special", "Awaken", "Dash", "Block" }
 
 --[[
-	options: character, ping, jitter, loss, foe (a character without a player), looks (true: with poses, costumes and the
+	options: character, ping, jitter, loss, foe (a character without a player), looks (true: with poses and the
 	interface, which cost most of the time)
 ]]
 function Presses.new(options: any): any

@@ -28,6 +28,7 @@ local MOMENTS = {
 		{ "its own cut", "Awake", "Skill1", "0" },
 	},
 	Fischer = {
+		{ "nobody near", "Normal", "Dash", "60" }, -- its strike belongs to one of his two pieces
 		{ "hammering, 5 times", "Normal", "Skill1", "120" },
 		{ "the domain is used up", "Awake", "Awaken", "60" },
 		{ "pinned", "Normal", "Dash", "60" },

@@ -303,13 +303,13 @@ return Types.character({
 	},
 	Scenes = {
 		Domain = {
-			Full = 8,
-			Short = 2.85,
+			Full = 8.19,
+			Short = 2.99,
 			WindUp = 1.25,
-			Marks = { Swap = 3.15, Rule = 6, Return = 7.2 },
-			ShortMarks = { Swap = 1.75, Rule = 2.45, Return = 2.45 },
+			Marks = { Swap = 3.34, Rule = 6.19, Return = 7.39 },
+			ShortMarks = { Swap = 1.89, Rule = 2.59, Return = 2.59 },
 		},
-		Awakening = { Full = 3.5, Short = 1.7, Marks = {}, ShortMarks = {} },
+		Awakening = { Full = 3.92, Short = 2, Marks = {}, ShortMarks = {} },
 		Finisher = { Full = 5, Short = 1.9, Marks = { Hit = 1.22 }, ShortMarks = { Hit = 0.42 } },
 		Strike = { Full = 1.85, Cut = true, Marks = {}, ShortMarks = {} },
 		Answer = { Full = 1.2, Cut = true, Marks = {}, ShortMarks = {} },

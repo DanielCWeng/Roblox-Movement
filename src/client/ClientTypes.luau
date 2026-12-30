@@ -97,7 +97,7 @@ export type Picture = {
 	Point: Spot?, -- of contact: what the drawing is about; default: the middle of the picture
 	Draw: Drawing?, -- see Scenes/Marks
 	-- A camera of its own, for close-ups: this far from that part; Side 0 is in front of the body, 90 on its right, Up above
-	-- Only what lies within Around (1.7) studs of the part is drawn, so that no hand hides a face
+	-- Only what lies within Around (1.2) studs of the part is drawn, so that no hand hides a face
 	Close: {
 		Of: number,
 		Part: string,

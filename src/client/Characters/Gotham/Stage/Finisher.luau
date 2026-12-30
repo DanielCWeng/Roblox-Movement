@@ -27,7 +27,7 @@ local SPOT = Vector3.new(0, 0, -5) -- where the victim lies, seen from him
 local function freeze(stage: Stage)
 	stage:Impact(LANDS_AT, Impacts.hit(1, "RightHand"))
 	stage:Strike(1, "M1_4", LANDS_AT, { Fade = 0, Speed = 0.8 })
-	stage:Pose(2, "GuardBreak", { Fade = 0, Speed = 0.25 })
+	stage:Pose(2, "Stagger", { From = 0.2, Fade = 0, Speed = 0.3 })
 	stage:Pose(2, "Struck", { At = LANDS_AT, Fade = 0, Speed = 0.6 })
 	stage:Twos(0, LANDS_AT - 0.05)
 	stage:Smear(1, "RightHand", LANDS_AT - 0.07, 0.16, IVORY)
@@ -46,7 +46,7 @@ local function freeze(stage: Stage)
 	Air.dust(stage, LANDS_AT, Vector3.new(0, 0, -4.4), 3.4, { Count = 12 })
 	stage:Each(function(t)
 		-- The one who is hit slides half a stud, more than a pose can do.
-		stage:Place(2, CFrame.new(0, 0, -5 - 1.4 * Props.smooth((t - LANDS_AT) / 0.3)) * CFrame.Angles(0, math.pi, 0))
+		stage:Place(2, CFrame.new(0, 0, -5 - 2.6 * Props.out((t - LANDS_AT) / 0.35)) * CFrame.Angles(0, math.pi, 0))
 	end)
 end
 
@@ -77,7 +77,7 @@ local function theReveal(stage: Stage)
 		-- Turned round: a number is read from the side it looks to. It keeps its size when the lens crashes in.
 		digits:Show(
 			value,
-			lens * CFrame.new(0, -tall * 0.56, -0.96 * 0.404 / tall + 0.1 * (jump - 1)) * CFrame.Angles(0, math.pi, 0)
+			lens * CFrame.new(0, -tall * 0.64, -0.96 * 0.404 / tall + 0.1 * (jump - 1)) * CFrame.Angles(0, math.pi, 0)
 		)
 	end)
 end

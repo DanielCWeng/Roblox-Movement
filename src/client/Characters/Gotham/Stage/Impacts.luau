@@ -226,6 +226,77 @@ function Impacts.hit(by: number, part: string): { Picture }
 	}
 end
 
+-- He comes down in front of everybody, arms wide.
+function Impacts.lands(at: Vector3): { Picture }
+	return {
+		{
+			Paper = VIOLET,
+			Ink = CREAM,
+			Edge = INK,
+			Eyes = INK,
+			Point = at,
+			Draw = Marks.all({
+				Marks.streaks(INK, -90, { Count = 40, Wide = 0.06, Free = 0.25 }),
+				Marks.squares(INK, { Size = 0.26, Out = true }),
+			}),
+		},
+		{
+			Paper = CREAM,
+			Ink = INK,
+			Edge = BRASS,
+			Point = at,
+			Zoom = 1.2,
+			Roll = -4,
+			Draw = Marks.all({
+				Marks.burst({ INK, VIOLET, BRASS }, 1.05, { Count = 19 }),
+				Marks.cracks(INK, { Count = 9, Wide = 0.09, Layer = Canvas.FRONT }),
+			}),
+		},
+		{
+			Paper = INK,
+			Ink = BRASS,
+			Edge = INK,
+			EdgeWidth = 0.2,
+			Eyes = INK,
+			Point = at,
+			Zoom = 1.45,
+			Roll = 3,
+			Seconds = 0.1,
+			Draw = Marks.all({
+				Marks.lines(VIOLET, { Inner = 0.8, Wide = 0.16 }),
+				brilliant(1.15, 0.42, 0.7, CREAM, INK),
+			}),
+		},
+	}
+end
+
+-- A number slams down on somebody. at: them.
+function Impacts.number(at: ClientTypes.Spot): { Picture }
+	return {
+		{
+			Paper = INK,
+			Ink = VIOLET,
+			Edge = CREAM,
+			EdgeWidth = 0.06,
+			Point = at,
+			Draw = Marks.all({
+				Marks.streaks(BRASS, -90, { Count = 34, Wide = 0.05, Free = 0.3 }),
+				Marks.squares(BRASS, { Size = 0.2, Out = true }),
+			}),
+		},
+		{
+			Paper = BRASS,
+			Ink = INK,
+			Edge = CREAM,
+			Point = at,
+			Zoom = 1.3,
+			Roll = 4,
+			Seconds = 0.09,
+			Draw = Marks.all({ Marks.lines(INK, { Inner = 0.75, Count = 38 }), Marks.cracks(CREAM, { Count = 7 }) }),
+		},
+	}
+end
+
 -- The counter: one clean line through the picture, then his "!!".
 function Impacts.answer(by: number, part: string): { Picture }
 	local point = { Of = by, Part = part }

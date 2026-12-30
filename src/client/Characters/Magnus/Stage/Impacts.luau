@@ -180,6 +180,69 @@ function Impacts.answer(by: number, part: string): { Picture }
 	}
 end
 
+-- Both eyes, open for the first time.
+function Impacts.eyes(of: number): Picture
+	return {
+		Paper = LACQUER,
+		Ink = IVORY,
+		Edge = LACQUER,
+		Eyes = LACQUER,
+		Close = { Of = of, Part = "Head", Studs = 2.4, Fov = 40, Side = -5 },
+		Point = { Of = of, Part = "Head" },
+		Draw = Marks.all({
+			Marks.slit(LACQUER, 0.34),
+			function(canvas)
+				for side = -1, 1, 2 do
+					canvas:Block(FRONT + 8, 0, side * 0.36, 7, 0.018, 0, GOLD)
+				end
+			end,
+		}),
+		Seconds = 0.12,
+	}
+end
+
+-- Everything that stood around him goes down at once, away from him.
+function Impacts.court(at: Spot): { Picture }
+	local function fallen(color: Color3, under: Color3): Drawing
+		return function(canvas, x, y, random, u)
+			for side = -1, 1, 2 do
+				for i = 1, 3 do
+					king(0.95 - 0.12 * i, side * -(28 + 14 * i), color, under, FRONT + i)(
+						canvas,
+						x + side * (0.42 + 0.42 * i),
+						y + 0.05 * i,
+						random,
+						u
+					)
+				end
+			end
+		end
+	end
+	return {
+		{
+			Paper = IVORY,
+			Ink = LACQUER,
+			Edge = IVORY,
+			Point = at,
+			Draw = Marks.all({ splits(GOLD, 13, 0.16, BEHIND - 2), fallen(LACQUER, IVORY) }),
+		},
+		{
+			Paper = LACQUER,
+			Ink = IVORY,
+			Edge = LACQUER,
+			Eyes = LACQUER,
+			Point = at,
+			Zoom = 1.25,
+			Draw = Marks.all({
+				Marks.squares(GOLD, { Size = 0.28, Out = true, Turn = 0 }),
+				fallen(IVORY, LACQUER),
+				splits(IVORY, 9, 0.07, BEHIND),
+			}),
+			Seconds = 0.1,
+		},
+	}
+end
+
 -- A king that goes down. at: its foot.
 function Impacts.resigns(at: Spot): Picture
 	return {

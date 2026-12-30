@@ -1,11 +1,14 @@
 --!strict
 -- The Endgame, shot by shot. docs/v3/scenes/magnus.md
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Marble = require("../Marble")
 local Park = require("../World/Park")
+local Pictures = require("../../../Scenes/Pictures")
 local Pieces = require("../../../Model/Pieces")
 local Pool = require("../../../Fx/Pool")
 local Props = require("./Props")
@@ -19,6 +22,10 @@ local WOOD, WOOD_DARK = Color3.fromRGB(150, 108, 72), Color3.fromRGB(96, 66, 44)
 
 local function bored(stage: Stage)
 	stage:Pose(1, "Bored")
+	stage:Rim(1, Marble.Ivory, { Side = 1 })
+	stage:Focus(7, 4, 0.5)
+	stage:Grade({ Saturation = -0.35, Contrast = 0.12 })
+	Air.motes(stage, Vector3.new(0, 4, 0), Vector3.new(14, 8, 12), { Wind = Vector3.new(3, 0.2, 0.5) })
 	stage:Sound("SceneWind")
 end
 
@@ -35,6 +42,8 @@ local function theKing(stage: Stage)
 	stage:World("Grey")
 	stage:Pose(1, "Domain", { From = 0.7 })
 	stage:Sound("SceneSet", SETS_DOWN - 0.02)
+	stage:Shake(SETS_DOWN, Vector3.new(0, 0.05, 0), 0.14, 0.4)
+	stage:Focus(6.6, 1.6, 0.8)
 	if not stage.Close then
 		return
 	end
@@ -102,6 +111,8 @@ local STANDS, LEAVES = 0.075, 0.1 -- seconds: it is a piece for a moment, then i
 
 local function theTrades(stage: Stage)
 	stage:World("Park")
+	local pictures = Impacts.bare()
+	stage:Impact(BARE * (stage.Seconds - Pictures.length(pictures)), pictures)
 	stage:Pose(1, "Waits", { From = 0.5 })
 	Props.pose(stage, "LookAround", { At = stage.Seconds * 0.3 })
 	for _, trade in TRADES do
@@ -169,6 +180,16 @@ local function theTower(stage: Stage)
 	stage:Pose(1, "TakesSeat", { Speed = if stage.Short then 1.9 else 1.1 })
 	Props.pose(stage, "LookUp")
 	stage:Sound("SceneTower")
+	stage:Rim(1, Marble.Ivory, { Side = -1 })
+	-- It comes up through the floor, and the floor tells you.
+	for i = 0, 7 do
+		stage:Shake(
+			stage.Seconds * (0.14 + 0.08 * i),
+			Vector3.new(if i % 2 == 0 then 0.05 else -0.05, 0.1, 0),
+			0.16,
+			0.5
+		)
+	end
 	if not stage.Close then
 		return
 	end
@@ -270,6 +291,8 @@ end
 
 local function traded(stage: Stage)
 	Props.pose(stage, "Stare")
+	stage:Rim(2, Marble.Gold, { Side = 1 })
+	stage:Shake(LANDS * stage.Seconds, Vector3.new(0, 0.12, 0), 0.2, 0.8)
 	stage:Sound("SceneLift", LIFTED * stage.Seconds)
 	stage:Sound("SceneBox", LANDS * stage.Seconds)
 	if not stage.Close then
@@ -323,6 +346,14 @@ end
 
 local function takeYourTime(stage: Stage)
 	stage:Pose(1, "LooksUp")
+	stage:Rim(1, Marble.Ivory, { Side = 1 })
+	stage:Focus(8, 3, 0.7)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, 0),
+		Vector3.new(9, 7, 9),
+		{ Wind = Vector3.new(0.1, 0.12, 0), Color = Marble.Ivory, Size = 0.08 }
+	)
 	stage:Sound("SceneClock")
 	if stage.Close then
 		Props.chair(stage, stage.Origin)

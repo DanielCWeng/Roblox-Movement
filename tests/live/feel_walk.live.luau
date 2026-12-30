@@ -1,0 +1,166 @@
+--[[
+	The feet, jumps, dashes in the air, vaults and what the server thinks of them (docs/v3/FEEL.md, sections 2, 3, 10 and 12).
+]]
+
+local roblox = require("@lune/roblox")
+
+local Duel = require("./Duel")
+local Feel = require("../../src/shared/Config/Feel")
+
+local FRAME = 1 / 60
+
+return function(T: any)
+	local function speed(side: any, t: number): number
+		return side:covered("own", t - 3 * FRAME, t) / (3 * FRAME)
+	end
+
+	local function top(side: any, from: number, to: number): number
+		local best = 0
+		for _, one in side.own do
+			if one.t >= from and one.t <= to then
+				best = math.max(best, one.at.Y)
+			end
+		end
+		return best
+	end
+
+	local function corrections(side: any): number
+		local count = 0
+		for _, entry in side.messages do
+			count += if entry.m.Kind == "Correct" then 1 else 0
+		end
+		return count
+	end
+
+	T.describe("the feet", function()
+		for _, ping in { 0, 0.2 } do
+			T.it(`start, sprint and stop as fast as written, {ping * 1000} ms`, function()
+				local duel = Duel.new({ ping = ping, distance = 90, lock = true })
+				local a = duel.a
+				a:script("0.1 W:1.2")
+				duel:run(2)
+				local moved
+				for _, one in a.own do
+					moved = moved or (one.at.Z < -1e-3 and one.t)
+				end
+				T.truthy(moved - 0.1 <= 2 * FRAME, `first step after {moved - 0.1} s`)
+				T.near(speed(a, 0.32), Feel.Walk.Speed, 1)
+				T.near(speed(a, 0.8), Feel.Walk.SprintSpeed, 1)
+				T.near(speed(a, 1.65), 0, 0.5)
+				T.eq(corrections(a), 0)
+				T.near(a.seen[#a.seen].at.Z, a.own[#a.own].at.Z, 0.1, "seen by B")
+				T.eq(duel:problems(), "")
+			end)
+		end
+
+		T.it("a punch slows them down and gives the sprint back", function()
+			local duel = Duel.new({ ping = 0.08, distance = 90, lock = true })
+			local a = duel.a
+			a:script("0.1 W:3, 1 M1")
+			duel:run(3)
+			T.near(speed(a, 0.95), Feel.Walk.SprintSpeed, 1)
+			T.near(speed(a, 1.36), Feel.Walk.Speed * Feel.SpeedDuring.M1, 2, "in the punch")
+			T.near(speed(a, 2.6), Feel.Walk.SprintSpeed, 1, "afterwards")
+		end)
+
+		T.it("fighters don't walk through each other for long, and never get stuck", function()
+			local duel = Duel.new({ ping = 0.08, distance = 8, lock = true })
+			duel.a:script("0.1 W:1.5")
+			duel:run(1.7)
+			T.truthy(duel.a.own[#duel.a.own].at.Z < -12, "A is stuck")
+		end)
+	end)
+
+	T.describe("jumping", function()
+		T.it("is as high as written, answers at once and can be held", function()
+			local duel = Duel.new({ ping = 0.2, distance = 90 })
+			local a = duel.a
+			a:script("0.1 Space, 1 Space:1")
+			duel:run(2.2)
+			-- The viewer steps 60 times per second and adds a third of a stud to every jump; Roblox steps more finely.
+			T.near(top(a, 0, 0.9) - 3, 4.9, 0.5)
+			T.truthy(a:at("own", 0.1 + 3 * FRAME).at.Y > 3.3, "late")
+			-- Held: jumps again on landing.
+			T.truthy(top(a, 1.75, 2.0) > 4, "didn't jump again")
+			T.eq(corrections(a), 0)
+		end)
+		T.it("a press just before landing counts", function()
+			local duel = Duel.new({ distance = 90 })
+			local a = duel.a
+			a:script(`0.1 Space, {0.1 + 0.45 - 5 * FRAME} Space`)
+			duel:run(1)
+			T.truthy(top(a, 0.65, 0.9) > 6, "no second jump")
+		end)
+		T.it("keeps the speed of a sprint", function()
+			local duel = Duel.new({ distance = 90, lock = true })
+			local a = duel.a
+			a:script("0.1 W:1.6, 1 Space")
+			duel:run(1.4)
+			T.near(speed(a, 1.3), Feel.Walk.SprintSpeed, 1.5)
+			T.truthy(a:at("own", 1.3).at.Y > 4, "not in the air")
+		end)
+		T.it("allows one dash", function()
+			for _, ping in { 0, 0.2 } do
+				local duel = Duel.new({ ping = ping, distance = 90 })
+				local a = duel.a
+				a:script("0.1 Space, 0.25 Q+D, 0.42 Q+W")
+				duel:run(1.4)
+				T.truthy(a:at("own", 0.4).kind == "DashSide", "no dash in the air")
+				local kinds = {}
+				for _, one in a.own do
+					if one.kind and one.at.Y > 4 then
+						kinds[one.kind] = true
+					end
+				end
+				T.falsy(kinds.DashFront, "a second dash in the same jump")
+				T.eq(corrections(a), 0)
+				T.eq(duel:problems(), "")
+			end
+		end)
+	end)
+
+	T.describe("obstacles", function()
+		local function run(height: number): any
+			local duel = Duel.new({ ping = 0.08, distance = 200, lock = true })
+			for _, machine in { duel.stage.server, duel.a.player.client } do
+				local block = machine.globals.Instance.new("Part")
+				block.Name = "Ledge"
+				block.Anchored = true
+				block.Size = roblox.Vector3.new(20, height, 4)
+				block.CFrame = roblox.CFrame.new(0, height / 2, -30)
+				block.Parent = machine:service("Workspace")
+			end
+			duel.a:script("0.1 W:2.4")
+			duel:run(2.6)
+			T.eq(duel:problems(), "")
+			T.eq(corrections(duel.a), 0)
+			return duel.a
+		end
+		T.it("a sprint goes over a low one", function()
+			local a = run(4)
+			T.truthy(a.own[#a.own].at.Z < -34, "stopped")
+		end)
+		T.it("pulls itself up a higher one", function()
+			local a = run(8)
+			T.truthy(top(a, 0, 2.6) > 10.5, `only {top(a, 0, 2.6)}`)
+		end)
+		T.it("and stops at a wall", function()
+			local a = run(14)
+			T.truthy(a.own[#a.own].at.Z > -28.5, "through the wall")
+			T.truthy(top(a, 0, 2.6) < 5, "up the wall")
+		end)
+	end)
+
+	T.it("a body that really cheats is put back", function()
+		local duel = Duel.new({ ping = 0.08, distance = 200 })
+		local a = duel.a
+		duel:run(0.5)
+		a.player:stand(roblox.Vector3.new(0, 3, 0))
+		local root = a.player:root()
+		local Parts = require("../../tools/viewer/lib/Parts")
+		Parts.move(root, roblox.CFrame.new(0, 3, 150))
+		duel:run(1.5)
+		T.truthy(corrections(a) > 0, "nobody noticed")
+		T.truthy(math.abs(a.own[#a.own].at.Z) < 40, "still there")
+	end)
+end

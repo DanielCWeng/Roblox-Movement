@@ -152,11 +152,15 @@ function Duel:now(): number
 	return self.stage:now() - self.t0
 end
 
--- Script errors since the last time this was asked, as text.
+-- Script errors on any of the machines so far, as text; empty if there were none.
 function Duel:problems(): string
 	local found = {}
-	for _, line in self.stage.world.errors or {} do
-		table.insert(found, tostring(if type(line) == "table" then line.message or line[1] else line))
+	for _, machine in { self.stage.server, self.a.player.client, self.b.player.client } do
+		for _, entry in machine.logs do
+			if entry.level == "error" then
+				table.insert(found, `{machine.name} at {entry.t}: {entry.text}`)
+			end
+		end
 	end
 	return table.concat(found, "\n")
 end

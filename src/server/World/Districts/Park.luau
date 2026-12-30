@@ -4,12 +4,12 @@
 	Owner: MAP. Under the largest stone table is a hatch (SecretSystem).
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -163,7 +163,7 @@ local function tables(bench: Bench)
 	stoneTable(big, 13)
 	for _, piece in ENDGAME do
 		local dark = piece[3] > 1.5
-		Pieces.stand(
+		Standing.piece(
 			big,
 			piece[1],
 			piece[2],

@@ -4,12 +4,12 @@
 	somebody into. Owner: MAP. Also the pawns one can throw (ThrowSystem) and the signposts.
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -207,11 +207,11 @@ local function furniture(bench: Bench)
 	local lost = { "Pawn", "Pawn", "Knight", "Pawn", "Bishop", "Pawn" }
 	for i, kind in lost do
 		local at = CFrame.new(197, 0, -32 + i * 9) * CFrame.Angles(0, math.rad(90 + (i * 37) % 30), 0)
-		Pieces.stand(bench, kind, if kind == "Pawn" then 7 else 9, at, "Ivory", { Detail = 0.3 })
+		Standing.piece(bench, kind, if kind == "Pawn" then 7 else 9, at, "Ivory", { Detail = 0.3 })
 	end
 	for i, kind in { "Rook", "Pawn", "Pawn", "Knight", "Queen" } do
 		local at = CFrame.new(-16 + i * 9, 0, 197) * CFrame.Angles(0, math.rad((i * 53) % 40), 0)
-		Pieces.stand(bench, kind, if kind == "Pawn" then 7 else 9.5, at, "Ebony", { Detail = 0.3 })
+		Standing.piece(bench, kind, if kind == "Pawn" then 7 else 9.5, at, "Ebony", { Detail = 0.3 })
 	end
 	for i, at in
 		{
@@ -232,7 +232,7 @@ end
 local function throwables(bench: Bench)
 	for i, at in Config.Place.Throwables.At do
 		local own = bench:at(at[1], 0, at[2]):model(`Throwable{i}`)
-		Pieces.stand(
+		Standing.piece(
 			own,
 			"Pawn",
 			Config.Place.Throwables.Height,

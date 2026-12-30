@@ -1,16 +1,17 @@
 --!strict
 -- The Board: the open middle where the fights happen. Owner: MAP. docs/v3/MAP.md, section 2. Nothing stands on it but the king.
 
-local Bench = require("../Kit/Bench")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 
 local PLAN = Config.Place.Board
 local HALF = PLAN.Squares * PLAN.SquareSize / 2
 local STEP = 0.5
 local BEVEL = 1
 local ROOK, ROOK_AT = 8.4, 62
+local LEAN = 9 -- degrees the crooked one leans to the south
 local PLAIN: Bench.Options = { Shadow = false }
 local FRAME: Bench.Options = { Shadow = false, Material = Enum.Material.Wood }
 
@@ -89,12 +90,16 @@ return function(folder: Instance, at: CFrame)
 
 	-- Four rooks at the corners look in at the fight. The crooked one is a secret (SecretSystem finds them by name).
 	for i, corner in { { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } } do
-		local own = bench:breakable({ Id = `CornerRook{i}`, Strength = 2, Look = "Wood" })
 		local crooked = corner[1] < 0 and corner[2] > 0
-		local place = CFrame.new(corner[1] * ROOK_AT, 0, corner[2] * ROOK_AT)
-			* CFrame.Angles(0, math.rad(if crooked then 20 else 45), 0)
-		Pieces.stand(own, "Rook", ROOK, place, if corner[1] == corner[2] then "Ivory" else "Ebony")
+		local own = bench
+			:at(corner[1] * ROOK_AT, 0, corner[2] * ROOK_AT, if crooked then 20 else 45)
+			:breakable({ Id = `CornerRook{i}`, Strength = 2, Look = "Wood" })
+		Standing.piece(own, "Rook", ROOK, CFrame.identity, if corner[1] == corner[2] then "Ivory" else "Ebony")
 		own.Folder:AddTag("CornerRook")
 		own.Folder:SetAttribute("Crooked", crooked)
+		if crooked then
+			local model = own.Folder :: Model
+			model:PivotTo(CFrame.Angles(math.rad(LEAN), 0, 0) + model:GetPivot().Position)
+		end
 	end
 end

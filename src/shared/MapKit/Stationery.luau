@@ -21,7 +21,6 @@ export type Book = {
 	Ink: string?, -- of the title
 	Spine: Enum.NormalId?, -- which side the back of the book is on: Front (default), Back, Left, Right
 	Bands: boolean?,
-	PageMarks: number?, -- ribbons that hang out
 }
 
 -- A closed book lying flat: width along x, depth along z. The covers stand out half a stud over the pages.

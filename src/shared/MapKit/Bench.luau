@@ -98,6 +98,7 @@ end
 function Bench.model(self: any, name: string): Bench
 	local model = Instance.new("Model")
 	model.Name = name
+	model.WorldPivot = self.Origin
 	model.Parent = self.Folder
 	return make(model, self.Origin, self.Random)
 end

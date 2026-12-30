@@ -1,12 +1,12 @@
 --!strict
 -- The drawer under the table: a secret room of lost things. Owner: MAP. One gets in and out through the hatch (SecretSystem).
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 
@@ -33,7 +33,7 @@ return function(folder: Instance, at: CFrame)
 	-- And everything that was ever missing when a set was packed up.
 	for i, piece in LOST do
 		local lies = i % 2 == 0
-		Pieces.stand(
+		Standing.piece(
 			bench,
 			piece[1],
 			piece[2],

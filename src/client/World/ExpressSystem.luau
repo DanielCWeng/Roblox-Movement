@@ -1,0 +1,108 @@
+--!strict
+--[[
+	ExpressSystem: draws the Rook Express where the clock says it is, lights the rails before it comes and counts the
+	seconds at its stops. Owner: MAP. Who is run over is decided by the server's system of the same name.
+]]
+
+local CollectionService = game:GetService("CollectionService")
+local RunService = game:GetService("RunService")
+
+local Camera = require("../View/Camera")
+local Clockwork = require("@game/ReplicatedStorage/Shared/Core/Clockwork")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
+local Sounds = require("../Sound/Sounds")
+local Tram = require("./Tram")
+
+local PLAN = Config.Place.Express
+local AWAY = CFrame.new(0, -5000, 0)
+local HEARD = 170 -- studs
+local RUMBLE_EVERY = 0.45
+local BLINKS = 2.5 -- per second
+
+local tram: Model
+local shown = false
+local lit = false
+local lastSecond = -1
+local rumbled = 0
+
+-- Rails and warning lamps. They light up from the end it comes from.
+local function light(ride: Clockwork.Ride, now: number)
+	if not ride.Warning then
+		if lit then
+			lit = false
+			for _, rail in CollectionService:GetTagged("Rail") do
+				(rail :: BasePart).Color = Paint.color("Brass-");
+				(rail :: BasePart).Material = Paint.material("Brass-")
+			end
+			for _, lamp in CollectionService:GetTagged("ExpressLamp") do
+				(lamp :: BasePart).Material = Enum.Material.SmoothPlastic
+			end
+		end
+		return
+	end
+	lit = true
+	local share = if ride.Running then 1 else 1 - ride.Until / PLAN.WarnSeconds
+	local span = PLAN.ToZ - PLAN.FromZ
+	local flag = Paint.color("Flag")
+	for _, item in CollectionService:GetTagged("Rail") do
+		local rail = item :: BasePart
+		local from = if ride.Direction > 0 then rail.Position.Z - PLAN.FromZ else PLAN.ToZ - rail.Position.Z
+		if from / span <= share * 1.1 and rail.Material ~= Enum.Material.Neon then
+			rail.Color, rail.Material = flag, Enum.Material.Neon
+		end
+	end
+	local on = now * BLINKS % 1 < 0.5
+	for _, lamp in CollectionService:GetTagged("ExpressLamp") do
+		(lamp :: BasePart).Color = Paint.color(if on then "Flag" else "Flag--");
+		(lamp :: BasePart).Material = if on then Enum.Material.Neon else Enum.Material.SmoothPlastic
+	end
+end
+
+local function count(ride: Clockwork.Ride)
+	local second = if ride.Running then 0 else math.ceil(ride.Until)
+	if second == lastSecond then
+		return
+	end
+	lastSecond = second
+	for _, sign in CollectionService:GetTagged("ExpressSeconds") do
+		local label = sign:FindFirstChildWhichIsA("TextLabel", true)
+		if label then
+			label.Text = if second == 0 then "NOW" else tostring(second)
+		end
+	end
+end
+
+local function step()
+	local now = workspace:GetServerTimeNow()
+	local ride = Clockwork.express(now)
+	light(ride, now)
+	count(ride)
+	if not ride.Running then
+		if shown then
+			shown = false
+			tram:PivotTo(AWAY)
+		end
+		return
+	end
+	shown = true
+	local at = Vector3.new(PLAN.X, 0, ride.Z)
+	-- It runs towards its own -z, and shakes a little on the rails.
+	local sway = math.sin(now * 23) * 0.004
+	tram:PivotTo(CFrame.lookAlong(at, Vector3.new(0, 0, ride.Direction)) * CFrame.Angles(0, 0, sway))
+	local eye = workspace.CurrentCamera.CFrame.Position
+	if now - rumbled > RUMBLE_EVERY and (eye - at).Magnitude < HEARD then
+		rumbled = now
+		Sounds.play("Rumble", at)
+		Camera.shake("Light", at, false)
+	end
+end
+
+return {
+	start = function()
+		tram = Tram.build()
+		tram:PivotTo(AWAY)
+		tram.Parent = workspace
+		RunService.PreSimulation:Connect(step)
+	end,
+}

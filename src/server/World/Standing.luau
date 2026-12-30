@@ -1,12 +1,12 @@
 --!strict
 --[[
-	Pieces: chess pieces that stand on the map. Owner: MAP. The outlines are the game's own (client/Model/Pieces, so that
+	Standing: chess pieces that stand on the map. Owner: MAP. The outlines are the game's own (client/Model/Pieces, so that
 	every rook is the same rook); here they are nailed down and get a body one can lean on.
 ]]
 
-local Bench = require("./Bench")
-local Paint = require("./Paint")
-local Shapes = require("@game/StarterPlayer/StarterPlayerScripts/Client/Model/Pieces")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
+local Pieces = require("@game/StarterPlayer/StarterPlayerScripts/Client/Model/Pieces")
 
 export type Stand = {
 	Detail: number?, -- under 0.5: fewer parts
@@ -17,12 +17,12 @@ export type Stand = {
 -- How wide the body one bumps into is, as a share of the height.
 local BODY: { [string]: number } = { Pawn = 0.4, Knight = 0.44, Bishop = 0.36, Rook = 0.46, Queen = 0.34, King = 0.33 }
 
-local Pieces = {}
+local Standing = {}
 
 -- at: under the middle of its foot. A knight looks to -z.
-function Pieces.stand(bench: Bench.Bench, kind: string, height: number, at: CFrame, paint: string, options: Stand?)
+function Standing.piece(bench: Bench.Bench, kind: string, height: number, at: CFrame, paint: string, options: Stand?)
 	local o: Stand = options or {}
-	local model = Shapes.piece(kind, height, {
+	local model = Pieces.piece(kind, height, {
 		Color = Paint.color(paint),
 		Trim = if o.Trim then Paint.color(o.Trim) else nil,
 		Detail = o.Detail,
@@ -52,4 +52,4 @@ function Pieces.stand(bench: Bench.Bench, kind: string, height: number, at: CFra
 	end
 end
 
-return Pieces
+return Standing

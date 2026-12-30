@@ -4,11 +4,11 @@
 	Everything rebounds from its walls. The swivel chair is turned by the clients; the writing on the wall by SecretSystem.
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -17,6 +17,7 @@ local X, Z = 28, 22
 local WALL = 2
 local HIGH = 16
 local DOOR = 10
+local LAMP = 9.6
 
 local DEMANDS = {
 	"The hall is to be quiet.",
@@ -64,8 +65,12 @@ end
 local function lamps(bench: Bench)
 	for i, at in { { -13, -9 }, { 13, -9 }, { -13, 9 }, { 13, 9 } } do
 		local own = bench:breakable({ Id = `ColdLamp{i}`, Strength = 1, Look = "Glass" })
-		own:stand(8, 0.5, 3, at[1], HIGH - 1.5, at[2], "Ink+", { Shadow = false })
-		local tube = own:stand(7.2, 0.3, 2.2, at[1], HIGH - 1.75, at[2], "ColdLamp", {
+		-- They hang low enough for somebody who jumps and hits.
+		own:stand(8, 0.5, 3, at[1], LAMP, at[2], "Ink+", { Shadow = false })
+		for x = -1, 1, 2 do
+			own:stand(0.2, HIGH - 1.5 - LAMP, 0.2, at[1] + x * 3, LAMP + 0.5, at[2], "Ink+", DRAWN)
+		end
+		local tube = own:stand(7.2, 0.3, 2.2, at[1], LAMP - 0.25, at[2], "ColdLamp", {
 			Shadow = false,
 			Material = Enum.Material.Neon,
 		})

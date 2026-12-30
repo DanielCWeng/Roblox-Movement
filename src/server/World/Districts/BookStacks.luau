@@ -4,12 +4,12 @@
 	Owner: MAP. No real title and no real author anywhere. The ribbon at the top leads to the roof of the Playing Hall.
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -225,7 +225,7 @@ local function litter(bench: Bench)
 	pot:disc(3.6, 2.4, CFrame.new(0, 1.2, 0), "Ink-", { Material = Enum.Material.SmoothPlastic })
 	pot:disc(2, 0.8, CFrame.new(0, 2.8, 0), "Brass", { Shadow = false })
 	pot:rod(0.4, Vector3.new(0, 2.6, 0), Vector3.new(2.4, 9, 1.4), "Ivory", DRAWN)
-	Pieces.stand(bench, "Bishop", 6, CFrame.new(-26, 10, 44), "Ivory")
+	Standing.piece(bench, "Bishop", 6, CFrame.new(-26, 10, 44), "Ivory")
 end
 
 local function lastPage(bench: Bench)

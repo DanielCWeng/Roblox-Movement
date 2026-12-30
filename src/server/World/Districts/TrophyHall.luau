@@ -4,12 +4,12 @@
 	Owner: MAP. Six ways in, six niches between them: one for each character.
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 
 type Bench = Bench.Bench
 
@@ -159,7 +159,7 @@ local function niches(bench: Bench)
 		own:stand(4.6, 3, 4, 0, 0, -0.6, "Walnut")
 		own:stand(5.2, 0.5, 4.6, 0, 3, -0.6, "Maple", { Shadow = false })
 		local bust = own:at(0, 3.5, -0.6)
-		Pieces.stand(
+		Standing.piece(
 			bust,
 			plan.Piece,
 			5,

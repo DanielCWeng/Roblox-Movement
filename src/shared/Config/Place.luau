@@ -8,7 +8,7 @@ local Place = {}
 
 Place.Seed = 64 -- everything that looks thrown together is thrown the same way on every server
 
--- Colours only the map has. The others are those of Config.Art; how they are shaded: server/World/Kit/Paint.
+-- Colours only the map has. The others are those of Config.Art; how they are shaded: shared/MapKit/Paint.
 Place.Paints = {
 	Plaster = { 226, 232, 236 }, -- the Cold Room
 	Lamp = { 255, 218, 158 }, -- warm light
@@ -62,6 +62,9 @@ Place.Drawer = { At = { -51, -18, 147 }, Size = { 22, 11, 16 } }
 Place.Express = {
 	X = 74,
 	HalfWidth = 6,
+	Height = 14,
+	Length = 30,
+	Tunnel = 40, -- how far it goes on behind the rim
 	FromZ = -204,
 	ToZ = 204,
 	EverySeconds = 45,
@@ -69,7 +72,6 @@ Place.Express = {
 	Speed = 90,
 	Damage = 25,
 	Launch = { Distance = 40, Height = 14 },
-	CreditSeconds = 5, -- whoever hit you last this recently gets the K.O.
 	Stations = { { 62, 34 }, { 62, -52 } },
 }
 
@@ -114,7 +116,7 @@ Place.Throwables = {
 	Stun = 40,
 	PickUpRange = 6,
 	NoEnemyWithin = 5,
-	CarrySpeed = 0.8,
+	CarrySpeed = 0.5, -- of the usual: a slow walk, no sprint
 	Height = 4,
 	At = {
 		{ -14, -61 },
@@ -136,9 +138,28 @@ Place.Throwables = {
 
 -- A launched fighter hits something: once per launch.
 Place.WallHit = { Damage = 3, ExtraDownFrames = 12, ThroughDamage = 4 }
+Place.DashThrough = { Speed = 45, Reach = 2.6 } -- studs per second from which flimsy things give way
 
--- In the arch under the Tower.
-Place.Pendulum = { EverySeconds = 4, Damage = 8, Push = 14 }
+-- In the arch under the Tower. Pivot and Length: studs above the street; Reach: of the bob, from its middle.
+Place.Pendulum = {
+	EverySeconds = 4,
+	Degrees = 8.6,
+	Pivot = 38,
+	Length = 33.4,
+	Reach = 3,
+	Damage = 8,
+	Push = { Distance = 14, Frames = 22 },
+	AgainSeconds = 1,
+}
+
+-- The weights of the clock. Every Express sets one going: whoever stands on it rides up into the tower.
+Place.TowerWeights =
+	{ Size = { 5.6, 1, 3.4 }, At = { 0, 5.6 }, Low = 0.5, High = 18.5, UpSeconds = 5, StaySeconds = 8, DownSeconds = 5 }
+
+Place.Rescue = { EverySeconds = 0.5, SearchStep = 6, SearchRings = 9 }
+
+Place.CrookedRook = { Hits = 4, StraightSeconds = 60 }
+Place.ColdLight = { ReadSeconds = 6 } -- how long one has to look at the writing: long enough to have come for it
 
 Place.Secrets = { "UnderTheTable", "TowerWeights", "WrongRook", "ColdLight", "LastPage" }
 

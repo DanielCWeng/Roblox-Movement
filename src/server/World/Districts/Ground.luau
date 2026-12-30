@@ -4,9 +4,9 @@
 	The table shows as a dark joint around every mat and board, so no surface is larger than 40 studs and none lies on another.
 ]]
 
-local Bench = require("../Kit/Bench")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Stationery = require("../Kit/Stationery")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 

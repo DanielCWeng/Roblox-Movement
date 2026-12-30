@@ -4,12 +4,12 @@
 	The way over the roofs: crate behind the café, 13, ledge, 21, ledge, 29. Every jump is under 10 studs.
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -41,9 +41,9 @@ local function box(bench: Bench, y: number, high: number, paint: string, lid: st
 	bench:stand(WIDE + OUT * 2, 1, DEEP + 1, 0, y + high - 1, MIDDLE, lid)
 	bench:stand(WIDE + OUT * 2, 2.4, 0.5, 0, y + high - 2.4, FRONT + 0.6, lid)
 	bench:stand(WIDE + OUT * 2, 2.4, 0.5, 0, y + high - 2.4, REAR - 0.6, lid)
-	local sticker = bench:stand(13, high - 4.4, 0.2, -3, y + 0.8, FRONT - 0.2, "Ivory", DRAWN)
+	local sticker = bench:stand(12, high - 4.4, 0.2, -5, y + 0.8, FRONT - 0.2, "Ivory", DRAWN)
 	Signs.write(sticker, Enum.NormalId.Back, label, { Lines = 2, Fill = 0.8 })
-	bench:stand(1, high - 4.4, 0.24, 5.2, y + 0.8, FRONT - 0.2, "Brass", DRAWN)
+	bench:stand(1, high - 4.4, 0.24, 2.4, y + 0.8, FRONT - 0.2, "Brass", DRAWN)
 end
 
 local function awning(bench: Bench, wide: number, y: number)
@@ -128,7 +128,7 @@ local function studio(bench: Bench)
 			ring:block(Vector3.new(2.4, 0.4, 1.3), turn * CFrame.new(0, 6.35, 0), "Ebony", DRAWN)
 		end
 	end
-	local sign = bench:stand(8, 2.2, 0.8, 0, 13.6, FRONT + 0.4, "Ebony", { Drawn = true })
+	local sign = bench:stand(7, 2.2, 0.8, 9.4, 13.2, FRONT + 0.5, "Ebony", { Drawn = true })
 	sign.Name = "OnAir"
 	sign:AddTag("OnAir")
 	Signs.write(sign, Enum.NormalId.Back, "ON AIR", { Color = "Ivory--", Fill = 0.7, Glow = true })
@@ -254,5 +254,5 @@ return function(folder: Instance, at: CFrame)
 	studio(bench)
 	corner(bench:at(39.5, 0, 0))
 	yard(bench)
-	Pieces.stand(bench, "Knight", 6, CFrame.new(50, 0, -18) * CFrame.Angles(0, math.rad(120), 0), "Ebony")
+	Standing.piece(bench, "Knight", 6, CFrame.new(50, 0, -18) * CFrame.Angles(0, math.rad(120), 0), "Ebony")
 end

@@ -58,7 +58,7 @@
           "Haze": 1.2
         }
       },
-      "Sky": { "$className": "Sky", "$properties": { "SunAngularSize": 14, "StarCount": 0, "CelestialBodiesShown": false } },
+      "Sky": { "$className": "Sky", "$properties": { "SunAngularSize": 18, "StarCount": 0 } },
       "Bloom": { "$className": "BloomEffect", "$properties": { "Intensity": 0.25, "Size": 24, "Threshold": 1.6 } },
       "ColorCorrection": { "$className": "ColorCorrectionEffect", "$properties": { "Contrast": 0.06, "Saturation": 0.05 } },
       "SunRays": { "$className": "SunRaysEffect", "$properties": { "Intensity": 0.05, "Spread": 0.6 } }

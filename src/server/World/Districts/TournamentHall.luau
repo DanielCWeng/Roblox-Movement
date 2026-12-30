@@ -1,13 +1,13 @@
 --!strict
 -- The Playing Hall: a cigar box in which a tournament is held. Owner: MAP. docs/v3/MAP.md, section 2. Its front looks to +z.
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Paint = require("../Kit/Paint")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -50,7 +50,7 @@ local function front(bench: Bench)
 	bench:stand(45, 4.8, 0.3, 0, CEILING - 1, 28.45, "Walnut--", DRAWN)
 	Signs.write(sign, Enum.NormalId.Back, "SILENCE", { Fill = 0.86 })
 	for side = -1, 1, 2 do
-		Pieces.stand(bench, "Pawn", 3.4, CFrame.new(side * 27, ROOF, 27), "Brass", { Solid = false })
+		Standing.piece(bench, "Pawn", 3.4, CFrame.new(side * 27, ROOF, 27), "Brass", { Solid = false })
 	end
 end
 

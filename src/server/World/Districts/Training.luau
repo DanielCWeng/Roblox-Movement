@@ -4,13 +4,13 @@
 	The dummies and partners come from Sparring; what the boards offer is the business of Modes and Screens.
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Paint = require("../Kit/Paint")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -121,7 +121,7 @@ local function props(bench: Bench)
 	)
 	list.Name = "MoveList"
 	list:AddTag("MoveList")
-	Pieces.stand(bench, "Pawn", 5, CFrame.new(44, 0, 0.6), "Ivory")
+	Standing.piece(bench, "Pawn", 5, CFrame.new(44, 0, 0.6), "Ivory")
 	Stationery.clip(bench:at(38, 0, 0, 20), 5, "Brass")
 end
 

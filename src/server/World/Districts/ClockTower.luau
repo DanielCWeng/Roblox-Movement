@@ -6,12 +6,12 @@
 	from one to the next: west side, north side, east side, terrace, the back of the clock, roof.
 ]]
 
-local Bench = require("../Kit/Bench")
-local Carpentry = require("../Kit/Carpentry")
+local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Pieces = require("../Kit/Pieces")
-local Signs = require("../Kit/Signs")
-local Stationery = require("../Kit/Stationery")
+local Standing = require("../Standing")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
+local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
@@ -21,6 +21,7 @@ local HALF = 13 -- half the width of the shaft
 local ARCH = 7 -- half the width of the gate
 local ARCH_TOP = 14
 local BASE = 18
+local HATCH_X, HATCH_Z = 4, 8 -- half the opening between gate and shaft
 local TERRACE = PLAN.Terrace
 local ROOF = PLAN.Roof
 local WIDE, DEEP = 36, 16 -- of the clock on top
@@ -50,7 +51,84 @@ local function foot(bench: Bench)
 			bench:stand(0.5, ARCH_TOP - 3, 0.3, x * (ARCH + 0.4), 1.2, side * (HALF + 0.15), "Brass", DRAWN)
 		end
 	end
-	bench:stand(HALF * 2 + 1, 1, HALF * 2 + 1, 0, BASE - 0.5, 0, "Maple", { Shadow = false })
+	-- The floor of the shaft, open in the middle.
+	for side = -1, 1, 2 do
+		bench:stand(
+			HALF + 0.5 - HATCH_X,
+			1,
+			HALF * 2 + 1,
+			side * (HALF + 0.5 + HATCH_X) / 2,
+			BASE - 0.5,
+			0,
+			"Maple",
+			{ Shadow = false }
+		)
+		bench:stand(
+			HATCH_X * 2,
+			1,
+			HALF + 0.5 - HATCH_Z,
+			0,
+			BASE - 0.5,
+			side * (HALF + 0.5 + HATCH_Z) / 2,
+			"Maple",
+			{ Shadow = false }
+		)
+	end
+end
+
+-- Up there is what drives the clock, a lamp, and what the weights are really made of. Only the weight gets one up here.
+local function chamber(bench: Bench)
+	bench:stand(20, 0.6, 20, 0, TERRACE - 2.2, 0, "Walnut--", { Shadow = false })
+	local lamp = bench:ball(
+		1.6,
+		CFrame.new(7, TERRACE - 5, 7),
+		"Lamp",
+		{ Drawn = true, Shadow = false, Material = Enum.Material.Neon }
+	)
+	Carpentry.light(lamp, "Lamp", 1.8, 26)
+	bench:disc(
+		3.4,
+		4,
+		CFrame.new(-7.6, BASE + 2.5, 7.6),
+		"Sky+",
+		{ Material = Enum.Material.Glass, Transparency = 0.4 }
+	)
+	bench:disc(3.6, 0.6, CFrame.new(-7.6, BASE + 4.8, 7.6), "Brass", DRAWN)
+	bench:disc(3, 2, CFrame.new(-7.6, BASE + 1.6, 7.6), "Brass+", DRAWN)
+	local label = bench:stand(2.6, 1.3, 0.1, -7.6, BASE + 2, 5.84, "Ivory", DRAWN)
+	Signs.write(label, Enum.NormalId.Front, "SPARE\nMINUTES", { Lines = 2 })
+	Signs.board(
+		bench,
+		9,
+		3,
+		CFrame.new(0, BASE + 7, -HALF + 3.2) * CFrame.Angles(0, math.pi, 0),
+		"Somebody has to wind it.",
+		{ Text = { Lines = 2 } }
+	)
+end
+
+-- Two weights on their chains. Every Express sets one of them going (Core/Clockwork, client/World/ClockworkSystem).
+local function weights(bench: Bench)
+	local plan = Config.Place.TowerWeights
+	for side = -1, 1, 2 do
+		local own =
+			bench:at(plan.At[1], plan.Low, side * plan.At[2]):model(if side > 0 then "Weight" else "CounterWeight")
+		own:stand(
+			plan.Size[1],
+			plan.Size[2],
+			plan.Size[3],
+			0,
+			-plan.Size[2] / 2,
+			0,
+			"Brass",
+			{ Material = Enum.Material.Metal }
+		)
+		for x = -1, 1, 2 do
+			own:stand(0.3, 34, 0.3, x * 2.4, 0.4, 0, "Brass-", DRAWN)
+		end
+		own.Folder:AddTag("TowerWeight")
+		own.Folder:SetAttribute("Side", side)
+	end
 end
 
 local function shaft(bench: Bench)
@@ -207,7 +285,7 @@ local function roof(bench: Bench)
 	local rope = bell:stand(0.25, 2.4, 0.25, 0, y + 2, 0, "Flag", DRAWN)
 	rope:AddTag("Interest")
 	rope:SetAttribute("Kind", "Bell")
-	Pieces.stand(bench, "Pawn", 4, CFrame.new(0, y + 10, 0), "Brass", { Solid = false, Trim = "Brass+" })
+	Standing.piece(bench, "Pawn", 4, CFrame.new(0, y + 10, 0), "Brass", { Solid = false, Trim = "Brass+" })
 
 	-- The telescope.
 	bench:stand(0.6, 3, 0.6, -15, y, 4, "Walnut-")
@@ -223,6 +301,8 @@ return function(folder: Instance, at: CFrame)
 	bench:slab(ARCH * 2, HALF * 2 + 4, 0, 0, 0, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
 	foot(bench)
 	shaft(bench)
+	chamber(bench)
+	weights(bench)
 	clock(bench)
 	steps(bench)
 	roof(bench)

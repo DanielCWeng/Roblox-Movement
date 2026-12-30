@@ -44,8 +44,8 @@ end
 World.Build = build
 
 World.Lighting = {
-	Ambient = Color3.fromRGB(128, 122, 114),
-	OutdoorAmbient = Color3.fromRGB(128, 122, 114),
+	Ambient = Color3.fromRGB(176, 168, 156),
+	OutdoorAmbient = Color3.fromRGB(176, 168, 156),
 	Brightness = 2,
 	ClockTime = 13, -- high enough that no camera meets its reflection in the marble
 	GeographicLatitude = -18, -- and over the board, onto the hill
@@ -53,7 +53,7 @@ World.Lighting = {
 	EnvironmentSpecularScale = 0.1,
 	Atmosphere = false,
 	Bloom = { Intensity = 0.25, Size = 18, Threshold = 1.6 },
-	ColorCorrection = { Contrast = 0.1, Saturation = -0.12 },
+	ColorCorrection = { Contrast = 0.05, Saturation = -0.12 },
 }
 
 World.Cues = {

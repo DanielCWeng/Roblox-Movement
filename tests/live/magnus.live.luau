@@ -356,6 +356,56 @@ return function(T)
 			T.eq(#string.split(locked(b), ","), #domain.Memory.Guests[b].Taken)
 		end)
 
+		T.it("a finisher in the middle of the wave: the scene plays, and the slam is over without a mistake", function()
+			local a, near = pair(6)
+			local far = arena:fighter("Witty", 4, -23, a.Root.Position)
+			near.State.hp = 5
+			arena:cast(a, "TableSlam", near)
+			arena:frames(60 * 6)
+			T.eq(near.State.dead or arena.fighters.get(near.Id) ~= near, true)
+			assert(not far.State.dead, "the one further away has nothing to do with it")
+			T.eq(a.Cast, nil)
+			T.eq((arena:cast(a, "Squeeze", nil)), true, "and he can go on")
+		end)
+
+		T.it("his skills work on every other fighter", function()
+			for _, other in { "Gotham", "Hikaru", "Witty", "Niemann", "Fischer", "Magnus" } do
+				for _, id in
+					{ "TableSlam", "Trade", "KingWalk", "Squeeze", "TableQuake", "Simplify", "QueenTrade", "Zugzwang" }
+				do
+					local a, b = pair(5, other)
+					local full = b.State.hp
+					arena:cast(a, id, b)
+					arena:finish(a, 240)
+					assert(b.State.hp < full, `{id} does nothing to {other}`)
+				end
+			end
+		end)
+
+		T.it("two of him on one person: each counts his own threats", function()
+			local a, b = pair(5)
+			local c = arena:fighter("Magnus", 0, -10, b.Root.Position)
+			for i = 1, 3 do
+				arena:cast(a, `M1_{i}`, b)
+				arena:finish(a, 120)
+				arena:cast(c, `M1_{i}`, b)
+				arena:finish(c, 120)
+			end
+			arena:cast(a, "Squeeze", b)
+			arena:finish(a, 120)
+			T.eq(has(b, "Misfire"), false, "nine and three are not ten")
+		end)
+
+		T.it("two of him walking at each other laugh, and nobody is hurt", function()
+			local a, b = pair(26, "Magnus")
+			a.State.hp, b.State.hp = 60, 60
+			arena:cast(a, "KingWalk", b)
+			arena:cast(b, "KingWalk", a)
+			arena:frames(60 * 8)
+			assert(a.State.hp > 60 and b.State.hp > 60, `{a.State.hp} and {b.State.hp}`)
+			T.eq(a.Cast, nil)
+		end)
+
 		T.it("nothing went wrong on the way", function()
 			T.eq(table.concat(arena:errors(), "\n"), "")
 		end)

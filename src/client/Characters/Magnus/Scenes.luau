@@ -176,7 +176,7 @@ return {
 				Seconds = 0.75,
 				From = { Pos = { 2.6, 1.8, -9.4 }, Look = { -0.5, 2.1, -3.4 }, Fov = 44 },
 				To = { Pos = { 2.4, 1.7, -8.9 }, Look = { -0.5, 1.6, -3.4 }, Fov = 42 },
-				Stand = { false, { At = { -5.5, 7, 6 }, Yaw = 150, To = { -5.5, -3, 6 } } },
+				Stand = { false, { At = { -5.5, 7, 6 }, Yaw = 150, To = { -5.5, 0, 6 } } },
 				Ease = "InOut",
 				Out = "Cut",
 			},

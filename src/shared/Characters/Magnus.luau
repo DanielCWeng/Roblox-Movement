@@ -138,7 +138,7 @@ return Types.character({
 			Armour = { From = 6, To = 110, Hits = 4, Damage = 0.5 },
 			Again = { Move = "KingBump", From = 24, To = 110 },
 			Labels = { "ARMOUR", "USE TWICE" },
-			Params = { BumpWithin = 4.5, TurnDegreesPerSecond = 90, ClashesWith = "KingWalk" },
+			Params = { BumpWithin = 4.5, TurnDegreesPerSecond = 90, ClashesWith = "KingWalk", Range = 24 },
 		},
 		KingBump = {
 			Name = "King Bump",

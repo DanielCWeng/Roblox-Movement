@@ -5,6 +5,7 @@
 
 local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
+local Cast = require("../../tools/viewer/lib/Cast")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
@@ -24,6 +25,11 @@ return function(T)
 			end
 		end
 		error("nobody has joined")
+	end
+
+	local function become(character: string)
+		Cast.find(arena.stage):become(watcher, character)
+		arena:frames(30)
 	end
 
 	local function remove(fighter: any)
@@ -99,9 +105,14 @@ return function(T)
 				{ Owner = "Gotham", Name = "Awakening", Seconds = 3.4, Alone = true },
 				{ Owner = "Shared", Name = "DoubleKingWalk", Seconds = 5.3 },
 				{ Owner = "Gotham", Name = "Domain", Seconds = 8 },
+				{ Owner = "Magnus", Name = "Finisher", Seconds = 3.6 },
+				{ Owner = "Magnus", Name = "Awakening", Seconds = 3.5, Alone = true },
+				{ Owner = "Magnus", Name = "Domain", Seconds = 8 },
 			} :: { any }
 		do
 			T.it(`{scene.Owner}'s {scene.Name} can be broken off anywhere`, function()
+				local character = if scene.Owner == "Shared" then "Gotham" else scene.Owner
+				become(character)
 				clear()
 				local before = look()
 				local round = 0
@@ -109,7 +120,7 @@ return function(T)
 				while at < scene.Seconds do
 					for _, role in if scene.Alone then { "Watcher" } else { "Caster", "Victim" } do
 						round += 1
-						local other = arena:fighter("Gotham", 100, 92, Vector3.new(100, 0, 100))
+						local other = arena:fighter(character, 100, 92, Vector3.new(100, 0, 100))
 						arena:frames(20)
 						local caster, victim = own(), other
 						if role ~= "Caster" then
@@ -147,41 +158,44 @@ return function(T)
 			end)
 		end
 
-		T.it("twenty people fighting stay inside the limits for effects", function()
-			clear()
-			local limits = arena:get("Shared.Config").Art.Limits.High
-			local pool, paper = arena.stage:module(watcher, "Fx.Pool"), arena.stage:module(watcher, "Fx.Paper")
-			local all = {}
-			for i = 1, 20 do
-				local angle = i / 20 * math.pi * 2
-				local at = Vector3.new(100 + math.cos(angle) * 14, 0, 100 + math.sin(angle) * 14)
-				all[i] = arena:fighter("Gotham", at.X, at.Z, Vector3.new(100, 0, 100))
-			end
-			arena:frames(30)
-			local mostParts, mostPaper = 0, 0
-			for round = 1, 12 do
-				for i, fighter in all do
-					arena:run(function()
-						fighter.State.hp = fighter.State.maxHp
-					end)
-					if not fighter.Cast then
-						arena:cast(fighter, fighter.Slots[(i + round) % 4 + 1], all[(i + 9) % 20 + 1])
+		for _, character in { "Gotham", "Magnus" } do
+			T.it(`twenty of {character} fighting stay inside the limits for effects`, function()
+				become(character)
+				clear()
+				local limits = arena:get("Shared.Config").Art.Limits.High
+				local pool, paper = arena.stage:module(watcher, "Fx.Pool"), arena.stage:module(watcher, "Fx.Paper")
+				local all = {}
+				for i = 1, 20 do
+					local angle = i / 20 * math.pi * 2
+					local at = Vector3.new(100 + math.cos(angle) * 14, 0, 100 + math.sin(angle) * 14)
+					all[i] = arena:fighter(character, at.X, at.Z, Vector3.new(100, 0, 100))
+				end
+				arena:frames(30)
+				local mostParts, mostPaper = 0, 0
+				for round = 1, 12 do
+					for i, fighter in all do
+						arena:run(function()
+							fighter.State.hp = fighter.State.maxHp
+						end)
+						if not fighter.Cast then
+							arena:cast(fighter, fighter.Slots[(i + round) % 4 + 1], all[(i + 9) % 20 + 1])
+						end
+					end
+					for _ = 1, 10 do
+						arena:frames(3)
+						mostParts = math.max(mostParts, pool.used())
+						mostPaper = math.max(mostPaper, paper.count())
 					end
 				end
-				for _ = 1, 10 do
-					arena:frames(3)
-					mostParts = math.max(mostParts, pool.used())
-					mostPaper = math.max(mostPaper, paper.count())
-				end
-			end
-			print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper`)
-			T.truthy(mostPaper <= limits.LooseSquares, `{mostPaper} squares`)
-			-- Everybody at the same moment: new effects are small by then, the first ones are not.
-			T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)
-			clear()
-			arena.stage:advance(4)
-			T.truthy(pool.used() < 20, `{pool.used()} parts never came back`)
-		end)
+				print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper`)
+				T.truthy(mostPaper <= limits.LooseSquares, `{mostPaper} squares`)
+				-- Everybody at the same moment: new effects are small by then, the first ones are not.
+				T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)
+				clear()
+				arena.stage:advance(4)
+				T.truthy(pool.used() < 20, `{pool.used()} parts never came back`)
+			end)
+		end
 
 		T.it("nothing went wrong on the way", function()
 			T.eq(table.concat(arena:errors(), "\n"), "")

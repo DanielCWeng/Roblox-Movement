@@ -3,6 +3,7 @@
 	BreakSystem: shows what breaks and what bodies do to walls. Owner: MAP.
 	When we ourselves fly or dash into something, or punch it, we don't wait for the server: it gives way on this screen
 	at once, so that nothing ever catches a dash. If the server doesn't agree within a second, it stands there again.
+	Which walls a throw of ours goes through the server says at its start ("Ahead"); they open when we get there.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -20,9 +21,13 @@ local Hidden = require("./Hidden")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Motion = require("../Control/Motion")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local BreakSounds = require("./BreakSounds")
 local Own = require("../Control/Own")
+local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")
+local Scars = require("./Scars")
 local Shards = require("./Shards")
 local Sounds = require("../Sound/Sounds")
+local Walls = require("./Walls")
 
 type Known = {
 	Model: Model,
@@ -40,8 +45,10 @@ local LOOK_AHEAD = 0.07 -- seconds
 local ANSWER = 1 -- seconds the server has to agree
 local BODY = 1.6
 local WHY = "Broken"
+local AHEAD_SECONDS = 2.5 -- how long the word that a wall will give way holds
 
 local known: { [string]: Known } = {}
+local expected: { [number]: { Panels: Panels.Set, Until: number } } = {} -- walls our throw goes through, by number
 
 local function giveWay(one: Known)
 	local solid: { BasePart } = {}
@@ -95,15 +102,47 @@ local function removed(item: Instance)
 	end
 end
 
-local function broken(message: any)
-	for _, id in message.Ids do
+local function thingsBroken(blow: any)
+	for _, id in blow.Things do
 		local one = known[id]
 		if one then
 			one.Here = false
 			if not one.Solid then
-				Shards.burst(one.Model, message.From, message.Power)
+				Shards.burst(one.Model, blow.From, blow.Power)
 			end
 		end
+	end
+end
+
+local function broken(message: any)
+	for _, blow in message.Blows do
+		if blow.Things then
+			thingsBroken(blow)
+		end
+		local walls = blow.Walls or {}
+		for i = 1, #walls, 2 do
+			expected[walls[i]] = nil
+			Walls.broken(walls[i], Panels.read(walls[i + 1]), blow.From, blow.Power)
+		end
+	end
+end
+
+local function goesThrough(message: any)
+	for i = 1, #message.Walls, 2 do
+		expected[message.Walls[i]] = { Panels = Panels.read(message.Walls[i + 1]), Until = os.clock() + AHEAD_SECONDS }
+	end
+end
+
+-- A roof that has lost its hold: it groans, and dust comes out of its joints.
+local function creaks(message: any)
+	local wall = Walls.get(message.Wall)
+	if not wall or not wall.Carrier then
+		return
+	end
+	BreakSounds("Creak", wall.At.Position)
+	Camera.shake("Light", wall.At.Position, false)
+	for index = 1, #wall.Cut.Panels, 3 do
+		Shards.trickle(Walls.panel(wall, index))
 	end
 end
 
@@ -116,7 +155,7 @@ local function back(message: any)
 	end
 end
 
-local function wall(message: any)
+local function wallHit(message: any)
 	local at: CFrame = message.At
 	local weight = if message.Power > 1 then "Heavy" else "Medium"
 	Sounds.play("Wall", at.Position)
@@ -125,12 +164,18 @@ local function wall(message: any)
 	Fx.squares(at, 4 * message.Power, 12, Build.rgb(Config.Art.Colors.Ivory))
 	Fx.ring(at, 5 + 3 * message.Power, 0.2, Build.rgb(Config.Art.Colors.Ivory))
 	if at.LookVector.Y < 0.6 then
-		-- A crack lies on the floor below: walls keep their paint.
+		-- What can't break shows it on the floor below: those walls keep their paint.
 		Fx.crack(at.Position + at.LookVector * 1.5, 2.5 + message.Power)
 	end
 end
 
-local handlers: { [string]: (any) -> () } = { Break = broken, Return = back, Wall = wall }
+local handlers: { [string]: (any) -> () } = {
+	Break = broken,
+	Ahead = goesThrough,
+	Creak = creaks,
+	Return = back,
+	Wall = wallHit,
+}
 
 local function gap(one: Known, at: Vector3): number
 	local own = one.At:PointToObjectSpace(at)
@@ -163,8 +208,44 @@ local function punched(body: ClientTypes.Body, moveId: string)
 	end
 end
 
+-- Is this place among the panels, or almost?
+local function reaches(wall: Walls.Wall, panels: Panels.Set, at: Vector3): boolean
+	local own = wall.At:PointToObjectSpace(at)
+	for index in panels do
+		local panel = wall.Cut.Panels[index]
+		if panel and Panels.gap(panel.Box, own.X, own.Y, own.Z) < BODY then
+			return true
+		end
+	end
+	return false
+end
+
+local function openWalls(at: Vector3, from: Vector3)
+	local now = os.clock()
+	for id, plan in expected do
+		local wall = Walls.get(id)
+		if not wall or now > plan.Until then
+			expected[id] = nil
+		elseif reaches(wall, plan.Panels, at) or reaches(wall, plan.Panels, (at + from) / 2) then
+			-- What stands beside it opens in the same moment: nothing may catch a shoulder.
+			for other, more in expected do
+				local beside = Walls.get(other)
+				if
+					beside
+					and (other == id or (beside.At.Position - wall.At.Position).Magnitude < beside.Size.Magnitude + 6)
+				then
+					expected[other] = nil
+					Walls.open(beside, more.Panels, from)
+				end
+			end
+			return
+		end
+	end
+end
+
 local function ahead()
 	local body = Bodies.mine()
+	Walls.step(if body then body.Root.Position else nil)
 	if not body then
 		return
 	end
@@ -174,13 +255,17 @@ local function ahead()
 	if not thrown and flat.Magnitude < DASH.Speed then
 		return
 	end
-	local at = body.Root.Position + flat * LOOK_AHEAD
+	local here = body.Root.Position
+	local at = here + flat * LOOK_AHEAD
+	if thrown and next(expected) then
+		openWalls(at + flat.Unit * BODY, here - flat.Unit * 2)
+	end
 	for _, one in known do
 		if not one.Here or one.Solid or not (one.Flimsy or (thrown and one.Strength <= 1)) then
 			continue
 		end
 		if gap(one, at) < BODY then
-			ownBreak(one, body.Root.Position - flat.Unit * 2)
+			ownBreak(one, here - flat.Unit * 2)
 		end
 	end
 end
@@ -192,6 +277,8 @@ return {
 		for _, item in CollectionService:GetTagged("Breakable") do
 			added(item)
 		end
+		Scars.start()
+		Walls.start()
 		Net.listen("World", function(message: any)
 			local handler = handlers[message.Kind]
 			if handler then

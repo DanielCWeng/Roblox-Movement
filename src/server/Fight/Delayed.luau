@@ -4,10 +4,12 @@
 	Owner: CORE_KIT. They wait on the time of whoever sent them, and are lost with them.
 ]]
 
+local Blows = require("../World/Blows")
 local FightTypes = require("./FightTypes")
 local Fighters = require("./Fighters")
 local Hitbox = require("./Hitbox")
 local Hits = require("./Hits")
+local Shapes = require("@game/ReplicatedStorage/Shared/Core/Shapes")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
 type Fighter = FightTypes.Fighter
@@ -49,6 +51,7 @@ function Delayed.strike(cast: FightTypes.Cast, at: CFrame, hit: Types.Hit, frame
 					table.insert(struck, victim)
 				end
 			end
+			Blows.breakAt(at.Position, Shapes.reach(shape), Blows.powerOf(fighter, hit), fighter)
 			if done then
 				done(struck)
 			end

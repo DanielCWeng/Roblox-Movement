@@ -33,6 +33,15 @@ export type Break = {
 	Alone: boolean?, -- breaks only for whoever calls Breaks.smash with its name
 }
 
+-- What is made on a brittle bench can be broken where it is hit (server/World/Walls): solid parts in panels, each on its
+-- own; what is only drawn goes with the panel it hangs on.
+export type Brittle = {
+	Look: string, -- "Wood", "Paper", "Stone", "Glass", "Metal": pieces and sound on the client
+	Strength: number?, -- default: Config.Place.Walls.Strength
+	Section: string?, -- one of Config.Place.Sections: the part of a house that comes down as a whole
+	Role: string?, -- in it: "Support" or "Load"
+}
+
 export type Bench = {
 	Folder: Instance,
 	Origin: CFrame,
@@ -41,6 +50,7 @@ export type Bench = {
 	on: (Bench, CFrame) -> Bench,
 	model: (Bench, name: string) -> Bench,
 	breakable: (Bench, Break) -> Bench,
+	brittle: (Bench, Brittle) -> Bench,
 	block: (Bench, size: Vector3, at: CFrame, paint: string, options: Options?) -> Part,
 	stand: (
 		Bench,
@@ -111,6 +121,17 @@ function Bench.breakable(self: any, plan: Break): Bench
 	model:SetAttribute("Flimsy", plan.Flimsy == true)
 	model:SetAttribute("Alone", plan.Alone == true)
 	CollectionService:AddTag(model, "Breakable")
+	return bench
+end
+
+function Bench.brittle(self: any, plan: Brittle): Bench
+	local bench = self:model("Brittle")
+	local model = bench.Folder
+	model:SetAttribute("Look", plan.Look)
+	model:SetAttribute("Strength", plan.Strength)
+	model:SetAttribute("Section", plan.Section)
+	model:SetAttribute("Role", plan.Role)
+	CollectionService:AddTag(model, "Brittle")
 	return bench
 end
 

@@ -7,7 +7,6 @@
 
 local CollectionService = game:GetService("CollectionService")
 
-local Breaks = require("./Breaks")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
@@ -128,13 +127,6 @@ function Throwables.drop(fighter: Fighter): Throwable?
 	return one
 end
 
-local function landed(_victim: Fighter?, at: CFrame)
-	local found = Breaks.near(at.Position, 2, 1)
-	if #found > 0 then
-		Breaks.smash(found, at.Position - at.LookVector * 3, 1)
-	end
-end
-
 function Throwables.throw(fighter: Fighter): boolean
 	if not Throwables.drop(fighter) then
 		return false
@@ -163,7 +155,6 @@ function Throwables.throw(fighter: Fighter): boolean
 		Hit = HIT :: any,
 		Gravity = 12,
 		Look = MOVE_ID,
-		Touched = landed,
 	})
 	return true
 end

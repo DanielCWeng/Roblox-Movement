@@ -3,7 +3,8 @@
 	WallHits: tells who is thrown into what. Owner: CORE_FEEL. A player's throw is flown by their own client, so the server
 	doesn't wait for the body to arrive: it follows the same path ahead of time and speaks up when the body gets there.
 	What a wall does to them (damage, cracks, breaking) is up to whoever listens:
-		WallHits.Hit:Connect(function(hit) ... end)       once per throw
+		WallHits.Hit:Connect(function(hit) ... end)       once for everything in the way of a throw
+	What gives way doesn't end the flight: whoever knows says so ahead of time in WallHits.GivesWay.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -19,19 +20,30 @@ export type WallHit = {
 	At: Vector3, -- on the wall
 	Normal: Vector3,
 	Speed: number, -- studs per second, flat
+	Distance: number, -- studs of the whole throw
+	Way: Vector3, -- flat, length 1
+	Body: Vector3, -- where the middle of the body is then
+	Through: boolean, -- it gives way
+	First: boolean, -- of this throw: only the first one hurts
 }
 
 local FPS = Config.Feel.FPS
 local STRIDE = 2 -- frames between two looks along the path
 local BODY = 1 -- half a body, seen from the side
+local MOST = 4 -- things in the way of one throw
 local HEIGHTS = { 1, -0.8 } -- from the middle of the body: chest and knees
 local SLOPE = 0.6 -- the upward part of a normal: what lies flatter is a floor
 
 local WallHits = {
 	Hit = Signal.new() :: Signal.Signal<WallHit>,
+	Slammed = Signal.new() :: Signal.Signal<Fighter>, -- straight into the floor
+	-- Set by World/BreakSystem. The part, and all that breaks with it, is out of the way of the rest of the flight.
+	GivesWay = nil :: ((WallHit) -> { BasePart }?)?,
+	Foreseen = Signal.new() :: Signal.Signal<Fighter, { WallHit }>, -- at the start of a throw that goes through something
 }
 
-local coming: { [Fighter]: { Due: number, Hit: WallHit } } = {} -- Due: the victim's own time, which stands still in hitstop
+type Coming = { Due: number, Hit: WallHit } -- Due: the victim's own time, which stands still in hitstop
+local coming: { [Fighter]: { Coming } } = {}
 
 local rays = RaycastParams.new()
 rays.FilterType = Enum.RaycastFilterType.Exclude
@@ -54,31 +66,56 @@ end
 function WallHits.expect(victim: Fighter, path: Paths.Path, direction: Vector3)
 	coming[victim] = nil
 	local flat = Vector3.new(direction.X, 0, direction.Z)
-	if flat.Magnitude < 0.01 or (path.At(path.Frames)) < 1 then
+	local distance = path.At(path.Frames)
+	if flat.Magnitude < 0.01 or distance < 1 then
 		return -- straight up or down
 	end
 	flat = flat.Unit
-	rays.FilterDescendantsInstances = { workspace:FindFirstChild("Fighters") :: Instance }
+	local ignored: { Instance } = { workspace:FindFirstChild("Fighters") :: Instance }
+	rays.FilterDescendantsInstances = ignored
 	local start = victim.Root.Position
 	local before = start
-	for frame = STRIDE, math.ceil(path.Frames), STRIDE do
+	local list: { Coming } = {}
+	local through = {}
+	local frame = STRIDE
+	while frame <= math.ceil(path.Frames) and #list < MOST do
 		local along, _, up = path.At(math.min(frame, path.Frames))
 		local at = start + flat * along + Vector3.new(0, up, 0)
-		local hit = wallBetween(before, at)
-		if hit then
-			coming[victim] = {
-				Due = Fighters.time(victim) + (frame - STRIDE) / FPS,
-				Hit = {
-					Victim = victim,
-					Part = hit.Instance :: BasePart,
-					At = hit.Position,
-					Normal = hit.Normal,
-					Speed = (path.At(path.Frames)) / path.Frames * FPS,
-				},
-			}
-			return
+		local found = wallBetween(before, at)
+		if not found then
+			before = at
+			frame += STRIDE
+			continue
 		end
-		before = at
+		local hit: WallHit = {
+			Victim = victim,
+			Part = found.Instance :: BasePart,
+			At = found.Position,
+			Normal = found.Normal,
+			Speed = distance / path.Frames * FPS,
+			Distance = distance,
+			Way = flat,
+			Body = Vector3.new(found.Position.X, before.Y, found.Position.Z),
+			Through = false,
+			First = #list == 0,
+		}
+		table.insert(list, { Due = Fighters.time(victim) + (frame - STRIDE) / FPS, Hit = hit })
+		local open = WallHits.GivesWay and WallHits.GivesWay(hit)
+		if not open then
+			break
+		end
+		hit.Through = true
+		table.insert(through, hit)
+		for _, part in open do
+			table.insert(ignored, part)
+		end
+		rays.FilterDescendantsInstances = ignored
+	end
+	if #list > 0 then
+		coming[victim] = list
+	end
+	if #through > 0 then
+		WallHits.Foreseen:Fire(victim, through)
 	end
 end
 
@@ -87,12 +124,16 @@ function WallHits.forget(victim: Fighter)
 end
 
 function WallHits.step()
-	for victim, one in coming do
+	for victim, list in coming do
 		if Fighters.get(victim.Id) ~= victim then
 			coming[victim] = nil
-		elseif Fighters.time(victim) >= one.Due then
+			continue
+		end
+		while list[1] and Fighters.time(victim) >= list[1].Due do
+			WallHits.Hit:Fire((table.remove(list, 1) :: Coming).Hit)
+		end
+		if #list == 0 and coming[victim] == list then
 			coming[victim] = nil
-			WallHits.Hit:Fire(one.Hit)
 		end
 	end
 end

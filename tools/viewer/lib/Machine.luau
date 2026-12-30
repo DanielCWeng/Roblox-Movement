@@ -254,6 +254,7 @@ function Machine:buildGlobals(): any
 	g.rawequal, g.rawget, g.rawset, g.rawlen, g.select = rawequal, rawget, rawset, rawlen, select
 	g.tonumber, g.tostring, g.unpack, g.newproxy = tonumber, tostring, table.unpack, newproxy
 	g.table, g.string, g.coroutine, g.bit32, g.utf8, g.buffer = table, string, coroutine, bit32, utf8, buffer
+	g.vector = vector
 	g._VERSION = "Luau"
 	return g
 end

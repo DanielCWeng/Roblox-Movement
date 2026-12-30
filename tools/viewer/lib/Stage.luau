@@ -356,6 +356,16 @@ function Player:tap(name: string)
 	end)
 end
 
+-- Shift lock: the game's own (client/Control/ShiftLock) if it has one, otherwise Roblox's.
+function Player:lock(on: boolean)
+	local own = self.stage:module(self, "Control.ShiftLock")
+	if type(own) == "table" and type(own.set) == "function" then
+		self.client.scheduler:spawn(own.set, on)
+	else
+		self.client.core.shiftLock = on
+	end
+end
+
 local MOVEMENT = { W = true, A = true, S = true, D = true }
 
 --[[
@@ -401,7 +411,7 @@ function Player:act(action: string)
 	elseif head == "zoom" then
 		core.zoom = tonumber(rest) :: number
 	elseif head == "lock" then
-		core.shiftLock = rest == "on"
+		self:lock(rest == "on")
 	else
 		local keys = string.split(head or action, "+")
 		local seconds = tonumber(rest) or TAP_SECONDS

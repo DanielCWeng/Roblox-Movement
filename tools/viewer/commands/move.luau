@@ -54,7 +54,7 @@ return function(args: any)
 	end
 	place()
 	player.client.core.zoom = args:number("zoom", 12.5)
-	player.client.core.shiftLock = args.options.lock == true
+	player:lock(args.options.lock == true)
 	if target and args:text("aim", "follow") == "follow" then
 		player:follow(target)
 	end

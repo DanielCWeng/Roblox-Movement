@@ -17,6 +17,7 @@ local PROPS, DATA, PARENT = F.props, F.data, F.parent
 local Vector3, CFrame, Enum = roblox.Vector3, roblox.CFrame, roblox.Enum
 
 local SHIFT_LOCK_OFFSET = Vector3.new(1.75, 0, 0)
+local TURNED = math.cos(math.rad(0.1))
 local HEAD_OFFSET = Vector3.new(0, 1.5, 0)
 
 -- Camera and control state of one client.
@@ -70,6 +71,11 @@ function CoreClient.camera(core: any)
 		input.MouseBehavior = Enum.MouseBehavior.Default
 		core.locked = false
 	end
+	-- Roblox's camera starts from CurrentCamera's direction, so a game turns it by turning that.
+	local look = camera.CFrame.LookVector
+	if core.looked and look:Dot(core.looked) < TURNED then
+		core.yaw, core.pitch = math.atan2(-look.X, -look.Z), math.asin(math.clamp(look.Y, -1, 1))
+	end
 	local humanoid = humanoidOf(machine)
 	local rotation = CFrame.fromEulerAnglesYXZ(core.pitch, core.yaw, 0)
 	if humanoid then
@@ -119,6 +125,7 @@ function CoreClient.camera(core: any)
 		back *= math.max(0.05, t)
 	end
 	camera.CFrame = rotation + (focus + back)
+	core.looked = camera.CFrame.LookVector
 	camera.Focus = CFrame.new(focus)
 end
 

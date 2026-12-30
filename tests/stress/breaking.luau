@@ -1,23 +1,27 @@
 --[[
 	What breaking costs when everybody does it at once (docs/v3/MAP.md, section 5): twenty fighters use nothing but skills,
-	awakened skills and domains for two minutes, ten in the Playing Hall and ten in Studio Row, in front of one client.
+	awakened skills and domains for two minutes, ten in the Playing Hall and ten in Studio Row.
 	Prints numbers, judges nothing. From the repo root:
-	  lune run tests/stress/breaking [seconds] [folder of another checkout, to compare]
-	Times are processor time of this machine and include the viewer's own work as the engine. Bytes are estimated: what the arguments
-	take up in the engine's format, and PART for each part that is new to a client.
+	  lune run tests/stress/breaking [seconds] [folder of another checkout, to compare] [watched]
+	"watched" adds a client that draws it all, which takes ten times as long.
+	Times are processor time of this machine and include the viewer's own work as the engine; its rays take about a
+	thousand times as long as real ones, so they are counted apart. Bytes are estimated: what the arguments take up in the
+	engine's format, and PART for each part that is new to a client.
 ]]
 
 local fs = require("@lune/fs")
 local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 
+local Parts = require("../../tools/viewer/lib/Parts")
 local Stage = require("../../tools/viewer/lib/Stage")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local SECONDS = tonumber(process.args[1]) or 120
 local PROJECT = process.args[2] or "."
-local FPS = 30 -- of the server; every step has twice as much to do as a real one
+local WATCHED = process.args[3] == "watched"
+local FPS = 30 -- of the server: half as many steps, each with twice as much to do
 local CLIENT_FPS = 6
 local PART = 110 -- bytes, estimated
 local EVERY = 0.9 -- seconds between two skills of the same fighter
@@ -55,13 +59,19 @@ local function sizeOf(value: any): number
 	return 2
 end
 
-local function share(list: { number }, part: number): number
+local function share(all: { number }, part: number): number
+	local list = table.clone(all)
 	table.sort(list)
 	return list[math.max(1, math.ceil(#list * part))] or 0
 end
 
-local stage =
-	Stage.new({ players = { "Ann" }, ping = 0.08, clientFps = CLIENT_FPS, serverFps = FPS, project = PROJECT })
+local stage = Stage.new({
+	players = if WATCHED then { "Ann" } else {},
+	ping = 0.08,
+	clientFps = CLIENT_FPS,
+	serverFps = FPS,
+	project = PROJECT,
+})
 stage:advance(1)
 local server, world = stage.server, stage.world
 local function get(name: string): any
@@ -94,7 +104,18 @@ end
 local atFirst, before = count(), census()
 
 -- What the game itself does about breaking, apart from everything else in a step.
-local breaking, depth = 0, 0
+local breaking, depth, rays, rayTime = 0, 0, 0, 0
+local cast = Parts.cast
+Parts.cast = function(...)
+	if depth == 0 then
+		return cast(...)
+	end
+	local began = os.clock()
+	local results = table.pack(cast(...))
+	rays += 1
+	rayTime += os.clock() - began
+	return table.unpack(results, 1, results.n)
+end
 for name, functions in
 	{
 		["World.Place"] = { "breakAt", "breakIn" },
@@ -109,12 +130,12 @@ do
 	for _, key in if module then functions else {} do
 		local own = module[key]
 		module[key] = function(...)
-			local began = if depth == 0 then cpu() else 0
+			local began = os.clock()
 			depth += 1
 			local results = table.pack(own(...))
 			depth -= 1
 			if depth == 0 then
-				breaking += cpu() - began
+				breaking += os.clock() - began
 			end
 			return table.unpack(results, 1, results.n)
 		end
@@ -144,15 +165,17 @@ end
 
 local steps, own = {}, {}
 local beginFrame, endFrame = server.beginFrame, server.endFrame
-local stepBegan = 0
+local began, beganWall = 0, 0
 server.beginFrame = function(self, dt)
-	stepBegan, breaking = cpu(), 0
+	began, beganWall, breaking, rayTime = cpu(), os.clock(), 0, 0
 	return beginFrame(self, dt)
 end
 server.endFrame = function(self, dt)
 	local result = endFrame(self, dt)
-	table.insert(steps, (cpu() - stepBegan) * 1000)
-	table.insert(own, breaking * 1000)
+	local used, wall = cpu() - began, os.clock() - beganWall
+	table.insert(steps, used * 1000)
+	-- The processor's clock can't be read in the middle of the game's code, so its share of the whole step is taken.
+	table.insert(own, math.max(0, breaking - rayTime) * math.min(1, used / wall) * 1000)
 	return result
 end
 
@@ -175,14 +198,14 @@ end
 for index = 1, 20 do
 	enter(index)
 end
-local watcher = get("Fight.Fighters").ofPlayer(stage:player("Ann").client.serverPlayer)
-if watcher then
+local rubble = nil
+if WATCHED then
+	local ann = stage:player("Ann")
+	rubble = stage:module(ann, "World.Rubble")
 	run(function()
-		fighters.place(watcher, CFrame.new(-118, 3, -70))
+		fighters.place(fighters.ofPlayer(ann.client.serverPlayer), CFrame.new(-118, 3, -70))
 	end)
 end
-
-local rubble = stage:module(stage:player("Ann"), "World.Rubble") or stage:module(stage:player("Ann"), "World.Shards")
 local most = { parts = 0, pieces = 0, cast = 0, domains = 0 }
 
 local function act(one: any, now: number)
@@ -226,6 +249,46 @@ local function act(one: any, now: number)
 		else 0
 end
 
+local function report(seconds: number)
+	local sum, sumOwn = 0, 0
+	for i, ms in steps do
+		sum += ms
+		sumOwn += own[i]
+	end
+	print(`{PROJECT}: {#people} fighters, {seconds} s, {most.cast} skills, {most.domains} domains`)
+	print(
+		string.format(
+			"server step: %.2f ms on average, half under %.2f, 95%% under %.2f, 99%% under %.2f, longest %.2f",
+			sum / #steps,
+			share(steps, 0.5),
+			share(steps, 0.95),
+			share(steps, 0.99),
+			share(steps, 1)
+		)
+	)
+	print(
+		string.format(
+			"  of it the game's own code for breaking: %.3f ms on average, 95%% under %.3f, 99%% under %.3f, longest %.2f; and %.1f rays/s",
+			sumOwn / #own,
+			share(own, 0.95),
+			share(own, 0.99),
+			share(own, 1),
+			rays / seconds
+		)
+	)
+	print(
+		string.format(
+			"World channel: %.2f messages/s, %.0f bytes/s; new parts for every client: %.1f/s, about %.0f bytes/s; all channels %.0f messages/s",
+			sent.messages / seconds,
+			sent.bytes / seconds,
+			sent.parts / seconds,
+			sent.parts * PART / seconds,
+			sent.all / seconds
+		)
+	)
+	print(`most parts beyond the town's own: {most.parts}; most pieces on the client: {most.pieces}`)
+end
+
 for step = 1, SECONDS * FPS do
 	local now = step / FPS
 	for index, one in people do
@@ -243,47 +306,10 @@ for step = 1, SECONDS * FPS do
 		most.parts = math.max(most.parts, count() - atFirst)
 		most.pieces = math.max(most.pieces, if rubble and rubble.count then rubble.count() else 0)
 	end
-	if step % (FPS * 10) == 0 then
-		print(`  {now} s`)
+	if step % (FPS * 20) == 0 or step == SECONDS * FPS then
+		report(now)
 	end
 end
-
-local sum, sumOwn = 0, 0
-for i, ms in steps do
-	sum += ms
-	sumOwn += own[i]
-end
-print(`{PROJECT}: {#people} fighters, {SECONDS} s, {most.cast} skills, {most.domains} domains`)
-print(
-	string.format(
-		"server step: %.2f ms on average, half under %.2f, 95%% under %.2f, 99%% under %.2f, longest %.2f",
-		sum / #steps,
-		share(steps, 0.5),
-		share(steps, 0.95),
-		share(steps, 0.99),
-		share(steps, 1)
-	)
-)
-print(
-	string.format(
-		"  of it for breaking: %.3f ms on average, 95%% under %.3f, 99%% under %.3f, longest %.2f",
-		sumOwn / #own,
-		share(own, 0.95),
-		share(own, 0.99),
-		share(own, 1)
-	)
-)
-print(
-	string.format(
-		"World channel: %.2f messages/s, %.0f bytes/s; new parts for every client: %.1f/s, about %.0f bytes/s; all channels %.0f messages/s",
-		sent.messages / SECONDS,
-		sent.bytes / SECONDS,
-		sent.parts / SECONDS,
-		sent.parts * PART / SECONDS,
-		sent.all / SECONDS
-	)
-)
-print(`most parts beyond the town's own: {most.parts}; most pieces on the client: {most.pieces}`)
 
 for _, one in people do
 	run(function()

@@ -148,11 +148,17 @@ export type Character = {
 
 export type CameraKey = { Pos: Vec, Look: Vec, Fov: number, Roll: number? }
 
+-- Feet, and the turn in degrees: 0 faces negative z, 180 faces back, 90 faces negative x. Goes to To and ToYaw evenly over the shot.
+export type StandKey = { At: Vec, Yaw: number?, To: Vec?, ToYaw: number? }
+
 export type Shot = {
 	Name: string,
 	Seconds: number,
 	From: CameraKey?, -- nil in the last shot: it blends to the player's own camera
 	To: CameraKey?,
+	-- Where each of the cast stands, in the order of the cast. false or left out: not in the picture.
+	-- No Stand at all: everybody on their mark, see Scene.
+	Stand: { StandKey | false }?,
 	Ease: "In" | "Out" | "InOut" | "Linear" | "Hold",
 	Out: "Cut" | "Through" | "Blend", -- how it leaves: hard cut, same camera goes on, blend to the live camera
 	WindUp: boolean?, -- plays only for the caster
@@ -161,7 +167,8 @@ export type Shot = {
 	By: string?, -- who speaks, when it isn't the caster
 }
 
--- 0, 0, 0 is the floor under the first fighter of the cast, who faces negative z. The second stands at 0, 0, -16.
+-- 0, 0, 0 is the floor under the first fighter of the cast, who faces negative z. The second has its mark at 0, 0, -16.
+-- What the audience of a scene sees are doubles, placed by each shot's Stand: docs/v3/ARCHITECTURE.md, section 7.
 export type Scene = {
 	Shots: { Shot },
 	Short: { { Shot: number, Seconds: number } },

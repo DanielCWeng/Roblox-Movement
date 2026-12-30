@@ -11,13 +11,14 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 - **Everybody else sees:** No dome. The lamps within 30 studs click off for the length of the scene and a chair stands there turning.
 - **Marks the server keeps (full / short):** the damage lands 3.5 / 1.95
 - **Short version:** shot 1 (0.6 s), shot 2 (0.65 s), shot 3 (0.45 s), shot 6 (0.25 s), shot 7 (0.45 s), shot 9 (0.3 s)
+- **Extras stand:** the chair is at (0, -4) in every shot, facing back towards the victim when it stops.
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
 | 1 | 0 to 0.6 (wind-up) | He leaves | Looks at his watch, turns his back, walks away. | Live map. | Footsteps going away. |  |
 | 2 | 0.6 to 1.25 (wind-up) | Lights | The victim looks up. | Overhead lamps go out one after the other towards the victim. | Clack. Clack. Clack. Clack. |  |
 | 3 | 1.25 to 2.15 | The chair | Seen from the victim's eyes: a leather swivel chair, empty, turning slowly. | Black, one cone of cold light. | A chess clock ticking. Leather creak. |  |
-| 4 | 2.15 to 2.85 | Where? | The victim checks left, checks right. Room left empty behind their shoulder on purpose. | Only their face is lit. | Ticking gets closer to the microphonerophone. |  |
+| 4 | 2.15 to 2.85 | Where? | The victim checks left, checks right. Room left empty behind their shoulder on purpose. | Only their face is lit. | Ticking gets closer to the microphone. |  |
 | 5 | 2.85 to 3.25 | It stops | The chair is facing us. Still empty. | Nothing moves. | The creak stops. The tick doesn't. |  |
 | 6 | 3.25 to 3.5 | Behind you | Same framing as "Where?", but the empty space is no longer empty. | A grey suit at the edge of the light. | The flag on the clock drops. Click. |  |
 | 7 | 3.5 to 4 | The hit | Side-on lunge through the victim. Damage lands on the first frame. | Inverted for 3 frames: white ground, black figures. | One dry crack, no echo. |  |
@@ -68,6 +69,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 - **Everybody else sees:** The thrown queen is in the world; the seated audience is only in the scene.
 - **Marks the server keeps (full / short):** the damage lands 0.9 / 0.7
 - **Short version:** shot 1 (0.2 s), shot 2 (0.5 s), shot 4 (0.6 s), shot 6 (0.3 s)
+- **Extras stand:** shot 3: nine seated shadows, 2.6 studs apart, alternating between z = -24 and -26, facing us; the middle one gets up first. Shot 5: the same rows behind him at z = 14 and 16.
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|

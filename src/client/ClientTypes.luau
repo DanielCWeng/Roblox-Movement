@@ -59,7 +59,9 @@ export type Poses = { [string]: KeyframeSampler.Anim }
 
 -- What a scene's stage gets, once per shot. Everything put in Maid disappears when the shot ends; SceneMaid lasts longer.
 export type Stage = {
-	Cast: { Body? }, -- the first is at the origin; nil if they left. Never assume somebody is there
+	-- Doubles of the cast, made for this scene and already where the shot's Stand puts them: move, pose or undress them freely.
+	-- nil if that player left. Never assume somebody is there
+	Cast: { Body? },
 	Origin: CFrame, -- shot positions are relative to this
 	Folder: Folder, -- put scenery here
 	Seconds: number, -- length of this shot
@@ -71,7 +73,7 @@ export type Stage = {
 	-- Runs every frame of this shot with the time in seconds. Must draw the same picture for the same time.
 	Each: (Stage, (t: number) -> ()) -> (),
 	Pose: (Stage, index: number, pose: string) -> (),
-	Place: (Stage, index: number, at: CFrame) -> (),
+	Place: (Stage, index: number, feet: CFrame) -> (), -- in scene coordinates; only for paths that Stand can't describe
 	World: (Stage, name: string?) -> (), -- swaps to a world of this character, nil: back to the map
 	Sound: (Stage, name: string, at: number?) -> (),
 }

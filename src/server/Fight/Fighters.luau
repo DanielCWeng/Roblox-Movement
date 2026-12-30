@@ -35,6 +35,8 @@ export type Spawn = {
 	SafeSeconds: number?, -- spawn protection; ends early when the fighter attacks
 }
 
+local MAPLE = Color3.fromRGB(unpack(Config.Art.Colors.Maple))
+
 local Fighters = {}
 
 local byId: { [number]: Fighter } = {}
@@ -47,8 +49,12 @@ folder.Parent = workspace
 
 -- A standard body. Costumes are put on by each client. Humanoid.Health is not ours: health is in fighter.State.
 local function buildBody(scale: number): (Model, Humanoid, BasePart)
-	local model =
-		Players:CreateHumanoidModelFromDescription(Instance.new("HumanoidDescription"), Enum.HumanoidRigType.R15)
+	-- An empty description paints everything black. Maple is what a body wears until its Costume is on.
+	local plain = Instance.new("HumanoidDescription")
+	for _, part in { "Head", "Torso", "LeftArm", "RightArm", "LeftLeg", "RightLeg" } do
+		(plain :: any)[part .. "Color"] = MAPLE
+	end
+	local model = Players:CreateHumanoidModelFromDescription(plain, Enum.HumanoidRigType.R15)
 	local humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 	humanoid.BreakJointsOnDeath = false
 	humanoid.RequiresNeck = false

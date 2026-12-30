@@ -79,6 +79,35 @@ function Bodies.all(): { [number]: Body }
 	return byId
 end
 
+-- A copy that only this client sees and nobody simulates: for scenes, pictures and the character select.
+-- Costume pieces are found again by the name of their instance.
+function Bodies.double(body: Body, parent: Instance, maid: ClientTypes.Maid): Body
+	local model = body.Model:Clone()
+	maid:Add(model)
+	local double = table.clone(body)
+	double.Model = model
+	double.Root = model:FindFirstChild("HumanoidRootPart") :: BasePart
+	double.Humanoid = model:FindFirstChildOfClass("Humanoid") :: Humanoid
+	double.Maid = maid
+	double.Costume = {}
+	for name, piece in body.Costume do
+		double.Costume[name] = model:FindFirstChild(piece.Name, true) :: Instance
+	end
+	for _, item in model:GetDescendants() do
+		if item:IsA("LuaSourceContainer") then
+			item:Destroy()
+		elseif item:IsA("BasePart") then
+			item.CanCollide = false
+			item.CanQuery = false
+			item.CanTouch = false
+		end
+	end
+	double.Root.Anchored = true
+	double.Humanoid.EvaluateStateMachine = false
+	model.Parent = parent
+	return double
+end
+
 -- The body's own time in seconds: stands still in hitstop, slow in slow motion. Poses and effects follow this.
 function Bodies.time(_body: Body): number
 	return os.clock()

@@ -187,9 +187,13 @@ The model lies in `workspace.Fighters`, has a normal R15 build with a `Humanoid`
 
 Data (`Types.Scene`) → camera, titles, subtitles by themselves. Staging (`Stage.luau`) → figures, scenery, sound. Server (`Fight/Scenes`) → who is locked, marks, end.
 
-**Camera path.** Each shot has `From` and `To` with position, look point, FOV, roll in the scene's own coordinates: origin = floor under `Cast[1]`, who faces negative z; `Cast[2]` stands at (0, 0, -16) facing back. Position and look point are eased separately with `Ease`; FOV and roll too. `Out`: *Cut*, *Through* (the next shot starts from the current camera) or *Blend* (to the live camera).
+**Camera path.** Each shot has `From` and `To` with position, look point, FOV, roll in the scene's own coordinates: origin = floor under `Cast[1]`, who faces negative z; the mark of `Cast[2]` is (0, 0, -16) facing back. Position and look point are eased separately with `Ease`; FOV and roll too. `Out`: *Cut*, *Through* (the next shot starts from the current camera) or *Blend* (to the live camera).
 A shot without `From` is the hand-back. `ScenePlayer.cameraAt` is pure: same time, same picture. It also feeds the viewer.
-On the clash and the break-in the same coordinates hold: `Cast[1]` is the first owner (clash) or the owner of the domain (break-in), `Cast[2]` the second owner or the intruder.
+On the clash and the break-in the same coordinates hold: `Cast[1]` is the first owner (clash) or the owner of the domain (break-in), `Cast[2]` the second owner or the intruder, `Cast[3]` in the break-in whoever the owner is fighting.
+
+**Figures.** Whoever watches a scene sees **doubles** (`Bodies.double`), not the real bodies: ScenePlayer makes one per member of the cast, hides the real ones on this client only (`LocalTransparencyModifier`, emitters off) and shows them again in the hand-back shot. So a stage can put a figure anywhere without asking who controls its physics, and the server moves nobody for a picture. People outside the scene see the real bodies all along.
+Where the doubles stand is data: `Stand` of each shot, one entry per member of the cast, feet and turn, with an optional way to go. `false` or nothing: not in the picture (that's how close-ups of a hand stay free of the body). A shot without `Stand`: everybody on their mark. ScenePlayer applies it before the stage of the shot runs; `stage:Place` is only for paths it can't describe.
+Where the **real** bodies are: in domains on their marks from *Swap* on, 16 studs apart; in finishers, awakenings and on the map exactly where they were, with `Origin` under the caster, turned towards the victim. Only the Double King Walk moves them: at *Hit* both stand `KingWalk.EndApart` from each other, the middle between them stays where it was.
 
 **Stage.** One function per shot name. It gets a `Stage` with cast, folder, length, viewer; builds, then `stage:Each(function(t) ... end)` puts everything where it belongs **at time t**, without memory of the frame before. That's how a late client can join in the middle and the viewer can draw any moment.
 `stage.Memory` is only for handles on things built earlier in the scene.

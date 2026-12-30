@@ -5,7 +5,7 @@ line, silence, the world folds away, the reveal, the guaranteed hit. The rhythm 
 
 - The shot lists: [Rookie Coach](scenes/gotham.md) · [Knight Visitor](scenes/witty.md) · [Bored King](scenes/magnus.md) · [Quick Draw](scenes/hikaru.md) · [Cold Warrior](scenes/fischer.md) · [Wild Card](scenes/niemann.md) · [clash and Double King Walk](scenes/shared.md). They are final: what the
   viewer sees, hears and reads, per shot, with times.
-- The cameras and lengths are data: `client/Characters/<Id>/Scenes.luau`, `client/Scenes/SharedScenes.luau`. What the server needs to know (length, marks) is in the character's data file under `Scenes`; a test keeps both in step.
+- The cameras, lengths and places of the figures are data: `client/Characters/<Id>/Scenes.luau`, `client/Scenes/SharedScenes.luau`. What the server needs to know (length, marks) is in the character's data file under `Scenes`; a test keeps both in step.
 - Building them: ARCHITECTURE.md, section 7. Owners: the player and shared scenes CORE_KIT, each character's scenes its own lane.
 
 ## 1. How a domain is told

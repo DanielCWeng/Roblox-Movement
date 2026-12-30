@@ -5,7 +5,27 @@ local SharedScenes = require("../../src/client/Scenes/SharedScenes")
 local EASES = { "In", "Out", "InOut", "Linear", "Hold" }
 local OUTS = { "Cut", "Through", "Blend" }
 
+-- Closer than this the camera is inside the figure: heads and shoulders reach about this far from the middle.
+local BODY_RADIUS, BODY_HEIGHT = 1.2, 5.4
+
+local function inside(camera, feet): boolean
+	local x, y, z = camera[1] - feet[1], camera[2] - feet[2], camera[3] - feet[3]
+	return y > 0 and y < BODY_HEIGHT and math.sqrt(x * x + z * z) < BODY_RADIUS
+end
+
 return function(T)
+	local function checkStand(where: string, shot)
+		for i, stand in shot.Stand or {} do
+			if stand then
+				local from, to = stand.At, stand.To or stand.At
+				T.truthy(i <= 3 and #from == 3 and #to == 3, `{where}: figure {i}`)
+				T.truthy(from[2] >= 0 and to[2] >= 0, `{where}: figure {i} is in the floor`)
+				T.truthy(not inside(shot.From.Pos, from), `{where} starts inside figure {i}`)
+				T.truthy(not inside((shot.To or shot.From).Pos, to), `{where} ends inside figure {i}`)
+			end
+		end
+	end
+
 	local function check(where: string, timing, scene)
 		T.truthy(scene, `{where} has a length but no shots`)
 		local full, windUp = 0, 0
@@ -14,6 +34,7 @@ return function(T)
 			windUp += if shot.WindUp then shot.Seconds else 0
 			T.truthy(table.find(EASES, shot.Ease) and table.find(OUTS, shot.Out), `{where} shot {i}`)
 			T.truthy(shot.From or i == #scene.Shots, `{where}: only the last shot may have no camera`)
+			checkStand(`{where} shot {i}`, shot)
 			for _, key in { shot.From, shot.To } do
 				T.truthy(key.Fov >= 10 and key.Fov <= 120, `{where} shot {i} field of view`)
 				T.truthy(key.Pos[2] > 0, `{where} shot {i} is under the floor`)

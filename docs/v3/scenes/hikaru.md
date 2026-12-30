@@ -11,6 +11,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Hi
 - **Everybody else sees:** No build-up: the dome is simply there on the slap, glossy black, with one giant mint second hand sweeping round it.
 - **Marks the server keeps (full / short):** the world changes 1.45 / 1.45, the guaranteed effect starts 7.2 / 2.35, everybody can move 7.6 / 2.35
 - **Short version:** shot 1 (0.6 s), shot 2 (0.65 s), shot 3 (0.2 s), shot 6 (0.9 s), shot 9 (0.4 s)
+- **Extras stand:** shot 7: two pale copies of the victim at (-3.2, -18) and (3.2, -18), facing back; shot 8: the clock floats over the victim, 7.4 high.
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
@@ -50,6 +51,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Hi
 - **Everybody else sees:** The king really flies through the world and bounces near the closest onlookers. Anyone touching it gets a one-time emote prompt, nothing of value.
 - **Marks the server keeps (full / short):** the damage lands 2.6 / 1.15
 - **Short version:** shot 1 (0.25 s), shot 3 (0.5 s), shot 4 (0.7 s), shot 5 (0.3 s)
+- **Extras stand:** shot 4: seven spectators in a row at z = -28, 3.4 studs apart, facing us; arms up when the king lands at (0, -24).
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|

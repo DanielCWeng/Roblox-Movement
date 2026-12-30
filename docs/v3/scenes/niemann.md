@@ -20,7 +20,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ni
 | 4 | 1.5 to 3.05 | The show | He opens his arms to the seats. | Pull back over the victim: floating stage, results board, spotlights, a golden coaster track looping through a field of stars. This is the scale shot. | Brass and claps; a coaster car clatters past, left to right. | Title **ALL THE STARS ALIGNED** |
 | 5 | 3.05 to 4 | The rules | Nobody. The rules land in the victim's head all at once; that is the only guaranteed hit and it does no damage. | Results board; four round lamps under it, all dark. His name is last. | Host's voice too fast to follow (synthetic babble), then a ding. | "Four rounds. Stop him." |
 | 6 | 4 to 4.9 | In the spotlight | The victim turns, blinking. The podium they stand on lifts a stud and bolts shut round their shoes for this shot. | Half orbit; spotlights cross on them. | Applause for the victim. It is not kind. |  |
-| 7 | 4.9 to 5.75 | No comment | He leans to the microphonerophone, takes a breath, says nothing, smiles, and pushes it over. | Board glows behind. | Audience goes quiet for the breath. Mic thud, feedback squeal starts and is cut. | "..." |
+| 7 | 4.9 to 5.75 | No comment | He leans to the microphone, takes a breath, says nothing, smiles, and pushes it over. | Board glows behind. | Audience goes quiet for the breath. Mic thud, feedback squeal starts and is cut. | "..." |
 | 8 | 5.75 to 6.55 | Hand back | Everyone settles into fighting idle on their marks, 16 studs apart. | World stays as revealed. | Domain music drops on its first bar. |  |
 
 ## A round is decided: The Round (near miss)
@@ -71,6 +71,6 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ni
 |---|---|---|---|---|---|---|
 | 1 | 0 to 0.35 | Tap | One finger pokes the victim's chest. | Spotlight snaps on them. | Boop. A single pizzicato note. |  |
 | 2 | 0.35 to 1.25 | He goes | Turns round and walks at us, hands in pockets. Behind him the victim checks: no wound. Puzzled. | Spotlight follows him, leaves the victim. | Slow footsteps. Audience holds its breath. |  |
-| 3 | 1.25 to 1.85 | The mic | Arm out, fingers open. | The microphone falls in slow motion. | Air rushing past the microphonerophone, heard from inside it. |  |
+| 3 | 1.25 to 1.85 | The mic | Arm out, fingers open. | The microphone falls in slow motion. | Air rushing past the microphone, heard from inside it. |  |
 | 4 | 1.85 to 3 | Behind him | He doesn't look round. A small smile. | On the microphone's thud, 0.35 s in, the hit happens far behind him: gold ring, victim thrown. | Thud = impact. Feedback squeal, cut. Crowd. | "It speaks. I don't." (real names: "Speaks for itself.") |
 | 5 | 3 to 3.4 | Hand back | Picks up a new microphone from nowhere. | Live map. | Fight sound returns over 0.2 s. |  |

@@ -69,7 +69,8 @@ Fight.Clash = {
 	FinalSeconds = 3,
 }
 
-Fight.KingWalk = { ClashWindowSeconds = 1.5, ClashRange = 20, Heal = 15, TruceSeconds = 3, BurstRadius = 14 }
+Fight.KingWalk =
+	{ ClashWindowSeconds = 1.5, ClashRange = 20, Heal = 15, TruceSeconds = 3, BurstRadius = 14, EndApart = 18 }
 
 Fight.Scenes = {
 	MaxSeconds = 9,

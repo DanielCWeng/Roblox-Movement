@@ -3,6 +3,7 @@
 
 local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
+local Camera = require("../../../View/Camera")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local Doubles = require("../../../Scenes/Doubles")
@@ -16,6 +17,7 @@ type Body = ClientTypes.Body
 local SLEEVE, SKIN = Color3.fromRGB(38, 40, 48), Color3.fromRGB(236, 198, 170)
 local SHADE = Color3.fromRGB(44, 41, 39)
 local LENS = 3.6 -- studs: closer than this a body is in the way of the camera
+local CUT_FROM = 100 -- degrees: a camera that has to turn this far home doesn't fly, it cuts
 
 local Props = {}
 
@@ -89,8 +91,31 @@ local function keepOffTheLens(stage: Stage)
 	end)
 end
 
+-- Home is behind one's own back again, looking where one looked before; in the arena, at the other one. The camera's blend
+-- forgets that direction as soon as it begins, so it is said again in every frame.
+local function goHome(stage: Stage, inArena: boolean?)
+	local before = Camera.own().LookVector
+	local decided = false
+	stage:Each(function()
+		if Camera.isTaken() then
+			return
+		end
+		local mine = Bodies.mine()
+		local home = if inArena and mine then mine.Root.CFrame.LookVector else before
+		if not decided then
+			decided = true
+			local from = Marble.flat(workspace.CurrentCamera.CFrame.LookVector)
+			if math.deg(from:Angle(Marble.flat(home))) > CUT_FROM then
+				Camera.take("Magnus")
+				Camera.give("Magnus", 0)
+			end
+		end
+		Camera.turn(home)
+	end)
+end
+
 -- The real people are back, on the same spots: the doubles have to go, or everybody is there twice.
-function Props.leave(stage: Stage)
+function Props.leave(stage: Stage, inArena: boolean?)
 	stage:Pose(1, "Idle")
 	stage:Each(function()
 		for index in stage.Cast :: { [number]: Body } do
@@ -99,6 +124,7 @@ function Props.leave(stage: Stage)
 	end)
 	if stage.Close then
 		keepOffTheLens(stage)
+		goHome(stage, inArena)
 	end
 end
 

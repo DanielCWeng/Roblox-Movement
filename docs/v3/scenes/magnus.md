@@ -38,7 +38,9 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 - One victim is filmed, however many there are: everybody sees themselves, bystanders see the first.
 - "Traded" is staged 20 studs further out, so that the arena's own marks aren't in the close-up.
 - "One square": the square is gold, so that nobody takes it for any of the others.
-- The short version ends on the arena, and the hand-back is a cut to the fight.
+- The short version ends on the arena.
+- Hand back, in all three scenes: home is behind one's own back, looking where one looked before (in the arena: at the other one). A
+  camera that was in front of him cuts there; one that is already on that side flies.
 
 ## Awakening: Sits Up Straight
 

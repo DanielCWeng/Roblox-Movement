@@ -430,7 +430,14 @@ return {
 				Keys = {
 					{ At = 0.26, Pos = { 6.4, 5.3, -4.6 }, Look = { 0, 4.1, -2 }, Fov = 39, Roll = 4, Ease = "Linear" },
 					{ At = 0.36, Pos = { 4.8, 6.2, -5 }, Look = { 0, 4.3, -1.4 }, Fov = 44, Roll = -5, Ease = "In" },
-					{ At = 0.98, Pos = { 3.4, 6.1, -5 }, Look = { -0.1, 4.5, -0.4 }, Fov = 38, Roll = -6, Ease = "Linear" },
+					{
+						At = 0.98,
+						Pos = { 3.4, 6.1, -5 },
+						Look = { -0.1, 4.5, -0.4 },
+						Fov = 38,
+						Roll = -6,
+						Ease = "Linear",
+					},
 				},
 				Stand = { { At = { 0, 0, 0 } }, { At = { 0, 0, -4.7 }, Yaw = 180 } },
 				Out = "Cut",

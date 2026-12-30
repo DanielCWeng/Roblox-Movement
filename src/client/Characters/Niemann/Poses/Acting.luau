@@ -46,7 +46,7 @@ local Collar = clip(30, {
 	{ 12, AT_COLLAR, "InOut" },
 	{ 16, FLICKED, "Out" },
 	{ 30, with(FLICKED, { Look = { 14, -8, 8 } }), "Out" },
-}, { Face = "Smug" })
+}, { Contact = 16, Face = "Smug" })
 
 -- Wide open for the last row.
 local WELCOMES = {

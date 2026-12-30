@@ -12,18 +12,11 @@ local Scenes = {
 			{
 				Name = "Collar",
 				Seconds = 1.25,
-				From = { Pos = { -3.4, 2.6, -7.4 }, Look = { 0, 4, 0 }, Fov = 42, Roll = 5 },
+				From = { Pos = { -5.8, 2.6, -6 }, Look = { 0, 4, 0 }, Fov = 42, Roll = 5 },
 				Keys = {
-					{ At = 0.97, Pos = { -2, 3.4, -5.4 }, Look = { 0, 4.3, 0 }, Fov = 36, Roll = 2, Ease = "InOut" },
-					{ At = 1.05, Pos = { -1.7, 3.6, -4.9 }, Look = { 0, 4.4, 0 }, Fov = 34, Roll = -3, Ease = "In" },
-					{
-						At = 1.25,
-						Pos = { -1.7, 3.6, -4.8 },
-						Look = { 0, 4.4, 0 },
-						Fov = 34,
-						Roll = -3,
-						Ease = "Linear",
-					},
+					{ At = 0.97, Pos = { -4.4, 3.4, -4.6 }, Look = { 0, 4.3, 0 }, Fov = 36, Roll = 2, Ease = "InOut" },
+					{ At = 1.05, Pos = { -3.9, 3.6, -4.1 }, Look = { 0, 4.4, 0 }, Fov = 34, Roll = -3, Ease = "In" },
+					{ At = 1.25, Pos = { -3.9, 3.6, -4 }, Look = { 0, 4.4, 0 }, Fov = 34, Roll = -3, Ease = "Linear" },
 				},
 				Stand = { { At = { 0, 0, 0 } } },
 				Out = "Cut",
@@ -35,8 +28,8 @@ local Scenes = {
 				From = { Pos = { 0, 1.3, -7.8 }, Look = { 0, 5.2, 0 }, Fov = 58, Roll = -3 },
 				Keys = {
 					{ At = 0.42, Pos = { 0, 1.4, -8.4 }, Look = { 0, 5.4, 0 }, Fov = 58, Roll = -2, Ease = "Linear" },
-					{ At = 1.4, Pos = { -12, 2.6, -29 }, Look = { 3, 11, 14 }, Fov = 78, Roll = 4, Ease = "Out" },
-					{ At = 2.3, Pos = { -17, 7, -34 }, Look = { 4, 13, 14 }, Fov = 72, Roll = -1, Ease = "InOut" },
+					{ At = 1.3, Pos = { -6, 2, -23.6 }, Look = { 4, 13, 14 }, Fov = 82, Roll = 4, Ease = "Out" },
+					{ At = 2.3, Pos = { -7.4, 2.8, -26.4 }, Look = { 4, 13, 14 }, Fov = 78, Roll = -1, Ease = "InOut" },
 				},
 				Out = "Cut",
 				Title = "ALL THE STARS ALIGNED",

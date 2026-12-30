@@ -2,26 +2,63 @@
 --[[
 	Push: everything that moves a body on the server's order. Owner: CORE_FEEL.
 	For a player it is a Body message that the player's own client carries out; for a dummy the server does it.
+	Everybody else gets the same order and draws the same way, so nobody waits for positions to arrive.
 	Nothing else in the game sets a velocity.
 ]]
 
+local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("../Fight/FightTypes")
+local MoveBudget = require("./MoveBudget")
+local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
+local Puppets = require("./Puppets")
+local Tell = require("../Fight/Tell")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
 type Fighter = FightTypes.Fighter
 
 local Push = {}
 
--- Up and away, landing after launch.Distance studs, in a ragdoll of at least downFrames.
-function Push.launch(_victim: Fighter, _direction: Vector3, _launch: Types.Launch, _downFrames: number) end
+local function order(fighter: Fighter, push: any)
+	push.From = fighter.Root.Position
+	push.At = Tell.now()
+	Tell.body(fighter, { Kind = "Push", Push = push })
+	Tell.near(fighter, { Kind = "Push", Fighter = fighter.Id, Push = push })
+end
 
--- Along the ground, standing.
-function Push.slide(_victim: Fighter, _direction: Vector3, _studs: number, _frames: number) end
+-- Up and away, landing after launch.Distance studs. A hitstop holds it like everything else. downFrames 0: standing, as when
+-- somebody rises along with the fighter they have punched into the air.
+function Push.launch(victim: Fighter, direction: Vector3, launch: Types.Launch, downFrames: number)
+	local path = Paths.throw(launch, workspace.Gravity)
+	MoveBudget.allow(victim, path.Reach + Config.Feel.Ragdoll.LandingSteerStuds)
+	Puppets.play(victim, path, direction)
+	order(victim, { Kind = "Launch", Direction = direction, Launch = launch, DownFrames = downFrames })
+end
+
+-- Along the ground, standing. Negative studs pull.
+function Push.slide(victim: Fighter, direction: Vector3, studs: number, frames: number)
+	if studs < 0 then
+		direction, studs = -direction, -studs
+	end
+	local path = Paths.slide(studs, frames)
+	MoveBudget.allow(victim, path.Reach)
+	Puppets.play(victim, path, direction)
+	order(victim, { Kind = "Slide", Direction = direction, Studs = studs, Frames = frames })
+end
 
 -- A Move.Motion entry, for the fighter who does the move. The client already started it; this is the check's copy.
-function Push.motion(_fighter: Fighter, _motion: Types.Motion, _direction: Vector3) end
+-- A Blink has no way in between, so Fight/Casts does it with Fighters.place.
+function Push.motion(fighter: Fighter, motion: Types.Motion, direction: Vector3)
+	local path = Paths.of(motion)
+	if path then
+		MoveBudget.allow(fighter, path.Reach)
+		Puppets.play(fighter, path, direction)
+	end
+end
 
 -- Drops everything that is moving this fighter.
-function Push.stop(_fighter: Fighter) end
+function Push.stop(fighter: Fighter)
+	Puppets.stop(fighter)
+	order(fighter, { Kind = "Stop" })
+end
 
 return Push

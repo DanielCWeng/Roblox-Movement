@@ -8,9 +8,9 @@ local ClientState = require("../Modes/ClientState")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
 local Players = game:GetService("Players")
-local Progress = require("./Shared/Progress")
 local Ask = require("./Shared/Ask")
 local Box = require("./Kit/Box")
 local Now = require("./Shared/Now")
@@ -38,12 +38,11 @@ local STRIP = 58
 
 local function strip(page: Pages.Page)
 	local own = Players.LocalPlayer
-	local knockouts = Mine.get("Knockouts")
-	local rank = Progress.rank(knockouts)
-	local level, into, cost = Progress.level(Mine.get("Xp"))
+	local rank = Mine.rank()
+	local level, into, cost = Mine.level()
 	local frame = Make("Frame", { Name = "Who", Size = UDim2.new(1, 0, 0, STRIP), Parent = page.Body })
 	local piece = Box({ Size = UDim2.fromOffset(50, 50), Parent = frame }, { Face = "Felt", Shadow = 0 })
-	Sign(Signs.button(rank.Name), {
+	Sign(Signs.button(rank), {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
 		Size = 36,
@@ -55,7 +54,7 @@ local function strip(page: Pages.Page)
 		Position = UDim2.fromOffset(62, 0),
 		Size = UDim2.new(1, -190, 0, 26),
 	})
-	Write.line(frame, `{rank.Name}  ·  {Words.Level} {level}`, {
+	Write.line(frame, `{rank}  ·  {Words.Level} {level}`, {
 		TextSize = Look.Small,
 		TextColor3 = "Quiet",
 		Position = UDim2.fromOffset(62, 24),
@@ -74,7 +73,7 @@ local function strip(page: Pages.Page)
 		Parent = frame,
 	}, { Face = "Paper", Shadow = 0, Line = 2 })
 	Sign(Signs.button("Pawn"), { Position = UDim2.fromOffset(6, 7), Size = 24, Parent = purse }, { Paper = "Walnut" })
-	Write.fit(purse, Progress.number(Mine.get("Pawns")), 12, {
+	Write.fit(purse, Numbers.spaced(Mine.get("Pawns")), 12, {
 		Font = "Clock",
 		TextSize = Look.Body + 1,
 		TextXAlignment = Enum.TextXAlignment.Right,

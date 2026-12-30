@@ -15,8 +15,8 @@ local Look = require("./Kit/Look")
 local Mine = require("./Shared/Mine")
 local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
-local Progress = require("./Shared/Progress")
 local Shape = require("./Kit/Shape")
 local Sheet = require("./Kit/Sheet")
 local Sign = require("./Kit/Sign")
@@ -125,7 +125,7 @@ local function today(root: Frame, side: number, at: UDim2, shape: Shape.Shape): 
 	})
 	local title = Words.Today
 	if not greeted and Mine.get("TutorialDone") then
-		title = Words.welcomeBack((Progress.rank(Mine.get("Knockouts"))).Name)
+		title = Words.welcomeBack(Mine.rank())
 	end
 	Write.line(face, title, { Font = "Display", TextSize = Look.Big - 1, Position = UDim2.fromOffset(10, 4) })
 	for i, task in tasks do
@@ -188,7 +188,7 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			local goal = Mine.get("Pawns")
 			counted += (goal - counted) * 0.15
 			counted = if math.abs(goal - counted) < 1 then goal else counted
-			number.Text = Progress.number(counted)
+			number.Text = Numbers.spaced(counted)
 		end
 	end
 end

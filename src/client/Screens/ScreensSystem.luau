@@ -236,7 +236,7 @@ local function hideJumpButton(gui: Instance)
 end
 
 return {
-	Needs = { "ControlSystem", "VitalsSystem", "ScenesSystem" },
+	Needs = { "ControlSystem", "VitalsSystem", "ScenesSystem", "PromptSystem" },
 	init = function()
 		Events.LetterboxChanged:Connect(function(on)
 			letterbox = on

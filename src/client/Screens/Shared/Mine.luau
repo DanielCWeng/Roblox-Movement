@@ -26,4 +26,15 @@ function Mine.with(character: string): { Knockouts: number, Falls: number, Deeds
 	return Mine.get("Characters")[character] or { Knockouts = 0, Falls = 0, Deeds = {} }
 end
 
+-- Level, XP into it, XP it takes. The server counts.
+function Mine.level(): (number, number, number)
+	local profile = ClientState.State.Profile
+	return profile.Level or 1, profile.LevelXp or 0, profile.LevelCost or 1
+end
+
+-- The name of one of Config.Game.Ranks.
+function Mine.rank(): string
+	return ClientState.State.Profile.RankName or Config.Game.Ranks[1].Name
+end
+
 return Mine

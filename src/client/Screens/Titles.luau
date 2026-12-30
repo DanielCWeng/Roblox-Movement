@@ -7,8 +7,8 @@ local ClientState = require("../Modes/ClientState")
 local Look = require("./Kit/Look")
 local Mine = require("./Shared/Mine")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
-local Progress = require("./Shared/Progress")
 local Row = require("./Kit/Row")
 local Scroll = require("./Kit/Scroll")
 local Sign = require("./Kit/Sign")
@@ -129,7 +129,7 @@ return {
 						else (Words.TitleGroups :: any)[own]
 				)
 			end
-			local task = if title.Rank then Words.atKnockouts(Progress.number(title.Rank)) else title.Task
+			local task = if title.Rank then Words.atKnockouts(Numbers.spaced(title.Rank)) else title.Task
 			line(title.Id, title.Name, if title.Rank == 0 then "" else task, isEarned(title), progress(title))
 		end
 	end,

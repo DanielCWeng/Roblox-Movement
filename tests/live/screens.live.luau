@@ -52,7 +52,7 @@ end
 
 return function(T: any)
 	local function visiting(device: string): any
-		local stage = Stage.new({ screen = Devices(device) })
+		local stage = Stage.new({ screen = Devices(device), set = { "Place.Empty=true" } })
 		return Visit.new(stage, stage:player())
 	end
 
@@ -269,6 +269,39 @@ return function(T: any)
 			visit:click("All back")
 			visit.Stage:advance(0.3)
 			T.eq(next(places("ButtonPlaces")), nil)
+		end)
+	end)
+
+	T.describe("on the map", function()
+		local visit = visiting("1280x720")
+		local hands = visit.Stage:module(visit.Player, "World.Hands")
+		local function use(kind: string, attributes: { [string]: any })
+			local answer = hands.answer(kind)
+			visit:run(function(game)
+				answer({
+					GetAttribute = function(_, name)
+						return attributes[name]
+					end,
+				})
+			end)
+			visit.Stage:advance(0.6)
+			return visit.Game.Pages.top()
+		end
+		T.it("a bust opens the characters at whoever it shows", function()
+			visit:show({ Do = function() end })
+			T.eq(use("Bust", { Character = "Magnus" }), "Characters")
+			local names = {}
+			Instances.eachDescendant(gui(visit), function(d)
+				if d:IsA("TextLabel") and d.AbsoluteSize.X > 0 then
+					names[d.Text] = true
+				end
+			end)
+			local character = visit.Stage:module(visit.Player, "Shared.Characters").get("Magnus")
+			T.truthy(names[character.Name.Parody], "another name on the card")
+		end)
+		T.it("the board of a bay opens the training", function()
+			visit:show({ Do = function() end })
+			T.eq(use("Bay", { Bay = 1 }), "Training")
 		end)
 	end)
 

@@ -15,9 +15,9 @@ local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
 local Players = game:GetService("Players")
-local Progress = require("./Shared/Progress")
 local Row = require("./Kit/Row")
 local Scroll = require("./Kit/Scroll")
 local Sign = require("./Kit/Sign")
@@ -60,7 +60,7 @@ end
 
 local function purse(face: Frame)
 	local at = -Look.TileHeight - 18
-	Write.fit(face, Progress.number(Mine.get("Pawns")), 12, {
+	Write.fit(face, Numbers.spaced(Mine.get("Pawns")), 12, {
 		Name = "Purse",
 		Font = "Clock",
 		TextSize = Look.Big,
@@ -145,7 +145,7 @@ local function line(scroll: Instance, good: any, index: number, chosen: boolean,
 			Parent = row,
 		}, { Paper = "Walnut" })
 	end
-	Write.line(row, if not owns then Progress.number(good.Price) elseif wears then Words.WornNow else Words.Owned, {
+	Write.line(row, if not owns then Numbers.spaced(good.Price) elseif wears then Words.WornNow else Words.Owned, {
 		Font = if owns then "Text" else "Clock",
 		TextSize = if owns then Look.Small else Look.Body,
 		TextXAlignment = Enum.TextXAlignment.Right,
@@ -161,7 +161,7 @@ local function plate(page: Pages.Page, at: BoothPage.Places, good: any)
 	local top = if page.Shape.Portrait then page.Shape.Top + 14 else 56
 	local width = at.Free.Width
 	local x = at.Free.X - width / 2
-	Write.over(page.Root, Titles.name(Mine.get("Title")) or Progress.rank(Mine.get("Knockouts")).Name, {
+	Write.over(page.Root, Titles.name(Mine.get("Title")) or Mine.rank(), {
 		Name = "PlateTitle",
 		TextSize = Look.Big,
 		TextColor3 = Color3.fromRGB(color[1], color[2], color[3]),
@@ -181,8 +181,8 @@ local function main(page: Pages.Page, face: Frame, good: any)
 	local missing = good.Price - Mine.get("Pawns")
 	local text, reason, press
 	if not Mine.owns(good) then
-		text = `{Words.Buy}  {Progress.number(good.Price)}`
-		reason = if missing > 0 then Words.tooExpensive(Progress.number(missing)) else nil
+		text = `{Words.Buy}  {Numbers.spaced(good.Price)}`
+		reason = if missing > 0 then Words.tooExpensive(Numbers.spaced(missing)) else nil
 		press = function()
 			Ask("Buy", good.Id, { "Profile" })
 		end
@@ -212,7 +212,7 @@ local function offers(scroll: Instance, from: number)
 	local list: { any } = (ClientState :: any).Offers or {}
 	for i, offer in list do
 		local name = if offer.Pawns
-			then `{Progress.number(offer.Pawns)} {Words.Pawns}`
+			then `{Numbers.spaced(offer.Pawns)} {Words.Pawns}`
 			else Words.Passes[offer.Key] or offer.Key
 		Tile.new({
 			Parent = scroll,

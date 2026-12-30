@@ -4,10 +4,10 @@
 local Choosers = require("./Kit/Choosers")
 local ClientState = require("../Modes/ClientState")
 local Look = require("./Kit/Look")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
 local People = require("./Shared/People")
 local Players = game:GetService("Players")
-local Progress = require("./Shared/Progress")
 local Row = require("./Kit/Row")
 local Scroll = require("./Kit/Scroll")
 local Sign = require("./Kit/Sign")
@@ -79,7 +79,7 @@ return {
 				Position = UDim2.new(0, 60, 0.5, -13),
 				Size = UDim2.new(1, -180, 0, 26),
 			})
-			Write.line(row, Progress.number(line.Value), {
+			Write.line(row, Numbers.spaced(line.Value), {
 				Font = "Clock",
 				TextSize = if i <= 3 then Look.Big - 2 else Look.Body,
 				TextXAlignment = Enum.TextXAlignment.Right,

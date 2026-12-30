@@ -18,12 +18,14 @@ local Combat = require("./Shared/Combat")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Emblem = require("./Shared/Emblem")
 local Events = require("../Events")
+local Hands = require("../World/Hands")
 local Look = require("./Kit/Look")
 local Mine = require("./Shared/Mine")
 local MoveRows = require("./Shared/MoveRows")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Now = require("./Shared/Now")
+local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
-local Progress = require("./Shared/Progress")
 local Scroll = require("./Kit/Scroll")
 local Shape = require("./Kit/Shape")
 local Sign = require("./Kit/Sign")
@@ -141,7 +143,7 @@ end
 -- Below the moves: what you have done with this one, and their other colours if you own them.
 local function record(scroll: Instance, page: Pages.Page, character: any)
 	local own = Mine.with(character.Id)
-	Write.text(scroll, Words.record(Progress.number(own.Knockouts), Progress.number(own.Falls)), {
+	Write.text(scroll, Words.record(Numbers.spaced(own.Knockouts), Numbers.spaced(own.Falls)), {
 		Name = "Record",
 		TextSize = Look.Small,
 		TextColor3 = "Quiet",
@@ -308,6 +310,12 @@ return {
 	Kind = "Whole",
 	-- The server opens it as well: at a bust, before a duel. And closes it, when it is time to go.
 	start = function()
+		-- Everybody has a bust somewhere in town.
+		Hands.on("Bust", function(part)
+			if Now.State.Phase == "Playing" then
+				Pages.open(PAGE, part:GetAttribute("Character"))
+			end
+		end)
 		ClientState.Changed:Connect(function(field)
 			if field == "Phase" then
 				local wants = ClientState.State.Phase == "Choosing"

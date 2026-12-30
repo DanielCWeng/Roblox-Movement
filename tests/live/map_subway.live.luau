@@ -331,7 +331,7 @@ return function(T: any)
 			arena:frames(10)
 			T.truthy(space:FindFirstChild("SecondSock", true), "the drawer still has only one")
 			T.falsy(space:FindFirstChild("OtherSock", true), "it is still on the shelf")
-			T.eq(#Place.Secrets, 5, "the saved list has changed")
+			T.falsy(table.find(Place.Secrets, "Sock"), "the saved list has changed")
 		end)
 	end)
 

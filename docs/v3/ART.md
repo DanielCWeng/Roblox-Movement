@@ -40,6 +40,9 @@ trees, rarity colours, 3D bevelled logos, gold coins raining down, "epic" partic
 - **Light and dark versions:** mix towards Ivory for light (15 or 30 %) and towards Ink for dark (20 or 40 %). Never towards grey.
 - **Character colours** are in each data file: Main (effects, name), Accent (second effect colour), Ink (dark part of effects). An effect uses these three and
   Ivory, nothing else. That is how you know whose it is.
+- **Badges over the head** are the one exception to our own colours and to the rule about squares: round discs with the names, signs and colours of
+  Chess.com's game review (Brilliant teal, Great blue, Best and Excellent green, Good soft green, Book tan, Inaccuracy yellow, Mistake orange, Miss pink,
+  Blunder red), because every player knows them. Daniel asked for this on 30-12. Numbers in `Config.Art.Badges`; the signs are drawn by us.
 - **Colour is never the only sign.** Good and bad also differ by shape and symbol. The setting for colour blindness changes Flag to `#D55E00`
   and Mint to `#0072B2`.
 
@@ -147,7 +150,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 
 **Everything is on the table:** panels are scoresheets, buttons are wooden tiles, counters are chess clocks, choices are squares. No floating glass.
 
-- **Fonts:** Denk One for names of moves, titles and results (from 18 px, never whole sentences). Titillium Web Bold for everything one reads (from 14 px, 16 on phones). Roboto Mono Bold for everything that counts.
+- **Fonts:** Denk One for names of moves, titles and results (from 18 px, never whole sentences). Titillium Web Bold for everything one reads (from 14 px, 16 on phones). Roboto Mono Bold for everything that counts. Builder Sans ExtraBold, Roblox's own, for everything written on the map, as large as the sign allows.
   `Config.Art.Fonts`. Text over the world: Ivory with an Ebony edge of 2 px.
 - **Panel:** Ivory, 3 px Ebony line, corners square, hard shadow 4 px down right in Ebony at 25 %, thin ruled lines like a scoresheet. Title top left in Denk One, close tile top right.
 - **Tile (button):** Maple with a lighter upper edge. Pointed at: rises 2 px. Pressed: sinks 3 px, shadow gone, click. Chosen: Brass and a second line around it. Not possible: flat, no shadow, reason in one line below.

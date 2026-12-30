@@ -76,7 +76,7 @@ end
 function Gambits.sharpen(blow: FightTypes.Blow)
 	if blow.MoveId == "AlienGambit" and blow.FromBehind and Summons.connected(blow.Outcome) then
 		blow.Damage += BACK_BONUS
-		blow.Hit.Badge = "Stunner"
+		blow.Hit.Badge = "Brilliant"
 	end
 end
 

@@ -100,7 +100,7 @@ local function close(ring: Ring)
 		)
 	end
 	Marble.square(feet, RING * 2, 0.8, GOLD, 0.24)
-	Fx.badge(ring.On, "Oops")
+	Fx.badge(ring.On, "Blunder")
 	Sounds.play("Blunder", ring.On.Root, OWN)
 end
 

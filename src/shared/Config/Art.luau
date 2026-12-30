@@ -29,27 +29,43 @@ Art.Fonts = {
 	Display = { Family = "rbxasset://fonts/families/DenkOne.json", Weight = "Regular" }, -- titles, names of moves
 	Text = { Family = "rbxasset://fonts/families/TitilliumWeb.json", Weight = "Bold" }, -- everything else
 	Clock = { Family = "rbxasset://fonts/families/RobotoMono.json", Weight = "Bold" }, -- anything that counts
+	Sign = { Family = "rbxasset://fonts/families/BuilderSans.json", Weight = "ExtraBold" }, -- written on the map: Roblox's own
 }
 
 --[[
-	Badges: our own move annotations. A square tile, never a circle. The way the tile lies says good, neutral or bad;
-	the sign says which one; so they can be told apart without seeing colours.
+	Badges: how good a move was. Names, signs and colours are the ones every player knows from Chess.com's game review
+	(Daniel's wish): a round disc with a white sign. The signs are drawn by us (Core/BadgeIcons). The last four are ours.
+	Who gets which and when: client/Moves/Blows and Grades; a move's own data may name one in Hit.Badge.
 ]]
 Art.Badges = {
-	Stunner = { Sign = "!!", Name = "Stunner", Tile = "Point", Color = "Brass" }, -- a signature hit landed
-	Sharp = { Sign = "!", Name = "Sharp", Tile = "Point", Color = "Mint" }, -- parry, perfect dodge
-	Check = { Sign = "+", Name = "Check", Tile = "Point", Color = "Ivory" }, -- they are one hit from a K.O.
-	Mate = { Sign = "#", Name = "Mate", Tile = "Point", Color = "Flag" }, -- K.O.
-	Takes = { Sign = "×", Name = "Takes", Tile = "Flat", Color = "Ivory" }, -- counter, trade, capture
-	OnlyMove = { Sign = "□", Name = "Only Move", Tile = "Flat", Color = "Sky" }, -- escape, burst
-	Spicy = { Sign = "!?", Name = "Spicy", Tile = "Flat", Color = "Brass" }, -- a full string with a twist
-	Shaky = { Sign = "?!", Name = "Shaky", Tile = "Cracked", Color = "Maple" }, -- seen before, armoured, half blocked
-	Slip = { Sign = "?", Name = "Slip", Tile = "Cracked", Color = "Walnut" }, -- a big move that hit nothing
-	Oops = { Sign = "??", Name = "Oops", Tile = "Cracked", Color = "Flag" }, -- guard broken, countered, own rook
+	Brilliant = { Name = "Brilliant", Sign = "!!", Color = { 38, 194, 163 } }, -- teal: a signature hit landed, a perfect dodge
+	Great = { Name = "Great", Sign = "!", Color = { 116, 155, 191 } }, -- blue: a parry
+	Best = { Name = "Best", Icon = "Star", Color = { 129, 182, 76 } }, -- green: all four punches of a string landed
+	Excellent = { Name = "Excellent", Icon = "ThumbsUp", Color = { 129, 182, 76 } }, -- green: one skill hit two people
+	Good = { Name = "Good", Icon = "Tick", Color = { 149, 183, 118 } }, -- soft green: a skill blocked
+	Book = { Name = "Book", Icon = "Book", Color = { 213, 164, 125 } }, -- tan: the first hit of a fight, the opening
+	Inaccuracy = { Name = "Inaccuracy", Sign = "?!", Color = { 247, 198, 49 } }, -- yellow: seen before, armoured
+	Mistake = { Name = "Mistake", Sign = "?", Color = { 255, 164, 89 } }, -- orange: parried or countered
+	Miss = { Name = "Miss", Icon = "Cross", Color = { 255, 119, 105 } }, -- pink: a skill up close that hit nobody
+	Blunder = { Name = "Blunder", Sign = "??", Color = { 250, 65, 45 } }, -- red: guard broken
+	Check = { Name = "Check", Sign = "+", Color = { 242, 232, 213 }, Ink = { 30, 27, 34 } }, -- they are one hit from a K.O.
+	Mate = { Name = "Mate", Sign = "#", Color = { 30, 27, 34 } }, -- K.O.
+	Takes = { Name = "Takes", Sign = "×", Color = { 242, 232, 213 }, Ink = { 30, 27, 34 } }, -- counter, trade, capture
+	OnlyMove = { Name = "Only move", Sign = "□", Color = { 107, 68, 48 } }, -- escape, burst
 }
 
 -- How long a badge stays over the fighter who earned it, and how many may be on screen.
-Art.BadgeShow = { PopSeconds = 0.12, HoldSeconds = 0.7, FadeSeconds = 0.2, HeightAboveHead = 2.6, MaxOnScreen = 6 }
+Art.BadgeShow = {
+	PopSeconds = 0.12,
+	HoldSeconds = 0.7,
+	FadeSeconds = 0.2,
+	HeightAboveHead = 2.6,
+	MaxOnScreen = 6,
+	IconRows = 24, -- strips an icon is drawn from
+	Ink = { 255, 255, 255 }, -- the sign, and the ring round the disc
+	Edge = { 22, 21, 18 }, -- outside the ring, so that it reads against bright effects
+	FightOverAfterSeconds = 12, -- without a hit between two people: the next one is an opening again
+}
 
 -- How much may be drawn at once, by the Effects setting. Parts: of effects; from there on every new one is drawn small. Auto picks Low on phones and Medium or High elsewhere.
 Art.Limits = {

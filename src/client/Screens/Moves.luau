@@ -1,0 +1,245 @@
+--!strict
+--[[
+	Moves: the book. Every move of every character with its numbers, the combos that always work, what the small words on the
+	tiles mean, and what can be wrong with one. In a training bay a combo can be tried on the spot.
+]]
+
+local CharacterData = require("@game/ReplicatedStorage/Shared/Characters")
+local Choosers = require("./Kit/Choosers")
+local ClientState = require("../Modes/ClientState")
+local Combos = require("@game/ReplicatedStorage/Shared/Combos")
+local Emblem = require("./Shared/Emblem")
+local Labels = require("@game/ReplicatedStorage/Shared/Core/Labels")
+local Lay = require("./Kit/Lay")
+local Look = require("./Kit/Look")
+local Make = require("./Kit/Make")
+local MoveRows = require("./Shared/MoveRows")
+local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Now = require("./Shared/Now")
+local Pages = require("./Kit/Pages")
+local Practice = require("./Shared/Practice")
+local RouteSteps = require("./Shared/RouteSteps")
+local Row = require("./Kit/Row")
+local Scroll = require("./Kit/Scroll")
+local Sign = require("./Kit/Sign")
+local Signs = require("./Signs")
+local Tile = require("./Kit/Tile")
+local Words = require("./Words")
+local Write = require("./Kit/Write")
+
+local TABS = { "Moves", "Combos", "Words", "Effects" }
+
+-- The six, to look something up about anybody. Returns how high it is.
+local function who(page: Pages.Page, chosen: string, top: number, width: number): number
+	local all = CharacterData.all()
+	local gap = 5
+	local size = math.floor(math.min((width - (#all - 1) * gap) / #all, Look.TileHeight + 4))
+	for i, character in all do
+		local tile = Tile.new({
+			Parent = page.Body,
+			Name = `Who{character.Id}`,
+			Chosen = character.Id == chosen,
+			Position = UDim2.fromOffset((i - 1) * (size + gap), top),
+			Size = UDim2.fromOffset(size, size),
+			OnPress = function()
+				page.Keep.Who = character.Id
+				page.Keep.Open = nil
+				page.Keep.Scroll = Vector2.zero
+				page:redraw()
+			end,
+		})
+		Emblem(character.Id, size - 14, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Parent = tile.Face,
+		})
+	end
+	return size
+end
+
+local function combos(page: Pages.Page, scroll: Instance, character: any)
+	for i, route in (Combos :: any)[character.Id] or {} do
+		local canTry = Now.State.InBay and ClientState.State.Character == character.Id
+		local row = Make("Frame", {
+			Name = `Combo{i}`,
+			LayoutOrder = i,
+			Size = UDim2.fromScale(1, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			BackgroundColor3 = if i % 2 == 0 then "Paper" else "Ivory",
+			Parent = scroll,
+		}, { Lay.column(8), Lay.pad(10, 10) })
+		Write.line(row, route.Name, { Font = "Display", TextSize = Look.Big, LayoutOrder = 1 })
+		local steps = Make("Frame", {
+			Name = "Route",
+			LayoutOrder = 2,
+			Size = UDim2.new(1, 0, 0, RouteSteps.Size + RouteSteps.Below),
+			Parent = row,
+		})
+		RouteSteps.draw(steps, character, route.Steps, UDim2.new(), page.Width - 40)
+		Write.text(row, route.Note, { TextSize = Look.Small, LayoutOrder = 3 })
+		if canTry then
+			Tile.new({
+				Parent = row,
+				Text = Words.TryIt,
+				Name = `Try{i}`,
+				LayoutOrder = 4,
+				Color = "Brass",
+				Size = UDim2.fromOffset(150, Look.TileHeight),
+				OnPress = function()
+					Practice.try(character, route)
+					page:close()
+				end,
+			})
+		end
+	end
+end
+
+local function labels(scroll: Instance)
+	local names = {}
+	for name in Labels do
+		table.insert(names, name)
+	end
+	table.sort(names)
+	for i, name in names do
+		local row = Row(
+			{ Size = UDim2.new(1, 0, 0, 56), Name = `Word{i}`, Parent = scroll },
+			{ Index = i, Walkable = true }
+		)
+		Make("TextLabel", {
+			Text = name,
+			TextSize = Look.Tiny,
+			TextColor3 = "Ivory",
+			BackgroundColor3 = "Ebony",
+			Position = UDim2.fromOffset(12, 6),
+			Size = UDim2.fromOffset(0, 20),
+			AutomaticSize = Enum.AutomaticSize.X,
+			Parent = row,
+		}, { Lay.pad(6, 0) })
+		Write.fit(row, (Labels :: any)[name], 11, {
+			TextSize = Look.Small,
+			Position = UDim2.fromOffset(12, 29),
+			Size = UDim2.new(1, -20, 0, 22),
+		})
+	end
+end
+
+local function effects(scroll: Instance)
+	local ids = {}
+	for id in Words.Status do
+		table.insert(ids, id)
+	end
+	table.sort(ids)
+	for i, id in ids do
+		local text = Words.Status[id]
+		local row = Row(
+			{ Size = UDim2.new(1, 0, 0, 60), Name = `Effect{id}`, Parent = scroll },
+			{ Index = i, Walkable = true }
+		)
+		local inlay = Make("Frame", {
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, 12, 0.5, 0),
+			Size = UDim2.fromOffset(42, 42),
+			BackgroundColor3 = "Flag",
+			Parent = row,
+		}, {
+			Make("Frame", {
+				Position = UDim2.fromOffset(2, 2),
+				Size = UDim2.new(1, -4, 1, -4),
+				BackgroundColor3 = "Ebony",
+			}),
+		})
+		Sign(Signs.status(id), {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.5),
+			Size = 36,
+			ZIndex = 2,
+			Parent = inlay,
+		}, { Paper = "Ivory", Main = "Flag" })
+		Write.line(row, text.Name, {
+			Font = "Display",
+			TextSize = Look.Body + 1,
+			Position = UDim2.fromOffset(66, 6),
+			Size = UDim2.new(1, -74, 0, 24),
+		})
+		Write.fit(row, text.Hint, 11, {
+			TextSize = Look.Small,
+			TextColor3 = "Quiet",
+			Position = UDim2.fromOffset(66, 31),
+			Size = UDim2.new(1, -74, 0, 22),
+		})
+	end
+end
+
+return {
+	Title = Words.Pages.Moves,
+	Kind = "Side",
+	Opened = function(page: Pages.Page)
+		page.Keep.Tab = page.Args or "Moves"
+		page.Keep.Who = ClientState.State.Character
+	end,
+	page = function(page: Pages.Page)
+		local tab = page.Keep.Tab
+		Choosers.choice({ Name = "Tab", Parent = page.Body }, TABS, tab, function(new)
+			page.Keep.Tab = new
+			page.Keep.Scroll = Vector2.zero
+			page:redraw()
+		end, Words.MovesTabs)
+		local top = Look.TileHeight + 12
+		local character = CharacterData.get(page.Keep.Who)
+		local isMoves = tab == "Moves"
+		if isMoves or tab == "Combos" then
+			-- Emblems and kit side by side where there is room for both.
+			local oneRow = page.Width > 500
+			local width = if oneRow and isMoves then page.Width * 0.56 else page.Width
+			local high = who(page, character.Id, top, width)
+			if isMoves then
+				Choosers.choice(
+					{
+						Name = "Kit",
+						Position = if oneRow then UDim2.new(0.58, 0, 0, top) else UDim2.fromOffset(0, top + high + 10),
+						Size = UDim2.new(if oneRow then 0.42 else 1, -4, 0, Look.TileHeight),
+						Parent = page.Body,
+					},
+					{ false, true },
+					page.Keep.Awakened == true,
+					function(awakened)
+						page.Keep.Awakened = awakened
+						page.Keep.Open = nil
+						page:redraw()
+					end,
+					Words.Kits
+				)
+			end
+			top += high + 10 + (if isMoves and not oneRow then Look.TileHeight + 10 else 0)
+		end
+		local scroll = Scroll({
+			Position = UDim2.fromOffset(0, top),
+			Size = UDim2.new(1, 0, 1, -top),
+			Gap = 0,
+			Parent = page.Body,
+		}, page.Keep)
+		if isMoves then
+			Write.line(scroll, Names.text(character.Name), {
+				Font = "Display",
+				TextSize = Look.Big,
+				LayoutOrder = 0,
+				Size = UDim2.new(1, 0, 0, 34),
+			})
+			MoveRows.fill(scroll, {
+				Character = character,
+				Awakened = page.Keep.Awakened == true,
+				Open = page.Keep.Open,
+				OnPick = function(id)
+					page.Keep.Open = if page.Keep.Open == id then nil else id
+					page:redraw()
+				end,
+			})
+		elseif tab == "Combos" then
+			combos(page, scroll, character)
+		elseif tab == "Words" then
+			labels(scroll)
+		else
+			effects(scroll)
+		end
+	end,
+}

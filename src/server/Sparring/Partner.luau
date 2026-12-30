@@ -19,6 +19,7 @@ local Fighters = require("../Fight/Fighters")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local MoveReach = require("@game/ReplicatedStorage/Shared/Core/MoveReach")
 local Moves = require("../Fight/Moves")
+local Rules = require("../Fight/Rules")
 local SparringBrain = require("@game/ReplicatedStorage/Shared/Core/SparringBrain")
 
 type Fighter = FightTypes.Fighter
@@ -79,6 +80,7 @@ local function mayTarget(partner: Partner, other: Fighter): boolean
 		and not other.Safe
 		and other.Arena == own.Arena
 		and (other.Team == nil or other.Team ~= own.Team)
+		and (Rules.MayFight == nil or Rules.MayFight(own, other)) -- the lesson: nobody to swing at
 end
 
 local function choose(partner: Partner): Fighter?

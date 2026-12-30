@@ -119,7 +119,7 @@ local function backRankWall(cue: Cue)
 	Fx.debris(at.Position, 16, 22)
 	Fx.squares(at, 8, 14, Look.Ivory)
 	Fx.ring(at, 13, 0.2, Look.White)
-	Fx.badge(cue.Body, "Stunner")
+	Fx.badge(cue.Body, "Brilliant")
 	Sounds.play("WallKnock", at.Position, { Character = "Fischer" })
 end
 

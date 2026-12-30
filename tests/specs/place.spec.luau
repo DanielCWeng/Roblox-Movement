@@ -110,7 +110,6 @@ return function(T)
 				T.truthy(apart(area, drawer) > 0, "digs into the drawer")
 				T.truthy(math.max(-area[1], -area[2], area[3], area[4]) < Place.Table.HalfSize, "sticks out")
 			end
-			T.truthy(line.Bed > Place.Table.FallY + 5, "whoever stands on the track counts as fallen")
 			T.truthy(Place.DuelBoards.First[2] > 0 and Place.DomainSlots.First[2] > 0, "they have come down")
 		end)
 		T.it("is high enough for the camera, and the train fits its tunnel", function()

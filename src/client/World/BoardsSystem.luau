@@ -90,7 +90,7 @@ local function list(part: BasePart)
 			table.insert(lines, { Left = `{i}. {row.Name}`, Right = `{row.Knockouts}` })
 		end
 	else
-		for i, row in ClientState.State.Boards[which] or {} :: { { Name: string, Value: number } } do
+		for i, row in (ClientState.State.Boards[which] or {}) :: { any } do
 			table.insert(lines, { Left = `{i}. {row.Name}`, Right = `{row.Value}` })
 		end
 	end

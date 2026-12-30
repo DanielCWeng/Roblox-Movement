@@ -259,7 +259,7 @@ end
 
 local function badgeOf(blow: Blow): string?
 	if blow.Outcome == "Armoured" then
-		return "Shaky"
+		return "Inaccuracy"
 	elseif blow.Outcome ~= "Hit" then
 		return nil
 	end

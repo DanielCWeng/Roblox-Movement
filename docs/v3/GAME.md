@@ -49,7 +49,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
 - **Running away:** the chase dash. Healing starts only after 8 s without a fight.
-- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating.
+- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating. They only go for people they may hurt: nobody in the lesson, and nobody new while the lesson is on offer (12 s, or until they answer or hit somebody).
 
 ## 5. After a K.O.: one useful sentence
 
@@ -104,7 +104,7 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 | Escape | "When you're down: Q. It costs you clock." | One escape |
 | Awaken | "Your meter is full. G." | Awakened, then 10 s of fun with it |
 
-Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them.
+Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
 
 ## 9. What stays
 

@@ -1,0 +1,33 @@
+--!strict
+--[[
+	PassiveSigns: what a character's always-on trick looks like in the HUD: a few signs with a word beside them. The server
+	tells it with attributes on the model or with Vitals.Passive; a character who shows nothing has nothing here.
+]]
+
+local Signs = require("../Signs")
+
+export type PassiveSign = { Drawing: string, Count: number, Text: string? }
+
+local READ: { [string]: (model: Instance, passive: { [string]: any }) -> PassiveSign? } = {
+	Fischer = function(model)
+		local style = model:GetAttribute("Style") :: string?
+		return if style then { Drawing = Signs.button(style), Count = 1, Text = style } else nil
+	end,
+	Witty = function(model)
+		local wreaths = (model:GetAttribute("Legacy") :: number?) or 0
+		return if wreaths > 0 then { Drawing = Signs.button("Knight"), Count = wreaths } else nil
+	end,
+	Niemann = function(model, passive)
+		local bulbs = model:GetAttribute("Bulbs") :: number?
+		if passive.Name then
+			return { Drawing = Signs.button("Crown"), Count = 1, Text = passive.Name }
+		end
+		return if bulbs then { Drawing = Signs.button("Awaken"), Count = bulbs } else nil
+	end,
+}
+
+-- nil: nothing to show.
+return function(character: string, model: Instance, passive: { [string]: any }): PassiveSign?
+	local read = READ[character]
+	return if read then read(model, passive) else nil
+end

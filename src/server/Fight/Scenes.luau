@@ -82,12 +82,18 @@ end
 -- Full or short
 ------------------------------------------------------------------------------------------------
 
-local function decideShort(owner: string, name: string, cast: { Fighter }): boolean
-	local caster = cast[1]
+-- When this caster had each scene in full. A signature cut may well be the first scene of their life.
+local function fullOnes(caster: Fighter): { [string]: number }
 	local who = (caster.Player or caster) :: any
-	local key = `{owner}.{name}`
 	local mine: { [string]: number } = lastFull[who] or {}
 	lastFull[who] = mine
+	return mine
+end
+
+local function decideShort(owner: string, name: string, cast: { Fighter }): boolean
+	local caster = cast[1]
+	local key = `{owner}.{name}`
+	local mine = fullOnes(caster)
 	local now = os.clock()
 	local settings, new = {}, false
 	for i, fighter in cast do
@@ -117,7 +123,7 @@ end
 local function remember(owner: string, name: string, cast: { Fighter }, short: boolean)
 	local caster = cast[1]
 	if not short then
-		local mine = lastFull[(caster.Player or caster) :: any]
+		local mine = fullOnes(caster)
 		mine[`{owner}.{name}`] = os.clock()
 		if name == "Finisher" then
 			mine.AnyFinisher = os.clock()

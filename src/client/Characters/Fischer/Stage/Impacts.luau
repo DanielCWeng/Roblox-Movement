@@ -89,8 +89,9 @@ end
 function Impacts.eyes(of: number, seconds: number?): Picture
 	return {
 		Paper = INK,
-		Ink = GREY,
+		Ink = WHITE,
 		Edge = INK,
+		EdgeWidth = 0.035, -- this close, a wider line of brows and hair would cover the face
 		Eyes = INK,
 		Close = { Of = of, Part = "Head", Studs = 1.8, Fov = 40, Side = 6, Around = 0.78 },
 		Point = { Of = of, Part = "Head" },

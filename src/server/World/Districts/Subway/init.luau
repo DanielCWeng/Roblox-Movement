@@ -21,10 +21,16 @@ return function(folder: Instance, at: CFrame)
 		Entrance(bench:model(`Entrance{index}`), entrance)
 		Hall(bench:model(`Hall{index}`), entrance, index)
 	end
-	for index, station in plan.Stations do
-		Station(bench:model(`Station{index}`), station, index)
+	-- Deep: nobody on the table can see it, not even down the stairs (client/World/FarDetailSystem).
+	local function deep(name: string): Bench.Bench
+		local own = bench:model(name)
+		own.Folder:SetAttribute("Deep", true)
+		return own
 	end
-	Tunnel(bench:model("Tunnel"))
-	LostProperty(bench:model("LostProperty"))
+	for index, station in plan.Stations do
+		Station(deep(`Station{index}`), station, index)
+	end
+	Tunnel(deep("Tunnel"))
+	LostProperty(deep("LostProperty"))
 	Hull(bench:model("Hull"))
 end

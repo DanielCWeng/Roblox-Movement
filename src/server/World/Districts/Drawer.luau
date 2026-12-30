@@ -25,6 +25,7 @@ local LOST: { { any } } = {
 
 return function(folder: Instance, at: CFrame)
 	local plan = Config.Place.Drawer
+	folder:SetAttribute("Deep", true) -- not to be seen from the table: client/World/FarDetailSystem
 	local bench = Bench.new(folder, at * CFrame.new(plan.At[1], plan.At[2], plan.At[3]), Config.Place.Seed)
 	local x, z, high = plan.Size[1], plan.Size[3], plan.Size[2]
 	bench:stand(x + 4, 1, z + 4, 0, -1, 0, "Maple", { Material = Enum.Material.WoodPlanks })

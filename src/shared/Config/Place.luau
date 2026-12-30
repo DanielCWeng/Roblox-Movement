@@ -247,9 +247,9 @@ Place.FarDetail = {
 	Always = 420, -- what may be seen from farther than this is never switched
 	Cell = 32, -- studs: the cubes whose parts come and go together
 	Slack = 10,
-	Below = 60, -- studs from which the subway isn't drawn from above, nor the town from below
+	Below = 40, -- from how far one looks down the stairs of the subway, or up them
 	EverySeconds = 0.15,
-	PerFrame = 250, -- parts that go; what comes near comes at once
+	PerFrame = 400, -- parts that go; what comes near comes at once
 }
 
 Place.Streaming = { MinRadius = 192, TargetRadius = 640 }

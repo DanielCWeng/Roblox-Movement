@@ -48,14 +48,15 @@ return function(T: any)
 		local y = (spot[3] or 0) + 0.5
 		local at = Vector3.new(spot[1], y, spot[2])
 		cast:become(ann, "Gotham", CFrame.lookAt(at, Vector3.new(0, y, -1)))
-		arena:frames(120)
+		arena:frames(150) -- until everything far away has gone
 		local eye = space.CurrentCamera.CFrame.Position
 		local drawn, worst, across = {}, 0, 0
 		local below = eye.Y < -1
 		for _, part in space:GetDescendants() do
 			if part:IsA("BasePart") and part.Transparency < 1 and part.LocalTransparencyModifier < 1 then
 				table.insert(drawn, part)
-				across += if (part.Position.Y < -5) ~= below then 1 else 0
+				local other = part:FindFirstAncestor("Place") and (part.Position.Y < -5) ~= below
+				across += if other then 1 else 0
 			end
 		end
 		for i = 1, LOOKS do

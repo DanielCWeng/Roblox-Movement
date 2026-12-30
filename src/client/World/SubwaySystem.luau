@@ -129,6 +129,8 @@ local function step()
 	local aboard = riding or (under and not onRoof and train.Stands and Carriage.holds(real, where))
 
 	local at = if riding then CARRIAGE else real
+	-- Nobody on the table can see it.
+	car.Model.Parent = if workspace.CurrentCamera.CFrame.Position.Y < -Config.Place.Table.Depth then workspace else nil
 	local platforms = PLAN.Stations[train.Station].Platforms
 	local function open(side: number): number
 		return if not riding and table.find(platforms, side) then train.Doors else 0
@@ -154,7 +156,9 @@ local function step()
 	if under then
 		announce(train, at)
 	end
-	sing(train, at, riding)
+	if car.Model.Parent then
+		sing(train, at, riding)
+	end
 end
 
 local function humming(): Sound

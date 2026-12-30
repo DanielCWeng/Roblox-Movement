@@ -11,7 +11,15 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Hidden = require("./Hidden")
 local Quality = require("../Fx/Quality")
 
-type Group = { Middle: Vector3, Reach: number, Below: boolean, Away: boolean, Parts: { [BasePart]: true } }
+-- Across: from how far it is drawn for somebody on the other side of the table top.
+type Group = {
+	Middle: Vector3,
+	Reach: number,
+	Across: number,
+	Below: boolean,
+	Away: boolean,
+	Parts: { [BasePart]: true },
+}
 
 local RULE = Config.Place.FarDetail
 local WHY = "Far"
@@ -38,6 +46,18 @@ local function reachOf(part: BasePart, detail: number): number?
 	return reach
 end
 
+-- What no stairs look down to isn't there at all for the town.
+local function isDeep(item: Instance): boolean
+	local node = item.Parent
+	while node do
+		if node:GetAttribute("Deep") then
+			return true
+		end
+		node = node.Parent
+	end
+	return false
+end
+
 local function add(item: Instance, detail: number)
 	if not item:IsA("BasePart") or groupOf[item] or item.Transparency >= 1 then
 		return
@@ -46,16 +66,24 @@ local function add(item: Instance, detail: number)
 	local below = item.Position.Y + item.Size.Y / 2 < 0.2 and item.Position.Y < TABLE
 	local reach = reachOf(item, detail) or if below then RULE.Always else nil
 	local model = item:FindFirstAncestorWhichIsA("Model")
-	if not reach or (model and CollectionService:HasTag(model, "Throwable")) then
+	if not reach or (model and not below and CollectionService:HasTag(model, "Throwable")) then
 		return
 	end
+	local across = if below and isDeep(item) then -math.huge else math.min(reach, RULE.Below)
 	local cell = RULE.Cell
 	local at = item.Position / cell
 	local x, y, z = math.round(at.X), math.round(at.Y), math.round(at.Z)
-	local key = `{x} {y} {z} {reach} {below}`
+	local key = `{x} {y} {z} {reach} {across} {below}`
 	local group = groups[key]
 	if not group then
-		group = { Middle = Vector3.new(x, y, z) * cell, Reach = reach, Below = below, Away = false, Parts = {} }
+		group = {
+			Middle = Vector3.new(x, y, z) * cell,
+			Reach = reach,
+			Across = across,
+			Below = below,
+			Away = false,
+			Parts = {},
+		}
 		groups[key] = group
 	end
 	group.Parts[item], groupOf[item] = true, group
@@ -83,7 +111,7 @@ end
 
 local function shouldBeAway(group: Group, eye: Vector3): boolean
 	local far = (eye - group.Middle).Magnitude - RULE.Cell * 0.75
-	local reach = if group.Below == (eye.Y < TABLE) then group.Reach else math.min(group.Reach, RULE.Below)
+	local reach = if group.Below == (eye.Y < TABLE) then group.Reach else group.Across
 	return far > reach + (if group.Away then 0 else RULE.Slack)
 end
 

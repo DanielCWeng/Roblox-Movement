@@ -59,7 +59,7 @@ return Types.character({
 			Startup = 14,
 			Active = 1,
 			Recovery = 14,
-			Cooldown = 11,
+			Cooldown = 10,
 			Family = "Projectile",
 			Hit = { Damage = 9, Stun = 48, Stop = 6, Guard = 18, Push = { Distance = 4, Frames = 8 } },
 			Labels = { "SHOW MOVE", "BOUNCES" },
@@ -80,7 +80,7 @@ return Types.character({
 			Startup = 20,
 			Active = 6,
 			Recovery = 14,
-			Cooldown = 15,
+			Cooldown = 13,
 			Family = "Area",
 			Hit = {
 				Damage = 9,
@@ -110,7 +110,7 @@ return Types.character({
 			Startup = 22,
 			Active = 4,
 			Recovery = 16,
-			Cooldown = 15,
+			Cooldown = 13,
 			Hit = {
 				Damage = 11,
 				Down = 52,
@@ -154,7 +154,7 @@ return Types.character({
 			Startup = 14,
 			Active = 14,
 			Recovery = 18,
-			Cooldown = 16,
+			Cooldown = 14,
 			Hit = {
 				Damage = 11,
 				Down = 48,

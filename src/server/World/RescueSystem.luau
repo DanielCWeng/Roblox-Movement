@@ -1,7 +1,7 @@
 --!strict
 --[[
 	RescueSystem: whoever is off the map after all: under the table, or outside the wall nobody sees. A player is knocked out
-	after half a second there and comes back like after any K.O.; whoever pushed them gets it. A dummy or partner is put back. Owner: MAP.
+	and comes back like after any K.O.; whoever pushed them gets it. A dummy or partner is put back. Owner: MAP.
 	Under the table there are rooms (Core/Underground): whoever slips through a wall of one comes back into it.
 ]]
 
@@ -64,7 +64,7 @@ local function look(fighter: Fighter)
 		if room and os.clock() - since >= RULES.AstraySeconds then
 			astray[fighter] = nil
 			Fighters.place(fighter, Place.freeSpot(CFrame.new(room)))
-		elseif not room and at.Y < TABLE.FallY and lost(fighter) then
+		elseif not room and at.Y < TABLE.FallY then
 			knockOut(fighter, at)
 		end
 	end

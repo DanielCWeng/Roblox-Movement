@@ -44,10 +44,10 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
-| 1 | **Flicked Pawn** `FlickedPawn` | 14 / 1 / 14 | 9 | stun 48, pushed 4 | block, guard 18, no parry | 11 s | - |
-| 2 | **Folding Boards** `FoldingBoards` | 20 / 6 / 14 | 9 | stun 50 | block, guard 30, no parry | 15 s | - |
-| 3 | **Speaks for Itself** `SpeaksForItself` | 22 / 4 / 16 | 11 | down 52, 16 away, 6 up | can't block | 15 s | finisher |
-| 4 | **Grand Entrance** `GrandEntrance` | 14 / 14 / 18 | 11 | down 48, 18 away, 5 up | block, guard 35 | 16 s | moves 30; finisher |
+| 1 | **Flicked Pawn** `FlickedPawn` | 14 / 1 / 14 | 9 | stun 48, pushed 4 | block, guard 18, no parry | 10 s | - |
+| 2 | **Folding Boards** `FoldingBoards` | 20 / 6 / 14 | 9 | stun 50 | block, guard 30, no parry | 13 s | - |
+| 3 | **Speaks for Itself** `SpeaksForItself` | 22 / 4 / 16 | 11 | down 52, 16 away, 6 up | can't block | 13 s | finisher |
+| 4 | **Grand Entrance** `GrandEntrance` | 14 / 14 / 18 | 11 | down 48, 18 away, 5 up | block, guard 35 | 14 s | moves 30; finisher |
 | R | **No Comment** `NoComment` | 4 / 36 / 20 | - | - | - | 15 s | catches melee, projectile, summon |
 | awake 1 | **Rapid Fire** `RapidPawns` | 12 / 25 / 10 | 5 × 3.4 | stun 34, pushed 2 | block, guard 60, no parry | 9 s | - |
 | awake 2 | **Curtain Call** `CurtainCall` | 20 / 30 / 12 | 5 + 11 | down 54, 12 away, 9 up | block, guard 70, no parry | 13 s | - |

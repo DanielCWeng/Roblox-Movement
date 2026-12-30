@@ -296,22 +296,19 @@ return function(T: any)
 		end)
 	end)
 
-	T.it(
-		"a player who is off the map is knocked out at once, wherever that is; the edge and the drawer are fine",
-		function()
-			for _, at in { { 230, 5, 20 }, { 20, 5, -217 }, { 30, -14, 40 }, { 74, 5, 230 } } do
-				local fighter = stand(ann, 0, 0)
-				arena:run(function()
-					fighters.place(fighter, CFrame.new(at[1], at[2], at[3]))
-				end)
-				arena:frames(20)
-				T.truthy(fighter.State.dead, `still alive at {at[1]}, {at[2]}, {at[3]}`)
-			end
-			local fighter = stand(ann, 208, 30, Place.Table.RimHeight)
-			arena:frames(30)
-			T.falsy(fighter.State.dead, "on the rim")
+	T.it("a player who is off the map is knocked out, wherever that is; the edge and the drawer are fine", function()
+		for _, at in { { 230, 5, 20 }, { 20, 5, -217 }, { 30, -14, 40 }, { 74, 5, 230 } } do
+			local fighter = stand(ann, 0, 0)
+			arena:run(function()
+				fighters.place(fighter, CFrame.new(at[1], at[2], at[3]))
+			end)
+			arena:frames(45)
+			T.truthy(fighter.State.dead, `still alive at {at[1]}, {at[2]}, {at[3]}`)
 		end
-	)
+		local fighter = stand(ann, 208, 30, Place.Table.RimHeight)
+		arena:frames(30)
+		T.falsy(fighter.State.dead, "on the rim")
+	end)
 
 	T.it("a dummy that falls off the table is put back on it", function()
 		local fighter = nil

@@ -29,6 +29,7 @@ local APART = 60 -- studs between two of them: rays only meet the map, but keep 
 local MOST_SECONDS = 180 -- a fight longer than this counts as a draw
 local HELPLESS_SECONDS = 7 -- out of action for so long outside a scene: something has hung
 local CAST_SECONDS = 12
+local QUIET_SECONDS = 20 -- nobody hits anybody for so long: is one of them stuck?
 local STRAYED = 50 -- studs from the middle of their arena: put back into it, the empty map ends somewhere
 local FREE_FRAMES = 6 -- able to act for so long ends a combo
 
@@ -68,7 +69,7 @@ type Side = {
 	LastCast: any,
 	Awakened: boolean,
 }
-type Fight = { Spot: number, Sides: { Side }, Began: number, Winner: number?, EndedAt: number?, Told: boolean }
+type Fight = { Spot: number, Sides: { Side }, Began: number, Winner: number?, EndedAt: number?, LastBlow: number }
 
 local wins: { [string]: { [string]: { Won: number, Lost: number, Drawn: number } } } = {}
 local lengths: { number } = {}
@@ -138,10 +139,11 @@ local function sourceOf(id: string, move: string): any
 end
 
 events.Hurt:Connect(function(victim, amount, source, by)
-	local side, other = sideOf(victim)
-	if not side or not other then
+	local side, other, fight = sideOf(victim)
+	if not side or not other or not fight then
 		return
 	end
+	fight.LastBlow = stage:now()
 	if by == other.Fighter then
 		sourceOf(other.Id, source).Damage += amount
 		other.Dealt += amount
@@ -219,7 +221,8 @@ local function begin(spot: number, pair: { string })
 	run(function()
 		local a, b = add(1), add(2)
 		a.Partner.Rival, b.Partner.Rival = b.Fighter, a.Fighter
-		fights[spot] = { Spot = spot, Sides = { a, b }, Began = stage:now(), Winner = nil, EndedAt = nil, Told = false }
+		fights[spot] =
+			{ Spot = spot, Sides = { a, b }, Began = stage:now(), Winner = nil, EndedAt = nil, LastBlow = stage:now() }
 	end)
 end
 
@@ -258,9 +261,33 @@ local function keepInside(fight: Fight)
 	end
 end
 
+local function describe(side: Side): string
+	local fighter, brain = side.Fighter, side.Partner.Brain
+	local at = fighter.Root.Position
+	return string.format(
+		"%s (%.0f %.0f %.0f), %s, %s, hidden %s, sees somebody %s, can act %s, holds %s, safe %s, arena %s",
+		side.Id,
+		at.X,
+		at.Y,
+		at.Z,
+		brain.phase,
+		if fighter.Cast then fighter.Cast.MoveId else "no move",
+		tostring(fighter.Model:GetAttribute("Hidden") == true),
+		tostring(side.Partner.Target ~= nil),
+		tostring((state.canAct(fighter.State, fighters.time(fighter)))),
+		if next(fighter.Held) then tostring(next(fighter.Held)) else "nothing",
+		tostring(fighter.Safe),
+		fighter.Arena
+	)
+end
+
 local function look(fight: Fight)
 	local now = stage:now()
 	keepInside(fight)
+	if now - fight.LastBlow > QUIET_SECONDS then
+		note(fight, `quiet for {QUIET_SECONDS} s: {describe(fight.Sides[1])}; {describe(fight.Sides[2])}`)
+		fight.LastBlow = now
+	end
 	for i, side in fight.Sides do
 		local fighter, other = side.Fighter, fight.Sides[3 - i]
 		if fighter.State.dead then

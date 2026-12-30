@@ -103,7 +103,7 @@ return Types.character({
 			Startup = 18,
 			Active = 3,
 			Recovery = 24,
-			Cooldown = 15,
+			Cooldown = 14,
 			Family = "Grab",
 			Hit = {
 				Damage = 14,

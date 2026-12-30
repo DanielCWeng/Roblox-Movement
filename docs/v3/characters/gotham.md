@@ -42,7 +42,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Knight Fork** `KnightFork` | 14 / 16 / 12 | 2 + 2 + 5 | stun 44 | block, guard 35 | 12 s | moves 12 |
-| 2 | **THE ROOOOK!** `TheRook` | 18 / 3 / 24 | 14 | down 55, 6 away, 2 up | can't block | 15 s | finisher |
+| 2 | **THE ROOOOK!** `TheRook` | 18 / 3 / 24 | 14 | down 55, 6 away, 2 up | can't block | 14 s | finisher |
 | 3 | **En Passant** `EnPassant` | 8 / 34 / 12 | 5 + 6 | down 42, 9 away, 3 up | block, guard 36 | 14 s | i-frames 5 to 15; moves 13 |
 | 4 | **Counter-Gambit** `CounterGambit` | 4 / 36 / 22 | - | - | - | 18 s | catches melee, grab, summon |
 | R | **Takeback** `Takeback` | 0 / 1 / 3 | - | - | - | 2.5 s | - |

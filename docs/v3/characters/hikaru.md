@@ -36,14 +36,14 @@ sentence to somebody else.
 <!-- numbers -->
 **90 health, walks 18, sprints 29, difficulty 5 of 5.** Frames at 60 per second.
 
-M1 string (startup/active/recovery, damage): 9/3/10, 3 · 9/3/10, 3 · 10/3/12, 3 · 14/4/24, 4
+M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12, 3 · 14/4/24, 4
 
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
-| 1 | **Takes** `Takes` | 16 / 20 / 12 | 4 + 7 | down 44, 3 away, 9 up | block, guard 30, no parry | 13 s | - |
+| 1 | **Takes** `Takes` | 16 / 20 / 12 | 4 + 7 | down 44, 3 away, 9 up | block, guard 30, no parry | 15 s | - |
 | 2 | **King Toss** `KingToss` | 16 / 4 / 20 | 13 | down 52, 38 away, 7 up | can't block | 17 s | finisher |
-| 3 | **Bullet Brawl** `BulletBrawl` | 14 / 78 / 16 | 52 × 0.25 + 3 | down 44, 14 away, 4 up | block, guard 83.2 | 16 s | - |
-| 4 | **Increment** `Increment` | 13 / 26 / 12 | 4 + 6 | stun 42 | block, guard 35 | 14 s | moves 9 |
+| 3 | **Bullet Brawl** `BulletBrawl` | 14 / 78 / 16 | 52 × 0.25 + 3 | down 44, 14 away, 4 up | block, guard 83.2 | 18 s | - |
+| 4 | **Increment** `Increment` | 13 / 26 / 12 | 4 + 6 | stun 42 | block, guard 35 | 17 s | moves 9 |
 | R | **Premove** `Premove` | 8 / 4 / 6 | - | - | - | 9 s | i-frames 7 to 13 |
 | awake 1 | **Fifteen Arrows** `ArrowStorm` | 18 / 39 / 14 | 16 | down 48, 10 away, 6 up | block, guard 40, no parry | 13 s | - |
 | awake 2 | **King, Launched** `KingLaunch` | 22 / 1 / 18 | 19 | down 56, 14 away, 8 up | block, guard 55, no parry | 16 s | finisher |

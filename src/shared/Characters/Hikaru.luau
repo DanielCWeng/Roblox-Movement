@@ -16,13 +16,13 @@ return Types.character({
 	Meter = "Eval",
 	Passive = {
 		Name = "Time Edge",
-		Hint = "He has already moved: the first punch of an enemy's string misses him. Comes back after 12 seconds.",
-		Params = { RechargeSeconds = 12, Against = { "M1" }, StepStuds = 3 },
+		Hint = "He has already moved: the first punch of an enemy's string misses him. Comes back after 15 seconds.",
+		Params = { RechargeSeconds = 15, Against = { "M1" }, StepStuds = 3 },
 	},
 	M1 = {
 		Hint = "The fastest hands. Short reach, small damage, first to the punch.",
 		Hits = {
-			[1] = { Startup = 9, Damage = 3, Stun = 34 },
+			[1] = { Startup = 10, Damage = 3, Stun = 34 },
 			[2] = { Startup = 9, Damage = 3, Stun = 36 },
 			[3] = { Startup = 10, Damage = 3, Stun = 41 },
 			[4] = { Startup = 14, Damage = 4 },
@@ -63,7 +63,7 @@ return Types.character({
 			Startup = 16,
 			Active = 20,
 			Recovery = 12,
-			Cooldown = 13,
+			Cooldown = 15,
 			Family = "Projectile",
 			Hits = {
 				{ Damage = 4, Stun = 44, Stop = 4, Guard = 15, Parryable = false },
@@ -158,7 +158,7 @@ return Types.character({
 			Startup = 14,
 			Active = 78,
 			Recovery = 16,
-			Cooldown = 16,
+			Cooldown = 18,
 			Every = 1.5,
 			Hit = {
 				Damage = 0.25,
@@ -183,7 +183,7 @@ return Types.character({
 			Startup = 13,
 			Active = 26,
 			Recovery = 12,
-			Cooldown = 14,
+			Cooldown = 17,
 			Hits = {
 				{
 					Damage = 4,

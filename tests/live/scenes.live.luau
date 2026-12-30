@@ -19,10 +19,6 @@ return function(T)
 	local watcher = arena.stage:player()
 	local screen = arena.stage:module(watcher, "ScenePlayer")
 	local lighting = watcher.client:service("Lighting")
-	-- Past the title, which has the camera first: seen from there a costume is only its large parts.
-	arena.stage:advance(1)
-	watcher:fire("Ask", { Name = "Begin" })
-	arena.stage:advance(2)
 
 	local function own(): any
 		for _, fighter in arena.fighters.all() do

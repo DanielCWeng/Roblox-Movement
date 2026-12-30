@@ -2,6 +2,7 @@
 -- Now that he is paying attention: Every Table, Simplify, Queen Trade, Zugzwang.
 
 local Animator = require("../../../Anim/Animator")
+local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
@@ -224,7 +225,7 @@ local function zugzwang(cue: Cue)
 	if not (move and move.Hit) then
 		return
 	end
-	local chair = Pieces.prop("Chair", 4.4, { Color = LACQUER, Trim = GOLD })
+	local chair = Chair.new()
 	local clock = Pieces.prop("Clock", 1.5, { Color = IVORY, Trim = GOLD })
 	for _, prop in { chair, clock } do
 		prop:PivotTo(Pool.Away)
@@ -235,7 +236,7 @@ local function zugzwang(cue: Cue)
 	Sounds.play("Piece", body.Root, OWN)
 	cue.Maid:Add(Hands.draw(body, move.Startup + move.Active + move.Recovery, function()
 		local at = Marble.stand(body)
-		chair:PivotTo(at * CFrame.new(0, 0, 0.95))
+		chair:PivotTo(Chair.at(at))
 		clock:PivotTo(at * CFrame.new(-2.5, 0, -0.6) * CFrame.Angles(0, 0.5, 0))
 	end))
 	for _ = 1, 3 do

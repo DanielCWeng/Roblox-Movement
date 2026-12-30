@@ -3,6 +3,7 @@
 
 local Clip = require("../../../Anim/Clip")
 local Posture = require("../../../Anim/Posture")
+local Seat = require("./Seat")
 local Slouch = require("./Slouch")
 
 local clip, with = Clip.new, Posture.with
@@ -169,17 +170,11 @@ local HeldByCollar = clip(40, {
 }, { Face = "Shock" })
 
 -- Zugzwang: sits down, leans back, opens a hand: after you.
-local SITS = {
-	Root = { 14, 0, 0, 0, -0.95, 0.75 },
-	Waist = { 6, 0, 0 },
-	Look = { -2, 0, 4 },
-	LeftHand = { -1.5, 3.05, 0.2, -1, -0.2, 0.6 },
-	RightHand = { 1.45, 3.2, 0.1, 1, -0.2, 0.6 },
-	LeftFoot = { -0.55, -1.15, 0, 10, 6 },
-	RightFoot = { 0.6, -0.85, 0, 0, -8 },
-}
-local AFTER_YOU =
-	with(SITS, { RightHand = { 1.55, 3.35, -1.7, 0.8, -0.8, 0.2 }, RightWrist = { 50, 0, 30 }, Look = { 2, 0, 8 } })
+local SITS = with(Seat.Sits, { Root = { 12, 0, 0, 0, Seat.Hips[2], 0.8 }, Waist = { 4, 0, 0 }, Look = { -2, 0, 4 } })
+local AFTER_YOU = with(
+	with(SITS, Seat.seated({ RightHand = { 1.15, 3.3, -2.3, 0.8, -0.8, 0.2 } })),
+	{ RightWrist = { 50, 0, 30 }, Look = { 2, 0, 8 } }
+)
 local Zugzwang = clip(46, {
 	{ 0, SLOUCH },
 	{ 14, SITS, "InOut" },

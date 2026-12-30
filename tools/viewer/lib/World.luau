@@ -12,6 +12,7 @@ local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 
 local ClassDb = require("./ClassDb")
+local Fonts = require("./Fonts")
 local Humanoids = require("./Humanoids")
 local Instances = require("./Instances")
 local Machine = require("./Machine")
@@ -173,6 +174,7 @@ end
 
 -- Starts the server's scripts.
 function World:start()
+	Fonts.load()
 	self.started = true
 	local server = self.server
 	server.inbox = {}

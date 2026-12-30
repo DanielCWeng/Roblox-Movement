@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("./ClientTypes")
+local Clocks = require("./Control/Clocks")
 local Events = require("./Events")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
@@ -13,6 +14,7 @@ type Body = ClientTypes.Body
 local Bodies = {}
 
 local byId: { [number]: Body } = {}
+local lastFigure = 0
 
 local function add(model: Model)
 	local root = model:WaitForChild("HumanoidRootPart", 10) :: BasePart?
@@ -21,7 +23,7 @@ local function add(model: Model)
 	if not (root and humanoid and id and model.Parent) then
 		return
 	end
-	local player = Players:GetPlayerFromCharacter(model)
+	local player = Players:GetPlayerByUserId((model:GetAttribute("UserId") or 0) :: number)
 	local body: Body = {
 		Id = id,
 		Model = model,
@@ -108,9 +110,31 @@ function Bodies.double(body: Body, parent: Instance, maid: ClientTypes.Maid): Bo
 	return double
 end
 
+-- A figure that is no fighter: move list, character select. It has its own time and poses like everybody; ids below zero.
+function Bodies.figure(model: Model, character: string, maid: ClientTypes.Maid): Body
+	lastFigure -= 1
+	local body: Body = {
+		Id = lastFigure,
+		Model = model,
+		Root = model:WaitForChild("HumanoidRootPart") :: BasePart,
+		Humanoid = model:WaitForChild("Humanoid") :: Humanoid,
+		Character = Characters.get(character),
+		Player = nil,
+		IsLocal = false,
+		Costume = {},
+		Maid = maid,
+	}
+	byId[body.Id] = body
+	maid:Add(function()
+		byId[body.Id] = nil
+		Clocks.forget(body.Id)
+	end)
+	return body
+end
+
 -- The body's own time in seconds: stands still in hitstop, slow in slow motion. Poses and effects follow this.
-function Bodies.time(_body: Body): number
-	return os.clock()
+function Bodies.time(body: Body): number
+	return Clocks.time(body.Id)
 end
 
 return Bodies

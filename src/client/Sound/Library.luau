@@ -76,6 +76,43 @@ local Library: { [string]: Sound } = {
 		Layers = { { Ids = { 9119661508 } }, { Ids = { 9113804573 }, Volume = 0.6 } },
 	},
 
+	WoodFall = {
+		Group = "Fight",
+		Layers = { { Ids = wood, Pitch = 0.6 }, { Ids = { 9120871244 }, Volume = 0.4, Pitch = 1.3 } },
+	},
+	Rumble = { Group = "Fight", Range = 160, Layers = { { Ids = { 9119661508 }, Volume = 0.8, Pitch = 0.6 } } },
+
+	-- For scenes.
+	Relay = { Group = "Scene", PitchSpread = 0, Layers = { { Ids = click, Volume = 0.9, Pitch = 0.7 } } },
+	Shutter = {
+		Group = "Scene",
+		PitchSpread = 0,
+		Layers = { { Ids = click, Pitch = 1.3 }, { Ids = click, Pitch = 0.9, Delay = 0.06 } },
+	},
+	ClockSlap = {
+		Group = "Scene",
+		Range = 300,
+		PitchSpread = 0,
+		Layers = { { Ids = wood, Pitch = 0.7 }, { Ids = click, Pitch = 0.9 }, { Ids = { 9120871244 }, Volume = 0.5 } },
+	},
+	SceneImpact = {
+		Group = "Scene",
+		Range = 400,
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9120871244 }, Pitch = 0.7 },
+			{ Ids = { 9119661508 }, Pitch = 0.7 },
+			{ Ids = wood, Pitch = 0.45 },
+			{ Ids = crack, Volume = 0.7, Delay = 0.02 },
+		},
+	},
+	Riser = {
+		Group = "Scene",
+		PitchSpread = 0,
+		Layers = { { Ids = { 9113804573 }, Volume = 0.5, Pitch = 0.6 }, { Ids = whoosh, Volume = 0.4, Pitch = 0.5 } },
+	},
+	SceneNote = { Group = "Scene", PitchSpread = 0, Layers = { { Ids = { 9113804436 }, Volume = 0.5, Pitch = 0.5 } } },
+
 	Debris = { Group = "World", Layers = { { Ids = { 9114221862 }, Volume = 0.6 } } },
 	WoodBreak = { Group = "World", Layers = { { Ids = { 9120871244 }, Volume = 0.8 }, { Ids = crack, Volume = 0.4 } } },
 	GlassBreak = { Group = "World", Layers = { { Ids = { 9114591515 }, Volume = 0.8 } } },

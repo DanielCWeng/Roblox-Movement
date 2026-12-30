@@ -1,0 +1,137 @@
+--!strict
+--[[
+	SharedEffects: what a move looks like if its character brings nothing of their own. Owner: CORE_KIT.
+	The same names and the same kind of functions as in client/Characters/<Id>/Effects.luau: a good place to copy from.
+]]
+
+local Build = require("../Model/Build")
+local ClientTypes = require("../ClientTypes")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Fx = require("../Fx/Fx")
+local Pieces = require("../Model/Pieces")
+
+type Cue = ClientTypes.Cue
+
+local COLORS = Config.Art.Colors
+local TRAIL_SECONDS = 0.14
+local LEAD = 5 -- frames before the contact at which the ribbon begins
+
+local function main(cue: Cue): Color3
+	return Build.rgb(cue.Body.Character.Colors.Main)
+end
+
+-- A ribbon behind a hand or foot, from shortly before the contact to the end of the active frames.
+local function swing(limbs: { string }, wide: number): ClientTypes.Effect
+	return function(cue)
+		local move = cue.Move
+		if not move then
+			return
+		end
+		cue:Wait(math.max(0, move.Startup - LEAD))
+		for _, name in limbs do
+			local limb = cue.Body.Model:FindFirstChild(name) :: BasePart?
+			if limb then
+				Fx.trail(
+					limb,
+					Vector3.new(0, -wide / 2, 0),
+					Vector3.new(0, wide / 2, 0),
+					main(cue),
+					TRAIL_SECONDS,
+					cue.Maid
+				)
+			end
+		end
+	end
+end
+
+local function downslam(cue: Cue)
+	local victim = cue.Victim
+	if victim then
+		local floor = victim.Root.Position - Vector3.new(0, 2.8, 0)
+		Fx.crack(floor, 5)
+		Fx.ring(Fx.down(floor + Vector3.new(0, 0.3, 0)), 11, 0.25, main(cue))
+		Fx.dust(floor, 5)
+	end
+end
+
+-- A pawn that flies end over end: for shots without a Look of their own. Data.Each is called with the place in every frame.
+local function shot(cue: Cue)
+	local pawn = Pieces.piece("Pawn", 1.6, { Color = main(cue) })
+	pawn.Parent = workspace:FindFirstChild("Effects")
+	cue.Maid:Add(pawn)
+	local spin = 0
+	cue.Data.Each(function(at: CFrame, dt: number)
+		spin += dt * 14
+		pawn:PivotTo(at * CFrame.Angles(-spin, 0, 0) * CFrame.new(0, -0.8, 0))
+	end)
+end
+
+local function shotEnd(cue: Cue)
+	Fx.squares(cue.At, 8, 14, main(cue))
+end
+
+-- A pawn as high as the minion, hopping along.
+local function minion(cue: Cue)
+	local height = cue.Data.Height or 3
+	local pawn = Pieces.piece("Pawn", height, { Color = main(cue) })
+	pawn.Parent = workspace:FindFirstChild("Effects")
+	cue.Maid:Add(pawn)
+	local walked, last = 0, cue.At.Position
+	cue.Data.Each(function(at: CFrame)
+		walked += (at.Position - last).Magnitude
+		last = at.Position
+		pawn:PivotTo(at * CFrame.new(0, math.abs(math.sin(walked * 1.2)) * 0.5 - height / 2, 0))
+	end)
+end
+
+-- A square under the feet for as long as the status lasts. The signs over the health bar belong to the interface.
+local function mark(color: { number }): ClientTypes.Effect
+	return function(cue)
+		local body = cue.Body
+		local bars: { BasePart } = {}
+		local folder = Instance.new("Folder")
+		folder.Name = "Status"
+		folder.Parent = workspace:FindFirstChild("Effects")
+		cue.Maid:Add(folder)
+		for i = 1, 4 do
+			local bar = Build.part(
+				"Block",
+				Vector3.new(3.4, 0.08, 0.22),
+				CFrame.identity,
+				Build.rgb(color),
+				{ Material = Enum.Material.Neon }
+			)
+			bar.Anchored = true
+			bar.Parent = folder
+			bars[i] = bar
+		end
+		cue.Data.Each(function()
+			local feet = CFrame.new(body.Root.Position - Vector3.new(0, 2.9, 0))
+			for i, bar in bars do
+				bar.CFrame = feet * CFrame.Angles(0, math.rad(90 * i), 0) * CFrame.new(0, 0, 1.6)
+			end
+		end)
+	end
+end
+
+return {
+	M1_1 = swing({ "LeftHand" }, 0.9),
+	M1_2 = swing({ "RightHand" }, 0.9),
+	M1_3 = swing({ "LeftHand" }, 1.1),
+	M1_4 = swing({ "RightHand", "LeftHand" }, 1.1),
+	M1_Uppercut = swing({ "RightHand" }, 1.3),
+	M1_Downslam = swing({ "RightHand", "LeftHand" }, 1.3),
+	M1_DownslamHit = downslam,
+	DashStrike = swing({ "RightHand" }, 1.3),
+
+	Shot = shot,
+	ShotEnd = shotEnd,
+	Minion = minion,
+
+	StatusZugzwang = mark(COLORS.Ivory),
+	StatusPinned = mark(COLORS.Brass),
+	StatusTilted = mark(COLORS.Flag),
+	StatusSlowed = mark(COLORS.Sky),
+	StatusMisfire = mark(COLORS.Ink),
+	StatusTraded = mark(COLORS.Maple),
+} :: { [string]: ClientTypes.Effect }

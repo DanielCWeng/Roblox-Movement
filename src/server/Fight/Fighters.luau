@@ -156,6 +156,7 @@ function Fighters.spawn(spawn: Spawn): Fighter
 	end
 
 	if player then
+		model:SetAttribute("UserId", player.UserId) -- clients may see the model before they see player.Character
 		player.Character = model
 	end
 	root.CFrame = rootAt(root, humanoid, spawn.At)

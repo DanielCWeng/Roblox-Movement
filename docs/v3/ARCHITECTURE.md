@@ -79,7 +79,9 @@ A system that fails is reported and left out; the others run. Only `*System` mod
 | Character + 1 | Control/ControlSystem | Movement (speed), then Facing (direction) |
 | Camera (Roblox) | Roblox | Orbit, zoom |
 | Camera + 1 | View/CameraSystem | Shoulder, follow, FOV, shake; or the scene that has taken the camera |
-| Camera + 2 | Screens | World tags, HUD |
+| Camera + 2 | Control/ControlSystem | Clocks, own presses, feet, direction |
+| Camera + 3 | client/VitalsSystem | The numbers for the HUD |
+| Camera + 4 | Screens | World tags, HUD |
 | `PreSimulation` 1 | Control/Motion | Own velocity |
 | `PreSimulation` 2 | Anim/AnimatorSystem | Every body's joints, on its own time |
 | `PreSimulation` 3 | Moves/MovesSystem | Cues that wait for a frame, projectiles, minions |

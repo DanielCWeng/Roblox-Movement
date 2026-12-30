@@ -19,6 +19,7 @@ local at, turn = CFrame.new, Build.turn
 local Costume = {}
 
 Costume.Skin = { 224, 176, 138 }
+Costume.Piece = "Rook"
 
 function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
 	local limbs = model :: any

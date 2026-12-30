@@ -17,6 +17,7 @@ local FightTypes = require("./FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("./Fighters")
 local Hitbox = require("./Hitbox")
+local Ground = require("../Body/Ground")
 local M1Variant = require("@game/ReplicatedStorage/Shared/Core/M1Variant")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Rules = require("./Rules")
@@ -33,6 +34,7 @@ local TARGET_DEGREES = 60
 local Moves = {}
 
 local shared: { [string]: FightTypes.Behaviour } = {}
+local missing: { [string]: boolean } = {} -- warned about
 
 -- Set by Clash: a reason, if this fighter may not use this move where they are now.
 Moves.Forbidden = nil :: ((fighter: Fighter, moveId: string) -> string?)?
@@ -43,16 +45,24 @@ function Moves.register(kind: string, behaviour: FightTypes.Behaviour)
 end
 
 -- Loaded on first use: behaviours may need modules that need this one.
-local function behaviourOf(fighter: Fighter, kind: string): FightTypes.Behaviour
+local function find(fighter: Fighter, kind: string): FightTypes.Behaviour?
 	local own = fighter.Kit.Moves[kind]
 	if own then
 		return own
 	elseif not shared[kind] then
 		local module = script.Parent.Behaviours:FindFirstChild(kind)
-		assert(module, `nobody knows how to do a move of the kind {kind}`)
+		if not module then
+			return nil
+		end
 		shared[kind] = (require :: any)(module)
 	end
 	return shared[kind]
+end
+
+local function behaviourOf(fighter: Fighter, kind: string): FightTypes.Behaviour
+	local found = find(fighter, kind)
+	assert(found, `nobody knows how to do a move of the kind {kind}`)
+	return found
 end
 
 local function moveOf(fighter: Fighter, moveId: string): Types.Move
@@ -69,7 +79,7 @@ end
 ------------------------------------------------------------------------------------------------
 
 function Moves.isAirborne(fighter: Fighter): boolean
-	return fighter.Humanoid.FloorMaterial == Enum.Material.Air
+	return Ground.isAirborne(fighter)
 end
 
 function Moves.canAct(fighter: Fighter): (boolean, string?)
@@ -93,10 +103,9 @@ end
 local function punch(fighter: Fighter): string
 	local hits = Config.Feel.M1.Hits
 	local index = ComboChain.nextIndex(fighter.Chain, Fighters.time(fighter), Config.Feel.M1 :: any)
-	local air: M1Variant.AirState = "Ground"
-	if Moves.isAirborne(fighter) then
-		air = if fighter.Root.AssemblyLinearVelocity.Y > Config.Feel.M1.RisingMinSpeed then "Rising" else "Falling"
-	end
+	local rising = fighter.Root.AssemblyLinearVelocity.Y
+	local held = fighter.Memory.JumpHeld == true
+	local air: any = M1Variant.now(Moves.isAirborne(fighter), rising, held, Config.Feel.M1 :: any)
 	local id = M1Variant.moveId(index, #hits, air)
 	return if fighter.Style then `{id}:{fighter.Style}` else id
 end
@@ -234,7 +243,13 @@ function Moves.start(fighter: Fighter, moveId: string, aim: FightTypes.Aim): (bo
 	local seq = fighter.Memory.KeepSeq
 	fighter.Memory.KeepSeq = nil
 	local move = moveOf(fighter, moveId)
-	behaviourOf(fighter, move.Kind) -- a missing one has to be noticed before anything has begun
+	if not find(fighter, move.Kind) then
+		if not missing[move.Kind] then
+			missing[move.Kind] = true
+			warn(`[Moves] {fighter.Character.Id} has no behaviour for {moveId} (Kind {move.Kind})`)
+		end
+		return false, "Missing"
+	end
 	local why = refusal(fighter, moveId, move)
 	if why then
 		return false, why

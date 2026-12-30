@@ -1,7 +1,8 @@
 --!strict
 --[[
 	Animator: plays poses on a body by writing Transform on its joints, Motor6D or AnimationConstraint.
-	Owner: CORE_KIT. Runs in PreSimulation, after Roblox's own animations. Nothing else writes Transform.
+	Owner: CORE_KIT. Runs in PreSimulation, after Roblox's own animations. Falls and shakes are put on
+	top of it by Control/Overlay.
 
 	Layers, low to high: Walk (idle, walk, sprint, from speed: Anim/Locomotion), Stance (block, carried props), Action
 	(moves), Reaction (hits, falls), Scene. Lean, breath, flinch and face are added on top of whatever plays.
@@ -54,7 +55,6 @@ type State = {
 	Shown: { [string]: Pose }, -- last picture of each layer
 	Flinch: { At: number, Pitch: number, Roll: number }?,
 	Face: { Name: string, Until: number }?,
-	Limp: boolean, -- the ragdoll has the joints
 	Last: number,
 }
 
@@ -124,7 +124,6 @@ local function stateOf(body: Body): State
 			Shown = {},
 			Flinch = nil,
 			Face = nil,
-			Limp = false,
 			Last = Bodies.time(body),
 		}
 		states[body.Model] = state
@@ -201,15 +200,6 @@ function Animator.flinch(body: Body, direction: Vector3, strength: number)
 	stateOf(body).Flinch = { At = Bodies.time(body), Pitch = -own.Z * 26 * strength, Roll = -own.X * 22 * strength }
 end
 
--- The ragdoll takes the joints, and gives them back: then the body eases out of however it lies.
-function Animator.limp(body: Body, on: boolean)
-	local state = stateOf(body)
-	if state.Limp and not on then
-		state.Shown.Reaction = Rig.read(state.Rig)
-	end
-	state.Limp = on
-end
-
 ------------------------------------------------------------------------------------------------
 -- One frame
 ------------------------------------------------------------------------------------------------
@@ -282,9 +272,6 @@ local function update(state: State, dt: number)
 	local now = Bodies.time(body)
 	local own = math.max(0, now - state.Last)
 	state.Last = now
-	if state.Limp then
-		return
-	end
 	local character = body.Character.Id
 	local pose = Locomotion.pose(state.Walk, body, own, function(name)
 		return Animator.find(character, name)

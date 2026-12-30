@@ -50,6 +50,7 @@ export type CostumeColors = { Main: Color3, Accent: Color3, Ink: Color3 }
 -- client/Characters/<Id>/Costume.luau
 export type Costume = {
 	Skin: Types.Vec,
+	Piece: string?, -- the chess piece this character turns into when knocked out; default Pawn
 	-- Adds parts to a standard R15 body. Weld them, Massless, no collision. Return the pieces others need by name.
 	Dress: (model: Model, maid: Maid, colors: CostumeColors) -> { [string]: Instance },
 	Awaken: ((body: Body) -> ())?,

@@ -305,16 +305,17 @@ return Types.character({
 				Stop = 12,
 				Guard = 60,
 				Launch = { Distance = 20, Height = 10 },
-				Shape = { Kind = "Box", Size = { 9, 9, 12 }, Offset = { 0, 0, -4 } },
+				-- Reaches down to the street: whoever stands under the hill is not safe there.
+				Shape = { Kind = "Box", Size = { 9, 14, 10 }, Offset = { 0, -2.5, -2 } },
 				Parryable = false,
 				Shake = "Heavy",
 			},
 			-- Up the hill (the first half of a leap), a breath at the top, down, and along the street.
 			Motion = {
-				{ Kind = "Leap", At = 8, Frames = 32, Distance = 8, Height = 14 },
+				{ Kind = "Leap", At = 8, Frames = 32, Distance = 5, Height = 14 },
 				{ Kind = "Leap", At = 24, Frames = 5, Distance = 0.5, Height = 0.2 },
-				{ Kind = "Dive", At = 29, Speed = 90, Forward = 130 },
-				{ Kind = "Rush", At = 38, Frames = 18, Distance = 34, Exit = 10, Steer = 60 },
+				{ Kind = "Dive", At = 29, Speed = 90, Forward = 80 },
+				{ Kind = "Rush", At = 38, Frames = 18, Distance = 38, Exit = 10, Steer = 60 },
 			},
 			Armour = { From = 20, To = 56, Hits = 9, Damage = 1 },
 			Finisher = true,

@@ -52,7 +52,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 1 | **Rapid Fire** `RapidPawns` | 12 / 25 / 10 | 5 × 3.4 | stun 34, pushed 2 | block, guard 60, no parry | 9 s | - |
 | awake 2 | **Curtain Call** `CurtainCall` | 20 / 30 / 12 | 5 + 11 | down 54, 12 away, 9 up | block, guard 70, no parry | 13 s | - |
 | awake 3 | **Louder** `Louder` | 20 / 4 / 14 | 18 | down 60, 20 away, 9 up | can't block | 14 s | finisher |
-| awake 4 | **Rollercoaster** `Rollercoaster` | 24 / 32 / 14 | 17 | down 56, 20 away, 10 up | block, guard 60, no parry | 15 s | armour 20 to 56 (9 hits); moves 8; moves 0.5; moves 34; finisher |
+| awake 4 | **Rollercoaster** `Rollercoaster` | 24 / 32 / 14 | 17 | down 56, 20 away, 10 up | block, guard 60, no parry | 15 s | armour 20 to 56 (9 hits); moves 5; moves 0.5; moves 38; finisher |
 | awake R | **Swagger** `Swagger` | 4 / 40 / 4 | - | - | - | 7 s | - |
 | follow-up | **Mic Drop** `MicDrop` | 12 / 6 / 20 | 9 | down 46, 6 away, 5 up | block, guard 35 | - | - |
 | follow-up | **Next Question** `NextQuestion` | 6 / 4 / 14 | 7 | down 44, 22 away, 4 up | can't block | - | i-frames 1 to 10 |
@@ -82,7 +82,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | **Rapid Fire** | A hand full of pawns | Five in a fan, four bounces each | Pinball-like pings, no two alike | |
 | **Curtain Call** | Pulls a rope that isn't there | Four boards make a box round them; the box bows and bursts upwards | Curtain swish, drum | Four boards lying open like petals |
 | **Louder** | The finger again, and two speakers rise from the floor | The tap; then everybody within 14 studs gets it too | Bass drop of one note, square rings | The speakers sink with a whine |
-| **Rollercoaster** | A bar comes down over his lap | The car from the show climbs 14 studs, stops, and runs 60 studs through whatever is there | Chain clicks, a breath of silence, wheels | He steps out as it falls apart |
+| **Rollercoaster** | A bar comes down over his lap | The car from the show climbs 14 studs, stops, and runs 50 studs through whatever is there. The blow reaches down to the street, so nobody is safe under the hill | Chain clicks, a breath of silence, wheels | He steps out as it falls apart |
 | **Swagger** (R) | Three steps with nowhere to be | | The next two skills wind up a quarter faster | Bulbs brighter |
 
 **Details that are easy to get wrong**

@@ -432,6 +432,16 @@ return function(T)
 			assert(way > 45 and way < 75, `{way} studs far`)
 			T.near(b.State.hp, full - 17, 0.1)
 		end)
+		T.it("nobody is safe under the hill", function()
+			for _, studs in { 5, 8, 11, 14, 17, 20, 28, 44 } do
+				local a, b = pair(studs)
+				awake(a)
+				local full = b.State.hp
+				arena:cast(a, "Rollercoaster", b)
+				arena:frames(120)
+				T.near(b.State.hp, full - 17, 0.1, `{studs} studs away`)
+			end
+		end)
 		T.it("Swagger makes the next two quicker, not the third", function()
 			local a = pair(40)
 			awake(a)

@@ -12,7 +12,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local EAST, NORTH, SOUTH = Vector3.xAxis, -Vector3.zAxis, Vector3.zAxis
 local SPOT = 1 -- studs: whoever stays inside this ball isn't getting anywhere
-local HANGS = 0.5 -- seconds without a floor inside it; the top of a jump takes 0.2
+local HANGS = 0.6 -- seconds without a floor inside it: 0.4 until the body is let go, and the hop out. The top of a jump takes 0.2
 local PRESSED = 0.1 -- seconds in which a way over something leads into something
 local CRAWL = 6 -- studs per second: slower than this on such a way is being held
 
@@ -177,28 +177,40 @@ return function(T: any)
 	end)
 
 	T.it("whoever falls into a gap narrower than a body is let go within a second", function()
-		for _, wide in { 1.3, 1.6, 1.85 } do
-			for _, off in { 0, 0.3 } do
-				runner:clear()
-				stand(Vector3.new(10, 8, 10), 5 + wide / 2, 0, 0)
-				stand(Vector3.new(10, 8, 10), -5 - wide / 2, 0, 0)
-				runner:start(Vector3.new(off, 10, 0), NORTH)
-				local before = release.Count
-				local stood = 0
-				for _ = 1, 90 do
-					runner:frame()
-					stood = if runner:hasFloor() then stood + 1 else 0
+		-- Across z the stand-in for the Humanoid feels for a floor less far out than the body is wide, so there it really hangs.
+		local rules = runner.stage:module(runner.player, "Shared.Config").Feel.Release
+		local seconds = rules.Seconds
+		local function falls(wide: number, off: number): (number, number)
+			runner:clear()
+			stand(Vector3.new(10, 8, 10), 0, 0, 5 + wide / 2)
+			stand(Vector3.new(10, 8, 10), 0, 0, -5 - wide / 2)
+			runner:start(Vector3.new(0, 10, off), NORTH)
+			local before, spot, since, longest = release.Count, nil, 0, 0
+			for frame = 1, 90 do
+				runner:frame()
+				local feet = runner:feet()
+				if runner:hasFloor() then
+					spot = nil
+				elseif not spot or (feet - spot).Magnitude > SPOT then
+					spot, since = feet, frame
+				else
+					longest = math.max(longest, (frame - since) / runner.fps)
 				end
-				local where = `{wide} wide, {off} off, let go {release.Count - before} times, at {runner:feet()}`
-				T.truthy(stood > 15, where)
-				runner:script("0 W:0.6")
-				local from = runner:feet()
-				for _ = 1, 40 do
-					runner:frame()
-				end
-				T.truthy((runner:feet() - from).Magnitude > 5, `can't leave: {where}`)
+			end
+			return longest, release.Count - before
+		end
+		local caught = 0
+		for _, wide in { 1, 1.2, 1.4, 1.6, 1.85 } do
+			for _, off in { 0, 0.2 } do
+				rules.Seconds = math.huge
+				caught += if falls(wide, off) > 1 then 1 else 0
+				rules.Seconds = seconds
+				local longest, times = falls(wide, off)
+				local where = `{wide} wide, {off} off, let go {times} times, at {runner:feet()}`
+				T.truthy(longest <= HANGS and runner:hasFloor(), `{longest} s in the air: {where}`)
 			end
 		end
+		T.truthy(caught > 0, "without the rule nobody hangs either: this tests nothing")
 	end)
 
 	T.it("a jump, a hop on the spot and standing at an edge are left alone", function()

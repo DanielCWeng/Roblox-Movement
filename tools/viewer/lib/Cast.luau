@@ -153,7 +153,7 @@ function Cast:play(
 			self:onServer(scenes.play, scene.Owner, scene.Name, scene.Fighters, origin)
 		end
 		-- The caster sees it at once, everybody else only when the world changes.
-		for _ = 1, if scene.Name == "Domain" and scene.Viewer ~= "Caster" then 90 else 2 do
+		for _ = 1, if scene.Name == "Domain" and scene.Viewer ~= "Caster" then 150 else 2 do
 			self.stage:advance(1 / 60)
 			if screen and screen.isPlaying() then
 				return began

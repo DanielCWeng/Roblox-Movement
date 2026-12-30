@@ -41,8 +41,8 @@ return {
 			{
 				Name = "The hall",
 				Seconds = 2.3,
-				From = { Pos = { 3.6, 1.8, 26.4 }, Look = { 0, 15, -30 }, Fov = 66, Roll = 0 },
-				To = { Pos = { 1.5, 5.8, 26 }, Look = { 0, 16, -30 }, Fov = 63, Roll = 0 },
+				From = { Pos = { -10.4, 1.8, 28 }, Look = { 3, 14, -30 }, Fov = 66, Roll = 0 },
+				To = { Pos = { -9.4, 5.8, 27 }, Look = { 3, 15.5, -30 }, Fov = 63, Roll = 0 },
 				Stand = {},
 				Ease = "InOut",
 				Out = "Cut",
@@ -51,9 +51,9 @@ return {
 			{
 				Name = "On the crown",
 				Seconds = 1.6,
-				From = { Pos = { 6, 25.6, -21.9 }, Look = { 13.6, 29.2, -26.4 }, Fov = 48, Roll = 5 },
-				To = { Pos = { 8, 27, -22 }, Look = { 13.5, 29.8, -26.5 }, Fov = 40, Roll = 3 },
-				Stand = { { At = { 13.2, 25.8, -26.6 }, Yaw = 153.6 } }, -- on the third king: Core/KingRing
+				From = { Pos = { 6, 25.6, -29.9 }, Look = { 13.6, 29.2, -34.4 }, Fov = 48, Roll = 5 },
+				To = { Pos = { 8, 27, -30 }, Look = { 13.5, 29.8, -34.5 }, Fov = 40, Roll = 3 },
+				Stand = { { At = { 13.2, 25.8, -34.6 }, Yaw = 153.6 } }, -- on the third king: Core/KingRing, 8 studs back
 				Ease = "InOut",
 				Out = "Cut",
 				Caption = "All kings. All in reach.",

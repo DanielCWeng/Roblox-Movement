@@ -121,7 +121,7 @@ local function straightUp(stage: Stage)
 end
 
 ------------------------------------------------------------------------------------------------
--- The hall itself is the one they are in from now on
+-- The hall itself is the one they are in from now on. Its middle is eight studs ahead of the scene's (half of MarkDistance)
 ------------------------------------------------------------------------------------------------
 
 -- From where to where she swings across it: a pendulum over the middle.
@@ -167,7 +167,7 @@ local function theHall(stage: Stage)
 	stage:Sound("HallOpens")
 	stage:Sound("ScarfFlies", 0.9)
 	stage:Rim(1, BRASS, { Side = 1, Width = 0.16 })
-	swings(stage, 0.1, 2.1, 3)
+	swings(stage, 0.1, 2.1, 0)
 	stage:Grade({ Contrast = 0.12 })
 	Air.motes(
 		stage,
@@ -189,7 +189,7 @@ local function onTheCrown(stage: Stage)
 	Props.wind(stage, 1, function(t)
 		return Vector3.new(8 * math.exp(-t * 1.2) + 5, -3 * math.exp(-t), 5)
 	end)
-	Props.sparks(stage, Vector3.new(12, 29, -25), Vector3.new(2, 1.4, 0), BRASS)
+	Props.sparks(stage, Vector3.new(12, 29, -33), Vector3.new(2, 1.4, 0), BRASS)
 end
 
 local ALONE = CFrame.new(0, 0, -16) * Props.FACING

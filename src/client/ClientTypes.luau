@@ -109,7 +109,8 @@ export type World = {
 }
 
 -- client/Characters/<Id>/Emotes.luau, by the emote's Id
-export type Emotes = { [string]: { Pose: string, Loop: boolean?, Effect: Effect?, Sound: string? } }
+export type Emote = { Pose: string, Loop: boolean?, Effect: Effect?, Sound: string? }
+export type Emotes = { [string]: Emote }
 
 -- client/Characters/<Id>/Sounds.luau: a name to one sound or a layered list, see Sound/Library
 export type Sounds = { [string]: any }

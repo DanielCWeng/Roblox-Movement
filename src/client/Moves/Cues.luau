@@ -57,11 +57,16 @@ end
 
 -- Returns whether there is such an effect.
 function Cues.run(plan: Plan): boolean
-	local character = plan.Body.Character.Id
-	local effect = find(character, plan.Name)
-	if not effect then
-		return false
+	local effect = find(plan.Body.Character.Id, plan.Name)
+	if effect then
+		Cues.start(plan, effect)
 	end
+	return effect ~= nil
+end
+
+-- An effect that is in nobody's Effects: an emote's own.
+function Cues.start(plan: Plan, effect: ClientTypes.Effect)
+	local character = plan.Body.Character.Id
 	local maid = plan.Maid or (Trove.new() :: any)
 	local cue: Cue = {
 		Body = plan.Body,
@@ -94,7 +99,6 @@ function Cues.run(plan: Plan): boolean
 			end
 		end)
 	end
-	return true
 end
 
 -- Every frame, by MovesSystem.

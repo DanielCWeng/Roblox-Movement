@@ -226,7 +226,7 @@ local function readTheBoard(cue: Cue)
 		local jolt = if last then math.exp(-(frame - last) / 3) * 0.1 else 0
 		-- Held up in the left hand, its face to whoever stands in front.
 		local at = CFrame.lookAlong(Hands.at(body, "Left"), body.Root.CFrame.LookVector)
-			* CFrame.new(0.55, 0.75 * up, -0.35 + jolt)
+			* CFrame.new(-0.75, 0.6 * up, -0.35 + jolt)
 			* Build.turn(8, 0, 4)
 		sign:PivotTo(at)
 		rook:PivotTo(at * CFrame.new(0.72, -0.4, -0.22))

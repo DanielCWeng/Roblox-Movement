@@ -2,6 +2,7 @@
 	viewer move <name>          a move or cutscene from scenes/moves.luau, as frame strips from one or more cameras
 	viewer move "0 One, 0.5 Q+D"   or any timed key presses
 	--character Witty --against Magnus   who does it to whom, in a game with several characters;  --meter   Eval bar full
+	viewer move Emote --emote Whiteboard    one of the character's own emotes, with its props
 	--awake   already awakened, without its cutscene
 ]]
 local roblox = require("@lune/roblox")
@@ -17,7 +18,7 @@ local SETTLE_SECONDS = 0.3 -- for a new body to reach every screen and be dresse
 
 return function(args: any)
 	local name = args.words[1] or error("which move? e.g. viewer move Rook", 0)
-	local recipe = MOVES[name]
+	local recipe = MOVES[name] or (args.options.emote and { length = 2.5, target = "none" })
 		or (
 			if string.match(name, "^%s*[%d%.]+%s")
 				then { script = name }
@@ -74,7 +75,13 @@ return function(args: any)
 		place()
 		stage:advance(0.1)
 	end
-	player:script(args:text("script", recipe.script))
+	if args.options.emote then
+		player.client.scheduler:spawn(function()
+			stage:module(player, "MovePlayer").emote(stage:module(player, "Client.Bodies").mine(), args.options.emote)
+		end)
+	else
+		player:script(args:text("script", recipe.script))
+	end
 
 	local times = args:times(recipe.length or 1.2, recipe.frames or 12)
 	local safe = string.gsub(name, "[^%w_%-]+", "_")

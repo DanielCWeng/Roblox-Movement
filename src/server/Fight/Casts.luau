@@ -50,8 +50,7 @@ local EARLY_PRESS_FRAMES = Config.Feel.Buffer.Frames
 local Casts = {}
 
 local runs: { [Cast]: Run } = {}
--- Who runs a cast, also after its end: a hit can start a scene, and that ends the cast from inside its own thread.
-local threads: { [Cast]: thread } = setmetatable({}, { __mode = "k" }) :: any
+local endedInside: { [Cast]: thread } = setmetatable({}, { __mode = "k" }) :: any
 local lastId = 0
 
 local function flat(v: Vector3, otherwise: Vector3): Vector3
@@ -59,11 +58,13 @@ local function flat(v: Vector3, otherwise: Vector3): Vector3
 	return if level.Magnitude > 0.01 then level.Unit else otherwise
 end
 
+-- A behaviour whose own blow has just ended it (the counter it ran into, a leaver) is still in the middle of a line. Its next
+-- step ends here for good.
 local function runOf(cast: Cast): Run
-	local run = runs[cast]
-	while not run and threads[cast] == coroutine.running() do
-		coroutine.yield() -- for good: nothing of a behaviour runs after the end of its cast
+	while endedInside[cast] == coroutine.running() do
+		coroutine.yield()
 	end
+	local run = runs[cast]
 	assert(run, "this cast is over")
 	return run
 end
@@ -77,10 +78,7 @@ local function waitUntil(run: Run, due: number)
 	if Fighters.time(run.Cast.Fighter) < due - EPSILON then
 		coroutine.yield()
 	end
-	-- Ended from inside its own thread: nothing after this line of the behaviour may run any more.
-	while run.Over do
-		coroutine.yield()
-	end
+	runOf(run.Cast)
 end
 
 local function finish(run: Run, reason: string)
@@ -100,8 +98,10 @@ local function finish(run: Run, reason: string)
 	cast.Maid:Clean()
 	Tell.near(fighter, { Kind = "End", Fighter = fighter.Id, Cast = cast.Id, Reason = reason })
 	local thread = run.Thread
-	if thread and thread ~= coroutine.running() and coroutine.status(thread) == "suspended" then
+	if thread and coroutine.status(thread) == "suspended" then
 		coroutine.close(thread)
+	elseif thread then
+		endedInside[cast] = thread
 	end
 end
 
@@ -265,9 +265,11 @@ function Tools.Frame(cast: Cast): number
 	return if run then frameOf(run) else math.huge
 end
 
+-- Also asked about a cast that is over: its blow can be dealt once more, for a block that arrived late.
 function Tools.Here(cast: Cast): CFrame
-	local at = cast.Fighter.Root.Position
-	return CFrame.lookAt(at, at + runOf(cast).Look)
+	local root, run = cast.Fighter.Root, runs[cast]
+	local look = if run then run.Look else flat(root.CFrame.LookVector, Vector3.zAxis)
+	return CFrame.lookAt(root.Position, root.Position + look)
 end
 
 function Tools.Muzzle(cast: Cast, offset: Vector3?): CFrame
@@ -502,8 +504,7 @@ end
 
 function Casts.run(cast: Cast, behaviour: FightTypes.Behaviour)
 	local run = runOf(cast)
-	local thread = coroutine.create(behaviour)
-	run.Thread, threads[cast] = thread, thread
+	run.Thread = coroutine.create(behaviour)
 	resume(run, cast)
 end
 

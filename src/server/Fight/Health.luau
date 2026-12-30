@@ -36,7 +36,7 @@ end
 
 local function note(victim: Fighter, by: Fighter, amount: number)
 	local now = os.clock()
-	lastFight[victim], lastFight[by] = now, now
+	lastFight[by] = now
 	local records = damageTo[victim]
 	if not records then
 		records = {}
@@ -146,6 +146,7 @@ function Health.take(victim: Fighter, amount: number, source: string, mayKill: b
 	if taken > 0 then
 		show(victim)
 		gainEval(victim, taken, false)
+		lastFight[victim] = os.clock()
 		if by and by ~= victim then
 			note(victim, by, taken)
 			gainEval(by, taken, true)

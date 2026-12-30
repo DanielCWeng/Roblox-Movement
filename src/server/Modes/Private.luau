@@ -51,6 +51,7 @@ function Private.choose(id: string, value: string): boolean
 					Rules.CooldownRate = Private.Values.CooldownRate
 					Rules.EvalRate = Private.Values.EvalRate
 					Rules.HealthShare = Private.Values.Health
+					Rules.ThingsBreak = Private.Values.Breakables
 					Private.Changed:Fire(id, choice)
 					return true
 				end

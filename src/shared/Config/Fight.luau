@@ -122,7 +122,6 @@ Fight.Knockout = {
 	AssistDamage = 20,
 	CreditSeconds = 15, -- the K.O. goes to whoever did the most damage in this time
 	CombatTagSeconds = 10,
-	StalemateWindowSeconds = 0.5,
 	ToppleSeconds = 0.8,
 	ShowSeconds = 2.2,
 	SlowRate = 0.45,

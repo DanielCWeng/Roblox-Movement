@@ -16,6 +16,7 @@ local Nearby = require("./Nearby")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Panels = require("@game/ReplicatedStorage/Shared/Core/Panels")
 local People = require("./People")
+local Rules = require("../Fight/Rules")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 local Walls = require("./Walls")
 
@@ -126,6 +127,9 @@ function Breaks.near(at: Vector3, radius: number, power: number): { Thing }
 end
 
 function Breaks.smash(list: { Thing }, from: Vector3, power: number, by: Fighter?)
+	if not Rules.ThingsBreak then
+		return
+	end
 	local ids = {}
 	for _, thing in list do
 		if not thing.BackAt then

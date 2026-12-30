@@ -179,7 +179,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 - Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
 - `Place.spawnPoint`, `freeSpot`, `breakAt`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` are what the fight and the modes call.
 
-**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 477, Rim 114, Tracks 210, Fill 854, Drawer 129, Subway 1108, riddles 121: 5638. A duel board 311. On each client 998 more: the study 601, the subway train 139, props 122, clockwork 84, tram 48. 22 lamps, two of them with shadows (reading lamp, Cold Room), and two on the subway train. A phone may have 2500 in its picture at once; `map_view` looks from every spawn and platform and names the worst.
+**Parts, measured on the built map** (budget 6000): Board 152, Tower 333, Hall 445, Studio Row 288, Rotunda 489, Opening Theory 215, Cold Room 223, Park 378, Bays 102, Ground 496, Rim 114, Tracks 210, Fill 854, Drawer 129, Subway 1384, riddles 121: 5933. A duel board 311. That leaves 67 for everybody: whoever builds more takes something away first, larger pieces before fewer things. On each client up to 938 more: the study 601, props 122, clockwork 84, the subway train 76 (only while it runs), tram 48. 16 lamps, two of them with shadows (reading lamp, Cold Room); under the table seven more that go along with the eye, and one on the train: 24, the most there may be. A phone may have 2500 in its picture at once; `map_view` looks from every spawn and platform and names the worst.
 
 ## 9. How it is checked
 

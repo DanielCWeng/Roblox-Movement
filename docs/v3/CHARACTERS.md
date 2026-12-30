@@ -139,8 +139,13 @@ line in a subtitle; there are no imitated voices.
 
 - Aim: everybody wins 45 to 55 % against the field with equal players; no pairing worse than 40 to 60.
 - Easy characters win by being reliable, hard ones by having answers. Difficulty never buys more damage.
-- On paper (`tests/specs/balance.spec.luau`) all six are within 12 % of the middle: today -5 % to +6 % [measured from the
-  data, with the worth of pulls and dodges estimated]. The integration lane replaces the estimate by simulated fights.
+- On paper (`tests/specs/balance.spec.luau`) all six are within 10 % of the middle. That only catches a number that got out of hand:
+  the worth of pulls and dodges in it is a guess.
+- Simulated: `lune run tests/stress/fights 3 21 all Hard 0` lets the sparring brain play every pairing. Last run, 45 fights with
+  empty meters: Hikaru and Fischer won 60 %, Witty 53, Gotham 47, Niemann 40, Magnus 33; half of the K.O.s came within 37 s, nine
+  tenths within 48 s; the hardest combo took 31 of 90 to 110 health. Fifteen fights a character are few (give or take 13 %), and
+  the brain combines little, so it shows which kit is easy to win with, not which one is strongest in good hands. Run more rounds
+  before turning a number because of it.
 - What to turn first if somebody is too strong: cooldown, then recovery, then damage. Startup last, because
   people learn it by heart.
 - Known tensions to watch: Magnus in free-roam (armour against crowds), Hikaru's Time Edge against Fischer's

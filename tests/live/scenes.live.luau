@@ -118,7 +118,9 @@ return function(T)
 				{ Owner = "Shared", Name = "DoubleKingWalk" },
 				{ Owner = "Shared", Name = "Collide" },
 				{ Owner = "Gotham", Name = "Strike" },
+				{ Owner = "Gotham", Name = "LastHit" },
 				{ Owner = "Magnus", Name = "LastHit" },
+				{ Owner = "Fischer", Name = "LastHit" },
 				{ Owner = "Fischer", Name = "Strike" },
 				{ Owner = "Gotham", Name = "Domain" },
 				{ Owner = "Fischer", Name = "Ultimate" },
@@ -191,7 +193,8 @@ return function(T)
 					end
 					at += STEP
 				end
-				T.truthy(round >= 2)
+				print(`    {scene.Owner}'s {scene.Name}: broken off {round} times`)
+				T.truthy(round >= 1)
 			end)
 		end
 

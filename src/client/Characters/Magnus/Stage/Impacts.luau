@@ -84,6 +84,11 @@ local function outline(point: Spot, seconds: number?): Picture
 	}
 end
 
+-- From his right, as high as his head: only from there a man bent over a table is a man bent over a table.
+local function besideHim(studs: number, roll: number)
+	return { Of = 1, Part = "Head", Studs = studs, Fov = 50, Side = 90, Up = 0, Roll = roll, Around = 12 }
+end
+
 function Impacts.slam(point: Spot): { Picture }
 	return {
 		outline(point),
@@ -92,7 +97,7 @@ function Impacts.slam(point: Spot): { Picture }
 			Ink = LACQUER,
 			Edge = IVORY,
 			Point = point,
-			Zoom = 1,
+			Close = besideHim(9, 0),
 			Draw = Marks.all({ edge(LACQUER, GOLD, 0.02, -4), splits(LACQUER, 15, 0.13, BEHIND - 2) }),
 		},
 		{
@@ -102,11 +107,10 @@ function Impacts.slam(point: Spot): { Picture }
 			EdgeWidth = 0.18,
 			Eyes = LACQUER,
 			Point = point,
-			Zoom = 1.1,
-			Roll = 6,
+			Close = besideHim(8, 5),
 			Draw = Marks.all({
 				Marks.squares(GOLD, { Size = 0.26, Out = true, Turn = 0 }),
-				splits(IVORY, 11, 0.17, FRONT),
+				splits(IVORY, 11, 0.1, BEHIND),
 			}),
 		},
 		{
@@ -114,8 +118,7 @@ function Impacts.slam(point: Spot): { Picture }
 			Ink = LACQUER,
 			Edge = IVORY,
 			Point = point,
-			Zoom = 1.25,
-			Roll = -5,
+			Close = besideHim(6.5, -5),
 			Draw = Marks.all({ splits(IVORY, 9, 0.3, BEHIND - 2), splits(LACQUER, 13, 0.08, BEHIND) }),
 		},
 	}

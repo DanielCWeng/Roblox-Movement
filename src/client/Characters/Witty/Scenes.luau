@@ -159,8 +159,18 @@ return {
 			{
 				Name = "A present",
 				Seconds = 1.2,
-				From = { Pos = { 2.6, 3.4, 1.6 }, Look = { -0.1, 4.1, -5 }, Fov = 44, Roll = 4 },
-				To = { Pos = { 1.5, 4, -1.4 }, Look = { -0.1, 4.5, -6 }, Fov = 37, Roll = 2 },
+				From = { Pos = { 7.6, 3.9, -0.6 }, Look = { 0, 3.5, -3.1 }, Fov = 46, Roll = 3 },
+				Keys = {
+					{ At = 0.62, Pos = { 7, 4, -0.8 }, Look = { 0, 3.6, -3.3 }, Fov = 45, Roll = 3, Ease = "Linear" },
+					{
+						At = 1.2,
+						Pos = { 3.7, 4.4, -2 },
+						Look = { -0.2, 4.3, -5.8 },
+						Fov = 40,
+						Roll = 1,
+						Ease = "InOut",
+					},
+				},
 				Stand = { { At = { 0, 0, 0 } }, { At = { 0, 0, -6 }, Yaw = 180 } },
 				Ease = "InOut",
 				Out = "Cut",

@@ -25,6 +25,7 @@ local OWN = { Character = "Niemann" }
 local BELOW_THE_TOP = 0.94 -- how much of the hill the car climbs before the scene takes over
 local LAST_SECONDS = 3 -- the clock is heard
 local OPENS, STEP, BLINK = 0.55, 0.16, 0.5 -- seconds
+local FALLS, LIES = 1.1, 0.6 -- seconds the tent takes to go, and the share of them after which it lies on the ground
 local CLIMB, SLIP, HOME = 0.7, 0.5, 2.4 -- seconds the car takes: up, down a little, back to the foot of the hill
 
 local function sound(name: string, folder: Folder, center: CFrame)
@@ -117,36 +118,50 @@ local function roomOf(folder: Folder): Vector3
 end
 
 local function shell(folder: Folder, at: CFrame, radius: number, maid: Maid): (number) -> ()
-	local tent = Tent.new(folder, radius, Quality.limits().Detail < 0.6)
+	-- In a folder of its own: it falls open only when everything else of the domain has gone.
+	local cloth = Instance.new("Folder")
+	cloth.Name = "WildCardTent"
+	cloth.Parent = folder.Parent
+	local tent = Tent.new(cloth, radius, Quality.limits().Detail < 0.6)
 	local room = roomOf(folder)
-	local kept, isUp = 1, false
-	local won = false
+	local kept, isUp, leaving = 1, false, false
+	local shown = "----"
 	tent.Draw(at, 0, kept)
-	maid:Add(Timeline.add(OPENS, function(t)
+	local stopOpening = Timeline.add(OPENS, function(t)
 		tent.Draw(at, t, kept)
 	end, function()
-		if folder.Parent then
+		if not leaving then
 			isUp = true
 			tent.Draw(at, 1, kept)
 			Fx.dust(at.Position, radius)
 			Glitter.confetti(at * CFrame.new(0, radius * 1.4, 0) * CFrame.Angles(math.pi / 2, 0, 0), 30, 26, 1)
 			Sounds.play("RoundOpens", at.Position, OWN)
 		end
-	end))
+	end)
 	local last = 0
 	local link = RunService.Heartbeat:Connect(function()
 		local now = os.clock()
 		if isUp and now - last > STEP then
 			last = now
-			local shows = Lamps.read(room)
-			Tent.tell(tent, shows or "----", now % BLINK < BLINK * 0.6)
+			shown = Lamps.read(room) or shown -- when he has left the room, the sign keeps its last word
+			Tent.tell(tent, shown, now % BLINK < BLINK * 0.6)
 			Tent.run(tent, math.floor(now / STEP))
-			won = shows ~= nil and shows:find("W", 1, true) ~= nil
 		end
 	end)
 	maid:Add(function()
+		leaving = true
 		link:Disconnect()
-		-- Gone in a shower of paper: a big one if he has won.
+		stopOpening()
+		local won = shown:find("W", 1, true) ~= nil
+		if won or shown == "LLLL" then
+			Tent.say(tent, "STILL LEADING")
+		end
+		Timeline.add(FALLS, function(t)
+			tent.Draw(at, 1 - t / LIES, kept * math.min(1, (1 - t) / (1 - LIES)))
+		end, function()
+			cloth:Destroy()
+		end)
+		-- And a shower of paper: a big one if he has won.
 		local up = at * CFrame.new(0, radius * 0.7, 0) * CFrame.Angles(math.pi / 2, 0, 0)
 		Glitter.confetti(up, if won then 70 else 24, if won then 60 else 30, 0.9)
 		Fx.dust(at.Position, radius)

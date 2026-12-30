@@ -133,7 +133,8 @@ function Signs.post(bench: Bench.Bench, arrows: { Arrow })
 	bench:ball(1, CFrame.new(0, high + 0.2, 0), "Brass", { Drawn = true })
 	for i, arrow in arrows do
 		-- The board hangs beside the post; its long side runs the way it points.
-		local turn = CFrame.new(0, high - 0.4 - i * ARROW_APART + 0.3, 0) * CFrame.Angles(0, math.rad(arrow.Degrees - 90), 0)
+		local turn = CFrame.new(0, high - 0.4 - i * ARROW_APART + 0.3, 0)
+			* CFrame.Angles(0, math.rad(arrow.Degrees - 90), 0)
 		local at = turn * CFrame.new(-(ARROW.X / 2 + 0.2), 0, 0)
 		local sheet = bench:block(ARROW, at, "Ivory", { Drawn = true })
 		Signs.write(sheet, Enum.NormalId.Front, arrow.Words, { Fill = 0.9 })
@@ -142,7 +143,9 @@ function Signs.post(bench: Bench.Bench, arrows: { Arrow })
 			-- Two wedges make the tip.
 			bench:wedge(
 				Vector3.new(0.3, ARROW.Y / 2, 1.5),
-				at * CFrame.new(-(ARROW.X / 2 + 0.75), ARROW.Y / 4 * flip, 0) * CFrame.Angles(0, math.rad(90), if flip < 0 then math.pi else 0),
+				at
+					* CFrame.new(-(ARROW.X / 2 + 0.75), ARROW.Y / 4 * flip, 0)
+					* CFrame.Angles(0, math.rad(90), if flip < 0 then math.pi else 0),
 				"Ivory",
 				{ Drawn = true }
 			)

@@ -5,7 +5,6 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local FightTypes = require("../Fight/FightTypes")
 local Fighters = require("../Fight/Fighters")
 local Health = require("../Fight/Health")
 local Place = require("./Place")

@@ -170,7 +170,17 @@ Place.Promotion = { LeastSeconds = 5, MostSeconds = 40 }
 -- Small scenes in quiet corners. BackSeconds: how long what was done to them lasts.
 Place.Riddles = { MateInOne = { -4, -178 }, Stalemate = { 178, -156 }, Resigned = { -146, 172 }, BackSeconds = 20 }
 
-Place.Secrets = { "UnderTheTable", "TowerWeights", "WrongRook", "ColdLight", "LastPage", "Promotion", "MateInOne", "Stalemate", "Resigned" }
+Place.Secrets = {
+	"UnderTheTable",
+	"TowerWeights",
+	"WrongRook",
+	"ColdLight",
+	"LastPage",
+	"Promotion",
+	"MateInOne",
+	"Stalemate",
+	"Resigned",
+}
 
 Place.Budget = { Parts = 6000, InView = 2500, Lights = 24, ShadowLights = 2, Emitters = 30 }
 

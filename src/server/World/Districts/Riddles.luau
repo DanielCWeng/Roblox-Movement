@@ -87,7 +87,14 @@ end
 
 local function resigned(bench: Bench)
 	local king = bench:model("King")
-	Standing.piece(king, "King", 9, CFrame.new(-4, 1.4, 0) * CFrame.Angles(0, 0, math.rad(-86)), "Ivory", { Solid = false })
+	Standing.piece(
+		king,
+		"King",
+		9,
+		CFrame.new(-4, 1.4, 0) * CFrame.Angles(0, 0, math.rad(-86)),
+		"Ivory",
+		{ Solid = false }
+	)
 	local foot = bench:world(CFrame.new(-4, 1.4, 0)).Position
 	moving(king, "Resigned", CFrame.new(0, -1.4, 0) * fall(foot, CFrame.Angles(0, 0, math.rad(86))))
 	mark(bench:stand(9, 3, 3, 0, 0, 0, "Ivory", { Hidden = true }), "Resigned")

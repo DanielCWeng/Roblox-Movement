@@ -261,6 +261,7 @@ return function(folder: Instance, at: CFrame)
 	lastPage(bench)
 	local name = bench:at(29.4, 0, -9)
 	name:stand(0.8, 7, 0.8, 0, 0, 0, "Walnut-")
-	local sign = Signs.board(name, 15, 3.6, CFrame.new(0.6, 6.8, 0) * CFrame.Angles(0, math.rad(-90), 0), "OPENING THEORY")
+	local sign =
+		Signs.board(name, 15, 3.6, CFrame.new(0.6, 6.8, 0) * CFrame.Angles(0, math.rad(-90), 0), "OPENING THEORY")
 	sign.Name = "Name"
 end

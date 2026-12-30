@@ -120,7 +120,9 @@ return {
 				SignSize = if high >= 100 then 48 elseif high >= 76 then 36 else 24,
 				TextSize = if high >= 76 then nil else Look.Small,
 				Color = if place.Id == "Characters" then "Brass" elseif dark then "Walnut" else "Maple",
-				Inks = if dark and place.Id ~= "Characters" then { Paper = "Ivory", Main = "Brass" } else { Paper = "Ebony", Main = "Walnut" },
+				Inks = if dark and place.Id ~= "Characters"
+					then { Paper = "Ivory", Main = "Brass" }
+					else { Paper = "Ebony", Main = "Walnut" },
 				Position = UDim2.fromOffset(column * (wide + gap), top + row * (high + gap)),
 				Size = UDim2.fromOffset(wide, high),
 				Reason = reason,

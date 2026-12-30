@@ -168,7 +168,7 @@ local function stats(scroll: Instance, character: any)
 		Size = UDim2.new(1, 0, 0, STATS_HIGH),
 		Parent = scroll,
 	})
-	local list = {
+	local list: { { any } } = {
 		{ Words.Stats.Health, character.Health },
 		{ Words.Stats.Speed, character.Walk or Config.Feel.Walk.Speed },
 		{ Words.Stats.Punches, MoveFacts.punches(character).Damage },
@@ -176,7 +176,7 @@ local function stats(scroll: Instance, character: any)
 	}
 	for i, stat in list do
 		local left = UDim2.fromScale((i - 1) / #list, 0)
-		Write.line(row, tostring(math.floor((stat[2] :: number) + 0.5)), {
+		Write.line(row, tostring(math.floor(stat[2] + 0.5)), {
 			Font = "Clock",
 			TextSize = Look.Big,
 			TextXAlignment = Enum.TextXAlignment.Center,

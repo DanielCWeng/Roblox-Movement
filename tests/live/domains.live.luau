@@ -189,7 +189,10 @@ return function(T)
 			local ok, why = arena:cast(b, "Domain", a)
 			T.eq(ok, true, tostring(why))
 			untilTrue("the clash", 12, function()
-				return arena:get("Fight.Clash").of(a) and a.Arena == b.Arena and a.Arena ~= "Town" and not scenes.isLocked(b)
+				return arena:get("Fight.Clash").of(a)
+					and a.Arena == b.Arena
+					and a.Arena ~= "Town"
+					and not scenes.isLocked(b)
 			end)
 			T.eq(third.Arena, "Town", "the third one is out of it")
 			T.eq(domains.of(b), nil, "still a guest of the first")

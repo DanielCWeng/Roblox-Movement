@@ -115,9 +115,8 @@ local function front(bench: Bench, side: number)
 		-- Icicles, never two of a length next to each other; none where one walks in.
 		local x = -Z + 1.4 + i * (Z * 2 - 2.8) / 15
 		local long = 0.8 + (i * 7 % 5) * 0.5
-		if math.abs(x) > 13.6 then
-			long += 1.2
-		end
+		-- Short ones over the lettering.
+		long = if math.abs(x) > 13.6 then long + 1.2 else math.min(long, 0.9)
 		bench:rod(0.7, Vector3.new(x, HIGH - 0.4, -0.5), Vector3.new(x, HIGH - 0.4 - long * 0.5, -0.5), "Sky++", ice)
 		bench:rod(
 			0.36,
@@ -143,6 +142,33 @@ local function front(bench: Bench, side: number)
 	end
 end
 
+-- The room is a fridge, and from the long sides one sees it. -z looks away from the house.
+local function back(bench: Bench, word: string?)
+	local grille = bench:at(-9, 0, -0.3)
+	grille:stand(26, 0.5, 0.5, 0, 2.6, 0, "Ink+", DRAWN)
+	grille:stand(26, 0.5, 0.5, 0, 12, 0, "Ink+", DRAWN)
+	for i = 0, 12 do
+		grille:stand(0.2, 9, 0.2, -12 + i * 2, 2.9, 0, "Ink+", DRAWN)
+	end
+	-- One pipe, there and back again.
+	for i = 0, 5 do
+		local y = 3.8 + i * 1.5
+		grille:rod(0.6, Vector3.new(-12.4, y, -0.4), Vector3.new(12.4, y, -0.4), "Ebony", DRAWN)
+		if i < 5 then
+			local x = if i % 2 == 0 then 12.4 else -12.4
+			grille:rod(0.6, Vector3.new(x, y - 0.3, -0.4), Vector3.new(x, y + 1.8, -0.4), "Ebony", DRAWN)
+		end
+	end
+	if not word then
+		return
+	end
+	local board = bench:stand(16, 5, 0.1, 15, 6, -0.06, "Plaster", DRAWN)
+	Signs.write(board, Enum.NormalId.Front, word, { Color = "Ink+", Fill = 0.9 })
+	for i = 0, 3 do
+		bench:stand(10, 0.4, 0.12, 15, 2.4 + i * 0.8, -0.06, "Ink+", DRAWN)
+	end
+end
+
 local function outside(bench: Bench)
 	for side = -1, 1, 2 do
 		local text = "TERMS\n"
@@ -162,6 +188,8 @@ local function outside(bench: Bench)
 	for side = -1, 1, 2 do
 		front(bench:at(side * X, 0, 0, side * -90), side)
 	end
+	back(bench:at(0, 0, -Z), "QUIET.")
+	back(bench:at(0, 0, Z, 180))
 	-- The way onto the roof: a box somebody left when they moved out.
 	Stationery.matchbox(bench:at(-8, 0, Z + 5), 14, 8, 10, "Ivory-", "CHAIR (OLD)")
 end

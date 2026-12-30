@@ -283,7 +283,7 @@ function Impacts.pin(at: ClientTypes.Spot): { Picture }
 			Edge = VIOLET,
 			Eyes = INK,
 			Point = at,
-			Zoom = 1.3,
+			Zoom = 1.1,
 			Roll = -8,
 			Draw = Marks.all({
 				Marks.squares(VIOLET, { Size = 0.22 }),

@@ -191,18 +191,18 @@ return {
 			{
 				Name = "The throw",
 				Seconds = 1.35,
-				From = { Pos = { -8.6, 1.3, -5.4 }, Look = { 0.2, 4.4, -1.8 }, Fov = 48, Roll = 6 },
+				From = { Pos = { -9.6, 1.4, -4.6 }, Look = { 0.2, 4, -3.4 }, Fov = 48, Roll = 5 },
 				Keys = {
 					{
 						At = 0.36,
-						Pos = { -7.6, 1.2, -5 },
-						Look = { 0.2, 4.8, -1.4 },
-						Fov = 45,
-						Roll = 8,
+						Pos = { -8.8, 1.3, -4.6 },
+						Look = { 0.2, 4.2, -3 },
+						Fov = 46,
+						Roll = 7,
 						Ease = "InOut",
 					},
-					{ At = 0.43, Pos = { -7, 2, -7 }, Look = { 0.3, 2.6, -4 }, Fov = 48, Roll = -5, Ease = "In" },
-					{ At = 0.86, Pos = { -8.6, 2, -8.4 }, Look = { 0.3, 3, -5.4 }, Fov = 50, Roll = -3, Ease = "Out" },
+					{ At = 0.43, Pos = { -9, 2.2, -5.8 }, Look = { 0.3, 2.9, -4 }, Fov = 50, Roll = -5, Ease = "In" },
+					{ At = 0.86, Pos = { -9.8, 2.2, -7 }, Look = { 0.3, 3, -5 }, Fov = 50, Roll = -3, Ease = "Out" },
 				},
 				Stand = { { At = { 0, 0, 0 } }, { At = { 0, 0, -6 }, Yaw = 180 } },
 				Out = "Cut",
@@ -215,7 +215,7 @@ return {
 		Shots = {
 			{
 				Name = "The snap",
-				Seconds = 1.1,
+				Seconds = 1.3,
 				From = { Pos = { -6.8, 2.6, -4.4 }, Look = { 0, 4, -2.2 }, Fov = 44, Roll = 4 },
 				Keys = {
 					{
@@ -228,7 +228,7 @@ return {
 					},
 					{ At = 0.32, Pos = { -4, 3.8, -4.2 }, Look = { 0, 4.4, -0.9 }, Fov = 42, Roll = -5, Ease = "In" },
 					{
-						At = 0.77,
+						At = 0.97,
 						Pos = { -3.6, 3.8, -4 },
 						Look = { 0, 4.5, -0.7 },
 						Fov = 38,
@@ -251,8 +251,8 @@ return {
 				From = { Pos = { -11, 1.4, -4 }, Look = { 0, 3.8, -3.2 }, Fov = 42, Roll = 4 },
 				Keys = {
 					{ At = 0.38, Pos = { -9.4, 1.4, -3.4 }, Look = { 0, 4, -2.6 }, Fov = 38, Roll = 5, Ease = "InOut" },
-					{ At = 0.46, Pos = { -8, 1.8, -4 }, Look = { 0, 4.4, -3.6 }, Fov = 42, Roll = -4, Ease = "In" },
-					{ At = 0.86, Pos = { -9.4, 1.4, -4.4 }, Look = { 0, 5.2, -5 }, Fov = 48, Roll = -2, Ease = "Out" },
+					{ At = 0.46, Pos = { -8.4, 1.8, -4 }, Look = { 0, 4, -3.4 }, Fov = 42, Roll = -4, Ease = "In" },
+					{ At = 0.86, Pos = { -10.2, 1.6, -4.4 }, Look = { 0, 4.6, -4.8 }, Fov = 50, Roll = -2, Ease = "Out" },
 				},
 				Stand = { { At = { 0, 0, -0.4 } }, { At = { 0, 0, -5.6 }, Yaw = 180 } },
 				Out = "Cut",

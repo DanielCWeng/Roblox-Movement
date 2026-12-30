@@ -1,6 +1,7 @@
 --!strict
 -- My Gambit, shot by shot. docs/v3/scenes/witty.md. Beam and drop are in the world for everybody.
 
+local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Carried = require("../Carried")
 local ClientTypes = require("../../../ClientTypes")
@@ -55,6 +56,7 @@ local function carries(stage: Stage, taken: (t: number) -> number)
 end
 
 local function aPresent(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "Offers", { From = 0.05 })
 	stage:Pose(2, "Stare")
 	stage:Pose(2, "Trapped", { At = stage.Seconds * 0.4, Fade = 0.1 })
@@ -76,6 +78,7 @@ local function aPresent(stage: Stage)
 end
 
 local function up(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "Admires", { From = 0.2 })
 	stage:Pose(2, "Stare", { Fade = 0 })
 	stage:Pose(2, "Held", { At = BEAM_AT, Fade = 0.06 })
@@ -95,7 +98,7 @@ local function up(stage: Stage)
 	local floor = (stage.Origin * CFrame.new(SPOT)).Position
 	stage:Each(function(t)
 		local open = if t < BEAM_AT then 0.01 else Paint.over((t - BEAM_AT) / 0.12)
-		beam.Place(floor, 4.6 * open, if stage.Close then 0.74 else 0.3)
+		beam.Place(floor, 4.6 * open, if stage.Close then 0.87 else 0.3)
 		local u = math.max(0, t - BEAM_AT) / (stage.Seconds - BEAM_AT)
 		stage:Place(
 			2,
@@ -135,7 +138,7 @@ local function upThere(stage: Stage)
 		local feet = CFrame.new(3.6, rise - 2.6 + bob, -6) * CFrame.Angles(0, math.pi, 0)
 		steed:Pose(stage.Origin * feet, { Gallop = t * 6, Reach = 22, Pitch = 4 * math.sin(t * 6) })
 		stage:Place(1, feet * CFrame.new(0, 2.4, 0.75))
-		beam.Place((stage.Origin * CFrame.new(0, -4, -6)).Position, 4.4, 0.8)
+		beam.Place((stage.Origin * CFrame.new(0, -4, -6)).Position, 4.4, 0.91)
 		local hand = handOf(stage, 2, "RightHand")
 		if hand then
 			present:PivotTo(
@@ -147,6 +150,7 @@ end
 
 -- The light goes out. The rest is gravity.
 local function drop(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "OpensArms", { From = 0.12 })
 	stage:Pose(2, "ThrowsArms", { From = 0.4, Speed = 0.1, Fade = 0 })
 	stage:Hold(FALL_SECONDS, LANDED)
@@ -160,7 +164,7 @@ local function drop(stage: Stage)
 	stage:Sound("SceneSlidesDown")
 	stage:Sound("SceneLands", FALL_SECONDS)
 	Air.dust(stage, FALL_SECONDS, SPOT, 14, { Count = 28, Size = 1.4, Up = 0.6 })
-	Air.shatter(stage, FALL_SECONDS, SPOT, 10, { Hang = 0.35 })
+	Air.shatter(stage, FALL_SECONDS, SPOT, 7, { Hang = 0.35 })
 	Air.shock(stage, FALL_SECONDS, SPOT + Vector3.new(0, 0.2, 0), 17, Paint.Green, 0.35)
 	local spot = stage.Origin * CFrame.new(SPOT)
 	local landed = false

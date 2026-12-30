@@ -227,7 +227,7 @@ function Impacts.grin(): { Picture }
 			Edge = ROSE,
 			EdgeWidth = 0.035,
 			Eyes = GOLD,
-			Close = { Of = 1, Part = "Head", Studs = 3.6, Fov = 40, Side = 14, Up = -0.9, Roll = 8, Around = 2 },
+			Close = { Of = 1, Part = "Head", Studs = 4.4, Fov = 38, Side = 14, Up = -14, Roll = 8, Around = 2 },
 			Point = { Of = 1, Part = "Head" },
 			Draw = Impacts.cone(VIOLET, 0.5, 1.9, 2),
 			Seconds = 0.13,

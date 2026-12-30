@@ -1,26 +1,22 @@
 --!strict
 -- Things his scenes share: the white knight on its own, squares that forget to fall, light that hangs from the sky.
 
-local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
 local Camera = require("../../../View/Camera")
 local ClientTypes = require("../../../ClientTypes")
-local Doubles = require("../../../Scenes/Doubles")
 local Paint = require("../Paint")
 local Pieces = require("../../../Model/Pieces")
 
 type Stage = ClientTypes.Stage
 
-local LENS_CLEAR = 7 -- studs
-
 local Props = {}
 
 -- The colours of his shots on the map: daylight held down to a blue evening, so that green can glow.
 Props.Dusk = {
-	Brightness = -0.06,
-	Contrast = 0.12,
-	Saturation = -0.1,
-	TintColor = Color3.fromRGB(202, 218, 244),
+	Brightness = -0.03,
+	Contrast = 0.16,
+	Saturation = 0.05,
+	TintColor = Color3.fromRGB(176, 194, 242),
 }
 
 -- The one he carries, for close-ups: ivory, green mane, every part of it there.
@@ -100,28 +96,6 @@ function Props.thread(stage: Stage): (from: Vector3, long: number, wide: number)
 		part.CFrame = CFrame.new(from + Vector3.new(0, long / 2, 0))
 		part.Transparency = if long < 0.1 then 1 else 0
 	end
-end
-
--- Somebody who happens to stand where the camera has to be isn't in this picture.
-function Props.clearsLens(stage: Stage)
-	if not stage.Close then
-		return
-	end
-	local gone: { ClientTypes.Body } = {}
-	stage.Maid:Add(function()
-		for _, body in gone do
-			Doubles.unhide(body)
-		end
-	end)
-	stage:Each(function(t)
-		local lens = stage:Lens(t).Position
-		for _, body in Bodies.all() do
-			if (body.Root.Position - lens).Magnitude < LENS_CLEAR and not Doubles.isCovered(body) then
-				Doubles.hide(body)
-				table.insert(gone, body)
-			end
-		end
-	end)
 end
 
 -- Small shakes for as long as something heavy moves. Returns what ends them.

@@ -31,10 +31,10 @@ end
 
 -- The colours of his shots on the map: daylight held down to a cold evening, so that mint can glow.
 Props.Dusk = {
-	Brightness = -0.05,
-	Contrast = 0.12,
-	Saturation = -0.12,
-	TintColor = Color3.fromRGB(206, 226, 236),
+	Brightness = -0.03,
+	Contrast = 0.16,
+	Saturation = 0,
+	TintColor = Color3.fromRGB(172, 206, 232),
 }
 
 -- Speeds up all the way, for what is thrown or falls.

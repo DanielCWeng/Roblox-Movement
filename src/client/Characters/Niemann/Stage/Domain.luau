@@ -1,6 +1,7 @@
 --!strict
 -- All the Stars Aligned, shot by shot. docs/v3/scenes/niemann.md
 
+local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
@@ -26,6 +27,7 @@ local ARRIVES = 0.03 -- into "Snap": the pictures
 local RULES = { "FOUR ROUNDS", "HE LANDS TWO SKILLS", "   HE WINS THE ROUND", "YOU STOP TWO", "   YOU WIN THE ROUND" }
 
 local function collar(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "Collar", { Speed = 0.72 })
 	Props.everyVictim(stage, "Stand")
 	stage:Rim(1, Glitter.Gold, { Side = 1 })

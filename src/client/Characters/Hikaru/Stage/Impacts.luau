@@ -141,7 +141,7 @@ function Impacts.overload(of: number): { Picture }
 			Ink = MINT,
 			Edge = INK,
 			Eyes = PAPER,
-			Close = { Of = of, Part = "Head", Studs = 4.2, Fov = 42, Side = -28, Up = -0.6, Roll = -8 },
+			Close = { Of = of, Part = "Head", Studs = 4.2, Fov = 42, Side = -28, Up = -10, Roll = -8 },
 			Point = head,
 			Seconds = 0.09,
 			Draw = Impacts.arrows({ PAPER, MINT, AMBER }, 20, 0.95, 0.06),

@@ -1,6 +1,7 @@
 --!strict
 -- His signature cuts, a second or two each. When they play: server/Fight/Cuts. docs/v3/scenes/niemann.md
 
+local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
@@ -83,7 +84,7 @@ local function turnItUp(stage: Stage)
 		local u = 1 - math.exp(-6 * math.max(0, t - TURNED_UP_AT))
 		stage:Place(
 			2,
-			CFrame.new(1.2, 4.4 * u * (1.75 - u), -8 - 2.4 * u) * FACING * CFrame.Angles(math.rad(28 * u), 0, 0.3 * u)
+			CFrame.new(0.4, 4.4 * u * (1.75 - u), -8 - 2.4 * u) * FACING * CFrame.Angles(math.rad(28 * u), 0, 0.3 * u)
 		)
 	end)
 	if not stage.Close then
@@ -108,7 +109,7 @@ local function turnItUp(stage: Stage)
 			-- They draw breath, and then they don't stop.
 			local since = t - TURNED_UP_AT
 			local beat = if since < 0
-				then -0.35 * Props.smooth(t / TURNED_UP_AT)
+				then -0.1 * Props.smooth(t / TURNED_UP_AT)
 				else 0.9 * math.exp(-4 * since) * math.abs(math.cos(since * 30))
 			for _, cone in cones do
 				local out = cone.Out + (if cone.Moves then beat else 0)
@@ -126,6 +127,7 @@ end
 local NEXT_AT = 0.3
 
 local function nextQuestion(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Impact(NEXT_AT, Impacts.photographs(2, "RightHand"))
 	stage:Pose(1, "Block", { Fade = 0 })
 	stage:Pose(1, "Parry", { At = NEXT_AT - 0.05, Fade = 0, Speed = 0.35 })
@@ -279,6 +281,7 @@ local function inPerson(stage: Stage)
 end
 
 local function theOtherOne(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "HearsIt", { From = 0.1 })
 	stage:Pose(2, "Stand")
 	stage:Rim(1, GOLD, { Side = -1 })

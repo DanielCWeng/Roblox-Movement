@@ -24,8 +24,8 @@ Nine beats. A scene may stretch or skip one, but never change the order, and nev
 | 8 | The guaranteed hit | 0.3 to 1.2 | Lands, always, and is the domain's own rule, not plain damage |
 | 9 | Hand back | 0.35 to 0.8 | Camera goes over the shoulder, music drops on the first beat, both can move on the same tick |
 
-**Awakening:** 3.1 to 4.3 s, only the caster is locked: a small everyday thing (a clock, a yawn, a chair), then the change, then a look into the lens.
-**Finisher:** 3.4 to 4.3 s: contact held still, a detour, the end lands late, the winner has already turned away. No blood, no broken bodies: kings fall over.
+**Awakening:** 3.2 to 4.8 s, only the caster is locked: a small everyday thing (a clock, a yawn, a chair), then the change, then a look into the lens.
+**Finisher:** 4 to 6.2 s: contact held still, a detour, the end lands late, the winner has already turned away. No blood, no broken bodies: kings fall over.
 
 **Style of the camera:** hard cuts on the beat; a move only when it says something (arrive, reveal, close in). Few long shots rather than many short ones. Wide FOV 80 to 95 for scale, 25 to 45 for faces and hands. Never both a strong turn and a strong zoom.
 Text sits calm. No lens flares, no slow-motion blood drops. Speed lines only where something is fast: they come from the point of contact or run along the way it flies.
@@ -37,15 +37,15 @@ Seconds. "Free again": when those involved can act.
 | Scene | Full | Short | Locked in full | Marks (full / short) |
 |---|---|---|---|---|
 | Rookie Coach · Guess the Rating | 8.0 | 2.35 | 6.75 | Swap 1.25 / 1.25 · Rule 6.7 / 1.6 · Return 7.2 / 1.95 |
-| Quick Draw · One Plus Zero | 8.4 | 2.75 | 7.15 | Swap 1.45 / 1.45 · Rule 7.2 / 2.35 · Return 7.6 / 2.35 |
+| Quick Draw · One Plus Zero | 8.6 | 2.85 | 7.35 | Swap 1.45 / 1.45 · Rule 7.25 / 2.45 · Return 7.8 / 2.45 |
 | Bored King · The Endgame | 8.0 | 2.85 | 6.75 | Swap 3.15 / 1.75 · Rule 6.0 / 2.45 · Return 7.2 / 2.45 |
-| Knight Visitor · The Mothership | 8.0 | 2.85 | 6.75 | Swap 2.95 / 1.65 · Rule 5.5 / 2.45 · Return 7.2 / 2.45 |
-| Wild Card · All the Stars Aligned | 6.55 | 2.45 | 5.3 | Swap 1.25 / 1.25 · Rule 3.9 / 2.05 · Return 5.75 / 2.05 |
-| Wild Card · The Round (each round) | 2.6 | 1.2 | 2.6 | Always short after the first of a domain |
+| Knight Visitor · The Mothership | 8.5 | 2.85 | 7.25 | Swap 2.95 / 1.65 · Rule 5.7 / 2.45 · Return 7.7 / 2.45 |
+| Wild Card · All the Stars Aligned | 7.45 | 2.45 | 6.2 | Swap 1.25 / 1.25 · Rule 4.2 / 2.05 · Return 6.65 / 2.05 |
+| Wild Card · The Round (each round) | 2.9 | 1.2 | 2.9 | Always short after the first of a domain |
 | Cold Warrior · Not My Board (walks into a domain) | 4.8 | 1.0 | 4.8 / nobody | Short locks only him |
 | Cold Warrior · The Empty Chair | 5.2 | 2.7 | 3.95 | Hit 3.5 / 1.95 |
-| Awakenings: Versus the World · Half an Hour Late · Sits Up Straight · The Big King · Still Leading · Six-Nil | 3.4 · 3.4 · 3.5 · 3.8 · 4.3 · 3.1 | 1.7 · 1.6 · 1.7 · 1.8 · 1.5 · 1.6 | caster only | |
-| Finishers: Three Hundred?! · King Toss · Resign · My Gambit · Speaks for Itself · Standing Ovation | 4.3 · 3.4 · 3.6 · 3.6 · 3.4 · 3.7 | 1.6 · 1.75 · 1.6 · 1.9 · 1.6 · 1.6 | both | Hit, see data |
+| Awakenings: Versus the World · Half an Hour Late · Sits Up Straight · The Big King · Still Leading · Six-Nil | 3.7 · 3.75 · 3.92 · 4.25 · 4.8 · 3.25 | 1.9 · 1.7 · 2 · 1.8 · 1.5 · 1.75 | caster only | |
+| Finishers: Three Hundred?! · King Toss · Resign · My Gambit · Speaks for Itself · Standing Ovation | 6.2 · 4.05 · 5 · 4.1 · 3.95 · 4.8 | 2.15 · 2.2 · 1.9 · 2.1 · 1.95 · 1.8 | both | Hit, see data |
 | Two Boards (clash) | 4.0 | 1.4 | 4.0 | Swap 1.8 / 0.4 |
 | One Board (clash ends) | 1.7 | 1.7 | 1.7 | Rule 0.95 |
 | Double King Walk | 5.3 | 1.6 | 5.3 | Hit 4.2 / 0.6 |

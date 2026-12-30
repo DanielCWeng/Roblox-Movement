@@ -1,6 +1,7 @@
 --!strict
 -- The Mothership, shot by shot. docs/v3/scenes/witty.md
 
+local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local Carried = require("../Carried")
@@ -33,6 +34,7 @@ local function hidesKnight(stage: Stage)
 end
 
 local function laughing(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "HeLaughs")
 	stage:Twos(0, LOOKS_UP)
 	stage:Face(1, "Grin", LOOKS_UP)
@@ -240,7 +242,7 @@ local function lifted(stage: Stage)
 		})
 	end)
 	-- Whoever is in the light is the picture; the more lights, the thinner each of them.
-	local clear = math.min(0.88, 0.72 + 0.05 * #list)
+	local clear = math.min(0.92, 0.82 + 0.04 * #list)
 	-- Fins in the grass round the first of them.
 	local fins = {}
 	for i = 1, 3 do

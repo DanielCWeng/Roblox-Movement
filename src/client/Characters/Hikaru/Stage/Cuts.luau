@@ -1,6 +1,7 @@
 --!strict
 -- His signature cuts, a second or two each. When they play: server/Fight/Cuts. docs/v3/scenes/hikaru.md
 
+local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
@@ -33,6 +34,7 @@ local THROWS_AT = 0.32
 
 -- Straight at us, until there is nothing else in the picture.
 local function catchThis(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Strike(1, "KingLaunch", THROWS_AT, { Fade = 0, Speed = 1.1 })
 	stage:Twos(0, THROWS_AT - 0.07)
 	stage:Smear(1, "RightHand", THROWS_AT - 0.05, 0.16, MINT)
@@ -82,6 +84,7 @@ local LANDS_AT, TALL = 0.3, 11
 local SPOT = Vector3.new(0, 0, -11)
 
 local function itLands(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Impact(LANDS_AT, Impacts.landing(SPOT, 1.35))
 	stage:Pose(2, "LookUp", { From = 0.45, Fade = 0 })
 	stage:Pose(2, "GuardBreak", { At = LANDS_AT, Fade = 0, Speed = 0.35 })
@@ -121,6 +124,7 @@ end
 local CAUGHT_AT = 0.3
 
 local function notLooking(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Impact(CAUGHT_AT, Impacts.caught(1, "RightHand"))
 	stage:Strike(1, "CatchesFist", CAUGHT_AT, { Fade = 0 })
 	stage:Strike(2, "M1_2", CAUGHT_AT, { Fade = 0, Speed = 0.8 })
@@ -137,7 +141,7 @@ local function notLooking(stage: Stage)
 	stage:Sound("SceneSip")
 	stage:Sound("SceneSlap", CAUGHT_AT)
 	stage:Sound("SceneTick", CAUGHT_AT + 0.3)
-	Air.shock(stage, CAUGHT_AT, Vector3.new(0.2, 4.1, -2), 4, PAPER, 0.18, CFrame.Angles(math.pi / 2, 0, 0))
+	Air.shock(stage, CAUGHT_AT, Vector3.new(0.2, 4.1, -2), 4, PAPER, 0.18, CFrame.Angles(0, 0, math.pi / 2))
 	-- The wind of the punch goes past him.
 	Air.dust(stage, CAUGHT_AT, Vector3.new(0, 0.2, -1), 6, { Way = Vector3.new(0, 0.1, 1), Count = 16 })
 	embers(stage, Vector3.new(0, 4, -2), MINT, Vector3.new(0, 0.6, 5))
@@ -162,6 +166,7 @@ local BEATS = {
 }
 
 local function wholeGame(stage: Stage)
+	Bystanders.clear(stage)
 	Props.plainAll(stage)
 	stage:Hold(KICKS_AT - 0.04, 0.09)
 	stage:Impact(KICKS_AT, Impacts.kick(1, "RightFoot", 8))
@@ -198,6 +203,7 @@ end
 
 -- He is on his way already. Behind him it takes somebody a whole second to fall.
 local function flag(stage: Stage)
+	Bystanders.clear(stage)
 	Props.plainAll(stage)
 	stage:Pose(1, "Win", { From = 1.86, Speed = 0.7, Fade = 0 })
 	stage:Pose(2, "Struck", { Fade = 0, Speed = 0.3 })
@@ -227,6 +233,7 @@ local ARRIVES_AT = 0.42
 
 -- An arrow goes to the empty mark, and then he has always been there.
 local function alreadyHere(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "HereHeComes", { From = 0.05, Speed = 0.45, Fade = 0 })
 	stage:Rim(1, MINT, { Side = -1, At = ARRIVES_AT })
 	stage:Shake(ARRIVES_AT, Vector3.new(-0.25, 0.1, 0), 0.25, 4)
@@ -259,6 +266,7 @@ local function alreadyHere(stage: Stage)
 end
 
 local function youreLate(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "HereHeComes", { From = 0.5, Speed = 0.2, Fade = 0 })
 	stage:Pose(2, "Stand")
 	stage:Rim(1, MINT, { Side = -1 })
@@ -278,6 +286,7 @@ end
 local FALLS_AT = 0.44 -- the king is in his hand
 
 local function noLook(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Impact(FALLS_AT, { Impacts.time("0:30") })
 	stage:Pose(1, "KingFlip", { From = 66 / 60 - FALLS_AT, Fade = 0 })
 	stage:Face(1, "Calm")
@@ -306,6 +315,7 @@ local function noLook(stage: Stage)
 end
 
 local function chat(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "Win", { From = 0.45, Fade = 0 })
 	stage:Rim(1, AMBER, { Side = -1 })
 	stage:Grade(Props.Dusk)

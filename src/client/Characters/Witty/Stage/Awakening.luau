@@ -2,6 +2,7 @@
 -- The Big King, shot by shot. docs/v3/scenes/witty.md
 
 local Air = require("../../../Scenes/Air")
+local Bystanders = require("../../../Scenes/Bystanders")
 local ClientTypes = require("../../../ClientTypes")
 local Colossus = require("./Colossus")
 local Fx = require("../../../Fx/Fx")
@@ -31,6 +32,7 @@ end
 
 -- Leaves, dust, a bit of paper: everything loose goes in at his mouth.
 local function breathIn(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "BreathesIn")
 	stage:Twos(0, stage.Seconds)
 	stage:Rim(1, Paint.Green, { Side = 1 })
@@ -61,6 +63,7 @@ end
 
 -- Nothing. Rings go out from his mouth and nobody hears them.
 local function noSound(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "Screams", { From = 0.05 })
 	stage:Impact(SCREAMS_AT, Impacts.scream())
 	stage:Rim(1, Paint.Green, { Side = -1 })
@@ -80,7 +83,7 @@ local function noSound(stage: Stage)
 			local at = stage.Origin
 				* CFrame.new(MOUTH + Vector3.new(0, -0.95, -0.3 - 3 * u))
 				* CFrame.Angles(math.pi / 2, 0, 0)
-			ring.Place(at, 0.3 + 2.6 * u, 0.06, 0.35 + 0.65 * u)
+			ring.Place(at, 0.3 + 2.6 * u, 0.06, if t <= SCREAMS_AT then 1 else 0.35 + 0.65 * u)
 		end
 	end)
 end
@@ -91,7 +94,7 @@ local function itRises(stage: Stage)
 	stage:Grade(Props.Dusk)
 	stage:Sound("SceneFarScream")
 	Air.dust(stage, 0.05, Vector3.new(0, 0, 14), 20, { Count = 26, Size = 2.4, Up = 0.7 })
-	Props.clearsLens(stage)
+	Bystanders.clear(stage)
 	local giant = colossus(stage)
 	Props.floats(stage, Vector3.new(0, 0, 0), 14, 30, 5)
 	stage:Each(function(t)
@@ -114,7 +117,7 @@ local function theSheet(stage: Stage)
 	stage:Grade(Props.Dusk)
 	stage:Sound("SceneCloth")
 	stage:Sound("ScenePressure", looks)
-	Props.clearsLens(stage)
+	Bystanders.clear(stage)
 	local giant = colossus(stage)
 	stage:Each(function(t)
 		local u = t / (stage.Seconds - 0.17) -- the pictures stop the clock for that long
@@ -145,7 +148,7 @@ local function isntHeGreat(stage: Stage)
 		Size = 0.1,
 		Wind = Vector3.new(0, 3, 0),
 	})
-	Props.clearsLens(stage)
+	Bystanders.clear(stage)
 	local giant = colossus(stage)
 	stage:Each(function(t)
 		local u = t / stage.Seconds

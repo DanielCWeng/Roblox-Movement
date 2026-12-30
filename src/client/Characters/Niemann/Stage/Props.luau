@@ -16,10 +16,10 @@ local Props = {}
 
 -- The colours of his shots on the map: the evening of a show.
 Props.Dusk = {
-	Brightness = -0.06,
-	Contrast = 0.12,
-	Saturation = -0.06,
-	TintColor = Color3.fromRGB(232, 212, 244),
+	Brightness = -0.03,
+	Contrast = 0.16,
+	Saturation = 0.05,
+	TintColor = Color3.fromRGB(212, 188, 240),
 }
 
 function Props.smooth(t: number): number

@@ -1,6 +1,7 @@
 --!strict
 -- His signature cuts, a second or two each. When they play: server/Fight/Cuts. docs/v3/scenes/witty.md
 
+local Bystanders = require("../../../Scenes/Bystanders")
 local Air = require("../../../Scenes/Air")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
@@ -32,6 +33,7 @@ local ORDERS_AT = 0.34
 
 -- He jumps up and down and points, and behind him something very large has understood.
 local function himHim(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Strike(1, "BigStomp", ORDERS_AT, { Fade = 0, Speed = 1.2 })
 	stage:Rim(1, Paint.Green, { Side = 1 })
 	stage:Shake(ORDERS_AT, Vector3.new(0, 0.3, 0), 0.25, -4)
@@ -61,6 +63,7 @@ local STOMPS_AT, TALL = 0.36, 15
 local BASE = Vector3.new(0, 0, -11)
 
 local function theBase(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Hold(STOMPS_AT - 0.04, 0.09)
 	stage:Impact(STOMPS_AT, Impacts.stomp(BASE))
 	stage:Pose(2, "LookUp", { From = 0.4, Fade = 0 })
@@ -112,6 +115,7 @@ end
 local BITES_AT = 0.3
 
 local function itBites(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Impact(BITES_AT, Impacts.bite(2, "RightHand"))
 	stage:Pose(1, "Block", { Fade = 0 })
 	stage:Pose(1, "Parry", { At = BITES_AT - 0.05, Fade = 0, Speed = 0.35 })
@@ -143,6 +147,7 @@ end
 local LAST_AT = 0.4
 
 local function gambitAccepted(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Hold(LAST_AT - 0.03, 0.1)
 	stage:Impact(LAST_AT, Impacts.bite(2, "UpperTorso"))
 	stage:Strike(1, "M1_4", LAST_AT, { Fade = 0, Speed = 0.8 })
@@ -164,6 +169,7 @@ end
 
 -- What goes up doesn't have to come down. He waves until it is out of sight.
 local function byeBye(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "Admires", { From = 0.25 })
 	stage:Pose(2, "Held")
 	stage:Rim(1, Paint.Green, { Side = 1, Width = 0.09 })
@@ -179,7 +185,7 @@ local function byeBye(stage: Stage)
 	stage:Each(function(t)
 		local open = Paint.over(t / 0.14)
 		local floor = stage.Origin * spot
-		beam.Place(floor, 3 * open, 0.72)
+		beam.Place(floor, 3 * open, 0.86)
 		circle.Place(CFrame.new(floor), 3 * open + 0.5, 0.35, 0.05)
 		local u = t / stage.Seconds
 		stage:Place(2, CFrame.new(spot + Vector3.new(0, 1.2 + 13 * u ^ 2, 0)) * CFrame.Angles(0, math.pi + t * 5, 0.25))
@@ -194,6 +200,7 @@ local POPS_AT = 0.5
 
 -- Two antennae come up out of a pool of light, look around, and then the rest of him.
 local function bonjour(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Impact(POPS_AT + 0.14, Impacts.hello())
 	stage:Pose(1, "Admires", { From = 0.1, Speed = 0.4, Fade = 0 })
 	stage:Pose(1, "OpensArms", { At = POPS_AT, From = 0.05, Fade = 0 })
@@ -230,6 +237,7 @@ local function bonjour(stage: Stage)
 end
 
 local function aFriend(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "Offers", { From = 0.1 })
 	stage:Pose(2, "Stand")
 	stage:Rim(1, Paint.Green, { Side = 1 })
@@ -243,6 +251,7 @@ end
 local LIFTS_AT = 0.5
 
 local function goodBoy(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Pose(1, "PatsKnight", { Fade = 0 })
 	stage:Rim(1, Paint.Green, { Side = 1 })
 	stage:Focus(6, 3, 0.45)
@@ -254,6 +263,7 @@ end
 
 -- They have come to collect him. He has been waiting for this all evening.
 local function lift(stage: Stage)
+	Bystanders.clear(stage)
 	stage:Impact(0.12, { Impacts.taken(1)[1], Impacts.taken(1)[2] })
 	stage:Pose(1, "OpensArms", { Fade = 0 })
 	stage:Face(1, "Grin")
@@ -271,7 +281,7 @@ local function lift(stage: Stage)
 		if t < 0.12 then
 			open = 0.01
 		end
-		beam.Place(stage.Origin.Position, 3.4 * open, 0.76)
+		beam.Place(stage.Origin.Position, 3.4 * open, 0.87)
 		circle.Place(stage.Origin, 3.4 * open + 0.4, 0.4, 0.05)
 		local up = 5 * math.max(0, t - 0.2) ^ 1.6
 		stage:Place(1, CFrame.new(0, up, 0) * CFrame.Angles(0, 0.4 * math.sin(t * 3), 0.05 * math.sin(t * 7)))

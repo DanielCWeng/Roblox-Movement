@@ -178,6 +178,6 @@ A subway under the table: two stations, three ways down, one train that goes to 
   Move somebody without a stop: `Fighters.shift(fighter, by)`; the client keeps speed, camera and animation.
 - **Camera:** inside the train `Camera.within` keeps it between the walls, whose windows the usual camera would go through.
 - **Light:** `client/World/Gloom` takes the afternoon away between y = -5 and -17 of the camera (`Scenes/Light` lends it, so a scene has its own light). Six real lamps on the server (three in Zugzwang, one in En Passant, one in each western hall) and two on the train; everything else that shines is Neon.
-- **Not drawn:** stations, tunnel, train and drawer aren't drawn at all while the camera is above the table (attribute `Deep` on their models); stairs and halls only within 40 studs or so (`FarDetail.Below`). From below, the small parts of the town follow the same rule; its large ones stay, one sees them up the stairs.
+- **Not drawn:** stations, tunnel, train and drawer aren't drawn at all while the camera is above the table (attribute `Deep` on their models); stairs and halls only within 50 studs or so (`FarDetail.Below`). From below, the small parts of the town follow the same rule; its large ones stay, one sees them up the stairs.
 - **A small secret**, not on the list of section 6: behind loose boards in the third niche is the lost property, and in it the other sock. Whoever takes it finds the pair together in the drawer for two minutes.
 - `Place.districtAt` and `Events.RegionEntered` say "Subway" down there.

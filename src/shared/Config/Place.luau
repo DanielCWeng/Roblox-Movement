@@ -247,7 +247,7 @@ Place.FarDetail = {
 	Always = 420, -- what may be seen from farther than this is never switched
 	Cell = 32, -- studs: the cubes whose parts come and go together
 	Slack = 10,
-	Below = 40, -- from how far one looks down the stairs of the subway, or up them
+	Below = 50, -- from how far one looks down the stairs of the subway, or up them
 	EverySeconds = 0.15,
 	PerFrame = 400, -- parts that go; what comes near comes at once
 }

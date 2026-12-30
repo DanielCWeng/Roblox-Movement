@@ -11,6 +11,7 @@ local Bodies = require("../Bodies")
 local ClientTypes = require("../ClientTypes")
 local Events = require("../Events")
 local Facing = require("../Control/Facing")
+local Joined = require("./SharedEmotesJoined")
 local MovePlayer = require("../Moves/MovePlayer")
 local Movement = require("../Control/Movement")
 local Own = require("../Control/Own")
@@ -59,11 +60,11 @@ local function begin(body: Body, id: string, place: number): (() -> ())?
 	if id == "Win" then
 		return MovePlayer.emote(body, id) or MovePlayer.emote(body, id, { Pose = "Win" })
 	elseif place > 1 then
-		return MovePlayer.emote(body, id, SharedEmotes.Joined[id] or SharedEmotes.Alone[id])
-	elseif SharedEmotes.Met[id] and isMet(body, id) then
-		return MovePlayer.emote(body, id, SharedEmotes.Met[id])
+		return MovePlayer.emote(body, id, Joined.Others[id] or SharedEmotes[id])
+	elseif Joined.First[id] and isMet(body, id) then
+		return MovePlayer.emote(body, id, Joined.First[id])
 	end
-	return MovePlayer.emote(body, id) or MovePlayer.emote(body, id, SharedEmotes.Alone[id])
+	return MovePlayer.emote(body, id) or MovePlayer.emote(body, id, SharedEmotes[id])
 end
 
 local function changed(body: Body)

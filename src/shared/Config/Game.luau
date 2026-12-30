@@ -88,7 +88,8 @@ Game.Duel = {
 	RequestSeconds = 15, -- to answer
 	RequestCooldownSeconds = 8, -- before asking the same player again
 	RequestHoldSeconds = 30, -- how long it waits unseen for somebody to finish their fight
-	RequestRange = 25, -- for holding E next to somebody; the player list has no range
+	RequestRange = 12, -- studs, for holding E next to somebody; the player list has no range
+	RequestHeldSeconds = 0.4, -- a shorter press joins an emote
 	BestOf = 3,
 	RoundSeconds = 99,
 	CountdownSeconds = 3,
@@ -245,7 +246,6 @@ Game.Tutorial = {
 	FunSeconds = 10, -- awakened, at the end
 }
 
-Game.Watching = { PeaceSeconds = 5 }
 Game.Roster = { EverySeconds = 1 }
 Game.Practice = {
 	LookEverySeconds = 0.2, -- who stands in which bay

@@ -141,6 +141,23 @@ local MARKS: { [string]: Mark } = {
 
 local walked: { [Body]: { At: Vector3, Count: number } } = setmetatable({}, { __mode = "k" }) :: any
 
+-- One mark on the floor at this place, looking the way somebody walks.
+function Trails.mark(id: string, at: CFrame, count: number, body: Body)
+	local mark = MARKS[id]
+	if mark then
+		mark.Draw(at * CFrame.new(0, 0.04 + count % 5 * 0.004, 0), count, body)
+	end
+end
+
+function Trails.has(id: string): boolean
+	return MARKS[id] ~= nil
+end
+
+-- Studs from one mark to the next.
+function Trails.apart(id: string): number
+	return MARKS[id].Apart
+end
+
 -- A few times a second, for everybody who has one.
 function Trails.look()
 	for _, body in Bodies.all() do
@@ -169,8 +186,7 @@ function Trails.look()
 			and not Doubles.isCovered(body)
 		then
 			own.Count += 1
-			local spot = Vector3.new(at.X, height + 0.04 + own.Count % 5 * 0.004, at.Z)
-			mark.Draw(CFrame.lookAlong(spot, way.Unit), own.Count, body)
+			Trails.mark(id :: string, CFrame.lookAlong(Vector3.new(at.X, height, at.Z), way.Unit), own.Count, body)
 		end
 	end
 end

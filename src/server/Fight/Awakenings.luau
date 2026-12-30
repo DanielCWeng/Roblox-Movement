@@ -174,10 +174,10 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 	return begun, if begun then nil else "NotNow"
 end
 
--- A domain stops the clock of the awakening.
+-- A domain stops the clock of the awakening. It may have been opened in the very last moment.
 function Awakenings.pause(fighter: Fighter, seconds: number)
 	if awake[fighter] then
-		fighter.Eval.awakenedUntil += seconds
+		fighter.Eval.awakenedUntil = math.max(fighter.Eval.awakenedUntil, Fighters.time(fighter)) + seconds
 		tellAwake(fighter, true)
 	end
 end

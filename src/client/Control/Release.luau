@@ -91,8 +91,10 @@ end
 function Release.step(body: Body, dt: number, airborne: boolean, free: boolean)
 	stood = if airborne then 0 else stood + dt
 	local at = body.Root.Position
-	if not free or stood > Rules.StandsSeconds then
+	if stood > Rules.StandsSeconds then
 		anchor, hopped = nil, false
+	elseif not free then
+		anchor = nil -- the hop out of the gap comes by here as well, so whether there was one is kept
 	elseif not anchor or (at - anchor).Magnitude > Rules.Studs then
 		anchor, since = at, os.clock()
 	elseif os.clock() - since > Rules.Seconds then

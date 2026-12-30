@@ -308,8 +308,8 @@ function Movement.step(dt: number)
 			})
 		end
 	end
-	local free = not (Own.Held or Own.isDown() or Own.Cast or Own.Dash or Motion.isCarried()) and Own.rate() == 1
-	Release.step(body, dt, airborne, free)
+	-- Whoever is hit, held or in a scene is where somebody else wants them.
+	Release.step(body, dt, airborne, Own.canAct() and not Motion.isCarried() and Own.rate() == 1)
 end
 
 return Movement

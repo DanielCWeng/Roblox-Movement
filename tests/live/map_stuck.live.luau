@@ -1,0 +1,178 @@
+--[[
+	Nobody gets stuck anywhere on the map (docs/v3/MAP.md, section 1): every way over an edge ends where there is room, and
+	whoever sprints, jumps, dashes or falls at the ledges, corners and gaps of the town, the broken walls and the subway
+	is on their way again within a second.
+	map_ways asks whether there is a way out of every place; this asks whether the body itself gets caught.
+]]
+
+local roblox = require("@lune/roblox")
+
+local Place = require("../../src/shared/Config/Place")
+local Runner = require("./Runner")
+local Walker = require("./Walker")
+
+local Vector3, CFrame = roblox.Vector3, roblox.CFrame
+
+local LOOKS = 1500 -- spots from which every way over something is checked
+local RUNS = 160
+local BROKEN = 40 -- of them where walls have been broken
+local SPOT = 1 -- studs: inside this ball one isn't getting anywhere
+local HANGS = 0.5 -- seconds in the air
+local PRESSED = 0.1 -- seconds on a way over something that leads into something
+local CRAWL = 6 -- studs per second
+local AWAY = 2.5 -- studs: that far one has to get afterwards
+local LEVEL = 1.3 -- studs up or down that are still the same floor
+local ACTS = { "0 W:2", "0 W:2, 0.3 Space", "0 W:2, 0.2 Space:1.6", "0 W:2, 0.3 Q", "0 W:2, 0.3 Space, 0.45 Q" }
+local LEAVE = { "W", "S", "A", "D", "S+Space", "W+Space" }
+
+return function(T: any)
+	local runner = Runner.new({
+		ping = 0.08,
+		set = {
+			"Place.Express.EverySeconds=100000",
+			"Place.Subway.Timetable.StandSeconds=1000000",
+			"Place.Walls.ReturnSeconds=100000",
+			"Place.Breakables.ReturnSeconds=100000",
+		},
+	})
+	local vault = runner.stage:module(runner.player, "Control.Vault")
+	local random = runner.client.globals.Random.new(Place.Seed)
+	runner:everywhere()
+	local walker = Walker.new(runner.client)
+
+	local function direction(): any
+		local angle = random:NextNumber(0, 2 * math.pi)
+		return Vector3.new(math.cos(angle), 0, math.sin(angle))
+	end
+	local function feetOn(spot: any): any
+		return Vector3.new(spot.X, spot.Y, spot.Z)
+	end
+
+	-- Floors with something beside them: an edge, a wall, a gap.
+	local edges = {}
+	for _, spot in walker.spots do
+		local level = 0
+		for di = -1, 1 do
+			for dk = -1, 1 do
+				for _, other in walker:column(spot.I + di, spot.K + dk) do
+					level += if math.abs(other.Y - spot.Y) < LEVEL then 1 else 0
+				end
+			end
+		end
+		if level > 1 and level < 9 then
+			table.insert(edges, spot)
+		end
+	end
+
+	T.it("every way over something ends where there is room", function()
+		local wrong, ways = {}, 0
+		for _ = 1, LOOKS do
+			local spot, look = edges[random:NextInteger(1, #edges)], direction()
+			local path, way = vault.find(runner:bodyAt(feetOn(spot)), look, 27)
+			if path then
+				ways += 1
+				local along, _, up = path.At(path.Frames)
+				local ends = feetOn(spot) + way * along + Vector3.new(0, up, 0)
+				if not walker:free(ends.X, ends.Y + 0.4, ends.Z) then
+					table.insert(wrong, `from {feetOn(spot)} towards {look} to {ends}`)
+				end
+			end
+		end
+		print(`  {ways} ways over something`)
+		T.truthy(ways > LOOKS / 20, "hardly any way found")
+		T.eq(table.concat(wrong, "\n"), "")
+	end)
+
+	-- What catches them on this run, or nil.
+	local function caught(script: string): string?
+		local spot, since, pressed, last, climbing = nil, 0, 0, nil, false
+		local starts = {}
+		runner:script(script)
+		for frame = 1, 1.8 * runner.fps do
+			runner:frame()
+			local feet, climbs = runner:feet(), runner.motion.kind() == "Vault"
+			if climbs and not climbing then
+				for _, start in starts do
+					if (start - feet).Magnitude < SPOT then
+						return "tries the same edge again"
+					end
+				end
+				table.insert(starts, feet)
+			elseif climbs and last and (feet - last).Magnitude * runner.fps < CRAWL then
+				pressed += 1 / runner.fps
+				if pressed > PRESSED then
+					return "is pressed into something"
+				end
+			end
+			climbing, last = climbs, feet
+			if runner:hasFloor() then
+				spot = nil
+			elseif not spot or (feet - spot).Magnitude > SPOT then
+				spot, since = feet, frame
+			elseif (frame - since) / runner.fps > HANGS then
+				return "hangs in the air"
+			end
+		end
+		return nil
+	end
+
+	local function leaves(): boolean
+		local from = runner:feet()
+		for _, key in LEAVE do
+			runner:script(`0 {key}:0.4`)
+			for _ = 1, 0.5 * runner.fps do
+				runner:frame()
+				if (runner:feet() - from).Magnitude > AWAY then
+					return true
+				end
+			end
+		end
+		return false
+	end
+
+	local function runs(count: number, pick: () -> any)
+		local wrong = {}
+		for _ = 1, count do
+			local from, look, act = pick(), direction(), ACTS[random:NextInteger(1, #ACTS)]
+			runner:start(from, look)
+			local what = caught(act) or (if leaves() then nil else "can't leave")
+			if what then
+				table.insert(wrong, `{what} at {runner:feet()}: from {from} towards {look}, "{act}"`)
+			end
+		end
+		T.eq(table.concat(wrong, "\n"), "")
+	end
+
+	T.it("whoever runs, jumps and dashes at ledges, corners and gaps gets on", function()
+		runs(RUNS, function()
+			return feetOn(edges[random:NextInteger(1, #edges)])
+		end)
+	end)
+
+	T.it("nor do broken walls catch anybody", function()
+		local at = {}
+		local smash = runner.stage:module("server", "World.Place").breakAt
+		for _, district in { "TournamentHall", "StudioRow", "ColdHall" } do
+			local plan = Place.Districts[district]
+			for side = -1, 1, 2 do
+				local hole = Vector3.new(plan.At[1] + side * (plan.Size[1] / 2 - 1), 3, plan.At[2] + 12)
+				runner.stage.server.scheduler:spawn(smash, hole, 5, 2, nil)
+				table.insert(at, hole)
+			end
+		end
+		runner:advance(0.5)
+		runs(BROKEN, function()
+			local hole = at[random:NextInteger(1, #at)]
+			for _ = 1, 50 do
+				local x, z = hole.X + random:NextNumber(-9, 9), hole.Z + random:NextNumber(-6, 6)
+				local hit = walker:floor(x, 7, z)
+				if hit and walker:free(x, hit.Position.Y, z) then
+					return Vector3.new(x, hit.Position.Y, z)
+				end
+			end
+			return hole
+		end)
+	end)
+
+	T.eq(runner.client.errors, 0, "script errors")
+end

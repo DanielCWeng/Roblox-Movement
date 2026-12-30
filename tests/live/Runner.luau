@@ -50,14 +50,9 @@ function Runner.new(options: { [string]: any }): any
 	end
 	self.look = -Vector3.zAxis
 	self.root = ann:root()
-	-- Everybody else stands still from now on and would only be in the way of every ray.
-	local space = ann.client.space
-	for part in table.clone(space.moving) do
-		if part ~= self.root then
-			space.moving[part] = nil
-		end
-	end
-	self.big = space.big
+	self.big = ann.client.space.big
+	self:strip()
+	self:alone()
 	self.humanoid = ann:humanoid()
 	return self
 end
@@ -86,6 +81,52 @@ end
 
 function Runner:hasFloor(): boolean
 	return self.humanoid.FloorMaterial ~= AIR
+end
+
+-- Nobody looks: without the others, and without arms, legs and costume, every step and every ray is much cheaper.
+function Runner:strip()
+	for _, model in self.root.Parent.Parent:GetChildren() do
+		if model ~= self.root.Parent then
+			model:Destroy()
+		end
+	end
+	for _, part in self.root.Parent:GetDescendants() do
+		if part:IsA("BasePart") and part ~= self.root then
+			part:Destroy()
+		end
+	end
+end
+
+-- What else moves in town stands still from now on.
+function Runner:alone()
+	local moving = self.client.space.moving
+	for part in table.clone(moving) do
+		if part ~= self.root then
+			moving[part] = nil
+		end
+	end
+end
+
+-- The game as it is, server and all, for so long: something is broken, or built.
+function Runner:advance(seconds: number)
+	self.client.space.big = self.big
+	self.stage:advance(seconds)
+	self:alone()
+end
+
+-- For looking at places all over the map instead of running at one.
+function Runner:everywhere()
+	self.client.space.big = self.big
+end
+
+-- What Vault.find wants to know of a body, as if it stood here.
+function Runner:bodyAt(feet: any): any
+	local body = self.own.Body
+	return {
+		Model = body.Model,
+		Humanoid = body.Humanoid,
+		Root = { Position = feet + Vector3.new(0, FEET, 0), Size = self.root.Size },
+	}
 end
 
 -- Large parts are looked at by every ray, wherever they are: leave only those one can get to.

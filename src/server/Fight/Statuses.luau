@@ -12,6 +12,7 @@ local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("./Fighters")
 local Health = require("./Health")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
+local Pace = require("../Body/Pace")
 local Tell = require("./Tell")
 
 type Fighter = FightTypes.Fighter
@@ -23,8 +24,15 @@ local Statuses = {}
 
 local of: { [Fighter]: { [string]: Status } } = {}
 
-local function tellSpeed(fighter: Fighter)
-	Tell.body(fighter, { Kind = "Slow", Reason = "Status", Share = Statuses.speed(fighter) })
+-- What all statuses together do to the walking speed.
+local function setPace(fighter: Fighter)
+	local share = 1
+	for id in of[fighter] or {} :: { [string]: Status } do
+		if Statuses.has(fighter, id) then
+			share *= NUMBERS[id].SpeedMultiplier or 1
+		end
+	end
+	Pace.set(fighter, "Status", share)
 end
 
 -- A second one of the same kind only refreshes the time. info says which slot a Traded status locks.
@@ -42,7 +50,7 @@ function Statuses.give(fighter: Fighter, id: string, seconds: number?, info: any
 	local lasts = seconds or numbers.Seconds
 	own[id] = { Until = Fighters.time(fighter) + lasts, Info = info, By = by }
 	Tell.near(fighter, { Kind = "Status", Fighter = fighter.Id, Id = id, Seconds = lasts, Info = info })
-	tellSpeed(fighter)
+	setPace(fighter)
 end
 
 function Statuses.has(fighter: Fighter, id: string): boolean
@@ -59,19 +67,8 @@ function Statuses.clear(fighter: Fighter, id: string?)
 		end
 	end
 	if own then
-		tellSpeed(fighter)
+		setPace(fighter)
 	end
-end
-
--- What all statuses together do to the walking speed. Body/ sends it to the owner.
-function Statuses.speed(fighter: Fighter): number
-	local share = 1
-	for id in of[fighter] or {} :: { [string]: Status } do
-		if Statuses.has(fighter, id) then
-			share *= NUMBERS[id].SpeedMultiplier or 1
-		end
-	end
-	return share
 end
 
 -- What they do to the damage somebody deals.
@@ -132,7 +129,7 @@ function Statuses.step()
 			end
 		end
 		if over then
-			tellSpeed(fighter)
+			setPace(fighter)
 		end
 	end
 end

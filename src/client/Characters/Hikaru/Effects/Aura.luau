@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Half an Hour Late, for as long as it lasts: lines from his hands and feet, a second hand that ticks round him, and what
-	only he himself has: his speed, and the moves of the others on the floor before they land.
+	only he himself sees: the moves of the others on the floor before they land.
 ]]
 
 local Bodies = require("../../../Bodies")
@@ -12,7 +12,6 @@ local Foresight = require("../Foresight")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
-local Own = require("../../../Control/Own")
 local RunService = game:GetService("RunService")
 
 local AWAKE: any = Characters.get("Hikaru").Awakening.Params
@@ -38,10 +37,6 @@ local function aura(cue: ClientTypes.Cue)
 		dial(CFrame.new(Hands.feet(body) + Vector3.new(0, 0.1, 0)), DIAL, turn * math.pi * 2, power)
 	end)
 	if cue.Mine then
-		Own.Slows.Awakened = AWAKE.SpeedMultiplier
-		cue.Maid:Add(function()
-			Own.Slows.Awakened = nil :: any
-		end)
 		Foresight.run(body, AWAKE.ArrowsShowFrames, cue.Maid)
 	end
 end

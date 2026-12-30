@@ -43,6 +43,11 @@ function Aim.mayHurt(body: Body): boolean
 		and ((body.Model:GetAttribute("Health") :: number?) or 1) > 0
 end
 
+-- Out of sight by a move of their own (Fischer's No Cameras): blows still reach them, but nothing helps to find them.
+function Aim.isHidden(body: Body): boolean
+	return body.Model:GetAttribute("Hidden") == true
+end
+
 -- No wall in between, by the server's rule (Fight/Hitbox): nobody turns to, dashes at or flashes on somebody behind one.
 function Aim.sees(body: Body): boolean
 	local own = Own.Body
@@ -61,7 +66,7 @@ function Aim.enemies(range: number): { SoftTarget.Candidate }
 		local here = Overlay.position(own)
 		for id, body in Bodies.all() do
 			local way = Overlay.position(body) - here
-			if way.Magnitude <= range + 4 and Aim.mayHurt(body) and Aim.sees(body) then
+			if way.Magnitude <= range + 4 and Aim.mayHurt(body) and not Aim.isHidden(body) and Aim.sees(body) then
 				table.insert(list, { Id = id, X = way.X, Z = way.Z })
 			end
 		end

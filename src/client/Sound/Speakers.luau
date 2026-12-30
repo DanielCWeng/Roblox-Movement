@@ -60,7 +60,8 @@ local function refresh(seconds: number)
 	end
 end
 
-local function groupOf(name: string): SoundGroup
+-- For loops that aren't played by the pool: they obey the same volume and are hushed with the rest.
+function Speakers.group(name: string): SoundGroup
 	local known = groups[name]
 	if known then
 		return known
@@ -131,7 +132,7 @@ function Speakers.play(order: Order)
 	sound.Volume = order.Volume
 	sound.PlaybackSpeed = order.Pitch
 	sound.RollOffMaxDistance = order.Range
-	sound.SoundGroup = groupOf(order.Group)
+	sound.SoundGroup = Speakers.group(order.Group)
 	sound.TimePosition = 0
 	sound:Play()
 	task.delay(LONGEST / math.max(order.Pitch, 0.5), function()

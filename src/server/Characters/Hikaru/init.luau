@@ -11,6 +11,7 @@ local KingToss = require("@self/KingToss")
 local KingWalk = require("@self/KingWalk")
 local MouseSlip = require("@self/MouseSlip")
 local OnePlusZero = require("@self/OnePlusZero")
+local Pace = require("../Body/Pace")
 local Premove = require("@self/Premove")
 local Takes = require("@self/Takes")
 local TimeEdge = require("@self/TimeEdge")
@@ -56,6 +57,12 @@ local Kit: FightTypes.Kit = {
 		if fighter == blow.Attacker then
 			Tallies.count(fighter, blow)
 		end
+	end,
+	Awakened = function(fighter: Fighter)
+		Pace.set(fighter, "Awakened", AWAKE.SpeedMultiplier)
+	end,
+	Calmed = function(fighter: Fighter)
+		Pace.set(fighter, "Awakened", 1)
 	end,
 	Domain = OnePlusZero.rules,
 }

@@ -119,27 +119,6 @@ function Moves.onButton(fighter: Fighter, button: string): string?
 	return if meaning then meaning.Move else nil
 end
 
--- A second press belongs to the running move: true if it took it, and then nothing else may happen to the press.
-function Moves.press(fighter: Fighter, button: string): boolean
-	local cast = fighter.Cast
-	if not cast then
-		return false
-	end
-	local own = Buttons.isOwn(fighter.Character, situation(fighter), button)
-	if own and cast.Move.Again then
-		Casts.pressAgain(cast)
-		return true
-	end
-	local meaning = Buttons.meaning(fighter.Character, situation(fighter), button)
-	if meaning and meaning.How == "With" then
-		local aim = fighter.Aim
-		cast:Stop("With")
-		Moves.start(fighter, meaning.Move, aim)
-		return true
-	end
-	return false
-end
-
 ------------------------------------------------------------------------------------------------
 -- May it start?
 ------------------------------------------------------------------------------------------------
@@ -159,23 +138,22 @@ end
 
 local function aimAt(fighter: Fighter, move: Types.Move, aim: FightTypes.Aim): Fighter?
 	local params = move.Params or {} :: any
-	local range, degrees = params.Range or TARGET_RANGE, params.AimDegrees or TARGET_DEGREES
-	local wanted = aim.Target
-	if wanted and Fighters.canHurt(fighter, wanted) then
-		local to = wanted.Root.Position - fighter.Root.Position
-		if to.Magnitude <= range + 4 and aim.Look:Angle(to) <= math.rad(degrees + 10) then
-			return wanted
-		end
-	end
-	return Hitbox.aimedAt(fighter, aim.Look, range, degrees)
+	return Hitbox.aimedAt(
+		fighter,
+		aim.Look,
+		params.Range or TARGET_RANGE,
+		params.AimDegrees or TARGET_DEGREES,
+		aim.Target
+	)
 end
 
-local function refusal(fighter: Fighter, moveId: string, move: Types.Move): string?
+-- instead: this move takes the place of the running one, whatever that one says.
+local function refusal(fighter: Fighter, moveId: string, move: Types.Move, instead: boolean?): string?
 	local now = Fighters.time(fighter)
 	local can, why = FighterState.canAct(fighter.State, now)
 	if not can then
 		return if why == "Locked" or why == "Dead" then why else "Stunned"
-	elseif fighter.Cast and not Moves.mayCancel(fighter, MoveClass.of(moveId)) then
+	elseif fighter.Cast and not instead and not Moves.mayCancel(fighter, MoveClass.of(moveId)) then
 		local cast = fighter.Cast :: Cast
 		if not MoveClass.cutsIn(move, cast.Move, cast:Frame(), next(cast.Landed) ~= nil) then
 			return "Busy"
@@ -308,6 +286,28 @@ function Moves.interrupt(fighter: Fighter, reason: string)
 	if fighter.Cast then
 		fighter.Cast:Stop(reason)
 	end
+end
+
+-- A second press belongs to the running move: true if it took it, and then nothing else may happen to the press.
+function Moves.press(fighter: Fighter, button: string): boolean
+	local cast = fighter.Cast
+	if not cast then
+		return false
+	end
+	local own = Buttons.isOwn(fighter.Character, situation(fighter), button)
+	if own and cast.Move.Again then
+		Casts.pressAgain(cast)
+		return true
+	end
+	local meaning = Buttons.meaning(fighter.Character, situation(fighter), button)
+	if not meaning or meaning.How ~= "With" then
+		return false
+	elseif refusal(fighter, meaning.Move, moveOf(fighter, meaning.Move), true) then
+		return false -- the first one goes on
+	end
+	cast:Stop("With")
+	Moves.start(fighter, meaning.Move, fighter.Aim)
+	return true
 end
 
 function Moves.step(dt: number)

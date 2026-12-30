@@ -6,6 +6,7 @@
 
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
+local Pace = require("../../Body/Pace")
 local Tell = require("../../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
@@ -46,10 +47,10 @@ end
 local function vanish(fighter: Fighter, params: { [string]: any })
 	Unseen.appear(fighter)
 	fighter.Model:SetAttribute(GONE, true)
-	Tell.body(fighter, { Kind = "Slow", Reason = "NoCameras", Share = params.SpeedMultiplier })
+	Pace.set(fighter, "NoCameras", params.SpeedMultiplier)
 	local function over()
 		fighter.Model:SetAttribute(GONE, nil)
-		Tell.body(fighter, { Kind = "Slow", Reason = "NoCameras", Share = 1 })
+		Pace.set(fighter, "NoCameras", 1)
 		Tell.near(fighter, { Kind = "Show", Fighter = fighter.Id, Cast = 0, Cue = "CamerasBack" })
 	end
 	fighter.Maid:Add(over) -- also on a K.O. or when he leaves

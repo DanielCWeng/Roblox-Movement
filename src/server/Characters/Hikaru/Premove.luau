@@ -10,7 +10,6 @@ local Fighters = require("../../Fight/Fighters")
 local Ground = require("../../Body/Ground")
 local PremoveSide = require("@game/ReplicatedStorage/Shared/Core/PremoveSide")
 local Blinks = require("./Blinks")
-local Sights = require("./Sights")
 
 type Cast = FightTypes.Cast
 type Fighter = FightTypes.Fighter
@@ -47,7 +46,7 @@ local function kick(cast: Cast, victim: Fighter)
 end
 
 return function(cast: Cast)
-	local fighter, victim = cast.Fighter, Sights(cast)
+	local fighter, victim = cast.Fighter, cast.Target
 	if not victim then
 		cast:Become(cast.Params.Otherwise)
 		return

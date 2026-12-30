@@ -92,7 +92,7 @@ export type Body =
 	{ Kind: "Push", Push: Push }
 	| { Kind: "Ragdoll", On: boolean, Frames: number, Escapable: boolean }
 	| { Kind: "Stun", Frames: number, Reason: string } -- "Hit", "GuardBreak", "Stagger", "Freeze": no walking, no turning
-	| { Kind: "Slow", Reason: string, Share: number } -- statuses, carried props; 1 ends it
+	| { Kind: "Pace", Reason: string, Share: number } -- walks this much slower or faster; 1 ends it. server/Body/Pace
 	| { Kind: "Held", By: number?, Offset: CFrame? } -- grabbed; nil: free again
 	| { Kind: "Place", At: CFrame } -- a teleport; the camera turns with it
 	| { Kind: "Shift", By: Vector3, From: Vector3 } -- the same place in another room; nothing else changes

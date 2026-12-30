@@ -88,7 +88,7 @@ local function twoLids(stage: Stage)
 	stage:World("Open")
 	stage:Impact(SHUT, Blows.seam(stage.Cast[1], stage.Cast[2]))
 	stage:Shake(SHUT, Vector3.new(0.2, 1.4, 0), 0.4, 3)
-	Air.dust(stage, SHUT, Vector3.new(0, 0, MIDDLE), 20, { Count = 26, Size = 4 })
+	Air.dust(stage, SHUT, Vector3.new(0, 0, MIDDLE), 20, { Count = 22, Size = 1.8, Up = 0.3 })
 	stage:Pose(1, "Domain", { From = 1 })
 	stage:Pose(2, "Domain", { From = 1 })
 	if not stage.Close then

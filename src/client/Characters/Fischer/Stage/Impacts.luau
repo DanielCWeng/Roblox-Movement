@@ -92,7 +92,7 @@ function Impacts.eyes(of: number, seconds: number?): Picture
 		Ink = GREY,
 		Edge = INK,
 		Eyes = INK,
-		Close = { Of = of, Part = "Head", Studs = 2.4, Fov = 40, Side = 6, Around = 0.9 },
+		Close = { Of = of, Part = "Head", Studs = 1.8, Fov = 40, Side = 6, Around = 0.78 },
 		Point = { Of = of, Part = "Head" },
 		Draw = Marks.slit(INK, 0.3),
 		Seconds = seconds or 0.08,

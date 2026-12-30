@@ -44,6 +44,7 @@ type Playing = SceneStage.Scene & {
 	ShotIndex: number,
 	Mirrored: boolean, -- something is in the way of this shot's camera
 	Reach: number, -- 1, or less: how far from what it looks at the camera may be
+	Aside: { [Body]: boolean }, -- people who aren't in the scene and would stand in front of its camera
 	Entered: boolean, -- the world has changed
 	Free: boolean, -- the controls are back
 	Given: boolean, -- the camera is back
@@ -54,6 +55,8 @@ local RULES = Config.Fight.Scenes
 local HEARD_WITHIN = 80 -- studs at which outsiders read the lines
 local LONG_FLIGHT = 12 -- studs a camera may travel in a shot with reduced motion
 local CALM_FOV = 10
+local BODY_WIDE = 1.8 -- studs from the middle of somebody to their hands
+local WIDEST = 2.2 -- a phone on its side
 
 local ScenePlayer = {}
 
@@ -128,9 +131,35 @@ end
 -- Beginning and ending
 ------------------------------------------------------------------------------------------------
 
+-- Nobody else may stand between the camera and what it looks at. Only for this viewer, and only as long as they do.
+local function keepClear(scene: Playing, frame: CFrame?, fov: number, far: number)
+	local tall = math.tan(math.rad(fov / 2))
+	for _, body in Bodies.all() :: { [number]: Body } do
+		local inside = table.find(scene.Ids, body.Id) ~= nil
+		local before = false
+		if frame and not inside then
+			local at = frame:PointToObjectSpace(body.Root.Position)
+			local depth = -at.Z
+			before = depth > -BODY_WIDE
+				and depth < far - BODY_WIDE
+				and math.abs(at.X) < math.max(0, depth) * tall * WIDEST + BODY_WIDE
+		end
+		if before and not scene.Aside[body] then
+			scene.Aside[body] = true
+			Doubles.hide(body)
+		elseif scene.Aside[body] and not before then
+			scene.Aside[body] = nil
+			if not inside then
+				Doubles.unhide(body)
+			end
+		end
+	end
+end
+
 local function handBack(scene: Playing, seconds: number)
 	if scene.Close and not scene.Given then
 		scene.Given = true
+		keepClear(scene, nil, 70, 0)
 		for _, id in scene.Ids do
 			local body = Bodies.get(id)
 			if body then
@@ -244,6 +273,7 @@ local function open(message: any): Playing?
 		ShotIndex = 0,
 		Mirrored = false,
 		Reach = 1,
+		Aside = {},
 		Entered = false,
 		Free = not involved,
 		Given = false,
@@ -407,10 +437,11 @@ local function clearView(scene: Playing, entry: ShotList.Entry)
 	end
 end
 
-local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?, number)
+-- The camera, its lens, and how far away the thing is that it looks at.
+local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?, number, number)
 	local view = ShotList.view(entry, t)
 	if not view then
-		return nil, 70
+		return nil, 70, 0
 	end
 	local calm = Settings.get("Shake") <= 0
 	if calm and entry.Shot.From and entry.Shot.To then
@@ -427,7 +458,8 @@ local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?,
 		local index = mine and table.find(scene.Ids, mine.Id)
 		origin *= SceneStage.turnTo(index or 2)
 	end
-	return origin * frameOf(view, scene.Mirrored, scene.Reach, calm), view.Fov
+	local far = (vector(view.Pos) - vector(view.Look)).Magnitude * scene.Reach
+	return origin * frameOf(view, scene.Mirrored, scene.Reach, calm), view.Fov, far
 end
 
 local function speakerOf(scene: Playing, shot: Types.Shot): Body?
@@ -525,8 +557,9 @@ local function step(scene: Playing)
 		end
 		local camera = workspace.CurrentCamera
 		if scene.Close and not scene.Given then
-			local frame, fov = lens(scene, SceneStage.entry(shot), shot.Tools.inner(t))
+			local frame, fov, far = lens(scene, SceneStage.entry(shot), shot.Tools.inner(t))
 			if frame then
+				keepClear(scene, frame, fov, far)
 				camera.CFrame, camera.FieldOfView = shot.Tools.view(t, frame, fov)
 			end
 		end

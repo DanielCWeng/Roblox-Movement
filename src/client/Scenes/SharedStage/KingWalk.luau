@@ -146,7 +146,7 @@ end
 local function draw(stage: Stage)
 	stage:Impact(0, Blows.collide(stage.Cast[1], stage.Cast[2], Vector3.new(0, 4, 0)))
 	stage:Shake(0, Vector3.new(0, 0.6, 0), 0.35, 3)
-	Air.dust(stage, 0, Vector3.zero, 9, { Color = IVORY })
+	Air.dust(stage, 0, Vector3.zero, 9, { Color = IVORY, Up = 0.4, Count = 16 })
 	stage:Pose(1, "SlidesBack")
 	stage:Pose(2, "SlidesBack", { Mirror = true })
 	stage:Sound("SoftThump")

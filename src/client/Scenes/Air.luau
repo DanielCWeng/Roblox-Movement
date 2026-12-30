@@ -101,7 +101,7 @@ function Air.dust(stage: Stage, at: number, spot: Vector3, radius: number, optio
 		puffs[i] = {
 			Part = take(stage, "Block", color:Lerp(Color3.new(1, 1, 1), random:NextNumber(0, 0.25)), SMOOTH),
 			Way = way * radius + Vector3.new(0, random:NextNumber(0.08, 0.4) * radius * (o.Up or 1), 0),
-			Size = (o.Size or radius * 0.32) * random:NextNumber(0.5, 1.2),
+			Size = (o.Size or math.min(1.5, radius * 0.24)) * random:NextNumber(0.5, 1.2),
 			Turn = random:NextNumber(0, 6),
 		}
 	end

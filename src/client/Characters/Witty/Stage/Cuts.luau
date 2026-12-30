@@ -168,7 +168,7 @@ end
 
 -- What goes up doesn't have to come down. He waves until it is out of sight.
 local function byeBye(stage: Stage)
-	stage:Pose(1, "Admires", { From = 0.25 })
+	stage:Pose(1, "OpensArms", { From = 0.12, Fade = 0 })
 	stage:Pose(2, "Held")
 	stage:Rim(1, Paint.Green, { Side = 1, Width = 0.09 })
 	stage:Grade(Props.Dusk)

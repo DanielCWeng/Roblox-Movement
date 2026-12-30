@@ -220,7 +220,7 @@ function Impacts.hit(by: number, part: string): { Picture }
 			Draw = Marks.all({
 				Marks.lines(INK, { Inner = 0.9, Wide = 0.14, Count = 28 }),
 				Marks.burst({ BRASS, CREAM }, 0.4),
-				brilliant(1.05, 0.38, 0.8, CREAM, INK),
+				brilliant(1.05, 0.3, 0.8, CREAM, INK),
 			}),
 		},
 	}
@@ -264,7 +264,7 @@ function Impacts.lands(at: Vector3): { Picture }
 			Seconds = 0.1,
 			Draw = Marks.all({
 				Marks.lines(VIOLET, { Inner = 0.8, Wide = 0.16 }),
-				brilliant(1.15, 0.42, 0.7, CREAM, INK),
+				brilliant(1.15, 0.34, 0.7, CREAM, INK),
 			}),
 		},
 	}
@@ -323,7 +323,7 @@ function Impacts.answer(by: number, part: string): { Picture }
 			Draw = Marks.all({
 				Marks.squares(BRASS, { Size = 0.2, Out = true }),
 				Marks.lines(INK, { Inner = 0.75, Count = 34 }),
-				brilliant(-1.1, 0.42, 0.7, VIOLET, INK),
+				brilliant(-1.1, 0.34, 0.7, VIOLET, INK),
 			}),
 		},
 	}

@@ -323,9 +323,9 @@ function Impacts.time(text: string): Picture
 			Impacts.arrows({ DEEP }, 24, 1.1, 0.07),
 			Shapes.draw(
 				Shapes.digits(text),
-				0.85,
+				0.64,
 				AMBER,
-				{ At = { 0, 0 }, Turn = -5, Edge = INK, EdgeWide = 0.07, Layer = BEHIND - 2 }
+				{ At = { 0, 0.24 }, Turn = -5, Edge = INK, EdgeWide = 0.07, Layer = BEHIND - 2 }
 			),
 		}),
 	}

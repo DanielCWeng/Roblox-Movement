@@ -147,7 +147,10 @@ function Impacts.blow(by: number, part: string): { Picture }
 			Zoom = 1.5,
 			Roll = 4,
 			Seconds = 0.09,
-			Draw = Marks.all({ Marks.squares(IVORY, { Size = 0.24, Turn = 0 }), splits(IVORY, 9, 0.16, BEHIND + 1) }),
+			Draw = Marks.all({
+				Marks.squares(IVORY, { Size = 0.24, Out = true, Turn = 0 }),
+				splits(IVORY, 7, 0.1, BEHIND + 1),
+			}),
 		},
 	}
 end

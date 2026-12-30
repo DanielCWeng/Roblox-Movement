@@ -306,7 +306,7 @@ local function noLook(stage: Stage)
 end
 
 local function chat(stage: Stage)
-	stage:Pose(1, "Win", { From = 0.45, Fade = 0 })
+	stage:Pose(1, "Win", { From = 1.45, Fade = 0 }) -- somebody is still watching; the salute
 	stage:Rim(1, AMBER, { Side = -1 })
 	stage:Grade(Props.Dusk)
 	stage:Sound("SceneCheer", 0.05)

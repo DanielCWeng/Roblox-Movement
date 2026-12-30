@@ -34,7 +34,7 @@ Place.Table = {
 	RimWidth = 8,
 	WallHeight = 160, -- the invisible wall stands on the rim
 	Depth = 6, -- under all the thin squares and mats, so that nobody falls through a floor of half a stud
-	FallY = -40, -- below this you are put back on the table
+	FallY = -10, -- below this you are off the map: a K.O.
 }
 
 -- Footprints: middle, size, tallest walkable height. Roads between them are at least 14 wide.
@@ -159,12 +159,28 @@ Place.Pendulum = {
 Place.TowerWeights =
 	{ Size = { 5.6, 1, 3.4 }, At = { 0, 5.6 }, Low = 0.5, High = 18.5, UpSeconds = 5, StaySeconds = 8, DownSeconds = 5 }
 
-Place.Rescue = { EverySeconds = 0.5, SearchStep = 6, SearchRings = 9 }
+-- Off the map: OutsideStuds behind the rim (inside the wall nobody sees), or below Table.FallY and not in the drawer.
+Place.Rescue = { EverySeconds = 0.1, OutsideStuds = 3, DrawerSlack = 5, SearchStep = 6, SearchRings = 9 }
 
 Place.CrookedRook = { Hits = 4, StraightSeconds = 60 }
 Place.ColdLight = { ReadSeconds = 6 } -- how long one has to look at the writing: long enough to have come for it
 
-Place.Secrets = { "UnderTheTable", "TowerWeights", "WrongRook", "ColdLight", "LastPage" }
+-- A pawn's walk over the Board: from one edge to the other in one file, no faster than a pawn.
+Place.Promotion = { LeastSeconds = 5, MostSeconds = 40 }
+-- Small scenes in quiet corners. BackSeconds: how long what was done to them lasts.
+Place.Riddles = { MateInOne = { -4, -178 }, Stalemate = { 178, -156 }, Resigned = { -146, 172 }, BackSeconds = 20 }
+
+Place.Secrets = {
+	"UnderTheTable",
+	"TowerWeights",
+	"WrongRook",
+	"ColdLight",
+	"LastPage",
+	"Promotion",
+	"MateInOne",
+	"Stalemate",
+	"Resigned",
+}
 
 Place.Budget = { Parts = 6000, InView = 2500, Lights = 24, ShadowLights = 2, Emitters = 30 }
 

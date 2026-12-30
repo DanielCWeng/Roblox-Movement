@@ -29,6 +29,7 @@ Art.Fonts = {
 	Display = { Family = "rbxasset://fonts/families/DenkOne.json", Weight = "Regular" }, -- titles, names of moves
 	Text = { Family = "rbxasset://fonts/families/TitilliumWeb.json", Weight = "Bold" }, -- everything else
 	Clock = { Family = "rbxasset://fonts/families/RobotoMono.json", Weight = "Bold" }, -- anything that counts
+	Sign = { Family = "rbxasset://fonts/families/BuilderSans.json", Weight = "ExtraBold" }, -- written on the map: Roblox's own
 }
 
 --[[

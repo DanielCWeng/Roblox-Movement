@@ -10,7 +10,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local ALWAYS_THERE = { Board = true, ClockTower = true, Tracks = true }
 local EMPTY = { Ground = true, Rim = true, Board = true }
 -- Not districts, but built the same way, around the middle of the table.
-local EVERYWHERE = { "Ground", "Rim", "Tracks", "Fill", "Drawer" }
+local EVERYWHERE = { "Ground", "Rim", "Tracks", "Fill", "Drawer", "Riddles" }
 
 local function build(place: Instance, name: string, at: CFrame)
 	if Config.Place.Empty and not EMPTY[name] then

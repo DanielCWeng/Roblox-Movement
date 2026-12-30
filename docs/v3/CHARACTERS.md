@@ -108,6 +108,7 @@ Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
 **Two Boards, the clash.** Two owners finish a cast within 1.25 s and 40 studs of each other. 15 s, fists only, no
 effects. The seam between the two worlds is the score: 3.75 studs per hit, 16 hits clear the loser's half. The winner's
 domain then runs its normal time, the loser gets 75 % of the meter back. A tie: both halves fall open, **ADJOURNED**.
+Whoever opens theirs *inside* somebody else's domain breaks it: everybody is back on the map, and the two owners go into the clash.
 
 **Fischer against all of it.** The effect of a domain ignores him for 12 s after he enters and works at half strength after
 that. He may walk through a shell from outside. A clash can't be cast by him, only visited.

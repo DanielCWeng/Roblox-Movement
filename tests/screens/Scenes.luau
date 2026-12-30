@@ -1,0 +1,342 @@
+-- Scenes: how to bring up each screen, in the order of docs/v3/GAME.md, section 11.
+
+local Fake = require("./Fake")
+
+-- A page of the menus, opened from the menu as a player would: with a way back.
+local function page(name: string, args: any?, more: ((any) -> ())?, called: string?, wait: number?)
+	return {
+		Name = called or name,
+		Do = function(visit)
+			if more then
+				more(visit)
+			end
+			visit:run(function(game)
+				if name ~= "Menu" then
+					game.Pages.open("Menu")
+				end
+				game.Pages.open(name, args)
+			end)
+		end,
+		Wait = wait,
+	}
+end
+
+return {
+	{
+		Name = "Hud",
+		Do = function(visit)
+			visit:vitals()
+		end,
+	},
+	{
+		Name = "HudReady",
+		Do = function(visit)
+			visit:vitals({
+				Health = 22,
+				Eval = 100,
+				EvalText = "M1",
+				Awaken = { Ready = true, Awake = false, SecondsLeft = 0, DomainReady = false },
+				CanEscape = true,
+				Statuses = {
+					{ Id = "Zugzwang", SecondsLeft = 2 },
+					{ Id = "Tilted", SecondsLeft = 1 },
+					{ Id = "Misfire", SecondsLeft = 1 },
+					{ Id = "Traded", SecondsLeft = 3 },
+				},
+			})
+			visit:run(function(game)
+				game.Events.Refused:Fire("Skill2", "Cooldown")
+			end)
+		end,
+		Wait = 0.3,
+	},
+	{
+		Name = "Fight",
+		Noisy = true,
+		Do = function(visit)
+			visit:vitals({ Combo = { Hits = 9, Damage = 41 } })
+			visit:run(function(game)
+				local own = game.Bodies.mine()
+				for id, body in game.Bodies.all() do
+					if body ~= own and id > 0 then
+						body.Model:SetAttribute("Title", "PaperCrown")
+						body.Model:SetAttribute("Safe", true)
+						game.Events.HitSeen:Fire({ Attacker = own.Id, Victim = id, Damage = 41, Outcome = "Hit" })
+						game.Events.KnockoutSeen:Fire({
+							Victim = id,
+							By = own.Id,
+							Assists = {},
+							MoveId = "TheRook",
+							Mine = true,
+						})
+						game.Events.KnockoutSeen:Fire({
+							Victim = own.Id,
+							By = id,
+							Assists = {},
+							MoveId = "M1_3",
+							Mine = false,
+						})
+						break
+					end
+				end
+				game.ClientState.Toast:Fire("Streak", { Name = Fake.LongName, Count = 10 })
+				game.ClientState.Toast:Fire("Rewards", { Pawns = 5, Xp = 50, Reason = "Knockout" })
+				game.ClientState.Toast:Fire("Error", { Text = "That one is in a duel. Ask again when it is over." })
+				game.Events.Said:Fire(own, "THE ROOOOK! No, the other one. The one that was hanging the whole time.", 4)
+			end)
+		end,
+	},
+	{
+		Name = "Scene",
+		Noisy = true,
+		Do = function(visit)
+			visit:run(function(game)
+				game.Events.LetterboxChanged:Fire(true)
+				game.Events.Said:Fire(game.Bodies.mine(), "And he sacrifices... THE ROOOOK!", 4)
+				game.Events.Titled:Fire("GUESS THE RATING")
+			end)
+		end,
+	},
+	{
+		Name = "KnockoutCard",
+		Do = function(visit)
+			visit:set("Knockout", Fake.knockout(visit:now()))
+			visit:set("Phase", "KnockedOut")
+		end,
+		Wait = 1.6,
+	},
+	{
+		Name = "Loading",
+		Do = function(visit)
+			visit:run(function(game)
+				game.Now.phase = function()
+					return "Loading"
+				end
+			end)
+		end,
+		Undo = function(visit)
+			visit:run(function(game)
+				game.Now.phase = game.RealPhase
+			end)
+		end,
+		Wait = 1.2,
+	},
+	{
+		Name = "Title",
+		Do = function(visit)
+			visit:set("Phase", "Title")
+		end,
+		Wait = 2.8,
+	},
+	{
+		Name = "DuelCard",
+		Do = function(visit)
+			visit:set("Requests", {
+				{ From = 101, Name = Fake.LongName, Rating = 1914, EndsAt = visit:now() + 11 },
+			})
+		end,
+	},
+	{
+		Name = "DuelAsked",
+		Do = function(visit)
+			visit:set("Duel", Fake.duel("Asked", visit:now(), { EndsAt = visit:now() + 9 }))
+		end,
+	},
+	{
+		Name = "DuelCountdown",
+		Do = function(visit)
+			visit:set("Duel", Fake.duel("Countdown", visit:now(), { EndsAt = visit:now() + 3.6 }))
+		end,
+		Wait = 1.5,
+	},
+	{
+		Name = "DuelFight",
+		Do = function(visit)
+			visit:vitals()
+			visit:set("Duel", Fake.duel("Fighting", visit:now()))
+		end,
+		Wait = 1.6,
+	},
+	{
+		Name = "DuelSudden",
+		Do = function(visit)
+			visit:vitals()
+			visit:set("Duel", Fake.duel("Fighting", visit:now(), { EndsAt = visit:now() - 2 }))
+		end,
+		Wait = 1.6,
+	},
+	{
+		Name = "DuelBetween",
+		Do = function(visit)
+			visit:set("Duel", Fake.duel("Countdown", visit:now(), { EndsAt = visit:now() + 3, Score = { 0, 0 } }))
+			visit.Stage:advance(1.3)
+			visit:set("Duel", Fake.duel("BetweenRounds", visit:now(), { EndsAt = visit:now() + 3 }))
+		end,
+	},
+	{
+		Name = "DuelResult",
+		Do = function(visit)
+			visit:set(
+				"Duel",
+				Fake.duel("Result", visit:now(), {
+					EndsAt = visit:now() + 9,
+					Score = { 2, 1 },
+					Result = "Won",
+					RatingChange = 16,
+					RematchAsked = { false, true },
+				})
+			)
+		end,
+		Wait = 1.4, -- until the curtain is open
+	},
+	{
+		Name = "Watch",
+		Do = function(visit)
+			visit:run(function(game)
+				for id, body in game.Bodies.all() do
+					if id > 0 and body ~= game.Bodies.mine() then
+						game.ClientState.State.Watching = id
+						break
+					end
+				end
+			end)
+			visit:set("Phase", "Watching")
+		end,
+	},
+	{
+		Name = "FrameBar",
+		Do = function(visit)
+			visit:set("Training", Fake.training())
+		end,
+	},
+	{
+		Name = "LessonOffer",
+		Do = function(visit)
+			visit:run(function(game)
+				game.ClientState.Toast:Fire("Offer", {})
+			end)
+		end,
+	},
+	{
+		Name = "LessonStep",
+		Do = function(visit)
+			visit:set("Tutorial", { Step = "Hit", Progress = 2, Goal = 4 })
+		end,
+	},
+	{
+		Name = "LessonHelp",
+		Do = function(visit)
+			visit:set("Tutorial", { Step = "Skill", Progress = 0, Goal = 1 })
+		end,
+		Wait = 10.5,
+	},
+	{
+		Name = "ProblemProfile",
+		Do = function(visit)
+			visit:set("ProfileSafe", false)
+		end,
+	},
+	{
+		Name = "ProblemClosing",
+		Do = function(visit)
+			visit:set("Closing", visit:now() + 8)
+		end,
+	},
+	page("Menu"),
+	page("Characters", nil, nil, nil, 2),
+	{
+		Name = "CharacterMoves",
+		Do = function(visit)
+			visit:run(function(game)
+				game.Pages.open("Characters", "Gotham")
+			end)
+			visit.Stage:advance(1)
+			visit:click("MoveEnPassant")
+		end,
+		Wait = 0.6,
+	},
+	page("Moves"),
+	{
+		Name = "MovesCombos",
+		Do = function(visit)
+			visit:set("Training", Fake.training())
+			visit:run(function(game)
+				game.Pages.open("Moves", "Combos")
+			end)
+		end,
+	},
+	page("Moves", "Words", nil, "MovesWords"),
+	page("Moves", "Effects", nil, "MovesEffects"),
+	page("Shop", nil, nil, nil, 2),
+	page("Shop", "TitleColor", nil, "ShopTitles", 2),
+	{
+		Name = "ShopCostume",
+		Do = function(visit)
+			visit:run(function(game)
+				game.Pages.open("Shop", "CostumeColors")
+			end)
+			visit.Stage:advance(1)
+			visit:click("GoodColorsGotham")
+		end,
+		Wait = 1,
+	},
+	{
+		Name = "EmoteWheel",
+		Do = function(visit)
+			visit:vitals()
+			visit:run(function(game)
+				game.Pages.open("EmoteWheel")
+			end)
+		end,
+	},
+	page("Emotes"),
+	page("Training", nil, function(visit)
+		visit:set("Training", Fake.training())
+	end),
+	{
+		Name = "ComboTry",
+		Do = function(visit)
+			visit:set("Training", Fake.training())
+			visit:run(function(game)
+				local own = game.Bodies.mine()
+				game.Practice.try(own.Character, game.Combos[own.Character.Id][1])
+				for _, move in { "M1_1", "M1_2", "M1_3" } do
+					game.Events.HitSeen:Fire({
+						Attacker = own.Id,
+						Victim = 0,
+						Damage = 3,
+						MoveId = move,
+						Outcome = "Hit",
+					})
+				end
+			end)
+		end,
+		Undo = function(visit)
+			visit:run(function(game)
+				game.Practice.stop()
+			end)
+		end,
+	},
+	{
+		Name = "Nearby",
+		Do = function(visit)
+			visit:vitals()
+			visit:run(function(game)
+				for id, body in game.Bodies.all() do
+					if id > 0 and body ~= game.Bodies.mine() and body.Player then
+						game.ClientState.State.Nearby = { Duel = body.Player.UserId, Join = id }
+					end
+				end
+			end)
+		end,
+	},
+	page("MoveButtons"),
+	page("Players"),
+	page("Settings"),
+	page("Tasks"),
+	page("Titles"),
+	page("Boards"),
+	page("PrivateServer", nil, function(visit)
+		visit:set("PrivateServer", { Mine = true, Options = { CooldownRate = 1.5, Bots = 4 } })
+	end),
+}

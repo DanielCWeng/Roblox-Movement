@@ -16,6 +16,7 @@ local Gui = require("./Gui")
 local InputActions = require("./InputActions")
 local Humanoids = require("./Humanoids")
 local Instances = require("./Instances")
+local Navigation = require("./Navigation")
 local Locomotion = require("./Locomotion")
 local Parts = require("./Parts")
 local Scheduler = require("./Scheduler")
@@ -85,6 +86,7 @@ function Machine.new(world: any, kind: string, name: string, screen: any?): any
 	self.lastInput = if self.screen.touch then Enum.UserInputType.Touch else Enum.UserInputType.Keyboard
 	self.random = Types.Random.new(if kind == "server" then 7 else 11 + #world.clients)
 	self.modules = {}
+	self.closers = {} -- what the game bound with BindToClose
 	self.touching = {}
 	self.emitters = Fx.newState()
 	self.frameCount = 0
@@ -532,7 +534,10 @@ function Machine:input(name: string, down: boolean, position: any?)
 			end
 		end
 	end
-	local onButton = self:pointer(name, down, position or self.mousePosition, input)
+	local onButton = not processed
+			and self.player ~= nil
+			and Navigation.input(self, name, down, input)
+		or self:pointer(name, down, position or self.mousePosition, input)
 	if not onButton then
 		InputActions.key(self, name, down)
 	end

@@ -13,6 +13,7 @@ Renderer.__index = Renderer
 local HERE = debug.info(1, "s"):match('([^"%[%]]*)/[^/]*$') or "tools/viewer/lib"
 local ROOT = HERE .. "/.."
 local BUILD = ROOT .. "/.build"
+local AT_ONCE = 8 -- frames in the renderer's memory; eight in full HD take about 400 MB
 
 function Renderer.prepare()
 	local result = process.exec("bash", { ROOT .. "/render/build.sh" }, { stdio = { stderr = "inherit" } })
@@ -80,16 +81,15 @@ local function makeFolders(path: string)
 	end
 end
 
--- Draws everything added so far.
-function Renderer:draw(assets: string?)
-	if #self.images == 0 then
-		return
-	end
-	for _, image in self.images do
+local function render(images: { any }, frames: { any }, assets: string?)
+	for _, image in images do
 		makeFolders(image.out)
+		if fs.isFile(image.out) then
+			fs.removeFile(image.out)
+		end
 	end
 	local file = `{BUILD}/scene-{math.floor(os.clock() * 1e6) % 100000000}.json`
-	fs.writeFile(file, serde.encode("json", { frames = self.frames, images = self.images }))
+	fs.writeFile(file, serde.encode("json", { frames = frames, images = images }))
 	local args = { "-n", "10", BUILD .. "/render", file, "--fonts", ROOT .. "/fonts" }
 	if assets then
 		table.insert(args, "--assets")
@@ -102,8 +102,32 @@ function Renderer:draw(assets: string?)
 	if not result.ok then
 		error("the renderer failed")
 	end
-	for _, image in self.images do
+	for _, image in images do
+		-- Lune calls a program that was killed a success, for example one that ran out of memory.
+		if not fs.isFile(image.out) then
+			error(`the renderer was stopped before it wrote {image.out}; is there enough memory?`)
+		end
 		print("wrote " .. image.out)
+	end
+end
+
+-- Draws everything added so far, a few frames at a time.
+function Renderer:draw(assets: string?)
+	local images, frames = {}, {}
+	for i, image in self.images do
+		local known: { [number]: number } = {}
+		for _, cell in image.cells do
+			if not known[cell.frame] then
+				table.insert(frames, self.frames[cell.frame + 1])
+				known[cell.frame] = #frames - 1
+			end
+			cell.frame = known[cell.frame]
+		end
+		table.insert(images, image)
+		if #frames >= AT_ONCE or i == #self.images then
+			render(images, frames, assets)
+			images, frames = {}, {}
+		end
 	end
 	self.frames, self.images = {}, {}
 end

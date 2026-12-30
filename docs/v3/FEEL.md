@@ -254,6 +254,8 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
   punch stay quiet, because that is how one plays a string.
 - **A move that has begun is ended only by a blow.** A signature cut in the middle of it holds its time still; when the cut is over the blow
   lands and the move goes on where it was. Two moves that collide are both given back.
+  When the awakening runs out in the middle of a move, that move is still finished awakened, and only then the buttons change; a press that was on
+  its way counts for the old buttons (0.4 s), and Witty's Big King waits that long for it.
 - **After a scene the buttons work from the first frame with the player's own camera**: the start of the last shot (CUTSCENES.md, *Return*).
 - Vibration: Light 0.1 s when you hit, Medium when you are hit, Heavy for domains.
 

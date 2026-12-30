@@ -7,6 +7,7 @@
 local Aiming = require("./Aiming")
 local Awakenings = require("../../Fight/Awakenings")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
+local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../../Events")
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
@@ -23,6 +24,7 @@ type Minion = Minions.Minion
 export type Hop = { From: Vector3, To: Vector3, Start: number, Seconds: number, Done: (() -> ())? }
 
 local NUMBERS: any = Characters.get("Witty").Awakening.Params
+local ORDERS = Characters.get("Witty").Awakening.Slots
 local LIVES = 120 -- seconds at most; it leaves with the awakening
 local ARRIVES = CFrame.new(9, 0, 6) -- beside him
 local FOLLOW = 13 -- studs from him when there is nobody to walk to
@@ -171,16 +173,29 @@ function BigKing.awakened(fighter: Fighter)
 	Events.Deed:Fire(fighter, "OneScream", 1)
 end
 
+-- It waits a moment for an order that is still on its way.
 function BigKing.calmed(fighter: Fighter)
 	fighter.Memory.KingDue = nil
 	local king = BigKing.of(fighter)
-	if king then
+	if king and fighter.State.dead then
 		king:Remove("Calmed")
+	elseif king then
+		king.Memory.GoesAt = Fighters.time(fighter) + Config.Feel.Network.OldKitSeconds
 	end
 end
 
--- It steps onto the board when the scene is over.
+-- Does it still carry out one of his orders?
+local function serves(king: Minion, fighter: Fighter): boolean
+	local cast = fighter.Cast
+	return king.Memory.Hop ~= nil or (cast ~= nil and table.find(ORDERS, cast.MoveId) ~= nil)
+end
+
+-- It steps onto the board when the scene is over, and off it after the awakening.
 function BigKing.step(fighter: Fighter)
+	local old = BigKing.of(fighter)
+	if old and old.Memory.GoesAt and Fighters.time(fighter) >= old.Memory.GoesAt and not serves(old, fighter) then
+		old:Remove("Calmed")
+	end
 	if not fighter.Memory.KingDue or Scenes.isLocked(fighter) then
 		return
 	end

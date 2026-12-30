@@ -364,6 +364,20 @@ local Cases: { Case } = {
 		end,
 	},
 	{
+		Name = "the awakening runs out during it",
+		Kits = { "Awake" },
+		Buttons = SKILLS,
+		Works = true,
+		Whole = true,
+		Meanwhile = function(bench, frame)
+			if frame == 10 + math.round(bench.lag * 60) then
+				bench:run(function()
+					bench.me.Eval.awakenedUntil = bench.s.Fighters.time(bench.me)
+				end)
+			end
+		end,
+	},
+	{
 		Name = "full meter",
 		Kits = { "Normal" },
 		Buttons = { "Awaken" },

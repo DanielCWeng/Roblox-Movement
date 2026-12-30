@@ -24,6 +24,7 @@ local PUSH_STUDS, PUSH_FRAMES = 6, 10
 local Awakenings = {}
 
 local awake: { [Fighter]: boolean } = {}
+local lastMoves: { [Fighter]: FightTypes.Cast } = {} -- running when the time was up
 
 -- Set by Domains: why this fighter can't open one now.
 Awakenings.DomainRefusal = nil :: ((Fighter) -> string?)?
@@ -105,7 +106,7 @@ function Awakenings.stop(fighter: Fighter)
 	if not awake[fighter] then
 		return
 	end
-	awake[fighter] = nil
+	awake[fighter], lastMoves[fighter] = nil, nil
 	EvalBar.endAwakening(fighter.Eval, Fighters.time(fighter))
 	fighter.Slots = table.clone(fighter.Character.Slots)
 	fighter.Special = fighter.Character.Special
@@ -181,11 +182,24 @@ function Awakenings.pause(fighter: Fighter, seconds: number)
 	end
 end
 
+-- The move that is running when the time is up is still finished awakened. Only that one.
+local function isOver(fighter: Fighter): boolean
+	if Fighters.time(fighter) < fighter.Eval.awakenedUntil then
+		lastMoves[fighter] = nil
+		return false
+	end
+	local cast = fighter.Cast
+	if cast and not lastMoves[fighter] then
+		lastMoves[fighter] = cast
+	end
+	return cast == nil or lastMoves[fighter] ~= cast
+end
+
 function Awakenings.step()
 	for fighter in awake do
 		if fighter.Training.EndlessAwakening then
 			fighter.Eval.awakenedUntil = math.max(fighter.Eval.awakenedUntil, Fighters.time(fighter) + 1)
-		elseif Fighters.time(fighter) >= fighter.Eval.awakenedUntil then
+		elseif isOver(fighter) then
 			Awakenings.stop(fighter)
 		end
 	end
@@ -195,7 +209,7 @@ Events.KnockedOut:Connect(function(victim)
 	Awakenings.stop(victim)
 end)
 Events.FighterRemoved:Connect(function(fighter)
-	awake[fighter] = nil
+	awake[fighter], lastMoves[fighter] = nil, nil
 end)
 
 return Awakenings

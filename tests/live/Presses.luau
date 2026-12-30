@@ -455,18 +455,24 @@ function Presses:watch(button: string, case: any): Judge.Trial
 	}
 end
 
+-- What the awakened move of this button does on open ground, when nothing comes between.
+function Presses:measure(button: string)
+	self:fresh("Awake")
+	local health = self.foe.State.hp
+	self:watch(button, {})
+	self.full[button] = health - self.foe.State.hp
+end
+
 -- One case with one button. nil: it can't be set up for this button.
 function Presses:try(case: any, kit: string, button: string): Judge.Trial?
+	if case.Whole and not self.full[button] then
+		self:measure(button)
+	end
 	self:fresh(kit, case.Distance)
 	if case.Before and case.Before(self, button) == false then
 		return nil
 	end
-	local health = self.foe.State.hp
-	local trial = self:watch(button, case)
-	if case.Name == "on the ground" and kit == "Awake" then
-		self.full[button] = health - self.foe.State.hp
-	end
-	return trial
+	return self:watch(button, case)
 end
 
 function Presses:cooldownLeft(move: string): number

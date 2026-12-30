@@ -25,11 +25,17 @@ local Meaning = {}
 
 local kits: { [Fighter]: { Now: Kit, Before: Kit? } } = setmetatable({}, { __mode = "k" }) :: any
 
--- The buttons have changed. Called by Upkeep, which notices.
-function Meaning.changed(fighter: Fighter)
+local function same(kit: Kit, fighter: Fighter): boolean
+	return kit.Special == fighter.Special and table.concat(kit.Slots, ",") == table.concat(fighter.Slots, ",")
+end
+
+-- Looks whether the kit is still the one it knows. Upkeep calls it in every step, and a press may come sooner.
+function Meaning.look(fighter: Fighter)
 	local known = kits[fighter]
 	local old = known and known.Now
-	if old then
+	if old and same(old, fighter) then
+		return
+	elseif old then
 		old.Until = Fighters.time(fighter) + RULES.OldKitSeconds
 	end
 	kits[fighter] = {
@@ -39,6 +45,7 @@ function Meaning.changed(fighter: Fighter)
 end
 
 local function inOldKit(fighter: Fighter, button: string, meant: string): boolean
+	Meaning.look(fighter)
 	local known = kits[fighter]
 	local old = known and known.Before
 	if not old or Fighters.time(fighter) >= old.Until then

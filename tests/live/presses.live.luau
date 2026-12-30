@@ -24,6 +24,7 @@ local MOMENTS = {
 		{ "nobody near", "Normal", "Dash", "0" },
 		{ "skill 1 ends in 8 frames", "Normal", "Dash", "200" },
 		{ "the awakening ends in 3 frames", "Awake", "Skill4", "60" },
+		{ "the awakening runs out during it", "Awake", "Skill1", "60" },
 		{ "about to misfire", "Normal", "Skill2", "120" },
 		{ "its own cut", "Awake", "Skill1", "0" },
 	},

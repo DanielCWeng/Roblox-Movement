@@ -57,7 +57,6 @@ local function tellButtons(fighter: Fighter)
 	local now = table.concat(words, "|")
 	if lastButtons[fighter] ~= now then
 		lastButtons[fighter] = now
-		Meaning.changed(fighter)
 		Tell.vitals(fighter, {
 			Kind = "Slots",
 			Slots = fighter.Slots,
@@ -72,6 +71,7 @@ local function care(fighter: Fighter)
 	local time = Fighters.time(fighter)
 	local passed = time - (lastTime[fighter] or time)
 	lastTime[fighter] = time
+	Meaning.look(fighter)
 	tellButtons(fighter)
 	if passed > 0 then
 		regenerate(fighter, passed)

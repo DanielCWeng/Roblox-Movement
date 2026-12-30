@@ -101,7 +101,7 @@ end
 	ways together), jitter, loss, screen, studio (true gives the players the game's developer tools), echo (print game output),
 	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
 	joints, signals (see World.new), dataStores (another stage's world.dataStores: the same saved data, seen by a
-	second server)
+	second server), privateOwner (user id: this is their private server), privateOwner (user id: this is their private server)
 ]]
 function Stage.new(options: { [string]: any }?): any
 	local o = options or {}
@@ -117,6 +117,7 @@ function Stage.new(options: { [string]: any }?): any
 		joints = o.joints,
 		signals = o.signals,
 		dataStores = o.dataStores,
+		privateOwner = o.privateOwner,
 	})
 	world:loadProject(o.project or ".")
 	local unused = tune(world, o.set or {})

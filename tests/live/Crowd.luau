@@ -7,10 +7,11 @@
 local roblox = require("@lune/roblox")
 
 local Arena = require("./Arena")
+local Instances = require("../../tools/viewer/lib/Instances")
 
-local Vector3, CFrame = roblox.Vector3, roblox.CFrame
+local Vector3 = roblox.Vector3
 
-local GUEST_FPS = 6 -- frames a second of a machine that shows nothing to anybody
+local GUEST_FPS = 15 -- a machine that shows nothing to anybody; much slower and its body falls through the floor
 local EMPTY = { Requests = {}, Muted = {}, Training = {}, Tasks = {}, Boards = {}, Players = {} }
 
 local Crowd = setmetatable({}, { __index = Arena })
@@ -81,6 +82,36 @@ function Crowd:wait(seconds: number)
 			guest:arrive()
 		end
 	end
+end
+
+-- A kit that isn't written yet says so once; that is somebody else's test.
+function Crowd:errors(): { string }
+	local list = {}
+	for _, text in Arena.errors(self) do
+		if not string.find(text, "has no behaviour for", 1, true) then
+			table.insert(list, text)
+		end
+	end
+	return list
+end
+
+-- Everything that has been saved in this world, by store and key.
+function Crowd:saved(): { [string]: { [string]: any } }
+	local all = {}
+	for name, store in self.stage.world.dataStores do
+		all[name] = store[Instances.Fields.data].values
+	end
+	return all
+end
+
+-- Like run, for code that waits: `done` tells when it is through, and what came of it.
+function Crowd:later(fn: () -> any): { done: boolean, value: any }
+	local result = { done = false, value = nil }
+	self.server.scheduler:spawn(function()
+		result.value = fn()
+		result.done = true
+	end)
+	return result
 end
 
 -- Until `holds` does, at most so long. Returns whether it came to that.
@@ -203,7 +234,5 @@ end
 function Guest:knockOut(other: any)
 	self:hurt(other, 1000)
 end
-
-Crowd.CFrame = CFrame
 
 return Crowd

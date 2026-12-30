@@ -33,6 +33,11 @@ function Asks.take(player: Player, message: any)
 	end
 end
 
+-- For the tests: every name there is.
+function Asks.names(): { [string]: any }
+	return handlers
+end
+
 function Asks.listen()
 	Net.listen("Ask", Asks.take)
 end

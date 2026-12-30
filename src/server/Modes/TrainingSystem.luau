@@ -122,23 +122,46 @@ local function sparringCharacter(session: Session, id: string)
 	end
 end
 
+local function setMeter(fighter: Fighter, eval: number)
+	fighter.Eval.value = eval
+	fighter.Model:SetAttribute("Eval", eval)
+	Tell.vitals(fighter, { Kind = "Meter", Eval = eval, Score = fighter.Score })
+end
+
 -- Whoever walks out leaves everything there: no awakening for free in the streets.
 local function endHelp(fighter: Fighter)
-	if next(fighter.Training) == nil then
-		return
+	if next(fighter.Training) ~= nil then
+		table.clear(fighter.Training)
+		Awakenings.stop(fighter)
+		fighter.Score = 0
+		setMeter(fighter, 0)
 	end
-	table.clear(fighter.Training)
-	Awakenings.stop(fighter)
-	fighter.Eval.value = 0
-	fighter.Model:SetAttribute("Eval", 0)
-	fighter.Score = 0
-	Tell.vitals(fighter, { Kind = "Meter", Eval = 0, Score = 0 })
+end
+
+-- The bar shows what the option promises: full, and full again after every awakening. Fischer counts points instead.
+local function refill()
+	for _, fighter in Fighters.all() do
+		if fighter.Training.FullMeter and not Awakenings.isAwake(fighter) then
+			local points = fighter.Character.Passive.Params.PointsToAwaken
+			local isShort = if fighter.Character.Meter == "Score" and points
+				then fighter.Score < points
+				else fighter.Eval.value < Config.Fight.Eval.Max
+			if isShort then
+				fighter.Score = points or 0
+				setMeter(fighter, Config.Fight.Eval.Max)
+			end
+		end
+	end
 end
 
 local function option(session: Session, name: string)
 	local fighter = Fighters.ofPlayer(session.Player)
 	if fighter and Bays.of(fighter) and Bays.isPractice(fighter) and table.find(RULES.Options, name) then
 		fighter.Training[name] = if fighter.Training[name] then nil :: any else true
+		if name == "FullMeter" and not fighter.Training.FullMeter and not Awakenings.isAwake(fighter) then
+			fighter.Score = 0
+			setMeter(fighter, 0)
+		end
 		show(fighter)
 	end
 end
@@ -209,6 +232,7 @@ return {
 		while true do
 			task.wait(RULES.LookEverySeconds)
 			Bays.look()
+			refill()
 			tidy()
 		end
 	end,

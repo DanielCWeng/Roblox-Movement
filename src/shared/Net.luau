@@ -95,6 +95,12 @@ local function remoteOf(name: string): RemoteEvent
 	return folder:WaitForChild(name) :: RemoteEvent
 end
 
+-- Has this message the shape that the channel asks for?
+function Net.isFine(name: string, message: any): boolean
+	local limits = CHANNELS[name].FromClient
+	return limits ~= nil and limits.Check(message)
+end
+
 -- How many messages from this player were refused. Movement checks and MODES may read it; nobody is kicked for lag.
 local refused: { [Player]: number } = {}
 local buckets: { [Player]: { [string]: TokenBucket.Bucket } } = {}
@@ -108,7 +114,7 @@ local function accept(player: Player, name: string, limits, message: any): boole
 	local now = os.clock()
 	local bucket = own[name] or TokenBucket.new(limits.Burst, now)
 	own[name] = bucket
-	if TokenBucket.take(bucket, now, limits.PerSecond, limits.Burst) and limits.Check(message) then
+	if TokenBucket.take(bucket, now, limits.PerSecond, limits.Burst) and Net.isFine(name, message) then
 		return true
 	end
 	refused[player] = (refused[player] or 0) + 1

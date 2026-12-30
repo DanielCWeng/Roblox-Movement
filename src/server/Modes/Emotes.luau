@@ -9,9 +9,11 @@ local FightTypes = require("../Fight/FightTypes")
 local Fighters = require("../Fight/Fighters")
 
 type Fighter = FightTypes.Fighter
-export type Showing = { Id: string, At: Vector3, Place: number, With: Fighter?, Joined: number }
+export type Showing = { Id: string, At: Vector3, Place: number, With: Fighter?, Joined: number, Since: number }
 
 local RULES = Config.Game.Emotes
+
+local ARRIVE_SECONDS = 0.7 -- whoever joins is put in place; until their own machine knows, they seem to be elsewhere
 
 local Emotes = {}
 
@@ -24,7 +26,8 @@ end
 
 local function put(fighter: Fighter, id: string, place: number, with: Fighter?)
 	count += 1
-	showing[fighter] = { Id = id, At = fighter.Root.Position, Place = place, With = with, Joined = 0 }
+	showing[fighter] =
+		{ Id = id, At = fighter.Root.Position, Place = place, With = with, Joined = 0, Since = os.clock() }
 	fighter.Model:SetAttribute("Emote", `{id}/{count}/{place}`)
 end
 
@@ -74,6 +77,8 @@ function Emotes.look()
 	for fighter, own in table.clone(showing) do
 		if Fighters.get(fighter.Id) ~= fighter then
 			showing[fighter] = nil
+		elseif own.With and os.clock() - own.Since < ARRIVE_SECONDS then
+			continue
 		elseif (fighter.Root.Position - own.At).Magnitude > RULES.MoveStuds and not fighter.Safe then
 			Emotes.stop(fighter)
 		end

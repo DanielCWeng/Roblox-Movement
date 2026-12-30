@@ -22,7 +22,13 @@ local BED = LINE.Bed - PLAN.Floor
 local TUNNEL = LINE.TunnelCeiling - PLAN.Floor
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
-local BAY = 28 -- from rib to rib
+local LAMP = 12 -- studs of light: the most that ART.md allows in one piece
+
+-- Where ribs hold up the table: beside the passages to the halls, not in them.
+local RIBS: { { number } } = { { -160.2, -136.5, -112.5, -80.4 }, { 141, 165 } }
+-- Rows of lamps along the platforms, and which of them is a real light: the station, the row, the side.
+local ROWS = { 4, 3 }
+local LIT: { { { number } } } = { { { 1, -1 }, { 2, 1 }, { 4, -1 } }, { { 2, -1 } } }
 
 -- What stands along the walls. X along the line; Side: which platform.
 type Thing = { Kind: string, X: number, Side: number, Word: string? }
@@ -32,23 +38,23 @@ local THINGS: { { Thing } } = {
 		{ Kind = "Name", X = -149, Side = -1 },
 		{ Kind = "Seat", X = -149, Side = -1 },
 		{ Kind = "Poster", X = -108, Side = -1, Word = "Gap" },
-		{ Kind = "Seat", X = -94, Side = -1 },
-		{ Kind = "Name", X = -92, Side = -1 },
+		{ Kind = "Seat", X = -93, Side = -1 },
+		{ Kind = "Name", X = -91.8, Side = -1 },
 		{ Kind = "Poster", X = -75, Side = -1, Word = "Gym" },
 		{ Kind = "Sugar", X = -67, Side = -1 },
-		{ Kind = "Bin", X = -112, Side = -1 },
-		{ Kind = "Poster", X = -132, Side = 1, Word = "Draw" },
-		{ Kind = "Seat", X = -119, Side = 1 },
-		{ Kind = "Name", X = -117, Side = 1 },
+		{ Kind = "Bin", X = -102.5, Side = -1 },
+		{ Kind = "Poster", X = -108, Side = 1, Word = "Draw" },
+		{ Kind = "Seat", X = -124, Side = 1 },
+		{ Kind = "Name", X = -124, Side = 1 },
 		{ Kind = "Kiosk", X = -98, Side = 1 },
-		{ Kind = "Poster", X = -84, Side = 1, Word = "Rook" },
+		{ Kind = "Poster", X = -85.6, Side = 1, Word = "Rook" },
 		{ Kind = "Seat", X = -74, Side = 1 },
 		{ Kind = "Luggage", X = -166, Side = 1 },
 	},
 	{
-		{ Kind = "Name", X = 131, Side = -1 },
-		{ Kind = "Seat", X = 131, Side = -1 },
-		{ Kind = "Poster", X = 169, Side = -1, Word = "Pieces" },
+		{ Kind = "Name", X = 129.6, Side = -1 },
+		{ Kind = "Seat", X = 130, Side = -1 },
+		{ Kind = "Poster", X = 170, Side = -1, Word = "Pieces" },
 		{ Kind = "Seat", X = 178, Side = -1 },
 		{ Kind = "Luggage", X = 123, Side = -1 },
 		{ Kind = "Poster", X = 128, Side = 1, Word = "Gap" },
@@ -128,11 +134,11 @@ local function clock(bench: Bench, index: number)
 	end
 end
 
-local function platform(bench: Bench, box: { number }, side: number)
+local function platform(bench: Bench, box: { number }, side: number, color: string)
 	local x0, x1 = box[1], box[3]
 	local edge = LINE.Z + side * LINE.HalfWidth
 	local wall = if side < 0 then box[2] else box[4]
-	Tiles.floor(bench, x0, math.min(edge, wall), x1, math.max(edge, wall), -BED + 0.4)
+	Tiles.floor(bench, x0, math.min(edge, wall), x1, math.max(edge, wall), -BED + 0.4, color)
 	-- Striped like the crossings of the Express: from here on it is your own fault.
 	Tiles.cut(x0, x1, 40, function(x, long)
 		local strip = bench:slab(long, 1.2, x, edge + side * 0.6, 0.05, "Ivory", { Shadow = false })
@@ -219,7 +225,7 @@ return function(bench: Bench, station: any, index: number)
 	local box, color = station.Box, Tiles.Colors[index]
 	local x0, z0, x1, z1 = box[1], box[2], box[3], box[4]
 	for _, side in station.Platforms do
-		platform(bench, box, side)
+		platform(bench, box, side, color)
 		local wall = if side < 0 then z0 else z1
 		clock(bench:at(station.X, 0, (wall + LINE.Z + side * LINE.HalfWidth) / 2, 90), index)
 	end
@@ -242,21 +248,15 @@ return function(bench: Bench, station: any, index: number)
 		end
 	end
 
-	local count = math.round((x1 - x0) / BAY)
-	local lit = 0
-	for i = 0, count do
-		local x = x0 + (x1 - x0) * i / count
-		if i > 0 and i < count then
-			-- Not into a passage.
-			Tiles.rib(bench:at(x, 0, (z0 + z1) / 2, 90), -(z1 - z0) / 2, (z1 - z0) / 2, "Walnut-")
-		end
-		if i < count then
-			for _, side in station.Platforms do
-				local at = bench:at(x + BAY / 2, 0, LINE.Z + side * 12.4)
-				local lamp = Tiles.lamp(at, 13, Tiles.High - 2.4)
-				-- Every second strip has a light in it, the platforms by turns.
-				if (i + (if side > 0 then 1 else 0)) % 2 == 0 and lit < (if index == 1 then 4 else 2) then
-					lit += 1
+	for _, x in RIBS[index] do
+		Tiles.rib(bench:at(x, 0, (z0 + z1) / 2, 90), -(z1 - z0) / 2, (z1 - z0) / 2, "Walnut-")
+	end
+	for row = 1, ROWS[index] do
+		local x = x0 + (x1 - x0) * (row - 0.5) / ROWS[index]
+		for _, side in station.Platforms do
+			local lamp = Tiles.lamp(bench:at(x, 0, LINE.Z + side * 12.4), LAMP, Tiles.High - 2.4)
+			for _, lit in LIT[index] do
+				if lit[1] == row and lit[2] == side then
 					Carpentry.light(lamp, "Lamp", PLAN.Lamps.Brightness, PLAN.Lamps.Range)
 				end
 			end

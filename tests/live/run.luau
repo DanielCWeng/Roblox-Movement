@@ -16,6 +16,15 @@ for _, file in fs.readDir("tests/live") do
 end
 table.sort(names)
 
+-- These take minutes: say how each one went as soon as it is known.
+local it = T.it
+function T.it(name: string, fn: () -> ())
+	local failed, started = T.failed, os.clock()
+	it(name, fn)
+	local seconds = math.round(os.clock() - started)
+	print(`  {if T.failed == failed then "ok  " else "FAIL"} {name} ({seconds} s)`)
+end
+
 for _, name in names do
 	local before = #T.failures
 	local spec = require("./" .. name) :: any

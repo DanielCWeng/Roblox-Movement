@@ -59,8 +59,8 @@ return function(bench: Bench, entrance: any, index: number)
 	local near = if toPlatform > 0 then z1 else z0 -- the end with the platform
 	local far = if toPlatform > 0 then z0 else z1
 
-	Tiles.floor(bench, x0, z0, x1, (z0 + z1) / 2, 1)
-	Tiles.floor(bench, x0, (z0 + z1) / 2, x1, z1, 1)
+	Tiles.floor(bench, x0, z0, x1, (z0 + z1) / 2, 1, color)
+	Tiles.floor(bench, x0, (z0 + z1) / 2, x1, z1, 1, color)
 	Tiles.ceiling(bench, x0 - 1, z0 - 1, x1 + 1, z1 + 1)
 
 	-- The long wall opposite the stairs, the short one at the end, the rest beside the stairs.

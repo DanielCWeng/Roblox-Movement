@@ -60,8 +60,8 @@ function Tiles.wallWithPassage(bench: Bench, from: number, to: number, a: number
 	bench:stand(b - a, 0.6, THICK + 0.5, (a + b) / 2, Tiles.Opening, THICK / 2, "Brass-", DRAWN)
 end
 
--- Two shades of stone, laid like a board. The squares are painted on: one part, one canvas.
-function Tiles.floor(bench: Bench, x0: number, z0: number, x1: number, z1: number, thick: number, dark: string?)
+-- Ivory and the colour of the station, laid like a board. The squares are painted on: one part, one canvas.
+function Tiles.floor(bench: Bench, x0: number, z0: number, x1: number, z1: number, thick: number, dark: string)
 	Tiles.cut(x0, x1, LONGEST, function(x, wide)
 		local slab = bench:block(
 			Vector3.new(wide, thick, z1 - z0),
@@ -76,7 +76,7 @@ function Tiles.floor(bench: Bench, x0: number, z0: number, x1: number, z1: numbe
 			for column = row % 2, columns - 1, 2 do
 				local square = Instance.new("Frame")
 				square.BorderSizePixel = 0
-				square.BackgroundColor3 = Paint.color(dark or "Ivory--")
+				square.BackgroundColor3 = Paint.color(dark)
 				square.Position = UDim2.fromScale(column / columns, row / rows)
 				square.Size = UDim2.fromScale(1 / columns, 1 / rows)
 				square.Parent = gui

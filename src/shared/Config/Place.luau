@@ -79,7 +79,7 @@ Place.Express = {
 
 -- The Bishop Line: a subway under the table, along x at z = Line.Z. Its two stations, the halls and stairs that lead to
 -- them, and the carriage: while the train is on its way its riders stay in a room that stands still, and the tunnel is
--- drawn moving past its windows (docs/v3/MAP.md, section 4). Boxes are { from x, from z, to x, to z }.
+-- drawn moving past its windows (docs/v3/MAP.md, section 10). Boxes are { from x, from z, to x, to z }.
 Place.Subway = {
 	Name = "The Bishop Line",
 	Floor = -26, -- of the platforms, the halls and the train
@@ -248,7 +248,7 @@ Place.FarDetail = {
 	Slack = 10,
 	Below = 60, -- studs from which the subway isn't drawn from above, nor the town from below
 	EverySeconds = 0.15,
-	PerFrame = 250, -- parts
+	PerFrame = 250, -- parts that go; what comes near comes at once
 }
 
 Place.Streaming = { MinRadius = 192, TargetRadius = 640 }

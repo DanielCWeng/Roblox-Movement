@@ -6,6 +6,7 @@
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 local Tiles = require("./Tiles")
 
 type Bench = Bench.Bench
@@ -19,6 +20,11 @@ local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 local BRICK: Bench.Options = { Shadow = true, Vary = true, Material = Enum.Material.SmoothPlastic }
 local SLEEPERS = 6
+-- Read through the windows, one after another, in either direction. By side: north, then south.
+local BOARDS: { { { any } } } = {
+	{ { -10, "HE NEVER TURNS." }, { 42, "HE NEVER JUMPS." }, { 94, "HE JUST ARRIVES." } },
+	{ { -36, "KNIGHTS GO IN CIRCLES." }, { 16, "ROOKS WAIT FOR A GAP." }, { 68, "SIT DOWN. IT'S A LONG DIAGONAL." } },
+}
 
 local function track(bench: Bench)
 	Tiles.cut(LINE.From, LINE.To, 36, function(x, long)
@@ -71,8 +77,9 @@ local function walls(bench: Bench)
 		local function stretch(to: number)
 			Tiles.cut(from, to, 40, function(x, long)
 				wall:stand(long, HIGH, 1, x, 0, 0.5, "Ink", BRICK)
-				wall:stand(long, 0.5, 0.4, x, 9.4, -0.1, "Felt--", DRAWN)
-				wall:stand(long, 0.35, 0.3, x, 8.6, -0.1, "Flag--", DRAWN)
+				wall:stand(long, 0.5, 0.3, x, 9.4, -0.05, "Felt--", DRAWN)
+				wall:stand(long, 0.35, 0.3, x, 8.6, -0.05, "Flag--", DRAWN)
+				wall:stand(long, 0.3, 0.3, x, 14.6, -0.4, "Ebony", DRAWN) -- a cable
 			end)
 		end
 		for _, hole in holes do
@@ -82,6 +89,10 @@ local function walls(bench: Bench)
 			niche(wall:at(hole[1], 0, 0), hole[2])
 		end
 		stretch(last)
+		for _, plan in BOARDS[if side < 0 then 1 else 2] do
+			local board = wall:stand(13, 4, 0.36, own(plan[1]), 7.6, -0.09, "Ebony", DRAWN)
+			Signs.write(board, Enum.NormalId.Front, plan[2], { Color = "Lamp", Glow = true, Fill = 0.8, Lines = 2 })
+		end
 	end
 	Tiles.cut(FROM, TO, 40, function(x, long)
 		bench:stand(long, 1, LINE.HalfWidth * 2 + 2, x, BED + HIGH, 0, "Ink-", { Shadow = true })

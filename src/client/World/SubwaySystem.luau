@@ -134,6 +134,7 @@ local function step()
 		return if not riding and table.find(platforms, side) then train.Doors else 0
 	end
 	car.Place(at, open(-1), open(1))
+	car.Lead(if train.Stands then PLAN.Stations[3 - train.Station].X - train.X else train.Speed)
 	car.Solid(riding or train.Stands)
 	car.Inside(aboard)
 	Camera.within(if aboard then CFrame.new(at + Vector3.new(0, TRAIN.Room / 2, 0)) else nil, ROOM)

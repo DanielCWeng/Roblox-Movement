@@ -2,8 +2,7 @@
 --[[
 	FarDetailSystem: what is too small to be missed from here isn't drawn. Owner: MAP. From a corner of the table one looks
 	over all of it, and a phone shouldn't draw every cup in a hall 400 studs away. Nor what is under the table when one stands
-	on it, or the other way round. Parts are switched in groups: those of
-	one cube of the room that are about as large.
+	on it, or the other way round. Parts are switched in groups: those of one cube of the room that are about as large.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -82,23 +81,25 @@ local function sortAll(place: Instance, detail: number)
 	end
 end
 
--- Switches what has come near or gone far, but only so much in one frame.
+local function shouldBeAway(group: Group, eye: Vector3): boolean
+	local far = (eye - group.Middle).Magnitude - RULE.Cell * 0.75
+	local reach = if group.Below == (eye.Y < TABLE) then group.Reach else math.min(group.Reach, RULE.Below)
+	return far > reach + (if group.Away then 0 else RULE.Slack)
+end
+
+-- What has come near is there at once: somebody may just have been put on the other side of the table. What has gone far goes
+-- bit by bit.
 local function look(eye: Vector3)
-	local switched = 0
-	local isBelow = eye.Y < TABLE
+	local gone = 0
 	for _, group in groups do
-		local far = (eye - group.Middle).Magnitude - RULE.Cell * 0.75
-		local reach = if group.Below == isBelow then group.Reach else math.min(group.Reach, RULE.Below)
-		local away = far > reach + (if group.Away then 0 else RULE.Slack)
-		if away ~= group.Away then
-			group.Away = away
-			for part in group.Parts do
-				Hidden.set(part, WHY, away)
-				switched += 1
-			end
-			if switched > RULE.PerFrame then
-				return
-			end
+		local away = shouldBeAway(group, eye)
+		if away == group.Away or (away and gone > RULE.PerFrame) then
+			continue
+		end
+		group.Away = away
+		for part in group.Parts do
+			Hidden.set(part, WHY, away)
+			gone += if away then 1 else 0
 		end
 	end
 end

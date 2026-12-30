@@ -16,6 +16,7 @@ local STAIRS = PLAN.Stairs
 local DEPTH = -PLAN.Floor
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local PARAPET = 3.4
+local ENDS = 5.6 -- studs by which rail and wainscot are shorter than the stairs, or they would stick out of the wall
 
 -- A lamp post for a street of pieces: the pawn's head is the light.
 local function pawn(bench: Bench)
@@ -95,8 +96,8 @@ return function(bench: Bench, entrance: any)
 		})
 		-- The wainscot and a rail run down with the steps.
 		local lean = CFrame.new(side * half, -DEPTH / 2, -STAIRS.Apron - STAIRS.Run / 2) * CFrame.Angles(-slope, 0, 0)
-		own:block(Vector3.new(0.3, 4.6, way), lean * CFrame.new(0, 1.6, 0), color, DRAWN)
-		own:block(Vector3.new(0.9, 0.5, way), lean * CFrame.new(-side * 0.3, 3.4, 0), "Brass", DRAWN)
+		own:block(Vector3.new(0.3, 4.6, way - ENDS), lean * CFrame.new(0, 1.6, 0), color, DRAWN)
+		own:block(Vector3.new(0.9, 0.5, way - ENDS), lean * CFrame.new(-side * 0.3, 3.4, 0), "Brass", DRAWN)
 	end
 	-- Where the table begins again, a plastered ceiling keeps the sun out.
 	local covered = STAIRS.Run - STAIRS.Open

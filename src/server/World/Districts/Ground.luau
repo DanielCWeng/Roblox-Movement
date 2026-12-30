@@ -88,6 +88,57 @@ local MATS: { { number } } = {
 
 local PLAIN: Bench.Options = { Shadow = false }
 
+-- Where the stairs of the subway go down, { from x, from z, to x, to z }: the walls around them included, and the part of it
+-- that is a hole in the table itself.
+local WAYS_DOWN: { { number } }, HOLES: { { number } } = {}, {}
+do
+	local stairs = Config.Place.Subway.Stairs
+	for _, entrance in Config.Place.Subway.Entrances do
+		local x, z, way = entrance.Street[1], entrance.Street[2], entrance.Way
+		local half = stairs.Width / 2
+		local first, last = x + way * stairs.Apron, x + way * (stairs.Apron + stairs.Open)
+		local edge = last + way * stairs.Wall
+		table.insert(
+			HOLES,
+			{ math.min(first, last), z - half - stairs.Wall, math.max(first, last), z + half + stairs.Wall }
+		)
+		table.insert(
+			WAYS_DOWN,
+			{ math.min(x, edge), z - half - stairs.Wall, math.max(x, edge), z + half + stairs.Wall }
+		)
+	end
+end
+
+-- What is left of a rectangle when others are cut out of it.
+local function without(whole: { number }, holes: { { number } }): { { number } }
+	local rest = { whole }
+	for _, hole in holes do
+		local pieces = {}
+		for _, one in rest do
+			local x0, z0 = math.max(one[1], hole[1]), math.max(one[2], hole[2])
+			local x1, z1 = math.min(one[3], hole[3]), math.min(one[4], hole[4])
+			if x0 >= x1 or z0 >= z1 then
+				table.insert(pieces, one)
+				continue
+			end
+			for _, piece in
+				{
+					{ one[1], one[2], x0, one[4] },
+					{ x1, one[2], one[3], one[4] },
+					{ x0, one[2], x1, z0 },
+					{ x0, z1, x1, one[4] },
+				}
+			do
+				if piece[3] - piece[1] > 0.01 and piece[4] - piece[2] > 0.01 then
+					table.insert(pieces, piece)
+				end
+			end
+		end
+		rest = pieces
+	end
+	return rest
+end
+
 -- Cuts a length into equal pieces that are not longer than `most`.
 local function cut(from: number, to: number, most: number, fn: (middle: number, size: number) -> ())
 	local count = math.max(1, math.ceil((to - from) / most - 0.01))
@@ -108,13 +159,15 @@ local function mat(bench: Bench, x: number, z: number, width: number, depth: num
 end
 
 local function mats(bench: Bench)
-	for index, plan in MATS do
-		cut(plan[1], plan[3], LARGEST, function(x, width)
-			cut(plan[2], plan[4], LARGEST, function(z, depth)
-				local even = (math.floor(x / 20) + math.floor(z / 20) + index) % 2 == 0
-				mat(bench, x, z, width, depth, if even then "Felt+" else "Felt++")
+	for index, whole in MATS do
+		for _, plan in without(whole, WAYS_DOWN) do
+			cut(plan[1], plan[3], LARGEST, function(x, width)
+				cut(plan[2], plan[4], LARGEST, function(z, depth)
+					local even = (math.floor(x / 20) + math.floor(z / 20) + index) % 2 == 0
+					mat(bench, x, z, width, depth, if even then "Felt+" else "Felt++")
+				end)
 			end)
-		end)
+		end
 	end
 end
 
@@ -149,15 +202,19 @@ return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	local size = Config.Place.Table.HalfSize * 2 + Config.Place.Table.RimWidth * 2
 	local deep = Config.Place.Table.Depth
-	-- The table: what shows in every joint, and what everything stands on. In four parts, for a shadow edge or two less.
-	for x = -1, 1, 2 do
-		for z = -1, 1, 2 do
-			bench:block(
-				Vector3.new(size / 2, deep, size / 2),
-				CFrame.new(x * size / 4, -0.15 - deep / 2, z * size / 4),
-				"Walnut--",
-				{ Shadow = false, Name = "Table" }
-			)
+	-- The table: what shows in every joint, and what everything stands on. In four parts, less the holes for the
+	-- stairs of the subway.
+	local half = size / 2
+	for x = -half, 0, half do
+		for z = -half, 0, half do
+			for _, piece in without({ x, z, x + half, z + half }, HOLES) do
+				bench:block(
+					Vector3.new(piece[3] - piece[1], deep, piece[4] - piece[2]),
+					CFrame.new((piece[1] + piece[3]) / 2, -0.15 - deep / 2, (piece[2] + piece[4]) / 2),
+					"Walnut--",
+					{ Shadow = false, Name = "Table" }
+				)
+			end
 		end
 	end
 	mats(bench)

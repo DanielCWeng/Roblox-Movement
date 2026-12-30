@@ -8,6 +8,7 @@ local FightTypes = require("../Fight/FightTypes")
 local FreeSpot = require("./FreeSpot")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
 local Throwables = require("./Throwables")
+local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")
 
 local Place = {}
 
@@ -61,8 +62,11 @@ function Place.throwableNear(fighter: FightTypes.Fighter): Instance?
 	return if one then one.Model else nil
 end
 
--- "Training" or a district key of Config.Place.Districts; "Outside" on the streets.
+-- "Training" or a district key of Config.Place.Districts; "Subway" under the table, "Outside" on the streets.
 function Place.districtAt(at: Vector3): string
+	if Underground.at(at) then
+		return "Subway"
+	end
 	return Regions.at(at.X, at.Z)
 end
 

@@ -81,6 +81,32 @@ local function riddle(id: string): (Fighter, BasePart) -> ()
 	end
 end
 
+-- The drawer has one sock, the lost property of the subway the other. For a while they are together again.
+local PAIR_SECONDS = 120
+local pair: { { Model: Model, Home: Instance } } = {} -- the one in the subway, then its place in the drawer
+
+local function socks()
+	for i, tag in { "OtherSock", "SecondSock" } do
+		local model = CollectionService:GetTagged(tag)[1] :: Model
+		pair[i] = { Model = model, Home = model.Parent :: Instance }
+	end
+	pair[2].Model.Parent = nil
+end
+
+local function pairUp(fighter: Fighter)
+	local lost, drawer = pair[1], pair[2]
+	if not lost.Model.Parent then
+		return
+	end
+	lost.Model.Parent, drawer.Model.Parent = nil, drawer.Home
+	if fighter.Player then
+		Net.tell("World", { fighter.Player }, { Kind = "Cue", Name = "Sock" })
+	end
+	task.delay(PAIR_SECONDS, function()
+		lost.Model.Parent, drawer.Model.Parent = lost.Home, nil
+	end)
+end
+
 local uses: { [string]: (Fighter, BasePart) -> () } = {
 	Hatch = function(fighter)
 		Fighters.place(fighter, CFrame.new(drawerFloor() + Vector3.new(0, 0, 3)))
@@ -104,6 +130,7 @@ local uses: { [string]: (Fighter, BasePart) -> () } = {
 	MateInOne = riddle("MateInOne"),
 	Stalemate = riddle("Stalemate"),
 	Resigned = riddle("Resigned"),
+	Sock = pairUp,
 	Bell = function(_, part)
 		if os.clock() - rangAt >= BELL_EVERY then
 			rangAt = os.clock()
@@ -288,6 +315,9 @@ return {
 	Needs = { "PlaceSystem", "BreakSystem" },
 	start = function()
 		hands()
+		if not PLAN.Empty then
+			socks()
+		end
 		rooks()
 		Players.PlayerRemoving:Connect(function(player)
 			found[player], reading[player], marches[player] = nil, nil, nil

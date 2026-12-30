@@ -33,6 +33,9 @@ return function(T)
 	local scenes, domains = arena:get("Fight.Scenes"), arena:get("Fight.Domains")
 	local awakenings, health = arena:get("Fight.Awakenings"), arena:get("Fight.Health")
 	local config = arena:get("Shared.Config")
+	arena:get("Fight.Rules").SceneSetting = function()
+		return "Always" -- the second time as well: the times below are those of the full version
+	end
 
 	local function look(player: any): { [string]: any }
 		local lighting = player.client:service("Lighting")

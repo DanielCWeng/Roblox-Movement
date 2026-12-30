@@ -75,7 +75,7 @@ return function(T)
 	local function watch(owner: string, name: string, people: { any }, seconds: number): any
 		local before = camera().CFrame
 		arena:run(function()
-			assert(scenes.play(owner, name, people, arena.fighters.feet(people[1]), {}), "did not start")
+			assert(scenes.play(owner, name, people, arena.fighters.feet(people[1]), { Short = false }), "did not start")
 		end)
 		arena.stage:advance(math.max(0.2, seconds - 0.6))
 		local seen = { Jump = 0, High = 0, Doubles = 0, Cuts = 0 }
@@ -245,7 +245,8 @@ return function(T)
 		local other = arena:fighter("Magnus", 100, 95, Vector3.new(100, 0, 100))
 		arena:frames(20)
 		arena:run(function()
-			assert(scenes.play("Gotham", "Answer", { own(), other }, arena.fighters.feet(own()), {}), "did not start")
+			local place = arena.fighters.feet(own())
+			assert(scenes.play("Gotham", "Answer", { own(), other }, place, { Short = false }), "did not start")
 		end)
 		local count, brightest = 0, 0
 		for _ = 1, 80 do
@@ -284,7 +285,8 @@ return function(T)
 		assert(mine, "the stranger isn't on this client")
 		T.eq(mine.Head.LocalTransparencyModifier, 0)
 		arena:run(function()
-			assert(scenes.play("Gotham", "Awakening", { own() }, arena.fighters.feet(own()), {}), "did not start")
+			local place = arena.fighters.feet(own())
+			assert(scenes.play("Gotham", "Awakening", { own() }, place, { Short = false }), "did not start")
 		end)
 		arena.stage:advance(0.4)
 		T.eq(mine.Head.LocalTransparencyModifier, 1)

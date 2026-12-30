@@ -248,13 +248,20 @@ local function everyLine(stage: Stage)
 	local shown = victimIn(stage, AWAY)
 	stage:Pose(shown, "Held", { Fade = 0 })
 	stage:Face(shown, "Shock")
-	stage:Rim(shown, MINT, { Side = 1, Width = 0.1 })
+	stage:Rim(shown, PAPER, { Side = 1, Width = 0.14 })
+	local body = stage.Cast[shown]
+	if body then
+		local light = Instance.new("PointLight") -- nothing else down here shines on them
+		light.Brightness, light.Range, light.Color, light.Shadows = 3, 12, PAPER, false
+		light.Parent = body.Root
+		stage.Maid:Add(light)
+	end
 	stage:Draw(0, stage.Seconds, Marks.lines(Color3.fromRGB(46, 122, 120), { Inner = 1.15, Wide = 0.03, Count = 42 }))
 	stage:Each(function(t)
 		local u = t / stage.Seconds
 		stage:Place(
 			shown,
-			CFrame.new(0.9 - 1.4 * u, 2.4 + 0.8 * u, -5 - 30 * u ^ 1.7)
+			CFrame.new(0.9 - 1.2 * u, 1.8 + 0.6 * u, -4.5 - 26 * u ^ 2.6)
 				* CFrame.new(0, 3, 0)
 				* CFrame.Angles(math.rad(-40 - 200 * u), math.pi + 0.5 + u, 0.4 * u)
 				* CFrame.new(0, -3, 0)

@@ -92,7 +92,7 @@ function Impacts.slam(point: Spot): { Picture }
 			Ink = LACQUER,
 			Edge = IVORY,
 			Point = point,
-			Zoom = 1.15,
+			Zoom = 1,
 			Draw = Marks.all({ edge(LACQUER, GOLD, 0.02, -4), splits(LACQUER, 15, 0.13, BEHIND - 2) }),
 		},
 		{
@@ -102,7 +102,7 @@ function Impacts.slam(point: Spot): { Picture }
 			EdgeWidth = 0.18,
 			Eyes = LACQUER,
 			Point = point,
-			Zoom = 1.35,
+			Zoom = 1.1,
 			Roll = 6,
 			Draw = Marks.all({
 				Marks.squares(GOLD, { Size = 0.26, Out = true, Turn = 0 }),
@@ -114,7 +114,7 @@ function Impacts.slam(point: Spot): { Picture }
 			Ink = LACQUER,
 			Edge = IVORY,
 			Point = point,
-			Zoom = 1.7,
+			Zoom = 1.25,
 			Roll = -5,
 			Draw = Marks.all({ splits(IVORY, 9, 0.3, BEHIND - 2), splits(LACQUER, 13, 0.08, BEHIND) }),
 		},

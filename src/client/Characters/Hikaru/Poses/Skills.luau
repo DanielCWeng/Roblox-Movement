@@ -401,12 +401,4 @@ return {
 	Premove = Premove,
 	PremoveKick = PremoveKick,
 	KingWalk = KingWalk,
-	Pockets = clip(
-		60,
-		{ { 0, POCKETS, "Spline" }, { 30, with(POCKETS, { Root = { 5, 0, 0, 0, -0.06, 0 } }), "Spline" } },
-		{
-			Looped = true,
-			Face = "Smug",
-		}
-	),
 }

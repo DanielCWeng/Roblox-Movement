@@ -67,7 +67,6 @@ local HandFalls = clip(39, {
 	{ 34, with(ABOVE, { RightHand = { 0.45, 4.7, -1.8, 1, 0, 0.3 }, Root = { -9, 13, 0, 0, -0.14, 0 } }), "In" },
 	{ 39, ON_IT, "In" },
 }, { Face = "Calm" })
-local Slapped = clip(12, { { 0, ON_IT } }, { Looped = true, Face = "Calm" })
 
 -- Hands in his pockets, one step after the other, not looking at anybody.
 local function strolls(d)
@@ -134,32 +133,6 @@ local HereHeComes = clip(54, {
 	{ 41, with((select(4, strolls(WITH_CAN))), { Look = { 6, -24, 0 } }), "Linear" },
 	{ 54, with((strolls(WITH_CAN)), { Look = { 6, -24, 0 } }), "Linear" },
 }, { Faces = { { 0, "Shut" }, { 16, "Smug" } } })
-
--- One lazy sweep of the arm, from his left to his right.
-local SWEEP = {
-	Root = { -6, 40, 0, 0, -0.2, 0 },
-	Waist = { -4, 30, 0 },
-	Look = { -14, 24, 0 },
-	LeftHand = { -0.55, 2.75, -0.66, -1, 0, 0.6 },
-	RightHand = { -0.75, 3.7, -2.1, 1, -0.4, 0 },
-	RightWrist = { 24, 0, 0 },
-	LeftFoot = { -0.6, -0.3, 0, 0, 14 },
-	RightFoot = { 0.65, 0.35, 0, -12, -20 },
-}
-local Sweeps = clip(42, {
-	{ 0, SWEEP },
-	{
-		30,
-		with(SWEEP, {
-			Root = { 0, -30, 0, 0, -0.14, 0 },
-			Waist = { 4, -26, 0 },
-			Look = { -8, -20, 0 },
-			RightHand = { 2.35, 4.0, -1.0, 0.4, -0.8, 0.4 },
-		}),
-		"InOut",
-	},
-	{ 42, stands({ Look = { 0, -10, 0 }, RightHand = { 1.7, 3.2, -0.7, 1, -0.4, 0.4 } }), "Out" },
-}, { Face = "Smug" })
 
 ------------------------------------------------------------------------------------------------
 -- King Toss, the finisher
@@ -410,13 +383,11 @@ local KingFlip = clip(110, {
 return {
 	Domain = HandFalls,
 	HandFalls = HandFalls,
-	Slapped = Slapped,
 	Waits = Waits,
 	PhonesOff = PhonesOff,
 	StrollsIn = StrollsIn,
 	FlicksClock = FlicksClock,
 	HereHeComes = HereHeComes,
-	Sweeps = Sweeps,
 	TakesKing = TakesKing,
 	OverShoulder = OverShoulder,
 	CatchesFist = CatchesFist,

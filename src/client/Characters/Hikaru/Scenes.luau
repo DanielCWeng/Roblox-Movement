@@ -39,12 +39,12 @@ return {
 			{
 				Name = "The slap",
 				Seconds = 1.2,
-				From = { Pos = { -2.6, 2, -9.2 }, Look = { 0.1, 4.8, -3.2 }, Fov = 48, Roll = -7 },
+				From = { Pos = { -2.6, 2, -9.2 }, Look = { -0.7, 4.8, -3.2 }, Fov = 48, Roll = -7 },
 				Keys = {
 					{
 						At = 0.68,
 						Pos = { -2.1, 2.2, -8 },
-						Look = { 0.1, 4.7, -3.2 },
+						Look = { -0.6, 4.7, -3.2 },
 						Fov = 43,
 						Roll = -6,
 						Ease = "InOut",
@@ -82,7 +82,7 @@ return {
 				Name = "Every line",
 				Seconds = 1.3,
 				From = { Pos = { 0, 4.6, 4 }, Look = { 0, 4.6, -40 }, Fov = 74, Roll = -10 },
-				To = { Pos = { 0, 4.6, -8 }, Look = { 0, 4.6, -60 }, Fov = 108, Roll = 26 },
+				To = { Pos = { 0, 4.6, 1 }, Look = { 0, 4.6, -60 }, Fov = 92, Roll = 26 },
 				Stand = {},
 				Ease = "In",
 				Out = "Cut",
@@ -117,7 +117,7 @@ return {
 					{ At = 1.06, Pos = { -3.2, 4, -9.4 }, Look = { 1.1, 5.8, -16 }, Fov = 45, Roll = -3, Ease = "In" },
 					{ At = 1.95, Pos = { -3.8, 4.3, -8.6 }, Look = { 1, 5.7, -16 }, Fov = 49, Roll = -1, Ease = "Out" },
 				},
-				Stand = { { At = { 3.4, 0, -15 }, Yaw = 130 }, { At = { 0, 0, -16 }, Yaw = 180 } },
+				Stand = { { At = { 4.4, 0, -14.6 }, Yaw = 126 }, { At = { 0, 0, -16 }, Yaw = 180 } },
 				Out = "Blend",
 				Caption = "You only get one. Your move.",
 				CaptionAt = 1,

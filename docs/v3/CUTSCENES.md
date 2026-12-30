@@ -8,64 +8,98 @@ line, silence, the world folds away, the reveal, the guaranteed hit. The rhythm 
 - The cameras, lengths and places of the figures are data: `client/Characters/<Id>/Scenes.luau`, `client/Scenes/SharedScenes.luau`. What the server needs to know (length, marks) is in the character's data file under `Scenes`; a test keeps both in step.
 - Building them: ARCHITECTURE.md, section 7.
 
-## 1. How a domain is told
+## 1. How a scene is told
 
-Nine beats. A scene may stretch or skip one, but never change the order, and never lose beats 3 and 6.
+**Pace is everything.** Until 30-12 a domain had eight or nine shots in eight seconds and a few impact frames in each; Daniel couldn't read them, and neither could anybody else. A shot is one idea, and it stands until a person who has never seen it has had the idea.
+
+| | Seconds | Shots | |
+|---|---|---|---|
+| Domain, ultimate | 7 to 9 | 4 to 6 | |
+| Awakening | 4 to 5 | 3, 4 at most | |
+| Finisher | 4 to 5.1 | 3, 4 at most | |
+| Short version | 2.4 to 3.2 | 2, or the 1.25 s of the gesture and the landmark | It keeps the hit and the picture everybody remembers |
+| Signature cut | 1 to 1.6 | 1 | |
+| A shot that carries the story | 1 to 1.6 | | Under a second only the hand-back, and shots of a short version |
+| The hero moment | 1.6 to 2.5 | 1 per scene | The picture people take a screenshot of: a tiny person, an enormous thing |
+
+`tests/unit/scenes.spec.luau` holds everybody to these numbers.
+
+**A domain**, in this order:
 
 | # | Beat | Seconds | What makes it work |
 |---|---|---|---|
-| 1 | The gesture | 0.5 to 0.75 | One hand, large, in the middle. `HeroHand`. Nobody else has this gesture |
-| 2 | The call | 0.5 | **"Set the board."** Same words for all, spoken in character. This is the moment to run |
-| 3 | Silence | 0.3 to 1.4 | Everything off, music too. The most expensive thing in the scene |
-| 4 | The world folds away | 0.2 to 1.2 | Each one differently: a lid closes, a line cuts, the ground sinks |
-| 5 | Wrong place | 0.5 to 1 | Something small and exact that doesn't belong here |
-| 6 | The reveal | 1.2 to 1.8 | Very wide, a tiny figure for scale, one landmark as big as a building. Title |
-| 7 | The rule | 1 to 1.5 | The victim's face or hand: what this place does to them |
-| 8 | The guaranteed hit | 0.3 to 1.2 | Lands, always, and is the domain's own rule, not plain damage |
-| 9 | Hand back | 0.35 to 0.8 | Camera goes over the shoulder, music drops on the first beat, both can move on the same tick |
+| 1 | The gesture | 1.25 | One face, one hand, one thing. The camera comes slowly nearer and nothing else happens. **"Set the board."**, the same words for all. This is the moment to run |
+| 2 | The world goes | 1.2 to 2 | Each one differently: a lid closes, things are traded off, a shadow slides over. The victim is in the picture: it happens round them |
+| 3 | The reveal | 2 to 2.4 | One landmark as big as a building, one tiny figure in front of it. The camera flies back while it grows. Title, late: first look, then read |
+| 4 | The rule and the hit | 1.75 to 2 | The victim. What this place does to them, once, with the only impact frames of the scene |
+| 5 | Hand back | 0.5 to 0.7 | Behind the own shoulder, both can move on the same tick |
 
-**Awakening:** 3.2 to 4.8 s, only the caster is locked: a small everyday thing (a clock, a yawn, a chair), then the change, then a look into the lens.
-**Finisher:** 4 to 6.2 s: contact held still, a detour, the end lands late, the winner has already turned away. No blood, no broken bodies: kings fall over.
+**An awakening:** a small sad or silly thing (an empty chair, one message, last place); the change; the hero stands there and looks at us. **A finisher:** a detour, the hit, and the winner has already turned away. No blood, no broken bodies: kings fall over.
 
-**Style of the camera:** hard cuts on the beat; a move only when it says something (arrive, reveal, close in). Few long shots rather than many short ones. Wide FOV 80 to 95 for scale, 25 to 45 for faces and hands. Never both a strong turn and a strong zoom.
-Text sits calm. No lens flares, no slow-motion blood drops. Speed lines only where something is fast: they come from the point of contact or run along the way it flies.
+**One blow.** A scene has one moment that is fast. Before it comes a wind-up that is too long, then a breath in which nothing moves and nothing sounds, then the snap, and then time to see what it did:
+
+| | Seconds | In the kit |
+|---|---|---|
+| Wind-up | 0.5 to 1.2 | `Swell(from, hush)`: beats that come closer and closer |
+| The breath | 0.1 to 0.3 | `Slow(at, seconds, rate)`: it hangs there. `Swell` ends here |
+| The hit | 0.24 to 0.42 | `Impact(at, pictures)`: 0.09 s for each picture, the last one stands for 0.24. `Blow(sound, at)` |
+| What it did | 0.5 to 1 | Things hang in the air and come down, the camera settles |
+
+**Style of the camera:** one move per shot, slow in and slow out, or none. Hard cuts. Wide FOV 60 to 80 for scale, 25 to 45 for faces and hands. Never both a strong turn and a strong zoom. Text sits calm. No lens flares. Speed lines only where something is fast.
+**Watch it as a moving picture.** `tools/viewer/scene <Id> <Scene> --fps 10` lays ten pictures a second next to each other. If you can't tell from the strip where to look, nobody can.
 
 ## 2. All scenes
 
-Seconds. "Free again": when those involved can act.
+Seconds, before (measured on 30-12, without the hand-back) and now, and what somebody has to have understood who sees it for the first time. The words under "must understand" are the test for every change: one shot each.
 
-| Scene | Full | Short | Locked in full | Marks (full / short) |
-|---|---|---|---|---|
-| Rookie Coach · Guess the Rating | 8.0 | 2.35 | 6.75 | Swap 1.25 / 1.25 · Rule 6.7 / 1.6 · Return 7.2 / 1.95 |
-| Quick Draw · One Plus Zero | 8.6 | 2.85 | 7.35 | Swap 1.45 / 1.45 · Rule 7.25 / 2.45 · Return 7.8 / 2.45 |
-| Bored King · The Endgame | 8.0 | 2.85 | 6.75 | Swap 3.15 / 1.75 · Rule 6.0 / 2.45 · Return 7.2 / 2.45 |
-| Knight Visitor · The Mothership | 8.5 | 2.85 | 7.25 | Swap 2.95 / 1.65 · Rule 5.7 / 2.45 · Return 7.7 / 2.45 |
-| Wild Card · All the Stars Aligned | 7.45 | 2.45 | 6.2 | Swap 1.25 / 1.25 · Rule 4.2 / 2.05 · Return 6.65 / 2.05 |
-| Wild Card · The Round (each round) | 2.9 | 1.2 | 2.9 | Always short after the first of a domain |
-| Cold Warrior · Not My Board (walks into a domain) | 4.8 | 1.0 | 4.8 / nobody | Short locks only him |
-| Cold Warrior · The Empty Chair | 5.2 | 2.7 | 3.95 | Hit 3.5 / 1.95 |
-| Awakenings: Versus the World · Half an Hour Late · Sits Up Straight · The Big King · Still Leading · Six-Nil | 3.7 · 3.75 · 3.92 · 4.25 · 4.8 · 3.25 | 1.9 · 1.7 · 2 · 1.8 · 1.5 · 1.75 | caster only | |
-| Finishers: Three Hundred?! · King Toss · Resign · My Gambit · Speaks for Itself · Standing Ovation | 6.2 · 4.05 · 5 · 4.1 · 3.95 · 4.8 | 2.15 · 2.2 · 1.9 · 2.1 · 1.95 · 1.8 | both | Hit, see data |
-| Two Boards (clash) | 4.0 | 1.4 | 4.0 | Swap 1.8 / 0.4 |
-| One Board (clash ends) | 1.7 | 1.7 | 1.7 | Rule 0.95 |
-| Double King Walk | 5.3 | 1.6 | 5.3 | Hit 4.2 / 0.6 |
-| Signature cuts, section 9 | 0.5 to 2.4 | none | both | |
+| Scene | Before: length, shots, seconds per shot | Now: length / short, shots, seconds per shot | Must understand |
+|---|---|---|---|
+| Rookie Coach · Guess the Rating | 8.16, 8, 0.91 | 8.8 / 2.75, 5, 1.63 | He frames somebody. A lid closes over them. It is his show. It is huge, and full of people. They get a number, and it falls |
+| Rookie Coach · Versus the World | 3.7, 4, 0.74 | 4.9 / 2.6, 3, 1.5 | He has given up. Everybody comes for him. He is back |
+| Rookie Coach · Three Hundred?! | 6.2, 5, 1.03 | 5 / 2.6, 3, 1.53 | They are worth 300. Something is coming down. A rook as big as a house |
+| Quick Draw · One Plus Zero | 8.6, 8, 0.96 | 8.5 / 2.85, 5, 1.58 | He takes off his headphones. The clock is hit. They fall into every line there is. A dial as big as a town. They can do everything and nothing: one move |
+| Quick Draw · Half an Hour Late | 3.75, 4, 0.75 | 4.65 / 2.7, 3, 1.42 | His chair is empty and his clock runs. There he comes. He sees everything |
+| Quick Draw · King Toss | 4.05, 4, 0.81 | 4.9 / 2.6, 3, 1.5 | He takes their king. He throws it over his shoulder. It lands in the crowd |
+| Bored King · The Endgame | 8.19, 8, 0.91 | 8.3 / 2.85, 4, 1.9 | He sets up a king. The world is traded off, piece by piece. He sits down before everything he ever took. One of their skills goes into the box |
+| Bored King · Sits Up Straight | 3.92, 4, 0.78 | 4.8 / 2.55, 3, 1.47 | He is bored. He sits up, and there is a crown. Everything bows, and falls over |
+| Bored King · Resign | 5, 5, 0.83 | 5.05 / 2.6, 3, 1.55 | He hits the table, not them. All of it hangs in the air. Their king falls over |
+| Knight Visitor · The Mothership | 8.5, 8, 0.94 | 8.65 / 2.85, 5, 1.6 | A small gift. It falls up. A shadow without an end. The ship. It takes them |
+| Knight Visitor · The Big King | 4.25, 5, 0.71 | 5 / 2.75, 3, 1.53 | A scream without a sound. Something gets up behind the houses. It is his friend |
+| Knight Visitor · My Gambit | 4.1, 4, 0.82 | 4.9 / 2.8, 3, 1.5 | A present. The present was a trap: up. And down |
+| Wild Card · All the Stars Aligned | 7.45, 7, 0.93 | 8.7 / 2.9, 5, 1.64 | He makes them wait. A snap, and a whole show is there. Four rounds, he is last. They are in it. No comment |
+| Wild Card · The near miss | 2.9, 4, 0.73 | 2.9 / 1.5, 2, 1.45 | It stands at the very top. Green, or not |
+| Wild Card · Still Leading | 4.8, 5, 0.8 | 4.95 / 2.65, 3, 1.52 | Last place, and he laughs. The table counts itself again. The stars are a crown |
+| Wild Card · Speaks for Itself | 3.95, 4, 0.79 | 5 / 2.7, 3, 1.53 | A tap on the nose. He goes. The microphone lands, and then it hits them |
+| Cold Warrior · The Empty Chair | 5.59, 8, 0.62 | 8.2 / 3, 5, 1.54 | The lights go out and he is gone. An empty chair. He is behind you. One line. He has sat down again |
+| Cold Warrior · Six-Nil | 3.25, 4, 0.65 | 4.8 / 2.7, 3, 1.47 | He sends the cameras away. The jacket comes off. 6 to 0 |
+| Cold Warrior · Not My Board | 4.9, 5, 0.82 | 5.8 / 2.5, 4, 1.32 | A door in somebody else's world. Where he walks the floor is wood. The owner can't be heard. Nothing here applies to him |
+| Cold Warrior · Standing Ovation | 4.8, 5, 0.8 | 5 / 2.65, 3, 1.53 | A queen, thrown like a spear. One stands up, then all. He nods |
+| Two Boards | 4.22, 4, 0.84 | 5.55 / 2.6, 3, 1.7 | Both do it at once. Two worlds meet and neither gives way. Now fists |
+| One Board | 1.95, 2, 0.65 | 3.1 / 2.55, 2, 1.38 | One gives. The other's world folds over it |
+| Double King Walk | 5.55, 6, 0.79 | 6.85 / 2.9, 4, 1.61 | Two kings, very serious. Too serious. They dance. A draw |
+| Two fists | 1.7, 3, 0.43 | 1.5, 1, 1.4 | Nobody gives way, the floor does |
+| Signature cuts, section 9 | 1.2 to 2.4, 1 or 2, 0.5 to 0.9 | 1.2 to 1.55, 1, 1.1 to 1.4 | One thing, and who did it |
 
-**Marks:** *Swap*: bodies move to the domain slot, always while the picture is covered. *Rule*: the guaranteed effect starts. *Hit*: the damage. *Return*: everybody can act (the last blend runs on). The server acts on its own clock at the marks, whatever a client shows.
+**Marks** are in the character's data file and in the scene pages. *Swap*: bodies move to the domain slot, always while the picture is covered. *Rule*: the guaranteed effect starts. *Hit*: the damage. *Return*: everybody can act (the last blend runs on). The server acts on its own clock at the marks, whatever a client shows.
+Lengths and marks count on the clock. What happens inside a shot counts in the shot's own time, which stands still during a hold or an impact frame (`shared/Core/ShotTime`, section 10); whoever moves a blow has to move its mark.
 
 **The Double Bongcloud** is called **Double King Walk** in the game (the usual name comes from drug equipment). It's played as the most serious stand-off of the game until one of the two starts laughing.
 
 ## 3. Full, short, off
 
-The server picks one version for everybody involved, because everyone has to be free on the same tick. **Full** if all of these hold, otherwise **short**:
-1. none of those locked has chosen Short or Off;
-2. at least one victim hasn't seen this scene in this session (awakenings and scenes without victims: skip this rule);
-3. the caster's last full version of this scene is more than 180 s ago;
-4. finishers: the caster's last full finisher is more than 60 s ago;
-5. it isn't a duel. Exception: the finisher of the deciding round.
+The first time somebody sees a scene in a session they get it in full, later the short one. The server picks one version for everybody involved, because everyone has to be free on the same tick (`shared/Core/SceneRules`):
 
-Setting **Cutscenes**: *Full* (default) · *Short* · *Off*: your own live camera stays, no bars; you stand still for the short time because the others need the same start. Titles and lines still come.
-**Skipping:** only when no other player is involved (dummies, training, own awakening): hold jump for 0.4 s jumps to the last shot.
+| | |
+|---|---|
+| One of those locked has chosen Short or Off | Short |
+| It is new to everybody locked, or they have chosen Always | Full |
+| It is the finisher that decides a duel | Full |
+| It is new to one of them, and the caster's last full one of this scene is more than 180 s ago | Full |
+| Everything else | Short |
+
+Setting **Full cutscenes**: *First time* (default) · *Always* · *Short* · *Off*: your own live camera stays, no bars; you stand still for the short time because the others need the same start. Titles and lines still come.
+**Skipping:** holding jump for 0.4 s asks to skip. As soon as every player in the scene has asked, it jumps to the last shot; alone that is at once. During a domain's wind-up nobody can skip: the others aren't in it yet.
+A victim remembers a scene only if they were in it in full. Whoever has seen it only as a bystander hasn't seen it.
 **Three domains in a row** may lock the same victim only once per 20 s; the following one is refused with "They just came back".
 
 ## 4. Who sees what
@@ -138,11 +172,11 @@ Each owner builds only his own half (`World.Side`): five halves make all ten pai
 | The intruder nobody senses | Chains, worm, scar, bare torso | A door, a grey suit, an empty chair |
 
 Names from the anime appear nowhere, not even in names of files that reach the client. Nothing in the Wild Card's or Bored King's scenes refers to the 2022 affair, "for no reason" least of all. No gambling machine, no imitation of a real voice.
-**Look twice:** One Plus Zero, shots 5 and 6, and The Endgame, shots 5 and 7: they are closest to their models. If a person thinks "that's just that scene", make the chess object bigger and the dark space smaller.
+**Look twice:** One Plus Zero, shots 3 and 4, and The Endgame, shot 3: they are closest to their models. If a person thinks "that's just that scene", make the chess object bigger and the dark space smaller.
 
 ## 9. Signature cuts
 
-Scenes of 0.5 to 2 seconds that interrupt a fight at its best moment (`server/Fight/Cuts.luau`, numbers in `Config.Fight.Cuts`).
+Scenes of 1.2 to 1.6 seconds, one shot and one blow, that interrupt a fight at its best moment (`server/Fight/Cuts.luau`, numbers in `Config.Fight.Cuts`).
 
 | Name | When | Hero (`Cast[1]`) |
 |---|---|---|
@@ -153,32 +187,36 @@ Scenes of 0.5 to 2 seconds that interrupt a fight at its best moment (`server/Fi
 | `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them | |
 
 - **Only for the people in it, and seldom:** 40 s between two cuts of a player, 100 s for the same one, never if a third fighter is within 35 studs, never for somebody with cutscenes on Short or Off, in duels only `LastHit`. If a cut doesn't play, the blow lands as always.
-- **To give a character one:** shots in `Scenes.luau` under that name (a last shot `Hand back` of 0.1 to 0.2 s), the length in the data file (`Strike = { Full = 1.2, Cut = true, Marks = {}, ShortMarks = {} }`), a table of that name in `Stage/`. No short version. For `Strike` also `Cut = true` on the move. A name that isn't there never plays.
+- **To give a character one:** shots in `Scenes.luau` under that name (a last shot `Hand back` of 0.1 to 0.2 s), the length in the data file (`Strike = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} }`), a table of that name in `Stage/`. No short version. For `Strike` also `Cut = true` on the move. A name that isn't there never plays.
 
 ## 10. The kit: how to make a shot hit
 
-Everything here is a function of the `Stage` (`client/ClientTypes.luau`), made by `Scenes/ShotTools`. **All times count in the shot's own time**, and that stands still during a `Hold` or an `Impact`: after an impact at 0.3 that lasts 0.2 s, 0.4 is still 0.1 after the blow. The shot has to be longer by the time it stands still; `stage.Seconds` is what is left. Say `Hold` and `Impact` first.
+Everything here is a function of the `Stage` (`client/ClientTypes.luau`), made by `Scenes/ShotTools`. **All times count in the shot's own time**, and that stands still during a `Hold` or an `Impact` and creeps during a `Slow`: after an impact at 0.3 that lasts 0.33 s, 0.4 is still 0.1 after the blow (`shared/Core/ShotTime` turns one into the other). The shot has to be longer by what it loses; `stage.Seconds` is what is left. Say `Hold`, `Slow` and `Impact` first.
 
 ```lua
+local HITS_AT = 0.7
+
 local function theBlow(stage: Stage)
-	stage:Impact(0.3, Impacts.hit(1, "RightHand"))        -- 2 to 4 drawn pictures; everything stands still meanwhile
-	stage:Strike(1, "M1_4", 0.3)                          -- the contact pose of an attack falls on 0.3
-	stage:Twos(0, 0.22)                                   -- the wind-up moves 12 times a second
-	stage:Smear(1, "RightHand", 0.2, 0.15, SKIN)          -- the fast limb leaves a pointed smear
-	stage:Shake(0.3, Vector3.new(0.4, 0.2, 0), 0.25, 4)   -- a jolt to the right and up, 4 degrees of roll, swings out
+	stage:Slow(HITS_AT - 0.08, 0.2, 0.12)                 -- the fist is up there, and nobody breathes
+	stage:Impact(HITS_AT, Impacts.hit(1, "RightHand"))    -- 2 or 3 drawn pictures; everything stands still meanwhile
+	stage:Strike(1, "M1_4", HITS_AT)                      -- the contact pose of an attack falls on this moment
+	stage:Swell(0, HITS_AT - 0.08)                        -- beats, closer and closer, and then not a sound
+	stage:Blow("SceneSlam", HITS_AT)                      -- the hit and its tail
+	stage:Shake(HITS_AT, Vector3.new(0.4, 0.2, 0), 0.25, 4) -- a jolt to the right and up, 4 degrees of roll, swings out
 	stage:Rim(1, BRASS, { Side = -1 })                    -- hard light along his left edge
-	stage:Grade({ Saturation = -0.3, Contrast = 0.2 })    -- the colours of this shot
-	Air.dust(stage, 0.3, Vector3.new(0, 0, -3), 6)
-	Air.shatter(stage, 0.3, Vector3.new(0, 0, -3), 5)     -- the floor tilts up, pieces hang in the air
+	Air.shatter(stage, HITS_AT, Vector3.new(0, 0, -3), 5) -- the floor tilts up, pieces hang in the air
 end
 ```
 
 | | |
 |---|---|
 | `Impact(at, pictures)` | Impact frames, see below |
-| `Hold(at, seconds)` | Hitstop, or the silence before the blow: figures, camera and everything drawn with `Each` stand still |
+| `Hold(at, seconds)` | Everything stands still: figures, camera and all that is drawn with `Each` |
+| `Slow(at, seconds, rate)` | Everything creeps at this rate. The breath before a blow: 0.15 to 0.3 s at 0.1 to 0.2 |
+| `Swell(from, hush)` | The sound of a wind-up: low beats, faster and louder, that stop at `hush`. Leave 0.05 to 0.1 s of silence until the blow |
+| `Blow(sound, at)` | The sound of the hit, and a long low tail under it |
 | `Strike(index, pose, at, options?)` | An attack that makes contact at `at` |
-| `Twos(from, to, perSecond?)` | Poses in steps, for a wind-up. Never for the camera |
+| `Twos(from, to, perSecond?)` | Poses in steps, for a fast wind-up. Never for the camera |
 | `Smear(index, part, at, seconds, color, wide?)` | Along the way that part has just come. Only 0.1 to 0.2 s around the contact |
 | `Rim(index, color, { Side, Width, At, To }?)` | Light from behind, on one side. One colour per shot; about 40 parts, so two figures at most |
 | `Shake(at, way, seconds, turn?)` | `way` is the direction of the blow in the picture: a slam shakes down, a cross sideways |
@@ -194,21 +232,21 @@ end
 
 **Impact frames** (`Scenes/Pictures`, strokes in `Scenes/Marks`). A picture is a sheet of coloured paper with everybody in it as an ink silhouette (`Ink`, `Edge` around it, `Eyes`) and a drawing around the point of contact:
 ```lua
-{ Paper = CREAM, Ink = INK, Edge = BRASS, Point = { Of = 1, Part = "RightHand" }, Zoom = 1.2, Roll = -6, Seconds = 0.07,
+{ Paper = CREAM, Ink = INK, Edge = BRASS, Point = { Of = 1, Part = "RightHand" }, Zoom = 1.2, Roll = -6,
 	Draw = Marks.all({ Marks.lines(INK), Marks.burst({ INK, BRASS, CREAM }, 0.8) }) }
 ```
 - `Close = { Of = 1, Part = "Head", Studs = 2, Fov = 34, Side = 20 }` gives a picture its own camera: an eye, a fist. The same faces and hands as always, only huge and flat. Only parts within `Around` studs (default 1.2) of that part are drawn, so that a raised hand can't cover an eye.
 - For a close-up of a face, give the picture a thin `EdgeWidth` (0.035): that near, the usual outline of brows and hair covers the face.
-- A shot with a `Title` and an impact frame at its start: `TitleAt` (seconds into the shot) lets the picture go first, so that no word lies across a face.
+- `TitleAt` and `CaptionAt` (seconds of the shot's own time) let the picture go first: nobody can look and read in the same second.
 - Marks: `lines`, `burst`, `cracks`, `streaks`, `squares` (our halftone is a chessboard), `slash`, `slit`. Your own shapes: a function `(canvas, x, y, random, u)` with `Spike`, `Block` and `Disc`; `Gotham/Stage/Impacts.luau` draws a "!!" and an analysis arrow.
-- **Rules.** Two to four pictures, each clearly different: light, then dark, then your colour. 0.05 to 0.1 s each. One sequence per shot, and not in every shot: two or three in a full scene, one in a cut. The pose under it must be the contact, not the way there. Each character has their own shapes and colours; `Scenes/Blows` makes a plain set from the data's colours.
+- **Rules.** One to three pictures, each clearly different: light, then dark, then your colour. 0.09 s each, five frames, and the last one stands for 0.24 s (`Seconds` in a picture says otherwise), so that people see what it is. **One sequence per scene**: the hit and nothing else. The pose under it must be the contact, not the way there. Each character has their own shapes and colours; `Scenes/Blows` makes a plain set from the data's colours.
 - **Light-sensitive people:** a bright picture counts as a flash. The two per second are shared with `Fx.flash`; one more is shown as its negative. Reds are toned down. With "Bright flashes" off, shake at 0, effects on Low or Roblox's reduced motion, the whole sequence is one soft dark still.
 
 **After a scene** the kit does everything: the doubles are gone, the camera eases back to where the player looked before (or cuts, if the last shot was in a set, far away or facing the other way) and goes round their head. A hand-back shot needs no `Stand`; `stage:Pose` in it plays on the real body.
 
 ## 11. How it's checked
 
-**Machine:** times and marks match the data; each scene ends with a hand-back; short < full; breaking off at any shot, with any participant leaving, leaves nothing behind (camera, lighting, sound, parts, controls compared before and after); flashes per second counted.
-**Viewer:** first, middle and last picture of every shot, with the real costumes and poses, with 1 and with 5 victims, beside a wall; looked at one by one.
+**Machine:** times and marks match the data; every scene keeps to the pace of section 1; each scene ends with a hand-back; short < full; breaking off at any shot, with any participant leaving, leaves nothing behind (camera, lighting, sound, parts, controls compared before and after); flashes per second counted.
+**Viewer:** strips of ten pictures a second over the whole scene, with the real costumes and poses, looked at one by one; then the short version, the victim's view, several victims, a phone, and flashes off.
 **Live test:** `tests/live/scenes.live.luau` does the breaking off, every 0.9 s of a scene, as caster and as victim, and compares camera, light, body, locks and arena.
-**A person in Studio:** rhythm with sound; whether 8 s are right the first time and the short one still pleases the fifth time; FOV above 85; the step back into the shift-lock camera; frame rate on a cheap phone while the world is being built.
+**A person in Studio:** rhythm with sound; whether 8 to 9 s are right the first time and the short one still pleases the fifth time; FOV above 85; the step back into the shift-lock camera; frame rate on a cheap phone while the world is being built.

@@ -265,6 +265,16 @@ function Impacts.photographs(of: number, part: string): { Picture }
 	local at = { Of = of, Part = part }
 	return {
 		{
+			Paper = INK,
+			Ink = IVORY,
+			Edge = INK,
+			EdgeWidth = 0.14,
+			Eyes = INK,
+			Point = at,
+			Roll = 6,
+			Draw = Marks.all({ Impacts.rays(VIOLET, 10, 9), Impacts.star(ROSE, 1.05, -10) }),
+		},
+		{
 			Paper = IVORY,
 			Ink = INK,
 			Edge = IVORY,
@@ -274,17 +284,6 @@ function Impacts.photographs(of: number, part: string): { Picture }
 				Impacts.star(GOLD, 0.8, 8),
 				Marks.lines(ROSE, { Inner = 1, Wide = 0.07, Count = 32 }),
 			}),
-		},
-		{
-			Paper = INK,
-			Ink = IVORY,
-			Edge = INK,
-			EdgeWidth = 0.16,
-			Eyes = INK,
-			Point = at,
-			Zoom = 1.2,
-			Roll = 6,
-			Draw = Marks.all({ Impacts.rays(VIOLET, 10, 9), Impacts.star(ROSE, 1.05, -10) }),
 		},
 	}
 end

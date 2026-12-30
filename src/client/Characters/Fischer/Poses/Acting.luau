@@ -70,10 +70,6 @@ local THINKS = with(SITS, {
 	RightHand = { 0.42, 3.86, -1.0, 1, -0.6, 0.1 },
 	RightWrist = { 24, 0, 10 },
 })
-local Sits = clip(120, {
-	{ 0, SITS, "Spline" },
-	{ 60, with(SITS, { Waist = { -3, 0, 0 } }), "Spline" },
-}, { Looped = true, Face = "Calm" })
 -- He sits down as if he had been there all along; then he looks up.
 local Seated = clip(60, {
 	{ 0, with(THINKS, { Look = { -24, 0, 4 } }) },
@@ -227,7 +223,6 @@ return {
 	LooksAtWatch = LooksAtWatch,
 	Waits = Waits,
 	Looms = Looms,
-	Sits = Sits,
 	Seated = Seated,
 	StandsUp = StandsUp,
 	Enough = Enough,

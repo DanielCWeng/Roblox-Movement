@@ -40,6 +40,7 @@ end
 local function tap(stage: Stage)
 	stage:World("Spot")
 	stage:Strike(1, "Pokes", TAPS_AT, { Speed = 0.3 })
+	Props.lend(stage, 2, "Tapped", "Stand", { Speed = 0, Fade = 0 })
 	Props.lend(stage, 2, "Tapped", "Stand", { At = TAPS_AT - 0.1, Speed = 0.7 })
 	stage:Face(2, "Shock", TAPS_AT + 0.25)
 	stage:Face(1, "Smug")
@@ -98,11 +99,11 @@ local function behindHim(stage: Stage)
 	stage:Blow("SceneThud", LANDS_AT + 0.01)
 	dust(stage, Vector3.new(-2, 4, 4))
 	local own, victim = stage.Cast[1] :: Body?, stage.Cast[2] :: Body?
-	local light = spotlight(stage, 7)
-	local mic = Props.microphone(stage.Folder, stage.Maid, 1.7)
+	local light, theirs = spotlight(stage, 7), spotlight(stage, 6)
+	local mic = Props.microphone(stage.Folder, stage.Maid, 2.4)
 	local hand: Vector3? = nil
 	local lands = stage.Origin * CFrame.new(2.4, 0, 2.4)
-	local feet = Props.feet(stage, 2, CFrame.new(-9, 0, 14) * CFrame.Angles(0, math.pi, 0))
+	local feet = Props.feet(stage, 2, CFrame.new(-11.5, 0, 11.5) * CFrame.Angles(0, math.pi, 0))
 	local floor = (stage.Origin * feet).Position
 	if victim then
 		Air.dust(stage, LANDS_AT, feet.Position, 14, { Count = 26, Size = 1.4 })
@@ -111,6 +112,7 @@ local function behindHim(stage: Stage)
 	local thrown = false
 	stage:Each(function(t)
 		light(Props.feet(stage, 1, CFrame.new(0, 0, 3)), 0.9)
+		theirs(feet, 0.8)
 		if own and (t < LETS_GO or not hand) then
 			hand = Hands.at(own, "Right") - Vector3.new(0, 0.5, 0)
 		end
@@ -130,10 +132,10 @@ local function behindHim(stage: Stage)
 			local u = 1 - math.exp(-since * 2.6)
 			stage:Place(
 				2,
-				feet * CFrame.new(0, 11 * u - 9 * since * since, -20 * u) * CFrame.Angles(since * 3.4, 0, since * 1.2)
+				feet * CFrame.new(0, 9 * u - 7 * since * since, -8 * u) * CFrame.Angles(since * 3.4, 0, since * 1.2)
 			)
 		end
-		if since >= 0 and not thrown then
+		if since > 0 and not thrown then
 			thrown = true
 			local chest = floor + Vector3.new(0, 3.4, 0)
 			local away = -(stage.Origin * feet).LookVector

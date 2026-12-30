@@ -82,33 +82,6 @@ local OpensArms = clip(70, {
 	{ 70, WIDE, "InOut" },
 }, { Face = "Grin" })
 
--- In the saddle, looking where he is going for once, one arm up.
-local ASTRIDE = {
-	Root = { 6, 0, 0, 0, 0, 0 },
-	Waist = { 2, 0, 0 },
-	Look = { 4, 0, 0 },
-	LeftArm = { 40, 0, -10, 50 },
-	LeftWrist = { -40, 0, 0 },
-	RightArm = { 10, 0, 150, 20 },
-	LeftLeg = { 64, 0, -34, -70, 0 },
-	RightLeg = { 64, 0, 34, -70, 0 },
-}
--- Over his shoulder at us, beaming.
-local BEAMS = with(ASTRIDE, { Look = { 0, 58, -6 }, LeftHand = { -1.5, 1.9, -1.5, -0.6, -1, 0.2 } })
-local Rides = clip(48, {
-	{ 0, BEAMS, "Spline" },
-	{ 12, with(BEAMS, { Root = { 14, 0, 0, 0, 0.12, 0 }, RightArm = { 10, 0, 128, 36 } }), "Spline" },
-	{ 24, BEAMS, "Spline" },
-	{ 36, with(BEAMS, { Root = { -4, 0, 0, 0, 0.12, 0 }, RightArm = { 10, 0, 160, 6 } }), "Spline" },
-}, { Looped = true, Face = "Grin" })
--- Up there, side by side in the air. A small wave.
-local WavesFromSaddle = clip(40, {
-	{ 0, with(ASTRIDE, { Look = { 0, 40, 6 }, RightArm = { 30, 0, 140, 10 } }), "Spline" },
-	{ 10, with(ASTRIDE, { Look = { 0, 40, 6 }, RightArm = { 30, 0, 112, 40 } }), "Spline" },
-	{ 20, with(ASTRIDE, { Look = { 0, 40, -4 }, RightArm = { 30, 0, 140, 10 } }), "Spline" },
-	{ 30, with(ASTRIDE, { Look = { 0, 40, -4 }, RightArm = { 30, 0, 112, 40 } }), "Spline" },
-}, { Looped = true, Face = "Grin" })
-
 -- The scream. First all the air in the neighbourhood goes in, then nothing at all comes out.
 local INHALES = with(CARRY, {
 	Root = { 18, 0, 0, 0, 0.05, 0.4 },
@@ -191,8 +164,6 @@ return {
 	Offers = Offers,
 	LetsGo = LetsGo,
 	OpensArms = OpensArms,
-	Rides = Rides,
-	WavesFromSaddle = WavesFromSaddle,
 	BreathesIn = BreathesIn,
 	Screams = Screams,
 	Admires = Admires,

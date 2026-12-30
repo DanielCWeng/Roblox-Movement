@@ -121,7 +121,7 @@ function DashTries.dash(stick: Vector3): (Choice?, Refusals.No?)
 	if Movement.isAirborne() and Own.AirDashes >= Feel.Dash.PerJump then
 		return nil, Refusals.airborne()
 	elseif Vitals.has("Zugzwang") then
-		return nil, Refusals.no("NotNow", 0)
+		return nil, Refusals.no("Zugzwang", 0)
 	end
 	return { Kind = kind, Direction = Vector3.new(x, 0, z), Escapes = false }, nil
 end

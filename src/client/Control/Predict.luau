@@ -34,6 +34,8 @@ local Feel = Config.Feel
 local FPS = Feel.FPS
 local BUFFER_SECONDS = Feel.Buffer.Frames / FPS
 local ALMOST = 2 / FPS -- a press that misses the buffer by this little is kept all the same
+-- Heard at once, but the server is asked all the same: trying is what uses them up.
+local TRICKS: { [string]: boolean } = { Misfire = true, Zugzwang = true }
 local ANSWER_SECONDS = 0.5 -- how long a cooldown started here lasts without the server's own
 
 local Predict = {}
@@ -174,8 +176,8 @@ function Predict.press(button: string, down: boolean)
 		Until = Own.time() + BUFFER_SECONDS + ALMOST,
 		Stick = stick,
 	}
-	if no and no.Why == "Misfire" then
-		toldSeq = seq -- it goes to the server all the same, because it is used up by it
+	if no and TRICKS[no.Why] then
+		toldSeq = seq
 		Events.Refused:Fire(button, no.Why)
 	end
 	local look, target = Tries.aimOf(button)

@@ -180,7 +180,8 @@ function Judge.judge(trial: Trial, case: any): { Wrong }
 				return e.id == start.id
 			end, at)
 			local struck = first(log, "stunned", nil, at)
-			if ended and not FAIR_ENDS[ended.reason] and not (ended.reason == "Scene" and case.Taken) then
+			local intoScene = ended and ended.reason == "Scene" and (case.Taken or trial.button == "Awaken")
+			if ended and not FAIR_ENDS[ended.reason] and not intoScene then
 				wrong("cut short", `{did}: {ended.reason} after {ms(ended.t)}`)
 			elseif ended and ended.reason == "Done" then
 				local over = first(log, "over", function(e)

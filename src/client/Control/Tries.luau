@@ -80,12 +80,12 @@ local function targetOf(move: Types.Move): (Body?, boolean)
 	return target, needed
 end
 
--- What the server answers with a price or a trick: it is asked, and nothing starts here before it has said so.
-local function risk(class: string): string?
-	return if Vitals.has("Zugzwang")
-		then "NotNow"
-		elseif class == "Skill" and Vitals.has("Misfire") then "Misfire"
-		else nil
+-- What makes a move go wrong the moment it is tried. Nothing starts here then (Predict).
+local function trick(class: string): string?
+	if class == "Skill" and Vitals.has("Misfire") then
+		return "Misfire"
+	end
+	return if Vitals.has("Zugzwang") then "Zugzwang" else nil
 end
 
 local function judged(id: string): (Plan?, Refusals.No?)
@@ -115,9 +115,9 @@ local function judged(id: string): (Plan?, Refusals.No?)
 		end
 		plan.Target = target
 	end
-	local risky = risk(class)
-	if risky then
-		return nil, Refusals.no(risky, 0)
+	local wrong = trick(class)
+	if wrong then
+		return nil, Refusals.no(wrong, 0)
 	end
 	return plan, nil
 end

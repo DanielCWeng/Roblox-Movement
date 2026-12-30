@@ -278,8 +278,8 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
 - **Teleports** (Blinks, scenes) start the server's record of a body afresh: nobody is hit where they stood before, or on a way nobody walked.
 - **Rising or falling** decides hit 4 in the air. A body reaches the server 1 to 3 frames after its button, so the server counts it as 0.03 s further on.
 - **Refused:** the pose fades out in 6f, motion stops, speed comes back. Position is not pulled back unless it is more than 8 studs wrong;
-  smaller errors are eased away over 0.12 s. What the client can know it doesn't start: with Zugzwang or a misfire on it a press waits for the
-  server, and a cooldown that was only shown here goes away again with the move.
+  smaller errors are eased away over 0.12 s. What the client can know it doesn't start: with Zugzwang or a misfire on them the player
+  hears so at once, and the server, which is asked all the same, makes them pay. A cooldown that was only shown here goes away again with the move.
 - **Knockback** is sent once, with its starting place. The victim's client flies it from the moment it hears of it, whole: skipping what the message took
   would be a jump at the hit, which is the moment everybody looks at. It aims at the landing place the server worked out, so all agree on that.
 - **Other people's dashes, steps and knockback** are drawn from the order, not from the positions that follow a tenth of a second later:

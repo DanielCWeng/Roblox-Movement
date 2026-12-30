@@ -49,6 +49,19 @@ Feel.Vault = {
 	VaultFrames = 16,
 	ClimbFrames = 28,
 	MinSpeed = 20,
+	GiveUpStuds = 1.2, -- as far behind the way it should have gone, the body is stopped by something and falls
+	RetrySeconds = 1.5, -- an edge that didn't let one over isn't tried again before this
+	SameEdgeStuds = 3,
+}
+
+-- A body that hangs in the air because things on both sides hold it is let go to the nearest free side.
+Feel.Release = {
+	Seconds = 0.4, -- after this long without getting away
+	Studs = 1, -- getting away is farther than this. The top of a jump takes 0.2 s
+	StandsSeconds = 0.15, -- a floor under the feet for this long counts; less is trembling
+	Reach = 5, -- how far aside a free place is looked for
+	Lift = 5, -- and how far up
+	Frames = 14,
 }
 
 -- Share of the walking speed you keep, when a move does not set its own.

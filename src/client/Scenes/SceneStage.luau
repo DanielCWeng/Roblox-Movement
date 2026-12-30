@@ -6,11 +6,13 @@
 ]]
 
 local Animator = require("../Anim/Animator")
+local Bodies = require("../Bodies")
 local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
 local Doubles = require("./Doubles")
 local Light = require("./Light")
 local SharedSets = require("./SharedSets")
+local ShotTools = require("./ShotTools")
 local ShotList = require("@game/ReplicatedStorage/Shared/Core/ShotList")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Sounds = require("../Sound/Sounds")
@@ -42,6 +44,9 @@ export type Running = {
 	Placed: { [number]: CFrame },
 	Set: CFrame?, -- the shot plays in a set of its own, here
 	LensAt: (number) -> CFrame,
+	Tools: ShotTools.Tools,
+	Waiting: { { At: number, Act: () -> () } }?, -- sounds and poses of real bodies, until the first step has started them
+	Passed: number, -- how much of the shot was over when it began here
 }
 
 -- Far from the map and from every domain; only this client has anything there.
@@ -122,7 +127,9 @@ end
 function SceneStage.begin(scene: Scene, entry: ShotList.Entry, lensAt: (number) -> CFrame, passed: number): Running
 	local maid = Trove.new() :: any
 	local running: Running
-	local stage: Stage = {
+	local waiting: { { At: number, Act: () -> () } } = {}
+	local stage: Stage
+	stage = {
 		Cast = scene.Cast,
 		Origin = scene.Origin(),
 		Folder = scene.Folder,
@@ -139,16 +146,20 @@ function SceneStage.begin(scene: Scene, entry: ShotList.Entry, lensAt: (number) 
 		Pose = function(_, index, pose, options)
 			local body = scene.Cast[index]
 			local o: ClientTypes.PoseOptions = options or {}
+			local home = scene.Close and entry.Shot.From == nil
+			if home and body then
+				body = Bodies.get(body.Id)
+			end
 			if not body then
 				return
-			elseif not scene.Close then
-				-- A real body, seen from outside: played like any other animation.
-				local play = task.delay(math.max(0, (o.At or 0) - passed), function()
-					Animator.play(body, pose, "Scene", { Speed = o.Speed, Mirror = o.Mirror, Hold = true })
-				end)
-				maid:Add(function()
-					pcall(task.cancel, play)
-				end)
+			elseif home or not scene.Close then
+				-- A real body, seen from outside or just given back: played like any other animation.
+				table.insert(waiting, {
+					At = o.At or 0,
+					Act = function()
+						Animator.play(body, pose, "Scene", { Speed = o.Speed, Mirror = o.Mirror, Hold = true })
+					end,
+				})
 				return
 			end
 			local beats = running.Beats[index] or {}
@@ -179,21 +190,21 @@ function SceneStage.begin(scene: Scene, entry: ShotList.Entry, lensAt: (number) 
 			end
 		end,
 		Sound = function(_, name, at)
-			local wait = (at or 0) - passed
-			if wait > -0.1 then
-				local thread = task.delay(math.max(0, wait), function()
+			if (at or 0) < passed - 0.1 then
+				return
+			end
+			table.insert(waiting, {
+				At = at or 0,
+				Act = function()
 					Sounds.play(name, if scene.Close then nil else (scene.Origin() :: CFrame).Position, {
 						Character = scene.Owner,
 						Group = "Scene",
 						Volume = if scene.Close then 1 else 0.5,
 					})
-				end)
-				maid:Add(function()
-					pcall(task.cancel, thread)
-				end)
-			end
+				end,
+			})
 		end,
-	}
+	} :: any
 	running = {
 		Stage = stage,
 		Entry = entry,
@@ -204,8 +215,36 @@ function SceneStage.begin(scene: Scene, entry: ShotList.Entry, lensAt: (number) 
 		Placed = {},
 		Set = nil,
 		LensAt = lensAt,
+		Tools = ShotTools.equip(stage, entry.Seconds),
+		Waiting = waiting,
+		Passed = passed,
 	}
 	return running
+end
+
+-- Only now all holds of the shot are known, and with them when something really happens.
+local function startWaiting(running: Running)
+	local waiting = running.Waiting
+	if not waiting then
+		return
+	end
+	for _, one in waiting do
+		local thread = task.delay(math.max(0, running.Tools.outer(one.At) - running.Passed), one.Act)
+		running.Maid:Add(function()
+			pcall(task.cancel, thread)
+		end)
+	end
+	running.Waiting = nil
+end
+
+-- The shot as it counts itself: without the time it stands still.
+function SceneStage.entry(running: Running): ShotList.Entry
+	local seconds = math.max(0.01, running.Tools.Seconds)
+	if running.Entry.Seconds ~= seconds then
+		running.Entry = table.clone(running.Entry)
+		running.Entry.Seconds = seconds
+	end
+	return running.Entry
 end
 
 local function faceAt(list: { { At: number, Face: string } }?, t: number): string?
@@ -218,9 +257,14 @@ local function faceAt(list: { { At: number, Face: string } }?, t: number): strin
 	return face
 end
 
--- Puts everything where it is at t seconds of the shot. Returns the first problem of the plug-in's drawing, if any.
-function SceneStage.step(running: Running, t: number): string?
-	local stage, entry = running.Stage, running.Entry
+--[[
+	Puts everything where it is `raw` seconds after the shot began. given: the real bodies are back, so the doubles stay
+	away. Returns the first problem of the plug-in's drawing, if any.
+]]
+function SceneStage.step(running: Running, raw: number, given: boolean): string?
+	local stage, entry = running.Stage, SceneStage.entry(running)
+	startWaiting(running)
+	local t = running.Tools.inner(raw)
 	local problem: string?
 	table.clear(running.Placed)
 	for i = #running.Draws, 1, -1 do
@@ -230,9 +274,10 @@ function SceneStage.step(running: Running, t: number): string?
 			table.remove(running.Draws, i) -- the rest of the shot goes on without it
 		end
 	end
-	if not stage.Close then
+	if not stage.Close or given then
 		return problem
 	end
+	local poseTime = running.Tools.poseTime(t)
 	for index, body in stage.Cast :: { [number]: Body } do
 		local at, yaw = ShotList.stand(entry, index, t)
 		local feet: CFrame? = running.Placed[index]
@@ -248,7 +293,7 @@ function SceneStage.step(running: Running, t: number): string?
 		Doubles.place(body, if feet then stage.Origin * feet else nil)
 		if feet then
 			local beats = running.Beats[index]
-			Doubles.pose(body, beats or { STILL }, t, faceAt(running.Faces[index], t))
+			Doubles.pose(body, beats or { STILL }, poseTime, faceAt(running.Faces[index], t))
 		end
 	end
 	return problem

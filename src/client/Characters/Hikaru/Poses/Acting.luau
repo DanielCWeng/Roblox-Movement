@@ -220,6 +220,34 @@ local OverShoulder = clip(45, {
 }, { Faces = { { 0, "Calm" }, { 14, "Smug" } } })
 
 ------------------------------------------------------------------------------------------------
+-- His signature cuts
+------------------------------------------------------------------------------------------------
+
+-- Drinks and looks at something else. The other hand happens to be where the fist arrives.
+local ELSEWHERE = stands({
+	Root = { 4, -14, 0, 0, -0.05, 0.1 },
+	Waist = { 4, -10, 0 },
+	Look = { 10, -52, 0 },
+	LeftHand = { -0.45, 4.35, -1.25, -0.6, -1, 0.1 },
+	LeftWrist = { 30, 0, 0 },
+	RightHand = { 0.6, 2.9, -0.8, 1, 0, 0.6 },
+})
+local CAUGHT = with(ELSEWHERE, {
+	RightHand = { 0.3, 4.1, -1.85, 1, -0.4, 0.2 },
+	RightWrist = { -80, 0, 0 },
+	RightFoot = { 0.6, 0.6, 0, 0, -20 },
+})
+local CatchesFist = clip(66, {
+	{ 0, ELSEWHERE },
+	{ 12, ELSEWHERE, "Linear" },
+	{ 15, CAUGHT, "In" },
+	{ 19, with(CAUGHT, { Root = { 6, -14, 0, 0, -0.1, 0.35 } }), "Out" },
+	{ 38, with(CAUGHT, { LeftHand = { -0.85, 3.4, -1.3, -1, -0.4, 0.4 } }), "InOut" },
+	{ 48, with(CAUGHT, { LeftHand = { -0.85, 3.4, -1.3, -1, -0.4, 0.4 }, Look = { 0, -14, 5 } }), "InOut" },
+	{ 66, with(CAUGHT, { LeftHand = { -0.85, 3.4, -1.3, -1, -0.4, 0.4 }, Look = { 0, -30, 7 } }), "Out" },
+}, { Contact = 15, Faces = { { 0, "Shut" }, { 24, "Calm" }, { 46, "Smug" } } })
+
+------------------------------------------------------------------------------------------------
 -- When he has won, and when he is looked at
 ------------------------------------------------------------------------------------------------
 
@@ -385,6 +413,7 @@ return {
 	Sweeps = Sweeps,
 	TakesKing = TakesKing,
 	OverShoulder = OverShoulder,
+	CatchesFist = CatchesFist,
 	Win = Win,
 	Portrait = Portrait,
 	ArrowDoodle = ArrowDoodle,

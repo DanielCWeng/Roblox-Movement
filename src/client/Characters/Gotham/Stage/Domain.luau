@@ -1,6 +1,7 @@
 --!strict
 -- Guess the Rating, shot by shot. docs/v3/scenes/gotham.md
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Chat = require("../Chat")
@@ -9,6 +10,7 @@ local Digits = require("../../../Model/Digits")
 local Dome = require("../../../Model/Dome")
 local Fx = require("../../../Fx/Fx")
 local HeroHand = require("../../../Model/HeroHand")
+local Impacts = require("./Impacts")
 local Props = require("./Props")
 local Studio = require("../World/Studio")
 
@@ -17,6 +19,7 @@ type Body = ClientTypes.Body
 
 local PURPLE, INK = Color3.fromRGB(96, 68, 160), Color3.fromRGB(38, 26, 66)
 local LID_ROWS = 6
+local BRASS, LILAC = Color3.fromRGB(255, 205, 104), Color3.fromRGB(186, 150, 255)
 
 local function victims(stage: Stage): { Body }
 	local list = {}
@@ -38,6 +41,14 @@ end
 
 local function theFrame(stage: Stage)
 	stage:Pose(1, "Frame")
+	stage:Rim(1, BRASS, { Side = -1 })
+	stage:Focus(8, 4, 0.5)
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, 0),
+		Vector3.new(12, 8, 12),
+		{ Color = BRASS, Glow = true, Count = 26, Size = 0.07 }
+	)
 	stage:Sound("SceneCrowd")
 	if stage.Close then
 		Fx.tint("Scene", { Brightness = -0.05, Saturation = -0.15 }, 0.6)
@@ -147,6 +158,8 @@ local function theLid(stage: Stage)
 	for row = 1, LID_ROWS + 1 do
 		local at = LID_SECONDS * (row / (LID_ROWS + 1)) ^ (1 / LID_EASE)
 		stage:Sound(if row > LID_ROWS then "SceneClackDeep" else "SceneClack", at)
+		-- Every row comes down harder than the one before.
+		stage:Shake(at, Vector3.new(0, 0.1 + 0.1 * row, 0), 0.14, if row % 2 == 0 then 0.7 else -0.7)
 	end
 	stage:Each(function(t)
 		dome.Draw(middle, lidShare(t))
@@ -156,6 +169,8 @@ end
 local function ringLight(stage: Stage)
 	stage:World("Void")
 	stage:Pose(1, "Host")
+	stage:Rim(1, BRASS, { Side = 1, At = 0.24 })
+	Air.motes(stage, Vector3.new(0, 5, 1), Vector3.new(12, 9, 8), { Color = Props.Cream, Count = 40, Size = 0.07 })
 	stage:Sound("SceneHum", 0.16)
 	if not stage.Close then
 		return
@@ -207,10 +222,14 @@ local function numbers(stage: Stage, maid: ClientTypes.Maid, count: number): { D
 	return list
 end
 
+local SLAMS = 0.42 -- seconds: the number is down
 -- A window drops round everybody but him, and their number slams down on it.
 local function twoThousand(stage: Stage)
+	stage:Impact(SLAMS, Impacts.number({ Of = 2, Part = "Head" }))
 	everyVictim(stage, "Trapped")
-	stage:Sound("SceneNumber", 0.42)
+	stage:Rim(2, LILAC, { Side = -1 })
+	stage:Shake(SLAMS, Vector3.new(0, 0.5, 0), 0.35, 3)
+	stage:Sound("SceneNumber", SLAMS)
 	if not stage.Close then
 		return
 	end
@@ -278,6 +297,11 @@ end
 
 local function theLaw(stage: Stage)
 	stage:Pose(1, "PointsUp")
+	stage:Rim(1, BRASS, { Side = 1 })
+	stage:Rim(2, LILAC, { Side = 1 })
+	for step = 0, 4 do
+		stage:Shake(0.36 + step * 0.055, Vector3.new(if step % 2 == 0 then 0.12 else -0.12, 0, 0), 0.08, 0.6)
+	end
 	everyVictim(stage, "Stare")
 	stage:Sound("SceneTrombone", 0.42)
 	stage:Sound("ScenePop", 0.5)

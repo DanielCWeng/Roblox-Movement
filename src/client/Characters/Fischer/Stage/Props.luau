@@ -2,7 +2,6 @@
 -- What several of his scenes use: his own clothes and hands, the jacket by itself, the clock beside the chair, plain boards.
 
 local Build = require("../../../Model/Build")
-local Camera = require("../../../View/Camera")
 local Case = require("../Case")
 local ClientTypes = require("../../../ClientTypes")
 local Costume = require("../Costume")
@@ -29,16 +28,6 @@ function Props.dress(stage: Stage, index: number, jacket: boolean)
 		Costume.Awaken(double)
 	end
 	Case.empty(double, stage.Maid)
-end
-
-local CLOSER = 5 -- studs
-
--- Out of a place that isn't on the map: a cut, and from a little closer back to the player's own view. Without this the camera
--- would fly there through the sky.
-function Props.cutHome(stage: Stage)
-	if stage.Close then
-		workspace.CurrentCamera.CFrame = Camera.own() * CFrame.new(0, 0, -CLOSER)
-	end
 end
 
 -- The pivot is the collar; it hangs down and looks towards -z.

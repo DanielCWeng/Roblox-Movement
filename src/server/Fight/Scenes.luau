@@ -42,6 +42,8 @@ export type Options = {
 	WindUp: boolean?, -- starts with the caster alone, who can still be hit; Join takes the others in
 	Short: boolean?, -- decided by somebody else
 	ShortLocks: { Fighter }?, -- in the short version only these are locked and shown it
+	Show: boolean?, -- pictures only: somebody else already holds them, and goes on doing so
+	Audience: { Player }?, -- see it like a victim, without being in it
 }
 
 type Waiting = { At: number, Thread: thread }
@@ -159,7 +161,7 @@ local function unlock(state: State)
 	table.clear(state.Locked)
 end
 
-local function tellPlay(state: State, fighters: { Fighter })
+local function tellPlay(state: State, fighters: { Fighter }, audience: { Player }?)
 	local scene = state.Scene
 	local ids, inside = {}, {}
 	for i, fighter in scene.Cast do
@@ -185,6 +187,12 @@ local function tellPlay(state: State, fighters: { Fighter })
 	for _, fighter in fighters do
 		if fighter.Player then
 			send(fighter.Player, if fighter == scene.Cast[1] then "Caster" else "Victim")
+		end
+	end
+	for _, player in (audience or {}) :: { Player } do
+		if not inside[player] then
+			inside[player] = true
+			send(player, "Victim")
 		end
 	end
 	for _, player in Tell.audience(scene.Cast[1], RULES.BystanderRadius) do
@@ -228,12 +236,12 @@ end
 	Returns nil if one of them can't be locked. The first one stands at `place` (the feet) and looks along it.
 ]]
 function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFrame, options: Options?): Scene?
+	local how: Options = options or {}
 	for _, fighter in cast do
-		if fighter.State.dead or Scenes.isLocked(fighter) then
+		if fighter.State.dead or (Scenes.isLocked(fighter) and not how.Show) then
 			return nil
 		end
 	end
-	local how: Options = options or {}
 	lastId += 1
 	local timing = timingOf(owner, name)
 	local short = if how.Short ~= nil then how.Short else decideShort(owner, name, cast)
@@ -286,13 +294,15 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 	running[scene] = state
 	local involved: { Fighter } = if short and how.ShortLocks then how.ShortLocks :: any else cast
 	if not how.WindUp then
-		for _, fighter in involved do
-			lock(state, fighter)
+		if not how.Show then
+			for _, fighter in involved do
+				lock(state, fighter)
+			end
 		end
 		remember(owner, name, involved, short)
 		Events.SceneStarted:Fire(name, scene.Cast)
 	end
-	tellPlay(state, involved)
+	tellPlay(state, involved, how.Audience)
 	return scene
 end
 

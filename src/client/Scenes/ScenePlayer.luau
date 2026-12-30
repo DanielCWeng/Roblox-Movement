@@ -44,15 +44,19 @@ type Playing = SceneStage.Scene & {
 	ShotIndex: number,
 	Mirrored: boolean, -- something is in the way of this shot's camera
 	Reach: number, -- 1, or less: how far from what it looks at the camera may be
+	Aside: { [Body]: boolean }, -- people who aren't in the scene and would stand in front of its camera
 	Entered: boolean, -- the world has changed
 	Free: boolean, -- the controls are back
 	Given: boolean, -- the camera is back
+	Elsewhere: boolean, -- the last picture was in a set, far away from everybody
 }
 
 local RULES = Config.Fight.Scenes
 local HEARD_WITHIN = 80 -- studs at which outsiders read the lines
 local LONG_FLIGHT = 12 -- studs a camera may travel in a shot with reduced motion
 local CALM_FOV = 10
+local BODY_WIDE = 1.8 -- studs from the middle of somebody to their hands
+local WIDEST = 2.2 -- a phone on its side
 
 local ScenePlayer = {}
 
@@ -127,9 +131,35 @@ end
 -- Beginning and ending
 ------------------------------------------------------------------------------------------------
 
+-- Nobody else may stand between the camera and what it looks at. Only for this viewer, and only as long as they do.
+local function keepClear(scene: Playing, frame: CFrame?, fov: number, far: number)
+	local tall = math.tan(math.rad(fov / 2))
+	for _, body in Bodies.all() :: { [number]: Body } do
+		local inside = table.find(scene.Ids, body.Id) ~= nil
+		local before = false
+		if frame and not inside then
+			local at = frame:PointToObjectSpace(body.Root.Position)
+			local depth = -at.Z
+			before = depth > -BODY_WIDE
+				and depth < far - BODY_WIDE
+				and math.abs(at.X) < math.max(0, depth) * tall * WIDEST + BODY_WIDE
+		end
+		if before and not scene.Aside[body] then
+			scene.Aside[body] = true
+			Doubles.hide(body)
+		elseif scene.Aside[body] and not before then
+			scene.Aside[body] = nil
+			if not inside then
+				Doubles.unhide(body)
+			end
+		end
+	end
+end
+
 local function handBack(scene: Playing, seconds: number)
 	if scene.Close and not scene.Given then
 		scene.Given = true
+		keepClear(scene, nil, 70, 0)
 		for _, id in scene.Ids do
 			local body = Bodies.get(id)
 			if body then
@@ -140,12 +170,17 @@ local function handBack(scene: Playing, seconds: number)
 			Doubles.place(double, nil)
 		end
 		local mine = Bodies.mine()
-		Camera.give("Scene", seconds)
-		if mine and scene.Entered then
-			Camera.turn(mine.Root.CFrame.LookVector)
-		end
+		local towards = if mine and scene.Entered then mine.Root.CFrame.LookVector else nil
+		Camera.give("Scene", if scene.Elsewhere then 0 else seconds, towards)
 		Events.LetterboxChanged:Fire(false)
 		Sounds.hush("Scene", false)
+	end
+end
+
+local function leaveShot(scene: Playing)
+	if scene.Shot then
+		scene.Elsewhere = scene.Shot.Set ~= nil
+		SceneStage.finish(scene.Shot)
 	end
 end
 
@@ -162,16 +197,15 @@ local function finish(scene: Playing)
 		return
 	end
 	playing[scene.Id] = nil
-	if scene.Shot then
-		SceneStage.finish(scene.Shot)
-	end
+	leaveShot(scene)
 	handBack(scene, Config.Feel.Camera.SceneBlendSeconds)
 	free(scene)
 	if own == scene then
 		own = nil
 	end
-	if not scene.Close then
-		for _, body in scene.Cast :: { [number]: Body } do
+	for _, id in scene.Ids do
+		local body = Bodies.get(id)
+		if body then
 			Animator.stop(body, "Scene", 0.2)
 		end
 	end
@@ -239,9 +273,11 @@ local function open(message: any): Playing?
 		ShotIndex = 0,
 		Mirrored = false,
 		Reach = 1,
+		Aside = {},
 		Entered = false,
 		Free = not involved,
 		Given = false,
+		Elsewhere = false,
 	}
 	playing[scene.Id] = scene
 	gather(scene)
@@ -401,10 +437,11 @@ local function clearView(scene: Playing, entry: ShotList.Entry)
 	end
 end
 
-local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?, number)
+-- The camera, its lens, and how far away the thing is that it looks at.
+local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?, number, number)
 	local view = ShotList.view(entry, t)
 	if not view then
-		return nil, 70
+		return nil, 70, 0
 	end
 	local calm = Settings.get("Shake") <= 0
 	if calm and entry.Shot.From and entry.Shot.To then
@@ -421,7 +458,8 @@ local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?,
 		local index = mine and table.find(scene.Ids, mine.Id)
 		origin *= SceneStage.turnTo(index or 2)
 	end
-	return origin * frameOf(view, scene.Mirrored, scene.Reach, calm), view.Fov
+	local far = (vector(view.Pos) - vector(view.Look)).Magnitude * scene.Reach
+	return origin * frameOf(view, scene.Mirrored, scene.Reach, calm), view.Fov, far
 end
 
 local function speakerOf(scene: Playing, shot: Types.Shot): Body?
@@ -456,17 +494,16 @@ local function announce(scene: Playing, shot: Types.Shot, seconds: number)
 end
 
 local function enterShot(scene: Playing, index: number, t: number)
-	if scene.Shot then
-		SceneStage.finish(scene.Shot)
-	end
+	leaveShot(scene)
 	scene.ShotIndex = index
 	local entry = scene.List[index]
 	local shot = entry.Shot
 	if scene.Close then
 		clearView(scene, entry)
 	end
-	local running = SceneStage.begin(scene, entry, function(at)
-		local frame = lens(scene, entry, at)
+	local running: SceneStage.Running
+	running = SceneStage.begin(scene, entry, function(at)
+		local frame = lens(scene, if running then SceneStage.entry(running) else entry, at)
 		return frame or workspace.CurrentCamera.CFrame
 	end, t)
 	scene.Shot = running
@@ -514,17 +551,19 @@ local function step(scene: Playing)
 	end
 	local shot = scene.Shot
 	if shot then
-		local problem = SceneStage.step(shot, t)
+		local problem = SceneStage.step(shot, t, scene.Given)
 		if problem then
 			warnOnce(`{scene.Owner}.{scene.Name}/{shot.Entry.Shot.Name}`, problem)
 		end
+		local camera = workspace.CurrentCamera
 		if scene.Close and not scene.Given then
-			local frame, fov = lens(scene, shot.Entry, t)
+			local frame, fov, far = lens(scene, SceneStage.entry(shot), shot.Tools.inner(t))
 			if frame then
-				workspace.CurrentCamera.CFrame = frame
-				workspace.CurrentCamera.FieldOfView = fov
+				keepClear(scene, frame, fov, far)
+				camera.CFrame, camera.FieldOfView = shot.Tools.view(t, frame, fov)
 			end
 		end
+		shot.Tools.draw(t, camera.CFrame, camera.FieldOfView)
 	end
 end
 

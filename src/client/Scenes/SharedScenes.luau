@@ -16,10 +16,12 @@ return {
 			},
 			{
 				Name = "Two lids",
-				Seconds = 1,
-				From = { Pos = { 24, 2, -8 }, Look = { 0, 9, -8 }, Fov = 84 },
-				To = { Pos = { 22, 1.6, -8 }, Look = { 0, 17, -8 }, Fov = 94 },
-				Ease = "InOut",
+				Seconds = 1.22,
+				From = { Pos = { 25, 2, -10 }, Look = { 0, 9, -8 }, Fov = 80, Roll = -4 },
+				Keys = {
+					{ At = 0.7, Pos = { 22, 1.4, -8 }, Look = { 0, 18, -8 }, Fov = 94, Roll = 0, Ease = "InOut" },
+					{ At = 1, Pos = { 22.6, 1.4, -8 }, Look = { 0, 17, -8 }, Fov = 90, Ease = "Out" },
+				},
 				Out = "Cut",
 			},
 			{
@@ -34,8 +36,9 @@ return {
 			{
 				Name = "Line up",
 				Seconds = 0.6,
-				From = { Pos = { 13, 4.4, -8 }, Look = { 0, 4.4, -8 }, Fov = 62 },
-				Ease = "Hold",
+				From = { Pos = { 13, 2.2, -8 }, Look = { 0, 4.6, -8 }, Fov = 60, Roll = 3 },
+				To = { Pos = { 12, 2.2, -8 }, Look = { 0, 4.6, -8 }, Fov = 60, Roll = 1 },
+				Ease = "Linear",
 				Out = "Cut",
 				Caption = "No tricks. Fight for it.",
 			},
@@ -52,9 +55,9 @@ return {
 		Shots = {
 			{
 				Name = "It gives",
-				Seconds = 0.45,
-				From = { Pos = { 14, 3.4, -9 }, Look = { 0, 3.6, -9 }, Fov = 46 },
-				To = { Pos = { 13, 3.4, -9 }, Look = { 0, 3.6, -9 }, Fov = 44 },
+				Seconds = 0.7,
+				From = { Pos = { 14, 2, -9.6 }, Look = { 0, 3.8, -9 }, Fov = 46, Roll = -5 },
+				To = { Pos = { 12.4, 2, -9 }, Look = { 0, 3.8, -9 }, Fov = 44, Roll = -2 },
 				Stand = { { At = { 0, 0, -3 } }, { At = { 0, 0, -14 }, Yaw = 180 } },
 				Ease = "Out",
 				Out = "Cut",
@@ -75,15 +78,65 @@ return {
 				Out = "Blend",
 			},
 		},
-		Short = { { Shot = 1, Seconds = 0.45 }, { Shot = 2, Seconds = 0.95 }, { Shot = 3, Seconds = 0.3 } },
+		Short = { { Shot = 1, Seconds = 0.7 }, { Shot = 2, Seconds = 0.95 }, { Shot = 3, Seconds = 0.3 } },
+	},
+	-- Two awakened fighters hit each other in the same moment.
+	Collide = {
+		Shots = {
+			{
+				Name = "Both strike",
+				Seconds = 0.75,
+				From = { Pos = { 10.4, 1.3, -2.6 }, Look = { 0, 3.6, -3.2 }, Fov = 48, Roll = -6 },
+				Keys = {
+					{
+						At = 0.3,
+						Pos = { 9.4, 1.3, -2.9 },
+						Look = { 0, 3.7, -3.2 },
+						Fov = 46,
+						Roll = -5,
+						Ease = "Linear",
+					},
+					{ At = 0.38, Pos = { 7.2, 2.4, -3.2 }, Look = { 0, 4.1, -3.2 }, Fov = 42, Roll = 3, Ease = "In" },
+				},
+				Stand = {
+					{ At = { 0, 0, 2.2 }, To = { 0, 0, -0.2 } },
+					{ At = { 0, 0, -8.6 }, To = { 0, 0, -6.2 }, Yaw = 180 },
+				},
+				Ease = "In",
+				Out = "Cut",
+			},
+			{
+				Name = "Nobody gives way",
+				Seconds = 0.5,
+				From = { Pos = { 3.4, 1.1, -2.9 }, Look = { 0, 4.7, -3.2 }, Fov = 72, Roll = 9 },
+				To = { Pos = { 3, 1.3, -3 }, Look = { 0, 4.8, -3.2 }, Fov = 66, Roll = 12 },
+				Stand = { { At = { 0, 0, -0.2 } }, { At = { 0, 0, -6.2 }, Yaw = 180 } },
+				Ease = "Linear",
+				Out = "Cut",
+			},
+			{
+				Name = "Apart",
+				Seconds = 0.35,
+				From = { Pos = { 11, 1.1, -3.2 }, Look = { 0, 3, -3.2 }, Fov = 56 },
+				To = { Pos = { 15, 1.6, -3.2 }, Look = { 0, 3, -3.2 }, Fov = 64 },
+				Stand = {
+					{ At = { 0, 0, 0 }, To = { 0, 0, 6 } },
+					{ At = { 0, 0, -6.4 }, To = { 0, 0, -12.4 }, Yaw = 180 },
+				},
+				Ease = "Out",
+				Out = "Cut",
+			},
+			{ Name = "Hand back", Seconds = 0.1, Ease = "InOut", Out = "Blend" },
+		},
+		Short = {},
 	},
 	DoubleKingWalk = {
 		Shots = {
 			{
 				Name = "The walk",
 				Seconds = 1,
-				From = { Pos = { 15, 3, -7 }, Look = { 0, 3.6, -7 }, Fov = 44 },
-				To = { Pos = { 12.5, 3, -7 }, Look = { 0, 3.8, -7 }, Fov = 44 },
+				From = { Pos = { 15, 1.2, -7.6 }, Look = { 0, 4, -7 }, Fov = 44, Roll = -3 },
+				To = { Pos = { 12, 1.2, -7 }, Look = { 0, 4, -7 }, Fov = 44, Roll = 0 },
 				Stand = {
 					{ At = { 0, 0, 2 }, To = { 0, 0, -2 } },
 					{ At = { 0, 0, -16 }, Yaw = 180, To = { 0, 0, -12 } },
@@ -131,7 +184,7 @@ return {
 			},
 			{
 				Name = "Draw",
-				Seconds = 0.7,
+				Seconds = 0.95,
 				From = { Pos = { 0, 5, -17 }, Look = { 0, 4.4, 0 }, Fov = 50 },
 				To = { Pos = { 0, 5.4, -20 }, Look = { 0, 4.6, 0 }, Fov = 54 },
 				Stand = {
@@ -148,6 +201,6 @@ return {
 				Out = "Blend",
 			},
 		},
-		Short = { { Shot = 2, Seconds = 0.6 }, { Shot = 6, Seconds = 0.6 }, { Shot = 7, Seconds = 0.4 } },
+		Short = { { Shot = 2, Seconds = 0.6 }, { Shot = 6, Seconds = 0.8 }, { Shot = 7, Seconds = 0.4 } },
 	},
 }

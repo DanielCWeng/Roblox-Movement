@@ -66,6 +66,10 @@ local function put(model: Model, character: string, maid: Maid): { [string]: Ins
 		warn(`[Costumes] {character}: {pieces}`)
 		return {}
 	end
+	-- Copies of the body find a piece again by its name (Bodies.double), so nothing may be called like something else.
+	for name, piece in pieces do
+		piece.Name = name
+	end
 	return pieces
 end
 
@@ -167,11 +171,7 @@ function Costumes.mannequin(character: string, colors: string?): Model
 		end
 	end
 	local maid: any = Trove.new()
-	local pieces = put(model, character, maid)
-	-- The names are kept on the parts, so that Bodies.double and the shop find them again.
-	for name, piece in pieces do
-		piece.Name = name
-	end
+	put(model, character, maid)
 	model.Destroying:Connect(function()
 		maid:Clean()
 	end)

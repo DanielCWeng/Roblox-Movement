@@ -4,15 +4,16 @@
 	The chair turns on one clock through the shots it is in, so that a cut away from it doesn't stop it.
 ]]
 
+local Air = require("../../../Scenes/Air")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local Cut = require("../Cut")
 local Furniture = require("../Furniture")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Lamps = require("../Lamps")
 local Look = require("../Look")
 local Props = require("./Props")
-local Silhouettes = require("./Silhouettes")
 local Spot = require("./Spot")
 local Vanish = require("../Vanish")
 
@@ -59,6 +60,7 @@ end
 
 local function heLeaves(stage: Stage)
 	Props.dress(stage, 1, false)
+	stage:Rim(1, Look.White, { Side = 1 })
 	stage:Pose(1, "LooksAtWatch", { From = 0.1, Speed = 1.2 })
 	stage:Pose(1, "Walk", { At = stage.Seconds * 0.55, Fade = 0.08 })
 	for i = 0, 1 do
@@ -81,7 +83,9 @@ local function lights(stage: Stage)
 	stage:Pose(2, "LookUp")
 	stage:Pose(1, "Walk")
 	for i = 1, ROW do
-		stage:Sound("SceneLamp", FIRST_OFF + (i - 1) * NEXT_OFF)
+		local at = FIRST_OFF + (i - 1) * NEXT_OFF
+		stage:Sound("SceneLamp", at)
+		stage:Shake(at, Vector3.new(0, 0.06 + 0.02 * i, 0), 0.1, if i % 2 == 0 then 0.6 else -0.6)
 	end
 	if not stage.Close then
 		seenFromOutside(stage)
@@ -121,6 +125,12 @@ local function chairInLight(stage: Stage): Chair.Chair
 	stage:World("Black")
 	local spot = Spot.new(stage.Folder, stage.Maid, CHAIR_LIGHT)
 	spot(stage.Origin * CHAIR, 1)
+	Air.motes(
+		stage,
+		Vector3.new(0, 5, -4),
+		Vector3.new(7, 9, 7),
+		{ Color = Look.White, Size = 0.06, Wind = Vector3.new(0.1, -0.2, 0) }
+	)
 	Props.clock(stage.Folder, stage.Maid, stage.Origin * CFrame.new(-2.9, 0, -3.4) * CFrame.Angles(0, 0.35, 0))
 	return Chair.new(stage.Folder, stage.Maid)
 end
@@ -144,6 +154,13 @@ local function faceInTheDark(stage: Stage)
 	stage:World("Black")
 	Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 3, NoShaft = true })(stage.Origin * VICTIM, 0.9)
 	Spot.fill(stage, Vector3.new(-3, 6.5, -10), 0.7)
+	stage:Rim(2, Look.Lamp, { Side = 1, Width = 0.05 })
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, -14),
+		Vector3.new(8, 6, 8),
+		{ Color = Look.White, Size = 0.06, Wind = Vector3.new(0.1, -0.2, 0) }
+	)
 end
 
 local function where(stage: Stage)
@@ -174,14 +191,15 @@ local function behindYou(stage: Stage)
 	stage:Pose(1, "Looms", { Speed = 2 })
 	stage:Pose(2, "LookAround", { From = 0.95, Speed = 0.1 })
 	stage:Sound("SceneFlag")
+	stage:Impact(stage.Seconds - 0.09, { Impacts.eyes(1, 0.09) })
 	if stage.Close then
 		faceInTheDark(stage)
 	end
 end
 
-local INVERTED = 3 / 60 -- seconds in which black is white
-
 local function theHit(stage: Stage)
+	stage:Impact(0, Impacts.line({ Of = 2, Part = "UpperTorso" }))
+	stage:Shake(0, Vector3.new(0.6, 0, 0), 0.25, 4)
 	stage:Sound("SceneOneCrack")
 	stage:Pose(2, "Struck", { Fade = 0 })
 	if not stage.Close then
@@ -203,17 +221,20 @@ local function theHit(stage: Stage)
 	stage:Pose(1, "BestByTest", { From = 15 / 60, Speed = 0.25, Fade = 0 })
 	Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 5, NoShaft = true })(stage.Origin * VICTIM, 1)
 	Spot.fill(stage, Vector3.new(9, 7, -13), 0.8)
-	local invert = Silhouettes.new(stage)
 	local line = Cut.line()
 	stage.Maid:Add(line.Release)
 	local from, to = stage.Origin * (Vector3.new(0, 0, -30) + CHEST), stage.Origin * (Vector3.new(0, 0, 6) + CHEST)
 	stage:Each(function(t)
-		invert(t < INVERTED)
-		line.Draw(from, to, 1.1 * (1 - Look.smooth((t - INVERTED) / 0.26)))
+		line.Draw(from, to, 1.1 * (1 - Look.smooth(t / 0.3)))
 	end)
-	stage.Maid:Add(function()
-		invert(false)
-	end)
+	stage:Rim(1, Look.White, { Side = -1 })
+	stage:Rim(2, Look.White, { Side = -1 })
+	Air.motes(
+		stage,
+		Vector3.new(0, 4, -13),
+		Vector3.new(14, 7, 14),
+		{ Color = Look.White, Size = 0.09, Wind = Vector3.new(0, 0.2, 9) }
+	)
 end
 
 local FALLS, LANDS = 0.12, 0.5
@@ -229,6 +250,16 @@ local function seated(stage: Stage)
 	Props.dress(stage, 1, false)
 	stage:World("Black")
 	stage:Pose(2, "Stagger", { From = 0.1, Speed = 0.35 })
+	stage:Rim(1, Look.White, { Side = 1 })
+	stage:Focus(9, 4, 0.45)
+	stage:Shake(LANDS, Vector3.new(0, 0.1, 0), 0.2, 0.6)
+	Air.motes(
+		stage,
+		Vector3.new(1, 5, -5),
+		Vector3.new(9, 9, 9),
+		{ Color = Look.White, Size = 0.06, Wind = Vector3.new(0.1, -0.2, 0) }
+	)
+	Air.dust(stage, LANDS, Vector3.new(5.4, 0, -13), 4, { Color = Look.Grey, Count = 12 })
 	Spot.new(stage.Folder, stage.Maid, CHAIR_LIGHT)(stage.Origin * CHAIR * CFrame.Angles(0, math.pi, 0), 1)
 	Spot.new(stage.Folder, stage.Maid, { Height = 13, Radius = 4.4, NoLamp = true, NoShaft = true })(
 		stage.Origin * CFrame.new(5.4, 0, -13),
@@ -254,7 +285,6 @@ local function seated(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.cutHome(stage)
 	stage:Sound("SceneLampsBack")
 	stage:Pose(1, "StandsUp")
 	Lamps.on(DARK)

@@ -8,7 +8,7 @@ local Quality = require("../../../Fx/Quality")
 
 local DEEP = 170 -- studs from the end of the tunnel to behind the camera
 local BEHIND = 16
-local LINES, SQUARES = 56, 44
+local LINES, SQUARES = 68, 60
 local FORK = 13 -- studs in which the two halves of a split line drift apart
 
 type Path = { Turn: number, Out: number, Offset: number, Long: number, Wide: number, Twist: number }
@@ -25,7 +25,7 @@ function Rush.fall(stage: ClientTypes.Stage, at: CFrame)
 			Out = random:NextNumber(near, far),
 			Offset = random:NextNumber(0, 1),
 			Long = random:NextNumber(16, 46),
-			Wide = random:NextNumber(0.12, 0.4),
+			Wide = random:NextNumber(0.14, 0.55),
 			Twist = random:NextNumber(0.2, 0.5) * (if random:NextInteger(0, 1) == 0 then -1 else 1),
 		}
 	end

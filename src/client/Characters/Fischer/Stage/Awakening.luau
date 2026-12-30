@@ -1,12 +1,14 @@
 --!strict
 -- Six-Nil, shot by shot. docs/v3/scenes/fischer.md. The press is in the world for everybody; the dark belongs to the scene.
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
 local Costume = require("../Costume")
 local Digits = require("../../../Model/Digits")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Lamps = require("../Lamps")
 local Look = require("../Look")
 local People = require("./People")
@@ -45,6 +47,8 @@ local function theHand(stage: Stage)
 	Props.dress(stage, 1, true)
 	stage:World("Black")
 	Spot.fill(stage, FACE, 1)
+	stage:Rim(1, Look.White, { Side = 1 })
+	stage:Focus(8, 4, 0.35)
 	stage:Pose(1, "Enough", { Speed = 1.15 })
 	stage:Sound("ScenePress")
 	stage:Sound("SceneShutter", 0.08)
@@ -63,6 +67,7 @@ local function noCameras(stage: Stage)
 	Props.dress(stage, 1, true)
 	stage:World("Black")
 	Spot.fill(stage, FACE, 0.7)
+	stage:Rim(1, Look.White, { Side = -1 })
 	stage:Pose(1, "Enough", { From = 0.7, Speed = 0.3 })
 	Lamps.off(DARK, function()
 		return stage.Origin.Position
@@ -100,6 +105,13 @@ local function jacket(stage: Stage)
 	Props.dress(stage, 1, true)
 	stage:World("Black")
 	Spot.fill(stage, FACE, 0.8)
+	stage:Rim(1, Look.White, { Side = 1 })
+	Air.motes(
+		stage,
+		Vector3.new(1.4, 5, 0),
+		Vector3.new(9, 9, 7),
+		{ Color = Look.White, Size = 0.06, Wind = Vector3.new(0.1, -0.2, 0) }
+	)
 	stage:Pose(1, "TakesItOff", { Speed = 1.05 })
 	stage:Sound("SceneCloth", 0.05)
 	stage:Sound("SceneCreak", HANGS_TO)
@@ -138,6 +150,11 @@ local function theScore(stage: Stage)
 	Spot.fill(stage, Vector3.new(-3, 7, -6), 0.8)
 	Props.dress(stage, 1, false)
 	stage:Pose(1, "Stares")
+	stage:Impact((POINTS - 1) * POINT_EVERY + 0.03, { Impacts.eyes(1, 0.12) })
+	stage:Rim(1, Look.White, { Side = 1, Width = 0.05 })
+	for i = 1, POINTS do
+		stage:Shake((i - 1) * POINT_EVERY, Vector3.new(0, 0.02, 0), 0.08, if i % 2 == 0 then 0.8 else -0.8)
+	end
 	for i = 1, POINTS do
 		stage:Sound("SceneKnock", (i - 1) * POINT_EVERY)
 	end
@@ -154,7 +171,6 @@ local function theScore(stage: Stage)
 end
 
 local function handBack(stage: Stage)
-	Props.cutHome(stage)
 	stage:Pose(1, "Waits")
 end
 

@@ -10,6 +10,7 @@
 local ChessClock = require("@game/ReplicatedStorage/Shared/Core/ChessClock")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
+local Cuts = require("./Cuts")
 local Events = require("../Events")
 local FightTypes = require("./FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
@@ -20,6 +21,7 @@ local HitResolver = require("@game/ReplicatedStorage/Shared/Core/HitResolver")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Push = require("../Body/Push")
 local Ragdoll = require("../Body/Ragdoll")
+local Rules = require("./Rules")
 local Scenes = require("./Scenes")
 local SlowMotion = require("../Body/SlowMotion")
 local Statuses = require("./Statuses")
@@ -330,6 +332,78 @@ local function finishWithScene(blow: Blow): boolean
 	return true
 end
 
+-- Everything a decided blow does to both of them and tells everybody.
+local function land(blow: Blow, from: Vector3)
+	local attacker, victim, numbers = blow.Attacker, blow.Victim, blow.Hit
+	local connected = blow.Outcome == "Hit" or blow.Outcome == "GuardBreak"
+	local killed = false
+	if blow.Damage > 0 and blow.Outcome ~= "Dodged" and blow.Outcome ~= "Countered" then
+		blow.Damage, killed = Health.take(victim, blow.Damage, blow.MoveId, not numbers.NonLethal, attacker)
+	end
+	blow.Killed = killed
+
+	local direction = directionOf(blow, from)
+	local stunned = 0
+	if not killed then
+		stunned = react(blow, direction)
+	elseif numbers.Launch then
+		Push.launch(victim, direction, numbers.Launch, numbers.Down or 0)
+	end
+	local stop = if blow.Outcome == "Dodged" then 0 else stopFrames(blow)
+	if stop > 0 then
+		SlowMotion.freeze({ attacker, victim }, stop)
+	end
+	if blow.Outcome == "Dodged" and blow.Perfect then
+		perfectDodge(attacker, victim)
+	end
+	if connected and not killed then
+		if numbers.Status then
+			Statuses.give(victim, numbers.Status.Id, numbers.Status.Seconds, nil, attacker)
+		end
+		capCombo(blow)
+	end
+	if connected then
+		increment(blow)
+	end
+
+	run(attacker.Kit.AfterHit, attacker, blow)
+	run(victim.Kit.AfterHit, victim, blow)
+	Events.HitLanded:Fire(blow)
+	tell(blow, direction, stop, stunned, from, blow.Perfect)
+	if killed then
+		Health.fall(victim, attacker, blow.MoveId)
+	end
+end
+
+-- Some blows are worth a signature cut (Fight/Cuts). It comes before the blow, which then lands with all its force.
+local function cutFirst(blow: Blow, from: Vector3): boolean
+	local attacker, victim, move = blow.Attacker, blow.Victim, blow.Move
+	local name, hero, other = nil :: string?, attacker, victim
+	local kills = blow.Outcome == "Hit" and not blow.Hit.NonLethal and blow.Damage >= victim.State.hp
+	if kills and Rules.DecidesDuel and Rules.DecidesDuel(victim) then
+		name = "LastHit"
+	elseif blow.Outcome == "Hit" and not kills then
+		if Cuts.clash(attacker, victim) then
+			return true
+		end
+		-- A blow that only takes hold of somebody does no damage; the cut belongs to the one that does.
+		name = if move and move.Cut and blow.Damage > 0 then "Strike" else nil
+	elseif blow.Outcome == "Parried" then
+		name, hero, other = "Answer", victim, attacker
+	end
+	local scene = name and Cuts.play(name, hero, other)
+	if not scene then
+		return false
+	end
+	blow.Cast = nil -- it is over; the scene has ended it
+	scene.Ended = function(reason)
+		if reason == "Done" and not (attacker.State.dead or victim.State.dead) then
+			land(blow, from)
+		end
+	end
+	return true
+end
+
 -- Returns the outcome. Safe to call for anyone at any time: it refuses what the rules forbid.
 function Hits.deal(attacker: Fighter, victim: Fighter, hit: any, options: Options): string
 	if not Fighters.canHurt(attacker, victim) then
@@ -419,43 +493,10 @@ function Hits.deal(attacker: Fighter, victim: Fighter, hit: any, options: Option
 		return "Hit"
 	end
 
-	local killed = false
-	if blow.Damage > 0 and blow.Outcome ~= "Dodged" and blow.Outcome ~= "Countered" then
-		blow.Damage, killed = Health.take(victim, blow.Damage, blow.MoveId, not numbers.NonLethal, attacker)
+	if cutFirst(blow, from) then
+		return blow.Outcome
 	end
-	blow.Killed = killed
-
-	local direction = directionOf(blow, from)
-	local stunned = 0
-	if not killed then
-		stunned = react(blow, direction)
-	elseif numbers.Launch then
-		Push.launch(victim, direction, numbers.Launch, numbers.Down or 0)
-	end
-	local stop = if blow.Outcome == "Dodged" then 0 else stopFrames(blow)
-	if stop > 0 then
-		SlowMotion.freeze({ attacker, victim }, stop)
-	end
-	if blow.Outcome == "Dodged" and verdict.perfect then
-		perfectDodge(attacker, victim)
-	end
-	if connected and not killed then
-		if numbers.Status then
-			Statuses.give(victim, numbers.Status.Id, numbers.Status.Seconds, nil, attacker)
-		end
-		capCombo(blow)
-	end
-	if connected then
-		increment(blow)
-	end
-
-	run(attacker.Kit.AfterHit, attacker, blow)
-	run(victim.Kit.AfterHit, victim, blow)
-	Events.HitLanded:Fire(blow)
-	tell(blow, direction, stop, stunned, from, verdict.perfect)
-	if killed then
-		Health.fall(victim, attacker, blow.MoveId)
-	end
+	land(blow, from)
 	return blow.Outcome
 end
 

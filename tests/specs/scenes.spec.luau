@@ -2,7 +2,7 @@ local Config = require("../../src/shared/Config")
 local Roster = require("../Roster")
 local SharedScenes = require("../../src/client/Scenes/SharedScenes")
 
-local EASES = { "In", "Out", "InOut", "Linear", "Hold" }
+local EASES = { "In", "Out", "InOut", "Linear", "Hold", "Over" }
 local OUTS = { "Cut", "Through", "Blend" }
 
 -- Closer than this the camera is inside the figure: heads and shoulders reach about this far from the middle.
@@ -32,13 +32,27 @@ return function(T)
 		for i, shot in scene.Shots do
 			full += shot.Seconds
 			windUp += if shot.WindUp then shot.Seconds else 0
-			T.truthy(table.find(EASES, shot.Ease) and table.find(OUTS, shot.Out), `{where} shot {i}`)
+			T.truthy((shot.Keys or table.find(EASES, shot.Ease)) and table.find(OUTS, shot.Out), `{where} shot {i}`)
 			T.truthy(shot.From or i == #scene.Shots, `{where}: only the last shot may have no camera`)
 			checkStand(`{where} shot {i}`, shot)
-			for _, key in { shot.From, shot.To } do
+			local last = 0
+			for k, key in shot.Keys or {} do
+				T.truthy(not shot.To, `{where} shot {i} has both To and Keys`)
+				T.truthy(key.At > last and key.At <= shot.Seconds + 0.001, `{where} shot {i} stop {k} is at {key.At}`)
+				last = key.At
+			end
+			for _, key in { shot.From, shot.To, table.unpack(shot.Keys or {}) } do
 				T.truthy(key.Fov >= 10 and key.Fov <= 120, `{where} shot {i} field of view`)
 				T.truthy(key.Pos[2] > 0, `{where} shot {i} is under the floor`)
 			end
+		end
+		if timing.Cut then
+			T.near(full, timing.Full, 0.001, `{where} full length`)
+			T.truthy(full >= 0.5 and full <= 2.4, `{where} is no cut of a moment`)
+			for name, at in timing.Marks do
+				T.truthy(at <= full, `{where} mark {name}`)
+			end
+			return
 		end
 		local short = 0
 		for _, part in scene.Short do

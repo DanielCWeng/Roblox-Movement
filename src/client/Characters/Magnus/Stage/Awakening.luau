@@ -1,11 +1,13 @@
 --!strict
 -- Sits Up Straight, shot by shot. docs/v3/scenes/magnus.md
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Costume = require("../Costume")
 local Crown = require("../Crown")
 local Fx = require("../../../Fx/Fx")
+local Impacts = require("./Impacts")
 local Marble = require("../Marble")
 local Props = require("./Props")
 
@@ -32,8 +34,21 @@ local function asAlways(stage: Stage)
 	end
 end
 
+-- Dust that hardly moves: nothing has happened here for a long time.
+local function still(stage: Stage, middle: Vector3)
+	Air.motes(
+		stage,
+		middle,
+		Vector3.new(9, 7, 9),
+		{ Wind = Vector3.new(0.1, 0.12, 0), Color = Marble.Ivory, Size = 0.07, Count = 32 }
+	)
+end
+
 local function slumped(stage: Stage)
 	stage:World("Dark")
+	stage:Rim(1, Marble.Ivory, { Side = 1 })
+	stage:Focus(7.4, 3, 0.4)
+	still(stage, Vector3.new(0, 3.5, 0))
 	drain(stage)
 	asAlways(stage)
 	stage:Pose(1, "Hangs")
@@ -65,6 +80,8 @@ local function fingers(stage: Stage)
 	drain(stage)
 	asAlways(stage)
 	stage:Pose(1, "Hangs", { From = 0.8 })
+	stage:Focus(4.4, 1.4, 0.8)
+	still(stage, Vector3.new(0, 2.6, -1))
 	stage:Sound("SceneFingers", FIRST)
 	if not stage.Close then
 		return
@@ -129,6 +146,10 @@ local function up(stage: Stage)
 	drain(stage)
 	asAlways(stage)
 	stage:Pose(1, "SitsUp", { Speed = if stage.Short then 1.25 else 1 })
+	stage:Impact(EYES, { Impacts.eyes(1) })
+	stage:Rim(1, Marble.Ivory, { Side = -1 })
+	stage:Rim(1, Marble.Gold, { Side = 1, At = EYES })
+	still(stage, Vector3.new(0, 3.5, 0))
 	stage:Sound("SceneString", 0.1)
 	Props.chair(stage, Props.feet(stage, SEAT))
 	local own = stage.Cast[1]
@@ -167,6 +188,11 @@ local BOW = 16 -- degrees
 local function fine(stage: Stage)
 	Props.noChair(stage)
 	stage:Pose(1, "Fine")
+	stage:Hold(FALL - 0.02, 0.1) -- they have bowed; and now
+	stage:Impact(FALL, Impacts.court(Vector3.zero))
+	stage:Shake(FALL, Vector3.new(0, 0.5, 0), 0.35, 1.5)
+	stage:Rim(1, Marble.Ivory, { Side = 1 })
+	Air.dust(stage, FALL + 0.2, Vector3.zero, 11, { Color = Marble.Ivory, Count = 26 })
 	stage:Sound("SceneThump", FALL + 0.24)
 	local own = stage.Cast[1]
 	if stage.Close then
@@ -228,7 +254,6 @@ end
 
 local function handBack(stage: Stage)
 	Props.noChair(stage)
-	Props.leave(stage)
 end
 
 return {

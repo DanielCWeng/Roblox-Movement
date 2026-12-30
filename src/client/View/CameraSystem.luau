@@ -73,6 +73,7 @@ return {
 		local player = Players.LocalPlayer
 		player.CameraMinZoomDistance = Rules.MinDistance
 		player.CameraMaxZoomDistance = Rules.MaxDistance
+		RunService:BindToRenderStep("ViewBefore", Enum.RenderPriority.Camera.Value - 1, Camera.before)
 		RunService:BindToRenderStep("View", Enum.RenderPriority.Camera.Value + 1, step)
 	end,
 }

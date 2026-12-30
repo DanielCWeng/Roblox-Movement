@@ -49,15 +49,9 @@ return function(cast: Cast)
 	local waiting: { [Fighter]: number } = {} -- the frame in which they are judged
 	local passed: { [Fighter]: boolean } = {}
 
-	-- A finisher takes both of them into its scene, and the wave ends there.
-	local function isOver(): boolean
-		return cast.Fighter.Cast ~= cast
-	end
 	local function judge(frame: number)
 		for victim, due in waiting do
-			if isOver() then
-				return
-			elseif Ground.isAirborne(victim) then
+			if Ground.isAirborne(victim) then
 				waiting[victim] = nil
 				cast:Show("Jumped", { Victim = victim.Id })
 			elseif frame >= due then
@@ -84,9 +78,6 @@ return function(cast: Cast)
 			end
 		end
 		judge(frame)
-		if isOver() then
-			return
-		end
 		frame += 1
 		cast:Wait(1)
 	end

@@ -55,7 +55,7 @@ function Card.keep(model: Model, holder: BasePart, maid: ClientTypes.Maid)
 		local id = model:GetAttribute("Card")
 		local print = PRINTS[id :: any]
 		holder.Color = if print then print.Color else EBONY
-		word.Text = if print then print.Word else "?"
+		word.Text = if print then print.Word else "..."
 		word.TextColor3 = if print then print.Ink else IVORY
 		pace(model, id)
 	end

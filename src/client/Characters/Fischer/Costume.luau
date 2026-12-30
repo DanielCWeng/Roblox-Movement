@@ -185,7 +185,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		Build.darker(cloth, 0.55)
 	)
 	-- The player's badge on his pocket: 72, made of blocks. Writing would hang in the air when he vanishes.
-	local badge = at(0.77, -0.08, -0.61) * turn(0, 0, -3)
+	local badge = at(-0.79, -0.12, -0.61) * turn(0, 0, 3)
 	add("Jacket", "UpperTorso", "Block", Vector3.new(0.5, 0.42, 0.05), badge, SHIRT)
 	for _, bar in BADGE do
 		add(

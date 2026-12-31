@@ -79,7 +79,7 @@ is gained while it runs. **Domain** (G again): once per awakening; the awakening
 | Slowed | 2 s: 30 % slower | Pawns hanging on the ankles |
 | Misfire | Your next skill slips out of your hands and is on cooldown for 3 s | A cracked `?!` tile |
 | Traded | 5 s: one skill slot is gone. Never M1, block or dash | The slot tile lies in a box |
-| Shuffled | 4.5 s: the four skills lie on each other's buttons and all work. With the setting off they rest for 1.4 s instead | Four small squares that hop over each other |
+| Shuffled | 3.5 s: the four skills lie on each other's buttons and all work. With the setting off they rest for 1.4 s instead | Four small squares that hop over each other |
 
 **Labels on buttons.** Only exceptions are labelled (`shared/Core/Labels.luau`). A move without a label can be blocked, does
 not reach the floor and ends your string. If a skill can't be blocked its button must say so; a test checks.

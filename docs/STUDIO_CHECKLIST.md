@@ -44,11 +44,13 @@ If something looks broken, open *View, Output* and copy the red lines into your 
 
 ## The others (4 minutes)
 
-11. **Cold Warrior (Fischer): see below after merge.**
+11. **Cold Warrior (Fischer).** Press B and do Under the Blackboard: is it the picture you had in mind? Then **hold 2** at somebody, and once
+    at nobody. *You should see:* a white pawn, a long lunge, and if he misses he is stuck for a second. Fill his six squares, press G,
+    and hit somebody with 3 (Windmill): their skills change places for a few seconds. Funny, or unfair?
 12. **Bored King (Magnus): press B and do The Slam** inside the Playing Hall.
     *You should see:* his fist, all pieces in the hall jump, one king rolls on, silence, "...sorry." Is the silence long enough?
 13. **Wild Card (Niemann):** G alone gives him his new moves at once. The second G, near somebody, is the show.
-14. **Quick Draw, Rookie Coach, Alien Tactician:** one awakening each. Whose moves feel weak? With the Quick Draw, stand around for 7 seconds:
+14. **Quick Draw, Rookie Coach, Knight Visitor:** one awakening each. Whose moves feel weak? With the Quick Draw, stand around for 7 seconds:
     he looks at the ceiling. Too often?
 
 ## The map (2 minutes)

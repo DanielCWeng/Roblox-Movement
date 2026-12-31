@@ -118,7 +118,7 @@ locks him in, 62 frames without any defence. Bots hold it about one time in thre
 
 ### Shuffled
 
-4.5 seconds in which the victim's four skills lie on each other's buttons. Their own icons slide to their new places, with a mark on each and
+3.5 seconds in which the victim's four skills lie on each other's buttons. Their own icons slide to their new places, with a mark on each and
 the sound of pieces being put down, and back again at the end. Everything works, cooldowns included, only elsewhere; none is ever on
 its own button. Punches, block, dash, R and G stay. A second Windmill refreshes the time and keeps the order that has just been learnt. Four small squares hop
 over each other before the feet, so that others see it, too.

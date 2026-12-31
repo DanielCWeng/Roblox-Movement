@@ -45,7 +45,7 @@ Fight.Statuses = {
 	Traded = { Seconds = 5 }, -- one skill slot is locked. Never M1, dash or block.
 	-- The four skills lie on each other's buttons. Whoever has switched that off (Settings, Shuffles) keeps them where they are,
 	-- but they rest for RestSeconds.
-	Shuffled = { Seconds = 4.5, RestSeconds = 1.4 },
+	Shuffled = { Seconds = 3.5, RestSeconds = 1.4 },
 }
 
 Fight.Domain = {

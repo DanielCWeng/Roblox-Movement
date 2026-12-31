@@ -15,6 +15,7 @@ local DashChoice = require("@game/ReplicatedStorage/Shared/Core/DashChoice")
 local DashTries = require("./DashTries")
 local Events = require("../Events")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
+local Grapple = require("./Grapple")
 local Motion = require("./Motion")
 local Movement = require("./Movement")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
@@ -28,7 +29,8 @@ local ShiftLock = require("./ShiftLock")
 local Tries = require("./Tries")
 
 -- Stick: as it was when the button went down, seen from the camera. The server goes by the same moment.
-type Press = { Button: string, Seq: number, Until: number, Stick: Vector3 }
+-- Point: where it was aimed; for a cord, where that would catch.
+type Press = { Button: string, Seq: number, Until: number, Stick: Vector3, Point: Vector3? }
 
 local Feel = Config.Feel
 local FPS = Feel.FPS
@@ -43,6 +45,8 @@ local Predict = {}
 -- Moves/MovePlayer puts its functions here; Predict calls them and never the other way round.
 Predict.Start = nil :: ((moveId: string, castId: number) -> ())?
 Predict.Undo = nil :: ((castId: number) -> ())?
+Predict.Turn = nil :: ((castId: number, moveId: string, target: any) -> ())?
+Predict.Leave = nil :: ((castId: number) -> ())?
 Predict.Dash = nil :: ((kind: string, direction: Vector3, castId: number) -> ())?
 Predict.AirJump = nil :: ((direction: Vector3) -> ())?
 Predict.Expected = nil :: ((castId: number, moveId: string, victim: any, at: Vector3) -> ())?
@@ -59,14 +63,24 @@ OwnCast.Undone = function(castId)
 		Predict.Undo(castId)
 	end
 end
+OwnCast.Turned = function(castId, moveId, target)
+	if Predict.Turn then
+		Predict.Turn(castId, moveId, target)
+	end
+end
+OwnCast.Left = function(castId)
+	if Predict.Leave then
+		Predict.Leave(castId)
+	end
+end
 OwnCast.Touched = function(castId, moveId, victim, at)
 	if Predict.Expected then
 		Predict.Expected(castId, moveId, victim, at)
 	end
 end
 
-local function start(plan: Tries.Plan, seq: number)
-	OwnCast.begin(plan, seq, -seq)
+local function start(plan: Tries.Plan, seq: number, point: Vector3?)
+	OwnCast.begin(plan, seq, -seq, point)
 	local cast = Own.Cast
 	if cast and plan.CooldownKey and plan.Move.Cooldown then
 		-- Only until the server tells the real one.
@@ -116,7 +130,7 @@ local function attempt(press: Press): boolean
 	end
 	local plan, no = Tries.move(button)
 	if plan then
-		start(plan, seq)
+		start(plan, seq, press.Point)
 	end
 	return no == nil
 end
@@ -151,7 +165,7 @@ end
 
 function Predict.press(button: string, down: boolean)
 	if button == "Jump" then
-		Movement.jump(down)
+		Movement.jump(down, down and Grapple.jump())
 	end
 	held[button] = down
 	if not down or button == "Jump" or button == "Block" then
@@ -171,18 +185,20 @@ function Predict.press(button: string, down: boolean)
 	-- Hammering a button that is still waiting repeats the same press, so the server doesn't count it twice.
 	local seq = if waiting and waiting.Button == button then waiting.Seq else lastSeq + 1
 	lastSeq = math.max(lastSeq, seq)
+	local point = Grapple.aim(button)
 	waiting = {
 		Button = button,
 		Seq = seq,
 		Until = Own.time() + BUFFER_SECONDS + ALMOST,
 		Stick = stick,
+		Point = point,
 	}
 	if no and TRICKS[no.Why] then
 		toldSeq = seq
 		Events.Refused:Fire(button, no.Why)
 	end
 	local look, target = Tries.aimOf(button)
-	Report.button(button, true, seq, look, target and target.Id, meant)
+	Report.button(button, true, seq, look, target and target.Id, meant, point)
 	try()
 end
 
@@ -211,7 +227,7 @@ local function started(message: any)
 	if waiting and message.Seq == waiting.Seq then
 		waiting = nil
 	end
-	if cast and cast.Seq == message.Seq and cast.MoveId == message.Move then
+	if cast and cast.Seq == message.Seq and cast.Began == message.Move then
 		Motion.rename(cast.Id, message.Cast)
 		cast.Id = message.Cast
 		if message.Startup then
@@ -228,9 +244,10 @@ local onFight: { [string]: (any) -> () } = {
 	Turn = function(message)
 		local cast = Own.Cast
 		if cast and cast.Id == message.Cast then
-			local plan = Tries.known(message.Move, nil, message.Target)
-			cast.MoveId, cast.Move, cast.Target = plan.MoveId, plan.Move, plan.Target or cast.Target
-			cast.StartedAt, cast.NextMotion, cast.Struck, cast.Extra, cast.Longer = Own.time(), 1, false, 0, 0
+			if Grapple.guessed(cast, message.Move) then
+				return -- it did so here long ago
+			end
+			OwnCast.turn(Tries.known(message.Move, nil, message.Target))
 		end
 	end,
 	End = function(message)
@@ -349,6 +366,7 @@ function Predict.step()
 		OwnCast.drop()
 		OwnDash.drop()
 	end
+	Grapple.step(Predict.isHeld)
 	OwnCast.step()
 	OwnDash.step(strike)
 	try()

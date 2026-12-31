@@ -3,7 +3,7 @@
 
 local Delayed = require("../../Fight/Delayed")
 local FightTypes = require("../../Fight/FightTypes")
-local Blinks = require("./Blinks")
+local Blinks = require("../../Body/Blinks")
 
 return function(cast: FightTypes.Cast)
 	local params, fighter = cast.Params, cast.Fighter

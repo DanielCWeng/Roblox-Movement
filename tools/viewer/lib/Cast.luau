@@ -134,6 +134,10 @@ function Cast:play(
 	local origin = self:feet(caster)
 	local screen = self.stage:module(player, "ScenePlayer")
 	local began = self.stage:now()
+	local town = self.stage:module("server", "Modes.Town")
+	if town then
+		town.Forbids.Offer = nil -- nobody here answers whether they want the lesson, and until then nobody may touch them
+	end
 	for _, fighter in scene.Fighters do -- a body that has just appeared can't be drawn into anything
 		self:onServer(self.fighters.protect, fighter, 0)
 	end

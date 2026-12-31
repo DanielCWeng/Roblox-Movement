@@ -121,7 +121,7 @@ return function(T)
 	end)
 
 	T.describe("the way back", function()
-		for _, owner in { "Shared", "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann" } do
+		for _, owner in { "Shared", "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann", "Polgar" } do
 			if ONLY and ONLY ~= owner then
 				continue
 			end

@@ -1,5 +1,5 @@
 --[[
-	Roster: the six data files for the specs, and small sums about them. Loaded one by one, because the game's own loader
+	Roster: the seven data files for the specs, and small sums about them. Loaded one by one, because the game's own loader
 	(shared/Characters) looks for instances, which Lune doesn't have.
 ]]
 
@@ -15,6 +15,7 @@ Roster.All = {
 	Hikaru = require("../src/shared/Characters/Hikaru"),
 	Fischer = require("../src/shared/Characters/Fischer"),
 	Niemann = require("../src/shared/Characters/Niemann"),
+	Polgar = require("../src/shared/Characters/Polgar"),
 }
 
 Roster.Scenes = {
@@ -24,6 +25,7 @@ Roster.Scenes = {
 	Hikaru = require("../src/client/Characters/Hikaru/Scenes"),
 	Fischer = require("../src/client/Characters/Fischer/Scenes"),
 	Niemann = require("../src/client/Characters/Niemann/Scenes"),
+	Polgar = require("../src/client/Characters/Polgar/Scenes"),
 }
 
 -- Every hit in a move, with where it was found: single, listed, last of a barrage, special cases in Params.

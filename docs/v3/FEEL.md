@@ -136,6 +136,20 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 - **Look.** Two afterimages in the character's colour, FOV +9 front, +3 side. No i-frames without an afterimage; no afterimage without
   i-frames (Hikaru's ghost and Fischer's edge are the character versions of the same tell).
 
+## 3b. On a cord (Polgar)
+
+Only she has it, but the paths are the kit's: `Zip` and `Swing` in `Core/Paths`, the arithmetic of the pendulum in `Core/Rope`, where a cord may
+catch in `Core/HookChoice` and `shared/Cords`. Numbers: `Params.Rope` of her Hook.
+
+- **One button, decided on her own screen.** The throw takes 9 frames. Is the button still down then, and is there something to hold on to: a
+  swing. If not: to the person in the sights, else to the wall. The marker shows beforehand which place it would be.
+- **The answer is at once.** Her screen starts the swing by itself; the server checks the place (sight, length, height, what it is), the number per time
+  off the ground and the time, and corrects only what it would never allow. Letting go is a message; until it is answered her own flight goes on.
+- **Curve:** gravity 118 studs/s² (the town has more), a kick of 16 towards the view when it catches, 58 studs/s² from the stick, 66 studs/s at most. The
+  cord is reeled in to 84 % so that the lowest point stays 5 studs over the floor.
+- **Leaving it:** let go: all of the speed, 8 up if she is rising. Jump: 34 up. Dash: its own speed or nine tenths of the swing's, whichever is more.
+- **Not for ever:** 2.5 s on a cord, two swings per time off the ground (awakened four), 4 s after landing, and any hit cuts it.
+
 ## 4. M1s
 
 | Hit | Startup / active / recovery | Damage | Stun | Hitstop | Then |

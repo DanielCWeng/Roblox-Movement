@@ -66,6 +66,7 @@ export type Aim = {
 export type Cast = {
 	Id: number, -- shared with the clients, so effects know which cast they belong to
 	Fighter: Fighter,
+	Began: string, -- the move the button started; MoveId changes when it turns into another one
 	MoveId: string,
 	Move: Types.Move,
 	Params: { [string]: any },
@@ -131,6 +132,7 @@ export type Blow = {
 	Outcome: string, -- "Hit", "Blocked", "Parried", "GuardBreak", "Dodged", "Countered", "Armoured", "Clashed"
 	FromBehind: boolean,
 	Perfect: boolean, -- "Dodged" at the last moment
+	Scene: string?, -- a kit asks in BeforeHit for a scene of its own instead of the finisher; the blow needn't be the last
 	Killed: boolean, -- only true in AfterHit
 }
 

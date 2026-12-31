@@ -22,7 +22,7 @@ the way of somebody who isn't listening, and he never does anything that isn't c
 | Props | A worn leather briefcase in the left hand; in it the two pieces he fights with. A swivel chair that turns up when he needs it |
 | Hair and face | Short brown hair with a side parting, combed across the forehead; a long serious face, a straight nose, big ears, deep shadows under the brows. No glasses, no beard: he is the one of 1972 |
 | Colours | Wool grey, leather brown, one cold white. **He never glows.** His effects are light and shadow, never colour |
-| Silhouette | Long vertical line with a box at one side. The tallest looking of the six, although he isn't |
+| Silhouette | Long vertical line with a box at one side. The tallest looking of them all, although he isn't |
 | Awakened | Jacket off, sleeves rolled, tie loose; both pieces out. The lamps near him flicker off |
 
 ## Body language

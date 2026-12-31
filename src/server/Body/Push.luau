@@ -7,6 +7,7 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cords = require("@game/ReplicatedStorage/Shared/Cords")
 local FightTypes = require("../Fight/FightTypes")
 local MoveBudget = require("./MoveBudget")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
@@ -58,6 +59,14 @@ function Push.motion(fighter: Fighter, motion: Types.Motion, direction: Vector3)
 		MoveBudget.allow(fighter, path.Reach, path.Lift)
 		Puppets.play(fighter, path, direction)
 	end
+end
+
+-- Along a cord to that place.
+function Push.zip(fighter: Fighter, motion: Types.Motion, to: Vector3, look: Vector3)
+	local from = fighter.Root.Position
+	local path, direction = Cords.zip(motion, from, to, look)
+	MoveBudget.allow(fighter, path.Reach, math.max(0, to.Y - from.Y))
+	Puppets.play(fighter, path, direction)
 end
 
 -- Drops everything that is moving this fighter.

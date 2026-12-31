@@ -186,9 +186,10 @@ end
 -- Jumping and landing
 ------------------------------------------------------------------------------------------------
 
-function Movement.jump(down: boolean)
+-- taken: this press has already done something else, such as jumping off a cord.
+function Movement.jump(down: boolean, taken: boolean?)
 	jumpHeld = down
-	if down then
+	if down and not taken then
 		jumpAsked, jumpPressed = os.clock(), true
 	end
 end
@@ -284,6 +285,9 @@ local function touchGround(body: Body)
 		jumping = false
 		if not Own.Dash then
 			Own.AirDashes, Own.AirJumps = 0, 0
+		end
+		if not Own.Cast then
+			Own.Swings = 0
 		end
 	else
 		airborne = true

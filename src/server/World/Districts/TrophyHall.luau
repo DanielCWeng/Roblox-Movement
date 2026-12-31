@@ -1,7 +1,7 @@
 --!strict
 --[[
 	The Trophy Rotunda: a round hall under an open ring one can walk on, with a cup in the middle that is a little dented.
-	Six ways in, six niches between them: one for each character.
+	Five ways in, six niches between them, and a seventh where the sixth way went to the edge of the table: one for each character.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
@@ -29,6 +29,7 @@ local BUSTS = {
 	{ Id = "Hikaru", Piece = "Bishop", Paint = "Sky", Angle = 210 },
 	{ Id = "Fischer", Piece = "Queen", Paint = "Ivory-", Angle = 270 },
 	{ Id = "Niemann", Piece = "Pawn", Paint = "Brass", Angle = 330 },
+	{ Id = "Polgar", Piece = "Queen", Paint = "Walnut", Angle = 0 },
 }
 
 local function around(angle: number): CFrame -- -z looks away from the middle
@@ -152,6 +153,15 @@ local MARKS: { [string]: (Bench) -> () } = {
 			})
 		end
 	end,
+	Polgar = function(bench) -- a red scarf in the wind
+		bench:disc(1.5, 0.55, CFrame.new(0, 3.35, 0), "Flag-", DRAWN)
+		local last = Vector3.new(0.5, 3.3, 0.5)
+		for i = 1, 5 do
+			local at = Vector3.new(0.5 + i * 0.46, 3.3 - i * 0.12 + math.sin(i * 1.3) * 0.22, 0.5 + i * 0.1)
+			bench:rod(0.5 + i * 0.05, last, at, "Flag-", DRAWN)
+			last = at
+		end
+	end,
 }
 
 local function niches(bench: Bench)
@@ -187,7 +197,7 @@ local function niches(bench: Bench)
 end
 
 local function smallCups(bench: Bench)
-	for i, angle in { 0, 120, 180, 300 } do
+	for i, angle in { 120, 180, 300 } do
 		local own = bench
 			:on(around(angle + 11))
 			:at(0, 0, -17.6)

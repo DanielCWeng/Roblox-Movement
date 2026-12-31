@@ -30,7 +30,7 @@ end
 
 local function start(body: Body, message: any)
 	local predicted = message.Seq and Casts.get(-message.Seq)
-	if predicted and predicted.MoveId == message.Move then
+	if predicted and predicted.Began == message.Move then
 		Casts.rename(-message.Seq, message.Cast)
 		Blows.rename(-message.Seq, message.Cast)
 	else
@@ -72,6 +72,11 @@ end
 local onFight: { [string]: (Body, any) -> () } = {
 	Start = start,
 	Turn = function(_, message)
+		local playing = Casts.get(message.Cast)
+		if playing and playing.Guessed == message.Move then
+			playing.Guessed = nil -- the own hand was quicker
+			return
+		end
 		Casts.turn(message.Cast, message.Move, target(message))
 	end,
 	End = function(_, message)
@@ -147,6 +152,16 @@ local function predict()
 	end
 	Predict.Undo = function(castId)
 		Casts.finish(castId, "Refused")
+	end
+	Predict.Turn = function(castId, moveId, victim)
+		Casts.turn(castId, moveId, victim)
+		local playing = Casts.get(castId)
+		if playing then
+			playing.Guessed = moveId
+		end
+	end
+	Predict.Leave = function(castId)
+		Casts.finish(castId, "Left")
 	end
 	Predict.Dash = function(kind, direction)
 		local own = Bodies.mine()

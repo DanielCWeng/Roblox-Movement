@@ -14,7 +14,7 @@ local Cast = require("../../tools/viewer/lib/Cast")
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local ONLY = process.env.SCENE_OWNER
-local EVERYBODY = { "Gotham", "Hikaru", "Magnus", "Witty", "Fischer", "Niemann" }
+local EVERYBODY = { "Gotham", "Hikaru", "Magnus", "Witty", "Fischer", "Niemann", "Polgar" }
 local HERE = Vector3.new(100, 0, 100)
 local STANDING = 3 -- of the root above the feet
 local LOOSE = 0.6

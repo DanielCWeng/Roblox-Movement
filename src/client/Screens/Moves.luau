@@ -31,7 +31,7 @@ local Write = require("./Kit/Write")
 local AWAKENED = 100
 local TABS = { "Moves", "Combos", "Words", "Effects" }
 
--- The six, to look something up about anybody. Returns how high it is.
+-- Everybody, to look something up about anybody. Returns how high it is.
 local function who(page: Pages.Page, chosen: string, top: number, width: number): number
 	local all = CharacterData.all()
 	local gap = 5

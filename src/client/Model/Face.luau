@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Face: brows, eyes and a mouth painted on the round toy head. A costume builds one with its own colours;
-	the Animator changes the expression. Simple marks and never a portrait: six people, one toymaker. Who it is, one sees by
+	the Animator changes the expression. Simple marks and never a portrait: seven people, one toymaker. Who it is, one sees by
 	the hair, the glasses, the beard, and by how the brows usually sit.
 ]]
 

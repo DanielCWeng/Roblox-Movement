@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Results: the board over his stage. Six names on flaps, his own the last one, a line that says which round it is, light bulbs
+	Results: the board over his stage. Names on flaps, his own the last one, a line that says which round it is, light bulbs
 	all the way round, and under it the four round lamps.
 ]]
 

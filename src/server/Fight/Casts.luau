@@ -17,6 +17,7 @@ local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Place = require("../World/Place")
 local Projectiles = require("./Projectiles")
+local Puppets = require("../Body/Puppets")
 local Push = require("../Body/Push")
 local SlowMotion = require("../Body/SlowMotion")
 local Tell = require("./Tell")
@@ -226,6 +227,14 @@ local function carry(run: Run)
 		run.NextMotion += 1
 		if motion.Kind == "Blink" then
 			blink(run, motion)
+		elseif motion.Kind == "Zip" then
+			local to = if cast.Target then cast.Target.Root.Position else cast.Aim.Point
+			if motion.Level and not cast.Target then
+				to = cast.Fighter.Root.Position + run.Look * motion.Distance
+			end
+			Push.zip(cast.Fighter, motion, to, run.Look)
+		elseif motion.Kind == "Swing" then
+			Puppets.swing(cast.Fighter, cast.Aim.Point, cast.Params.Rope, run.Look)
 		else
 			if motion.Kind == "Leap" and motion.Side then
 				motion = Paths.leap(motion, sideOf(run), aheadOf(run))
@@ -299,7 +308,7 @@ end
 
 function Tools.Holding(cast: Cast): boolean
 	local fighter = cast.Fighter
-	local key = MoveClass.cooldownKey(fighter.Character, cast.MoveId)
+	local key = MoveClass.cooldownKey(fighter.Character, cast.Began)
 	local slot = table.find(fighter.Slots, key)
 	return fighter.Held[if slot then `Skill{slot}` else "Special"] == true
 end
@@ -479,6 +488,7 @@ function Casts.start(fighter: Fighter, moveId: string, move: Types.Move, aim: Ai
 	local cast: any = {
 		Id = lastId,
 		Fighter = fighter,
+		Began = moveId,
 		MoveId = moveId,
 		Move = table.clone(move),
 		Params = move.Params or {},

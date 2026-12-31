@@ -301,37 +301,6 @@ end
 -- The blow
 ------------------------------------------------------------------------------------------------
 
--- Would this end the fight with a scene? Then the scene runs and the blow lands at its mark.
-local function finishWithScene(blow: Blow): boolean
-	local attacker, victim, move = blow.Attacker, blow.Victim, blow.Move
-	if not (move and move.Finisher and blow.Outcome == "Hit" and attacker.Character.Scenes.Finisher) then
-		return false
-	elseif blow.Hit.NonLethal or blow.Damage < victim.State.hp or attacker.State.dead then
-		return false
-	end
-	local feet, other = Fighters.feet(attacker), Fighters.feet(victim)
-	local toward = Vector3.new(other.X, feet.Y, other.Z)
-	local origin = if (toward - feet.Position).Magnitude > 0.5 then CFrame.lookAt(feet.Position, toward) else feet
-	local scene = Scenes.play(attacker.Character.Id, "Finisher", { attacker, victim }, origin)
-	if not scene then
-		return false
-	end
-	task.spawn(function()
-		scene:Mark("Hit")
-		if victim.State.dead or Fighters.get(victim.Id) ~= victim then
-			return
-		end
-		local taken = Health.take(victim, victim.State.hp, blow.MoveId, true, attacker)
-		blow.Damage, blow.Killed = taken, true
-		tell(blow, origin.LookVector, 0, 0, attacker.Root.Position, false)
-		run(attacker.Kit.AfterHit, attacker, blow)
-		run(victim.Kit.AfterHit, victim, blow)
-		Events.HitLanded:Fire(blow)
-		Health.fall(victim, attacker, blow.MoveId)
-	end)
-	return true
-end
-
 -- Everything a decided blow does to both of them and tells everybody.
 local function land(blow: Blow, from: Vector3)
 	local attacker, victim, numbers = blow.Attacker, blow.Victim, blow.Hit
@@ -375,6 +344,51 @@ local function land(blow: Blow, from: Vector3)
 	end
 end
 
+-- The scene comes first, then the blow with all its force, in the moment in which they are let go.
+local function landAfter(scene: Scenes.Scene, blow: Blow, from: Vector3)
+	scene.Returned = function()
+		if not (blow.Attacker.State.dead or blow.Victim.State.dead) then
+			land(blow, from)
+		end
+	end
+end
+
+-- Would this end the fight with a scene? Then the scene runs and the blow lands at its mark. A scene a kit has asked for
+-- also plays when the victim gets up again; that blow lands after it.
+local function finishWithScene(blow: Blow, from: Vector3): boolean
+	local attacker, victim, move = blow.Attacker, blow.Victim, blow.Move
+	local kills = not blow.Hit.NonLethal and blow.Damage >= victim.State.hp
+	local name = blow.Scene or (if move and move.Finisher and kills then "Finisher" else nil)
+	if blow.Outcome ~= "Hit" or attacker.State.dead or not (name and attacker.Character.Scenes[name]) then
+		return false
+	end
+	local feet, other = Fighters.feet(attacker), Fighters.feet(victim)
+	local toward = Vector3.new(other.X, feet.Y, other.Z)
+	local origin = if (toward - feet.Position).Magnitude > 0.5 then CFrame.lookAt(feet.Position, toward) else feet
+	local scene = Scenes.play(attacker.Character.Id, name, { attacker, victim }, origin)
+	if not scene then
+		return false
+	elseif not kills then
+		blow.Cast = nil -- it is over; the scene has ended it
+		landAfter(scene, blow, from)
+		return true
+	end
+	task.spawn(function()
+		scene:Mark("Hit")
+		if victim.State.dead or Fighters.get(victim.Id) ~= victim then
+			return
+		end
+		local taken = Health.take(victim, victim.State.hp, blow.MoveId, true, attacker)
+		blow.Damage, blow.Killed = taken, true
+		tell(blow, origin.LookVector, 0, 0, attacker.Root.Position, false)
+		run(attacker.Kit.AfterHit, attacker, blow)
+		run(victim.Kit.AfterHit, victim, blow)
+		Events.HitLanded:Fire(blow)
+		Health.fall(victim, attacker, blow.MoveId)
+	end)
+	return true
+end
+
 -- Some blows are worth a signature cut (Fight/Cuts). It comes before the blow, which then lands with all its force.
 local function cutFirst(blow: Blow, from: Vector3): boolean
 	local attacker, victim, move = blow.Attacker, blow.Victim, blow.Move
@@ -396,13 +410,9 @@ local function cutFirst(blow: Blow, from: Vector3): boolean
 		return false
 	end
 	if attacker ~= hero then
-		blow.Cast = nil -- it is over; the scene has ended it
+		blow.Cast = nil -- here too
 	end
-	scene.Returned = function()
-		if not (attacker.State.dead or victim.State.dead) then
-			land(blow, from)
-		end
-	end
+	landAfter(scene, blow, from)
 	return true
 end
 
@@ -491,7 +501,7 @@ function Hits.deal(attacker: Fighter, victim: Fighter, hit: any, options: Option
 	if blow.Outcome == "Countered" and counter then
 		counter.Caught, counter.CaughtFamily = attacker, family
 		interrupt(attacker)
-	elseif finishWithScene(blow) then
+	elseif finishWithScene(blow, from) then
 		return "Hit"
 	end
 

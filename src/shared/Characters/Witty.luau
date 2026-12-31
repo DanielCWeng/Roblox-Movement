@@ -402,6 +402,7 @@ return Types.character({
 		Fischer = "I know what's coming. Wait. No, I don't.",
 		Gotham = "You gave up a ROOK? Respect.",
 		Witty = "We are not alone.",
+		Polgar = "She sacrifices. I love her.",
 	},
 	Emotes = {
 		{ Id = "SilentScream", Name = "Silent Scream", Hint = "All of the scream, none of the sound." },

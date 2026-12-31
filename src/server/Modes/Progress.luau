@@ -78,7 +78,7 @@ end
 -- K.O.s
 ------------------------------------------------------------------------------------------------
 
-local function allSix(data: Profiles.Data): boolean
+local function withEverybody(data: Profiles.Data): boolean
 	for _, character in Characters.all() do
 		local own = data.Characters[character.Id]
 		if not own or own.Knockouts == 0 then
@@ -125,7 +125,7 @@ function Progress.knockout(session: Session, character: string, victim: Player?)
 			Publish.toast(player, "Title", { Id = rank.Name, Name = rank.Name })
 			Look.refresh(player)
 		end
-		if allSix(data) then
+		if withEverybody(data) then
 			Badges.give(player, "FullBoard")
 		end
 	end)

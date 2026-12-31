@@ -3,8 +3,8 @@ local Labels = require("../../src/shared/Core/Labels")
 local Roster = require("../Roster")
 
 -- Every field a move and a hit may have. Something misspelt would otherwise be ignored without a word.
-local MOVE = "Name Hint Kind Startup Active Recovery Cooldown Hit Hits Every Facing Speed Motion Armour IFrames Evasive Air AirJump"
-	.. " Again With Chain Cost Labels Finisher Counter Family Params Cut"
+local MOVE = "Name Tag Hint Kind Startup Active Recovery Cooldown Hit Hits Every Facing Speed Motion Armour IFrames Evasive Air AirJump"
+	.. " Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded KeepsString"
 	.. " NonLethal Status Shake Badge"
 local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Slots Special Awakening"
@@ -13,10 +13,12 @@ local FAMILIES = "Melee Projectile Grab Area Summon Domain"
 local MOTIONS = {
 	Step = "Kind At Frames Distance",
 	Rush = "Kind At Frames Distance Exit Steer StopAtTarget",
-	Leap = "Kind At Frames Distance Height Side Beside",
+	Leap = "Kind At Frames Distance Height Side Beside StopAtTarget",
 	Blink = "Kind At Distance Behind",
 	Dive = "Kind At Speed Forward",
 	Walk = "Kind At Frames Speed",
+	Zip = "Kind At Speed Distance Short Exit Level",
+	Swing = "Kind At",
 }
 local SHAPES = {
 	Box = "Kind Size Offset",
@@ -107,7 +109,9 @@ return function(T)
 					for _, motion in move.Motion or {} do
 						onlyFields(`{name}.Motion`, motion, MOTIONS[motion.Kind])
 					end
-					for _, target in { move.Air, move.Again and move.Again.Move, move.Counter and move.Counter.Into } do
+					for _, target in
+						{ move.Air, move.Again and move.Again.Move, move.Counter and move.Counter.Into, move.Hold }
+					do
 						T.truthy(moves[target], `{name} leads to {target}, which does not exist`)
 					end
 					for _, target in move.With or {} do
@@ -170,13 +174,13 @@ return function(T)
 	end
 
 	T.describe("Roster", function()
-		T.it("has six places in the character select, each taken once", function()
+		T.it("has seven places in the character select, each taken once", function()
 			local taken = {}
 			for id, character in Roster.All do
 				T.falsy(taken[character.Order], id)
 				taken[character.Order] = id
 			end
-			T.eq(#taken, 6)
+			T.eq(#taken, 7)
 		end)
 	end)
 end

@@ -22,6 +22,8 @@ return {
 	["AFTER A HIT"] = "Much better right after you hit somebody.",
 	["THROWS IF IT MISSES"] = "Nobody in reach? It is thrown instead.",
 	["FROM BEHIND +5"] = "Five more damage from behind.",
+	["FROM BEHIND +7"] = "Seven more damage from behind.",
+	["BREAKS WALLS"] = "What stands in the way doesn't, afterwards.",
 	["WALL +6"] = "Six more damage if they hit a wall.",
 	["THROUGH BOARDS +7"] = "Seven more through your own Folding Boards.",
 	["SHOW MOVE"] = "Counts for the rounds of the show.",

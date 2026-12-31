@@ -4,86 +4,133 @@
 ]]
 local Place = require("../../../src/shared/Config/Place")
 
+local BEHIND, OVER = 12.5, 7.5 -- studs: client/View/Camera, seen from the floor
+
 local cameras: { any } = {
 	-- The board and what one sees from it
-	{ name = "spawn", from = { 0, 7, 74 }, to = { 0, 11, 0 }, fov = 75 },
+	{ name = "spawn", from = { 0, 7, 73 }, to = { 0, 11, 0 }, fov = 75 },
 	{ name = "player", from = { 0, 7, 24 }, to = { 0, 4, -20 } },
-	{ name = "dummies", from = { 0, 6, -4 }, to = { 0, 3, -34 }, fov = 60 },
-	{ name = "corner", from = { 58, 20, 58 }, to = { 0, 2, 0 } },
+	{ name = "king", from = { 4, 7, -30 }, to = { 8, 3, -56 }, fov = 60 },
+	{ name = "corner", from = { 72, 20, 72 }, to = { 0, 2, 0 } },
 	{ name = "floor", from = { 10, 2.2, 10 }, to = { -30, 0, -20 } },
 	{ name = "sky", from = { 14, 4, 14 }, to = { 30, 34, -40 } },
-	{ name = "fallen", from = { -30, 6, 28 }, to = { -58, 5, 62 } },
+	{ name = "avenue", from = { -100, 7, 92 }, to = { 100, 4, 92 }, fov = 80 },
 
 	-- Each district from the street in front of it, then inside it
-	{ name = "tower", from = { -42, 7, -44 }, to = { 0, 32, -96 }, fov = 80 },
-	{ name = "tower-gate", from = { 4, 6, -70 }, to = { 0, 12, -100 }, fov = 80 },
-	{ name = "tower-books", from = { 46, 14, -120 }, to = { 8, 30, -96 }, fov = 80 },
-	{ name = "tower-roof", from = { 12, 63, -89 }, to = { -30, 40, -40 }, fov = 80 },
-	{ name = "hall", from = { -104, 7, -66 }, to = { -119, 10, -116 }, fov = 80 },
-	{ name = "hall-inside", from = { -118, 6, -104 }, to = { -121, 7, -140 }, fov = 85 },
-	{ name = "hall-gallery", from = { -86, 14, -98 }, to = { -140, 4, -130 }, fov = 85 },
-	{ name = "row", from = { 104, 7, -72 }, to = { 150, 12, -118 }, fov = 80 },
-	{ name = "row-studio", from = { 140, 7, -86 }, to = { 143, 8, -128 }, fov = 80 },
-	{ name = "row-cafe", from = { 108, 7, -88 }, to = { 100, 5, -124 }, fov = 80 },
-	{ name = "cafe-inside", from = { 107, 6.5, -106 }, to = { 99, 4.5, -128 }, fov = 85 },
-	{ name = "row-screens", from = { 184, 7, -88 }, to = { 181, 7, -128 }, fov = 80 },
-	{ name = "row-roofs", from = { 90, 19, -100 }, to = { 184, 22, -120 }, fov = 75 },
-	{ name = "trophy", from = { 104, 7, 6 }, to = { 146, 10, -14 }, fov = 80 },
-	{ name = "trophy-inside", from = { 158, 6, 4 }, to = { 140, 8, -26 }, fov = 85 },
-	{ name = "trophy-ring", from = { 120, 24, -14 }, to = { 160, 10, -10 }, fov = 85 },
-	{ name = "books", from = { -92, 7, 22 }, to = { -150, 14, -10 }, fov = 80 },
-	{ name = "books-top", from = { -150, 34, -26 }, to = { -70, 12, 30 }, fov = 80 },
-	{ name = "books-ribbon", from = { -152, 31, -40 }, to = { -140, 24, -110 }, fov = 80 },
-	{ name = "cold", from = { -88, 7, 118 }, to = { -130, 8, 127 }, fov = 80 },
-	{ name = "cold-back", from = { -96, 8, 78 }, to = { -136, 7, 106 }, fov = 80 },
-	{ name = "cold-inside", from = { -116, 7, 137 }, to = { -148, 6, 118 }, fov = 85 },
-	{ name = "park", from = { -2, 7, 78 }, to = { -4, 12, 152 }, fov = 80 },
-	{ name = "park-table", from = { -34, 6, 158 }, to = { -56, 4, 140 }, fov = 80 },
-	{ name = "park-pond", from = { -20, 7, 122 }, to = { -56, 1, 92 }, fov = 80 },
-	{ name = "park-bandstand", from = { -10, 14, 164 }, to = { 6, 14, 60 }, fov = 85 },
-	{ name = "training", from = { 90, 8, 104 }, to = { 146, 3, 124 }, fov = 80 },
-	{ name = "training-bay", from = { 142, 8, 116 }, to = { 116, 1, 96 }, fov = 80 },
-	{ name = "tracks", from = { 82, 7, 84 }, to = { 74, 6, -60 }, fov = 75 },
-	{ name = "tunnel", from = { 62, 7, 160 }, to = { 76, 10, 214 }, fov = 75 },
-	{ name = "stop", from = { 80, 6, 50 }, to = { 60, 5, 32 }, fov = 75 },
-	{ name = "rim", from = { -198, 13, 150 }, to = { -80, 0, -40 }, fov = 75 },
-	{ name = "drawer", from = { -58, -11, 153 }, to = { -44, -15, 140 }, fov = 85 },
-	{ name = "northwest", from = { -160, 7, -164 }, to = { -196, 3, -190 }, fov = 80 },
-	{ name = "northeast", from = { 120, 7, -164 }, to = { 190, 4, -186 }, fov = 80 },
-	{ name = "southwest", from = { -150, 7, 160 }, to = { -192, 4, 190 }, fov = 80 },
-	{ name = "southeast", from = { 100, 7, 178 }, to = { 188, 3, 188 }, fov = 80 },
-	{ name = "west", from = { -110, 7, 60 }, to = { -196, 4, 66 }, fov = 80 },
-	{ name = "east", from = { 118, 7, 44 }, to = { 196, 4, 20 }, fov = 80 },
-
+	{ name = "tower", from = { -44, 7, -98 }, to = { 0, 32, -152 }, fov = 80 },
+	{ name = "tower-gate", from = { 4, 6, -126 }, to = { 0, 12, -156 }, fov = 80 },
+	{ name = "tower-books", from = { 48, 14, -176 }, to = { 8, 30, -152 }, fov = 80 },
+	{ name = "tower-roof", from = { 12, 63, -145 }, to = { -30, 20, -54 }, fov = 80 },
+	{ name = "hall", from = { -124, 7, -78 }, to = { -152, 11, -130 }, fov = 80 },
+	{ name = "hall-inside", from = { -152, 7, -122 }, to = { -155, 7, -166 }, fov = 85 },
+	{ name = "hall-side", from = { -122, 7, -164 }, to = { -164, 6, -130 }, fov = 85 },
+	{ name = "hall-roof", from = { -116, 31, -116 }, to = { -164, 20, -160 }, fov = 85 },
+	{ name = "row", from = { 111, 7, -76 }, to = { 155, 13, -130 }, fov = 80 },
+	{ name = "row-inside", from = { 185, 7, -120 }, to = { 131, 6, -144 }, fov = 85 },
+	{ name = "row-cafe", from = { 135, 7, -128 }, to = { 123, 6, -160 }, fov = 85 },
+	{ name = "row-studio", from = { 152, 7, -124 }, to = { 152, 7, -160 }, fov = 85 },
+	{ name = "row-screens", from = { 173, 7, -126 }, to = { 178, 7, -160 }, fov = 85 },
+	{ name = "row-roofs", from = { 99, 16, -124 }, to = { 181, 24, -142 }, fov = 75 },
+	{ name = "trophy", from = { 102, 7, 12 }, to = { 150, 8, -10 }, fov = 80 },
+	{ name = "trophy-inside", from = { 150, 7, 14 }, to = { 150, 6, -30 }, fov = 85 },
+	{ name = "trophy-ring", from = { 128, 23, 4 }, to = { 170, 10, -16 }, fov = 85 },
+	{ name = "books", from = { -84, 7, 40 }, to = { -144, 14, -8 }, fov = 80 },
+	{ name = "books-ramp", from = { -144, 7, 82 }, to = { -152, 14, 0 }, fov = 80 },
+	{ name = "books-top", from = { -154, 32, -20 }, to = { -74, 12, 30 }, fov = 80 },
+	{ name = "books-ribbon", from = { -142, 31, -34 }, to = { -154, 22, -112 }, fov = 80 },
+	{ name = "cold", from = { -92, 7, 126 }, to = { -140, 8, 136 }, fov = 80 },
+	{ name = "cold-back", from = { -118, 8, 82 }, to = { -154, 7, 112 }, fov = 80 },
+	{ name = "cold-inside", from = { -128, 7, 151 }, to = { -158, 6, 120 }, fov = 85 },
+	{ name = "park", from = { 0, 7, 58 }, to = { 0, 12, 150 }, fov = 80 },
+	{ name = "park-table", from = { -74, 7, 300 }, to = { -92, 4, 312 }, fov = 80 },
+	{ name = "park-bandstand", from = { -8, 12, 160 }, to = { 2, 9, 34 }, fov = 85 },
+	{ name = "dominoes", from = { 46, 7, 141 }, to = { 52, 10, 116 }, fov = 85 },
+	{ name = "training", from = { 102, 9, 106 }, to = { 158, 3, 152 }, fov = 80 },
+	{ name = "training-bay", from = { 150, 8, 146 }, to = { 128, 1, 126 }, fov = 80 },
+	{ name = "drawer", from = { -99, -11, 318 }, to = { -85, -15, 305 }, fov = 85 },
 	-- The subway. stand: where the player is meanwhile, x, y, z; the light down there and the train depend on it.
-	{ name = "subway-west", from = { -52, 7, 36 }, to = { -92, 4, 28 }, fov = 75 },
-	{ name = "subway-north", from = { -52, 7, -172 }, to = { -36, 3, -140 }, fov = 75 },
-	{ name = "subway-northeast", from = { 192, 7, -58 }, to = { 160, 3, -71 }, fov = 75 },
-	{ name = "subway-east", from = { 80, 7, 42 }, to = { 120, 4, 29 }, fov = 75 },
-	{ name = "subway-southwest", from = { -74, 7, 160 }, to = { -112, 4, 170 }, fov = 75 },
-	{ name = "subway-southeast", from = { 72, 7, 194 }, to = { 104, 3, 180 }, fov = 75 },
-	{ name = "subway-dark", from = { -72, 8, 29 }, to = { -108, -20, 29 }, stand = { -78, 0, 29 }, fov = 75 },
-	{ name = "subway-down", from = { -108, -17, 29 }, to = { -170, -56, 10 }, stand = { -116, -31, 29 }, fov = 80 },
-	{ name = "subway-up", from = { -112, -25, 29 }, to = { -80, 2, 29 }, stand = { -108, -24, 29 }, fov = 75 },
+	{ name = "subway-west", from = { -92, 7, -44 }, to = { -128, 4, -62 }, fov = 75 },
+	{ name = "subway-north", from = { 38, 7, -170 }, to = { 58, 4, -146 }, fov = 75 },
+	{ name = "subway-east", from = { 92, 7, 73 }, to = { 128, 4, 61 }, fov = 75 },
+	{ name = "subway-southwest", from = { -98, 7, 153 }, to = { -134, 4, 167 }, fov = 75 },
+	{ name = "subway-dark", from = { -110, 7, -60 }, to = { -148, -20, -60 }, stand = { -116, 0, -60 }, fov = 75 },
+	{ name = "subway-down", from = { -148, -17, -60 }, to = { -200, -56, -40 }, stand = { -156, -31, -60 }, fov = 80 },
+	{ name = "subway-up", from = { -152, -25, -60 }, to = { -120, 2, -60 }, stand = { -148, -24, -60 }, fov = 75 },
 	{ name = "subway-hall-west", from = { -192, -52, 26 }, to = { 0, -46, 0 }, stand = { -185, -60, 24 }, fov = 75 },
 	{ name = "subway-hall-east", from = { 192, -52, -30 }, to = { 0, -46, -6 }, stand = { 185, -60, -28 }, fov = 75 },
 	{ name = "subway-hall-middle", from = { 4, -53, 74 }, to = { -10, -44, -40 }, stand = { 3, -60, 66 }, fov = 80 },
 	{ name = "subway-aisle", from = { -30, -53, -68 }, to = { 120, -46, -60 }, stand = { -22, -60, -67 }, fov = 75 },
 	{ name = "subway-bridge", from = { 60, -37, 15 }, to = { -40, -52, -14 }, stand = { 60, -45, 6 }, fov = 80 },
-	{ name = "subway-bridge-west", from = { -139, -38, 34 }, to = { -139, -50, -40 }, stand = { -139, -45, 26 }, fov = 80 },
 	{ name = "subway-under", from = { -104, -53, 60 }, to = { -150, -38, 6 }, stand = { -110, -60, 54 }, fov = 80 },
-	{ name = "subway-stairs-north", from = { -20, -52, -40 }, to = { -38, -44, -86 }, stand = { -22, -60, -45 }, fov = 75 },
-	{ name = "subway-stairs-northeast", from = { 78, -52, -44 }, to = { 130, -30, -72 }, stand = { 84, -60, -48 }, fov = 75 },
-	{ name = "subway-corridor", from = { -148, -51, 118 }, to = { -148, -54, 60 }, stand = { -148, -60, 110 }, fov = 75 },
-	{ name = "subway-landing", from = { -128, -13, 169 }, to = { -152, -26, 164 }, stand = { -134, -26, 169 }, fov = 80 },
+	{
+		name = "subway-stairs-north",
+		from = { 76, -52, -40 },
+		to = { 54, -44, -86 },
+		stand = { 72, -60, -45 },
+		fov = 75,
+	},
+	{
+		name = "subway-corridor",
+		from = { -170, -51, 104 },
+		to = { -170, -54, 46 },
+		stand = { -170, -60, 96 },
+		fov = 75,
+	},
+	{
+		name = "subway-landing",
+		from = { -150, -13, 166 },
+		to = { -174, -26, 161 },
+		stand = { -156, -26, 166 },
+		fov = 80,
+	},
 	{ name = "subway-lost", from = { 20, -52, 76 }, to = { 20, -56, 104 }, stand = { 20, -60, 80 }, fov = 75 },
 	{ name = "subway-end", from = { -120, -52, -14 }, to = { -204, -36, 0 }, stand = { -128, -60, -14 }, fov = 70 },
+	{ name = "above", from = { 0, 500, 420 }, to = { 0, 0, 40 }, fov = 62 },
+	{ name = "outside", from = { 400, 210, 400 }, to = { 0, 0, 0 }, fov = 62 },
+	{ name = "west-window", from = { 310, 60, 160 }, to = { -200, 40, -60 }, fov = 70 },
 
-	-- From above
-	{ name = "above", from = { 0, 250, 190 }, to = { 0, 0, 14 }, fov = 62 },
-	{ name = "outside", from = { 250, 120, 250 }, to = { 0, 0, 0 }, fov = 62 },
-	{ name = "west-window", from = { 190, 60, 120 }, to = { -200, 40, -60 }, fov = 70 },
+	-- Down the streets, from the eye of somebody who stands in them
+	{ name = "street1", from = { -196, 7, -216 }, to = { 200, 6, -210 }, fov = 70 },
+	{ name = "street2", from = { -216, 7, -130 }, to = { -210, 6, 200 }, fov = 70 },
+	{ name = "street3", from = { 96, 7, 300 }, to = { 90, 6, -200 }, fov = 70 },
+	{ name = "street4", from = { 208, 7, 240 }, to = { 213, 8, -200 }, fov = 70 },
+	{ name = "street5", from = { -300, 7, 212 }, to = { 200, 6, 211 }, fov = 70 },
+	{ name = "street6", from = { 180, 7, -324 }, to = { -200, 6, -322 }, fov = 70 },
+	{ name = "tunnel", from = { 200, 7, 280 }, to = { 214, 10, 338 }, fov = 75 },
+	{ name = "stop", from = { 200, 7, 222 }, to = { 212, 14, 172 }, fov = 75 },
 }
+
+-- Every house of the outer ring: from the street before it, from behind (`-back`), from within (`-inside`) and on its roof
+-- (`-roof`). As seen by somebody who looks at its front: right, up, towards them.
+local VIEWS: { { any } } = {
+	{ "", { 40, 12, 84 }, { 0, 11, 0 } },
+	{ "-back", { 58, 14, -66 }, { 0, 20, -10 } },
+	{ "-inside", { 30, 7, 32 }, { -16, 9, -10 } },
+	{ "-roof", { 32, 9, -14 }, { -24, 0, 30 }, true },
+}
+for name, district in Place.Districts :: { [string]: any } do
+	local x, z = district.At[1], district.At[2]
+	if math.max(math.abs(x), math.abs(z)) > 200 then
+		local turn = math.rad(district.Turn or 0)
+		local function at(own: { number }, up: number): { number }
+			return {
+				x + math.sin(turn) * own[3] + math.cos(turn) * own[1],
+				own[2] + up,
+				z + math.cos(turn) * own[3] - math.sin(turn) * own[1],
+			}
+		end
+		for _, view in VIEWS do
+			local up = if view[4] then district.Top else 0
+			table.insert(cameras, {
+				name = string.lower(name) .. view[1],
+				from = at(view[2], up),
+				to = at(view[3], up),
+				stand = if view[1] == "-inside" then at({ 24, 0, 24 }, 0) else nil, -- the lamps in there depend on it
+				fov = 75,
+			})
+		end
+	end
+end
 
 -- What somebody sees who has just come back at each of the spawn points: over the shoulder, looking at the middle.
 for i, spawn in Place.Spawns do
@@ -94,6 +141,19 @@ for i, spawn in Place.Spawns do
 		from = { x + x / far * 11, 7.5, z + z / far * 11 },
 		to = { x - x / far * 20, 5.5, z - z / far * 20 },
 		fov = 75,
+	})
+end
+
+-- A player at each of the twenty places, from the game's own camera.
+for i, place in require("./places") :: { { any } } do
+	local x, z, to = place[2], place[3], place[4]
+	local far = math.sqrt((to[1] - x) ^ 2 + (to[2] - z) ^ 2)
+	local wx, wz = (to[1] - x) / far, (to[2] - z) / far
+	table.insert(cameras, {
+		name = `place{i}`,
+		from = { x - wx * BEHIND, OVER, z - wz * BEHIND },
+		to = { x + wx * 12, 5, z + wz * 12 },
+		fov = 70,
 	})
 end
 

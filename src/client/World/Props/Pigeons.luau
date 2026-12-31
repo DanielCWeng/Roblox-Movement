@@ -12,8 +12,8 @@ type Wing = { Part: BasePart, Side: number }
 type Bird = { Model: Model, Wings: { Wing }, Home: CFrame, Gone: number, Phase: number }
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
-local park = Config.Place.Districts.Park.At
-local TABLE = Vector3.new(park[1] - 43, 3.8, park[2] + 13) -- its top: server/World/Districts/Park
+local PARK = Config.Place.Park
+local TABLE = Vector3.new(PARK.Table[1], PARK.TableHeight, PARK.Table[2])
 local SCARE = 11 -- studs
 local AWAY = 9 -- seconds until they dare to come back
 local FLIGHT = 1.6 -- seconds up or down

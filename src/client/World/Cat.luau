@@ -5,6 +5,7 @@
 	Every ten minutes it walks past above; then only its tail hangs into the picture and the notebooks are empty.
 ]]
 
+local Backdrop = require("./Backdrop")
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Build = require("../Model/Build")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -19,7 +20,7 @@ local AWAY = CFrame.new(0, 5000, 0)
 local WALK = { EverySeconds = 600, Lasts = 22, Links = 14, Link = 24, Width = 26, Leaves = 2.5 }
 
 -- Its bed: on top of the notebooks, looking at the town. Studs from the middle of the room.
-local BED = CFrame.new(-84, 29, 350) * CFrame.Angles(0, math.rad(-13), 0)
+local BED = CFrame.new(Vector3.new(-84, 29, 350) * Backdrop.Scale) * CFrame.Angles(0, math.rad(-13), 0)
 -- Seconds: hears it, is in the air, stares, gets bored, sleeps again.
 local HEARS, FLIES, STARES, CALMS = 0.22, 0.95, 5, 2.4
 local JUMP = 62 -- studs. For a cat of this size that is a metre.
@@ -39,7 +40,7 @@ local function walking(parent: Instance): (number, CFrame) -> ()
 	local bench = Bench.new(parent, CFrame.identity, 1)
 	local parts: { BasePart } = {}
 	for i = 1, WALK.Links do
-		parts[i] = bench:ball(WALK.Width - i * 0.7, AWAY, if i > WALK.Links - 3 then TIP else FUR, {
+		parts[i] = bench:ball((WALK.Width - i * 0.7) * Backdrop.Scale, AWAY, if i > WALK.Links - 3 then TIP else FUR, {
 			Drawn = true,
 			Shadow = false,
 			Material = Enum.Material.Fabric,
@@ -60,11 +61,11 @@ local function walking(parent: Instance): (number, CFrame) -> ()
 		away = false
 		local t = since / WALK.Lasts
 		local down = math.sin(t * math.pi) ^ 0.5
-		local at = Vector3.new(-60 + t * 160, 470 + (1 - down) * 340, -300)
+		local at = Vector3.new(-60 + t * 160, 470 + (1 - down) * 340, -300) * Backdrop.Scale
 		local lean = 0
 		for i, part in parts do
 			lean += math.sin(now * 1.5 - i * 0.42) * 0.09
-			at += Vector3.new(math.sin(lean), -math.cos(lean), 0) * WALK.Link * 0.8
+			at += Vector3.new(math.sin(lean), -math.cos(lean), 0) * WALK.Link * 0.8 * Backdrop.Scale
 			part.CFrame = origin * CFrame.new(at)
 		end
 	end

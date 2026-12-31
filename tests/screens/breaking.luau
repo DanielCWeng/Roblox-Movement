@@ -32,12 +32,12 @@ end
 
 local function front(): Plan
 	local blows = {}
-	for i, x in { -111, -125, -138, -98 } do
-		table.insert(blows, { After = i * 0.35, At = Vector3.new(x, 6, -87.5), Power = 2 })
+	for i, x in { -140, -164, -188, -116 } do
+		table.insert(blows, { After = i * 0.35, At = Vector3.new(x, 6, -115.5), Power = 2 })
 	end
 	return {
-		From = Vector3.new(-112, 0, -58),
-		Look = Vector3.new(-120, 9, -92),
+		From = Vector3.new(-146, 0, -80),
+		Look = Vector3.new(-152, 13, -118),
 		Blows = blows,
 		Times = { 0, 0.8, 1.6, 2.2, 2.5, 2.8, 3.4, 6 },
 	}
@@ -45,34 +45,33 @@ end
 
 local function cafe(): Plan
 	return {
-		From = Vector3.new(120, 0, -74),
-		Look = Vector3.new(106, 7, -112),
+		From = Vector3.new(96, 0, -92),
+		Look = Vector3.new(124, 10, -140),
 		Blows = {
-			{ After = 0.2, At = Vector3.new(115, 5, -108), Power = 2 },
-			{ After = 0.8, At = Vector3.new(115, 5, -118), Power = 3 },
-			{ After = 1.2, At = Vector3.new(115, 5, -106), Power = 3 },
-			{ After = 1.6, At = Vector3.new(102, 5, -130), Power = 3 },
-			{ After = 1.9, At = Vector3.new(96, 5, -130), Power = 3 },
-			{ After = 2, At = Vector3.new(110, 5, -130), Power = 3 },
+			{ After = 0.2, At = Vector3.new(113, 5, -124), Power = 2 },
+			{ After = 0.8, At = Vector3.new(113, 5, -136), Power = 3 },
+			{ After = 1.2, At = Vector3.new(113, 5, -150), Power = 3 },
+			{ After = 1.6, At = Vector3.new(113, 5, -164), Power = 3 },
+			{ After = 1.9, At = Vector3.new(120, 5, -174), Power = 3 },
+			{ After = 2, At = Vector3.new(133, 5, -174), Power = 3 },
 		},
 		Times = { 0, 0.45, 1, 1.5, 2.6, 3, 3.5, 7 },
 	}
 end
 
 local PLANS: { { Name: string, Plan: Plan } } = {
-	{ Name = "wood", Plan = strip(Vector3.new(-134, 4.5, -146.4), Vector3.new(-129, 0, -157)) },
-	{ Name = "paper", Plan = strip(Vector3.new(129, 4.5, -112), Vector3.new(118.5, 0, -107)) },
-	{ Name = "stone", Plan = strip(Vector3.new(-138, 4.5, 103.6), Vector3.new(-133, 0, 92)) },
-	{ Name = "column", Plan = strip(Vector3.new(-125, 5, -89), Vector3.new(-119, 0, -76), 4) },
-	{ Name = "fence", Plan = strip(Vector3.new(116, 2, 77.3), Vector3.new(121, 0, 66)) },
-	{ Name = "metal", Plan = strip(Vector3.new(-12, 56.5, -88), Vector3.new(-9, 55.5, -97), 0) },
+	{ Name = "wood", Plan = strip(Vector3.new(-134, 4.5, -172), Vector3.new(-129, 0, -183)) },
+	{ Name = "paper", Plan = strip(Vector3.new(113, 4.5, -140), Vector3.new(101, 0, -135)) },
+	{ Name = "stone", Plan = strip(Vector3.new(-164, 4.5, 112), Vector3.new(-159, 0, 100)) },
+	{ Name = "column", Plan = strip(Vector3.new(-140, 5, -116), Vector3.new(-134, 0, -103), 4) },
+	{ Name = "metal", Plan = strip(Vector3.new(-12, 56.5, -144), Vector3.new(-9, 55.5, -153), 0) },
 	{
 		Name = "thrown",
 		Plan = {
-			From = Vector3.new(-128, 0, 84),
-			Look = Vector3.new(-138, 4, 105),
+			From = Vector3.new(-154, 0, 92),
+			Look = Vector3.new(-164, 4, 113),
 			Blows = {},
-			Thrown = { From = Vector3.new(-138, 0, 95), Way = Vector3.zAxis, Distance = 28 },
+			Thrown = { From = Vector3.new(-164, 0, 103), Way = Vector3.zAxis, Distance = 28 },
 			Times = { 0, 0.1, 0.2, 0.3, 0.4, 0.6, 1, 2 },
 		},
 	},

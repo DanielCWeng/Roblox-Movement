@@ -38,6 +38,17 @@ button, and to the button where one looks for it.
 - With shift lock the camera stands a little further right and higher, so that you look past your own back.
 - Some moves keep out of the way by themselves now: Bored King's tables stand at his corners, his chair is lower; Quiet Prodigy's king is made of light one can see through; Wild Card's press stands on both sides.
 
+**A new town on the same table**
+- The map is a town now, nearly three times as large as before: long straight streets from rim to rim, two rings of houses on both sides of them, blocks one can run around, three squares. In the middle still just a chessboard, and nothing on it.
+- Nothing lies at your feet any more. What was small and charming stands on the rim, on roofs and on walls. A dash, a string or a launch ends at a wall or not at all.
+- Seventeen new houses around the old ones: a card index one can climb inside, a radio that has played the same study since 1974, a globe, a pencil pot to fight in, a tin without biscuits, a camera that has seen everything. The old houses have grown: higher, with larger rooms.
+- In one of the squares stands a house of cards, three storeys high. Knock it down; it builds itself again.
+- Rooms are single great halls with doorways a fight goes through without noticing. Walls, roofs and floors break and grow back, as before.
+- Every roof can be reached by a ramp or a row of boxes behind the house, and fought on. Rulers lead from roof to roof over the streets.
+- The Rook Express runs in a circle: south in the east, back north in the west. On its roof one sees the whole town.
+- Everything is calmer: one light ground for the streets, a green one for the blocks, softer colours for houses and study, less deep shade, no grain under the fighters.
+- A blow into the ground leaves a crater of a few large slabs in the colour of the floor.
+
 **What the first evening in Roblox Studio showed**
 - A full bar outlives a K.O. again: come back, press G. The same goes for your points, the card Night Magician has drawn and skills that are locked.
 - Opening your domain in a practice bay no longer ends your awakening. The bay's help still ends when you walk out.

@@ -56,6 +56,8 @@ return function(args: any)
 		end
 	end
 	local width = args:number("width", 1280)
+	-- A few cameras get a picture each, unless one file is named for all of them.
+	local each = #wanted == 1 or (#wanted <= 3 and args.options.out == nil)
 	local cells = {}
 	for _, c in wanted do
 		stand(c.stand)
@@ -67,11 +69,11 @@ return function(args: any)
 			height = math.round(width * 9 / 16),
 		})
 		table.insert(cells, { frame = frame, label = c.name })
-		if #wanted <= 3 then
+		if each then
 			stage:still(args:text("out", `out/map-{c.name}.png`), cells[#cells])
 		end
 	end
-	if #wanted > 3 then
+	if not each then
 		stage:sheet(
 			args:text("out", "out/map.png"),
 			cells,

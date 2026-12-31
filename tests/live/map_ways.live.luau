@@ -15,16 +15,17 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local TOPS = {
 	{ "ClockTower", Place.Tower.Terrace },
 	{ "ClockTower", Place.Tower.Roof },
-	{ "TournamentHall", 8 },
-	{ "TournamentHall", 22 },
-	{ "StudioRow", 13 },
-	{ "StudioRow", 21 },
-	{ "StudioRow", 29 },
-	{ "TrophyHall", 18 },
-	{ "BookStacks", 26 },
-	{ "ColdHall", 16 },
-	{ "Park", 9 },
+	{ "StudioRow", 24 },
+	{ "StudioRow", 32 },
+	{ "BookStacks", 12 },
+	{ "BookStacks", 24 },
+	{ "Park", Place.Park.StageHeight },
 }
+for name, district in Place.Districts do
+	if not district.Open and name ~= "ClockTower" then
+		table.insert(TOPS, { name, district.Top })
+	end
+end
 
 return function(T: any)
 	-- What is broken stays broken.
@@ -39,7 +40,11 @@ return function(T: any)
 		breaks.smash({ breaks.named("LooseBoards") }, Vector3.zero, 1, nil)
 	end)
 	arena:frames(5) -- they come off with the next step
-	local walker = Walker.new(arena.server)
+	-- Over the ceilings of the subway there is nothing: RescueSystem has whoever slips out there back in a room at once.
+	local walker = Walker.new(arena.server, function(at)
+		return at.Y > -Place.Table.Depth or underground.at(at, Place.Rescue.Slack) ~= nil
+	end)
+	print(`  {#walker.spots} places a body fits on`)
 	local board = walker:at(6, 6)
 	walker:explore(board)
 
@@ -50,7 +55,7 @@ return function(T: any)
 		for i, spawn in spawns do
 			for x = -4, 4, 2 do
 				for z = -4, 4, 2 do
-					local hit = walker:floor(spawn[1] + x, 40, spawn[2] + z)
+					local hit = walker:floor(spawn[1] + x, 20, spawn[2] + z) -- from under the bridges
 					T.near(hit.Position.Y, 0, 0.7, `spawn {i}: the ground`)
 					T.truthy(
 						walker:free(spawn[1] + x, hit.Position.Y, spawn[2] + z),
@@ -67,6 +72,7 @@ return function(T: any)
 	end)
 
 	T.it("every height the map promises can be reached", function()
+		local wrong = {}
 		for _, top in TOPS do
 			local district = Place.Districts[top[1]]
 			local count = 0
@@ -80,20 +86,17 @@ return function(T: any)
 					count += 1
 				end
 			end
-			T.truthy(count >= 5, `{top[1]} at {top[2]}: {count} spots`)
+			if count < 5 then
+				table.insert(wrong, `{top[1]} at {top[2]}: {count} spots`)
+			end
 		end
+		T.eq(table.concat(wrong, "\n"), "")
 	end)
-
-	-- Over the ceilings of the subway there is nothing: RescueSystem has whoever slips out there back in a room at once.
-	local function rescued(spot: any): boolean
-		local at = Vector3.new(spot.X, spot.Y + 3, spot.Z)
-		return at.Y <= -Place.Table.Depth and underground.at(at, Place.Rescue.Slack) == nil
-	end
 
 	T.it("nobody can get stuck", function()
 		local wrong = {}
 		for _, spot in walker.spots do
-			if spot.Reached and not spot.Back and not rescued(spot) and not walker:escapes(spot) then
+			if spot.Reached and not spot.Back and not walker:escapes(spot) then
 				table.insert(wrong, `{spot.X}, {spot.Y}, {spot.Z} on {spot.Part:GetFullName()}`)
 			end
 		end
@@ -157,14 +160,8 @@ return function(T: any)
 				T.truthy(free >= all * 0.85, `{z} from the track, side {side}: {free} of {all} free`)
 			end
 		end
-		local decks = table.clone(plan.Bridges.Over)
-		for _, way in arena:get("Core.WaysDown").all() do
-			if way.Bridge then
-				table.insert(decks, way.Bridge.X)
-			end
-		end
-		T.eq(#decks, 4)
-		for _, x in decks do
+		T.eq(#plan.Bridges.Over, 4)
+		for _, x in plan.Bridges.Over do
 			for z = -12, 12, 4 do
 				local hit = walker:floor(x, floor + plan.Bridges.Height + 5, z)
 				T.near(hit.Position.Y, floor + plan.Bridges.Height, 0.1, `bridge at {x}, {z}`)
@@ -198,7 +195,7 @@ return function(T: any)
 		local edge = Place.Table.HalfSize + Place.Table.RimWidth + Place.Express.Tunnel + 10
 		for turn = 0, 3 do
 			local out = CFrame.Angles(0, turn * math.pi / 2, 0)
-			for along = -200, 200, 4 do
+			for along = 4 - Place.Table.HalfSize, Place.Table.HalfSize - 4, 4 do
 				for _, high in { 1.5, 4, 8, 13, 20, 60, 120, 155 } do
 					local from = out * Vector3.new(along, high, -(Place.Table.HalfSize - 12))
 					local way = out:VectorToWorldSpace(Vector3.new(0, 0, -(edge - Place.Table.HalfSize + 12)))

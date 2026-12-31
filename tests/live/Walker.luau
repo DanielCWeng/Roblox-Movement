@@ -7,6 +7,7 @@
 local roblox = require("@lune/roblox")
 
 local Feel = require("../../src/shared/Config/Feel")
+local Place = require("../../src/shared/Config/Place")
 local Instances = require("../../tools/viewer/lib/Instances")
 local Shapes = require("../../tools/viewer/lib/Shapes")
 
@@ -14,7 +15,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local DATA = Instances.Fields.data
 
 local STEP = 3 -- studs between two points of the grid
-local HALF = 198
+local HALF = Place.Table.HalfSize - 6
 local GRAVITY = 196.2
 local SKY = 150
 local DEEP = -66 -- under the bed of the subway
@@ -52,8 +53,9 @@ export type Spot = {
 	Part: any,
 	Out: { Spot },
 	Into: { Spot },
-	Reached: boolean?,
-	Back: boolean?,
+	Reached: number?, -- the how-manieth spot one got to
+	Back: number?,
+	Tried: number?, -- so many were reached when somebody last tried to leap here
 }
 
 -- Only looks where it is told to: `free` and `floor`, without the grid.
@@ -72,8 +74,10 @@ function Walker.eye(machine: any): any
 	return self
 end
 
-function Walker.new(machine: any): any
+-- counts: is this place (a body over a floor) one anybody could be at? The others aren't looked at.
+function Walker.new(machine: any, counts: ((any) -> boolean)?): any
 	local self = Walker.eye(machine)
+	self.counts = counts
 	self:survey()
 	self:join()
 	return self
@@ -110,7 +114,8 @@ function Walker:survey()
 					break
 				end
 				local y = hit.Position.Y
-				if hit.Normal.Y > WALKABLE and self:free(x, y, z) then
+				local counts = not self.counts or self.counts(Vector3.new(x, y + 3, z))
+				if counts and hit.Normal.Y > WALKABLE and self:free(x, y, z) then
 					local spot: Spot = { X = x, Y = y, Z = z, I = i, K = k, Part = hit.Instance, Out = {}, Into = {} }
 					table.insert(column, spot)
 					table.insert(self.spots, spot)
@@ -163,16 +168,23 @@ function Walker:passes(a: Spot, b: Spot): boolean
 	return self:free((a.X + b.X) / 2, high, (a.Z + b.Z) / 2)
 end
 
+local HALF_AROUND = { { 1, -1 }, { 1, 0 }, { 1, 1 }, { 0, 1 } } -- the other half has looked at these already
+
 function Walker:join()
 	for _, spot in self.spots do
-		for di = -1, 1 do
-			for dk = -1, 1 do
-				if di ~= 0 or dk ~= 0 then
-					for _, other in self:column(spot.I + di, spot.K + dk) do
-						if self:passes(spot, other) then
-							link(spot, other)
-						end
-					end
+		for _, way in HALF_AROUND do
+			for _, other in self:column(spot.I + way[1], spot.K + way[2]) do
+				local there = self:passes(spot, other)
+				if there then
+					link(spot, other)
+				end
+				-- On the level the way back is the same one.
+				local back = there
+				if math.abs(other.Y - spot.Y) > STAIR then
+					back = self:passes(other, spot)
+				end
+				if back then
+					link(other, spot)
 				end
 			end
 		end
@@ -190,17 +202,21 @@ function Walker:at(x: number, z: number): Spot?
 	return lowest
 end
 
+local marked = 0
+
 local function flood(from: Spot, ways: string, mark: string)
 	if (from :: any)[mark] then
 		return
 	end
 	local queue = { from }
-	(from :: any)[mark] = true
+	marked += 1
+	(from :: any)[mark] = marked
 	local head = 1
 	while queue[head] do
 		for _, nextOne in (queue[head] :: any)[ways] do
 			if not nextOne[mark] then
-				nextOne[mark] = true
+				marked += 1
+				nextOne[mark] = marked
 				table.insert(queue, nextOne)
 			end
 		end
@@ -263,9 +279,11 @@ function Walker:explore(from: Spot)
 		return a[1] ^ 2 + a[2] ^ 2 < b[1] ^ 2 + b[2] ^ 2
 	end)
 	local function leapTo(spot: Spot): boolean
+		local before = spot.Tried or 0
+		spot.Tried = marked
 		for _, way in around do
 			for _, other in self:column(spot.I + way[1], spot.K + way[2]) do
-				if other.Reached and self:leaps(other, spot) then
+				if other.Reached and other.Reached > before and self:leaps(other, spot) then
 					link(other, spot)
 					flood(spot, "Out", "Reached")
 					return true
@@ -290,7 +308,7 @@ function Walker:escapes(from: Spot): boolean
 	if not from.Back and self:creeps(from) then
 		flood(from, "Into", "Back")
 	end
-	return from.Back == true
+	return from.Back ~= nil
 end
 
 function Walker:creeps(from: Spot): boolean

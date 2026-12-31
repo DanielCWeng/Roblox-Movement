@@ -7,7 +7,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local ROOM = Config.Place.Districts.ColdHall.At
-local AT = Vector3.new(ROOM[1] - 5.6, 0, ROOM[2]) -- server/World/Districts/ColdHall keeps the place free
+local AT = Vector3.new(ROOM[1] - 5.6, 0, ROOM[2] + Config.Place.ColdRoom.Table) -- server/World/Districts/ColdHall keeps the place free
 local NOTICES = 30
 local EASE = 2.2 -- per second
 

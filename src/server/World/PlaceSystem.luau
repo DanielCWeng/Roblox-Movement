@@ -1,7 +1,8 @@
 --!strict
 --[[
 	PlaceSystem: builds the town on the table when the server starts. The plan is Config.Place, the design docs/v3/MAP.md.
-	Each district is a file in Districts/, named like its key in Config.Place.Districts, that returns a function(folder, at).
+	Each district is a file in Districts/ or Districts/Houses/, named like its key in Config.Place.Districts, that returns a
+	function(folder, at).
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -10,13 +11,14 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local ALWAYS_THERE = { Board = true, ClockTower = true, Tracks = true, Subway = true }
 local EMPTY = { Ground = true, Rim = true, Board = true }
 -- Not districts, but built the same way, around the middle of the table.
-local EVERYWHERE = { "Ground", "Rim", "Tracks", "Fill", "Drawer", "Riddles", "Subway" }
+local EVERYWHERE = { "Ground", "Rim", "Tracks", "Spans", "Corners", "Drawer", "Riddles", "Subway" }
 
 local function build(place: Instance, name: string, at: CFrame)
 	if Config.Place.Empty and not EMPTY[name] then
 		return
 	end
-	local module = script.Parent.Districts:FindFirstChild(name)
+	local districts = script.Parent.Districts
+	local module = districts:FindFirstChild(name) or districts.Houses:FindFirstChild(name)
 	if not module then
 		return
 	end
@@ -41,7 +43,8 @@ return {
 			build(place, name, CFrame.identity)
 		end
 		for key, district in Config.Place.Districts do
-			build(place, key, CFrame.new(district.At[1], 0, district.At[2]))
+			local turn = CFrame.Angles(0, math.rad(district.Turn or 0), 0)
+			build(place, key, CFrame.new(district.At[1], 0, district.At[2]) * turn)
 		end
 		place.Parent = workspace
 	end,

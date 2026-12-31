@@ -1,6 +1,6 @@
 --[[
-	The six ways down, walked by a player's own body with W pressed: down and up again without a stop. And the one place the
-	Walker's grid is too coarse for: the table in the middle of the Cold Room, which one simply steps off.
+	The ways down, walked by a player's own body with W pressed: down and up again without a stop. And the one place the
+	Walker's grid is too coarse for: the table in the Cold Room, which one simply steps off.
 	map_ways asks where one could get to; this one goes there.
 ]]
 
@@ -83,7 +83,7 @@ return function(T: any)
 	T.it("from the table in the Cold Room one steps off, whichever way", function()
 		local at = Place.Districts.ColdHall.At
 		for _, look in { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis } do
-			runner:start(Vector3.new(at[1], TABLE_HIGH, at[2]), look)
+			runner:start(Vector3.new(at[1], TABLE_HIGH, at[2] + Place.ColdRoom.Table), look)
 			runner:script("0 W:1.6, 1 A:0.9") -- two of the ways end on a chair, which one leaves sideways
 			local lowest = math.huge
 			for _ = 1, 125 do

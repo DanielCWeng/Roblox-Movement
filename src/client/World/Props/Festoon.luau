@@ -8,12 +8,12 @@ type Lamp = { Part: BasePart, At: Vector3, Phase: number }
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
-local POSTS, RADIUS, HIGH = 6, 25, 14
+local PARK = Config.Place.Park
+local POSTS, RADIUS, HIGH = 6, PARK.StageWidth / 2 + 5, 17
 local LAMPS = 5 -- between two posts
 local SAG = 2.6
 
-local park = Config.Place.Districts.Park.At
-local MIDDLE = Vector3.new(park[1] + 6, 0, park[2] + 18) -- the hill: server/World/Districts/Park
+local MIDDLE = Vector3.new(PARK.Stage[1], 0, PARK.Stage[2])
 
 return {
 	At = MIDDLE,

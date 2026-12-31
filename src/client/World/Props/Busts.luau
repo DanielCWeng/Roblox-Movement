@@ -20,7 +20,7 @@ local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 local HALL = Config.Place.Districts.TrophyHall.At
 local NICHES = 7
-local OUT = 21 -- studs from the middle: a step before the columns
+local OUT = 31 -- studs from the middle: a step before the columns
 local ANGLES = { 15, 345, 105, 255, 165, 45, 315 } -- of the columns, in the order in which they are filled
 local PILLAR = 3.2
 local HIGH = 3.6 -- the piece on it

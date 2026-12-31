@@ -118,8 +118,8 @@ local uses: { [string]: (Fighter, BasePart) -> () } = {
 		for _, part in hatch do
 			if part:GetAttribute("Kind") == "Hatch" then
 				local at = (part :: BasePart).Position
-				local away = Vector3.new(at.X - park[1], 0, 0).Unit
-				Fighters.place(fighter, CFrame.new(Vector3.new(at.X, 0, at.Z) + away * 9 - Vector3.new(0, 0, 4)))
+				local toPark = Vector3.new(park[1] - at.X, 0, 0).Unit
+				Fighters.place(fighter, CFrame.new(Vector3.new(at.X, 0, at.Z) + toPark * 9 - Vector3.new(0, 0, 4)))
 			end
 		end
 	end,
@@ -205,8 +205,8 @@ local function rooks()
 	Things.add({
 		Arena = "Town",
 		At = home,
-		Radius = 2.4,
-		Height = 8,
+		Radius = PLAN.CornerRooks.Height * 0.28,
+		Height = PLAN.CornerRooks.Height,
 		Struck = function(by, _, at)
 			if straight or by.Root.Position.Z < home.Position.Z then
 				return -- it leans to the south: from the other side one only makes it worse

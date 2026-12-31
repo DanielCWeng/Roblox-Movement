@@ -42,7 +42,11 @@ return function(T: any)
 	local vault = runner.stage:module(runner.player, "Control.Vault")
 	local random = runner.client.globals.Random.new(Place.Seed)
 	runner:everywhere()
-	local walker = Walker.new(runner.client)
+	local underground = runner.stage:module(runner.player, "Shared.Core.Underground")
+	-- Under the table only in the rooms, not on top of them.
+	local walker = Walker.new(runner.client, function(at)
+		return at.Y > GROUND or underground.at(at, 0) ~= nil
+	end)
 
 	local function direction(): any
 		local angle = random:NextNumber(0, 2 * math.pi)
@@ -52,13 +56,9 @@ return function(T: any)
 		return Vector3.new(spot.X, spot.Y, spot.Z)
 	end
 
-	-- Floors with something beside them: an edge, a wall, a gap. Under the table only in the rooms, not on top of them.
-	local underground = runner.stage:module(runner.player, "Shared.Core.Underground")
+	-- Floors with something beside them: an edge, a wall, a gap.
 	local edges = {}
 	for _, spot in walker.spots do
-		if spot.Y < GROUND and not underground.at(feetOn(spot) + Vector3.yAxis, 0) then
-			continue
-		end
 		local level = 0
 		for di = -1, 1 do
 			for dk = -1, 1 do
@@ -130,7 +130,7 @@ return function(T: any)
 		end
 		runner:everywhere()
 		print(`  {ways} ways over something, {#tight} of them tight`)
-		T.truthy(ways > LOOKS / 40, "hardly any way found")
+		T.truthy(ways >= 100, "hardly any way found") -- the ground is empty, so there are few
 		T.eq(table.concat(wrong, "\n"), "")
 	end)
 

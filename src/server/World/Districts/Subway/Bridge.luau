@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Bridge: over the track, from platform to platform or from a landing of the stairs. Flat enough to fight on; its rails
+	Bridge: over the track, from platform to platform. Flat enough to fight on; its rails
 	give way, and under it is the roof of the train, when it comes. y = 0 is the platform.
 ]]
 
@@ -16,6 +16,7 @@ local HALF = BRIDGE.Width / 2
 local STEPS = math.round(BRIDGE.Height / STAIRS.Rise)
 local DECK = 1.2
 local RAIL = 3
+local HEADROOM = 6.5 -- under the stairs; where it is lower they are solid, so that nobody crawls in there
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local PLAIN: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 local FALL = math.atan(STAIRS.Rise / STAIRS.Tread)
@@ -33,12 +34,16 @@ end
 -- Down to a platform; the bench stands under the edge of the deck and looks away from the track.
 local function steps(bench: Bench)
 	for i = 1, STEPS - 1 do
+		local top, thick = BRIDGE.Height - STAIRS.Rise * i, STAIRS.Rise * 1.5
+		if top - thick < HEADROOM then
+			thick = top
+		end
 		bench:stand(
 			BRIDGE.Width,
-			STAIRS.Rise * 1.5,
+			thick,
 			STAIRS.Tread + 0.1,
 			0,
-			BRIDGE.Height - STAIRS.Rise * (i + 1.5),
+			top - thick,
 			-(i - 0.5) * STAIRS.Tread,
 			"Maple",
 			{ Vary = true, Shadow = false }
@@ -82,17 +87,6 @@ function Bridge.over(bench: Bench, x: number)
 	deck(bench, x, -half, half, { -half + 1.4, half - 1.4 })
 	steps(bench:at(x, 0, -half))
 	steps(bench:at(x, 0, half, 180))
-end
-
--- From a landing of the stairs on one side of the track to the platform on the other.
-function Bridge.from(bench: Bench, x: number, side: number, landing: Cut.Box)
-	local near = if side > 0 then landing[2] else landing[4]
-	local far = -side * BRIDGE.Half
-	deck(bench, x, math.min(near, far), math.max(near, far), { -side * (BRIDGE.Half - 1.4) })
-	steps(bench:at(x, 0, far, if side > 0 then 0 else 180))
-	-- Behind whoever comes over it, the landing has a rail as well.
-	local back = if side > 0 then landing[4] else landing[2]
-	bench:stand(landing[3] - landing[1], RAIL, 1, x, BRIDGE.Height, back + side * 0.5, "Ivory", PLAIN)
 end
 
 return Bridge

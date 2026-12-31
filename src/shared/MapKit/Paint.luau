@@ -3,8 +3,8 @@
 	Paint: the colours and materials the map may use. docs/v3/ART.md, sections 2 and 3.
 
 	A paint is a palette name with a shade: "Maple" is the colour itself, "Maple+" and "Maple++" are 15 and 30 % towards
-	Ivory, "Maple-" and "Maple--" 20 and 40 % towards Ink. Nothing on the map has any other colour, so a new palette
-	repaints the whole place.
+	Ivory, "Maple-" and "Maple--" 20 and 40 % towards Ink. The map has the names of the palette in softer tones of its own
+	(Config.Place.Paints). Nothing on it has any other colour, so changing those repaints the whole place.
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -17,7 +17,8 @@ local function rgb(color: { number }): Color3
 	return Color3.fromRGB(color[1], color[2], color[3])
 end
 
-local IVORY, INK = rgb(Config.Art.Colors.Ivory), rgb(Config.Art.Colors.Ink)
+local PAINTS = Config.Place.Paints
+local IVORY, INK = rgb(PAINTS.Ivory), rgb(PAINTS.Ink)
 
 local SHADES: { [string]: { any } } = {
 	[""] = { IVORY, 0 },
@@ -38,12 +39,9 @@ local MATERIALS: { [string]: Enum.Material } = {
 local BRASS_SHINE = 0.12
 
 local colors: { [string]: Color3 } = {}
-for name, color in Config.Art.Colors :: { [string]: { number } } do
+for name, color in PAINTS do
 	colors[name] = rgb(color)
 end
-colors.Plaster = rgb(Config.Place.Paints.Plaster)
-colors.Lamp = rgb(Config.Place.Paints.Lamp)
-colors.ColdLamp = rgb(Config.Place.Paints.ColdLamp)
 
 local mixed: { [string]: Color3 } = {}
 
@@ -82,7 +80,7 @@ end
 
 -- Neighbouring boards differ a little: amount from -1 to 1 is a few percent darker or lighter.
 function Paint.vary(color: Color3, amount: number): Color3
-	return color:Lerp(if amount > 0 then IVORY else INK, math.abs(amount) * Config.Place.Paints.Vary)
+	return color:Lerp(if amount > 0 then IVORY else INK, math.abs(amount) * Config.Place.PaintVary)
 end
 
 return Paint

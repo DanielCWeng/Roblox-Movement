@@ -16,8 +16,7 @@ export type WayDown = {
 	Flights: { Flight },
 	Floors: { Floor },
 	Hole: Box, -- in the table, walls included
-	Pit: Box, -- what of the street it takes: hole, apron and parapet
-	Bridge: { X: number, Side: number }?, -- where a bridge begins at it, on which side of the track
+	Pit: Box, -- what of the street it takes: hole, apron and sleeve
 }
 
 local PLAN = Place.Subway
@@ -50,7 +49,6 @@ local function wayDown(plan: any): WayDown
 		Floors = {},
 		Hole = WaysDown.strip(x, z, way, 0, STAIRS.Open, walls),
 		Pit = WaysDown.strip(sx, sz, way, 0, STAIRS.Apron + STAIRS.Open + STAIRS.Wall, walls),
-		Bridge = nil,
 	}
 	local deep = -PLAN.Floor
 	if plan.Turn then
@@ -72,19 +70,6 @@ local function wayDown(plan: any): WayDown
 				Box = { cx - HALF, math.min(footZ, wall), cx + HALF, math.max(footZ, wall) },
 			},
 		}
-	elseif plan.Bridge then
-		local first = flight(x, 0, z, way, deep - PLAN.Bridges.Height)
-		local lx = x + way[1] * first.Run
-		local footX = lx + way[1] * STAIRS.Landing
-		own.Flights = { first, flight(footX, PLAN.Floor + PLAN.Bridges.Height, z, way, PLAN.Bridges.Height) }
-		own.Floors = {
-			{
-				Kind = "Landing",
-				Y = PLAN.Floor + PLAN.Bridges.Height,
-				Box = WaysDown.strip(lx, z, way, 0, STAIRS.Landing, HALF),
-			},
-		}
-		own.Bridge = { X = (lx + footX) / 2, Side = math.sign(z - PLAN.Line.Z) }
 	else
 		own.Flights = { flight(x, 0, z, way, deep) }
 	end

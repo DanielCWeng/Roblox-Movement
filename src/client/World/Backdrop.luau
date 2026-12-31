@@ -17,6 +17,10 @@ local WOOD: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Mate
 local CLOTH: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Fabric }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 
+-- Everything here is measured for a table of this half size, and stretched with the real one.
+local DRAWN_FOR = 204
+local LARGEST = 2000 -- studs: Roblox knows no longer part than 2048
+
 local DESK = -21 -- the desk under the table, deep enough for the drawer (Config.Place.Drawer) in between
 local HOLE = 206 -- half of the hole in the desk
 local FLOOR, CEILING = -430, 500
@@ -257,7 +261,35 @@ local function giants(folder: Instance, origin: CFrame)
 	end
 end
 
-local Backdrop = {}
+local Backdrop = {
+	Scale = Config.Place.Table.HalfSize / DRAWN_FOR,
+}
+
+-- Makes the room as large as its table needs it. What gets too long for one part becomes two.
+local function stretch(model: Model, by: number)
+	for _, item in model:GetDescendants() do
+		if item:IsA("ParticleEmitter") then
+			local points = {}
+			for _, point in item.Size.Keypoints do
+				table.insert(points, NumberSequenceKeypoint.new(point.Time, point.Value * by, point.Envelope * by))
+			end
+			item.Size = NumberSequence.new(points)
+			item.Speed = NumberRange.new(item.Speed.Min * by, item.Speed.Max * by)
+		end
+		if not item:IsA("BasePart") then
+			continue
+		end
+		local size, at = item.Size * by, item.CFrame.Rotation + item.Position * by
+		if size.X > LARGEST then
+			local half = Vector3.new(size.X / 2, size.Y, size.Z)
+			local other = item:Clone()
+			other.Size, other.CFrame = half, at * CFrame.new(half.X / 2, 0, 0)
+			other.Parent = item.Parent
+			size, at = half, at * CFrame.new(-half.X / 2, 0, 0)
+		end
+		item.Size, item.CFrame = size, at
+	end
+end
 
 function Backdrop.build(): Model
 	local model = Instance.new("Model")
@@ -271,6 +303,7 @@ function Backdrop.build(): Model
 	lamp(bench)
 	mug(bench)
 	giants(model, CFrame.identity)
+	stretch(model, Backdrop.Scale)
 	-- Nobody ever gets there.
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then

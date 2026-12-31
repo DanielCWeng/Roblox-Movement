@@ -3,7 +3,7 @@ local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
-local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Polgar", "Hikaru" }
+local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Polgar", "Gukesh", "Hikaru" }
 
 return function(T)
 	local arena = Arena.new()
@@ -118,7 +118,7 @@ return function(T)
 			assert(flat(a, b) > 20, `thrown {flat(a, b)} studs`)
 		end)
 
-		T.it("King Toss can't be blocked, by nobody of the seven", function()
+		T.it("King Toss can't be blocked, by nobody at all", function()
 			for _, enemy in ENEMIES do
 				local a, b = pair(4, enemy)
 				local full = b.State.hp

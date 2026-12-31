@@ -518,6 +518,7 @@ return Types.character({
 		Fischer = "I solved your puzzles at breakfast.",
 		Niemann = "Speak up. The board is over here.",
 		Polgar = "Then one of us has to defend.",
+		Gukesh = "Think as long as you like. I'm already here.",
 	},
 	Emotes = {
 		{ Id = "ScarfThrow", Name = "Scarf", Hint = "Over the shoulder. The game may begin." },

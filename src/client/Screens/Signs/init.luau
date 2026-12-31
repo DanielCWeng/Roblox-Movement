@@ -16,6 +16,7 @@ local SETS: { [string]: { [string]: string } } = {
 	Dummy = require("@self/Dummy"),
 	Fischer = require("@self/Fischer"),
 	Gotham = require("@self/Gotham"),
+	Gukesh = require("@self/Gukesh"),
 	Hikaru = require("@self/Hikaru"),
 	Magnus = require("@self/Magnus"),
 	Niemann = require("@self/Niemann"),

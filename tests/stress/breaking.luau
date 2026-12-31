@@ -26,7 +26,7 @@ local CLIENT_FPS = 6
 local PART = 110 -- bytes, estimated
 local EVERY = 0.9 -- seconds between two skills of the same fighter
 local WANDER = 26 -- studs from their spot before they are put back
-local CHARACTERS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann", "Polgar" }
+local CHARACTERS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann", "Polgar", "Gukesh" }
 local PLACES = {
 	{ X = { -150, -86 }, Z = { -140, -84 } }, -- the Hall and its front
 	{ X = { 94, 190 }, Z = { -138, -96 } }, -- the Row and the street before it

@@ -18,6 +18,19 @@ return {
 .oooooooooo.
 ..oooooooo..
 ....oooo....]],
+	Gukesh = [[
+...oooooo...
+..oooooooo..
+.oooooooooo.
+.oo.xxxx.oo.
+.o.xxxxxx.o.
+.oxxoxxoxxo.
+..xxxxxxxx..
+..oxxxxxxo..
+..ooxxxxoo..
+..oooooooo..
+...oooooo...
+....++++....]],
 	Hikaru = [[
 ...oooooo...
 ..o......o..

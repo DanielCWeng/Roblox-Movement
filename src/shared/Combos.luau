@@ -115,6 +115,23 @@ local Combos: { [string]: { Route } } = {
 			Note = "Ten hits for the sheet in one go.",
 		},
 	},
+	Gukesh = {
+		{
+			Name = "All in one line",
+			Steps = { "LongLine", "P1", "P2", "P3", "P4" },
+			Note = "The line keeps your count. Walk in while the squares go off.",
+		},
+		{
+			Name = "One more move",
+			Steps = { "P1", "P2", "P3", "LongLine", "P4" },
+			Note = "Hold jump on the last punch: it goes up instead of away.",
+		},
+		{
+			Name = "The king first",
+			Steps = { "KingHere", "P1", "P2", "P3", "LongLine" },
+			Note = "Press 3 again the moment he meets somebody.",
+		},
+	},
 }
 
 return Combos

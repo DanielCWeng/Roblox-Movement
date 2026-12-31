@@ -9,6 +9,7 @@ local Build = require("../../Model/Build")
 local Pool = require("../../Fx/Pool")
 
 local WALL = Color3.fromRGB(232, 231, 226)
+local DIM_WALL = Color3.fromRGB(64, 66, 72)
 local SKIRTING = Color3.fromRGB(206, 205, 200)
 local BOARD = Color3.fromRGB(38, 45, 43)
 local GRID = Color3.fromRGB(74, 84, 81)
@@ -38,9 +39,11 @@ export type Room = {
 
 type Piece = { Part: BasePart, Size: Vector3, At: Vector3 }
 
-function Blackboard.new(parent: Instance, wide: number?): Room
+-- dim: a dark wall instead of the white one. Close by and under a lamp the white one is all one sees, and not him in his shirt.
+function Blackboard.new(parent: Instance, wide: number?, dim: boolean?): Room
 	local width = wide or Blackboard.Wide
 	local boardWide = width - 3
+	local frame = if dim then GRID else SKIRTING
 	local pieces: { Piece } = {}
 	local function add(size: Vector3, at: Vector3, color: Color3, material: Enum.Material?)
 		local part =
@@ -48,8 +51,12 @@ function Blackboard.new(parent: Instance, wide: number?): Room
 		part.Parent = parent
 		table.insert(pieces, { Part = part, Size = size, At = at })
 	end
-	add(Vector3.new(width, WALL_HIGH, WALL_THICK), Vector3.new(0, WALL_HIGH / 2, FRONT + WALL_THICK / 2), WALL)
-	add(Vector3.new(width, 0.42, 0.1), Vector3.new(0, 0.21, FRONT - 0.05), SKIRTING)
+	add(
+		Vector3.new(width, WALL_HIGH, WALL_THICK),
+		Vector3.new(0, WALL_HIGH / 2, FRONT + WALL_THICK / 2),
+		if dim then DIM_WALL else WALL
+	)
+	add(Vector3.new(width, 0.42, 0.1), Vector3.new(0, 0.21, FRONT - 0.05), frame)
 	add(
 		Vector3.new(width, 0.06, CARPET_DEEP),
 		Vector3.new(0, 0.03, FRONT - CARPET_DEEP / 2),
@@ -58,7 +65,7 @@ function Blackboard.new(parent: Instance, wide: number?): Room
 	)
 
 	local middle, high = (FOOT + HEAD) / 2, HEAD - FOOT
-	add(Vector3.new(boardWide + 2 * FRAME, high + 2 * FRAME, 0.06), Vector3.new(0, middle, FRONT - 0.03), SKIRTING)
+	add(Vector3.new(boardWide + 2 * FRAME, high + 2 * FRAME, 0.06), Vector3.new(0, middle, FRONT - 0.03), frame)
 	add(Vector3.new(boardWide, high, 0.06), Vector3.new(0, middle, FRONT - 0.06), BOARD, Enum.Material.Slate)
 	-- The half with the grid is to the right of whoever looks at it, and its edge is a line of its own.
 	local half = boardWide / 2

@@ -39,6 +39,17 @@ button, and to the button where one looks for it.
 - **Night Magician.** An empty row costs him nothing any more.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.
 
+**What the first evening in Roblox Studio showed**
+- A full bar outlives a K.O. again: come back, press G. The same goes for your points, the card Night Magician has drawn and skills that are locked.
+- Opening your domain in a practice bay no longer ends your awakening. The bay's help still ends when you walk out.
+- The practice bay says "It didn't hit anything." only when nothing was hit.
+- Scenes: the camera stays out of Crown Taker's scarf, both Queen Sisters are in the picture on every screen, and what stands in between isn't drawn for that moment.
+- With a lot going on you still hear your own hits, the warning of a blow and the K.O.; noise from further away gives way.
+- Menus: the spoken line no longer lies over the names, hints in Settings can be read to the end, the characters on Moves are as large as on Combos, long names on R take two lines.
+- Cold Warrior is no longer hidden by his own chalk board.
+- The two staircases into the subway that turn a corner are lit like the others.
+- Characters are read in little by little after joining, instead of all at once when somebody new walks up.
+
 ## Draft 8, 31 December 2026
 
 **Quiet Prodigy, a new character**

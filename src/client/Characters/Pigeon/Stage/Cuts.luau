@@ -137,7 +137,7 @@ local UNDER = -4
 
 local function everything(stage: Stage)
 	stage:Pose(1, "Entrance", { Fade = 0, Speed = 24 / 60 / SITS })
-	stage:Pose(1, "Brood", { At = SITS + 0.06, Fade = 0.1, From = 0.6 })
+	stage:Pose(1, "Brood", { At = SITS + 0.06, Fade = 0.1 })
 	stage:Face(1, "Smug", SITS + 0.06)
 	stage:Pose(2, "LookUp", { Fade = 0 })
 	stage:Pose(2, "Frozen", { At = SITS, Fade = 0 })
@@ -150,21 +150,21 @@ local function everything(stage: Stage)
 	stage:Sound("Flap", 0.24)
 	stage:Sound("Squash", SITS)
 	stage:Sound("CooShort", SITS + 0.3)
-	Air.dust(stage, SITS, Vector3.new(0, 0, UNDER), 7, { Count = 20 })
+	Air.dust(stage, SITS, Vector3.new(0, 0, UNDER), 8, { Count = 12, Way = Vector3.new(-1, 0.1, 0.4) })
 	Air.shock(stage, SITS, Vector3.new(0, 0.3, UNDER), 15, Look.Paper, 0.3)
-	Air.shatter(stage, SITS, Vector3.new(0, 0, UNDER), 3.4, { Hang = 0.2 })
+	Air.shatter(stage, SITS, Vector3.new(-0.6, 0, UNDER), 3.4, { Hang = 0.12, Count = 9 })
 	Props.feathers(stage, Vector3.new(0, 3, UNDER), Vector3.new(0, 3, 0), SITS)
 	Props.tail(stage, function(t)
 		return if t < SITS then 1 else 0.4, if t < SITS then 26 else -10
 	end)
 	stage:Each(function(t)
-		local up = 7.2 + 1.4 * math.sin(math.min(1, t / LEAVES) * math.pi * 0.7)
+		local up = 5 + 1 * math.sin(math.min(1, t / LEAVES) * math.pi * 0.7)
 		if t > LEAVES then
 			local u = math.min(1, (t - LEAVES) / (SITS - LEAVES))
-			up += (1.3 - up) * u * u
+			up += (0.9 - up) * u * u
 		end
 		local settles = if t > SITS then 0.35 * math.exp(-(t - SITS) * 8) * math.cos((t - SITS) * 26) else 0
-		stage:Place(1, CFrame.new(0, math.max(1, up - settles), UNDER))
+		stage:Place(1, CFrame.new(0, math.max(0.6, up - settles), UNDER))
 		-- Flat on their back under it, the feet looking out.
 		stage:Place(
 			2,
@@ -211,7 +211,7 @@ local function wasStanding(stage: Stage)
 		king:PivotTo(
 			stage.Origin
 				* CFrame.new(
-					1.1 * math.min(1, since / 0.12) + 0.5 * math.sin(tips),
+					2 * math.min(1, since / 0.16) + 0.5 * math.sin(tips),
 					0.75 * math.sin(tips),
 					0.4 + rolls * 0.4
 				)
@@ -232,9 +232,9 @@ local function theRecord(stage: Stage)
 		return 1, 24 + math.sin(t * 9) * 8
 	end)
 	-- The only ones who came.
-	Props.friends(stage, 7, 1.7, "Fine", function(i, t)
-		local x = (i - 4) * 2.1
-		local at = Vector3.new(x, Flock.Stands * 1.7, 2.6 + math.abs(i - 4) * -0.35)
+	Props.friends(stage, 7, 2.1, "Fine", function(i, t)
+		local x = (i - 4) * 2.5
+		local at = Vector3.new(x, Flock.Stands * 2.1, 2.8 + math.abs(i - 4) * -0.35)
 		local claps = if t > 0.35 + i * 0.03 then Flock.flap(t, i) else nil
 		return CFrame.new(at) * CFrame.Angles(0, x * 0.12, 0), claps, Flock.nod(t * 2, i)
 	end)

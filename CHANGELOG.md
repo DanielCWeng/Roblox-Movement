@@ -11,6 +11,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Twenty in a Row: each move that lands makes the next a little harder, until somebody hurts him. The slate is above his meter. Fighting several at once pays a little less in exchange.
 - The Windmill's last blow shuffles the four skill buttons for 4.5 seconds. Settings, Controls: "Skills may change buttons".
 - He has a word for the interviewer.
+- Best, Best, Best hits whoever he runs through. A player's own lunge had often passed them before the blow began, and hurt nobody.
 
 **Duels**
 - Whoever has lost is there for the result, too, and shows what they think of it.

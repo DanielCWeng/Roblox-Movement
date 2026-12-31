@@ -52,6 +52,7 @@ local FRAME = 1 / Config.Feel.FPS
 local EPSILON = 1e-6
 local DEFAULT_FACING = { Startup = "Camera", Active = "Locked", Recovery = "Locked" }
 local EARLY_PRESS_FRAMES = Config.Feel.Buffer.Frames
+local SWEEP_STEP = 6 -- studs between two tries on the way of a lunge, whose shape is 9 deep
 
 local Casts = {}
 
@@ -401,12 +402,29 @@ function Tools.Strike(cast: Cast, hit: Types.Hit?, at: CFrame?): { Fighter }
 	return touch(cast, hit, at or Tools.Here(cast), {})
 end
 
-function Tools.Sweep(cast: Cast, frames: number, hit: Types.Hit?): { Fighter }
+-- Where the shape has to be tried to miss nobody between two places. The last one is `here`.
+local function way(from: Vector3?, here: CFrame): { CFrame }
+	local places = {}
+	local gone = if from then here.Position - from else Vector3.zero
+	local steps = math.ceil(gone.Magnitude / SWEEP_STEP)
+	for i = 1, steps - 1 do
+		places[i] = here - gone * (1 - i / steps)
+	end
+	table.insert(places, here)
+	return places
+end
+
+function Tools.Sweep(cast: Cast, frames: number, hit: Types.Hit?, from: Vector3?): { Fighter }
 	local already, struck = {}, {}
+	local last = from
 	for _ = 1, frames do
-		for _, victim in touch(cast, hit, Tools.Here(cast), already) do
-			table.insert(struck, victim)
+		local here = Tools.Here(cast)
+		for _, at in way(last, here) do
+			for _, victim in touch(cast, hit, at, already) do
+				table.insert(struck, victim)
+			end
 		end
+		last = if from then here.Position else nil
 		Tools.Wait(cast, 1)
 	end
 	return struck

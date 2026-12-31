@@ -53,6 +53,14 @@ function Marble.effects(): Instance?
 	return workspace:FindFirstChild("Effects")
 end
 
+-- Out of sight until somebody places it, and gone with the effect.
+function Marble.put(model: Model, cue: ClientTypes.Cue): Model
+	model:PivotTo(Pool.Away)
+	model.Parent = Marble.effects()
+	cue.Maid:Add(model)
+	return model
+end
+
 ------------------------------------------------------------------------------------------------
 -- Pieces
 ------------------------------------------------------------------------------------------------

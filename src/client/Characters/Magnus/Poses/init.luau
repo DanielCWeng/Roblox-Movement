@@ -10,6 +10,8 @@ for _, part in
 		require("@self/Awake"),
 		require("@self/Acting"),
 		require("@self/Emoting"),
+		require("@self/Slam"),
+		require("@self/Late"),
 	}
 do
 	for name, anim in part do

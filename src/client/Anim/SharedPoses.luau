@@ -15,6 +15,7 @@ for _, part in
 		require("./Shared/Acting"),
 		require("./Shared/Emoting"),
 		require("./Shared/EmotingTogether"),
+		require("./Shared/Blundering"),
 	}
 do
 	for name, anim in part do

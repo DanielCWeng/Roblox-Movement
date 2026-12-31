@@ -378,6 +378,7 @@ return Types.character({
 		Answer = { Full = 1.3, Cut = true, Marks = {}, ShortMarks = {} },
 		LastHit = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 		Entrance = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
+		Defeat = { Full = 2.85, Cut = true, Skit = true, Marks = {}, ShortMarks = {} },
 		Victory = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
@@ -393,6 +394,7 @@ return Types.character({
 		Flagged = "Flag.",
 		Win = "Chat, that was thirty seconds.",
 		Knockout = "I premoved that. Wrong one.",
+		Ceiling = "Takes, takes, takes. And I'm just winning.",
 	},
 	Meets = {
 		Magnus = "Traffic.",
@@ -401,6 +403,7 @@ return Types.character({
 		Hikaru = "I'm better at being me.",
 	},
 	Emotes = {
+		{ Id = "Ceiling", Name = "The Ceiling", Hint = "There is a board up there. Only he can see it." },
 		{ Id = "ArrowDoodle", Name = "Just One Arrow", Hint = "It is never just one." },
 		{ Id = "SipTempo", Name = "Sip", Hint = "A can of TEMPO. Lemon." },
 		{ Id = "TwoScreens", Name = "Two Screens", Hint = "He is also winning over there." },

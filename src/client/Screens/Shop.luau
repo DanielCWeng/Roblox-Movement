@@ -138,16 +138,22 @@ local function line(scroll: Instance, good: any, index: number, chosen: boolean,
 			Parent = row,
 		}, { Paper = "Felt", Main = "Felt" })
 	else
-		Sign(Signs.button("Pawn"), {
+		Sign(Signs.button(if good.Earned then "Titles" else "Pawn"), {
 			AnchorPoint = Vector2.new(1, 0.5),
 			Position = UDim2.new(1, -66, 0.5, 0),
 			Size = 24,
 			Parent = row,
 		}, { Paper = "Walnut" })
 	end
-	Write.line(row, if not owns then Numbers.spaced(good.Price) elseif wears then Words.WornNow else Words.Owned, {
-		Font = if owns then "Text" else "Clock",
-		TextSize = if owns then Look.Small else Look.Body,
+	local isPriced = not owns and not good.Earned
+	local state = if isPriced
+		then Numbers.spaced(good.Price)
+		elseif not owns then Words.Task
+		elseif wears then Words.WornNow
+		else Words.Owned
+	Write.line(row, state, {
+		Font = if not isPriced then "Text" else "Clock",
+		TextSize = if not isPriced then Look.Small else Look.Body,
 		TextXAlignment = Enum.TextXAlignment.Right,
 		AnchorPoint = Vector2.new(1, 0.5),
 		Position = UDim2.new(1, -10, 0.5, 0),
@@ -179,8 +185,12 @@ end
 -- The brass button: whatever can be done with this thing now.
 local function main(page: Pages.Page, face: Frame, good: any)
 	local missing = good.Price - Mine.get("Pawns")
-	local text, reason, press
-	if not Mine.owns(good) then
+	local text, press
+	local reason: string? = nil
+	if good.Earned and not Mine.owns(good) then
+		text = Words.Task
+		reason = Words.earnedBy(Titles.task(good.Earned))
+	elseif not Mine.owns(good) then
 		text = `{Words.Buy}  {Numbers.spaced(good.Price)}`
 		reason = if missing > 0 then Words.tooExpensive(Numbers.spaced(missing)) else nil
 		press = function()

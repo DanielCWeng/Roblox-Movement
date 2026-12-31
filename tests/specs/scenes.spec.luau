@@ -48,7 +48,7 @@ return function(T)
 		end
 		if timing.Cut then
 			T.near(full, timing.Full, 0.001, `{where} full length`)
-			T.truthy(full >= 0.5 and full <= 2.4, `{where} is no cut of a moment`)
+			T.truthy(full >= 0.5 and full <= if timing.Skit then 4.2 else 2.4, `{where} is no cut of a moment`)
 			for name, at in timing.Marks do
 				T.truthy(at <= full, `{where} mark {name}`)
 			end
@@ -131,7 +131,10 @@ return function(T)
 				for _, shot in scene.Shots do
 					shots += if shot.Name == "Hand back" then 0 else 1
 				end
-				if timing.Cut then
+				if timing.Skit then
+					T.truthy(shots <= 3, `{where} has {shots} shots`)
+					T.truthy(timing.Full >= 2 and timing.Full <= 4.2, `{where} is {timing.Full} s`)
+				elseif timing.Cut then
 					T.eq(shots, 1, where)
 					T.truthy(timing.Full >= 1 and timing.Full <= 1.6, `{where} is {timing.Full} s`)
 				elseif LENGTHS[name] then

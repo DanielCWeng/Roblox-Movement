@@ -196,7 +196,7 @@ local function stats(scroll: Instance, character: any)
 	end
 end
 
--- Below the moves: what you have done with this one, and their other colours if you own them.
+-- Below the moves: what you have done with this one, and their other costumes if you own them.
 local function record(scroll: Instance, page: Pages.Page, character: any)
 	local own = Mine.with(character.Id)
 	Write.text(scroll, Words.record(Numbers.spaced(own.Knockouts), Numbers.spaced(own.Falls)), {
@@ -205,23 +205,21 @@ local function record(scroll: Instance, page: Pages.Page, character: any)
 		TextColor3 = "Quiet",
 		LayoutOrder = 900,
 	})
+	local ids, names = { "" }, { Words.OwnColors }
 	for _, good in Config.Goods do
 		if good.Kind == "CostumeColors" and good.Character == character.Id and Mine.owns(good) then
-			local kind = `CostumeColors/{character.Id}`
-			local wears = Mine.worn(kind) == good.Id
-			Choosers.choice(
-				{ Name = "Colours", Parent = scroll, LayoutOrder = 901 },
-				{ false, true },
-				wears,
-				function(new)
-					Ask("Wear", `{kind}:{if new then good.Id else ""}`, { "Profile" })
-					if booth then
-						booth:dress(character.Id, if new then good.Id else "")
-					end
-				end,
-				{ Words.OwnColors, good.Name }
-			)
+			table.insert(ids, good.Id)
+			table.insert(names, good.Name)
 		end
+	end
+	if #ids > 1 then
+		local kind = `CostumeColors/{character.Id}`
+		Choosers.choice({ Name = "Colours", Parent = scroll, LayoutOrder = 901 }, ids, Mine.worn(kind), function(new)
+			Ask("Wear", `{kind}:{new}`, { "Profile" })
+			if booth then
+				booth:dress(character.Id, new)
+			end
+		end, names)
 	end
 end
 

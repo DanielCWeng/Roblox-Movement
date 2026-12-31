@@ -74,36 +74,53 @@ function DuelRound.takeAway(side: Side)
 	end
 end
 
--- Both get new bodies on their marks: full health, cooldowns ready, clocks full. Only the Eval bar goes on.
+-- A new body on their mark.
+local function embody(duel: Duel, index: number): Fighter?
+	local side = duel.Sides[index]
+	local start = select(index, Place.duelStarts(duel.Board))
+	local arena = `Duel{duel.Board}`
+	DuelRound.takeAway(side)
+	if side.Session then
+		Sessions.setPhase(side.Session, "Playing")
+		side.Fighter = Figures.give(side.Session, { At = start, Arena = arena, NoMeter = true })
+	else
+		side.Fighter = Sparring.addPartner({
+			Character = side.Character,
+			Difficulty = side.Difficulty :: string,
+			At = start,
+			Name = side.Name,
+			Arena = arena,
+			Target = duel.Sides[3 - index].Fighter,
+			StaysDown = true,
+		})
+	end
+	return side.Fighter
+end
+
+-- Both begin again: full health, cooldowns ready, clocks full. Only the Eval bar goes on.
 local function setUp(duel: Duel)
-	local starts = { Place.duelStarts(duel.Board) }
 	for index, side in duel.Sides do
-		local arena = `Duel{duel.Board}`
-		DuelRound.takeAway(side)
-		local fighter: Fighter?
 		if side.Session then
 			side.Character = side.Session.Character
-			Sessions.setPhase(side.Session, "Playing")
-			fighter = Figures.give(side.Session, { At = starts[index], Arena = arena, NoMeter = true })
-		else
-			fighter = Sparring.addPartner({
-				Character = side.Character,
-				Difficulty = side.Difficulty :: string,
-				At = starts[index],
-				Name = side.Name,
-				Arena = arena,
-				Target = duel.Sides[3 - index].Fighter,
-				StaysDown = true,
-			})
 		end
+		local fighter = embody(duel, index)
 		if fighter then
 			fighter.Eval.value = side.Eval
 			fighter.Model:SetAttribute("Eval", side.Eval)
 			Tell.vitals(fighter, { Kind = "Meter", Eval = side.Eval, Score = fighter.Score })
 		end
-		side.Fighter = fighter
 		side.Fell = false
 	end
+end
+
+-- For the picture after a lost duel: whoever fell stands on their mark again and can do nothing with it.
+function DuelRound.standAgain(duel: Duel, index: number): Fighter?
+	if duel.Sides[index].Gone then
+		return nil
+	end
+	local fighter = embody(duel, index)
+	DuelRound.hold(duel, RULES.ResultSeconds + 1)
+	return fighter
 end
 
 ------------------------------------------------------------------------------------------------
@@ -152,10 +169,13 @@ function DuelRound.countdown(duel: Duel)
 	local curtain = if duel.Score.Round == 1 then RULES.CurtainSeconds else 0
 	Place.openDuelBoard(duel.Board, duel.Sides[1].Character, duel.Sides[2].Character)
 	setUp(duel)
-	local ends = Tell.now() + curtain + RULES.CountdownSeconds
+	-- Whoever takes their time coming in gets it.
+	local picture = if curtain > 0 then Cuts.entranceSeconds(duel.Sides[1].Character) else 0
+	local count = math.max(RULES.CountdownSeconds, picture + RULES.AfterEntranceSeconds)
+	local ends = Tell.now() + curtain + count
 	Duels.setStage(duel, "Countdown", ends)
 	DuelBoard.write(duel.Board, `{RULES.CountdownSeconds}`)
-	DuelRound.hold(duel, curtain + RULES.CountdownSeconds)
+	DuelRound.hold(duel, curtain + count)
 	for _, side in duel.Sides do
 		local fighter = side.Fighter
 		if fighter and duel.Score.Round == 1 then
@@ -165,7 +185,7 @@ function DuelRound.countdown(duel: Duel)
 	local nextHold, introduced = 0, duel.Score.Round ~= 1
 	DuelRound.waitUntil(duel, ends, nil, function()
 		local left = ends - Tell.now()
-		if not introduced and left <= RULES.CountdownSeconds then
+		if not introduced and left <= count then
 			introduced = true
 			local first, second = DuelRound.alive(duel.Sides[1]), DuelRound.alive(duel.Sides[2])
 			if first and second then

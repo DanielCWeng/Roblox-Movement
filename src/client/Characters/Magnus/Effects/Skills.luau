@@ -5,6 +5,7 @@ local Animator = require("../../../Anim/Animator")
 local Characters = require("../../../Characters")
 local ClientTypes = require("../../../ClientTypes")
 local Doubles = require("../../../Scenes/Doubles")
+local Events = require("../../../Events")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Ink = require("../../../Fx/Ink")
@@ -113,6 +114,7 @@ local function tableSlam(cue: Cue)
 	Fx.dust(stands.Position, 7)
 	Marble.wave(at, radius, shape.Degrees or 360, params, cue.Detail)
 	Sounds.play("TableBreaks", stands.Position, OWN)
+	Events.TableShook:Fire(stands.Position)
 end
 
 -- Somebody was in the air when the front went under them.

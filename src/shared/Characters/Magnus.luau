@@ -313,7 +313,8 @@ return Types.character({
 		Strike = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 		Answer = { Full = 1.25, Cut = true, Marks = {}, ShortMarks = {} },
 		LastHit = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
-		Entrance = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
+		Entrance = { Full = 4.05, Cut = true, Skit = true, Marks = {}, ShortMarks = {} },
+		Defeat = { Full = 3.9, Cut = true, Skit = true, Marks = {}, ShortMarks = {} },
 		Victory = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
@@ -335,6 +336,7 @@ return Types.character({
 		Magnus = "One of us is overdressed.",
 	},
 	Emotes = {
+		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },
 		{ Id = "Yawn", Name = "Yawn", Hint = "It is contagious." },
 		{ Id = "BoardFlip", Name = "Board Game Night", Hint = "He is fine at chess. This is a different game." },
 		{ Id = "Shush", Name = "Quiet, Please", Hint = "Finger to the lips. The crowd listens." },

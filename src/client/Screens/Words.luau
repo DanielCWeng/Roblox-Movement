@@ -169,9 +169,68 @@ function Words.takenBy(name: string): string
 end
 Words.Alone = "The board wins"
 Words.WhatHurt = "What hurt"
+Words.QueenGone = "The queen. I didn't need her."
+-- What you say to that. Now and then it is your character's own line instead (Lines.Knockout).
+Words.LastWords = {
+	Words.QueenGone,
+	"It was a sacrifice. I just don't know for what.",
+	"I saw it. Right after I let go of the piece.",
+	"In my head this was winning.",
+	"Mouse slip. With my whole body.",
+	"I had a plan. So did they.",
+	"There was a mate in one. It wasn't mine.",
+	"I know this position. I always lose it.",
+	"Plenty of time left. No pieces, but plenty of time.",
+	"I offer a draw. Hello?",
+	"I'll find the right move tonight at three.",
+}
 Words.Again = "Again"
 Words.Change = "Change"
 Words.Watch = "Watch"
+
+-- Signs and bubbles in the world
+Words.Arbiter = { -- on the paper sign that comes out of the floor of the Playing Hall
+	"SHH",
+	"You touched it, you move it.",
+	"Quiet. Somebody is losing.",
+	"Hit the clock, not each other.",
+	"Please resign more quietly.",
+	"No clapping before move ten.",
+	"That is not how a knight moves.",
+	"First warning. Of very many.",
+	"A draw? In this noise?",
+	"Whose shoe is on my board?",
+	"One hand. One move. One clock.",
+}
+Words.Viewers = { -- the chat of the streamer
+	"!!",
+	"forced",
+	"ROOK?",
+	"book move",
+	"gg",
+	"no way",
+	"he saw it",
+	"one more",
+	"wait what",
+	"GO GO GO",
+	"sac it",
+	"clean",
+	"??",
+	"best move",
+	"I'm calm",
+	"so close",
+	"free queen",
+	"it's a fork",
+	"takes takes",
+	"draw? NO",
+	"flag them",
+	"+9, sure",
+	"I'm 400, hi",
+	"pawn power",
+	"undo undo",
+	"mate in 27",
+}
+Words.RookViewers = { "ROOOOK", "THE ROOK", "!!", "ROOK", "HE DID IT", "ROOOOOK", "again!" }
 
 -- Menu
 Words.Menu = {
@@ -368,6 +427,10 @@ Words.ShopTabs = {
 }
 Words.Buy = "Buy"
 Words.Wear = "Wear"
+Words.Task = "Task"
+function Words.earnedBy(task: string): string
+	return `Free. {task}`
+end
 Words.TakeOff = "Take off"
 Words.Owned = "Yours"
 Words.WornNow = "On"

@@ -193,7 +193,7 @@ return function(T)
 			for _ = 1, 40 do
 				arena:frames(1)
 				clashed = arena:run(function()
-					return cuts.clash(a, b)
+					return cuts.clash(a, b, "M1_1")
 				end)
 				if clashed then
 					break

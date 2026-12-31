@@ -205,6 +205,7 @@ return function(T)
 				clear()
 				local limits = arena:get("Shared.Config").Art.Limits.High
 				local pool, paper = arena.stage:module(watcher, "Fx.Pool"), arena.stage:module(watcher, "Fx.Paper")
+				local scars = arena.stage:module(watcher, "World.Scars")
 				local all = {}
 				for i = 1, 20 do
 					local angle = i / 20 * math.pi * 2
@@ -234,7 +235,9 @@ return function(T)
 				T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)
 				clear()
 				arena.stage:advance(4)
-				T.truthy(pool.used() < 20, `{pool.used()} parts never came back`)
+				-- Craters and cracks are drawn with the same parts and stay longer, by a limit of their own.
+				local left = pool.used() - scars.count()
+				T.truthy(left < 20, `{left} parts never came back`)
 			end)
 		end
 

@@ -104,6 +104,7 @@ function Cast:clash(first: any, second: any, fought: boolean)
 				self.stage:module("server", "Events").HitLanded:Fire({
 					Attacker = first,
 					Victim = second,
+					MoveId = "M1_1",
 					Outcome = "Hit",
 					Damage = 0,
 					Hit = {},

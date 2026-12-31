@@ -145,43 +145,44 @@ return function(T)
 		T.it("THE ROOOOKS: one flies, one falls on the same spot", function()
 			local a, b = pair(20)
 			awake(a)
-			local full = b.State.hp
+			local full, rooks = b.State.hp, a.Character.Moves.DoubleRook.Hits
 			arena:cast(a, "DoubleRook", b)
 			arena:frames(36)
-			T.near(b.State.hp, full - 9, 0.6, "the first")
+			T.near(b.State.hp, full - rooks[1].Damage, 0.6, "the first")
 			arena:frames(40)
-			T.near(b.State.hp, full - 22, 0.6, "and the second")
+			T.near(b.State.hp, full - rooks[1].Damage - rooks[2].Damage, 0.6, "and the second")
 		end)
 
 		-- The rook that is already in the sky (Fight/Delayed), after something has become of him.
-		local function rookInTheSky(whatHappens: (a: any, c: any) -> ()): number
+		-- Returns the damage, and that of the two rooks.
+		local function rookInTheSky(whatHappens: (a: any, c: any) -> ()): (number, number, number)
 			local a, b = pair(20)
 			local c = arena:fighter("Witty", 0, 4, a.Root.Position)
 			awake(a)
-			local full = b.State.hp
+			local full, rooks = b.State.hp, a.Character.Moves.DoubleRook.Hits
 			arena:cast(a, "DoubleRook", b)
 			arena:frames(36)
-			T.near(b.State.hp, full - 9, 0.6, "the first")
+			T.near(b.State.hp, full - rooks[1].Damage, 0.6, "the first")
 			whatHappens(a, c)
 			arena:frames(40)
-			return full - b.State.hp
+			return full - b.State.hp, rooks[1].Damage, rooks[2].Damage
 		end
 
 		T.it("the falling rook lands although he was knocked down meanwhile", function()
-			local lost = rookInTheSky(function(a, c)
+			local lost, first, second = rookInTheSky(function(a, c)
 				T.eq(deal(c, a, { Damage = 5, Down = 60, Launch = { Distance = 6, Height = 6 } }, "M1_4"), "Hit")
 				T.eq(a.Cast, nil, "his move is over")
 			end)
-			T.near(lost, 22, 0.6)
+			T.near(lost, first + second, 0.6)
 		end)
 
 		T.it("the falling rook is gone when he is", function()
-			local lost = rookInTheSky(function(a)
+			local lost, first = rookInTheSky(function(a)
 				arena:run(function()
 					arena.fighters.remove(a)
 				end)
 			end)
-			T.near(lost, 9, 0.6)
+			T.near(lost, first, 0.6)
 		end)
 
 		T.it("Discovered Attack goes through everybody on the line where he stood", function()
@@ -192,8 +193,8 @@ return function(T)
 			local fullB, fullC, fullD = b.State.hp, c.State.hp, d.State.hp
 			arena:cast(a, "DiscoveredAttack", b)
 			arena:finish(a, 120)
-			T.near(b.State.hp, fullB - 16, 0.6)
-			T.near(c.State.hp, fullC - 16, 0.6)
+			T.near(b.State.hp, fullB - a.Character.Moves.DiscoveredAttack.Hit.Damage, 0.6)
+			T.near(c.State.hp, fullC - a.Character.Moves.DiscoveredAttack.Hit.Damage, 0.6)
 			T.eq(d.State.hp, fullD)
 			assert(math.abs(a.Root.Position.X) > 5, "he stepped aside")
 		end)

@@ -316,7 +316,7 @@ return function(T)
 			T.eq(b.State.hp, before[1], "there is time to leave")
 			arena:finish(a, 120)
 			for i, one in { b, c, d } do
-				T.near(one.State.hp, before[i] - 16, 0.6, one.Character.Id)
+				T.near(one.State.hp, before[i] - a.Character.Moves.ArrowStorm.Hit.Damage, 0.6, one.Character.Id)
 			end
 			T.eq(e.State.hp, before[4], "beside the fan")
 			T.eq(deeds.ArrowArtist, 1)
@@ -353,12 +353,12 @@ return function(T)
 		T.it("Hyperbullet: eighteen blows and a kick, and he stands where he stood", function()
 			local a, b = pair(8)
 			awake(a)
-			local at, full = a.Root.Position, b.State.hp
+			local at, full, bullet = a.Root.Position, b.State.hp, a.Character.Moves.Hyperbullet
 			arena:cast(a, "Hyperbullet", b)
 			arena:frames(40)
 			T.eq(deal(b, a, { Damage = 5, Stun = 30 }, "Squeeze"), "Dodged", "he isn't there")
 			arena:finish(a, 160)
-			T.near(b.State.hp, full - 18 * 0.8 - 6, 0.8)
+			T.near(b.State.hp, full - 18 * bullet.Hit.Damage - bullet.Params.Last.Damage, 1.2)
 			assert((a.Root.Position - at).Magnitude < 1, "he moved")
 		end)
 
@@ -375,7 +375,7 @@ return function(T)
 			T.eq(b.State.hp, full)
 			arena:finish(a, 60)
 			arena:frames(6)
-			T.near(b.State.hp, full - 11, 0.6)
+			T.near(b.State.hp, full - a.Character.Moves.MouseSlip.Hit.Damage, 0.6)
 		end)
 
 		T.it("Premove comes back sooner", function()

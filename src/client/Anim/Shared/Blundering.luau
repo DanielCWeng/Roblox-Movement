@@ -69,40 +69,51 @@ local function begun(): { { any } }
 	return table.clone(begins)
 end
 
--- degrees: to the left. Head first, then the chest, then as much of the hips as feet that stay allow.
-local function turned(degrees: number, share: number)
-	local left = degrees * share
-	local head = math.clamp(left, -62, 62)
-	left -= head
-	local chest = math.clamp(left, -44, 44)
-	local hips = math.clamp(left - chest, -74, 74)
+-- A place beside the body, carried round with it. at: x, y, z and which way the elbow points.
+local function carried(at: { number }, degrees: number): { number }
+	local turn = CFrame.Angles(0, math.rad(degrees), 0)
+	local place, elbow = turn * Vector3.new(at[1], at[2], at[3]), turn * Vector3.new(at[4], at[5], at[6])
+	return { place.X, place.Y, place.Z, elbow.X, elbow.Y, elbow.Z }
+end
+
+local function stepped(foot: { number }, degrees: number, lift: number): { number }
+	local place = CFrame.Angles(0, math.rad(degrees), 0) * Vector3.new(foot[1], 0, foot[2])
+	return { place.X, place.Z, lift, 0, foot[5] + degrees }
+end
+
+-- degrees: to the left. The head goes first, as far as a neck does, then the chest, and the feet do the rest.
+local function turned(degrees: number, lift: number?)
+	local neck = math.clamp(degrees, -62, 62)
+	local chest = math.clamp(degrees - neck, -40, 40)
+	local hips = degrees - neck - chest
+	local shoulders = hips + chest
 	return with(COLD, {
 		Root = { 2, hips, 0, 0, -0.08, 0 },
 		Waist = { 0, chest, 0 },
-		Look = { -2, head, 0 },
+		Look = { -2, degrees, 0 },
+		LeftHand = carried(PROUD.LeftHand, shoulders),
+		RightHand = carried(PROUD.RightHand, shoulders),
+		LeftFoot = stepped(PROUD.LeftFoot, hips, if hips ~= 0 then lift or 0 else 0),
+		RightFoot = stepped(PROUD.RightFoot, hips, 0),
 	})
 end
 
-local poses = {
-	EmoteBlunder = clip(
-		FRAMES,
-		(function()
-			local keys = begun()
-			table.insert(keys, { FRAMES, COLD, "Linear" })
-			return keys
-		end)(),
-		{ Faces = faces }
-	),
-}
+-- What there is of it until somebody's own turn takes over.
+local waits = begun()
+table.insert(waits, { FRAMES, COLD, "Linear" })
+local poses = { EmoteBlunder = clip(FRAMES, waits, { Faces = faces }) }
 for side = 0, SIDES - 1 do
 	local degrees = side * 360 / SIDES
 	degrees = if degrees > 180 then degrees - 360 else degrees
 	local keys = begun()
-	table.insert(keys, { 132, turned(degrees, 1), "InOut" }) -- so slowly that it hurts
-	table.insert(keys, { 178, turned(degrees, 1), "Linear" })
-	table.insert(keys, { 188, with(turned(degrees, 1), { Look = { -16, math.clamp(degrees, -62, 62), 0 } }), "InOut" })
-	table.insert(keys, { 198, turned(degrees, 1), "InOut" })
-	table.insert(keys, { FRAMES, STAND, "InOut" })
+	-- so slowly that it hurts
+	table.insert(keys, { 108, turned(degrees / 2, 0.2), "In" })
+	table.insert(keys, { 134, turned(degrees), "Out" })
+	table.insert(keys, { 178, turned(degrees), "Linear" })
+	table.insert(keys, { 187, with(turned(degrees), { Look = { -16, degrees, 0 } }), "InOut" })
+	table.insert(keys, { 196, turned(degrees), "InOut" })
+	table.insert(keys, { 211, turned(degrees / 2, 0.2), "In" })
+	table.insert(keys, { FRAMES, STAND, "Out" })
 	local own = table.clone(faces)
 	table.insert(own, { 126, "Calm" })
 	table.insert(own, { 184, "Shut" })

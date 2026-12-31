@@ -230,6 +230,21 @@ Words.Viewers = { -- the chat of the streamer
 	"undo undo",
 	"mate in 27",
 }
+Words.Guesses = { -- in Guess the Rating
+	"2400?",
+	"1200",
+	"300!!",
+	"900, easy",
+	"is this a 5?",
+	"grandma: 1100",
+	"higher!",
+	"lower!!",
+	"600",
+	"my cat is 450",
+	"no rating",
+	"1850",
+	"it's me",
+}
 Words.Comfort = { -- what the chat says to somebody who has his face in his hands
 	"it's fine",
 	"we saw it",

@@ -95,6 +95,15 @@ local function wake(victim: Body, seconds: number, weight: number)
 	end)
 end
 
+-- He counts along. Every one of them is louder than the one before.
+local function counted(at: Vector3, count: number)
+	Shout.word(
+		at + Vector3.new((count - 2) * 1.6, 1.6 + 0.9 * count, 0),
+		Words.Shouts.Takes[count],
+		{ Color = if count == 3 then PAPER else MINT, Height = 0.8 + 0.45 * count }
+	)
+end
+
 -- Dragged over the floor. The way they came stays as an arrow, the square they were on goes dark.
 local function takesPull(cue: Cue)
 	local victim, from: Vector3 = cue.Victim, cue.Data.From
@@ -115,15 +124,6 @@ local function takesPull(cue: Cue)
 		Fx.dust(Hands.feet(victim), 2)
 		cue:Wait(3)
 	end
-end
-
--- He counts along. Every one of them is louder than the one before.
-local function counted(at: Vector3, count: number)
-	Shout.word(
-		at + Vector3.new((count - 2) * 1.6, 1.6 + 0.9 * count, 0),
-		Words.Shouts.Takes[count],
-		{ Color = if count == 3 then PAPER else MINT, Height = 0.8 + 0.45 * count }
-	)
 end
 
 local function takesHit(cue: Cue)

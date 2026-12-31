@@ -22,6 +22,7 @@ export type Bubble = {
 
 local LINES = Words.Viewers
 local FOUNTAIN = 1.3 -- seconds
+local GUESSES = 0.7 -- share of the messages in the studio
 
 local EBONY = Build.rgb(Config.Art.Colors.Ebony)
 local WHITE = Color3.fromRGB(250, 246, 255)
@@ -112,6 +113,11 @@ end
 
 function Chat.line(): string
 	return LINES[random:NextInteger(1, #LINES)]
+end
+
+-- In his studio they guess the rating, mostly too high.
+function Chat.guess(): string
+	return if random:NextNumber() < GUESSES then Words.Guesses[random:NextInteger(1, #Words.Guesses)] else Chat.line()
 end
 
 -- text: default one of our lines. color: default one of the three of his chat.

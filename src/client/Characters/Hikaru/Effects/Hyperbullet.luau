@@ -148,7 +148,7 @@ local function last(cue: Cue)
 	end
 	local stands = CFrame.lookAlong(middle - way * 3.4, way)
 	local kick = Shades.take(body, NIGHT, 0)
-	local glow = Shades.take(body, AMBER, 0.2)
+	local glow = Shades.take(body, AMBER, 0.55) -- a hint of him: it stands between his camera and whom he kicks
 	kick.Show(stands, "HyperbulletKick", 0)
 	glow.Show(stands * CFrame.new(0, 0.12, 0.7), "HyperbulletKick", 0)
 	for i = -1, 1 do

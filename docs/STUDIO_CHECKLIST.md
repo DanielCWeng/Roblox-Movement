@@ -30,7 +30,11 @@ punches, then 1, 2, 3, 4 and R.** Then these:
    Press **R** when the partner stands between you and them. Press **4** while the partner looks at you.
    - *You should see:* the pieces fly home through the partner; a hippopotamus comes out of the floor (2).
    - *Tell us if:* you didn't notice the pieces, or Vanishing Trick (3) makes you dizzy.
-8. **With the one you like best, fight until the bar says MAX and press G,** then **G again** next to somebody.
+8. **Cow and Company.** Press **1**: she whistles, and the cow comes from behind her. Press **R** to get on, ride at the partner, press **R** again to get
+   off in front of them, and punch.
+   - *You should see:* the cow goes on without you and holds them, long enough for four punches.
+   - *Tell us if:* riding feels like ice, the cow is in the way, or the moo (2) is too much.
+9. **With the one you like best, fight until the bar says MAX and press G,** then **G again** next to somebody.
    (Quicker: walk into a practice bay and switch on *Full bar* at the board.)
    - *You should see:* a scene of about five seconds, four new buttons, and then a big scene of about eight seconds and a world of their own.
    - *Tell us if:* you lost track of what was happening, it is too long, or you didn't understand the rule of that world without being told.
@@ -39,29 +43,29 @@ punches, then 1, 2, 3, 4 and R.** Then these:
 
 This is what you called janky, and it was changed the most. Take your time here.
 
-9. **Run, stop, turn round, jump on the spot, jump while running, and jump a second time in the air.**
+10. **Run, stop, turn round, jump on the spot, jump while running, and jump a second time in the air.**
    - *You should see:* push off, rise, hang, fall and land run into each other. The body never snaps from one pose into another.
    - *Tell us if:* you see a jerk, or anything ever pulls you back to where you just were. Note the place: that should never happen to you.
-10. **Jump at a ledge a bit higher than your head.** The stage and the walls round the Board are good for it.
+11. **Jump at a ledge a bit higher than your head.** The stage and the walls round the Board are good for it.
    - *Tell us if:* you hang there, slide down, or are put back on the ground.
-11. **Hit somebody with four clicks, slowly, then again by holding the button.** Try it with Bored King and Wild Card, too.
+12. **Hit somebody with four clicks, slowly, then again by holding the button.** Try it with Bored King and Wild Card, too.
    - *You should see and feel:* every punch leaves a coloured arc that you can see past your own back, then a white flash, a tiny stop, a small
      shake and a thud. The fourth one throws them.
    - *Tell us if:* the punches feel weak, the arcs are too much, or the stop feels like lag.
 
 ## C. The first evening (2 minutes)
 
-12. **Menu, Lesson.** Do what it says.
+13. **Menu, Lesson.** Do what it says.
    - *You should see:* seven short steps. A brass arrow bobs over the king you are meant to hit; if you walk away, a sign points back to him.
    - *Tell us if:* there was a moment in which you didn't know what to do or whom to hit.
-13. **Lose once on purpose and press "Get even".**
+14. **Lose once on purpose and press "Get even".**
    - *You should see:* who it was, how much health they had left, one tip. You come back close by and a sign leads you there.
 
 ## D. A last look (1 minute)
 
-14. **Press C and look at all eleven** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
+15. **Press C and look at all twelve** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
    useful line in the whole note.
-15. **The Trophy Rotunda** (the round hall in the east): the new characters stand on small pillars between the old ones. Press E at one.
+16. **The Trophy Rotunda** (the round hall in the east): the new characters stand on small pillars between the old ones. Press E at one.
 
 ## If you have a phone or a second person
 

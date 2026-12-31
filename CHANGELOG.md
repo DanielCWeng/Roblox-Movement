@@ -39,6 +39,13 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Awakened for one bright year, which is 27 seconds. What he gives away comes back by itself.
 - His domain is a deep dark forest in which two and two are five: every blow does more and no number is true. A lit path opens now and then, and it is wide enough for one.
 
+**Cow and Company**
+- The friendliest person in the game, and a cow. On foot she whistles (1), and the cow comes through and takes everybody along. R, and she is in the saddle: faster, hard to trip, and not very good at corners. A big blow throws her off.
+- Get off (R again) in front of somebody: the cow goes on without you and holds them for a full string.
+- Moo (2) breaks a block that is held too long. Two Knights (3) bring in whoever is beside her. Milk Break (4) heals until somebody kicks the bucket over, and then it is slippery: walk, don't run.
+- After a knockdown she offers her hand. Stand still, and both of you heal.
+- Her domain is a meadow under a sun that doesn't go down. The squares show where the next cow will run. She can jump on; you can't.
+
 **For everybody**
 - Whoever meets somebody for the first time has a line for them now, both ways, old characters and new ones. (One pair stays silent on purpose.)
 - There is one way to have lost, and it is shown once: either the picture of it or an emote, never one after the other.

@@ -359,6 +359,31 @@ return function(T)
 			T.eq(broke, true)
 		end)
 
+		T.it("To the Very End: the signature cut waits for the seventh blow", function()
+			local a, b = pair(12)
+			awake(a)
+			local all, cuts = 0, {}
+			local watching: any
+			arena:run(function()
+				watching = events.HitLanded:Connect(function(blow)
+					if blow.MoveId == "SevenBlows" then
+						all += 1
+						if blow.Move and blow.Move.Cut then
+							table.insert(cuts, all)
+						end
+					end
+				end)
+			end)
+			count(a, "ToTheEnd", b, 260)
+			arena:finish(a, 200)
+			arena:run(function()
+				watching:Disconnect()
+			end)
+			T.eq(all, 7)
+			T.eq(#cuts, 1)
+			T.eq(cuts[1], 7)
+		end)
+
 		T.it("the tall king walks through everybody and he arrives", function()
 			local a, b = pair(15)
 			local c = arena:fighter("Gotham", 0, -26, a.Root.Position)
@@ -372,6 +397,10 @@ return function(T)
 			end)
 			arena:frames(12)
 			assert(a.Root.Position.Z < -30, `he is at {a.Root.Position.Z}`)
+			local d = arena:fighter("Gotham", 0, -44, a.Root.Position)
+			local full = d.State.hp
+			arena:frames(60)
+			T.eq(d.State.hp, full, "his king has gone on without him")
 		end)
 
 		T.it("Already Seen answers everybody around", function()

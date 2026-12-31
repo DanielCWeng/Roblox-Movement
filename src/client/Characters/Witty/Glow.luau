@@ -8,11 +8,14 @@ local Fx = require("../../Fx/Fx")
 local Paint = require("./Paint")
 local Paper = require("../../Fx/Paper")
 local Pool = require("../../Fx/Pool")
+local Quality = require("../../Fx/Quality")
 local Timeline = require("../../Fx/Timeline")
 
 local NEON = Enum.Material.Neon
 local UPRIGHT = CFrame.Angles(0, 0, math.pi / 2)
 local SKY = 70 -- studs a beam is long
+local LEAST = 7 -- pieces that still make a ring
+local SIMPLE_UNDER = 0.55 -- detail: from here on the grass keeps one ring, not the whole figure
 
 export type Circle = { Place: (at: CFrame, radius: number, wide: number, fade: number) -> (), Release: () -> () }
 export type Beam = { Place: (floor: Vector3, radius: number, fade: number) -> (), Release: () -> () }
@@ -37,9 +40,11 @@ function Glow.floor(at: Vector3): Vector3
 	return Vector3.new(at.X, height or at.Y, at.Z)
 end
 
--- A flat ring of so many short pieces. dashed leaves every second one shorter, as a spinning mark wants it.
-function Glow.circle(count: number, color: Color3, dashed: boolean?): Circle
+-- A flat ring of so many short pieces, fewer where there is little room (detail: Quality.at, cue.Detail). dashed leaves every
+-- second one shorter, as a spinning mark wants it.
+function Glow.circle(most: number, color: Color3, dashed: boolean?, detail: number?): Circle
 	local parts = {}
+	local count = math.clamp(math.ceil(most * (detail or 1)), math.min(LEAST, most), most)
 	for i = 1, count do
 		parts[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = color, Material = NEON })
 	end
@@ -96,7 +101,7 @@ function Glow.whump(at: Vector3, radius: number, color: Color3?)
 	local floor = Glow.floor(at)
 	local dome = Pool.take("Ball", Vector3.one, Pool.Away, { Color = color or Paint.Green, Material = NEON })
 	local heart = Pool.take("Ball", Vector3.one, Pool.Away, { Color = Paint.Bone, Material = NEON })
-	local circle = Glow.circle(20, Paint.Window)
+	local circle = Glow.circle(20, Paint.Window, false, Quality.at(at))
 	Timeline.add(0.42, function(t)
 		local out = 1 - (1 - t) ^ 4
 		dome.Size = Vector3.one * radius * 2 * (0.45 + 0.55 * out)
@@ -119,16 +124,23 @@ end
 ]]
 function Glow.cropCircle(at: Vector3, radius: number, seconds: number)
 	local floor = CFrame.new(Glow.floor(at))
-	local outer, inner = Glow.circle(16, Paint.Green), Glow.circle(10, Paint.Green, true)
+	local detail = Quality.at(at)
+	if detail == 0 then
+		return
+	end
+	local outer = Glow.circle(16, Paint.Green, false, detail)
+	local inner = if detail < SIMPLE_UNDER then nil else Glow.circle(10, Paint.Green, true, detail)
 	local dots = {}
-	for i = 1, 4 do
+	for i = 1, if inner then 4 else 0 do
 		dots[i] = Pool.take("Cylinder", Vector3.new(0.06, 1, 1), Pool.Away, { Color = Paint.Green, Material = NEON })
 	end
 	Timeline.add(seconds, function(t)
 		local grown = math.min(1, t * seconds / 0.12)
 		local fade = 0.15 + 0.85 * math.clamp((t - 0.45) / 0.55, 0, 1)
 		outer.Place(floor, radius * grown, radius * 0.1, fade)
-		inner.Place(floor * CFrame.Angles(0, t, 0), radius * 0.55 * grown, radius * 0.08, fade)
+		if inner then
+			inner.Place(floor * CFrame.Angles(0, t, 0), radius * 0.55 * grown, radius * 0.08, fade)
+		end
 		for i, dot in dots do
 			local wide = radius * 0.3 * grown
 			dot.Size = Vector3.new(0.06, wide, wide)
@@ -140,7 +152,9 @@ function Glow.cropCircle(at: Vector3, radius: number, seconds: number)
 		end
 	end, function()
 		outer.Release()
-		inner.Release()
+		if inner then
+			inner.Release()
+		end
 		for _, dot in dots do
 			Pool.give(dot)
 		end

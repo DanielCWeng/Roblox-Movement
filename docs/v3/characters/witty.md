@@ -96,7 +96,7 @@ beside him. In the scene he is as tall as the sky; then he ducks, and comes up o
 means he shrugged that one off. In front of his friend's own camera he turns to glass, and the bar goes. He is a body in the world: 220 health, walks to where he points at 13
 studs per second with a step every 0.55 s that everyone near feels. Small hits do less to him if you repeat them (25 %
 less each time the same move hits, at most 60 %): use different moves. Beaten, he goes over like a tree and the awakening ends; when time is
-up he sinks, waving. He does not like his friend at his feet: 6 damage for standing there.
+up he sinks, waving. He does not like his friend at his feet: 1.5 damage for standing there, for the joke.
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|

@@ -13,7 +13,8 @@ local WIDE = 2.1
 local function airJump(cue: ClientTypes.Cue)
 	local from = cue.At.Position
 	local beam = Glow.beam(cue.Detail)
-	local wide, narrow = Glow.circle(14, Paint.Green, true), Glow.circle(10, Paint.Window)
+	local wide, narrow =
+		Glow.circle(14, Paint.Green, true, cue.Detail), Glow.circle(10, Paint.Window, false, cue.Detail)
 	Fx.squares(CFrame.lookAlong(from, Vector3.yAxis), 6, 12, Paint.Green)
 	Hands.draw(cue.Body, HOLDS + SHUTS, function(frame, t)
 		local shut = math.clamp((frame - HOLDS) / SHUTS, 0, 1)

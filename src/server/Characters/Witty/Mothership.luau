@@ -105,7 +105,7 @@ end
 local function burn(domain: Domain, memory: Memory, at: Vector3)
 	local params, time = domain.Params, now(domain)
 	for _, fighter in everybody(domain) do
-		local share = domain:Affects(fighter)
+		local share = domain:Affects(fighter) * (if fighter == domain.Owner then params.OwnerShare else 1)
 		if fighter.State.dead or share <= 0 or flatDistance(fighter.Root.Position, at) > params.BeamRadius then
 			continue
 		end

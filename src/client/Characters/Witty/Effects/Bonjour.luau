@@ -62,7 +62,7 @@ end
 local function bonjour(cue: Cue)
 	local body = cue.Body
 	local parts = lights(3)
-	local rim = Glow.circle(16, Paint.Green)
+	local rim = Glow.circle(16, Paint.Green, false, cue.Detail)
 	local set = vanish(cue)
 	local frames = if cue.Move then cue.Move.Startup + cue.Move.Active + cue.Move.Recovery else 86
 	local last, isUnder = body.Root.Position, false

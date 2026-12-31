@@ -184,6 +184,17 @@ return function(T)
 				T.falsy(string.find(tip, "[Pp]ress %u%f[%W]"), `"{tip}" names a key`)
 			end
 		end)
+		T.it(
+			"everybody has a word for everybody, except the two who never get one (docs/guardrails.md, section 2)",
+			function()
+				for id, character in Roster.All do
+					for other in Roster.All do
+						local apart = (id == "Magnus" and other == "Niemann") or (id == "Niemann" and other == "Magnus")
+						T.eq((character.Meets or {})[other] ~= nil, not apart, `{id} meets {other}`)
+					end
+				end
+			end
+		)
 		T.it("nor does anything shared", function()
 			for name, scene in SharedScenes do
 				for _, shot in scene.Shots do

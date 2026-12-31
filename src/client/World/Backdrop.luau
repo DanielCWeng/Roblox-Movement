@@ -103,8 +103,9 @@ end
 
 local COVERS = { "Flag--", "Felt-", "Ink", "Brass-", "Walnut", "Sky--", "Ivory--", "Felt", "Ink+", "Flag-" }
 
--- A wall of shelves that looks to -z. Books stand in groups of one colour: from here nobody could tell more.
-local function shelves(bench: Bench, wide: number)
+-- A wall of shelves that looks to -z. Books stand in groups of one colour: from here nobody could tell more. The desk hides the
+-- lowest row; of the wall behind its near edge one sees a little of it from the roofs (glimpse), so there it is one dark row.
+local function shelves(bench: Bench, wide: number, glimpse: boolean)
 	local rows, each = 5, 178
 	bench:stand(wide, rows * each + 30, 16, 0, FLOOR, 60, "Walnut--", WOOD)
 	for row = 0, rows do
@@ -114,8 +115,11 @@ local function shelves(bench: Bench, wide: number)
 	for i = 0, columns do
 		bench:stand(16, rows * each, 98, (i / columns - 0.5) * wide, FLOOR, 16, "Walnut", WOOD)
 	end
+	if glimpse then
+		bench:stand(wide, 118, 60, 0, FLOOR + each + 14, 12, "Ink", FAR)
+	end
 	local random = bench.Random
-	for row = 1, rows - 1 do
+	for row = 2, rows - 1 do
 		for column = 0, columns - 1 do
 			local x = (column / columns - 0.5) * wide + 14
 			local last = ((column + 1) / columns - 0.5) * wide - 12
@@ -261,8 +265,8 @@ function Backdrop.build(): Model
 	local bench = Bench.new(model, CFrame.identity, Config.Place.Seed)
 	room(bench)
 	window(bench)
-	shelves(bench:at(0, 0, -Z + 30, 180), X * 2)
-	shelves(bench:at(X - 30, 0, 0, 90), Z * 2)
+	shelves(bench:at(0, 0, -Z + 30, 180), X * 2, true)
+	shelves(bench:at(X - 30, 0, 0, 90), Z * 2, false)
 	desk(bench)
 	lamp(bench)
 	mug(bench)

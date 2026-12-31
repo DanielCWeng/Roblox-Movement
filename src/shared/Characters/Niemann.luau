@@ -382,6 +382,7 @@ return Types.character({
 		Knockout = "That was the warm-up.",
 	},
 	Meets = {
+		Witty = "A scream without a sound. That's timing.",
 		Hikaru = "Finally, an audience.",
 		Gotham = "Get my good side.",
 		Fischer = "Love the suit. Hate the silence.",

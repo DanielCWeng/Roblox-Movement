@@ -48,16 +48,19 @@ local REPLICATED = {
 local LOCAL_ONLY =
 	{ Transform = true, CurrentCamera = true, LocalTransparencyModifier = true, Source = true, Archivable = true }
 local PHYSICS_SECONDS = 1 / 20
+local STREAM_SECONDS = 0.05 -- how much later than a message a new model gets there, see replicateParent
 local EPOCH = 1700000000
 
 -- options: ping (seconds, round trip), jitter (seconds), loss (0.05 = five packets in a hundred), serverFps, clientFps, studio, echo, project,
---   joints = "motor6d" (avatars as before the Avatar Joint Upgrade), signals = "deferred" or "immediate"
+--   joints = "motor6d" (avatars as before the Avatar Joint Upgrade), signals = "deferred" or "immediate",
+--   streaming (seconds; default STREAM_SECONDS where the place has StreamingEnabled, else 0)
 function World.new(options: { [string]: any }?): any
 	local self = setmetatable({}, World)
 	self.options = options or {}
 	self.time = 0
 	self.epoch = EPOCH
 	self.clients = {}
+	self.streaming = {} -- new models that haven't been sent yet
 	self.bytecode = {}
 	self.collisionGroups = { Default = {} }
 	self.dataStores = self.options.dataStores or {}
@@ -592,6 +595,42 @@ function World:broadcastChange(item: any, key: string, value: any)
 	end
 end
 
+local function sendNew(self: any, client: any, item: any)
+	local parent = item[PARENT]
+	if not (item[ZONE] and parent) then
+		return -- gone again before it was sent
+	end
+	local snap = snapshot(item)
+	self:queue(client, function()
+		local target = client.byId[parent[ID]]
+		if target and not client.byId[item[ID]] then
+			rebuildTree(client, snap, target)
+		end
+	end)
+end
+
+-- With StreamingEnabled a model in Workspace doesn't travel with the messages sent beside it: streaming sends it when its turn
+-- comes. So a client hears about a new body before it has it.
+local function streamSeconds(self: any, item: any): number
+	local place = item[ZONE]
+	if item[INFO].name ~= "Model" or place[INFO].name ~= "Workspace" then
+		return 0
+	end
+	return self.options.streaming or (if place.StreamingEnabled then STREAM_SECONDS else 0)
+end
+
+function World:streamOut()
+	local later = {}
+	for _, one in self.streaming do
+		if one.at <= self.time + 1e-9 then
+			sendNew(self, one.client, one.item)
+		else
+			table.insert(later, one)
+		end
+	end
+	self.streaming = later
+end
+
 function World:replicateParent(item: any, parent: any, before: any)
 	Instances.eachDescendant(item, function(d)
 		self.server.byId[d[ID]] = d
@@ -605,13 +644,12 @@ function World:replicateParent(item: any, parent: any, before: any)
 	for _, client in self.clients do
 		if is and not was then
 			if visibleTo(client, item) then
-				local snap = snapshot(item)
-				self:queue(client, function()
-					local target = client.byId[parent[ID]]
-					if target and not client.byId[item[ID]] then
-						rebuildTree(client, snap, target)
-					end
-				end)
+				local wait = streamSeconds(self, item)
+				if wait > 0 then
+					table.insert(self.streaming, { at = self.time + wait, client = client, item = item })
+				else
+					sendNew(self, client, item)
+				end
 			end
 		elseif was and not is then
 			self:queue(client, function()
@@ -1060,6 +1098,7 @@ function World:advanceTo(target: number)
 		self.time = math.max(self.time, nextAt)
 		if who == self.server then
 			self.serverNext += serverStep
+			self:streamOut()
 			who:beginFrame(serverStep)
 			who:endFrame(serverStep)
 		else

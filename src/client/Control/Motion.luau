@@ -10,9 +10,9 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cords = require("@game/ReplicatedStorage/Shared/Cords")
 local Mover = require("@game/ReplicatedStorage/Shared/Mover")
 local Neighbours = require("./Neighbours")
-local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Overlay = require("./Overlay")
 local Own = require("./Own")
+local OwnMail = require("./OwnMail")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Rope = require("@game/ReplicatedStorage/Shared/Core/Rope")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
@@ -201,7 +201,7 @@ end
 
 -- Called once, by ControlSystem.
 function Motion.listen()
-	Net.listen("Body", function(message: any)
+	OwnMail.listen("Body", function(message: any)
 		if message.Kind == "Push" then
 			push(message.Push)
 		elseif message.Kind == "Place" then

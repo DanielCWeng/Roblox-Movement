@@ -247,6 +247,7 @@ end
 function Text.layout(self: any, w: number, h: number, scale: number): any
 	local lineHeight = self.LineHeight
 	local lines, size
+	local cut = false -- something was left out
 	if self.TextScaled then
 		local top, low = 100 * math.max(1, scale), 1
 		for _, c in self[CHILDREN] do
@@ -282,15 +283,38 @@ function Text.layout(self: any, w: number, h: number, scale: number): any
 		size = self.TextSize * scale
 		lines = wrap(runsOf(self, size, scale), w, self.TextWrapped)
 		if self.TextTruncate.Name ~= "None" and w < math.huge then
+			-- Of wrapped text only the lines stay that there is height for.
+			local high = 0
+			for i, l in lines do
+				high += l.height * lineHeight
+				if i > 1 and high > h + 0.5 then
+					local last = lines[i - 1]
+					local run = last.runs[#last.runs]
+					if run then
+						run.text ..= " ..."
+						run.width = Fonts.width(run.run.font, run.run.size, run.text)
+						last.width = 0
+						for _, piece in last.runs do
+							last.width += piece.width
+						end
+					end
+					for k = #lines, i, -1 do
+						table.remove(lines, k)
+					end
+					cut = true
+					break
+				end
+			end
 			for _, l in lines do
 				if l.width > w then
 					truncate(l, w)
+					cut = true
 				end
 			end
 		end
 	end
 	local tw, th = total(lines, lineHeight)
-	return { lines = lines, width = tw, height = th, size = size, lineHeight = lineHeight }
+	return { lines = lines, width = tw, height = th, size = size, lineHeight = lineHeight, cut = cut }
 end
 
 function Text.measure(text: string, font: string, size: number, width: number): any

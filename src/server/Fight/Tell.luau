@@ -63,14 +63,17 @@ function Tell.near(fighter: Fighter, message: Messages.Fight)
 	Net.tell("Fight", Tell.audience(fighter), message)
 end
 
+-- These two say whose body is meant, because the player may not have it yet, see client/Control/OwnMail.
 function Tell.body(fighter: Fighter, message: Messages.Body)
 	if fighter.Player then
+		(message :: any).Fighter = fighter.Id
 		Net.tell("Body", { fighter.Player }, message)
 	end
 end
 
 function Tell.vitals(fighter: Fighter, message: Messages.Vitals)
 	if fighter.Player then
+		(message :: any).Fighter = fighter.Id
 		Net.tell("Vitals", { fighter.Player }, message)
 	end
 end

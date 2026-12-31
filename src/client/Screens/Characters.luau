@@ -126,6 +126,7 @@ local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pic
 			})
 		end
 	end
+	BoothPage.ShelfHeight = rows * (high + gap) - gap
 	return rows
 end
 
@@ -263,6 +264,7 @@ local function opened(page: Pages.Page)
 end
 
 local function closed()
+	BoothPage.ShelfHeight = 0
 	if booth then
 		booth:close()
 		booth = nil

@@ -20,9 +20,12 @@ export type Places = {
 	Aim: { X: number, Y: number, Distance: number }, -- for Booth.aim
 }
 
+local SAYS_ABOVE = 14 -- the emblems have an edge and a shadow
+
 local BoothPage = {}
 
 BoothPage.Foot = Look.MainHeight + 18
+BoothPage.ShelfHeight = 0 -- of what stands at the lower edge of the free part now; set by the page
 
 function BoothPage.places(shape: Shape.Shape): Places
 	local margin = if shape.Compact then Look.MarginCompact else Look.Margin
@@ -56,6 +59,12 @@ function BoothPage.places(shape: Shape.Shape): Places
 			Distance = if shape.Compact then 18 else 20,
 		},
 	}
+end
+
+-- Where a line stands that somebody on the shelf says: middle of its lower edge, and how wide it may be.
+function BoothPage.saysAt(shape: Shape.Shape): (UDim2, number)
+	local free = BoothPage.places(shape).Free
+	return UDim2.fromOffset(free.X, free.Y - BoothPage.ShelfHeight - SAYS_ABOVE), free.Width
 end
 
 -- The panel with everything that is always on it. Write between its top and BoothPage.Foot.

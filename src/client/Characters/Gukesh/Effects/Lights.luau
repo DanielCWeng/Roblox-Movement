@@ -123,15 +123,16 @@ local function squareCloses(cue: Cue)
 	end)
 end
 
--- Three points in the air, with two fingers.
+-- Three points in the air, with two fingers: left, right and above, so that who they are meant for stays in the middle.
 local SETS = { 8, 11, 14 }
+local SPOTS = { Vector3.new(-2.3, 0.3, 0), Vector3.new(2.3, 0.6, 0), Vector3.new(0, 2.4, 0) }
 local function points(cue: Cue)
 	local before = 0
 	for i, at in SETS do
 		cue:Wait(at - before)
 		before = at
 		local hand = Hands.at(cue.Body, "Right")
-		Look.stamp(CFrame.lookAlong(hand, cue.Body.Root.CFrame.LookVector), 2.4, 0.3)
+		Look.stamp(CFrame.lookAlong(hand, cue.Body.Root.CFrame.LookVector) * CFrame.new(SPOTS[i]), 1.8, 0.3)
 		Look.sound("Counts", hand, { Pitch = 1 + i * 0.16 })
 	end
 end

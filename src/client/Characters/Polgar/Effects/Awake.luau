@@ -60,7 +60,7 @@ local function storm(cue: Cue)
 		Look.thread(
 			(middle * CFrame.new(0, 0, FAR)).Position,
 			(middle * CFrame.new(0, 0, -FAR)).Position,
-			if last then 0.7 else 0.42,
+			if last then 0.45 else 0.28,
 			0.24,
 			Look.Red
 		)

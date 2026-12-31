@@ -46,7 +46,7 @@ type Solid = {
 export type Look = {
 	Air: number, -- share of the picture behind effects in the air
 	Floor: number, -- and behind those on the floor
-	Hidden: { [string]: number }, -- by fighter; none for those who aren't in the picture
+	Hidden: { [string]: number }, -- by fighter: the share of them that effects take away; none for those who aren't in the picture
 	Behind: { [string]: number }, -- share of a fighter that stands behind another one: the camera's fault, not an effect's
 	By: { [string]: { [string]: number } }, -- which parts did it, for finding the culprit
 }
@@ -385,14 +385,18 @@ function Cover.look(client: any, fighters: { [string]: any }, known: { [any]: bo
 				local depth = nearest(boxes, dx, dy)
 				if depth < math.huge then
 					count += 1
+					local before = math.huge
 					for other, others in all do
-						if other ~= name and nearest(others, dx, dy) < depth then
-							covered += 1
-							break
+						if other ~= name then
+							before = math.min(before, nearest(others, dx, dy))
 						end
 					end
-					local a, l = through(dx, dy, depth, name, culprits)
-					lost += 1 - a * l
+					if before < depth then
+						covered += 1 -- no effect takes away what a body hides already
+					else
+						local a, l = through(dx, dy, depth, name, culprits)
+						lost += 1 - a * l
+					end
 				end
 			end
 		end

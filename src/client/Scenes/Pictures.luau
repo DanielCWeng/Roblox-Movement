@@ -20,6 +20,8 @@ type Body = ClientTypes.Body
 export type Sheet = {
 	-- Shows picture `index` of a sequence, seen through this lens.
 	Show: (Sheet, pictures: { Picture }, index: number, u: number, lens: CFrame, fov: number) -> (),
+	-- Makes some of the ink for these pictures, a few parts a frame: all of it in the frame of the blow can be felt.
+	Ahead: (Sheet, pictures: { Picture }) -> (),
 	-- Strokes over the running picture.
 	Draw: (
 		Sheet,
@@ -42,6 +44,7 @@ local EBONY = Color3.fromRGB(30, 27, 34)
 
 local SECONDS = 0.09 -- five frames of 60: long enough to be seen
 local LAST_SECONDS = 0.24 -- the last one stands
+local AHEAD_PARTS = 12 -- made in one frame before the first picture
 local CREEP = 0.07 -- how much closer the last one comes meanwhile
 
 local Pictures = {}
@@ -119,9 +122,12 @@ function Pictures.sheet(
 		if known and known.Body == body then
 			return known
 		end
-		local figure = Figures.new(body, folder, maid, face)
+		local figure = Figures.new(body, folder, maid, face, true)
 		list[index] = figure
 		return figure
+	end
+	local function shownIn(picture: Picture, index: number): boolean
+		return not picture.Cast or table.find(picture.Cast, index) ~= nil
 	end
 
 	-- In a close-up the lens may stand inside a raised hand: the figures themselves are out of the picture meanwhile.
@@ -168,8 +174,9 @@ function Pictures.sheet(
 	local function drawFigures(picture: Picture, lens: CFrame, ink: Color3, edge: Color3?, eyes: Color3)
 		local far, there = 0, {}
 		for index, body in cast :: { [number]: Body } do
-			if not picture.Cast or table.find(picture.Cast, index) then
+			if shownIn(picture, index) then
 				local figure = figureOf(inks, index, body, true)
+				Figures.more(figure, #figure.Missing)
 				local depth = Figures.farthest(figure, lens)
 				if depth then
 					far = math.max(far, depth)
@@ -186,6 +193,7 @@ function Pictures.sheet(
 			Figures.flat(figure, lens, share, { Body = ink, Mark = eyes, Ink = ink }, nil, nil, keep)
 			if edge then
 				local outline = figureOf(edges, index, figure.Body, false)
+				Figures.more(outline, #outline.Missing)
 				Figures.flat(outline, lens, share, { Body = edge }, picture.EdgeWidth or EDGE, FIGURES_DEEP, keep)
 			end
 		end
@@ -199,6 +207,23 @@ function Pictures.sheet(
 		end,
 		Finish = function()
 			finish()
+		end,
+		Ahead = function(_, pictures)
+			if Pictures.isCalm() then
+				return
+			end
+			for _, picture in pictures do
+				for index, body in cast :: { [number]: Body } do
+					local lists: { { [number]: Figures.Figure } } = if picture.Edge then { inks, edges } else { inks }
+					for _, list in lists do
+						local figure = figureOf(list, index, body, list == inks)
+						if shownIn(picture, index) and #figure.Missing > 0 then
+							Figures.more(figure, AHEAD_PARTS)
+							return
+						end
+					end
+				end
+			end
 		end,
 		Draw = function(_, drawing, at, seed, u, lens, fov)
 			local x, y = onSheet(find(at), lens, fov)

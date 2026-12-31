@@ -276,7 +276,8 @@ end
 
 **Many parts at once** (`Stage.Ahead`): a frame that makes hundreds of parts can be felt. What a shot needs from its first picture on (a set, a row of
 kings, a dome) is named there by scene, and `Scenes/Shelf` makes it beforehand, 26 parts a frame: as soon as G is ready, or during the gesture of a domain. The
-shot takes it with `Shelf.thing(name, maker, maid)`; whoever was quicker gets it made on the spot. `tests/stress/hitches` shows the frames that make most, with `MAKERS=1` who it was.
+shot takes it with `Shelf.thing(name, maker, maid)`; whoever was quicker gets it made on the spot. The ink of impact frames and the light round a body are
+spread over frames by themselves, for everybody. `tests/stress/hitches` shows the frames that make most, with `MAKERS=1` who it was.
 
 **The world** (`World/init.luau`): `Build` runs during the wind-up, a few parts per frame (yield between groups). `Lighting` is a table; `Shell` what outsiders see, and it may return a function that is told how whole the shell still is;
 `Side` half of the room for a clash, on the side it is told, and it may return a function that is told where the seam is; `Break` 0.6 s at the end; `Cues` answer `domain:Show`. What isn't there is filled in from `PlainWorld` in your colours.

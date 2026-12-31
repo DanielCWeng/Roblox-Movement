@@ -37,6 +37,8 @@ export type Tools = {
 }
 
 local SHAKES = 21 -- radians a second
+local AHEAD_SECONDS = 0.5 -- before an impact frame its ink is made, a few parts at a time
+local RIM_PARTS = 8 -- of the light round a body, made in one frame: all at once can be felt
 local WHIP_BLUR = 22
 local IVORY = Color3.fromRGB(242, 232, 213)
 -- An impact frame is flat ink: no bloom, no haze, no colours of the place.
@@ -164,8 +166,9 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 			return
 		end
 		local o: any = options or {}
-		local figure = Figures.new(body, stage.Folder, stage.Maid, false)
+		local figure = Figures.new(body, stage.Folder, stage.Maid, false, true)
 		table.insert(after, function(t, lens)
+			Figures.more(figure, RIM_PARTS)
 			if not covered and t >= (o.At or 0) and t <= (o.To or math.huge) then
 				Figures.rim(figure, lens, o.Side or 1, o.Width or 0.07, color)
 			else
@@ -302,6 +305,11 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 					Light.push("Impact", FLAT)
 				else
 					Light.pop("Impact")
+				end
+			end
+			for _, hold in holds do
+				if hold.Pictures and t < hold.At and t > hold.At - AHEAD_SECONDS then
+					own:Ahead(hold.Pictures)
 				end
 			end
 			own:Begin(lens, fov)

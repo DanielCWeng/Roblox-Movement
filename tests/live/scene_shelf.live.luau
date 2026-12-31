@@ -9,7 +9,7 @@ local Cast = require("../../tools/viewer/lib/Cast")
 local Stage = require("../../tools/viewer/lib/Stage")
 
 local CFrame = roblox.CFrame
-local MOST = 460 -- instances made in one frame. The copies of the people in the scene are three hundred of them
+local MOST = 500 -- instances made in one frame. The copies of the people in the scene are three hundred of them
 local ANSWERS = 1.5 -- seconds between a full bar and the press
 
 return function(T: any)

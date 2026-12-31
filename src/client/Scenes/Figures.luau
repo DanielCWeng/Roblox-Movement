@@ -13,7 +13,15 @@ type Body = ClientTypes.Body
 
 export type Role = "Body" | "Mark" | "Ink" -- skin and clothes; whites of eyes, open mouth; pupils and brows on top of them
 type Copy = { Part: BasePart, Of: BasePart, Role: Role }
-export type Figure = { Body: Body, Copies: { Copy }, Shown: boolean }
+type Found = { Part: BasePart, Role: Role }
+export type Figure = {
+	Body: Body,
+	Copies: { Copy },
+	Shown: boolean,
+	Missing: { Found },
+	Folder: Instance,
+	Maid: ClientTypes.Maid,
+}
 
 local NEON = Enum.Material.Neon
 local LEAST = { High = 0.22, Low = 0.6 } -- studs: smaller costume parts don't change an outline
@@ -58,11 +66,25 @@ local function size(part: BasePart): number
 	return part.Size.X * part.Size.Y + part.Size.Y * part.Size.Z + part.Size.Z * part.Size.X
 end
 
+-- The next copies of a figure, largest first.
+function Figures.more(figure: Figure, count: number)
+	for _ = 1, count do
+		local next = table.remove(figure.Missing, 1)
+		if not next then
+			return
+		end
+		local made = copy(next.Part, figure.Folder)
+		figure.Maid:Add(made)
+		table.insert(figure.Copies, { Part = made, Of = next.Part, Role = next.Role })
+	end
+end
+
 -- face: with eyes and mouth, for silhouettes; a rim light needs none.
-function Figures.new(body: Body, parent: Instance, maid: ClientTypes.Maid, face: boolean): Figure
+-- later: makes no copy yet; whoever has the time for it calls Figures.more, a few in every frame.
+function Figures.new(body: Body, parent: Instance, maid: ClientTypes.Maid, face: boolean, later: boolean?): Figure
 	local level = if Quality.limits().Detail >= 0.6 then "High" else "Low"
 	local least: number, most: number = (LEAST :: any)[level], (MOST :: any)[level]
-	local found: { { Part: BasePart, Role: Role } } = {}
+	local found: { Found } = {}
 	for _, item in body.Model:GetDescendants() do
 		if not item:IsA("BasePart") or SKIP[item.Name] then
 			continue
@@ -81,11 +103,12 @@ function Figures.new(body: Body, parent: Instance, maid: ClientTypes.Maid, face:
 		end
 		return size(a.Part) > size(b.Part)
 	end)
-	local figure: Figure = { Body = body, Copies = {}, Shown = false }
-	for i = 1, math.min(most, #found) do
-		local made = copy(found[i].Part, parent)
-		maid:Add(made)
-		table.insert(figure.Copies, { Part = made, Of = found[i].Part, Role = found[i].Role })
+	for i = #found, most + 1, -1 do
+		found[i] = nil
+	end
+	local figure: Figure = { Body = body, Copies = {}, Shown = false, Missing = found, Folder = parent, Maid = maid }
+	if not later then
+		Figures.more(figure, #found)
 	end
 	return figure
 end

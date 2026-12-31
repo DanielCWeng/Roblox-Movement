@@ -8,6 +8,7 @@
 
 local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
+local Pool = require("../Fx/Pool")
 local Sets = require("./Sets")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
@@ -15,6 +16,8 @@ type Maid = ClientTypes.Maid
 type Item = { Thing: any, Maid: Maid }
 
 local MANY = 26 -- parts per frame
+-- What every scene draws with: dust, dashes, the light round a body. These stay for good.
+local STOCK: { { Kind: Pool.Kind, Count: number } } = { { Kind = "Block", Count = 140 }, { Kind = "Ball", Count = 90 } }
 local LINGERS = 3 -- seconds things are kept that nothing asks for: the bar is empty some time before its scene begins
 
 local Shelf = {}
@@ -42,7 +45,7 @@ local function put(name: string, make: (Maid) -> any)
 	task.wait()
 end
 
-local function make(owner: string, ahead: ClientTypes.Ahead)
+local function make(owner: string, ahead: ClientTypes.Ahead?)
 	local made = 0
 	local function rest(parts: number)
 		made += parts
@@ -50,6 +53,15 @@ local function make(owner: string, ahead: ClientTypes.Ahead)
 			made = 0
 			task.wait()
 		end
+	end
+	for _, stock in STOCK do
+		while not Pool.stock(stock.Kind, stock.Count, MANY / 2) do
+			task.wait()
+		end
+	end
+	if not ahead then
+		working = nil
+		return
 	end
 	for name, maker in ahead.Things do
 		put(name, function(maid)
@@ -85,10 +97,8 @@ function Shelf.prepare(owner: string?, scene: string?)
 	if key ~= wanted then
 		wanted = key
 		clear()
-		local ahead = aheadOf(owner, scene)
-		if ahead then
-			working = task.spawn(make, owner, ahead)
-		end
+		local maker = task.spawn(make, owner, aheadOf(owner, scene))
+		working = if coroutine.status(maker) == "dead" then nil else maker
 	end
 end
 

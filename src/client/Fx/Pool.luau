@@ -99,6 +99,18 @@ function Pool.give(part: BasePart)
 	end
 end
 
+-- Makes some for later, until `count` of a kind lie ready, but only so many at once. True: that is all of them.
+function Pool.stock(kind: Kind, count: number, atOnce: number): boolean
+	local list = free[kind]
+	for _ = 1, math.min(atOnce, count - #list) do
+		local part = make(kind)
+		part.CFrame = Pool.Away
+		part.Transparency = 1
+		table.insert(list, part)
+	end
+	return #list >= count
+end
+
 -- How many parts are drawn right now. Fx draws less when this gets high.
 function Pool.used(): number
 	return #out

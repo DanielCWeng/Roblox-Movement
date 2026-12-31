@@ -40,7 +40,7 @@ for _, id in wanted do
 			local who = {}
 			for level = 3, 14 do
 				local from = debug.info(level, "s")
-				local file = from and string.match(from, "src/client/(.+)$")
+				local file = from and string.match(from, '%.Client%.(.+)"%]$')
 				if file and file ~= who[#who] and #who < 4 then
 					table.insert(who, file)
 				end

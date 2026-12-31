@@ -12,6 +12,10 @@ return Types.character({
 	Health = 95,
 	Colors = { Main = { 126, 217, 87 }, Accent = { 72, 78, 160 }, Ink = { 16, 26, 46 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Lift From a Friend",
+		Hint = "Jump again in the air: somebody up there has him by the belt.",
+	},
 	Passive = {
 		Name = "A Piece Down",
 		Hint = "The less health you have, the harder you hit: up to 25% more. Your knights keep going when you are hit.",

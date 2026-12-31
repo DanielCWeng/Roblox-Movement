@@ -140,6 +140,23 @@ return function(T: any)
 		T.near(height(Vector3.new(-16, 0, -6), EAST), 0, 0.6, "and the side without any room isn't")
 	end)
 
+	T.it("so is what lies under a roof that sticks out, under a low ceiling, or behind a lower edge", function()
+		-- Its front is 12 studs ahead.
+		local function onto(high: number): number
+			stand(Vector3.new(20, high, 40), 0, 0, -32)
+			local y = height(Vector3.zero, NORTH)
+			runner:clear()
+			return y
+		end
+		runner:clear()
+		stand(Vector3.new(20, 1, 42), 0, 6.5, -30.7)
+		T.near(onto(7), 7.5, 0.2, "the roof is 1.7 studs before its wall")
+		stand(Vector3.new(40, 2, 80), 0, 11.6, -20)
+		T.near(onto(6), 6, 0.2, "5.6 studs of room under the ceiling")
+		stand(Vector3.new(20, 5, 0.5), 0, 0, -11.75)
+		T.near(onto(7), 7, 0.2, "half a stud of a lower edge before it")
+	end)
+
 	T.it("a low thing is hopped over if there is room behind it, else one stays on it or before it", function()
 		-- Four studs high and so deep; wall: a high one right behind it.
 		local function past(deep: number, wall: boolean): any

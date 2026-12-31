@@ -21,7 +21,21 @@ export type Channel = {
 	FromClient: { PerSecond: number, Burst: number, Check: Check.Checker }?, -- nil: only the server talks here
 }
 
-local BUTTONS = { "M1", "Block", "Dash", "Skill1", "Skill2", "Skill3", "Skill4", "Special", "Awaken", "Escape", "Jump" }
+-- AirJump is no button of its own: the player's client says so when a press of Jump has become the second jump.
+local BUTTONS = {
+	"M1",
+	"Block",
+	"Dash",
+	"Skill1",
+	"Skill2",
+	"Skill3",
+	"Skill4",
+	"Special",
+	"Awaken",
+	"Escape",
+	"Jump",
+	"AirJump",
+}
 
 local CHANNELS: { [string]: Channel } = {
 	-- What the player pressed. Buttons only; the server decides what it means.

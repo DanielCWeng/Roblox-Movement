@@ -37,6 +37,7 @@ export type Options = {
 }
 
 type Track = {
+	Pose: string?, -- its name, if it has one
 	Anim: Anim,
 	StartedAt: number, -- the body's own time
 	Options: Options,
@@ -138,7 +139,7 @@ end
 -- Playing
 ------------------------------------------------------------------------------------------------
 
-local function begin(state: State, layer: string, anim: Anim, options: Options, track: AnimationTrack?)
+local function begin(state: State, layer: string, anim: Anim, options: Options, track: AnimationTrack?, pose: string?)
 	local now = Bodies.time(state.Body)
 	local fade = options.FadeSeconds or FADE
 	local old = state.Layers[layer]
@@ -146,6 +147,7 @@ local function begin(state: State, layer: string, anim: Anim, options: Options, 
 		old.Uploaded:Stop(fade)
 	end
 	state.Layers[layer] = {
+		Pose = pose,
 		Anim = if options.Mirror then Animator.mirrored(anim) else anim,
 		StartedAt = now - (options.From or 0),
 		Options = options,
@@ -166,7 +168,7 @@ end
 function Animator.play(body: Body, pose: string, layer: string, options: Options?)
 	local anim = lookUp(body, pose, options and options.Of)
 	if anim then
-		begin(stateOf(body), layer, anim, options or {}, uploaded(body, pose))
+		begin(stateOf(body), layer, anim, options or {}, uploaded(body, pose), pose)
 	end
 end
 
@@ -190,6 +192,19 @@ end
 function Animator.isPlaying(body: Body, layer: string): boolean
 	local state = states[body.Model]
 	return state ~= nil and state.Layers[layer] ~= nil
+end
+
+-- The name of the pose this layer shows, if it plays a named one.
+function Animator.poseOf(body: Body, layer: string): string?
+	local state = states[body.Model]
+	local track = state and state.Layers[layer]
+	return if track then track.Pose else nil
+end
+
+-- As the legs see it: a staircase is no jump. True for a moment after a jump of somebody else has begun.
+function Animator.isAirborne(body: Body): boolean
+	local state = states[body.Model]
+	return state ~= nil and state.Walk.AirFor > 0
 end
 
 -- "Calm", "Shout", "Hurt", "Smug", "Shut", "Shock", "Grin". Without seconds it stays until the next one.

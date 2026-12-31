@@ -5,6 +5,7 @@ local poses = {}
 for _, part in
 	{
 		require("@self/Stance"),
+		require("@self/AirJump"),
 		require("@self/Punches"),
 		require("@self/Cords"),
 		require("@self/Skills"),

@@ -86,7 +86,7 @@ A system that fails is reported and left out; the others run. Only `*System` mod
 | `PreSimulation` 2 | Anim/AnimatorSystem | Every body's joints, on its own time |
 | `PreSimulation` 3 | Moves/MovesSystem | Cues that wait for a frame, projectiles, minions |
 
-**Who owns what on the server:** health `Fight/Hits` · position and speed `Body/Push` and `Fighters.place` · a fighter's time `Body/SlowMotion` · starting and stopping moves `Fight/Moves` · Arena and Safe `Fighters` (Modes and Domains ask) · saved data `Modes/Profiles`.
+**Who owns what on the server:** health `Fight/Hits` · position and speed `Body/Push` and `Fighters.place` · who has jumped a second time `Body/AirJumps` · a fighter's time `Body/SlowMotion` · starting and stopping moves `Fight/Moves` · Arena and Safe `Fighters` (Modes and Domains ask) · saved data `Modes/Profiles`.
 
 **Time.** A fighter's own time (`Fighters.time`, `Bodies.time`) runs slower in slow motion and stops in hitstop. Moves, stuns, cooldowns, poses and effects follow it. `os.clock()` is only for things that concern nobody's body. Frames are 1/60 s.
 
@@ -144,8 +144,8 @@ Every loss of health, also from a wall, the Express, a clause or a flag that fel
 | File | Returns | Called by |
 |---|---|---|
 | Costume | `Dress(model, maid, colors)` → named parts; `Skin`; `Piece`, what is left after a K.O.; `Awaken`, `Calm` | Model/Costumes |
-| Poses | Animations by name, written with `Anim/Clip` (time) and `Anim/Posture` (where hands and feet are). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, Block, Parry, Domain, Win, Portrait | Anim/Animator |
-| Effects | Functions by name, `(cue) -> ()`: `<Move>` at the start, `<Move>Hit` at each hit, `<Move>End`, `Block`, `Aura` (while awakened), `Status<Id>`, plus any name that the server gives to `cast:Show`, `shot.Look` or a minion's `Look`, and `<Look>End` | Moves/MovePlayer |
+| Poses | Animations by name, written with `Anim/Clip` (time) and `Anim/Posture` (where hands and feet are). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, AirJump, AirJumpLand, Block, Parry, Domain, Win, Portrait | Anim/Animator |
+| Effects | Functions by name, `(cue) -> ()`: `<Move>` at the start, `<Move>Hit` at each hit, `<Move>End`, `AirJump`, `Block`, `Aura` (while awakened), `Status<Id>`, plus any name that the server gives to `cast:Show`, `shot.Look` or a minion's `Look`, and `<Look>End` | Moves/MovePlayer |
 | Sounds | Names → sound as in Sound/Library. `<Move>` and `<Move>Hit` are played by themselves | Sound/Sounds |
 | Scenes | Camera data (exists already) | Scenes/ScenePlayer |
 | Stage | Functions by scene and name of the shot | Scenes/ScenePlayer |
@@ -169,7 +169,7 @@ Channels are in `shared/Net.luau`, shapes in `shared/Messages.luau`. Nobody make
 | Channel | Direction | Sent by → heard by |
 |---|---|---|
 | Input, Aim | client → server | Control/Predict, Facing → Body/InputIntake |
-| Fight | server → all within 250 studs in the same arena | Moves, Hits, Projectiles, Minions, Grabs, Awakenings, Statuses (KIT); Push, Ragdoll, SlowMotion, dashes (FEEL) → MovePlayer, Bodies, Animator (KIT); Control/OthersSystem (FEEL) |
+| Fight | server → all within 250 studs in the same arena | Moves, Hits, Projectiles, Minions, Grabs, Awakenings, Statuses (KIT); Push, Ragdoll, SlowMotion, dashes, AirJumps (FEEL) → MovePlayer, Bodies, Animator (KIT); Control/OthersSystem (FEEL) |
 | Fx | same, may get lost | Minions → MovePlayer |
 | Body | server → one player | Push, Ragdoll, MoveBudget (FEEL); Fighters.place, Statuses, Grabs (KIT) → Control/ (FEEL) |
 | Vitals | server → one player | Moves, Awakenings, Fighters (KIT); InputIntake: Confirm, Refuse, Clock (FEEL) → client/Vitals (KIT), Predict (FEEL) |

@@ -57,6 +57,15 @@ local function lines(character: any, awakened: boolean): { Line }
 			Damage = punches.Damage,
 			Move = "M1_1",
 		})
+		local jump = character.SecondJump or Words.SecondJump
+		table.insert(list, {
+			Id = "SecondJump",
+			Drawing = Signs.button("Jump"),
+			Button = "Jump",
+			Name = jump.Name,
+			Small = Words.SecondJump.Name,
+			Hint = jump.Hint,
+		})
 	end
 	for _, entry in MoveFacts.skills(character, awakened) do
 		table.insert(list, {

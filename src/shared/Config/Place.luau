@@ -51,7 +51,13 @@ Place.Districts = {
 	Training = { Name = "The Practice Bays", At = { 142, 116 }, Size = { 108, 84 }, Top = 0 },
 } :: { [string]: District }
 
-Place.Board = { Squares = 8, SquareSize = 12, FrameWidth = 8 }
+Place.Board = {
+	Squares = 8,
+	SquareSize = 12,
+	FrameWidth = 8,
+	-- Four lamps of the study hang over it: At from the middle, along x and z. Whoever has a cord can swing from them.
+	Lamps = { At = 27, Height = 35, Width = 9, CordTo = 150 },
+}
 
 -- Flagfall Tower: a terrace around the clock, its roof, the dials. The pendulum hangs in the gate below.
 Place.Tower = { Terrace = 40, Roof = 56, DialWidth = 12.6 }

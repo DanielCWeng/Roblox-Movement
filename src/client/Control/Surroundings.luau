@@ -2,9 +2,11 @@
 -- Surroundings: the floor and the walls around a picture of a body, for Control/Overlay.
 -- A picture runs ahead of the real body, so physics doesn't stop it at a wall or lift it up a slope: these do.
 
+local ClientTypes = require("../ClientTypes")
 local Limp = require("@game/ReplicatedStorage/Shared/Core/Limp")
 
 local FLOOR_REACH = 60
+local LEAST = 0.2 -- a body that isn't falling yet looks this far down
 local BODY = 1 -- half a body, seen from the side: it stops this far from a wall
 local CHEST = { 1, -0.8 } -- heights that a wall can stop, from the middle of the body
 local SLOPE = 0.6 -- the upward part of a floor's normal: what lies flatter is run up, not run into
@@ -27,6 +29,30 @@ end
 function Surroundings.floorUnder(at: Vector3): number?
 	local hit = cast(at, Vector3.new(0, -FLOOR_REACH, 0))
 	return if hit then hit.Position.Y else nil
+end
+
+-- Seconds until the feet of a falling body are down, looked for along its way and no farther than `within`; math.huge if
+-- there is no floor that near.
+function Surroundings.landsIn(body: ClientTypes.Body, within: number): number
+	local root = body.Root
+	local speed = root.AssemblyLinearVelocity
+	if speed.Y > 0 then
+		return math.huge
+	end
+	local down = -speed.Y * within + workspace.Gravity * within * within / 2 + LEAST
+	local feet = body.Humanoid.HipHeight + root.Size.Y / 2
+	local way = Vector3.new(speed.X * within, -down, speed.Z * within)
+	local straight = cast(root.Position, Vector3.new(0, -feet - down, 0))
+	local ahead = cast(root.Position + Vector3.new(0, LEAST - feet, 0), way)
+	local function above(hit: RaycastResult?): number
+		return if hit and hit.Normal.Y > SLOPE then root.Position.Y - feet - hit.Position.Y else math.huge
+	end
+	local high = math.min(above(straight), above(ahead))
+	if high > down then
+		return math.huge
+	end
+	high = math.max(high, 0)
+	return (speed.Y + math.sqrt(speed.Y * speed.Y + 2 * workspace.Gravity * high)) / workspace.Gravity
 end
 
 -- Studs a body can go from here before it stands at a wall.

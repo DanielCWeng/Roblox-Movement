@@ -105,6 +105,7 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 |---|---|---|
 | Hit | "Hit him. Hold it." | 4 hits in a string |
 | Lock | "Press Shift. Now you look where you hit." (touch: the lock button; gamepad: R3) | Lock switched on |
+| AirJump | "Jump. And again, in the air." | A second jump |
 | Launch | "Again, and hold jump on the last one." | An uppercut |
 | Skill | "Your best trick is on 2." | THE ROOOOK! hits |
 | Block | "He hits back now. Hold F." | One hit blocked |

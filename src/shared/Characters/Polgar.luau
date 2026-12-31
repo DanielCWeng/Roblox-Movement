@@ -31,6 +31,10 @@ return Types.character({
 	Sprint = 28,
 	Colors = { Main = { 200, 48, 66 }, Accent = { 226, 168, 104 }, Ink = { 44, 24, 30 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Cord Hop",
+		Hint = "Jump again in the air: a short cord straight up, one pull, and she lets it go.",
+	},
 	Passive = {
 		Name = "Giant Slayer",
 		Hint = "Whoever has more health than she has takes more from her: up to a fifth. The sign over them says how much.",

@@ -89,9 +89,10 @@ local function free(town: Bench, way: WaysDown.WayDown)
 	own:stand(STAIRS.Width, 0.4, covered, 0, PLAN.Ceiling, -STAIRS.Open - covered / 2, "Ink", { Shadow = true })
 	for _, flight in way.Flights do
 		local bench = town:at(flight.X, flight.Y, flight.Z, turn)
-		Stairs.steps(bench, flight.Steps)
+		local isLast = flight == way.Flights[#way.Flights]
+		Stairs.steps(bench, flight.Steps, isLast)
 		-- The last ones end inside the posts at their foot.
-		local to = if flight == way.Flights[#way.Flights] then flight.Run - 1.4 else flight.Run
+		local to = if isLast then flight.Run - 1.4 else flight.Run
 		Stairs.balustrades(bench, if flight == first then STAIRS.Covered else 0, to)
 	end
 	-- One pier, where the last of the ceiling is left behind.
@@ -126,7 +127,7 @@ local function walled(town: Bench, way: WaysDown.WayDown)
 	local bench = town:at(flight.X, flight.Y, flight.Z, turnOf(flight.Way))
 	local wall = if flight.Way[2] > 0 then PLAN.Hall[2] else PLAN.Hall[4]
 	local inside = math.abs(wall - flight.Z)
-	Stairs.steps(bench, flight.Steps)
+	Stairs.steps(bench, flight.Steps, true)
 	Stairs.well(bench, STAIRS.Open)
 	Stairs.tube(bench, STAIRS.Open, inside - 0.3) -- not flush with the wall of the hall
 	Stairs.trim(bench, 2, inside)
@@ -141,7 +142,7 @@ end
 local function corner(town: Bench, deep: Bench, way: WaysDown.WayDown)
 	local first, second = way.Flights[1], way.Flights[2]
 	local down = town:at(first.X, first.Y, first.Z, turnOf(first.Way))
-	Stairs.steps(down, first.Steps)
+	Stairs.steps(down, first.Steps, false)
 	Stairs.well(down, STAIRS.Open)
 	Stairs.tube(down, STAIRS.Open, first.Run)
 	Stairs.trim(down, 2, first.Run)
@@ -158,7 +159,7 @@ local function corner(town: Bench, deep: Bench, way: WaysDown.WayDown)
 	Tiles.lamp(corner, 10, STAIRS.Headroom - 2)
 
 	local on = deep:at(second.X, second.Y, second.Z, turnOf(second.Way))
-	Stairs.steps(on, second.Steps)
+	Stairs.steps(on, second.Steps, true)
 	Stairs.tube(on, 0, second.Run)
 	Stairs.trim(on, 1, second.Run)
 	local dark = town:at(second.X, second.Y, second.Z, turnOf(second.Way))

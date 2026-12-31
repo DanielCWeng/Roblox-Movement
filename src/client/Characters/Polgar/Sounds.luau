@@ -88,6 +88,13 @@ return {
 		0.04
 	),
 	CordLets = fight({ { Ids = click, Pitch = 1.5, Volume = 0.5 }, { Ids = whoosh, Pitch = 1.5, Volume = 0.4 } }, 90),
+	-- A cord that goes out, holds for one pull and lets go.
+	AirJump = fight({
+		{ Ids = whoosh, Pitch = 2.1, Volume = 0.4 },
+		{ Ids = click, Pitch = 2.2, Volume = 0.4 },
+		{ Ids = click, Pitch = 1.5, Volume = 0.5, Delay = 0.15 },
+		{ Ids = whoosh, Pitch = 1.5, Volume = 0.4, Delay = 0.15 },
+	}, 90),
 	CordMissed = fight({
 		{ Ids = whoosh, Pitch = 1.2, Volume = 0.35, Delay = 0.05 },
 		{ Ids = wood, Pitch = 0.6, Volume = 0.35, Delay = 0.3 },

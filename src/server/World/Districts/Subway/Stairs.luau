@@ -47,9 +47,9 @@ function Stairs.sloped(
 	)
 end
 
--- The steps, less the last one, which is the floor they lead to, and the boards under them.
-function Stairs.steps(bench: Bench, count: number)
-	for i = 1, count - 1 do
+-- The steps and the boards under them. onFloor: the last step is the floor they lead to; a landing only begins behind it.
+function Stairs.steps(bench: Bench, count: number, onFloor: boolean)
+	for i = 1, if onFloor then count - 1 else count do
 		bench:block(
 			Vector3.new(PLAN.Width, PLAN.Rise * 1.5, PLAN.Tread + 0.1),
 			CFrame.new(0, -PLAN.Rise * (i + 0.75), -(i - 0.5) * PLAN.Tread),

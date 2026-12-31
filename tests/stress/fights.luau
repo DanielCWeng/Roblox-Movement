@@ -213,6 +213,9 @@ local function begin(spot: number, pair: { string })
 		local at = cornerOf(spot, index)
 		local fighter = fighters.spawn({ Character = pair[index], At = at, Arena = `Bench{spot}` })
 		fighter.Eval.value = config.Fight.Eval.Max * METER
+		if fighter.Character.Meter == "Score" then
+			fighter.Score = math.floor(fighter.Character.Passive.Params.PointsToAwaken * METER)
+		end
 		return {
 			Id = pair[index],
 			Fighter = fighter,

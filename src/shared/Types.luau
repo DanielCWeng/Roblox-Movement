@@ -96,6 +96,7 @@ export type Move = {
 	IFrames: Window?,
 	Evasive: boolean?, -- its i-frames can earn a perfect dodge
 	Air: string?, -- the move used instead when you are off the ground
+	AirJump: boolean?, -- its recovery may be left for the second jump; otherwise that waits until the move is over
 	Again: { Move: string, From: number, To: number }?, -- the same button pressed again inside this window
 	Hold: string?, -- its button still down when the wind-up ends: the move it may turn into (Core/HookChoice)
 	Loose: boolean?, -- any other button, jump and dash included, ends it at once
@@ -138,6 +139,7 @@ export type Character = {
 	Colors: { Main: Vec, Accent: Vec, Ink: Vec }, -- 0 to 255
 	Meter: "Eval" | "Score",
 	Passive: { Name: string, Hint: string, Params: { [string]: any } },
+	SecondJump: { Name: string, Hint: string }?, -- what their jump in the air is called; the rules are the same for all
 	M1: { Hits: { [number]: { [string]: any } }?, Shape: Shape?, Hint: string }?, -- changes to Config.Feel.M1
 	Styles: { [string]: { Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
 	Slots: { string }, -- skills 1 to 4

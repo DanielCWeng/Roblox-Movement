@@ -17,7 +17,7 @@ Look: [ART.md](ART.md). x is east, z is south, y = 0 is the floor.
 4. **Give people something to hit each other into.** At any place where one fights there is something breakable or dangerous within 30 studs.
 5. Runs on a phone: ≤ 6000 parts, ≤ 2500 in view, 24 lights.
 
-**Sizes:** a fighter is 5 high and 4 wide. Streets 16 to 18 between the districts, 14 at least. Doors 8 × 10. Rooms for fighting at least 40 × 30 with 14 of height. Vault up to 4.5, climb up to 8.5 (ledges are 4, 8 or a clear 12+, never in between). A jump from a sprint carries 12 studs on the level (27 studs/s for 0.45 s): gaps meant to be jumped are at most 10, all others at least 16.
+**Sizes:** a fighter is 5 high and 4 wide. Streets 16 to 18 between the districts, 14 at least. Doors 8 × 10. Rooms for fighting at least 40 × 30 with 14 of height. Vault up to 4.5, climb up to 8.5 (ledges are 4, 8 or a clear 12+, never in between). A jump from a sprint carries 12 studs on the level (27 studs/s for 0.45 s): gaps meant to be jumped are at most 10, all others at least 16. With the second jump it is 23 studs, and 9.1 up: whoever knows it takes the roofs across a street. That is meant; the Walker of the live tests does the same, so nothing it finds may be a trap.
 
 ## 2. The districts
 
@@ -28,7 +28,8 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 - **Four corner rooks** of 8.4 studs outside the frame at (±62, ±62) at angles, one of them (south-west) crooked. Climbable by a jump and a pull; breakable by awakened skills only.
 - **Eight pawns of 4 studs** stand around the frame as bollards: throwable (section 5).
 - The **lone king** at (0, -34): a dummy with crown; hits count but nothing is lost. Every newcomer hits him first.
-- **It stays free.** Nothing else on it, nothing hangs over it. Domains open and close here.
+- **It stays free.** Nothing else stands on it. Domains open and close here.
+- **Four lamps** hang over it at (±27, ±27), 35 up, on long cords from a ceiling nobody sees, as over the tables of a chess club. Nothing bumps into them; they are there so that the Crown Taker can swing here too (`Config.Place.Board.Lamps`).
 - *Lights:* when somebody wears the Paper Crown, the square under them glows Brass; people see from far where to go.
 
 ### Flagfall Tower · north, 26 × 26, 56 high · *the landmark*
@@ -184,7 +185,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 ## 9. How it is checked
 
 1. `tests/specs/place.spec.luau`: the plan (streets, rails, spawns) and the clockwork.
-2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers.
+2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_stairs`: a player's own body walks all six stairs down and up. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers.
 3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau`; `viewer run tests/screens/breaking.luau --out <folder>` for everything that breaks.
 4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.
 

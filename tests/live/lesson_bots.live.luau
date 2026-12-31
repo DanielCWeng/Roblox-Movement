@@ -45,7 +45,7 @@ return function(T)
 	end
 
 	T.describe("The lesson among partners", function()
-		T.it("they leave the learner alone through all eight steps", function()
+		T.it("they leave the learner alone through every step", function()
 			local crowd, guests = town(1, { "Game.Tutorial.MaxSecondsPerStep=4" })
 			local guest = guests[1]
 			T.eq(#partners(crowd), 2)

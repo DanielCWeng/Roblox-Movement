@@ -6,7 +6,7 @@ for _, part in
 	{
 		require("@self/Punches").Effects :: any,
 		require("@self/Hook") :: any,
-		require("@self/Hop") :: any,
+		require("@self/AirJump") :: any,
 		require("@self/Skills") :: any,
 		require("@self/Crowns") :: any,
 		require("@self/Awake") :: any,

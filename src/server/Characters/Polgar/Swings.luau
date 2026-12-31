@@ -34,7 +34,8 @@ function Swings.free(fighter: Fighter, seconds: number?)
 end
 
 local function allow(fighter: Fighter)
-	MoveBudget.allow(fighter, fighter.Memory.SwingSpeed / FPS)
+	local studs = fighter.Memory.SwingSpeed / FPS
+	MoveBudget.allow(fighter, studs, studs)
 end
 
 function Swings.run(cast: Cast)

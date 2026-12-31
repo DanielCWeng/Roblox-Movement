@@ -12,6 +12,10 @@ return Types.character({
 	Health = 100,
 	Colors = { Main = { 217, 164, 65 }, Accent = { 118, 86, 190 }, Ink = { 43, 30, 74 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "A Whole Rook",
+		Hint = "Jump again in the air: he steps on a rook to get up there. He regrets it at once.",
+	},
 	Passive = {
 		Name = "Seen It Before",
 		Hint = "Use the same skill on him three times in a row and he is ready: it does 40% less and he can parry it for longer.",

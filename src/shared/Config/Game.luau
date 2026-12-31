@@ -236,6 +236,7 @@ Game.Tutorial = {
 	Steps = {
 		{ Id = "Hit", Goal = 4, Dummy = "Stand" },
 		{ Id = "Lock", Goal = 1, Dummy = "Stand" },
+		{ Id = "AirJump", Goal = 1, Dummy = "Stand" },
 		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
 		{ Id = "Skill", Goal = 1, Dummy = "Stand" },
 		{ Id = "Block", Goal = 1, Dummy = "Hit back" },

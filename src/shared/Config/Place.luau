@@ -101,6 +101,7 @@ Place.Districts = {
 	DigitalClock = { Name = "The Digital Clock", At = { -270, 152 }, Size = { 76, 80 }, Top = 40, Turn = 90 },
 	PencilPot = { Name = "The Pencil Pot", At = { -270, -44 }, Size = { 76, 56 }, Top = 48, Turn = 90 },
 	Encyclopedia = { Name = "The Encyclopedia", At = { -270, -152 }, Size = { 76, 80 }, Top = 56, Turn = 90 },
+	CardHouse = { Name = "The House of Cards", At = { 270, -270 }, Size = { 56, 30 }, Top = 58, Open = true },
 } :: { [string]: District }
 
 -- Rulers over the streets, from roof to roof: whoever is up there can stay up there. From and To: x, z; Y: where the feet are.
@@ -287,6 +288,7 @@ Place.Sections = {
 	HallFront = { Least = 2 },
 	Bandstand = { Least = 3 },
 	CafeRoof = { Least = 2 },
+	CardHouse = { Least = 4 },
 	CreakSeconds = 0.8,
 } :: { [string]: any }
 -- Radius: of a body that lands, of a big skill, of a domain. Only drawn: the floor stays flat to walk on.

@@ -439,7 +439,7 @@ return Types.character({
 			Speed = { Startup = 0.2, Active = 0, Recovery = 0.2 },
 			Facing = { Startup = "Camera", Active = "Locked" },
 			Motion = {
-				{ Kind = "Leap", At = 19, Frames = 46, Distance = 34, Height = 26, StopAtTarget = true },
+				{ Kind = "Leap", At = 19, Frames = 46, Distance = 34, Height = 26, Side = 0, Beside = true },
 			},
 			IFrames = { From = 22, To = 52 },
 			Labels = { "HITS FLOOR" },

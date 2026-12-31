@@ -129,6 +129,6 @@ return function(folder: Instance, at: CFrame)
 		local x, z = plan.At[1] - district.At[1], plan.At[2] - district.At[2]
 		bay(bench:at(x, 0, z), index, plan.Dummy, if z < 0 then -1 else 1)
 	end
-	-- Against the wall of the house behind them (the Printer), over the street.
-	props(bench:at(0, 0, 77))
+	-- Over the street, at the wall of the house behind them (the Printer), beside its door.
+	props(bench:at(-30, 0, 77))
 end

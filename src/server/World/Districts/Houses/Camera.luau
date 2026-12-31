@@ -10,7 +10,7 @@ local PLAN: House.Plan = {
 	Wide = 78,
 	Deep = 60,
 	High = 48,
-	Paint = "Ebony+",
+	Paint = "Ebony++",
 	Lid = "Ivory--",
 	Look = "Metal",
 	Material = Enum.Material.SmoothPlastic,
@@ -26,7 +26,7 @@ return function(folder: Instance, at: CFrame)
 	House.band(walls, PLAN, 36, 7, "Ivory--")
 	-- The lens, over the heads.
 	local face = CFrame.Angles(math.rad(90), 0, 0)
-	local round: { { any } } = { { 27, 0, "Ebony++" }, { 23, 0.4, "Ivory--" }, { 20, 0.8, "Ink" }, { 12, 1.2, "Ink+" } }
+	local round: { { any } } = { { 27, 0, "Ebony+" }, { 23, 0.4, "Ivory--" }, { 20, 0.8, "Ink" }, { 12, 1.2, "Ink+" } }
 	for _, ring in round do
 		walls:disc(ring[1], 1, CFrame.new(12, 20, FACE + 0.3 + ring[2]) * face, ring[3], DRAWN)
 	end

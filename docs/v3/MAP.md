@@ -8,6 +8,8 @@ Look: [ART.md](ART.md). x is east, z is south, y = 0 is the floor.
 
 ![The ground plan](img/map_ground_plan.png)
 
+Numbers: how high the roof is. A light frame: a room one runs through. Green diamonds: spawns. White dots: pawns to throw. M: stairs to the subway. Yellow: rulers from roof to roof.
+
 ## 1. What it has to do
 
 The map is a place to fight in that happens to be a town, in this order.

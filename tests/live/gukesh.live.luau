@@ -75,6 +75,9 @@ return function(T)
 			fighter.Held.Skill2 = true
 		end)
 		arena:cast(fighter, moveId, target)
+		arena:run(function()
+			fighter.Aim.Target = nil -- without a target it is a person's finger that counts, not the partner's rule
+		end)
 		arena:frames(frames)
 		arena:run(function()
 			fighter.Held.Skill2 = false

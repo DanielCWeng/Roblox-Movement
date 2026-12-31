@@ -73,6 +73,13 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | tag `Grip` on a part | A cord catches here although the part isn't solid map (crowns in her hall) |
 | `Data.Stun` in `<Move>Hit` | How many frames the victim is held |
 
+**What Gukesh brought with him** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| `Lose` in your `Emotes.luau` | The defeat pose: after a lost duel, back in town. The first step ends it. Without one they simply stand there |
+| Nothing counts the characters | Texts, the last page in town and the shelf work with any number. Write "all characters", never a number |
+
 ## 4. A move on the server
 
 A behaviour is a function that runs from top to bottom. When the fighter is hit, it simply never comes back from the wait it is in.

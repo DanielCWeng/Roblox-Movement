@@ -152,13 +152,16 @@ local function leaveTown(duel: Duel)
 end
 
 local function goHome(duel: Duel)
-	for _, side in duel.Sides do
+	for index, side in duel.Sides do
 		DuelRound.takeAway(side)
 		local session = side.Session
 		if session and Sessions.of(session.Player) == session then
 			Figures.take(session)
 			session.Meter = side.TownMeter
-			Town.enter(session, if side.Home then Place.freeSpot(side.Home) else nil)
+			local fighter = Town.enter(session, if side.Home then Place.freeSpot(side.Home) else nil)
+			if fighter and duel.Winner == 3 - index then
+				Emotes.show(fighter, "Lose", true) -- a character without one simply stands there
+			end
 		end
 	end
 	DuelBoard.write(duel.Board, "READY")

@@ -293,6 +293,32 @@ local Victory = clip(
 	}, turnsKnight(46), { { 87, with(down(KNIGHT), { Look = { -20, 0, 7 } }), "Linear" } }),
 	{ Faces = { { 0, "Shut" }, { 30, "Calm" }, { 72, "Grin" } } }
 )
+
+------------------------------------------------------------------------------------------------
+-- When he has lost: a hand held out, and then, eyes closed again, the move he has missed. He finds it.
+------------------------------------------------------------------------------------------------
+
+local GIVES = with(READY, {
+	Root = { -10, 0, 0, 0, -0.1, -0.1 },
+	Waist = { -8, 0, 0 },
+	Look = { 4, 0, 0 },
+	RightHand = { 0.5, 3.3, -1.9, 1, -0.2, 0.2 },
+	RightWrist = { 0, 0, -80 },
+	LeftHand = { -0.4, 2.7, 0.85, -1, 0.1, 0.6 },
+})
+local Defeat = clip(190, {
+	{ 0, READY },
+	{ 16, with(READY, { Look = { -20, 0, 0 }, Waist = { -4, 0, 0 } }), "InOut" },
+	{ 32, GIVES, "InOut" },
+	{ 38, with(GIVES, { RightHand = { 0.5, 3.12, -1.9, 1, -0.2, 0.2 } }), "InOut" },
+	{ 44, GIVES, "InOut" },
+	{ 56, GIVES, "Linear" },
+	{ 76, THINKS, "InOut" },
+	{ 128, with(THINKS, { Look = { 5, -5, 0 } }), "InOut" },
+	{ 140, with(BEHIND, { Look = { -14, 0, 0 } }), "Out" }, -- there it is
+	{ 150, with(BEHIND, { Look = { 0, 0, 0 } }), "InOut" },
+	{ 190, BEHIND, "InOut" },
+}, { Faces = { { 0, "Calm" }, { 72, "Shut" }, { 132, "Calm" }, { 144, "Grin" }, { 172, "Calm" } } })
 local Portrait = clip(240, {
 	{ 0, READY },
 	{ 60, with(READY, { Waist = { 6, 4, 0 }, Root = { 1, -8, 0, 0, -0.03, 0 } }), "InOut" },
@@ -316,5 +342,6 @@ return {
 	Entrance = Entrance,
 	Win = Win,
 	Victory = Victory,
+	Defeat = Defeat,
 	Portrait = Portrait,
 }

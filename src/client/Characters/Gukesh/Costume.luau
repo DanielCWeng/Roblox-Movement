@@ -1,8 +1,8 @@
 --!strict
 --[[
 	Quiet Prodigy's clothes: a long navy suit jacket, buttoned, over a white shirt without a tie. All that is loud about it is on
-	the inside: a woven border of steps and squares, marigold and sandstone, that shows where the cloth is turned back, on the
-	cuffs, down both fronts and along the hem. Short black hair, a trimmed beard. Awake, the border is lit from within.
+	the inside: a woven border of steps and squares, marigold and sandstone, that shows on the cuffs, behind the lapels, in the
+	breast pocket and as a thin line in the hem. Short black hair, a trimmed beard. Awake, the border is lit from within.
 	The three small lamps at his feet are in Lamps. docs/v3/characters/gukesh.md
 ]]
 
@@ -22,7 +22,7 @@ local FABRIC = Enum.Material.Fabric
 local CLOTH = Enum.Material.SmoothPlastic
 local NEON = Enum.Material.Neon
 
-local NAVY = 0.62 -- the cloth is so much darker than the colour of his effects
+local NAVY = 0.7 -- the cloth is so much darker than the colour of his effects
 
 local at, turn = CFrame.new, Build.turn
 
@@ -96,10 +96,21 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	for side = -1, 1, 2 do
 		add("UpperTorso", "Block", Vector3.new(0.72, 1.66, 0.13), at(0.68 * side, 0, -0.525), navy, FABRIC)
 		add("UpperTorso", "Block", Vector3.new(0.4, 0.62, 0.13), at(0.2 * side, -0.52, -0.53), navy, FABRIC)
-		local lapel = at(0.31 * side, 0.26, -0.6) * turn(0, 0, 13 * side)
-		border("UpperTorso", Vector3.new(0.27, 1.12, 0.07), lapel)
-		for i = -1, 1 do
-			diamond("UpperTorso", lapel * at(0, 0.36 * i, -0.035), 0.17, if i == 0 then SANDSTONE else colors.Ink)
+		-- The lapel is cloth; what is woven looks out from behind it, along the edge.
+		local lapel = at(0.36 * side, 0.26, -0.6) * turn(0, 0, 13 * side)
+		add("UpperTorso", "Block", Vector3.new(0.3, 1.14, 0.09), lapel, light, FABRIC)
+		add(
+			"UpperTorso",
+			"Block",
+			Vector3.new(0.2, 0.2, 0.09),
+			lapel * at(0.13 * side, 0.2, 0) * turn(0, 0, 45),
+			light,
+			FABRIC
+		)
+		border("UpperTorso", Vector3.new(0.14, 1.08, 0.05), lapel * at(-0.18 * side, -0.02, 0))
+		for i = -2, 2 do
+			local color = if i % 2 == 0 then SANDSTONE else colors.Ink
+			diamond("UpperTorso", lapel * at(-0.18 * side, 0.21 * i - 0.02, -0.025), 0.09, color)
 		end
 		add("LowerTorso", "Block", Vector3.new(1.03, 0.5, 0.13), at(0.53 * side, 0, -0.51), navy, FABRIC)
 		add("LowerTorso", "Block", Vector3.new(0.13, 0.5, 1.1), at(1.02 * side, 0, 0), navy, FABRIC)
@@ -107,26 +118,24 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("UpperTorso", "Block", Vector3.new(2.08, 1.66, 0.13), at(0, 0, 0.5), navy, FABRIC)
 	add("LowerTorso", "Block", Vector3.new(2.1, 0.5, 0.13), at(0, 0, 0.52), navy, FABRIC)
 	add("UpperTorso", "Block", Vector3.new(1.2, 0.2, 0.32), at(0, 0.84, 0.36), light)
-	disc("UpperTorso", 0.13, 0.05, at(0.02, -0.42, -0.61) * turn(90, 0, 0), gold)
+	disc("UpperTorso", 0.12, 0.05, at(0.02, -0.42, -0.61) * turn(90, 0, 0), Build.lighter(navy, 0.4))
+	-- A folded corner of the same cloth in the breast pocket.
+	border("UpperTorso", Vector3.new(0.26, 0.12, 0.04), at(-0.72, 0.34, -0.6))
+	diamond("UpperTorso", at(-0.72, 0.4, -0.59), 0.15, SANDSTONE)
 
 	for _, name in { "Left", "Right" } do
 		local side = if name == "Left" then -1 else 1
 		local thigh, arm = `{name}UpperLeg`, `{name}LowerArm`
 		add(`{name}UpperArm`, "Block", Vector3.new(1.06, 0.3, 1.08), at(-0.01 * side, 0.43, 0), navy, FABRIC)
-		-- The skirts of the jacket go with the thighs, so that he can sit, run and kick in it. The border is their hem.
+		-- The skirts of the jacket go with the thighs, so that he can sit, run and kick in it. The border is a thin line in their hem.
 		add(thigh, "Block", Vector3.new(1.08, 0.56, 1.14), at(0.02 * side, 0.32, 0), navy, FABRIC)
-		border(thigh, Vector3.new(1.12, 0.24, 1.18), at(0.02 * side, -0.02, 0))
-		for i = -1, 1, 2 do
-			diamond(thigh, at(0.02 * side + 0.27 * i, -0.02, -0.59), 0.16, if i == side then SANDSTONE else colors.Ink)
-			diamond(thigh, at(0.02 * side + 0.27 * i, -0.02, 0.59), 0.16, if i == side then SANDSTONE else colors.Ink)
-		end
-		diamond(thigh, at(0.58 * side, -0.02, 0) * turn(0, 90, 0), 0.16, colors.Ink)
+		border(thigh, Vector3.new(1.1, 0.07, 1.16), at(0.02 * side, 0.05, 0))
 		-- Cuffs: a line of shirt, then the border turned back over the sleeve.
 		add(arm, "Block", Vector3.new(1.03, 0.1, 1.03), at(0, -0.5, 0), SHIRT)
-		border(arm, Vector3.new(1.1, 0.34, 1.1), at(0, -0.3, 0))
-		diamond(arm, at(0, -0.3, -0.55), 0.22, colors.Ink)
-		diamond(arm, at(0, -0.3, 0.55), 0.22, colors.Ink)
-		diamond(arm, at(0.55 * side, -0.3, 0) * turn(0, 90, 0), 0.22, SANDSTONE)
+		border(arm, Vector3.new(1.1, 0.26, 1.1), at(0, -0.32, 0))
+		diamond(arm, at(0, -0.32, -0.55), 0.17, colors.Ink)
+		diamond(arm, at(0, -0.32, 0.55), 0.17, colors.Ink)
+		diamond(arm, at(0.55 * side, -0.32, 0) * turn(0, 90, 0), 0.17, SANDSTONE)
 		-- Shoes, brown and clean.
 		add(`{name}Foot`, "Block", Vector3.new(0.92, 0.28, 1.3), at(0, 0.02, -0.14), SHOE)
 		add(`{name}Foot`, "Block", Vector3.new(0.95, 0.09, 1.34), at(0, -0.13, -0.14), SOLE)
@@ -144,8 +153,9 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		add("Head", "Ball", Vector3.new(0.15, 0.28, 0.2), at(0.63 * side, 0, 0.16), skin)
 		add("Head", "Block", Vector3.new(0.1, 0.46, 0.26), at(0.56 * side, -0.3, -0.12), BEARD)
 	end
-	disc("Head", 1.23, 0.2, at(0, -0.48, 0), BEARD)
-	disc("Head", 1.1, 0.08, at(0, -0.61, 0), BEARD)
+	disc("Head", 1.14, 0.2, at(0, -0.48, -0.05), BEARD)
+	disc("Head", 1, 0.08, at(0, -0.61, -0.09), BEARD)
+	add("Head", "Block", Vector3.new(0.86, 0.34, 0.12), at(0, -0.36, 0.52), skin)
 	add("Head", "Block", Vector3.new(0.44, 0.075, 0.1), at(0, -0.17, -0.585), BEARD)
 	for name, part in
 		Face.build(model, {

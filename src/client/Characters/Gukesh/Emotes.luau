@@ -101,10 +101,20 @@ local function oneBreath(cue: Cue)
 	cue:Wait(76)
 end
 
+-- He sees it now: the square it would have been.
+local FINDS = 134
+local function missedOne(cue: Cue)
+	cue:Wait(FINDS)
+	Look.sound("SeenIt", cue.Body.Root, { Volume = 0.5 })
+	Look.box(Hands.feet(cue.Body) + Look.flat(cue.Body.Root.CFrame.LookVector) * 4.5, 3, 1.2, 0.8, Look.Ghost)
+	cue:Wait(190 - FINDS)
+end
+
 return {
 	SitsAndThinks = { Pose = "SitsAndThinks", Loop = true, Effect = sitsAndThinks },
 	SetsItUp = { Pose = "SetsItUp", Effect = setsUp },
 	CantBelieveIt = { Pose = "CantBelieveIt", Effect = cantBelieveIt },
 	OneBreath = { Pose = "OneBreath", Effect = oneBreath },
 	Win = { Pose = "Win", Effect = setsUp },
+	Lose = { Pose = "Defeat", Effect = missedOne },
 }

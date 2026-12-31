@@ -87,6 +87,7 @@ local function show(lesson: Lesson)
 		Goal = step.Goal,
 		Index = lesson.Step,
 		Of = #RULES.Steps,
+		King = lesson.King.Id,
 		Help = lesson.Helped, -- they have been at it for a while: say more
 		Done = lesson.DoneAt ~= nil,
 		GaveUp = lesson.DoneAt ~= nil and lesson.Progress < step.Goal, -- "That comes with time."

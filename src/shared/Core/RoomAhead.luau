@@ -1,7 +1,10 @@
 --!strict
 -- RoomAhead: how far a body may still go before it is too close to another one. Pure module.
 
-local RoomAhead = {}
+local RoomAhead = {
+	SAME_LEVEL = 5, -- feet make room for whoever is no further up or down than this
+	FROM_A_JUMP = 8, -- a rush or a dash also stops at whoever stands this far below, or it would fly over them
+}
 
 -- x, z: a flat direction of length 1. others: flat places seen from the moving body. gap: how close it may come.
 function RoomAhead.studs(x: number, z: number, others: { { X: number, Z: number } }, gap: number): number

@@ -40,6 +40,10 @@ local NEAR_FLOOR = 5 -- a hit this low also marks the ground
 
 local OUTLINE_FROM = 0.35 -- detail
 
+local PIECE, LEAST_PIECES, MOST_PIECES = 27, 4, 13 -- degrees of a crescent for each piece of it
+local BOWL = math.rad(42) -- its outer edge is turned up: flat in its plane it is but a line to whoever stands behind it
+local CORE_FROM, CORE = 1.2, 0.36 -- one this wide has room for a light core, so much of its width
+
 local Strokes = {}
 
 local function out(t: number): number
@@ -167,6 +171,59 @@ function Strokes.debris(at: Vector3, count: number, speed: number, color: Color3
 			Floor = floor,
 		})
 	end
+end
+
+--[[
+	The crescent that something swung leaves in the air. at: the middle of the turn, its y the axis; it opens towards -z.
+	from, to: degrees round the axis, 0 = straight ahead, to the left of it positive. It draws itself along the way of the
+	swing, thick in the middle. core: the colour of a light line inside it.
+]]
+function Strokes.crescent(
+	at: CFrame,
+	radius: number,
+	from: number,
+	to: number,
+	width: number,
+	seconds: number,
+	color: Color3,
+	core: Color3?,
+	delay: number?
+): () -> ()
+	local detail = Quality.at(at.Position)
+	if detail == 0 then
+		return function() end
+	end
+	local pieces = math.clamp(math.ceil(math.abs(to - from) / PIECE), LEAST_PIECES, MOST_PIECES)
+	local layers = if core and width >= CORE_FROM and detail >= OUTLINE_FROM then 2 else 1
+	local parts: { BasePart } = {}
+	for i = 1, pieces * layers do
+		parts[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, {
+			Color = if core and i > pieces then core else color,
+			Material = NEON,
+		})
+	end
+	local sweep = math.rad(to - from)
+	local long = math.abs(sweep) * radius / pieces * 1.12
+	return Timeline.add(seconds, function(t)
+		local head = math.min(1, t * 3.2)
+		local tail = math.clamp((t - 0.3) / 0.7, 0, 1) ^ 1.6
+		for i, part in parts do
+			local isCore = i > pieces
+			local share = ((i - 1) % pieces + 0.5) / pieces
+			local thick = width * math.sin(share * math.pi) ^ 0.7 * (1 - tail) * (if isCore then CORE else 1)
+			if share > head or share < tail * 0.8 or thick < 0.03 then
+				part.CFrame = Pool.Away
+				continue
+			end
+			local angle = math.rad(from) + sweep * share
+			part.Size = Vector3.new(long, if isCore then 0.13 else 0.07, thick) -- the core shows on both sides
+			part.CFrame = at * CFrame.Angles(0, angle, 0) * CFrame.new(0, 0, -radius) * CFrame.Angles(BOWL, 0, 0)
+		end
+	end, function()
+		for _, part in parts do
+			Pool.give(part)
+		end
+	end, delay)
 end
 
 --[[

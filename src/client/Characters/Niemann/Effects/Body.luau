@@ -14,6 +14,7 @@ local RunService = game:GetService("RunService")
 local Shared = require("../../../Moves/SharedEffects")
 local Sign = require("../Sign")
 local Sounds = require("../../../Sound/Sounds")
+local Swings = require("../../../Moves/Swings")
 local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
@@ -25,12 +26,16 @@ local LEAD = 5 -- frames before the contact at which a ribbon begins
 -- The string
 ------------------------------------------------------------------------------------------------
 
-local function swing(limb: string, wide: number, papers: number): ClientTypes.Effect
+local ARC: Swings.Style = { Color = GOLD, Core = IVORY, Awake = RASPBERRY, Radius = 5, Width = 1.25, Seconds = 0.19 }
+
+local function swing(limb: string, wide: number, papers: number, ...: Swings.Cut): ClientTypes.Effect
+	local arc = Swings.strike(ARC, ...)
 	return function(cue)
 		local move = cue.Move
 		if not move then
 			return
 		end
+		task.spawn(arc, cue)
 		cue:Wait(math.max(0, move.Startup - LEAD))
 		local part = Hands.limb(cue.Body, limb)
 		Fx.trail(part, Vector3.new(0, -wide / 2, 0), Vector3.new(0, wide / 2, 0), GOLD, 0.15, cue.Maid)
@@ -45,7 +50,7 @@ local function swing(limb: string, wide: number, papers: number): ClientTypes.Ef
 end
 
 -- The hat that isn't there: something glitters where it would be, all the way up.
-local throwsUp = swing("RightHand", 1.3, 4)
+local throwsUp = swing("RightHand", 1.3, 4, { Up = 0.6, Roll = 112, From = 80, To = -120, Radius = 5.4, Width = 1.5 })
 local function uppercut(cue: Cue)
 	task.spawn(throwsUp, cue)
 	cue:Wait((if cue.Move then cue.Move.Startup else 13) + 1)
@@ -56,7 +61,7 @@ local function uppercut(cue: Cue)
 	end
 end
 
-local divesDown = swing("UpperTorso", 1.8, 6)
+local divesDown = swing("UpperTorso", 1.8, 6, { Up = 0.2, Roll = 80, From = -150, To = 70, Radius = 5.4, Width = 1.7 })
 local lands = (Shared :: any).M1_DownslamHit :: ClientTypes.Effect
 local function downslamHit(cue: Cue)
 	task.spawn(lands, cue)
@@ -207,14 +212,24 @@ local function leading(cue: Cue)
 end
 
 return {
-	M1_1 = swing("RightHand", 0.8, 3),
-	M1_2 = swing("LeftHand", 1, 3),
-	M1_3 = swing("RightLowerArm", 1.3, 5),
-	M1_4 = swing("Head", 1.6, 7),
+	M1_1 = swing("RightHand", 0.8, 3, { Up = 1.1, Roll = 20, From = -100, To = 20 }),
+	M1_2 = swing("LeftHand", 1, 3, { Up = 1, Roll = 8, From = -45, To = 115 }),
+	M1_3 = swing(
+		"RightLowerArm",
+		1.3,
+		5,
+		{ Up = 1, Roll = 6, From = -190, To = 80, Radius = 4.8, Width = 1.4, Seconds = 0.22 }
+	),
+	M1_4 = swing(
+		"Head",
+		1.6,
+		7,
+		{ Up = 0.4, Roll = 84, From = -115, To = 50, Radius = 5.4, Width = 1.6, Seconds = 0.22 }
+	),
 	M1_Uppercut = uppercut,
 	M1_Downslam = divesDown,
 	M1_DownslamHit = downslamHit,
-	DashStrike = swing("RightHand", 1.4, 6),
+	DashStrike = swing("RightHand", 1.4, 6, { Up = 0.6, Roll = 30, From = 70, To = -90, Radius = 5.2, Width = 1.4 }),
 	Block = block,
 	Card = card,
 	Aura = leading,

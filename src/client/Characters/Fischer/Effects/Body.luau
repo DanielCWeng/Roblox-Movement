@@ -13,6 +13,7 @@ local Paper = require("../../../Fx/Paper")
 local Pool = require("../../../Fx/Pool")
 local RunService = game:GetService("RunService")
 local Sounds = require("../../../Sound/Sounds")
+local Swings = require("../../../Moves/Swings")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Weapons = require("../Weapons")
 
@@ -47,7 +48,12 @@ local function isRook(cue: Cue): boolean
 	return cue.Body.Model:GetAttribute("Style") == "Rook"
 end
 
-local function swing(cue: Cue)
+-- The blade cuts thin and white, the hammer pushes a broad grey piece of air along.
+local BLADE: Swings.Style = { Color = Look.White, Radius = 5.6, Width = 0.75, Seconds = 0.16 }
+Body.Blade = BLADE
+local HAMMER: Swings.Style = { Color = Look.Grey, Core = Look.White, Radius = 4.8, Width = 1.8, Seconds = 0.22 }
+
+local function edge(cue: Cue)
 	cue:Wait(math.max(0, (if cue.Move then cue.Move.Startup else 11) - LEAD))
 	ribbon(cue, "Right", LEAD + 5)
 	if cue.Body.Model:GetAttribute("Awake") then
@@ -55,15 +61,25 @@ local function swing(cue: Cue)
 	end
 end
 
+-- What the edge draws, and the arc: one for each weapon.
+local function swing(blade: Swings.Cut, hammer: Swings.Cut): ClientTypes.Effect
+	local thin, broad = Swings.strike(BLADE, blade), Swings.strike(HAMMER, hammer)
+	return function(cue)
+		task.spawn(if isRook(cue) then broad else thin, cue)
+		edge(cue)
+	end
+end
+
 -- The last one: the lunge leaves a thin line in the air, the hammer knocks the dust out of the floor.
 local function lastSwing(cue: Cue)
-	swing(cue)
+	edge(cue)
 	cue:Wait(LEAD)
 	local at = cue.Body.Root.CFrame
 	if isRook(cue) then
 		local feet = Hands.feet(cue.Body) + Look.flat(at.LookVector) * 3.5
 		Fx.dust(feet, 5)
 		Fx.streaks(at * CFrame.new(0, 0.6, -2.5), 5, 6, Look.Ivory)
+		Swings.cut(cue, HAMMER, { { Up = 0.6, Roll = 4, From = -150, To = 95, Radius = 5.4 } })
 	else
 		Cut.open((at * CFrame.new(0.2, 0.8, -1)).Position, (at * CFrame.new(0, 0.8, -11)).Position, 0.24, 0.2)
 	end
@@ -144,12 +160,18 @@ local function aura(cue: Cue)
 end
 
 Body.Effects = {
-	M1_1 = swing,
-	M1_2 = swing,
-	M1_3 = swing,
+	M1_1 = swing({ Up = 0.7, Roll = 6, From = -115, To = 75 }, { Up = 0.6, Roll = 6, From = -115, To = 50 }),
+	M1_2 = swing({ Up = 0.8, Roll = 16, From = 80, To = -110 }, { Up = 0.8, Roll = 10, From = 100, To = -55 }),
+	M1_3 = swing({ Up = 0.6, Roll = 62, From = -130, To = 65 }, { Up = 0.6, Roll = 74, From = 85, To = -80 }),
 	M1_4 = lastSwing,
-	M1_Uppercut = swing,
-	M1_Downslam = swing,
+	M1_Uppercut = swing(
+		{ Up = 0.6, Roll = 114, From = 85, To = -120, Radius = 6, Width = 1 },
+		{ Up = 0.6, Roll = 108, From = 80, To = -115, Radius = 5.4 }
+	),
+	M1_Downslam = swing(
+		{ Up = 0.2, Roll = 76, From = -150, To = 75, Radius = 6, Width = 1 },
+		{ Up = 0.2, Roll = 78, From = -150, To = 75, Radius = 5.4 }
+	),
 	DashStrike = dashStrike,
 	Block = block,
 	Aura = aura,

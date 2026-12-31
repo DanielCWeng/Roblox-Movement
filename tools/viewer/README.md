@@ -17,6 +17,7 @@ you make**: the commands only fail when a script fails, never because something 
 |---|---|---|
 | `model` | A model from six sides | `viewer model TrainingDummy` |
 | `pose` | A pose from a few sides, or an animation as a strip with its hitbox | `viewer pose M1_1` |
+| `lineup` | Every character beside the others: from the front, from behind, black and far away, with the number of parts drawn | `viewer lineup --only Gotham,Magnus` |
 | `move` | A move or cutscene, frame by frame, from the player's camera and from the side | `viewer move KnightFork` |
 | `map` | The arena from named cameras | `viewer map spawn above` |
 | `screen` | The whole screen on a device | `viewer screen --device phone --core` |

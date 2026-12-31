@@ -8,15 +8,18 @@ local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
 
 type Cue = ClientTypes.Cue
-type Palm = { Side: string, Size: number, Up: number?, Seconds: number? }
+type Palm = { Side: string, Size: number, Up: number?, Roll: number?, Seconds: number? }
 
+local HEAVY = 4 -- studs: from this size on it moves the air
 local LEAD = 1 -- frames before the contact at which one sees it
 
--- Up: degrees the square is tilted upward.
+-- Up: degrees the square is tilted upward. Roll: and round the blow, so that its corners look out from behind him.
 local function palm(cue: Cue, one: Palm)
 	local root = cue.Body.Root.CFrame
 	local hand = if one.Side == "Both" then Hands.between(cue.Body) else Hands.at(cue.Body, one.Side)
-	local at = CFrame.lookAlong(hand, root.LookVector) * CFrame.Angles(math.rad(one.Up or 0), 0, 0)
+	local at = CFrame.lookAlong(hand, root.LookVector)
+		* CFrame.Angles(math.rad(one.Up or 0), 0, 0)
+		* CFrame.Angles(0, 0, math.rad(one.Roll or 0))
 	local seconds = one.Seconds or 0.2
 	Look.stamp(at, one.Size, seconds)
 	if cue.Body.Model:GetAttribute("Awake") == true then
@@ -28,7 +31,7 @@ local function strike(one: Palm): ClientTypes.Effect
 	return function(cue)
 		cue:Wait(math.max(0, (if cue.Move then cue.Move.Startup else 11) - LEAD))
 		palm(cue, one)
-		if one.Size >= 2.6 then
+		if one.Size >= HEAVY then
 			Fx.streaks(cue.Body.Root.CFrame, 4, 6, Look.Paper)
 			Fx.dust(Hands.feet(cue.Body), 2.5)
 		end
@@ -50,13 +53,13 @@ local function disbelief(cue: Cue)
 end
 
 return {
-	M1_1 = strike({ Side = "Left", Size = 2 }),
-	M1_2 = strike({ Side = "Right", Size = 2 }),
-	M1_3 = strike({ Side = "Both", Size = 2.6 }),
-	M1_4 = strike({ Side = "Right", Size = 3.4, Seconds = 0.26 }),
-	M1_Uppercut = strike({ Side = "Right", Size = 2.8, Up = 70, Seconds = 0.24 }),
-	M1_Downslam = strike({ Side = "Right", Size = 2.8, Up = -60, Seconds = 0.24 }),
+	M1_1 = strike({ Side = "Left", Size = 3.4, Roll = 24 }),
+	M1_2 = strike({ Side = "Right", Size = 3.4, Roll = -24 }),
+	M1_3 = strike({ Side = "Both", Size = 4.2, Roll = 45 }),
+	M1_4 = strike({ Side = "Right", Size = 5.4, Seconds = 0.28 }),
+	M1_Uppercut = strike({ Side = "Right", Size = 4.2, Up = 70, Seconds = 0.24 }),
+	M1_Downslam = strike({ Side = "Right", Size = 4.2, Up = -60, Seconds = 0.24 }),
 	M1_DownslamHit = downslamLands,
-	DashStrike = strike({ Side = "Right", Size = 2.6 }),
+	DashStrike = strike({ Side = "Right", Size = 4.2, Roll = 45 }),
 	Disbelief = disbelief,
 }

@@ -30,9 +30,21 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - There is one way to have lost, and it is shown once: either the picture of it or an emote, never one after the other.
 - The new characters stand in the Trophy Rotunda, on small pillars between the niches. E in front of one opens their page.
 - The character page shows every emblem with its name again: two rows on a big screen.
+- The Queen Sisters stand side by side there, both with their faces to you.
 - On a small phone the clock is no longer hidden behind the Block button.
 - With twenty people fighting in one place there are fewer pieces of effects in the air, above all afterimages and the Visitor's circles of light.
 - Leaping off the floor just before a blow lands no longer pulls you back.
+
+**How it moves and hits**
+- Every punch leaves an arc in the air that its own player can see past their back, in the colours and at the speed of the character. Squeeze, Trade, Flicked Pawn and everything Quiet Prodigy draws can be seen from behind as well.
+- Jumping, rising, hanging and landing run into each other; nobody snaps from one pose into the next any more.
+- Whoever pulls themselves up a high ledge is no longer put back on the ground.
+- Everybody has a back now: hair, collars and hems are finished on all sides.
+- In the lesson an arrow hangs over the king it is about, and a sign points back to him. The first sparring partner is the Cold Warrior, not one's own double.
+- On a phone, good news waits until the lesson has finished speaking. Clicking very fast can no longer leave the block stuck.
+- Cheating: whoever ignores being put back is put back until it holds, and nobody hangs in the air.
+- A move that rushes forward, pressed in a jump, stops over whoever stands below instead of flying past them.
+- Bored King's R answers a tap at once, with its square and its sound.
 
 **Balance**
 - Knight Visitor: 102 health instead of 95, and his own king and his own beam hurt him half as much as before.

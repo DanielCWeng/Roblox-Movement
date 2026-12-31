@@ -341,10 +341,12 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
   at 5 studs per second or 18 % of its speed, whichever is more.
 - **The movement check** is a bucket of studs that every permitted movement fills (walk, dash, push, scene) and real movement empties, with 15 % slack.
   Late packets can't empty it. Too fast: put back to the last good place, softly. It takes 25 studs more than everything allowed, so
-  a burst after lost packets is no reason. Nobody is kicked and nobody is punished for lag.
+  a burst after lost packets is no reason. The server moves the body itself, and whoever goes on as if nothing had been said is put back to
+  the same place every 0.5 s or so until they stay. Nobody is kicked and nobody is punished for lag.
 - **How high** is an account of its own (`Core/RiseAllowance`): since the last floor one jump, a second one once the client has said so, what we threw or
-  lifted them, and 2 studs. Beside a wall also a climb. The button and the body come separately, so too high is a debt for 0.6 s first; a landing doesn't
+  lifted them, and 2 studs. Beside a wall also a climb, until the feet are 2 studs over its edge. The button and the body come separately, so too high is a debt for 0.6 s first; a landing doesn't
   wipe it out. A third jump is put back, at any ping, and nobody else ever sees it.
+- **Hanging in the air:** 4 s without coming down 6 studs, outside of casts and holds, and one is set on the floor below (`Feel.MoveBudget.Hang`).
 - **The second jump** is made by the client at once (`Control/Movement`), said (`AirJump`), counted by the server (`Body/AirJumps`) and told to everybody near.
   A claim that comes a little before the end of a stun is asked again for 0.3 s.
 

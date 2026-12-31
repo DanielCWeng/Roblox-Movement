@@ -5,38 +5,28 @@ local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
+local Swings = require("../../../Moves/Swings")
 
 type Cue = ClientTypes.Cue
--- Up: studs over the middle of the body. Roll: degrees the plane is turned round the way she looks. The rest: Look.crescent
-type Cut = { Up: number, Roll: number, From: number, To: number, Radius: number?, Width: number?, Seconds: number? }
 
-local LEAD = 2 -- frames before the contact at which a blade can be seen
-local RADIUS, WIDTH, SECONDS = 5, 1.15, 0.17
+local BLADE: Swings.Style = {
+	Color = Look.Red,
+	Core = Look.Paper,
+	Awake = Look.Brass,
+	Radius = 5,
+	Width = 1.15,
+	Seconds = 0.17,
+}
 
 local Punches = {}
 
 -- Also for the moves: cuts in front of the body, now.
-function Punches.cut(cue: Cue, cuts: { Cut })
-	local root = cue.Body.Root.CFrame
-	local awake = cue.Body.Model:GetAttribute("Awake") == true
-	for _, c in cuts do
-		local at = root * CFrame.new(0, c.Up, 0.6) * CFrame.Angles(0, 0, math.rad(c.Roll))
-		local radius, width, seconds = c.Radius or RADIUS, c.Width or WIDTH, c.Seconds or SECONDS
-		Look.crescent(at, radius, c.From, c.To, width, seconds, Look.Red)
-		if awake then
-			local wide = at * CFrame.new(0, 0.35, 0)
-			Look.crescent(wide, radius * 1.18, c.From, c.To, width * 0.6, seconds * 1.2, Look.Brass, 0.03)
-		end
-	end
+function Punches.cut(cue: Cue, cuts: { Swings.Cut })
+	Swings.cut(cue, BLADE, cuts)
 end
 
-local function strike(...: Cut): ClientTypes.Effect
-	local cuts = { ... }
-	return function(cue)
-		local startup = if cue.Move then cue.Move.Startup else 10
-		cue:Wait(math.max(0, startup - LEAD))
-		Punches.cut(cue, cuts)
-	end
+local function strike(...: Swings.Cut): ClientTypes.Effect
+	return Swings.strike(BLADE, ...)
 end
 
 local function downslamLands(cue: Cue)

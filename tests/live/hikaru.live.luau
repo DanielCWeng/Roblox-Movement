@@ -170,6 +170,17 @@ return function(T)
 			assert(a.Clock.time < 3.5, "nothing for a miss")
 		end)
 
+		T.it("Increment out of a jump stops over them instead of flying past", function()
+			for _, distance in { 3, 5, 7 } do
+				local a, b = pair(distance)
+				local full = b.State.hp
+				lift(a, 6)
+				arena:cast(a, "Increment", b)
+				arena:finish(a, 120)
+				T.near(b.State.hp, full - 10, 0.6, `from {distance}`)
+			end
+		end)
+
 		T.it("Premove comes out on the side the camera swings to, and behind with S", function()
 			local function go(turn: number, back: boolean): (number, number)
 				local a, b = pair(20)

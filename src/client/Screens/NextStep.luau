@@ -10,7 +10,6 @@ local Bodies = require("../Bodies")
 local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local EdgePlace = require("./Shared/EdgePlace")
 local KeyCap = require("./Kit/KeyCap")
 local Lesson = require("./Lesson")
 local Look = require("./Kit/Look")
@@ -19,6 +18,7 @@ local Mine = require("./Shared/Mine")
 local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
 local People = require("./Shared/People")
+local Pointer = require("./Shared/Pointer")
 local Shape = require("./Kit/Shape")
 local Sheet = require("./Kit/Sheet")
 local Sign = require("./Kit/Sign")
@@ -133,34 +133,6 @@ function NextStep.start()
 	end)
 end
 
-local function pointer(root: Frame): (shape: Shape.Shape, line: Line?) -> ()
-	local face, whole = Sheet({
-		Name = "Way",
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Size = UDim2.fromOffset(76, 42),
-		Visible = false,
-		Parent = root,
-	})
-	Sign(Signs.button("Fight"), { Position = UDim2.fromOffset(6, 6), Size = 24, Parent = face }, { Paper = "Flag" })
-	local far = Write.line(face, "", {
-		Font = "Clock",
-		TextSize = Look.Small,
-		TextXAlignment = Enum.TextXAlignment.Center,
-		Position = UDim2.fromOffset(32, 0),
-		Size = UDim2.new(1, -34, 1, 0),
-	})
-	return function(shape, line)
-		local goal, own = line and line.Goes, Bodies.mine()
-		local studs = if goal and own then (goal.Root.Position - own.Root.Position).Magnitude else 0
-		local place = if goal and studs > NEAR_STUDS then EdgePlace(shape, goal.Root.Position) else nil
-		whole.Visible = place ~= nil
-		if place then
-			whole.Position = place
-			far.Text = tostring(math.floor(studs))
-		end
-	end
-end
-
 function NextStep.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
 	local props, width = TopPlace.of(shape, WIDE)
 	props.Name = "NextStep"
@@ -183,7 +155,7 @@ function NextStep.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 		Size = UDim2.new(0, 36, 1, 0),
 	})
 	local home = whole.Position
-	local point = pointer(root)
+	local point = Pointer.new(root, "Fight", "Flag", NEAR_STUDS)
 	local drawn = ""
 	local mark: Frame? = nil
 	return function()
@@ -192,7 +164,7 @@ function NextStep.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 			then { Text = Words.stepDone(donePawns), Sign = "Tick", Color = "Mint", Goes = nil }
 			else lineOf()
 		whole.Visible = line ~= nil
-		point(shape, line)
+		point(shape, line and line.Goes)
 		if not line or drawn == line.Text then
 			return
 		end

@@ -72,8 +72,13 @@ local function flickedPawn(cue: Cue)
 	cue:Wait(startup - 4)
 	local hand = Hands.at(body, "Right") + Vector3.new(0, 0.6, 0)
 	Fx.star(hand, 2.6, GOLD)
-	Fx.streaks(CFrame.lookAlong(hand, body.Root.CFrame.LookVector), 5, 8, GOLD)
+	local way = CFrame.lookAlong(hand, body.Root.CFrame.LookVector)
+	Fx.streaks(way, 5, 8, GOLD)
+	Fx.ring(way, 6, 0.2, RASPBERRY)
 end
+
+-- It goes straight away from him, behind his own back: the frames it leaves on its first studs show him the way.
+local FRAMES, FRAME_EVERY = 4, 7 -- how many, studs
 
 -- Straight lines; a turn of its way is a wall, and every wall is a higher note.
 local function pawnFlies(cue: Cue)
@@ -87,9 +92,15 @@ local function pawnFlies(cue: Cue)
 		Pool.give(dot)
 	end)
 	local spin, bounces = 0, 0
+	local flown, framed = 0, 0
 	local last: CFrame? = nil
 	cue.Data.Each(function(at: CFrame, dt: number)
 		spin += dt * 17
+		flown += if last then (at.Position - last.Position).Magnitude else 0
+		if framed < FRAMES and flown > (framed + 0.5) * FRAME_EVERY then
+			framed += 1
+			Fx.ring(at, 4.6 + 0.8 * framed, 0.26, if framed % 2 == 0 then IVORY else GOLD)
+		end
 		if last and dt > 0 and last.LookVector:Dot(at.LookVector) < 0.985 then
 			bounces += 1
 			local off = (at.LookVector - last.LookVector).Unit

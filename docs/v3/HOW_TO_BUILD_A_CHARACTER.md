@@ -68,7 +68,7 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | `Motion = { Kind = "Zip", Speed, Distance, Short, Exit }` | Straight to the target or the point of the cast, up and down as well, stops `Short` studs before it |
 | `Motion = { Kind = "Swing" }` | A pendulum round the point of the cast |
 | `Loose = true` | Jump and dash end the move, and the speed goes with them |
-| `StopAtTarget = true` on a `Leap` | Comes down in front of the one it is aimed at, not behind |
+| `StopAtTarget = true` on a `Leap` or a `Rush` | Comes down in front of the one it is aimed at, not behind. A rush out of a jump stops over whoever stands beneath it (`RoomAhead.FROM_A_JUMP`) |
 | `blow.Scene = "Name"` (server) | This blow plays that scene of the character instead of the finisher |
 | tag `Grip` on a part | A cord catches here although the part isn't solid map (crowns in her hall) |
 | `Data.Stun` in `<Move>Hit` | How many frames the victim is held |

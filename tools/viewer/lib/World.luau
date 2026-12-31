@@ -940,8 +940,8 @@ function World:followRemote(machine: any, _dt: number)
 		return
 	end
 	for root, list in machine.remote do
-		if not root[ZONE] then
-			machine.remote[root] = nil
+		if not root[ZONE] or self:simulates(machine, root) then
+			machine.remote[root] = nil -- gone, or this machine's own again: old packets would hold it where it was let go
 			continue
 		end
 		if root[PROPS].Anchored and machine.kind == "client" and string.sub(root[ID], 1, 1) ~= "s" then

@@ -8,6 +8,7 @@
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local HairBack = require("../../Model/HairBack")
 local Habits = require("./Habits")
 local Haste = require("./Haste")
 local Pieces = require("../../Model/Pieces")
@@ -136,6 +137,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("Head", Vector3.new(0.34, 1.27, 1.27), at(0, 0.52, 0.04) * turn(0, 0, 90), HAIR, nil, "Cylinder")
 	add("Head", Vector3.new(0.16, 1.1, 1.1), at(0, 0.71, 0.04) * turn(0, 0, 90), HAIR, nil, "Cylinder")
 	add("Head", Vector3.new(1.14, 0.84, 0.34), at(0, 0.12, 0.47), HAIR)
+	HairBack.lay({ Head = limbs.Head, Into = model, Dark = HAIR, Light = HAIR_LIGHT, Wild = 13 })
 	for side = -1, 1, 2 do
 		add("Head", Vector3.new(0.12, 0.44, 0.44), at(0.58 * side, 0.2, 0.06), HAIR)
 	end

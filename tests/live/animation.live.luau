@@ -9,6 +9,7 @@ local Roster = require("../Roster")
 
 local FRAME = 1 / 60
 local RISE = 10
+local MOST_DEGREES = 30 -- in a sixtieth of a second, for any joint
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 return function(T: any)
@@ -95,6 +96,40 @@ return function(T: any)
 			for _, slope in { 20, 35 } do
 				local seen = jumpingPose("0.05 W:1.1", 1.1, slope)
 				T.truthy(seen < 0.35, `{seen} of the jumping pose at {slope} degrees`)
+			end
+		end)
+
+		-- The top of a jump and the landing: no arm or leg may be somewhere else from one frame to the next.
+		T.it("a jump is one movement, on both screens", function()
+			for _, who in { "a", "b" } do
+				local duel = Duel.new({ ping = 0.08, distance = 200, lock = true })
+				local locomotion = duel.stage:module(duel[who].player, "Anim.Locomotion")
+				local pose = locomotion.pose
+				local before, worst, where = nil, 0, ""
+				locomotion.pose = function(state, body, dt, ...)
+					local result = pose(state, body, dt, ...)
+					if body.Id == duel.a.fighter.Id and dt > 0 then
+						for joint, now in result do
+							local was = before and before[joint]
+							for axis = 1, if was then 3 else 0 do
+								-- People further away are only posed every second frame.
+								local turned = math.abs((now[axis] - was[axis] + 180) % 360 - 180) * FRAME / dt
+								if turned > worst then
+									worst, where =
+										turned,
+										`{joint}, axis {axis}, {math.round(state.AirFor * 60)} frames in the air`
+								end
+							end
+						end
+						before = result
+					end
+					return result
+				end
+				duel:run(0.4)
+				before, worst = nil, 0
+				duel.a:script("0.05 Space")
+				duel:run(1.1)
+				T.truthy(worst <= MOST_DEGREES, `on {who}'s screen {math.round(worst)} degrees in one frame: {where}`)
 			end
 		end)
 

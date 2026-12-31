@@ -37,7 +37,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - Right: name, role, one sentence, difficulty in one to five pawns, the four skills + special + passive with sign, name, hint, labels. Pointing at a skill plays it on the figure (`MovePlayer.preview`). Tab "Awakened" shows the second kit.
 - Below: your K.O.s and titles with them, their other costumes if owned.
 - **Fight** changes at once: in town you reappear at the nearest free spot; in a duel it counts for the next round.
-- Order: Rookie Coach, Knight Visitor, Bored King, Quick Draw, Cold Warrior, Wild Card (`Order`). Nothing is locked, no "coming soon".
+- Order: `Order` in each character's data file, from Rookie Coach on, who is the easiest to begin with. Nothing is locked, no "coming soon".
 
 ## 4. In town
 
@@ -114,7 +114,7 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 | Awaken | "Your bar is full. Awaken" | Awakened, then 7 s of fun with it |
 
 Then: "That's all you need. Go and find somebody to fight." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
-Every learner gets a king of their own on one of six spots of the Board. You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
+Every learner gets a king of their own on one of six spots of the Board; a brass arrow hangs over that one (`Screens/Shared/OverHead`), and once he is out of sight a sign on the edge of the screen says where he is (`Shared/Pointer`). You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
 
 ## 9. What stays
 

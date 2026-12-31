@@ -42,7 +42,7 @@ trees, rarity colours, 3D bevelled logos, gold coins raining down, "epic" partic
   Ivory, nothing else. That is how you know whose it is.
 - **Badges over the head** are the one exception to our own colours and to the rule about squares: round discs with the names, signs and colours of
   Chess.com's game review (Brilliant teal, Great blue, Best and Excellent green, Good soft green, Book tan, Inaccuracy yellow, Mistake orange, Miss pink,
-  Blunder red), because every player knows them. Daniel asked for this on 30-12. Numbers in `Config.Art.Badges`; the signs are drawn by us.
+  Blunder red), because every player knows them. Daniel asked for this on 30-12. Numbers in `Config.Art.Badges`; the signs are drawn by us. One's own stands beside the head and is smaller: in the middle it would hide whom one is hitting.
 - **Words over a hit** (`Fx/Shout`) only where everybody quotes the word anyway: "takes, takes, TAKES!", "PREMOVED", and what the king says who walks through your punches. Texts in `Words.Shouts`. Whoever adds one asks first whether a badge wouldn't do.
 - **Colour is never the only sign.** Good and bad also differ by shape and symbol. The setting for colour blindness changes Flag to `#D55E00`
   and Mint to `#0072B2`.
@@ -106,6 +106,7 @@ colour, then paper squares that fall down.
 
 - **Blocked:** no star; four square plates slide apart, Sky and Ivory, a wooden knock.
 - **Trails** are flat ribbons with a sharp end, 0.12 to 0.2 s, in Main with an Ivory core. One per limb, never on both hands all the time.
+- **Arcs** (`Moves/Swings`, `Fx.crescent`): every punch also leaves an arc as wide as it reaches, 0.13 to 0.22 s, along the way the fist or foot went. The ribbon on a hand is hidden behind one's own back; the arc is what the player sees. Its outer edge is turned up, because a flat one is only a line from behind. For everybody else it is thinner, so that it hides nobody. Each character has a style: marble and gold and slow, thin and mint and gone at once, a hammer's broad grey. The Pigeon (feathers), Quiet Prodigy (frames of light) and Queen Sisters (bars, long heel ribbons) have shapes of their own instead.
 - **Afterimage:** a copy of the pose in Main, 45 % to 100 % transparent in 0.25 s, no costume detail.
 - **Telegraphs on the floor:** squares light up. Lines around a square area in the caster's Main, filling from the middle outward exactly as long as the wind-up. Danger to
   *you* has an additional Flag edge. No red circles.
@@ -141,13 +142,14 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 ![Line-up](img/line_up.png)
 
 - The body is Roblox's blocky R15 with the standard proportions: 5 studs high. The picture shows clothes and outlines, not exact proportions.
-- A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts for clothes and hair as an aim, never more than 120 drawn parts for the whole body with limbs, face and what is in the hands (measured 30-12: 92 to 118, Witty the most), no collision, massless, no shadow for anything under 0.4 studs.
+- A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts for clothes and hair as an aim, never more than 120 drawn parts for the whole body with limbs, face and what is in the hands (`viewer lineup` counts them; 31-12: 98 to 120), no collision, massless, no shadow for anything under 0.4 studs.
   Beyond 80 studs only its 8 largest parts stay.
 - **The silhouette test:** at 60 studs, all black, everyone must recognise every character. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.
 - **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. They all share the
   eight expressions; `Face.build` gives each their own brows (width, height, tilt), lids and mouth width. The face is never a portrait: who it is, one sees by hair, glasses, beard and clothes.
 - **Hair is the first thing one recognises:** curls are balls (Gotham's tuft, Niemann's mop), waves and strands are turned blocks (Magnus, Hikaru, Fischer, Witty). Give it height or width that shows in black.
+- **The back** is what a player sees of their own fighter all evening, so it gets as much as the front: hair in locks that lie over each other like tiles (`Model/HairBack`), and one sign on the jacket that says who it is: a rook, a king in one gold line, a star, a newspaper under the belt.
 - **Glasses** come from `Model/Glasses`: the eyes are painted on the lenses, so every expression stays readable. A face behind them takes `Glasses.EyeOut` and `Glasses.BrowUp`.
 - **Hands** matter: closed for blows, open for commands, one finger for Magnus. `HeroHand` is the detailed hand for close-ups.
 - **Movement style.** Strong poses, few in-betweens: anticipation 3 to 6f, one or two frames of smear, held contact, overshoot, settle. Strikes start where the last one ended. A pose must be

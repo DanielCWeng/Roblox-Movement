@@ -139,11 +139,12 @@ local function tradeHeld(cue: Cue)
 	local hold = (move.Params and move.Params.HoldFrames) or 26
 	Animator.play(body, "TradeHeld", "Action", { Seconds = (hold + move.Recovery) / 60, FadeSeconds = 0.05 })
 	cue:Wait(1)
+	Marble.tile(Marble.stand(victim), 6, (hold + 12) / 60, IVORY) -- business is done on a square
 	lend(victim, "HeldByShoulder", (hold + 12) / 60)
 	local costume: any = Characters.part(victim.Character.Id, "Costume")
 	local kind = (costume and costume.Piece) or "Pawn"
 	local main = victim.Character.Colors.Main
-	local piece = Marble.piece(kind, 1.5, Color3.fromRGB(main[1], main[2], main[3]))
+	local piece = Marble.piece(kind, 2.2, Color3.fromRGB(main[1], main[2], main[3]))
 	cue.Maid:Add(piece)
 	local thread = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = GOLD })
 	cue.Maid:Add(function()
@@ -320,7 +321,11 @@ end
 -- Squeeze
 ------------------------------------------------------------------------------------------------
 
--- One straight line from his finger; then four small arrows, each a little longer.
+local SQUARE, APART = 7, 3.4 -- studs: wide enough to be seen on both sides of him, and how much further each push goes
+local PUSH_LIES = 0.7 -- seconds a square of his stays up
+
+-- One straight line from his finger; then four small pushes. Each takes one more square of the board, and is a little
+-- longer and wider than the one before.
 local function squeeze(cue: Cue)
 	local body, move = cue.Body, cue.Move
 	if not move then
@@ -332,12 +337,18 @@ local function squeeze(cue: Cue)
 	Sounds.play("Chalk", body.Root, OWN)
 	cue:Wait(move.Startup - 6)
 	local every = move.Every or 10
+	stand = Marble.stand(body) -- he has stepped up to them by now
 	for i = 1, math.floor(move.Active / every) do
 		local at = body.Root.CFrame * CFrame.new(0, 0.5, -2.6)
 		local long = 2.4 + 0.9 * i
 		for side = -1, 1, 2 do
-			local from = (at * CFrame.new(side * 1.5, -0.5 + 0.35 * i, 0)).Position
+			local from = (at * CFrame.new(side * 2.3, -0.5 + 0.35 * i, 0)).Position
 			Fx.arrow(from, from + at.LookVector * long, 0.34 + 0.05 * i, 0.22, if i == 4 then GOLD else IVORY)
+		end
+		Fx.ring(at, 4 + 1.6 * i, 0.22, if i == 4 then GOLD else IVORY)
+		if cue.Detail > 0.3 then
+			local square = stand * CFrame.new(0, 0.01 * i, -APART * i)
+			Marble.tile(square, SQUARE, PUSH_LIES, if i % 2 == 0 then LACQUER else IVORY)
 		end
 		cue:Wait(every)
 	end
@@ -350,7 +361,8 @@ end
 -- A square he won't leave; every beat draws another one around it. What he keeps of it is in Marks.
 local function matterOfPrinciple(cue: Cue)
 	local body = cue.Body
-	cue:Wait(4)
+	-- At once: whoever only taps the button lets go before the first beat, and must have seen and heard something too.
+	Sounds.play("Piece", body.Root, OWN)
 	Marble.square(Marble.stand(body), 4, 0.8, GOLD, 0.2)
 	Marble.dust(body.Root.Position + Vector3.new(0, 3, 0), 3, 1)
 end

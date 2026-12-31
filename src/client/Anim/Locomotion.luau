@@ -24,16 +24,26 @@ export type State = {
 	Roll: number, -- lean into curves
 	Velocity: Vector3,
 	Air: number, -- 0 on the ground, 1 in the air
+	Sinking: number, -- 0 while the jump rises, 1 on the way down
 	Fall: number, -- fastest fall since leaving the ground
-	Dip: number, -- knees giving way after a landing
+	Dip: number, -- how far a landing wants the knees to give way
+	Dipped: number, -- and how far they have
+	Level: number, -- seconds without going up or down
 	AirFor: number,
+	JumpFor: number, -- seconds into the rise, and into the fall. They stand still after a landing, while the picture fades
+	FallFor: number,
 }
 
 local WALK, SPRINT = Config.Feel.Walk.Speed, Config.Feel.Walk.SprintSpeed
 local SMOOTH = 14 -- per second
 local LEAN_PER_ACCELERATION = 0.09 -- degrees for each stud/s²
 local MAX_LEAN = 13
-local AIR_SPEED = 7 -- up or down: slower than this, other people's bodies stand on something
+local AIR_SPEED = 7 -- up or down: slower than this, other people's bodies stand on something ...
+local TOP_SECONDS = 0.15 -- ... unless they are at the top of a jump, which takes half as long
+local TOP_SPEED = 14 -- up or down: slower than this is the top of a jump, where rising turns into falling
+local SINK_SMOOTH = 16 -- per second
+local DIP_SMOOTH = 20
+local UNSEEN = 0.05 -- a share this small doesn't show
 local ON_FLOOR = 0.8 -- studs from the feet to the floor that still count as standing
 
 local down = RaycastParams.new()
@@ -52,9 +62,14 @@ function Locomotion.new(): State
 		Roll = 0,
 		Velocity = Vector3.zero,
 		Air = 0,
+		Sinking = 0,
 		Fall = 0,
 		Dip = 0,
+		Dipped = 0,
+		Level = 0,
 		AirFor = 0,
+		JumpFor = 0,
+		FallFor = 0,
 	}
 end
 
@@ -69,11 +84,31 @@ local function hasFloor(body: ClientTypes.Body): boolean
 end
 
 -- Whoever runs up or down a staircase moves fast enough upwards to look like a jump: only the floor tells.
-local function inAir(body: ClientTypes.Body, vertical: number): boolean
+local function inAir(state: State, body: ClientTypes.Body, vertical: number, dt: number): boolean
 	if body.IsLocal then
 		return Movement.isAirborne()
 	end
-	return math.abs(vertical) > AIR_SPEED and not hasFloor(body)
+	state.Level = if math.abs(vertical) > AIR_SPEED then 0 else state.Level + dt
+	local mayFly = state.Level == 0 or (state.AirFor > 0 and state.Level < TOP_SECONDS)
+	return mayFly and not hasFloor(body)
+end
+
+-- Rising turns into falling round the top of the jump. Each of the two begins anew only while nothing of it can be seen.
+local function fly(state: State, vertical: number, dt: number)
+	local sinking = math.clamp((TOP_SPEED - vertical) / (2 * TOP_SPEED), 0, 1)
+	if state.AirFor == 0 then
+		state.JumpFor = 0
+		if state.Air < UNSEEN then
+			state.Sinking = sinking
+		end
+	end
+	if state.Sinking < UNSEEN then
+		state.FallFor = 0
+	end
+	state.AirFor += dt
+	state.JumpFor += dt
+	state.FallFor += dt
+	state.Sinking = approach(state.Sinking, sinking, 1 - math.exp(-SINK_SMOOTH * dt))
 end
 
 local function follow(state: State, body: ClientTypes.Body, dt: number): (number, number)
@@ -91,18 +126,19 @@ local function follow(state: State, body: ClientTypes.Body, dt: number): (number
 	state.Pitch = approach(state.Pitch, math.clamp(pitch, -MAX_LEAN, MAX_LEAN), k * 0.6)
 	state.Roll = approach(state.Roll, math.clamp(roll, -MAX_LEAN, MAX_LEAN), k * 0.6)
 
-	local air = inAir(body, velocity.Y)
+	local air = inAir(state, body, velocity.Y, dt)
 	if air then
 		state.Fall = if velocity.Y > AIR_SPEED then 0 else math.max(state.Fall, -velocity.Y) -- a second jump ends a fall
-		state.AirFor += dt
-	elseif state.AirFor > 0.12 then
-		state.Dip = math.clamp(state.Fall / 60, 0.25, 1)
-		state.Fall, state.AirFor = 0, 0
+		fly(state, velocity.Y, dt)
 	else
+		if state.AirFor > 0.12 then
+			state.Dip = math.clamp(state.Fall / 60, 0.25, 1)
+		end
 		state.Fall, state.AirFor = 0, 0
 	end
 	state.Air = approach(state.Air, if air then 1 else 0, 1 - math.exp(-18 * dt))
 	state.Dip *= math.exp(-7 * dt)
+	state.Dipped = approach(state.Dipped, state.Dip, 1 - math.exp(-DIP_SMOOTH * dt))
 	return forward, right
 end
 
@@ -139,14 +175,18 @@ function Locomotion.pose(state: State, body: ClientTypes.Body, dt: number, find:
 		PoseLayers.add(pose, "Waist", 0, -state.Turn, 0)
 	end
 	if state.Air > 0.01 then
-		local rising = body.Root.AssemblyLinearVelocity.Y > 0
-		local air = find(if rising then "Jump" else "Fall")
-		if air then
-			pose = PoseLayers.cover(pose, KeyframeSampler.sample(air, state.AirFor), state.Air, state.Air)
-		end
+		local jump, fall = find("Jump") :: Anim, find("Fall") :: Anim
+		local s = state.Sinking
+		local air = PoseLayers.cover(
+			KeyframeSampler.sample(jump, state.JumpFor),
+			KeyframeSampler.sample(fall, state.FallFor),
+			s,
+			s
+		)
+		pose = PoseLayers.cover(pose, air, state.Air, state.Air)
 	end
-	if state.Dip > 0.02 then
-		local dip = state.Dip
+	if state.Dipped > 0.02 then
+		local dip = state.Dipped
 		PoseLayers.add(pose, "Root", -8 * dip, 0, 0, -0.55 * dip)
 		for _, side in { "Left", "Right" } do
 			PoseLayers.add(pose, side .. "Hip", 48 * dip, 0, 0)

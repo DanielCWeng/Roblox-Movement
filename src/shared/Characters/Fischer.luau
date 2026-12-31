@@ -69,7 +69,7 @@ return Types.character({
 		SwapPiece = {
 			Name = "Swap Piece",
 			Does = "Changes your weapon",
-			Hint = "Bishop or Rook. Swap right after a hit and it is instant, and your cooldowns drop by 1.5 seconds.",
+			Hint = "Bishop or Rook. Swap right after a hit and it is instant: go on hitting with the other one.",
 			Kind = "SwapPiece",
 			Startup = 14,
 			Active = 1,
@@ -80,7 +80,6 @@ return Types.character({
 				QuickWithinFrames = 24,
 				QuickStartup = 2,
 				QuickCooldown = 1.5,
-				CooldownCut = 1.5,
 				CutsInto = { "Hit" },
 			},
 		},

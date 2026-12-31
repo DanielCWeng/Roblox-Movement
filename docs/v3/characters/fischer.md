@@ -74,7 +74,7 @@ M1s with the Rook: +2 frames wind-up, reach 11 instead of 9, guard 12 instead of
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Swap Piece** | The case clicks open and shut | One piece in, the other out | Two latch clicks. Right after a hit: one click, a white edge round him, the cooldowns tick down | The HUD tile turns over like a card |
+| **Swap Piece** | The case clicks open and shut | One piece in, the other out | Two latch clicks. Right after a hit: one click, a white edge round him | The HUD tile turns over like a card |
 | **Best by Test** (Bishop) | Blade back, body one straight diagonal | A lunge, 26 studs in nine frames | One thin white line, no sparks: the picture is cut and closes again | He stands with his back to them, blade down |
 | **Long Diagonal** (Bishop) | Draws a slow diagonal in the air | Two cuts crossing 20 studs out; the second one knocks down | An X of white lines on the floor, with a gap of a few studs between the two cuts | The lines stay as scratches |
 | **Back Rank** (Rook) | The rook turns twice over his head, the chain hums | It flies 30 studs. Whoever it catches is pulled in and gets his shoe: 4, then 8 | The chain is a straight line for as long as it holds; one flat hard knock | They fly the way they came from. A miss: he has to haul it in |
@@ -135,7 +135,7 @@ inside; later ones are a door, a step and one second of nothing.
 
 ## Playing him, playing against him
 
-- **With him:** hit, swap, hit. The swap is the whole character: after every hit it is free and it shortens everything else. Bishop to start, Rook to
+- **With him:** hit, swap, hit. The swap is the whole character: after every hit it is free. Bishop to start, Rook to
   finish. Look for domains to walk into.
 - **The Rook** is for somebody who keeps away or blocks: 1 fetches them, 2 opens them.
 - **Against him:** listen. Shoes, latch, knock. He has no way out except the Back Room, so keep count of it. Don't gather around him. When you hear the chain turn, step out of the line.

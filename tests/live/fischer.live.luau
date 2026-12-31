@@ -84,18 +84,16 @@ return function(T)
 			T.eq((arena:cast(a, "SwapPiece")), false, "cooldown")
 		end)
 
-		T.it("right after a hit the change is quick and shortens the other cooldowns", function()
+		T.it("right after a hit the change is quick", function()
 			local a, b = pair(4)
 			arena:cast(a, "BestByTest", b)
 			while next(a.Cast.Landed) == nil do
 				arena:frames(1)
 			end
-			local before = a.Cooldowns.readyAt.BestByTest
 			T.eq((arena:cast(a, "SwapPiece", b)), true, "cuts into the move that has hit")
 			local frames = arena:finish(a, 60)
 			assert(frames <= 24, `{frames} frames, hitstop included`)
 			T.eq(a.Style, "Rook")
-			T.near(a.Cooldowns.readyAt.BestByTest, before - 1.5, 0.01)
 		end)
 
 		T.it("Best by Test reaches 26 studs away and is counted", function()

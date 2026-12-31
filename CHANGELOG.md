@@ -21,7 +21,8 @@ button, and to the button where one looks for it.
   The Bluff is one sign: a tower to block. Pressed again it turns into a horse in front of everybody, and that one goes through a block.
 - **Quiet Prodigy.** The counter is on 3, the king who walks ahead on 4.
 - **Fewer rules in small print.** Rookie Coach takes 30 % less from the same skill twice in a row (it was the fourth time in twelve seconds). Quiet Prodigy's
-  lamps only help him parry. Cold Warrior no longer hits harder for each enemy around him.
+  lamps only help him parry. Cold Warrior no longer hits harder for each enemy around him,
+  and a swap after a hit is quick and nothing else: it doesn't shorten the other cooldowns any more.
 - **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
 - **Night Magician.** An empty row costs him nothing any more.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.

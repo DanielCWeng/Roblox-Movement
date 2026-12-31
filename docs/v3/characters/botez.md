@@ -100,8 +100,8 @@ What it is for: standing where they stood, behind their own friends; getting out
 | **Everything** | All her cards at once in both hands | One blow, 14, right in front of her | A wall of cards | Block, dash. After it she is open |
 | **The Gambit** | Both hold a queen of nine studs over their heads for 34 frames | The hardest blow in the game that isn't a scene | She turns as she flies; the ground jumps | Step aside. Then she is **yours**: hold the button at her and throw her back, once |
 
-**The bluff in it.** One press is a blow. A second press before frame 24 turns the sign, and whoever has already put up their hands is
-taken hold of. The sign never lies: it turns in front of everybody, 16 frames before the blow. (It used to have a sign to choose with the
+**The bluff in it.** One press is a blow. A second press before frame 18 turns the sign, and whoever has already put up their hands is
+taken hold of. The sign never lies: it turns in front of everybody, 22 frames before the blow. (It used to have a sign to choose with the
 stick, a lie and a face that gave the lie away. That was three rules for one button.)
 
 **Awakened, Both of Us.** Two figures, one of them steered.

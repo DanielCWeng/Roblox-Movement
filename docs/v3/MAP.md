@@ -265,6 +265,18 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 "Small" ends a move without anybody having wanted it; "big" is a wall, and a wall is what one throws people at. Two people 80 studs apart see each other a little less often than before: that is the price of streets with houses.
 Chance moves a share by about 0.02.
 
+Partners fought for a minute at twenty places of either map (`lune run tests/stress/places 60`):
+
+| All twenty together | Draft 8 | Now |
+|---|---|---|
+| Pushing against something without getting on | 3.6 % of the time (0.2 % without the one place in the Park where a pair hung for half a minute) | 0.0 % |
+| Something between them, so that they don't see each other | 4.5 % (3.0 % without that place) | 0.1 % |
+| One of them stands higher | 5.7 % | 3.3 % |
+| Hits a minute | 72 | 82 |
+| Thrown against a wall, a minute | 1.7 | 1.2 |
+
+Fewer throws end at a wall than in the narrow lanes of draft 8. That is meant: walls are for whoever aims at them.
+
 ## 10. The Bishop Line
 
 One hall under the middle of the table, from one side of the Back Street to the other, with a track through the middle and one train that comes through every once in a while. Not a row of stations: one platform, one look, no station names. Daniel, 30-12: "Do the entire map edge to edge. Make it much taller, much wider. But don't make a bigger train. It should be just like one massive platform." It was as long as the table of that day; when the town above grew to 680 it stayed at 400, because one looks from end to end of it as it is, and every bay more would be taken from the houses above. Numbers: `Place.Subway`; how the stairs run: `Core/WaysDown`.

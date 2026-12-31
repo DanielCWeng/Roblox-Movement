@@ -104,6 +104,7 @@ your speed goes where it points (`Feel.Jump.Air.TurnShare`); without it you fly 
 | Niemann | A somersault over a spotlight and a flashbulb, arms open, paper; lands like a gymnast |
 | Crown Taker | A short cord straight up, one pull, one turn, and she lets it go |
 | Quiet Prodigy | His shape in light already stands up there; he rises into it with folded hands, like a piece somebody lifts |
+| Queen Sisters | The other one is suddenly underneath, two hands under her foot, and falls away again |
 
 **Slowdowns** are shares of walking speed, eased in over 0.08 s and out over 0.18 s: M1 55 %, skills 35 % unless the move says otherwise,
 recovery 55 %, block 45 %, hitstun and counters 0. The client applies them at the press; the server only confirms.

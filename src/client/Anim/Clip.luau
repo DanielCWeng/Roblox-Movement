@@ -26,14 +26,29 @@ local FPS = 60
 
 local Clip = {}
 
--- The same turn, written so that each joint goes the short way from the frame before.
+-- Three angles as near to those before as whole turns allow, and how far it is to them.
+local function nearest(old: { number }, x: number, y: number, z: number): ({ number }, number)
+	local out, way = {}, 0
+	for i, angle in { x, y, z } do
+		local step = (angle - old[i] + 180) % 360 - 180
+		out[i] = old[i] + step
+		way += math.abs(step)
+	end
+	return out, way
+end
+
+--[[
+	The same turn, written so that each joint goes the short way from the frame before. Every turn can be written in two ways,
+	and past a quarter turn the angles come in the other one: taken as they are, a head would roll over on its way there.
+]]
 local function follow(before: Pose, pose: Pose)
 	for name, joint in pose do
 		local old = before[name]
 		if old then
-			for i = 1, 3 do
-				joint[i] = old[i] + (joint[i] - old[i] + 180) % 360 - 180
-			end
+			local one, long = nearest(old, joint[1], joint[2], joint[3])
+			local other, short = nearest(old, joint[1] + 180, 180 - joint[2], joint[3] + 180)
+			local best = if short < long then other else one
+			joint[1], joint[2], joint[3] = best[1], best[2], best[3]
 		end
 	end
 end

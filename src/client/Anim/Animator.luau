@@ -78,14 +78,16 @@ local frame = 0
 -- Finding poses
 ------------------------------------------------------------------------------------------------
 
--- A character's own pose, or the shared one. nil if nobody has it.
-function Animator.find(character: string, name: string): Anim?
+-- A character's own pose, or the shared one. nil if nobody has it. Whoever has several styles (the attribute Style) may have
+-- a pose for one of them only: Idle:Elder goes before Idle.
+function Animator.find(character: string, name: string, model: Model?): Anim?
 	local own = Characters.part(character, "Poses")
-	return (own and own[name]) or (SharedPoses :: any)[name]
+	local style = model and model:GetAttribute("Style")
+	return (own and ((style and own[`{name}:{style}`]) or own[name])) or (SharedPoses :: any)[name]
 end
 
 local function lookUp(body: Body, name: string, of: string?): Anim?
-	local anim = Animator.find(of or body.Character.Id, name)
+	local anim = Animator.find(of or body.Character.Id, name, if of then nil else body.Model)
 	if not anim and not unknown[name] then
 		unknown[name] = true
 		warn(`[Animator] nobody has a pose called {name}`)
@@ -295,7 +297,7 @@ local function update(state: State, dt: number)
 	state.Last = now
 	local character = body.Character.Id
 	local pose = Locomotion.pose(state.Walk, body, own, function(name)
-		return Animator.find(character, name)
+		return Animator.find(character, name, body.Model)
 	end)
 	local face: string?
 	for _, layer in ORDER do
@@ -343,7 +345,7 @@ end
 
 -- For previews, tests and scenes: put this exact pose on the joints now.
 function Animator.apply(model: Model, character: string, pose: string, time: number)
-	local anim = Animator.find(character, pose)
+	local anim = Animator.find(character, pose, model)
 	if anim then
 		Rig.write(Rig.find(model), KeyframeSampler.sample(anim, time))
 		Face.show(model, faceAt(anim, time) or "Calm")

@@ -385,6 +385,7 @@ return Types.character({
 		Gotham = "You there! Nice jacket.",
 		Polgar = "Tell me that rook is safe. It isn't, is it?",
 		Gukesh = "Eyes closed? That's either genius or a nap.",
+		Botez = "Two of you? That's not in my course!",
 	},
 	-- The coach in the black jacket says the opposite. By the words he would say otherwise.
 	Outfits = {

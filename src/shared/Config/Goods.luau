@@ -139,6 +139,14 @@ local Goods: { Good } = {
 		{ 240, 196, 120 },
 		{ 14, 34, 42 }
 	),
+	costume(
+		"Botez",
+		"Swapped Hoodies",
+		"They took each other's. Again.",
+		{ 60, 190, 214 },
+		{ 246, 176, 66 },
+		{ 26, 32, 58 }
+	),
 }
 
 return Goods

@@ -6,8 +6,8 @@
 ]]
 local process = require("@lune/process")
 local Keyboard = require("./Keyboard")
+local IDS = require("../Roster").Ids
 
-local IDS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann", "Polgar", "Gukesh" }
 local JUMP = 6 -- studs: about the top of a jump
 local NEAREST, FARTHEST = 5, 14 -- studs to the victim, by how far the move reaches
 local MOST = 6 -- seconds that one press is watched

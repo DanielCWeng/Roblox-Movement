@@ -9,6 +9,8 @@ export type Plan = { Action: string, Object: string, Hold: number?, Distance: nu
 local PLANS: { [string]: Plan } = {
 	PickUp = { Action = "Pick up", Object = "Pawn" },
 	Throw = { Action = "Throw it", Object = "Pawn", Distance = 20 },
+	Queen = { Action = "Pick her up", Object = "Somebody's queen" },
+	ThrowQueen = { Action = "Throw her", Object = "The queen", Distance = 20 },
 	Bell = { Action = "Ring", Object = "The bell", Distance = 7 },
 	Telescope = { Action = "Look", Object = "Telescope", Distance = 7 },
 	Hatch = { Action = "Crawl under", Object = "Something is loose here", Distance = 7 },

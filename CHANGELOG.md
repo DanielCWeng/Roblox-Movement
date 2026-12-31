@@ -2,7 +2,7 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
-## After draft 7, not built yet
+## Draft 8, 31 December 2026
 
 **Quiet Prodigy, a new character**
 - A dark navy suit with a woven border of marigold, folded hands, and nothing in a hurry. For players who read, hold and pay back.
@@ -10,6 +10,14 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - The further he is behind, the faster he counts and the more forgiving his parry gets: up to three lamps at his feet.
 - His domain is a courtyard board of sandstone and marble with the four arms of the oldest chess: foot, horse, elephant, chariot, always in this order. Only he sees where the next three will go.
 - A fist on the table is nothing new to him: his parry also takes a Table Slam.
+
+**Queen Sisters**
+- Two sisters, one player. R is a clap: they change places in the middle of a combo. Hold it and you change places with your opponent.
+- The little one boxes and plays her decks; a ring at her feet shuts on the beat, and what lands then is harder. The big one kicks, throws cards that go off later, and bluffs.
+- 4 is The Gambit: they throw their own queen. Nothing hits harder. If it misses, anybody may pick her up and throw her once.
+- Awakened, both are out: you steer one, the other fights along, and R changes which. Take turns hitting to light eight lamps.
+- Their domain is a live stream in which the chat votes on the rules.
+- The move list shows the skills of every way of fighting now, those of the Cold Warrior's Rook too.
 
 ## Draft 7, 31 December 2026
 

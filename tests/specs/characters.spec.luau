@@ -4,10 +4,10 @@ local Roster = require("../Roster")
 
 -- Every field a move and a hit may have. Something misspelt would otherwise be ignored without a word.
 local MOVE = "Name Tag Hint Kind Startup Active Recovery Cooldown Hit Hits Every Facing Speed Motion Armour IFrames Evasive Air AirJump"
-	.. " Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
+	.. " Whole Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded KeepsString"
 	.. " NonLethal Status Shake Badge"
-local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Slots Special Awakening Outfits"
+local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Beside Slots Special Awakening Outfits"
 	.. " Domain Ultimate Moves Scenes Lines Meets Emotes Titles Sparring"
 local FAMILIES = "Melee Projectile Grab Area Summon Domain"
 local MOTIONS = {
@@ -88,11 +88,9 @@ return function(T)
 						T.truthy(moves[name].Cooldown, `{name} has no cooldown`)
 					end
 				end
-				if character.Id == "Fischer" then
-					for _, piece in character.Styles do
-						for _, name in piece.Slots do
-							T.truthy(moves[name].Cooldown, name)
-						end
+				for _, style in character.Styles or {} do
+					for _, name in style.Slots do
+						T.truthy(moves[name] and moves[name].Cooldown, name)
 					end
 				end
 			end)

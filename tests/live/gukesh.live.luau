@@ -3,7 +3,7 @@ local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 
 local Vector3 = roblox.Vector3
-local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Hikaru", "Polgar", "Gukesh" }
+local ENEMIES = require("../Roster").Ids
 local DATA = require("../../src/shared/Characters/Gukesh")
 
 return function(T)

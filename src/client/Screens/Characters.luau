@@ -173,7 +173,7 @@ end
 local function stats(scroll: Instance, character: any)
 	local skills = 0
 	for _, entry in MoveFacts.skills(character, false) do
-		if entry.Button ~= "Special" then
+		if entry.Button ~= "Special" and not entry.Later then
 			skills += entry.Damage or 0
 		end
 	end

@@ -17,7 +17,7 @@ local Cases = require("../live/PressCases")
 local Judge = require("../live/PressJudge")
 local Presses = require("../live/Presses")
 
-local CHARACTERS = { "Gotham", "Hikaru", "Magnus", "Witty", "Fischer", "Niemann", "Polgar", "Gukesh" }
+local CHARACTERS = require("../Roster").Ids
 
 local options: { [string]: string } = {}
 for _, text in process.args do

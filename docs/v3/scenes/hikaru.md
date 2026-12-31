@@ -102,6 +102,15 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Hi
 | 1 | 0 to 1.35 | No look | He throws a king up behind his back and catches it without looking. | Dusk. | A small wooden click. | "Chat, that was thirty seconds." |
 | 2 | 1.35 to 1.5 | Hand back |  |  |  |  |
 
+## Defeat: I don't even care
+
+**2.85 s.** After a duel he lost, when the winner's picture is over.
+
+| # | Time | Shot | Figures | World | Sound | Words |
+|---|---|---|---|---|---|---|
+| 1 | 0 to 2.7 | I don't even care | A shrug with both arms. He looks away. He looks back. He looks away again. He cares. | Dusk. |  | "I don't even care." |
+| 2 | 2.7 to 2.85 | Hand back |  |  |  |  |
+
 ## Notes on the cut
 
 - **Light on the map:** his shots there are held down to a cold evening (`Props.Dusk`), so that mint can glow in daylight.

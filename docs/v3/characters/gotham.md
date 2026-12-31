@@ -113,6 +113,13 @@ windows show the same face-in-hands silhouette. At 300 he may use the finisher.
 - **Emotes:** Face in Hands (loop), Whiteboard Lesson (a board unfolds, he draws one arrow and underlines it twice), Headset Throw
   (throws it, the cord brings it back into his neck), Read the Board (a sign that says ROOK; he taps it).
 
+## The evil coach
+
+A second costume, earned with the title for catching 25 hits with Counter-Gambit: black jacket, red lining, slicked hair, a thin smile.
+Only colours, a few parts of the costume and the words change (`Outfits.Evil` in his data): he says the opposite of what a coach would.
+No number is different. An outfit replaces a line by what the character would otherwise have said, so a new line without an evil
+version is simply said as it is.
+
 ## Playing him, playing against him
 
 - **With him:** Fork keeps your count, so weave it in after the third punch. Save the Rook for people without a clock. Takeback a

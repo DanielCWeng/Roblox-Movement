@@ -230,6 +230,21 @@ Words.Viewers = { -- the chat of the streamer
 	"undo undo",
 	"mate in 27",
 }
+Words.Comfort = { -- what the chat says to somebody who has his face in his hands
+	"it's fine",
+	"we saw it",
+	"all of us",
+	"clip saved",
+	"rook was free",
+	"both rooks",
+	"love you coach",
+	"do it again",
+}
+Words.Shouts = { -- single words that stand in the air over a hit
+	Takes = { "takes", "takes", "TAKES!" },
+	Premoved = "PREMOVED",
+	Unmoved = { "No.", "Hm.", "No.", "Also no." }, -- while he walks through somebody's punches
+}
 Words.RookViewers = { "ROOOOK", "THE ROOK", "!!", "ROOK", "HE DID IT", "ROOOOOK", "again!" }
 
 -- Menu

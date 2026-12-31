@@ -12,8 +12,10 @@ local Ink = require("../../../Fx/Ink")
 local Marble = require("../Marble")
 local Marks = require("./Marks")
 local Pool = require("../../../Fx/Pool")
+local Shout = require("../../../Fx/Shout")
 local Sounds = require("../../../Sound/Sounds")
 local Timeline = require("../../../Fx/Timeline")
+local Words = require("../../../Screens/Words")
 
 type Cue = ClientTypes.Cue
 type Body = ClientTypes.Body
@@ -273,6 +275,8 @@ local function kingWalk(cue: Cue)
 	end))
 end
 
+local shrugged = 0
+
 -- Anything he shrugs off, in any move: a tap of a finger on glass, and the armour's own sign loses a point.
 local function unmoved(cue: Cue)
 	local body = cue.Body
@@ -290,6 +294,9 @@ local function unmoved(cue: Cue)
 		Ink.release(ring)
 	end)
 	Sounds.play("Glass", body.Root, OWN)
+	-- What he thinks of it.
+	shrugged = shrugged % #Words.Shouts.Unmoved + 1
+	Shout.word(from + Vector3.new(0, 4.6, 0), Words.Shouts.Unmoved[shrugged], { Color = GOLD, Height = 1.2 })
 end
 
 local function kingBump(cue: Cue)

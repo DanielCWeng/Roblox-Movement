@@ -2,6 +2,7 @@
 -- Gotham's emotes: pose, props and sound by the emote's id. The poses are in Poses/Acting and Poses/Stance.
 
 local Build = require("../../Model/Build")
+local Chat = require("./Chat")
 local ClientTypes = require("../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Hands = require("../../Moves/Hands")
@@ -9,6 +10,8 @@ local Pieces = require("../../Model/Pieces")
 local Pool = require("../../Fx/Pool")
 local Rook = require("./Rook")
 local Sounds = require("../../Sound/Sounds")
+local Timeline = require("../../Fx/Timeline")
+local Words = require("../../Screens/Words")
 
 type Cue = ClientTypes.Cue
 
@@ -234,8 +237,29 @@ local function readTheBoard(cue: Cue)
 	cue:Wait(100)
 end
 
+-- He doesn't look, and his chat tries to help. It isn't good at that.
+local COMFORT = { First = 0.7, Every = 1.25, Seconds = 2.4 }
+local function comfort(cue: Cue)
+	cue:Wait(COMFORT.First * 60)
+	local said = 0
+	while cue.Body.Model.Parent do
+		local text = Words.Comfort[said % #Words.Comfort + 1]
+		said += 1
+		local bubble = Chat.take(text)
+		local side = if said % 2 == 0 then 1 else -1
+		local from = Hands.limb(cue.Body, "Head").Position + cue.Body.Root.CFrame.RightVector * 2.1 * side
+		Timeline.add(COMFORT.Seconds, function(t)
+			local pop = math.clamp(t * COMFORT.Seconds / 0.12, 0, 1)
+			bubble.Place(from + Vector3.new(0, 0.4 + 2.6 * t, 0), 0.8 * pop, math.clamp((t - 0.8) / 0.2, 0, 1))
+		end, function()
+			Chat.give(bubble)
+		end)
+		cue:Wait(COMFORT.Every * 60)
+	end
+end
+
 return {
-	FaceInHands = { Pose = "FaceInHands", Loop = true, Sound = "Sigh" },
+	FaceInHands = { Pose = "FaceInHands", Loop = true, Effect = comfort, Sound = "Sigh" },
 	Whiteboard = { Pose = "Whiteboard", Effect = whiteboard },
 	HeadsetThrow = { Pose = "HeadsetThrow", Effect = headsetThrow, Sound = "RookThrow" },
 	Pointer = { Pose = "Pointer", Effect = readTheBoard },

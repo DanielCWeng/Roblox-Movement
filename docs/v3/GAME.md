@@ -35,7 +35,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 **Character select** (from the menu, the K.O. card, a bust in the Rotunda, or before a duel). Not during a fight: 5 s without a hit; in between the button counts down.
 - All six stand side by side on a shelf in the light of the lamp, drawn as their figures. The chosen one steps forward, does its pose, says one line as subtitle.
 - Right: name, role, one sentence, difficulty in one to five pawns, the four skills + special + passive with sign, name, hint, labels. Pointing at a skill plays it on the figure (`MovePlayer.preview`). Tab "Awakened" shows the second kit.
-- Below: your K.O.s and titles with them, their other set of colours if owned.
+- Below: your K.O.s and titles with them, their other costumes if owned.
 - **Fight** changes at once: in town you reappear at the nearest free spot; in a duel it counts for the next round.
 - Order: Rookie Coach, Knight Visitor, Bored King, Quick Draw, Cold Warrior, Wild Card (`Order`). Nothing is locked, no "coming soon".
 
@@ -56,6 +56,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 Picked by the server from what happened, first match wins: guard broken → "You blocked for four seconds. Blocks break. Dash out sideways." · hit from behind while blocking → "Blocks only cover the front." · hit by CAN'T BLOCK → "{Move} goes through blocks. Jump or dash." · escape not used with ≥ 6 s → "You had {n} s on your clock.
 Dash while you're down." · awakening ready and unused → "Your meter was full. G." · big move whiffed right before → "They waited for {Move} to miss." · two attackers → "Two of them? Dash even while stunned: that's the burst." · otherwise nothing. Never the same twice in a row; none after 50 K.O.s against you with this character.
 The words are in `Config.Game.KnockoutCard.Tips`; `{Awaken}` and the like become the key of the reader's own device on the client. The card counts every loss of health (`Events.Hurt`), so the Rook Express, the pendulum, a wall and Zugzwang have a line and a name too.
+**Last words** stand on the card under the name of whoever took you: one of `Words.LastWords`, never the same twice in a row, or three times in ten the character's own `Lines.Knockout`.
 Roblox's own *Reset* button gives up: a K.O. for whoever did the most damage in the last 15 s, otherwise nobody's. In a duel it does nothing; there one shakes hands on it.
 
 ## 6. Duels
@@ -76,7 +77,7 @@ Gamepad: while the card is visible, D-pad left accepts instead of opening the me
 | Result | ≤ 12 | "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
 
 - Best of 3. Both fall on the same tick: the round is a draw and is played again; after two of those the duel is ½-½.
-- **Pictures:** while 3, 2, 1 runs, each fighter's entrance (2.25 s); after the last K.O. the winner's victory, and only then the result card. Characters without them, and players who have switched scenes off, see the bow and the win pose. Nobody waits longer at the start because of them.
+- **Pictures:** while 3, 2, 1 runs, each fighter's entrance (2.25 s); after the last K.O. the winner's victory, and only then the result card. Characters without them, and players who have switched scenes off, see the bow and the win pose. A loser with a `Defeat` has the last word after that. The countdown gets as long as the entrance of the first side needs: 1 s or so more when Magnus arrives late.
 - Cutscenes are always short (CUTSCENES.md). The K.O. of the last round is shown in full to both.
 - A blow within the last 3 s, a scene or a menu: the start waits until both are free. After a K.O. the round ends when a finisher has played out, at most 12 s later.
 - Leaving: loss, nobody waits. Disconnect in the countdown: no result. If the server closes: no result.
@@ -130,8 +131,10 @@ Every learner gets a king of their own on one of six spots of the Board. You pla
 ## 10. The Pawn Shop, emotes
 
 - Five shelves: emotes, title colours, K.O. effects, trails, costume colours. Everything can be tried on the figure first. A price, a button, no countdown, no "only today", no random boxes.
+- **Earned costumes:** a good with `Earned` isn't sold; it belongs to whoever has that title (`Modes/Goods`). The shop and the character select show the task instead of a price. First one: Evil Coach. With `Outfit` the character also says other things in it (`client/Model/Outfits`).
+- **The Queen Blunder** (shared emote): puts the queen where a pawn can take her, is proud, sees it, and turns slowly to the camera. Everybody sees them turn to themselves: each client picks the turn that faces its own camera.
 - Robux: products (three sizes of Pawns) and passes are prepared. **Without an id they aren't shown at all.** `server/Modes/Purchases` handles `ProcessReceipt` exactly once per receipt, stored in the profile; Roblox is told "done" only after the profile has really been saved, otherwise it asks again.
-- **Emotes:** hold B (gamepad D-pad right, touch the button): wheel with 8 fields; let go on a field to play. Moving, attacking, jumping or being hit ends it. Shared emotes are free or in the shop. Of a character's own four the first two are free, the third comes at 10 and the fourth at 25 K.O.s with them.
+- **Emotes:** hold B (gamepad D-pad right, touch the button): wheel with 8 fields; let go on a field to play. Moving, attacking, jumping or being hit ends it. Shared emotes are free or in the shop. Of a character's own all but the last two are free; those come at 10 and at 25 K.O.s with them (`Core/OwnEmotes`).
   Two-person emotes (Handshake, Curtain Call, King Shuffle, A Present, Autograph) show the other a small "E": a tap joins. Who stands how far apart: `Config.Game.Emotes.Joinable`. A character's own emote comes before the shared one of the same id.
 - K.O. effects take the wooden piece the loser has become and do something else with it than let it topple (`Cosmetics/Endings`, entered into `Knockouts.Endings`). `Cosmetics.preview(body, kind, id)` shows them in the shop.
 - K.O. effects and trails are drawn by `client/Modes/Cosmetics` from the profile's `Worn`, which the server puts on the model as attributes. They're never larger than 8 studs and never last longer than 1.5 s, and stay off in duels for the opponent if they chose Effects Low.

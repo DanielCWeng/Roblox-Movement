@@ -13,7 +13,9 @@ local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
 local PremoveSide = require("@game/ReplicatedStorage/Shared/Core/PremoveSide")
 local Shades = require("../Shades")
+local Shout = require("../../../Fx/Shout")
 local Timeline = require("../../../Fx/Timeline")
+local Words = require("../../../Screens/Words")
 
 type Cue = ClientTypes.Cue
 type Body = ClientTypes.Body
@@ -152,6 +154,7 @@ local function premoveKickHit(cue: Cue)
 		Fx.crack(floor, 6)
 		Fx.dust(floor, 5)
 		Fx.ring(Fx.down(floor + Vector3.new(0, 0.3, 0)), 13, 0.24, MINT)
+		Shout.word(floor + Vector3.new(0, 6.5, 0), Words.Shouts.Premoved, { Color = MINT, Height = 1.9 })
 	end
 end
 

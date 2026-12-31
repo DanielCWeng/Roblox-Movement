@@ -29,7 +29,8 @@ local LIFTED_FROM = 8
 local SIDES = 8 -- as many turns as Blundering has
 local SQUARE, THICK = 1.5, 0.14
 local QUEEN, PAWN = 2.3, 1.5 -- studs
-local QUEEN_AT, PAWN_AT = Vector3.new(0.35, THICK, -2.7), Vector3.new(0.35 - SQUARE, THICK, -2.7 - SQUARE)
+-- To the right of him: whoever plays him sees him from behind and wants to see the disaster, too.
+local QUEEN_AT, PAWN_AT = Vector3.new(1.1, THICK, -2.7), Vector3.new(1.1 + SQUARE, THICK, -2.7 - SQUARE)
 
 local function smooth(t: number): number
 	t = math.clamp(t, 0, 1)

@@ -204,7 +204,7 @@ local function theRookHit(cue: Cue)
 	Fx.square(at, 8, 0.05, BRASS, { Hold = 0.25 })
 	Fx.debris(floor, 12, 20)
 	Events.TableShook:Fire(floor)
-	Chat.fountain(floor, Words.RookViewers, math.ceil(7 * cue.Detail))
+	Chat.fountain(floor + Vector3.new(0, 2, 0), Words.RookViewers, math.ceil(6 * cue.Detail))
 	Sounds.play("RookBell", floor, { Character = "Gotham" })
 	if rook then
 		carried[cue.Body] = nil

@@ -346,8 +346,8 @@ return function(T)
 			local full, other = b.State.hp, c.State.hp
 			arena:cast(a, "KingLaunch", b)
 			arena:frames(80)
-			T.near(b.State.hp, full - 19, 0.6)
-			T.near(c.State.hp, other - 19, 0.6)
+			T.near(b.State.hp, full - a.Character.Moves.KingLaunch.Hit.Damage, 0.6)
+			T.near(c.State.hp, other - a.Character.Moves.KingLaunch.Hit.Damage, 0.6)
 		end)
 
 		T.it("Hyperbullet: eighteen blows and a kick, and he stands where he stood", function()

@@ -239,7 +239,7 @@ return Types.character({
 			Cooldown = 14,
 			Family = "Area",
 			Hit = {
-				Damage = 13,
+				Damage = 12,
 				Down = 50,
 				Stop = 10,
 				Guard = 50,

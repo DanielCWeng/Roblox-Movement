@@ -203,7 +203,7 @@ local ARRIVE, LEAVE = 10, 14
 local function victoryLap(cue: Cue)
 	local body, move = cue.Body, cue.Move
 	local frames = if move then move.Startup + move.Active + move.Recovery else 71
-	local flock = Flock.new(ROWS * IN_ROW, FRIEND, cue.Detail < 0.6)
+	local flock = Flock.new(ROWS * IN_ROW, FRIEND, if cue.Detail < 0.6 then "Plain" else "Fine")
 	local way: { CFrame } = {}
 	cue.Maid:Add(Hands.draw(body, frames + LEAVE, function(frame)
 		local now = math.floor(frame)

@@ -34,7 +34,7 @@ local function eats(cue: Cue)
 		Danger = not cue.Mine,
 	}))
 	local count = math.ceil(BIRDS * math.max(0.5, cue.Detail))
-	local flock = Flock.new(count, SIZE, cue.Detail < 0.7)
+	local flock = Flock.new(count, SIZE, if cue.Detail < 0.7 then "Plain" else "Fine")
 	local lasts = COMES + active
 	cue.Maid:Add(Hands.draw(body, lasts + GOES, function(frame)
 		for i = 1, count do

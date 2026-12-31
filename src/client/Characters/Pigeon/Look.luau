@@ -62,10 +62,10 @@ function Look.fan(
 		local isEdge = i % 3 == 0
 		parts[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, {
 			Color = if isEdge then color or Look.Grey else Look.Pale,
-			Material = if isEdge and not color then nil else NEON,
+			Material = if (isEdge and color) or i % 3 == 1 then NEON else nil, -- all of them bright would be one white sheet
 		})
 	end
-	local wide = math.rad(math.abs(to - from)) * radius / count * 0.74
+	local wide = math.rad(math.abs(to - from)) * radius / count * 0.56
 	Timeline.add(seconds, function(t)
 		local head = math.min(1, t * 3.4)
 		for i, part in parts do

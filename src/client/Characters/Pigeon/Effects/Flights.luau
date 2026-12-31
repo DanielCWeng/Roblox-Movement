@@ -52,7 +52,7 @@ end
 local function carried(cue: Cue)
 	local body, move = cue.Body, cue.Move
 	local startup, active = if move then move.Startup else 10, if move then move.Active else 47
-	local flock = Flock.new(CARRIERS, CARRIER, cue.Detail < 0.6)
+	local flock = Flock.new(CARRIERS, CARRIER, if cue.Detail < 0.6 then "Plain" else "Fine")
 	cue.Maid:Add(Hands.draw(body, startup + active + 4, function(frame, t)
 		local hidden = Doubles.isCovered(body)
 		local comes = math.max(0, 1 - frame / startup)
@@ -112,7 +112,7 @@ local function dive(moveId: string, awake: boolean): ClientTypes.Effect
 		end
 		Fx.star(Hands.limb(body, "Head").Position, 2.6, Look.Orange)
 		if awake then
-			local flock = Flock.new(FOLLOWERS, FOLLOWER, cue.Detail < 0.8)
+			local flock = Flock.new(FOLLOWERS, FOLLOWER, if cue.Detail < 0.8 then "Plain" else "Fine")
 			cue.Maid:Add(Hands.draw(body, 60, function(frame)
 				local hidden = Doubles.isCovered(body)
 				local root = body.Root.Position
@@ -144,7 +144,7 @@ end
 
 -- After a landing the whole flock goes up again, in every direction, all at once.
 local function scatter(cue: Cue, at: Vector3, count: number)
-	local flock = Flock.new(count, FOLLOWER, cue.Detail < 0.8)
+	local flock = Flock.new(count, FOLLOWER, if cue.Detail < 0.8 then "Plain" else "Fine")
 	cue.Maid:Add(Hands.draw(cue.Body, 52, function(frame, t)
 		for i = 1, count do
 			local turn = CFrame.new(at) * CFrame.Angles(0, i * 2.4, 0)

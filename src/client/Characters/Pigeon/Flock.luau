@@ -1,9 +1,11 @@
 --!strict
 --[[
-	Flock: its friends. Small birds out of a few pooled parts each, moved all at once. Whoever has a flock says in every picture
-	where each bird is, then Show. A plain bird is four parts and has no eyes; the other kind has eight, and looks at you.
+	Flock: its friends. Small birds out of a few parts each, moved all at once. Whoever has a flock says in every picture where
+	each bird is, then Show. Three kinds: "Fine" is eight parts and looks at you, "Plain" is four and has no eyes, "Sits" is three
+	and has no wings: for the hundreds that only watch. In a folder they are its own parts, otherwise the pool's.
 ]]
 
+local Build = require("../../Model/Build")
 local Pool = require("../../Fx/Pool")
 
 export type Flock = {
@@ -14,6 +16,7 @@ export type Flock = {
 	Show: () -> (),
 	Give: () -> (),
 }
+export type Kind = "Fine" | "Plain" | "Sits"
 type Spec = { Kind: Pool.Kind, Size: Vector3, Color: string, Place: CFrame, Head: boolean? }
 
 local Flock = {}
@@ -79,24 +82,37 @@ local FINE: { Spec } = {
 	},
 }
 
+local EYE = FINE[3]
+local KINDS: { [Kind]: { Specs: { Spec }, Wings: number } } = {
+	Plain = { Specs = PLAIN, Wings = 2 },
+	Sits = { Specs = { PLAIN[1], PLAIN[2], EYE }, Wings = 0 },
+	Fine = { Specs = { PLAIN[1], PLAIN[2], table.unpack(FINE) }, Wings = 2 },
+}
+
 -- size: 1 is a bird of a stud and a half.
-function Flock.new(count: number, size: number, plain: boolean?): Flock
+function Flock.new(count: number, size: number, kind: Kind?, folder: Instance?): Flock
 	local parts: { BasePart } = {}
 	local frames: { CFrame } = {}
-	local specs = table.clone(PLAIN)
-	if not plain then
-		table.move(FINE, 1, #FINE, #specs + 1, specs)
-	end
-	local each = #specs + 2
+	local chosen: Kind = kind or "Fine"
+	local specs, wingsEach = KINDS[chosen].Specs, KINDS[chosen].Wings
+	local each = #specs + wingsEach
 	local folded = { wingFolded(-1), wingFolded(1) }
+	local function make(shape: Pool.Kind, partSize: Vector3, color: Color3)
+		if folder then
+			local part = Build.part(shape, partSize, Pool.Away, color, { Anchored = true, Shadow = false })
+			part.Parent = folder
+			table.insert(parts, part)
+		else
+			table.insert(parts, Pool.take(shape, partSize, Pool.Away, { Color = color }))
+		end
+	end
 	for i = 1, count do
 		local coat: any = COATS[(i * 7) % #COATS + 1]
 		for _, spec in specs do
-			local color = coat[spec.Color] or (SHARED :: any)[spec.Color]
-			table.insert(parts, Pool.take(spec.Kind, spec.Size * size, Pool.Away, { Color = color }))
+			make(spec.Kind, spec.Size * size, coat[spec.Color] or (SHARED :: any)[spec.Color])
 		end
-		for _ = 1, 2 do
-			table.insert(parts, Pool.take("Block", WING * size, Pool.Away, { Color = coat.Wing }))
+		for _ = 1, wingsEach do
+			make("Block", WING * size, coat.Wing)
 		end
 	end
 	for i = 1, #parts do
@@ -115,7 +131,7 @@ function Flock.new(count: number, size: number, plain: boolean?): Flock
 		for k, spec in specs do
 			frames[first + k] = (if spec.Head then headAt else at) * sized(spec.Place)
 		end
-		for k = 1, 2 do
+		for k = 1, wingsEach do
 			local side = k * 2 - 3
 			frames[first + #specs + k] = if wings
 				then at * CFrame.new(Vector3.new(SHOULDER.X * side, SHOULDER.Y, SHOULDER.Z) * size) * CFrame.Angles(
@@ -136,7 +152,11 @@ function Flock.new(count: number, size: number, plain: boolean?): Flock
 	end
 	function flock.Give()
 		for _, part in parts do
-			Pool.give(part)
+			if folder then
+				part:Destroy()
+			else
+				Pool.give(part)
+			end
 		end
 		table.clear(parts)
 		table.clear(frames)

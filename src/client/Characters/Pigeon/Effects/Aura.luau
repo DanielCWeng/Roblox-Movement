@@ -24,7 +24,7 @@ local function aura(cue: ClientTypes.Cue)
 		Fx.trail(hand, Vector3.new(0, -0.9, 0), Vector3.new(0, -1.5, 0), Look.Orange, 0.26, cue.Maid)
 	end
 	local count = math.ceil(BIRDS * math.max(0.5, cue.Detail))
-	local flock = Flock.new(count, SIZE, cue.Detail < 0.6)
+	local flock = Flock.new(count, SIZE, if cue.Detail < 0.6 then "Plain" else "Fine")
 	cue.Maid:Add(flock.Give)
 	local places: { Vector3 } = {}
 	local air: { number } = {} -- 0 on the floor, 1 flying

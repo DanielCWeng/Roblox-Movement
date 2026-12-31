@@ -72,7 +72,8 @@ local function crumbsOn(cue: Cue)
 			Color = if i % 3 == 0 then Look.Crust else Look.Crumb,
 		})
 	end
-	local flock = Flock.new(math.ceil(BIRDS * math.max(0.5, cue.Detail)), SIZE, cue.Detail < 0.6)
+	local flock =
+		Flock.new(math.ceil(BIRDS * math.max(0.5, cue.Detail)), SIZE, if cue.Detail < 0.6 then "Plain" else "Fine")
 	local over = false
 	cue.Maid:Add(function()
 		over = true

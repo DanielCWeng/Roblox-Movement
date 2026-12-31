@@ -55,14 +55,14 @@ local HOLDS = with(SHUT, {
 	LeftWrist = { 30, 0, 0 },
 	RightWrist = { 30, 0, 0 },
 })
-local ClapOther = clip(31, {
+local ClapOther = clip(41, {
 	{ 0, SHUT },
 	{ 6, HOLDS, "Out" },
-	{ 14, with(HOLDS, { Root = { -8, 0, 0, 0, -0.52, 0.02 } }), "InOut" },
-	{ 17, OPEN, "Out" },
-	{ 20, SHUT, "In" },
-	{ 31, YOUNGER, "InOut" },
-}, { Contact = 20, Faces = { { 0, "Smug" }, { 19, "Grin" } } })
+	{ 20, with(HOLDS, { Root = { -8, 0, 0, 0, -0.52, 0.02 } }), "InOut" },
+	{ 27, OPEN, "Out" },
+	{ 30, SHUT, "In" },
+	{ 41, YOUNGER, "InOut" },
+}, { Contact = 30, Faces = { { 0, "Smug" }, { 29, "Grin" } } })
 
 ------------------------------------------------------------------------------------------------
 -- The Gambit: she is bigger than they are, and she goes over the shoulder

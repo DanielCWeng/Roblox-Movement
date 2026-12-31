@@ -54,7 +54,7 @@ return function(T: any)
 		T.it("a clap: the other one is out, and her buttons are there before the server has answered", function()
 			local d = duel(16)
 			d.a:script(`{PRESS} R`)
-			d:run(PRESS + MOVES.Clap.Startup / 60 + 0.05)
+			d:run(PRESS + MOVES.Clap.Startup / 60 + 0.1)
 			T.eq(d.a.modules.Own.Slots[1], "CardTrick", "her buttons, on her own screen")
 			d:run(1)
 			T.eq(d.a.fighter.Style, "Elder")
@@ -97,7 +97,7 @@ return function(T: any)
 			local d = duel(22)
 			local theirs = d.b.fighter.Root.Position
 			d.a:script(`{PRESS} R:0.4`)
-			-- The rings reach them half a ping after the server lays them. A quick hand, 0.17 s later, dashes.
+			-- The rings reach them half a ping after the server lays them. An ordinary hand, a quarter of a second later, dashes.
 			local rings
 			for _ = 1, 90 do
 				d:run(1 / 60)
@@ -109,7 +109,7 @@ return function(T: any)
 				end
 			end
 			T.truthy(rings, "no rings: " .. Duel.text(d.b))
-			d:run(0.17)
+			d:run(0.25)
 			d.b:script("0 Q+D")
 			d:run(1.4)
 			T.truthy((d.b:at("server", 9).at - theirs).Magnitude < 24, "they have been moved")

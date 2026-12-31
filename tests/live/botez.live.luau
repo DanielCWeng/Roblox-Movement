@@ -153,7 +153,7 @@ return function(T)
 				arena:frames(20)
 				T.eq(a.Cast and a.Cast.MoveId, "ClapOther")
 				if dodges then
-					arena:frames(3)
+					arena:frames(11)
 					arena:run(function()
 						local now = arena.fighters.time(b)
 						arena:get("Shared.Core.FighterState").addIFrames(b.State, now, now + 0.3, "Dash", true)

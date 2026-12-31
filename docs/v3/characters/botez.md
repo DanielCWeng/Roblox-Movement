@@ -65,7 +65,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 4 | **Double Gambit** `DoubleGambit` | 34 / 26 / 22 | 15 + 15 | down 60, 24 away, 9 up | block, guard 100, no parry | 19 s | finisher |
 | awake R | **Your Turn** `YourTurn` | 4 / 9 / 3 | - | - | - | 2.4 s | - |
 | follow-up | **The Bluff (the other one)** `BluffOther` | 40 / 8 / 20 | - | - | - | - | - |
-| follow-up | **Clap (with them)** `ClapOther` | 20 / 2 / 9 | - | - | - | - | - |
+| follow-up | **Clap (with them)** `ClapOther` | 30 / 2 / 9 | - | - | - | - | - |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@ R is the heart of them.
 - **Tapped:** one clap, 10 frames, and the other one stands there. No gap in the string: the next punch is hers. It cuts into your own
   blow the moment that blow has landed, so "her last punch, clap, my first kick" is one combo. The skills that belong to the one who left
   go on counting down while she rests. Nobody heals, nothing is refilled.
-- **Held, 9 frames:** the clap is for *them*. A double ring closes round your feet and round theirs for 20 frames; then you two have
+- **Held, 9 frames:** the clap is for *them*. A double ring closes round your feet and round theirs for 30 frames, half a second; then you two have
   changed places, and you both look at each other. Up to 46 studs. **The answer:** a dodge while the ring closes. Then nobody goes anywhere and her
   clap is gone for 12 s.
 - **In time:** a clap as the ring at her feet shuts costs 2.5 s instead of 5.

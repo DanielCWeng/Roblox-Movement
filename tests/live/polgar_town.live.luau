@@ -1,6 +1,6 @@
 --[[
 	Polgar on her cord all over the real town, blindly: from many places, in any direction, held for a while and let go, jumped
-	off or dashed out of. Wherever she ends up has to be a place somebody can be: on the map, over the ground, not in a wall.
+	off or dashed out of. Wherever she ends up has to be a place somebody can be: on the map, not under it, not in a wall.
 	Fewer flights on a busy machine:  FLIGHTS=12 lune run tests/live/run polgar_town
 ]]
 
@@ -26,7 +26,7 @@ return function(T: any)
 		ping = 0.1,
 		set = {
 			"Place.Express.EverySeconds=100000",
-			"Place.Subway.Timetable.StandSeconds=1000000",
+			"Place.Subway.EverySeconds=100000",
 		},
 	})
 	arena:frames(20)
@@ -65,7 +65,7 @@ return function(T: any)
 					arena:frames(6)
 					flew = flew or (own.Cast ~= nil and own.Cast.MoveId == "HookSwing")
 					local spot = fighter.Root.Position
-					if math.abs(spot.X) > EDGE or math.abs(spot.Z) > EDGE or spot.Y < 0.5 then
+					if math.abs(spot.X) > EDGE or math.abs(spot.Z) > EDGE or spot.Y < Place.Subway.Line.Bed then
 						table.insert(wrong, `flight {i} from {at}: at {spot}`)
 						break
 					end

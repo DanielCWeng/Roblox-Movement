@@ -228,8 +228,11 @@ local function carry(run: Run)
 		if motion.Kind == "Blink" then
 			blink(run, motion)
 		elseif motion.Kind == "Zip" then
-			local target = cast.Target
-			Push.zip(cast.Fighter, motion, if target then target.Root.Position else cast.Aim.Point, run.Look)
+			local to = if cast.Target then cast.Target.Root.Position else cast.Aim.Point
+			if motion.Level and not cast.Target then
+				to = cast.Fighter.Root.Position + run.Look * motion.Distance
+			end
+			Push.zip(cast.Fighter, motion, to, run.Look)
 		elseif motion.Kind == "Swing" then
 			Puppets.swing(cast.Fighter, cast.Aim.Point, cast.Params.Rope, run.Look)
 		else

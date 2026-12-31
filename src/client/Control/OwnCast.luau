@@ -105,7 +105,7 @@ local function motions(cast: Own.Cast, frame: number)
 		cast.NextMotion += 1
 		local look = Tries.lookOf(cast)
 		if motion.Kind == "Zip" then
-			local to = if cast.Target then Overlay.position(cast.Target) else cast.Point
+			local to = if cast.Target then Overlay.position(cast.Target) elseif motion.Level then nil else cast.Point
 			Motion.zip(motion, to or (Own.Body :: any).Root.Position + look * motion.Distance, look, cast.Id)
 			continue
 		elseif motion.Kind == "Swing" then

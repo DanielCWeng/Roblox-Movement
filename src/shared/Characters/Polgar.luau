@@ -106,7 +106,7 @@ return Types.character({
 				},
 				{ Damage = 6, At = 11, Stun = 44, Stop = 7, Guard = 18, KeepsString = true, Shake = "Medium" },
 			},
-			Motion = { { Kind = "Rush", At = 7, Frames = 13, Distance = 27, Exit = 12, StopAtTarget = true } },
+			Motion = { { Kind = "Zip", At = 7, Speed = 125, Distance = 27, Short = 3.4, Exit = 12, Level = true } },
 			Chain = { From = 34, Into = { "M1", "Skill" } },
 			Labels = { "KEEPS M1" },
 			Params = { Range = 32, AimDegrees = 30, CutFrames = 9 }, -- so long the first cut looks for somebody

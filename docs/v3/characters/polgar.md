@@ -77,7 +77,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **No Quiet Moves** | A flick of the wrist: the cord is out before she is | One cut as she arrives, one as she turns | Two long thin cuts that cross on them; the reel sings | Stands in range: your next punch goes on where the string was |
+| **No Quiet Moves** | A flick of the wrist: the cord is out before she is. It leads to them, up or down as well; without anybody it is level | One cut as she arrives, one as she turns | Two long thin cuts that cross on them; the reel sings | Stands in range: your next punch goes on where the string was |
 | **Wall Breaker** | Both cords shoot out to the left and right and go tight; she leans back into them for 26 frames | Shoulder first, both blades ahead | Dust along the way, bricks fly **away** from her, a ring at every wall | Slides, one hand on the ground |
 | **Hook**, tapped | The marker sits on whom it will take | The cord is seen on its way to them; she arrives with a kick | Short bright line, a click when it holds | The string goes on |
 | **Hook**, held | The marker sits on the wall, roof or branch | Swings as long as she holds, 150 frames at most | The cord hangs, tightens, hums with her speed; the scarf stands straight back | Let go and keep the speed; jump off for more height; dash; R |

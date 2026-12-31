@@ -17,7 +17,7 @@ local MOTIONS = {
 	Blink = "Kind At Distance Behind",
 	Dive = "Kind At Speed Forward",
 	Walk = "Kind At Frames Speed",
-	Zip = "Kind At Speed Distance Short Exit",
+	Zip = "Kind At Speed Distance Short Exit Level",
 	Swing = "Kind At",
 }
 local SHAPES = {

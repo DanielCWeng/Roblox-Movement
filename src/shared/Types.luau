@@ -70,7 +70,8 @@ export type Motion =
 	| { Kind: "Dive", At: number, Speed: number, Forward: number }
 	| { Kind: "Walk", At: number, Frames: number, Speed: number }
 	-- Straight through the air to the target, or to the point in the sights: at most Distance studs, ending Short of it.
-	| { Kind: "Zip", At: number, Speed: number, Distance: number, Short: number, Exit: number? }
+	-- Level: without a target it goes straight ahead instead.
+	| { Kind: "Zip", At: number, Speed: number, Distance: number, Short: number, Exit: number?, Level: boolean? }
 	-- On a cord from the point in the sights (Core/Rope, numbers in Params.Rope), until something ends the move.
 	| { Kind: "Swing", At: number }
 

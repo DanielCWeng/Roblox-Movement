@@ -84,9 +84,9 @@ return function(T: any)
 		local at = Place.Districts.ColdHall.At
 		for _, look in { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis } do
 			runner:start(Vector3.new(at[1], TABLE_HIGH, at[2]), look)
-			runner:script("0 W:1.5")
+			runner:script("0 W:1.6, 1 A:0.9") -- two of the ways end on a chair, which one leaves sideways
 			local lowest = math.huge
-			for _ = 1, 90 do
+			for _ = 1, 125 do
 				runner:frame()
 				lowest = math.min(lowest, runner:feet().Y)
 			end

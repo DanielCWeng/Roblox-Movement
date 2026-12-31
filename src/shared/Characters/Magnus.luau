@@ -41,7 +41,7 @@ return Types.character({
 		Hint = "He is paying attention now. That is the whole transformation.",
 		Slots = { "TableQuake", "Simplify", "QueenTrade", "Zugzwang" },
 		Special = "MatterOfPrinciple",
-		Params = { ArmourOnSkills = 1, ArmourDamage = 0.92, ThreatsPerHit = 2 },
+		Params = { ArmourOnSkills = 1, ArmourDamage = 1, ThreatsPerHit = 2 },
 	},
 	Domain = {
 		Id = "Endgame",
@@ -216,7 +216,7 @@ return Types.character({
 			Cooldown = 15,
 			Family = "Area",
 			Hit = {
-				Damage = 15,
+				Damage = 14,
 				Down = 58,
 				Stop = 14,
 				Guard = 60,
@@ -239,7 +239,7 @@ return Types.character({
 			Cooldown = 14,
 			Family = "Area",
 			Hit = {
-				Damage = 13,
+				Damage = 12,
 				Down = 50,
 				Stop = 10,
 				Guard = 50,

@@ -307,7 +307,7 @@ return Types.character({
 			IFrames = { From = 6, To = 16 },
 			Evasive = true,
 			Hit = {
-				Damage = 19,
+				Damage = 18,
 				Down = 48,
 				Stop = 10,
 				Guard = 40,

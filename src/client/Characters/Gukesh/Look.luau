@@ -23,6 +23,7 @@ local FLOOR = 0.09 -- studs over the floor, so that it doesn't flicker
 local STITCH, MOST_STITCHES = 2.1, 14 -- studs from one diamond of the border to the next
 local DIAMOND = CFrame.Angles(0, math.pi / 4, 0)
 local SIMPLE_UNDER = 0.5 -- detail: from here on only what one has to read
+local LIGHT_CLEAR = 0.5 -- how much one sees through a square that has just stood up
 local SMALL_LIMB = 0.9 -- studs: a ghost without the limbs whose longest side is shorter
 
 local Look = {}
@@ -108,7 +109,7 @@ function Look.line(from: Vector3, to: Vector3, wide: number, seconds: number, co
 	end, ribbon.Give, delay)
 end
 
--- The square he has seen comes true: four posts and a lid out of the floor, with whoever is in it, and gone.
+-- The square he has seen comes true: four posts and a lid out of the floor, light between them, with whoever is in it, and gone.
 function Look.box(at: Vector3, side: number, high: number, seconds: number, color: Color3?)
 	local floor = CFrame.new(Look.onFloor(at))
 	local look = { Color = color or Look.Gold, Material = NEON }
@@ -116,17 +117,20 @@ function Look.box(at: Vector3, side: number, high: number, seconds: number, colo
 	for i = 1, 4 do
 		posts[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, look)
 	end
+	local light = Pool.take("Block", Vector3.one * 0.05, Pool.Away, look)
 	local lid = Ink.frame(look)
 	local foot = if Look.isSimple(at) then nil else Ink.frame({ Color = Look.Paper, Material = NEON })
 	Timeline.add(seconds, function(t)
 		local up = high * (1 - (1 - math.min(1, t * 3.6)) ^ 3)
 		local thin = 1 - math.clamp((t - 0.35) / 0.65, 0, 1) ^ 1.5
-		local wide = 0.05 + 0.42 * thin * math.min(1, side / 8)
+		local wide = 0.06 + 0.6 * thin * math.min(1, side / 8)
 		for i, post in posts do
 			local corner = floor * CFrame.Angles(0, math.rad(90 * i), 0) * CFrame.new(side / 2, up / 2, side / 2)
 			post.Size, post.CFrame = Vector3.new(wide, math.max(0.05, up), wide), corner
 			post.Transparency = 1 - thin
 		end
+		light.Size, light.CFrame = Vector3.new(side, math.max(0.05, up), side), floor * CFrame.new(0, up / 2, 0)
+		light.Transparency = LIGHT_CLEAR + (1 - LIGHT_CLEAR) * math.min(1, t * 1.7)
 		local flat = CFrame.Angles(math.pi / 2, 0, 0)
 		lid.Place(floor * CFrame.new(0, up, 0) * flat, side, wide)
 		lid.Fade(1 - thin)
@@ -138,6 +142,7 @@ function Look.box(at: Vector3, side: number, high: number, seconds: number, colo
 		for _, post in posts do
 			Pool.give(post)
 		end
+		Pool.give(light)
 		Ink.release(lid)
 		if foot then
 			Ink.release(foot)
@@ -145,19 +150,30 @@ function Look.box(at: Vector3, side: number, high: number, seconds: number, colo
 	end)
 end
 
--- A square frame with a diamond in it, upright: where his palm is. at looks along the blow.
+-- A square frame with a diamond in it, upright: where his palm is. at looks along the blow. A second one, thinner, runs ahead.
 function Look.stamp(at: CFrame, side: number, seconds: number, color: Color3?)
 	local frame = Ink.frame({ Color = color or Look.Gold, Material = NEON })
+	local ahead = if Look.isSimple(at.Position) then nil else Ink.frame({ Color = Look.Paper, Material = NEON })
 	local core = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = Look.Paper, Material = NEON })
 	Timeline.add(seconds, function(t)
 		local out = 1 - (1 - t) ^ 3
 		local thin = 1 - t ^ 2
 		frame.Place(at * CFrame.new(0, 0, -1.2 * out), side * (0.45 + 0.75 * out), math.max(0.02, side * 0.12 * thin))
-		local diamond = side * 0.42 * (1 - t) ^ 1.4
+		if ahead then
+			ahead.Place(
+				at * CFrame.new(0, 0, -side * 0.9 * out),
+				side * (0.3 + 0.55 * out),
+				math.max(0.02, side * 0.05 * thin)
+			)
+		end
+		local diamond = side * 0.5 * (1 - t) ^ 1.4
 		core.Size = Vector3.new(diamond, diamond, 0.08)
 		core.CFrame = at * CFrame.new(0, 0, -0.6 * out) * CFrame.Angles(0, 0, math.pi / 4)
 	end, function()
 		Ink.release(frame)
+		if ahead then
+			Ink.release(ahead)
+		end
 		Pool.give(core)
 	end)
 end

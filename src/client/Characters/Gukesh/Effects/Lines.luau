@@ -11,8 +11,9 @@ local Timeline = require("../../../Fx/Timeline")
 type Cue = ClientTypes.Cue
 
 local MOVES: any = Characters.get("Gukesh").Moves
-local WIDE = 0.8
+local WIDE = 1.1
 local HIGH = 8 -- studs: how far a square stands up
+local HIGHER = 2.5 -- each one on the line than the one before: he stands in front of them and wants to see them too
 
 -- While his hand draws, the line turns with him: this is what one steps aside from.
 local DRAWS = 5 -- frame at which it begins
@@ -46,7 +47,7 @@ local function laid(cue: Cue)
 	end
 	cue:Wait(1)
 	for i, spot in spots do
-		Look.box(spot, side, HIGH - i, 0.4)
+		Look.box(spot, side, HIGH + (i - 1) * HIGHER, 0.44)
 		Look.sound("Closes", spot, { Pitch = 0.9 + i * 0.12 })
 		Fx.dust(spot, 3)
 		if i < #spots then

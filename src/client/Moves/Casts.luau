@@ -36,6 +36,7 @@ export type Playing = {
 }
 
 local FPS = 60
+local WARNS_WITHIN = 45 -- studs: from there a move may reach one
 local GHOST_EVERY = 4 -- frames between two afterimages while nothing can hit the body
 local CARRIES = { Rush = true, Leap = true, Dive = true, Walk = true }
 -- For a move whose pose nobody has drawn yet.
@@ -91,21 +92,38 @@ local function pose(playing: Playing, startup: number)
 	})
 end
 
+-- One's own move, a warning from somebody within reach, or other people's business.
+local function rankOf(body: Body): string
+	local own = Bodies.mine()
+	if body.IsLocal then
+		return "Own"
+	end
+	local isNear = own ~= nil
+		and Bodies.together(own, body)
+		and (own.Root.Position - body.Root.Position).Magnitude < WARNS_WITHIN
+	return if isNear then "Warning" else "Around"
+end
+
 local function sound(playing: Playing)
 	local character = playing.Body.Character.Id
+	local rank = rankOf(playing.Body)
 	local plain = Punches.plain(playing.MoveId)
 	local isPunch = Punches.get(playing.Body.Character, playing.MoveId) ~= nil
 	local volume = if playing.Body.IsLocal then 1 else 0.6
 	for _, name in { playing.MoveId, plain } do
 		if Sounds.exists(name, character) then
-			Sounds.play(name, playing.Body.Root, { Character = character, Volume = volume })
+			Sounds.play(name, playing.Body.Root, { Character = character, Volume = volume, Rank = rank })
 			return
 		end
 	end
 	if isPunch then
 		local heavy = playing.Move.Hit ~= nil and playing.Move.Hit.Down ~= nil
 		local delay = math.max(0, playing.Move.Startup - 4) / FPS -- the air is loudest just before the fist arrives
-		Sounds.play(if heavy then "SwingHeavy" else "Swing", playing.Body.Root, { Volume = volume, Delay = delay })
+		Sounds.play(
+			if heavy then "SwingHeavy" else "Swing",
+			playing.Body.Root,
+			{ Volume = volume, Delay = delay, Rank = rank }
+		)
 	end
 end
 

@@ -22,6 +22,7 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Own = require("./Own")
 local OwnCast = require("./OwnCast")
 local OwnDash = require("./OwnDash")
+local OwnMail = require("./OwnMail")
 local Refusals = require("./Refusals")
 local Report = require("./Report")
 local Settings = require("../Modes/Settings")
@@ -340,7 +341,7 @@ function Predict.listen()
 			end
 		end
 	end)
-	Net.listen("Vitals", function(message: any)
+	OwnMail.listen("Vitals", function(message: any)
 		if message.Kind == "Refuse" then
 			refused(message)
 		elseif message.Kind == "Confirm" and waiting and waiting.Seq == message.Seq then

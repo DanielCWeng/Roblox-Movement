@@ -376,6 +376,34 @@ return {
 		Wait = 2.5,
 	},
 	{
+		Name = "CharacterSpeaks",
+		Do = function(visit)
+			visit:run(function(game)
+				game.Pages.open("Characters", "Gotham")
+			end)
+			visit.Stage:advance(1)
+			visit:click("PickFischer")
+		end,
+		Wait = 1.2,
+	},
+	{
+		-- The portrait with things around it, that comes only now and then.
+		Name = "CharacterOtherPortrait",
+		Do = function(visit)
+			visit:run(function(game)
+				visit.Share = game.Look.Booth.OtherPortraitShare
+				game.Look.Booth.OtherPortraitShare = 1
+				game.Pages.open("Characters", "Fischer")
+			end)
+		end,
+		Undo = function(visit)
+			visit:run(function(game)
+				game.Look.Booth.OtherPortraitShare = visit.Share
+			end)
+		end,
+		Wait = 2.5,
+	},
+	{
 		Name = "CharacterMoves",
 		Do = function(visit)
 			visit:run(function(game)
@@ -475,6 +503,17 @@ return {
 	},
 	page("Players"),
 	page("Settings"),
+	{
+		Name = "SettingsPicture",
+		Do = function(visit)
+			visit:run(function(game)
+				game.Pages.open("Settings")
+			end)
+			visit.Stage:advance(0.3)
+			visit:click("TabPicture")
+		end,
+		Wait = 0.4,
+	},
 	page("Tasks"),
 	page("Titles"),
 	page("Boards"),

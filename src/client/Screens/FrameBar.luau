@@ -21,7 +21,8 @@ local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
-type Strip = { Cast: number, Name: string, Move: any, Damage: number, Stun: number, Gain: number? }
+-- Playing keeps its number up to date: the server gives a move that began here one of its own (Casts.rename).
+type Strip = { Playing: Casts.Playing, Name: string, Move: any, Damage: number, Stun: number, Gain: number? }
 
 local WIDTH = 560
 local ROW = 34
@@ -48,14 +49,14 @@ function FrameBar.start()
 	Events.CastSeen:Connect(function(body, moveId, castId)
 		local playing = Casts.get(castId)
 		if Now.State.InBay and body == Bodies.mine() and playing then
-			-- The same move again under the server's number for it is not another one.
+			-- It was over here before the server had answered, and begins again: not another one.
 			local newest = strips[1]
-			if newest and newest.Cast < 0 and castId > 0 and newest.Move == playing.Move then
-				newest.Cast = castId
+			if newest and newest.Playing.Id < 0 and castId > 0 and newest.Move == playing.Move then
+				newest.Playing = playing
 				return
 			end
 			table.insert(strips, 1, {
-				Cast = castId,
+				Playing = playing,
 				Name = MoveNames.name(body.Character, moveId),
 				Move = playing.Move,
 				Damage = 0,
@@ -65,13 +66,18 @@ function FrameBar.start()
 			version += 1
 		end
 	end)
+	Events.CastOver:Connect(function(_, castId)
+		if strips[1] and strips[1].Playing.Id == castId then
+			version += 1 -- only now is it certain that it has missed
+		end
+	end)
 	Events.HitSeen:Connect(function(hit)
 		local own = Bodies.mine()
 		if not own or hit.Attacker ~= own.Id or not Now.State.InBay then
 			return
 		end
 		for _, strip in strips do
-			if strip.Cast == hit.Cast then
+			if strip.Playing.Id == hit.Cast then
 				local playing = Casts.get(hit.Cast)
 				strip.Damage += hit.Damage
 				strip.Stun = hit.Stun or 0
@@ -140,7 +146,7 @@ function FrameBar.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 		if not newest then
 			line = Words.FramesEmpty
 		elseif not newest.Gain then
-			line = Words.FramesNoHit
+			line = if Casts.get(newest.Playing.Id) then "" else Words.FramesNoHit
 		else
 			local parts = {}
 			if Practice.Numbers then

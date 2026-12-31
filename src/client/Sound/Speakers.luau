@@ -1,7 +1,8 @@
 --!strict
 --[[
-	Speakers: the Sound objects everything is played with, kept and lent out again.
-	Never more than Config.Art.Limits.Sounds at once: then the quietest old one stops. A file that doesn't load stays silent.
+	Speakers: the Sound objects everything is played with, kept and lent out again. A file that doesn't load stays silent.
+	Never more than Config.Art.Limits.Sounds at once. Then whatever matters least has to go: other people's noise before the
+	own fight, and among equals the quietest old one.
 ]]
 
 local SoundService = game:GetService("SoundService")
@@ -10,7 +11,7 @@ local TweenService = game:GetService("TweenService")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Settings = require("../Modes/Settings")
 
-type Speaker = { Part: Part, Sound: Sound, StartedAt: number, Loud: number, Serial: number }
+type Speaker = { Part: Part, Sound: Sound, StartedAt: number, Rank: number, Loud: number, Serial: number }
 
 export type Order = {
 	Id: number,
@@ -19,8 +20,19 @@ export type Order = {
 	Group: string,
 	Range: number,
 	At: (BasePart | Vector3)?,
+	Rank: string?, -- how much it would be missed, see RANKS; default by group
 }
 
+local RANKS = {
+	Around = 0, -- the town, other people's fights
+	Usual = 1,
+	Warning = 2, -- somebody close by begins a move
+	Own = 3, -- what one does, and what is done to one
+	Decisive = 4, -- a K.O.
+}
+local RANK_OF_GROUP: { [string]: string } = { World = "Around", Interface = "Own", Scene = "Own" }
+local FADES = 0.5 -- a sound that has been going for a second is worth this much less
+local FULL_WITHIN = 14 -- studs
 local LONGEST = 12 -- seconds; no single sound of ours is longer
 local HUSH_IN, HUSH_OUT = 0.04, 0.25
 
@@ -84,8 +96,8 @@ local function make(): Speaker
 	part.Parent = places
 	local sound = Instance.new("Sound")
 	sound.RollOffMode = Enum.RollOffMode.InverseTapered
-	sound.RollOffMinDistance = 14
-	return { Part = part, Sound = sound, StartedAt = 0, Loud = 0, Serial = 0 }
+	sound.RollOffMinDistance = FULL_WITHIN
+	return { Part = part, Sound = sound, StartedAt = 0, Rank = 0, Loud = 0, Serial = 0 }
 end
 
 local function stop(speaker: Speaker)
@@ -98,32 +110,50 @@ local function stop(speaker: Speaker)
 	end
 end
 
--- The one that is missed least: quiet and old.
-local function makeRoom()
+-- Makes room for one of this rank. False: everything that sounds now would be missed more.
+local function makeRoom(rank: number): boolean
 	while #busy >= Config.Art.Limits.Sounds do
 		local least, value = busy[1], math.huge
 		for _, speaker in busy do
-			local worth = speaker.Loud - (os.clock() - speaker.StartedAt) * 0.5
-			if worth < value then
+			local worth = speaker.Loud - (os.clock() - speaker.StartedAt) * FADES
+			if speaker.Rank < least.Rank or (speaker.Rank == least.Rank and worth < value) then
 				least, value = speaker, worth
 			end
 		end
+		if least.Rank > rank then
+			return false
+		end
 		stop(least)
 	end
+	return true
+end
+
+function Speakers.rank(name: string?, group: string): number
+	return (RANKS :: any)[name or RANK_OF_GROUP[group] or "Usual"]
+end
+
+-- As loud as it is here.
+local function loudness(order: Order, at: Vector3?): number
+	local away = if at then (at - workspace.CurrentCamera.CFrame.Position).Magnitude else 0
+	return order.Volume * FULL_WITHIN / math.max(away, FULL_WITHIN)
 end
 
 function Speakers.play(order: Order)
-	makeRoom()
+	local rank = Speakers.rank(order.Rank, order.Group)
+	if not makeRoom(rank) then
+		return
+	end
+	local at = order.At
+	local place = if typeof(at) == "Instance" then (at :: BasePart).Position else at :: Vector3?
 	local speaker = table.remove(free) or make()
 	table.insert(busy, speaker)
 	speaker.StartedAt = os.clock()
-	speaker.Loud = order.Volume
+	speaker.Rank, speaker.Loud = rank, loudness(order, place)
 	speaker.Serial += 1
 	local serial = speaker.Serial
-	local at = order.At
 	local sound = speaker.Sound
-	if at then
-		speaker.Part.Position = if typeof(at) == "Vector3" then at else (at :: BasePart).Position
+	if place then
+		speaker.Part.Position = place
 		sound.Parent = speaker.Part
 	else
 		sound.Parent = folder

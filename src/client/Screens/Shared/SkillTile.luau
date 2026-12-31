@@ -34,19 +34,20 @@ local SkillTile = {}
 SkillTile.__index = SkillTile
 
 -- size: of the square. options.Named: with its name below. options.Button: whose key to show.
--- options.Lift: how much higher the labels hang, over whatever is above the tile.
+-- options.NameHeight: of the line with the name; room for two lines from 28 on. options.Lift: how much higher the labels hang, over whatever is above the tile.
 function SkillTile.new(
 	props: { [string]: any },
 	size: number,
-	options: { Named: boolean?, Button: string, Keyed: boolean?, Lift: number? }
+	options: { Named: boolean?, Button: string, Keyed: boolean?, Lift: number?, NameHeight: number? }
 ): SkillTile
-	local height = size + (if options.Named then NAME_HEIGHT else 0)
+	local named = if options.Named then options.NameHeight or NAME_HEIGHT else 0
+	local height = size + named
 	props.Size = UDim2.fromOffset(size, height)
 	local face, whole = Box(props, { Face = "Maple" })
 	local inlay = Make("Frame", {
 		Name = "Inlay",
 		Position = 3,
-		Size = UDim2.new(1, -6, 1, -6 - (if options.Named then NAME_HEIGHT - 2 else 0)),
+		Size = UDim2.new(1, -6, 1, -6 - math.max(0, named - 2)),
 		BackgroundColor3 = "Ink",
 		ClipsDescendants = true,
 		Parent = face,
@@ -105,8 +106,8 @@ function SkillTile.new(
 			Text = "",
 			TextSize = Look.Tiny,
 			TextScaled = true,
-			Position = UDim2.new(0, 2, 1, -NAME_HEIGHT + 1),
-			Size = UDim2.new(1, -4, 0, NAME_HEIGHT - 3),
+			Position = UDim2.new(0, 2, 1, -named + 1),
+			Size = UDim2.new(1, -4, 0, named - 3),
 			Parent = face,
 		}, { Make("UITextSizeConstraint", { MinTextSize = 9, MaxTextSize = Look.Tiny + 1 }) })
 		else nil

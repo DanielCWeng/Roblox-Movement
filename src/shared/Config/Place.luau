@@ -142,7 +142,16 @@ Place.Subway = {
 	Damage = 25,
 	Launch = { Distance = 18, Height = 11 },
 	-- Real light goes along with whoever is down there: the lamps nearest to the eye shine, the others only glow.
-	Lamps = { Most = 7, MostLow = 4, FadeSeconds = 0.35, Brightness = 1.5, Range = 60 },
+	-- One that hangs lower than FullHeight over the floor shines less, in proportion, but never less than LeastShare.
+	Lamps = {
+		Most = 7,
+		MostLow = 4,
+		FadeSeconds = 0.35,
+		Brightness = 1.5,
+		Range = 60,
+		FullHeight = 36,
+		LeastShare = 0.25,
+	},
 	-- The light for whoever is down there, from one height of the camera to another. See client/World/Gloom.
 	Gloom = { From = -5, To = -26, Steps = 10, Ambient = { 134, 118, 106 }, Air = { 58, 48, 52 }, Density = 0.16 },
 }

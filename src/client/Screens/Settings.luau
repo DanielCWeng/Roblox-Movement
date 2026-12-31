@@ -15,6 +15,7 @@ local Write = require("./Kit/Write")
 
 local NAME_SHARE = 0.42
 local NAME_SHARE_NARROW = 0.32
+local HINT_HIGH = 34 -- two lines
 
 -- 0.65 of 0 to 1 is 65 %, 1.5 of 0.2 to 3 is 1.5, 70 is 70.
 local function written(setting: any, value: number): string
@@ -86,7 +87,7 @@ return {
 			local hint = Words.SettingHints[setting.Id]
 			local simple = setting.Default == true or setting.Default == false
 			local two = stacked and not simple
-			local high = if two then (if hint then 112 else 92) else 62
+			local high = if two then (if hint then 112 else 92) elseif hint then 70 else 62
 			local row = Make("Frame", {
 				Name = `Row{setting.Id}`,
 				LayoutOrder = order,
@@ -111,9 +112,10 @@ return {
 					Name = "Hint",
 					TextSize = Look.Tiny,
 					TextColor3 = "Quiet",
-					TextWrapped = not two,
-					Position = UDim2.fromOffset(4, if two then 28 else 31),
-					Size = UDim2.new(share, -14, 0, 18),
+					TextWrapped = true,
+					TextYAlignment = Enum.TextYAlignment.Top,
+					Position = UDim2.fromOffset(4, if two then 28 else 32),
+					Size = UDim2.new(share, -14, 0, HINT_HIGH),
 				})
 			end
 			control(page, setting, {

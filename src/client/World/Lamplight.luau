@@ -10,7 +10,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Quality = require("../Fx/Quality")
 
-type Slot = { Light: PointLight, Lamp: BasePart?, Share: number }
+type Slot = { Light: PointLight, Lamp: BasePart?, Share: number, Height: number } -- Height: see heightOf
 
 local RULE = Config.Place.Subway.Lamps
 local LOOK_EVERY = 0.25
@@ -28,7 +28,7 @@ local function newSlot(): Slot
 	light.Range = RULE.Range
 	light.Brightness = 0
 	light.Shadows = false
-	return { Light = light, Lamp = nil, Share = 0 }
+	return { Light = light, Lamp = nil, Share = 0, Height = 1 }
 end
 
 local function choose(eye: Vector3)
@@ -59,10 +59,19 @@ local function lit(lamp: BasePart): boolean
 	return false
 end
 
+-- How high it hangs, as a share of the height the lamps are made for. The walls of a staircase are three times as near as
+-- those of the hall: the same light would burn them out to white.
+local function heightOf(lamp: BasePart): number
+	local hit = workspace:Raycast(lamp.Position, Vector3.new(0, -RULE.FullHeight, 0))
+	return if hit then math.max(RULE.LeastShare, hit.Distance / RULE.FullHeight) else 1
+end
+
 local function give(slot: Slot)
 	for lamp in wanted do
 		if not lit(lamp) then
 			slot.Lamp = lamp
+			slot.Height = heightOf(lamp)
+			slot.Light.Range = RULE.Range * math.sqrt(slot.Height)
 			slot.Light.Parent = lamp
 			return
 		end
@@ -86,7 +95,7 @@ function Lamplight.step(eye: Vector3, under: boolean, dt: number)
 		if lamp then
 			local way = if wanted[lamp] then 1 else -1
 			slot.Share = math.clamp(slot.Share + way * dt / RULE.FadeSeconds, 0, 1)
-			slot.Light.Brightness = RULE.Brightness * slot.Share
+			slot.Light.Brightness = RULE.Brightness * slot.Share * slot.Height
 			if slot.Share == 0 and way < 0 then
 				slot.Lamp = nil
 				slot.Light.Parent = nil

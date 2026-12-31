@@ -77,8 +77,8 @@ function Signs.label(parent: Instance, text: string, at: UDim2, size: UDim2, opt
 	label.FontFace = Signs.font(o.Font or "Sign")
 	label.Text = Names.text(text)
 	label.TextColor3 = Paint.color(o.Color or "Ebony")
+	label.TextWrapped = true -- Roblox turns TextScaled off again when wrapping goes off, and the words fall back to 8 pixels
 	label.TextScaled = true
-	label.TextWrapped = (o.Lines or 1) > 1
 	label.TextXAlignment = o.Align or Enum.TextXAlignment.Center
 	label.Parent = parent
 	return label

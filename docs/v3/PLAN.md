@@ -11,7 +11,7 @@ What belongs together, when something is finished, what can go wrong. How the co
 | A character | `shared/Characters/<Id>` | `server/Characters/<Id>`, `client/Characters/<Id>` | [characters/](characters) | spec `char_<id>`, live `<id>` |
 | Cutscenes | the character's `Scenes` module | `server/Fight/Scenes`, `Cuts`, `client/Scenes` | [CUTSCENES.md](CUTSCENES.md), [scenes/](scenes) | live `scene_kit`, `scenes` |
 | The place, the train, what breaks | `Config/Place` | `server/World`, `client/World`, `shared/MapKit` | [MAP.md](MAP.md) | live `map_*` |
-| Duels, practice, lesson, progress, shop | `Config/Game`, `Goods`, `Settings` | `server/Modes`, `client/Modes` | [GAME.md](GAME.md) | specs `modes_*`; live `modes_*` |
+| Duels, practice, lesson, progress, shop | `Config/Game`, `Goods`, `Settings` | `server/Modes`, `client/Modes` | [GAME.md](GAME.md) | specs `modes_*`, `route`; live `modes_*`, `lesson_bots`, `first_combo` (every character's first combo, done by following the lights) |
 | What one reads and presses | `Config/Art` | `client/Screens` | [GAME.md](GAME.md), section 11 | specs `screens_*`; live `screens`, `visit` |
 | Looks and sounds shared by all | `Config/Art` | `client/Anim`, `Fx`, `Model`, `Sound` | [ART.md](ART.md) | live `animation` |
 | Bots | `Config/Practice` | `server/Sparring`, `shared/Core/SparringBrain` | ARCHITECTURE.md, section 8 | live `sparring` |

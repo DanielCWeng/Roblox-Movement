@@ -237,7 +237,7 @@ return function(T)
 	end)
 
 	T.describe("The lesson", function()
-		T.it("goes through all steps even for somebody who does nothing, pays when it is over and only once, nobody interferes", function()
+		T.it("goes through all steps even for somebody who does nothing, pays once, nobody interferes", function()
 			local crowd, guests = town(2, { "Game.Tutorial.MaxSecondsPerStep=3" })
 			local a, b = guests[1], guests[2]
 			local before = a.state.Profile.Pawns

@@ -190,9 +190,10 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 			Visible = #lines > 0 and not narrow, -- no room there for both
 		})
 		Write.fit(face, lastWords, 12, {
-			TextSize = Look.Body,
-			Position = UDim2.fromOffset(16, if narrow then 38 else 66),
-			Size = UDim2.new(1, if narrow then -110 else -32, 0, 22),
+			Font = "Display",
+			TextSize = if narrow then 17 else 21,
+			Position = UDim2.fromOffset(16, if narrow then 38 else 62),
+			Size = UDim2.new(1, if narrow then -110 else -32, 0, if narrow then 22 else 28),
 		})
 		hurt(face, lines, head)
 		if knockout.Tip then

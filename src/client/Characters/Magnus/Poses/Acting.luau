@@ -2,6 +2,7 @@
 -- Magnus in his cutscenes. Seated poses fit Chair.luau.
 
 local Clip = require("../../../Anim/Clip")
+local Fist = require("./Fist")
 local Posture = require("../../../Anim/Posture")
 local Seat = require("./Seat")
 local Stand = require("./Slouch")
@@ -129,27 +130,10 @@ local SitsUp = clip(54, {
 }, { Faces = { { 0, "Shut" }, { 30, "Calm" } } })
 
 ------------------------------------------------------------------------------------------------
--- The table (3.6 studs ahead, its top 2.45 up)
+-- The table
 ------------------------------------------------------------------------------------------------
 
-local FIST_UP = {
-	Root = { 12, 22, 4, 0.05, -0.08, 0.3 },
-	Waist = { 14, 24, 4 },
-	Look = { -20, 0, 0 },
-	LeftHand = { -1, 2.8, -1.55, -1, -0.2, 0.2 },
-	RightHand = { 1.15, 6.25, 0.75, 1, 0.3, 0.4 },
-	LeftFoot = { -0.8, -0.65, 0, 0, 8 },
-	RightFoot = { 0.75, 0.75, 0, -28, -18 },
-}
-local FIST_DOWN = {
-	Root = { -30, -16, 0, 0, -0.62, -0.35 },
-	Waist = { -34, -14, 0 },
-	Look = { -8, 0, 0 },
-	LeftHand = { -1.25, 3.2, -0.6, -1, 0.2, 0.4 },
-	RightHand = { 0.3, 2.62, -3.05, 1, -0.2, 0 },
-	LeftFoot = { -0.85, -1, 0, 0, 10 },
-	RightFoot = { 0.8, 0.9, 0, -40, -16 },
-}
+local FIST_UP, FIST_DOWN = Fist.Up, Fist.Down
 -- All that calm, gone for one second. The fist is down after twelve frames.
 local Slams = clip(48, {
 	{ 0, FIST_UP },
@@ -159,38 +143,19 @@ local Slams = clip(48, {
 	{ 48, with(FIST_DOWN, { Waist = { -33, -14, 0 } }), "Linear" },
 }, { Contact = 12, Faces = { { 0, "Shout" }, { 14, "Fierce" } } })
 
--- And then he sees what he has done. The hands go up, away from the table: it wasn't me.
+-- And then he sees what he has done.
 local Regrets = clip(72, {
 	{ 0, FIST_DOWN },
 	{ 22, with(FIST_DOWN, { Look = { -22, 0, 0 } }), "Linear" },
-	{
-		44,
-		{
-			Root = { -2, 0, 0, 0, -0.1, 0.35 },
-			Waist = { 2, 0, 0 },
-			Look = { -20, 0, 0 },
-			LeftHand = { -1.35, 3.45, -1.45, -0.8, -1, 0.2 },
-			RightHand = { 1.35, 3.45, -1.45, 0.8, -1, 0.2 },
-			LeftWrist = { 64, 0, 0 },
-			RightWrist = { 64, 0, 0 },
-			LeftFoot = { -0.7, 0.1, 0, 0, 10 },
-			RightFoot = { 0.7, 0.45, 0, 0, -12 },
-		},
-		"InOut",
-	},
+	{ 44, Fist.Innocent, "InOut" },
 	{
 		72,
-		{
-			Root = { -2, 0, 0, 0, -0.1, 0.35 },
+		with(Fist.Innocent, {
 			Waist = { 0, 0, 0 },
 			Look = { -16, 10, 0 },
 			LeftHand = { -1.4, 3.3, -1.4, -0.8, -1, 0.2 },
 			RightHand = { 1.4, 3.3, -1.4, 0.8, -1, 0.2 },
-			LeftWrist = { 64, 0, 0 },
-			RightWrist = { 64, 0, 0 },
-			LeftFoot = { -0.7, 0.1, 0, 0, 10 },
-			RightFoot = { 0.7, 0.45, 0, 0, -12 },
-		},
+		}),
 		"Linear",
 	},
 }, { Faces = { { 0, "Fierce" }, { 20, "Shock" }, { 50, "Calm" } } })

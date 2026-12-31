@@ -6,6 +6,7 @@ local Build = require("../../../Model/Build")
 local Chat = require("../Chat")
 local ClientTypes = require("../../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Events = require("../../../Events")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Ink = require("../../../Fx/Ink")
@@ -14,6 +15,7 @@ local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Pool = require("../../../Fx/Pool")
 local Rook = require("../Rook")
 local Sounds = require("../../../Sound/Sounds")
+local Words = require("../../../Screens/Words")
 
 type Cue = ClientTypes.Cue
 type Body = ClientTypes.Body
@@ -201,6 +203,8 @@ local function theRookHit(cue: Cue)
 	Rook.squareDust(floor, 8)
 	Fx.square(at, 8, 0.05, BRASS, { Hold = 0.25 })
 	Fx.debris(floor, 12, 20)
+	Events.TableShook:Fire(floor)
+	Chat.fountain(floor + Vector3.new(0, 2, 0), Words.RookViewers, math.ceil(6 * cue.Detail))
 	Sounds.play("RookBell", floor, { Character = "Gotham" })
 	if rook then
 		carried[cue.Body] = nil

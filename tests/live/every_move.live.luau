@@ -75,11 +75,14 @@ return function(T)
 				move = characters.move(id, move.Air)
 			end
 			kb:again(math.clamp(reach.of(move) * 0.6, NEAREST, FARTHEST), if high then JUMP else nil)
+			local budget = kb:server("Body.MoveBudget")
+			local corrected = budget.Corrections
 			local deed = kb:press(button, MOST)
 			if process.env.MOVES == "all" then
 				print("    " .. Keyboard.text(deed))
 			end
 			local problem = look(deed, wanted, high)
+				or (budget.Corrections > corrected and `{deed.Started[1]} is taken for cheating and put back`)
 			if problem then
 				table.insert(wrong, `{button}: {problem}`)
 			end

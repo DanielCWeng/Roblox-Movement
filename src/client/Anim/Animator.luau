@@ -4,7 +4,7 @@
 	Runs in PreSimulation, after Roblox's own animations. Falls and shakes are put on
 	top of it by Control/Overlay.
 
-	Layers, low to high: Walk (idle, walk, sprint, from speed: Anim/Locomotion), Stance (block, carried props), Action
+	Layers, low to high: Walk (idle, walk, sprint, from speed: Anim/Locomotion), Habit (standing around: Anim/Patience), Stance (block, carried props), Action
 	(moves), Reaction (hits, falls), Scene. Lean, breath, flinch and face are added on top of whatever plays.
 ]]
 
@@ -61,7 +61,7 @@ type State = {
 	Last: number,
 }
 
-local ORDER = { "Stance", "Action", "Reaction", "Scene" }
+local ORDER = { "Habit", "Stance", "Action", "Reaction", "Scene" }
 local FADE = 0.08
 local WALKING_SPEED = 2
 local LEGS_PER_SECOND = 12 -- how fast the legs change between walking and the move

@@ -20,6 +20,7 @@ export type Session = {
 	Knockouts: number, -- on this server
 	Falls: number,
 	Streak: number,
+	Rung: number, -- how strong the partners in town are for them: Modes/Ladder
 	ReadyAt: number, -- server time from which "Again" works
 	Tips: { [string]: string }, -- the last sentence on the K.O. card, by character
 	Muted: { [number]: boolean }, -- user ids that may not ask for a duel
@@ -45,6 +46,7 @@ function Sessions.open(player: Player): Session
 		Knockouts = 0,
 		Falls = 0,
 		Streak = 0,
+		Rung = 1,
 		ReadyAt = 0,
 		Tips = {},
 		Muted = {},

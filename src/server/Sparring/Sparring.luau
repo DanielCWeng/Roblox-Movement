@@ -16,6 +16,8 @@ type Fighter = FightTypes.Fighter
 export type Partner = {
 	Character: string,
 	Difficulty: string,
+	DifficultyFor: ((opponent: Fighter) -> string)?, -- asked anew for everybody it takes on
+	Roams: boolean?, -- goes to people by itself, one partner at a time: Config.Practice.Sparring.Roaming
 	At: CFrame, -- the feet; it waits here and comes back here
 	Name: string?,
 	Arena: string?,
@@ -52,7 +54,11 @@ local function enter(post: Post)
 	})
 	post.Fighter = fighter
 	if plan then
-		local partner = PartnerBody.new(fighter, plan.Difficulty, post.At, plan.Target)
+		local partner = PartnerBody.new(fighter, plan.Difficulty, post.At, {
+			Rival = plan.Target,
+			DifficultyFor = plan.DifficultyFor,
+			Roams = plan.Roams,
+		})
 		post.Step = function(dt)
 			PartnerBody.step(partner, dt)
 		end

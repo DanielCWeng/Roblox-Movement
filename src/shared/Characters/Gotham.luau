@@ -386,6 +386,27 @@ return Types.character({
 		Polgar = "Tell me that rook is safe. It isn't, is it?",
 		Gukesh = "Eyes closed? That's either genius or a nap.",
 	},
+	-- The coach in the black jacket says the opposite. By the words he would say otherwise.
+	Outfits = {
+		Evil = {
+			["Class is in session!"] = "Class is cancelled. You did this.",
+			["Welcome to the show!"] = "Welcome. Nobody leaves smarter.",
+			["Set the board."] = "There are no hints today.",
+			["Every mistake costs you."] = "Make mistakes. I collect them.",
+			["THE ROOOOK!"] = "The rook. You're welcome.",
+			["...oh no."] = "I meant to do that.",
+			["En passant is forced!"] = "En passant is optional. For me.",
+			["You took it?!"] = "They always take it.",
+			["Wait, wait, wait..."] = "No takebacks. Except mine.",
+			["It's THREE HUNDRED?!"] = "Three hundred. My best student.",
+			["Go on, get out of here."] = "Stay. Never improve.",
+			["Took my soul in one move."] = "Good. You learned nothing.",
+			["Okay. Nobody panic. I'm panicking."] = "You look bored. I can make it worse.",
+			["Chat, is he even looking at me?"] = "Move faster. Thinking is for people with time.",
+			["Please don't sacrifice that. It's a horse!"] = "Yes. Sacrifice it. Sacrifice everything.",
+			["You there! Nice jacket."] = "You there! Bring your queen out early.",
+		},
+	},
 	Emotes = {
 		{ Id = "FaceInHands", Name = "Face in Hands", Hint = "After a blunder. Yours or theirs." },
 		{ Id = "Whiteboard", Name = "Whiteboard Lesson", Hint = "Draws the move you should have played." },
@@ -402,6 +423,7 @@ return Types.character({
 			Duel = true,
 		},
 		{ Id = "Teacher", Name = "The Teacher", Task = "Land three Stunners in one En Passant", Goal = 1 },
+		{ Id = "OtherCoach", Name = "The Other Coach", Task = "Catch 25 hits with Counter-Gambit", Goal = 25 },
 		{ Id = "ThreeHundred", Name = "Three Hundred?!", Task = "Bring someone down to 300", Goal = 1 },
 	},
 	Sparring = {

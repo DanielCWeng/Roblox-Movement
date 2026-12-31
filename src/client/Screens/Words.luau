@@ -31,7 +31,7 @@ Words.LoadingTips = {
 	"Hold jump on the last punch and they fly.",
 	"A dash goes through one hit. Pick which.",
 	"There is a second jump in the air. It can go another way than the first.",
-	"When the bar says M1, the board is yours. Awaken.",
+	"When the tall bar is full, awaken. You hit harder and get new moves.",
 	"Skills marked CAN'T BLOCK can still be jumped, dodged or interrupted.",
 	"Healing starts when nobody has hit you for a while.",
 	"Ending a long streak pays by the K.O.",
@@ -152,6 +152,7 @@ Words.Secrets = {
 } :: { [string]: string }
 Words.Reasons = {
 	Knockout = "K.O.",
+	Partner = "Clockwork beaten",
 	Assist = "Assist",
 	DuelWin = "Duel won",
 	DuelLoss = "Duel played",
@@ -161,18 +162,139 @@ Words.Reasons = {
 	Secret = "Secret found",
 	Tutorial = "Lesson finished",
 	Bounty = "Streak ended",
+	FirstStep = "First steps",
 } :: { [string]: string }
 
+-- The strip that says what to do now. {Button}: its key, or its name on touch. Now: once the bar is there.
+Words.FirstSteps = {
+	Knockout = "Knock somebody out",
+	Awaken = "Hit and get hit: fill the tall bar",
+	Inside = "Awaken again and press {Awaken} twice",
+	Another = "Win a fight as somebody else: {Characters}",
+} :: { [string]: string }
+Words.FirstStepsNow = {
+	Awaken = "Your bar is full: press {Awaken}",
+	Inside = "Stand close to somebody and press {Awaken}",
+}
+function Words.strongest(rung: number, of: number): string
+	return if rung < of
+		then `Beat clockwork {rung} of {of}. It gets stronger`
+		else `Beat clockwork {of} of {of}, the strongest`
+end
+function Words.stepDone(pawns: number): string
+	return `Done. +{pawns} Pawns`
+end
+function Words.getEven(name: string): string
+	return `Get even with {name}`
+end
+
+-- When you knock somebody out
+Words.KnockoutStamp = "K.O.!"
+Words.EvenStamp = "Even!"
+
 -- K.O. card
-Words.KnockedOut = "0-1"
+Words.KnockedOut = "K.O."
 function Words.takenBy(name: string): string
-	return `{name} takes`
+	return `{name} got you`
+end
+function Words.leftWith(health: number, isClose: boolean): string
+	return if isClose then `So close. They had {health} health left.` else `They had {health} health left.`
 end
 Words.Alone = "The board wins"
 Words.WhatHurt = "What hurt"
+Words.QueenGone = "The queen. I didn't need her."
+-- What you say to that. Now and then it is your character's own line instead (Lines.Knockout).
+Words.LastWords = {
+	Words.QueenGone,
+	"It was a sacrifice. I just don't know for what.",
+	"I saw it. Right after I let go of the piece.",
+	"In my head this was winning.",
+	"Mouse slip. With my whole body.",
+	"I had a plan. So did they.",
+	"There was a mate in one. It wasn't mine.",
+	"I know this position. I always lose it.",
+	"Plenty of time left. No pieces, but plenty of time.",
+	"I offer a draw. Hello?",
+	"I'll find the right move tonight at three.",
+}
 Words.Again = "Again"
+Words.GetEven = "Get even"
 Words.Change = "Change"
 Words.Watch = "Watch"
+
+-- Signs and bubbles in the world
+Words.Arbiter = { -- on the paper sign that comes out of the floor of the Playing Hall
+	"SHH",
+	"You touched it, you move it.",
+	"Quiet. Somebody is losing.",
+	"Hit the clock, not each other.",
+	"Please resign more quietly.",
+	"No clapping before move ten.",
+	"That is not how a knight moves.",
+	"First warning. Of very many.",
+	"A draw? In this noise?",
+	"Whose shoe is on my board?",
+	"One hand. One move. One clock.",
+}
+Words.Viewers = { -- the chat of the streamer
+	"!!",
+	"forced",
+	"ROOK?",
+	"book move",
+	"gg",
+	"no way",
+	"he saw it",
+	"one more",
+	"wait what",
+	"GO GO GO",
+	"sac it",
+	"clean",
+	"??",
+	"best move",
+	"I'm calm",
+	"so close",
+	"free queen",
+	"it's a fork",
+	"takes takes",
+	"draw? NO",
+	"flag them",
+	"+9, sure",
+	"I'm 400, hi",
+	"pawn power",
+	"undo undo",
+	"mate in 27",
+}
+Words.Guesses = { -- in Guess the Rating
+	"2400?",
+	"1200",
+	"300!!",
+	"900, easy",
+	"is this a 5?",
+	"grandma: 1100",
+	"higher!",
+	"lower!!",
+	"600",
+	"my cat is 450",
+	"no rating",
+	"1850",
+	"it's me",
+}
+Words.Comfort = { -- what the chat says to somebody who has his face in his hands
+	"it's fine",
+	"we saw it",
+	"all of us",
+	"clip saved",
+	"rook was free",
+	"both rooks",
+	"love you coach",
+	"do it again",
+}
+Words.Shouts = { -- single words that stand in the air over a hit
+	Takes = { "takes", "takes", "TAKES!" },
+	Premoved = "PREMOVED",
+	Unmoved = { "No.", "Hm.", "No.", "Also no." }, -- while he walks through somebody's punches
+}
+Words.RookViewers = { "ROOOOK", "THE ROOK", "!!", "ROOK", "HE DID IT", "ROOOOOK", "again!" }
 
 -- Menu
 Words.Menu = {
@@ -216,6 +338,7 @@ Words.Difficulty = "Hard to play"
 Words.ChangeCharacter = "Change character"
 Words.PressToAwaken = "Awaken!"
 Words.PressForDomain = "Domain!"
+Words.PressForUltimate = "Finish!" -- for who has a last blow instead of a domain
 Words.Stats = { Health = "Health", Speed = "Speed", Punches = "4 punches", Skills = "4 skills" }
 Words.ChooseHint = "Changes at once. Your things stay yours."
 Words.Domain = "Inside"
@@ -319,7 +442,7 @@ Words.TogetherAsked = "Asked. Waiting for them."
 Words.TogetherYes = "You practise together"
 
 -- Lesson
-Words.LessonOffer = "New here? One minute."
+Words.LessonOffer = "New here? Learn to fight"
 Words.ShowMe = "Show me"
 Words.KnowHow = "I know how this goes"
 Words.Skip = "Skip"
@@ -327,30 +450,26 @@ Words.StepDone = "That's it."
 Words.StepGaveUp = "That comes with time."
 Words.EndLesson = "End lesson"
 Words.LessonFirst = "End the lesson first"
-Words.LessonDone = "That's the rules. There's a whole table out there."
+Words.LessonDone = "That's all you need. Go and find somebody to fight."
 Words.LessonSteps = {
-	Hit = { Line = "Hit him. Hold it.", Button = "M1" },
-	Lock = { Line = "Now you look where you hit.", Button = "Lock" },
-	AirJump = { Line = "Jump. And again, in the air.", Button = "Jump" },
-	Launch = { Line = "Again, and hold jump on the last one.", Button = "Jump" },
-	Skill = { Line = "Your best trick is this one.", Button = "Skill2" },
-	Block = { Line = "He hits back now. Hold it.", Button = "Block" },
-	Parry = { Line = "Press it just before it lands.", Button = "Block" },
-	Escape = { Line = "When you're down: up again. It costs you clock.", Button = "Dash" },
-	Awaken = { Line = "Your meter is full.", Button = "Awaken" },
+	Hit = { Line = "Punch the king 4 times", Button = "M1" },
+	AirJump = { Line = "Jump, and jump again in the air", Button = "Jump" },
+	Skill = { Line = "Throw him with a skill", Button = "Skill2" },
+	Launch = { Line = "Punch, and hold jump on punch 4", Button = "Jump" },
+	Block = { Line = "He hits back. Hold block", Button = "Block" },
+	Escape = { Line = "Knocked down? Dash to get up", Button = "Dash" },
+	Awaken = { Line = "Your bar is full. Awaken", Button = "Awaken" },
 } :: { [string]: { Line: string, Button: string } }
 Words.LessonHelp = {
 	Hit = "Walk right up to the king first.",
-	Lock = "It turns you with the camera.",
 	AirJump = "Let go of jump in between.",
 	Launch = "Keep jump held while the fourth punch lands.",
 	Skill = "Stand close. It grabs.",
-	Block = "Face him. Your back isn't covered.",
-	Parry = "Let go in between. Only a fresh block parries.",
+	Block = "Look at him. Block doesn't cover your back.",
 	Escape = "Wait until you lie on the floor.",
 	Awaken = "It is the tall bar beside your health.",
 } :: { [string]: string }
-Words.LessonOrder = { "Hit", "Lock", "AirJump", "Launch", "Skill", "Block", "Parry", "Escape", "Awaken" }
+Words.LessonOrder = { "Hit", "AirJump", "Skill", "Launch", "Block", "Escape", "Awaken" }
 
 -- Tasks, titles, shop, boards
 Words.TasksNote = "New ones every day, the same for everybody."
@@ -375,6 +494,10 @@ Words.ShopTabs = {
 }
 Words.Buy = "Buy"
 Words.Wear = "Wear"
+Words.Task = "Task"
+function Words.earnedBy(task: string): string
+	return `Free. {task}`
+end
 Words.TakeOff = "Take off"
 Words.Owned = "Yours"
 Words.WornNow = "On"

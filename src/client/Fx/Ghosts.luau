@@ -8,10 +8,12 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Pool = require("./Pool")
 local Quality = require("./Quality")
+local Settings = require("../Modes/Settings")
 local Timeline = require("./Timeline")
 
 local IVORY = Build.rgb(Config.Art.Colors.Ivory)
 
+local STRUCK = Config.Feel.HitFlash
 local SIMPLE_UNDER = 0.5 -- detail: from here on without the small limbs
 local SMALL = { "LowerTorso", "UpperArm", "Hand", "Foot" }
 
@@ -26,13 +28,13 @@ local function isSmall(limb: BasePart): boolean
 	return false
 end
 
--- The pose of right now, in one colour, fading. No clothes: it should read as a shape.
-function Ghosts.afterimage(body: ClientTypes.Body, color: Color3, seconds: number?)
+-- The pose of right now as blocks in one colour. grow: their size, as a share of the limbs.
+local function copy(body: ClientTypes.Body, color: Color3, transparency: number, grow: number): { BasePart }
+	local parts: { BasePart } = {}
 	local detail = Quality.at(body.Root.Position)
 	if detail == 0 then
-		return
+		return parts
 	end
-	local parts: { BasePart } = {}
 	for _, limb in body.Model:GetChildren() do
 		if
 			limb:IsA("BasePart")
@@ -43,23 +45,38 @@ function Ghosts.afterimage(body: ClientTypes.Body, color: Color3, seconds: numbe
 		then
 			table.insert(
 				parts,
-				Pool.take("Block", limb.Size * 0.96, limb.CFrame, {
+				Pool.take("Block", limb.Size * grow, limb.CFrame, {
 					Color = color,
 					Material = Enum.Material.Neon,
-					Transparency = 0.45,
+					Transparency = transparency,
 				})
 			)
 		end
 	end
-	Timeline.add(seconds or 0.25, function(t)
+	return parts
+end
+
+local function fade(parts: { BasePart }, from: number, seconds: number)
+	Timeline.add(seconds, function(t)
 		for _, part in parts do
-			part.Transparency = 0.45 + 0.55 * t
+			part.Transparency = from + (1 - from) * t
 		end
 	end, function()
 		for _, part in parts do
 			Pool.give(part)
 		end
 	end)
+end
+
+-- What a fast body leaves behind, fading. No clothes: it should read as a shape.
+function Ghosts.afterimage(body: ClientTypes.Body, color: Color3, seconds: number?)
+	fade(copy(body, color, 0.45, 0.96), 0.45, seconds or 0.25)
+end
+
+-- A blow has landed: the body is white for a moment. The hitstop holds it still under the blocks.
+function Ghosts.struck(body: ClientTypes.Body)
+	local transparency = if Settings.get("Flashes") then STRUCK.Transparency else STRUCK.DimTransparency
+	fade(copy(body, IVORY, transparency, STRUCK.Grow), transparency, STRUCK.Seconds)
 end
 
 local function ribbon(a: Attachment, b: Attachment, color: Color3, seconds: number): Trail

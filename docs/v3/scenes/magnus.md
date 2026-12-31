@@ -102,14 +102,16 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 | 1 | 0 to 1.35 | The last move | One straight blow. They go backwards, past a king that is already falling. | As the finisher. | Swell, silence, slam. |  |
 | 2 | 1.35 to 1.5 | Hand back |  |  |  |  |
 
-## Entrance: Still sitting
+## Entrance: He arrives late
 
-**1.5 s.** Before a duel. Played by the duel mode.
+**4.05 s.** Before a duel; the 3, 2, 1 waits for it when he is on the first side. Played by the duel mode. The joke everybody knows: his clock has been running for a while.
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 1.35 | Still sitting | He hangs in a chair in the middle of the ring. Then he has noticed you, and sits up. | Dim, dust in the light. | Taps, a string. | "Fine. I'll play." |
-| 2 | 1.35 to 1.5 | Hand back |  |  |  |  |
+| 1 | 0 to 1.4 | The clock is running | Nobody in the chair. Behind the board he comes strolling in with a coffee; he has all day. | A set board, his clock large in front: 0:34, 0:33. | Clock ticks. |  |
+| 2 | 1.4 to 2.9 | Sits down | Sits, puts the cup beside the board, one look at whoever is waiting. | The same table. | Cup on wood. | "Did you start without me?" |
+| 3 | 2.9 to 3.9 | First move | One pawn, two squares, and the clock is hit without looking. | Close to the board. | Tok, tok. |  |
+| 4 | 3.9 to 4.05 | Hand back |  |  |  |  |
 
 ## Victory: Stands again
 
@@ -119,3 +121,14 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Ma
 |---|---|---|---|---|---|---|
 | 1 | 0 to 1.35 | Stands again | He is already leaving. He comes back, bends down and stands the lying king up again, because things have to stand properly. | A king on the floor in front of us, large. | Tok. |  |
 | 2 | 1.35 to 1.5 | Hand back |  |  |  |  |
+
+## Defeat: Sorry
+
+**3.9 s.** After a duel he lost, when the winner's picture is over; instead of the usual sad pose.
+
+| # | Time | Shot | Figures | World | Sound | Words |
+|---|---|---|---|---|---|---|
+| 1 | 0 to 3.75 | Sorry | The fist comes down. Every piece jumps and falls. Nobody breathes for half a second; one king still rolls. He takes it, stands it up again, very carefully, and is sorry. | A table in the middle of the ring. All boards nearby, the pigeons and the cat notice, too (`Events.TableShook`). | Slam, silence, wood that rolls, one small tok. | "...sorry." |
+| 2 | 3.75 to 3.9 | Hand back |  |  |  |  |
+
+The table, the pieces and the blow are the ones of the emote The Slam (`Characters/Magnus/Slam.luau`): both follow the frame of the pose `Slam`.

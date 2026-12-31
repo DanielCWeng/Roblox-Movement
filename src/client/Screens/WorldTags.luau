@@ -11,6 +11,7 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Corners = require("./Kit/Corners")
 local Doubles = require("../Scenes/Doubles")
+local EdgePlace = require("./Shared/EdgePlace")
 local Events = require("../Events")
 local HealthBar = require("./Kit/HealthBar")
 local Look = require("./Kit/Look")
@@ -48,7 +49,6 @@ local NAME_WITHIN = 110
 local FIGHT_SECONDS = 8 -- after the last blow
 local SUM_SECONDS = 1.6 -- damage inside this is one number
 local FULL_EVAL = Config.Fight.Eval.Max or 100
-local EDGE = 54 -- design pixels between the crown's sign and the edge
 
 local WorldTags = { Order = Look.Layers.World }
 
@@ -243,22 +243,10 @@ local function crownSign(root: Frame, shape: Shape.Shape): () -> ()
 			whole.Visible = false
 			return
 		end
-		local camera = workspace.CurrentCamera
-		local at = camera.CFrame:PointToObjectSpace(crowned.Root.Position)
-		local point, onScreen = camera:WorldToViewportPoint(crowned.Root.Position)
-		-- In view it hangs over their head already.
-		whole.Visible = not (onScreen and point.Z > 0)
-		if whole.Visible then
-			local way = Vector2.new(at.X, -at.Y)
-			if at.Z > 0 then
-				way = Vector2.new(at.X, math.abs(at.Z)) -- behind: downwards
-			end
-			way = if way.Magnitude > 0.01 then way.Unit else Vector2.yAxis
-			local half = Vector2.new(shape.Width / 2 - EDGE, shape.Height / 2 - EDGE)
-			local reach = math.min(half.X / math.max(math.abs(way.X), 0.001), half.Y / math.max(math.abs(way.Y), 0.001))
-			-- Never lower than a little under the middle: below are the HUD and the thumbs.
-			local y = math.min(way.Y * reach, shape.Height * 0.08)
-			whole.Position = UDim2.new(0.5, way.X * reach, 0.5, math.max(y, -half.Y + 60))
+		local place = EdgePlace(shape, crowned.Root.Position)
+		whole.Visible = place ~= nil -- in view it hangs over their head already
+		if place then
+			whole.Position = place
 			far.Text = tostring(math.floor((crowned.Root.Position - own.Root.Position).Magnitude))
 		end
 	end

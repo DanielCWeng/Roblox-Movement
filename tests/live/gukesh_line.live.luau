@@ -18,7 +18,7 @@ return function(T: any)
 	local landed: { string } = {}
 
 	-- Gukesh at 0, 0 and somebody `studs` ahead of him, both as good as new. Everything that lands is written down as "MoveId Outcome".
-	local function meet(studs: number, enemy: string?): (any, { string })
+	local function meet(studs: number, enemy: string?)
 		if not duel then
 			duel = Duel.new({ ping = PING, characters = { "Gukesh", "Gotham" }, distance = studs })
 			duel.cast:onServer(function()
@@ -42,7 +42,6 @@ return function(T: any)
 		duel:run(0.3)
 		duel:watch()
 		table.clear(landed)
-		return duel, landed
 	end
 
 	local function corrections(side: any): number

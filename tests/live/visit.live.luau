@@ -225,6 +225,7 @@ return function(T)
 					"the card with the result"
 				)
 				T.eq(state.Duel.Result, "Won")
+				crowd:wait(1) -- the card slides in; nobody hits a button that is still moving
 				press("Back to town", 2)
 				T.eq(state.Duel, nil)
 				T.eq(state.Phase, "Playing")

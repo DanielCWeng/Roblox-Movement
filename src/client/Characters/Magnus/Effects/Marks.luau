@@ -246,7 +246,7 @@ end
 ------------------------------------------------------------------------------------------------
 
 -- Gold with marble inside, slow to go: nothing he does is in a hurry.
-local ARC: Swings.Style = { Color = GOLD, Core = IVORY, Awake = IVORY, Radius = 5, Width = 1.6, Seconds = 0.26 }
+local ARC: Swings.Style = { Color = GOLD, Core = IVORY, Awake = IVORY, Radius = 5, Width = 1.5, Seconds = 0.22 }
 
 local function hand(wide: number, ...: Swings.Cut): ClientTypes.Effect
 	local arc = Swings.strike(ARC, ...)

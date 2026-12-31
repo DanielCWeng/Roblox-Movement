@@ -30,6 +30,7 @@ export type Cut = {
 	Seconds: number?,
 }
 
+local OTHERS = 0.6 -- of the width for everybody else: they stand beside it, where it would hide the two fighters
 local LEAD = 2 -- frames before the contact at which an arc can be seen
 local LEAN = -18 -- degrees the far side lies lower: the camera looks onto the arc, not along its edge
 local BEHIND = 0.6 -- studs from the middle of the body to the middle of the turn
@@ -46,7 +47,8 @@ function Swings.cut(cue: Cue, style: Style, cuts: { Cut })
 			* CFrame.new(c.Side or 0, c.Up, BEHIND)
 			* CFrame.Angles(math.rad(LEAN), 0, 0)
 			* CFrame.Angles(0, 0, math.rad(c.Roll))
-		local radius, width, seconds = c.Radius or style.Radius, c.Width or style.Width, c.Seconds or style.Seconds
+		local radius, seconds = c.Radius or style.Radius, c.Seconds or style.Seconds
+		local width = (c.Width or style.Width) * (if cue.Body.IsLocal then 1 else OTHERS)
 		Fx.crescent(at, radius, c.From, c.To, width, seconds, style.Color, style.Core)
 		if awake then
 			Fx.crescent(

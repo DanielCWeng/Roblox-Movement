@@ -467,30 +467,24 @@ Words.LessonOffer = "New here? Learn to fight"
 Words.ShowMe = "Show me"
 Words.KnowHow = "I know how this goes"
 Words.Skip = "Skip"
+Words.YourTurn = "Your turn!" -- over a partner who is out of breath
 Words.StepDone = "That's it."
 Words.StepGaveUp = "That comes with time."
 Words.EndLesson = "End lesson"
 Words.LessonFirst = "End the lesson first"
-Words.LessonDone = "That's all you need. Go and find somebody to fight."
+Words.LessonDone = "That's all you need. Now do it to somebody who hits back."
 Words.LessonSteps = {
-	Hit = { Line = "Punch the king 4 times", Button = "M1" },
-	AirJump = { Line = "Jump, and jump again in the air", Button = "Jump" },
-	Skill = { Line = "Throw him with a skill", Button = "Skill2" },
-	Launch = { Line = "Punch, and hold jump on punch 4", Button = "Jump" },
+	Hit = { Line = "Punch the king 3 times", Button = "M1" },
+	Chain = { Line = "3 punches, then this skill" },
+	Combo = { Line = "All of it: press what lights up" },
 	Block = { Line = "He hits back. Hold block", Button = "Block" },
-	Escape = { Line = "Knocked down? Dash to get up", Button = "Dash" },
-	Awaken = { Line = "Your bar is full. Awaken", Button = "Awaken" },
-} :: { [string]: { Line: string, Button: string } }
+} :: { [string]: { Line: string, Button: string? } }
 Words.LessonHelp = {
 	Hit = "Walk right up to the king first.",
-	AirJump = "Let go of jump in between.",
-	Launch = "Keep jump held while the fourth punch lands.",
-	Skill = "Stand close. It grabs.",
+	Chain = "Not a fourth punch: that one throws him away.",
+	Combo = "Don't wait between two blows.",
 	Block = "Look at him. Block doesn't cover your back.",
-	Escape = "Wait until you lie on the floor.",
-	Awaken = "It is the tall bar beside your health.",
 } :: { [string]: string }
-Words.LessonOrder = { "Hit", "AirJump", "Skill", "Launch", "Block", "Escape", "Awaken" }
 
 -- Tasks, titles, shop, boards
 Words.TasksNote = "New ones every day, the same for everybody."

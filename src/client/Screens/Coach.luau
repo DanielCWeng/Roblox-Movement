@@ -132,7 +132,7 @@ local function paint(squares: { Square }, done: number, broke: number?, isLit: b
 		one.Edge.BackgroundColor3 =
 			Theme.color(if isNext and broke == next then "Flag" elseif isNext then "Brass" else "Ebony")
 		for i, pip in one.Pips do
-			pip.BackgroundColor3 = Theme.color(if group.From + i - 1 <= done then "Mint" else "Walnut")
+			pip.BackgroundColor3 = Theme.color(if group.From + i - 1 <= done then "Brass" else "Walnut")
 		end
 		if isNext and isLit then
 			Motion.pop(one.Scale, POP)

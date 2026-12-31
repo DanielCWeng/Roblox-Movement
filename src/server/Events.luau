@@ -19,7 +19,6 @@ return {
 	-- Any health lost, by a blow, a domain, a wall or the tram: victim, how much, a move id or a word for it, whose doing.
 	Hurt = Signal.new() :: Signal.Signal<Fighter, number, string, Fighter?>,
 	KnockedOut = Signal.new() :: Signal.Signal<Fighter, Fighter?, { Fighter }>, -- victim, who gets it, assists
-	AirJumped = Signal.new() :: Signal.Signal<Fighter>, -- the second jump, in the air
 	Awakened = Signal.new() :: Signal.Signal<Fighter>,
 	-- Counts towards the title of that id (Character.Titles). With a key it counts once per key, e.g. one per card.
 	Deed = Signal.new() :: Signal.Signal<Fighter, string, number, string?>,

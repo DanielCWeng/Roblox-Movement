@@ -259,6 +259,86 @@ return function(T)
 		end)
 	end)
 
+	T.describe("Sparring brain: the first partner", function()
+		local First = S.Difficulties.First
+		local function isWinded(on: boolean): (any) -> boolean
+			return function(c)
+				return c.Type == "Winded" and c.On == on
+			end
+		end
+
+		T.it("stands there winded after its string, where it is, and says when it is over", function()
+			local b = SparringBrain.new(S, "First", lcg(5))
+			SparringBrain.activate(b, 0)
+			local sim, t = newSim(), 0
+			local from, to: number? = nil, nil
+			while t < 30 and not to do
+				local v = view(t, { distance = 3, selfBusy = t < sim.busyUntil, selfSwingSerial = sim.serial })
+				local cmds = SparringBrain.update(b, v)
+				apply(sim, cmds, v)
+				if has(cmds, isWinded(true)) then
+					from = t
+				elseif has(cmds, isWinded(false)) then
+					to = t
+				elseif from then
+					T.falsy(has(cmds, isAttack), "swung while winded")
+					T.truthy(has(cmds, function(c)
+						return c.Type == "Walk" and c.Mode == "Hold"
+					end))
+				end
+				t += DT
+			end
+			T.truthy(from and to)
+			T.near(to - from, First.WindedSeconds, 0.05)
+		end)
+
+		T.it("a blow ends it at once, and so does turning it off", function()
+			local b = SparringBrain.new(S, "First", lcg(5))
+			SparringBrain.activate(b, 0)
+			b.phase, b.winded, b.pauseUntil = "Pause", true, 99
+			T.truthy(has(SparringBrain.update(b, view(1, { selfStunned = true, selfCanAct = false })), isWinded(false)))
+			T.truthy(has(SparringBrain.deactivate(b), isWinded(false)))
+		end)
+
+		-- How often it blocks a string of somebody who has thrown so many punches without a skill.
+		local function blocks(punches: number): number
+			local b = SparringBrain.new(S, "First", lcg(11))
+			local count, n = 0, 2000
+			for i = 1, n do
+				SparringBrain.activate(b, i * 10)
+				b.pending = nil
+				SparringBrain.update(b, view(i * 10, { targetAttackSerial = i, targetMashed = punches }))
+				if b.pending and b.pending.choice == "Block" then
+					count += 1
+				end
+			end
+			return count / n
+		end
+		T.it("blocks more often the longer somebody only hammers", function()
+			T.near(blocks(0), First.BlockChance, 0.03)
+			T.near(blocks(S.ComboHits), First.BlockChance, 0.03, "one string is no hammering")
+			T.near(blocks(S.ComboHits * 2), First.BlockChance + First.MashBlockChance, 0.04)
+			T.near(blocks(99), First.BlockChance + First.MashBlockChance, 0.04)
+		end)
+
+		T.it("the answer to it is short: SoftHits punches and no skill", function()
+			local b = SparringBrain.new(S, "First", lcg(3))
+			SparringBrain.activate(b, 0)
+			b.soft = true
+			local sim, t = newSim(), 0
+			while t < 20 and b.phase ~= "Pause" do
+				local v = view(t, { distance = 3, selfBusy = t < sim.busyUntil, selfSwingSerial = sim.serial })
+				local cmds = SparringBrain.update(b, v)
+				T.falsy(has(cmds, function(c)
+					return c.Type == "Skill"
+				end))
+				apply(sim, cmds, v)
+				t += DT
+			end
+			T.eq(sim.serial, First.SoftHits)
+		end)
+	end)
+
 	T.describe("Sparring brain: defence by chance", function()
 		T.it("chooseDefence splits rolls by the configured chances", function()
 			for name, d in S.Difficulties do

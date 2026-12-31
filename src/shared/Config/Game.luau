@@ -243,29 +243,20 @@ Game.LonelyServer = {
 Game.Tutorial = {
 	OfferSeconds = 12,
 	HelpAfterSeconds = 6,
-	MaxSecondsPerStep = 25,
+	MaxSecondsPerStep = 14, -- so that the whole of it can't last longer than a minute
 	PauseSeconds = 1, -- between two steps
-	FarewellSeconds = 3,
-	KingStuds = 9, -- in front of the learner
+	KingStuds = 6, -- in front of the learner
 	LeaveStuds = 70, -- from the spot: whoever walks off has had enough
-	HealBelow = 0.5, -- share of health at which the learner is patched up
-	Character = "Gotham",
+	HealBelow = 0.5, -- share of health at which learner and king are patched up
 	-- Straight behind the last one stands the town's own king: two of them in one line look like a mistake.
 	Spots = { { -36, 22 }, { 36, 22 }, { -36, -14 }, { 36, -14 }, { 0, 30 }, { 0, -14 } },
-	-- Goal: how often. The king does what Dummy says. Only what a first fight needs: the lock and the parry are for later.
+	-- Goal: how often. The king does what Dummy says. The first combo in pieces, then the one key that keeps them alive.
 	Steps = {
-		{ Id = "Hit", Goal = 4, Dummy = "Stand" },
-		{ Id = "AirJump", Goal = 1, Dummy = "Stand" },
-		{ Id = "Skill", Goal = 1, Dummy = "Stand" },
-		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
+		{ Id = "Hit", Goal = 3, Dummy = "Stand" },
+		{ Id = "Chain", Goal = 1, Dummy = "Stand" },
+		{ Id = "Combo", Goal = 1, Dummy = "Stand" },
 		{ Id = "Block", Goal = 1, Dummy = "Hit back" },
-		{ Id = "Escape", Goal = 1, Dummy = "Stand" },
-		{ Id = "Awaken", Goal = 1, Dummy = "Stand" },
 	} :: { { Id: string, Goal: number, Dummy: string } },
-	SkillMove = "TheRook",
-	KnockDownEverySeconds = 3.5, -- in "Escape"
-	KnockDown = { Damage = 2, Down = 90, Launch = { Distance = 10, Height = 4 } },
-	FunSeconds = 7, -- awakened, at the end
 }
 
 --[[

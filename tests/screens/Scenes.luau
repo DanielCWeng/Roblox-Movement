@@ -336,20 +336,20 @@ return {
 	{
 		Name = "LessonStep",
 		Do = function(visit)
-			visit:set("Tutorial", { Step = "Hit", Progress = 2, Goal = 4 })
+			visit:set("Tutorial", { Step = "Hit", Progress = 2, Goal = 3, Index = 1, Of = 4 })
 		end,
 	},
 	{
 		Name = "LessonHelp",
 		Do = function(visit)
-			visit:set("Tutorial", { Step = "Skill", Progress = 0, Goal = 1 })
+			visit:set("Tutorial", { Step = "Chain", Progress = 0, Goal = 1, Index = 2, Of = 4 })
 		end,
 		Wait = 10.5,
 	},
 	{
 		Name = "LessonDone",
 		Do = function(visit)
-			visit:set("Tutorial", { Step = "Skill", Progress = 1, Goal = 1, Done = true })
+			visit:set("Tutorial", { Step = "Chain", Progress = 1, Goal = 1, Index = 2, Of = 4, Done = true })
 		end,
 	},
 	{

@@ -74,7 +74,7 @@ return function(T)
 				guest:stand(BAY[1] + roll(-5, 5), BAY[2])
 				guest:ask("Sparring", "Easy")
 			elseif what == 95 then
-				guest:ask("Lesson", ({ "Start", "Skip", "Stop" })[roll(1, 3)])
+				guest:ask("Lesson", ({ "Start", "Stop" })[roll(1, 2)])
 			elseif what == 96 then
 				guest:ask("DuelCancel")
 			elseif what == 97 then

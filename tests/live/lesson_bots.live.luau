@@ -97,7 +97,7 @@ return function(T)
 				end)
 			end
 			T.eq(mayHurt(), false)
-			guest:ask("Lesson", "Skip")
+			guest:ask("Lesson", "Stop")
 			crowd:wait(0.2)
 			T.eq(mayHurt(), true)
 			clean(crowd)

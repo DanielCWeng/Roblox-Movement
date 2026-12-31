@@ -266,7 +266,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		Write.fit(face, text.Line, 12, {
 			Name = "StepLine",
 			Font = "Display",
-			TextSize = if width < 420 then Look.Body else Look.Title,
+			TextSize = if width < 420 then Look.Big else Look.Title,
 			TextWrapped = true,
 			Position = UDim2.fromOffset(side + 26, 6),
 			Size = UDim2.fromOffset(room, 38),

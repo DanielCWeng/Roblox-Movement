@@ -195,7 +195,7 @@ Scenes of 1.2 to 1.6 seconds, one shot and one blow, that interrupt a fight at i
 | `Answer` | A parry. The stagger of the attacker comes after it | Who parried |
 | `LastHit` | The blow that decides a duel, if the finisher doesn't play | Attacker |
 | `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back and get their moves back | Whoever was first |
-| `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them | |
+| `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them. Who also has a `VictoryOther` gets that one three times in ten | |
 | `Defeat` | After a duel, when the winner's victory is over, for a character that has one (`Cuts.defeat`); so far Magnus, Hikaru and Botez | Who lost |
 
 - **Only for the people in it, and seldom:** 40 s between two cuts of a player, 100 s for the same one, never if a third fighter is within 35 studs, never for somebody with cutscenes on Short or Off, in duels only `LastHit`. If a cut doesn't play, the blow lands as always.

@@ -110,6 +110,7 @@ Practice.Sparring = {
 	PostComboPauseSeconds = 0.6, -- your turn
 	AwakenSeconds = { 0.8, 2.5 }, -- how long it waits with a full meter
 	AimLagSeconds = 0.12, -- its aim follows you this much late
+	ShuffleLearnSeconds = 1.8, -- so long its fingers go to where a skill was before they were shuffled
 	SightStuds = 45, -- a partner without an opponent of its own takes on whoever comes this near
 
 	PromptHoldSeconds = 1.0,

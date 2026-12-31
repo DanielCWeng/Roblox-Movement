@@ -27,7 +27,7 @@ Game.Spawn = {
 	SafeSeconds = 4, -- ends early when you attack
 	RespawnSeconds = 3, -- while the K.O. card is shown; "Again" skips to it after MinSeconds
 	MinSeconds = 1.2,
-	MinEnemyDistance = 45,
+	MinEnemyDistance = 70, -- the nearest spawn point that is this far from everybody else
 	FirstCharacter = "Gotham",
 	ChangeOutOfCombatSeconds = 5, -- changing character without a K.O. needs this long without a hit
 }

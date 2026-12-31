@@ -199,6 +199,16 @@ return {
 		end,
 	},
 	{
+		Name = "HudFinish",
+		Do = function(visit)
+			visit:vitals({
+				Character = "Fischer",
+				Meter = "Score",
+				Awaken = { Ready = false, Awake = true, SecondsLeft = 12, DomainReady = true },
+			})
+		end,
+	},
+	{
 		Name = "NextStepDone",
 		Do = function(visit)
 			visit:vitals()

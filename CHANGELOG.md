@@ -34,6 +34,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - After a defeat the card names who got you, partners too, and how much health they had left. The big button says "Get even", and the sign leads you there.
 - The lesson has seven short steps in plain words, in large letters.
 - Punches flash white, shake more and rise in pitch; the last one of a string pushes the camera.
+- After a defeat you come back near the next fight, not at the other end of the town.
 - Healing starts after 6 seconds instead of 8 and is two and a half times as fast.
 - G awakens in the middle of a punch. The key for the domain leaves the screen once the domain is used.
 - A full bar says MAX. News no longer covers the title or, on phones, the lesson.
@@ -44,10 +45,24 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Evil Coach, a second outfit for Rookie Coach with lines turned round: earned, not bought.
 - The Queen Blunder, an emote for everybody. New arbiter signs, chat bubbles and last words on the K.O. card.
 
+**Cold Warrior**
+- New emote, Under the Blackboard. He also sits there after a duel he has lost, and now and then after one he has won.
+- Awake he wears an open pale shirt, without jacket and tie.
+- Long Diagonal, held: The Poisoned Pawn. Deep, hard, and he is locked in for a second if nobody was there.
+- Twenty in a Row: each move that lands makes the next a little harder, until somebody hurts him. The slate is above his meter. Fighting several at once pays a little less in exchange.
+- The Windmill's last blow shuffles the four skill buttons for a few seconds. Settings, Controls: "Skills may change buttons".
+- He has a word for the interviewer. The key for The Empty Chair says "Finish!" instead of "Domain!".
+
+**Duels**
+- Whoever has lost is there for the result, too, and shows what they think of it.
+
+**Balance**
+- Awakened, the Bored King and the Wild Card were far too strong: less damage and longer rests. The Knight Visitor's big king lasts longer, and the Crown Taker's two best moves come back sooner.
+
 **Repaired**
 - Two stairs of the subway had a gap where the last step before the landing should have been.
 - Whoever leaves the map is out everywhere, and a dummy that falls off the table comes back.
-- Fischer's Best, Best, Best hits what he runs into, also on a slow connection.
+- Best, Best, Best hits whoever Fischer runs through. A player's own lunge had often passed them before the blow began, and hurt nobody.
 
 ## Draft 6, 30 December 2026
 

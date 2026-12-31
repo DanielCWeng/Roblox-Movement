@@ -27,6 +27,9 @@ local Costumes = {}
 type Dressed = { Parts: { BasePart }, Near: boolean }
 local dressed: { [Body]: Dressed } = {}
 
+-- The pieces of each mannequin, which has no body of its own until somebody asks for one.
+local ofMannequin: { [Model]: { [string]: Instance } } = {}
+
 -- The player's own colours: the attribute CostumeColors is the id of a good. Otherwise the character's.
 local function colorsOf(model: Model, character: string): ClientTypes.CostumeColors
 	local plain = Data.get(character).Colors
@@ -172,11 +175,16 @@ function Costumes.mannequin(character: string, colors: string?): Model
 		end
 	end
 	local maid: any = Trove.new()
-	put(model, character, maid)
+	ofMannequin[model] = put(model, character, maid)
 	model.Destroying:Connect(function()
+		ofMannequin[model] = nil
 		maid:Clean()
 	end)
 	return model
+end
+
+function Costumes.piecesOf(mannequin: Model): { [string]: Instance }
+	return ofMannequin[mannequin] or {}
 end
 
 return Costumes

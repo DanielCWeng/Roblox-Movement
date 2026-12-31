@@ -305,6 +305,28 @@ return function(T: any)
 		end)
 	end)
 
+	T.describe("the figures in the booth", function()
+		T.it("have their costume's pieces at hand, for poses and emotes that need them", function()
+			local visit = visiting("laptop")
+			visit.Stage:advance(0.5)
+			local costumes = visit.Stage:module(visit.Player, "Model.Costumes")
+			local player = visit.Stage:module(visit.Player, "Moves.MovePlayer")
+			local figure = costumes.mannequin("Fischer")
+			figure.Parent = visit.Player.client.game:GetService("Workspace")
+			local body = player.figure(figure, "Fischer")
+			T.truthy(body.Costume.Jacket, "no jacket to take off")
+			local stop = player.emote(body, "Portrait")
+			visit.Stage:advance(0.5)
+			T.eq(
+				body.Costume.Jacket:FindFirstChildWhichIsA("BasePart", true).Transparency,
+				1,
+				"he sits there in his shirt"
+			)
+			stop()
+			T.eq(body.Costume.Jacket:FindFirstChildWhichIsA("BasePart", true).Transparency, 0, "and has it back on")
+		end)
+	end)
+
 	T.describe("worked out from the character files", function()
 		local visit = visiting("1280x720")
 		local function find(name: string): any

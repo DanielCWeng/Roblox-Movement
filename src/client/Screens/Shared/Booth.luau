@@ -10,8 +10,8 @@ local RunService = game:GetService("RunService")
 
 local Animator = require("../../Anim/Animator")
 local Build = require("../../Model/Build")
-local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Camera = require("../../View/Camera")
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Costumes = require("../../Model/Costumes")
@@ -20,6 +20,7 @@ local Look = require("../Kit/Look")
 local Mine = require("./Mine")
 local MovePlayer = require("../../Moves/MovePlayer")
 local Pieces = require("../../Model/Pieces")
+local PlugIns = require("../../Characters")
 local Sounds = require("../../Sound/Sounds")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
@@ -53,6 +54,8 @@ local LIGHTING = {
 	ClockTime = 15.2,
 	Atmosphere = false,
 }
+
+local random = Random.new()
 
 local Booth = {}
 Booth.__index = Booth
@@ -230,6 +233,13 @@ function Booth.choose(self: any, character: string, pose: string?)
 		if figure.Second then
 			Animator.play(figure.Second.Body, "Portrait", "Stance", { FadeSeconds = 0.15, Hold = true, Mirror = true })
 		end
+		-- Who has another portrait, with things around it, is seen in that one now and then.
+		local own: ClientTypes.Emotes? = PlugIns.part(character, "Emotes")
+		if not pose and own and own.Portrait and random:NextNumber() < Look.Booth.OtherPortraitShare then
+			self:act(function(body)
+				return MovePlayer.emote(body, "Portrait")
+			end)
+		end
 	end
 end
 
@@ -248,6 +258,7 @@ function Booth.dress(self: any, character: string, colors: string)
 	local old = self.Figures[character]
 	self.Colors[character] = colors
 	if old then
+		self:act(nil)
 		self.Figures[character] = nil
 		self.Shown = nil
 		old.Model:Destroy()
@@ -260,6 +271,7 @@ end
 
 function Booth.preview(self: any, moveId: string)
 	local figure = self.Figures[self.Chosen]
+	self:act(nil)
 	if figure then
 		local character = Characters.get(self.Chosen)
 		local second = character.Beside and (character.Styles :: any)[character.Beside]

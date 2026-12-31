@@ -74,10 +74,10 @@ function DuelRound.takeAway(side: Side)
 	end
 end
 
--- A new body on their mark.
-local function embody(duel: Duel, index: number): Fighter?
+-- A new body on their mark, or `at`.
+local function embody(duel: Duel, index: number, at: CFrame?): Fighter?
 	local side = duel.Sides[index]
-	local start = select(index, Place.duelStarts(duel.Board))
+	local start = at or select(index, Place.duelStarts(duel.Board))
 	local arena = `Duel{duel.Board}`
 	DuelRound.takeAway(side)
 	if side.Session then
@@ -113,12 +113,24 @@ local function setUp(duel: Duel)
 	end
 end
 
--- For the picture after a lost duel: whoever fell stands on their mark again and can do nothing with it.
+-- The mark that is farther from the winner, who may be standing on the loser's own, and looking at them.
+local function markFor(duel: Duel, winner: Fighter?): CFrame?
+	if not winner then
+		return nil
+	end
+	local feet = Fighters.feet(winner).Position
+	local one, other = Place.duelStarts(duel.Board)
+	local isOne = (one.Position - feet).Magnitude > (other.Position - feet).Magnitude
+	local spot = (if isOne then one else other).Position
+	return CFrame.lookAt(spot, Vector3.new(feet.X, spot.Y, feet.Z))
+end
+
+-- For the picture after a lost duel: whoever fell stands on a mark again and can do nothing with it.
 function DuelRound.standAgain(duel: Duel, index: number): Fighter?
 	if duel.Sides[index].Gone then
 		return nil
 	end
-	local fighter = embody(duel, index)
+	local fighter = embody(duel, index, markFor(duel, DuelRound.alive(duel.Sides[3 - index])))
 	DuelRound.hold(duel, RULES.ResultSeconds + 1)
 	return fighter
 end

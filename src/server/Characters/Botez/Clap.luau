@@ -14,6 +14,7 @@ local Hitbox = require("../../Fight/Hitbox")
 local Lives = require("./Lives")
 local Moves = require("../../Fight/Moves")
 local Out = require("./Out")
+local Puppets = require("../../Body/Puppets")
 local Rhythm = require("./Rhythm")
 local Sister = require("./Sister")
 
@@ -29,6 +30,7 @@ local function lookAt(fighter: Fighter, victim: Fighter)
 	local way = victim.Root.Position - fighter.Root.Position
 	if way.Magnitude > 0.5 then
 		fighter.Aim.Look, fighter.Aim.Point = way.Unit, victim.Root.Position
+		Puppets.face(fighter, way)
 	end
 end
 
@@ -125,6 +127,7 @@ function Clap.withThem(cast: Cast)
 	Fighters.place(fighter, facing(theirs.Position, mine.Position))
 	Fighters.place(victim, facing(mine.Position, theirs.Position))
 	turnTo(fighter, victim)
+	Puppets.face(victim, victim.Root.CFrame.LookVector)
 	cast:Show("ClapTraded", { Victim = victim.Id, From = mine, To = theirs })
 	cast:Recover()
 end

@@ -27,12 +27,15 @@ local function foresee(other: string)
 	end
 	task.spawn(function()
 		local params: any = cast.Move.Params
-		while Own.Cast == cast and Own.castFrame() < params.HoldFrames do
+		while Own.Cast == cast and (Own.castFrame() <= cast.Move.Startup or Own.Down.Special) do
+			if Own.castFrame() >= params.HoldFrames then
+				return -- held long enough: that is the clap with them, if the server finds anybody
+			end
 			task.wait()
 		end
 		local body = Own.Body
 		if not body or Own.Cast ~= cast then
-			return -- held long enough: that is the clap with them
+			return
 		end
 		Own.Style = other
 		if body.Model:GetAttribute("Awake") ~= true then

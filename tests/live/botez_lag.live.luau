@@ -73,7 +73,7 @@ return function(T: any)
 					moves[entry.m.Move] = entry.t
 				end
 			end
-			T.truthy(moves.M1_1 or moves.M1_2, "no punch landed: " .. Duel.text(d.b))
+			T.truthy(moves["M1_1:Younger"] or moves["M1_2:Younger"], "no punch landed: " .. Duel.text(d.b))
 			T.eq(d.a.fighter.Style, "Elder")
 			T.truthy(moves.AllIn, "All In didn't land: " .. Duel.text(d.a))
 			T.eq(d:problems(), "")
@@ -81,7 +81,7 @@ return function(T: any)
 
 		T.it("held, they change places: both screens and the server say the same", function()
 			local d = duel(22)
-			local mine, theirs = d.a:at("server", 9).at, d.b:at("server", 9).at
+			local mine, theirs = d.a.fighter.Root.Position, d.b.fighter.Root.Position
 			d.a:script(`{PRESS} R:0.4`)
 			d:run(2)
 			for _, list in { "server", "own" } do
@@ -95,7 +95,7 @@ return function(T: any)
 
 		T.it("whoever dodges when they see the rings stays where they are", function()
 			local d = duel(22)
-			local theirs = d.b:at("server", 9).at
+			local theirs = d.b.fighter.Root.Position
 			d.a:script(`{PRESS} R:0.4`)
 			-- The rings reach them half a ping after the server lays them. A quick hand, 0.17 s later, dashes.
 			local rings
@@ -128,12 +128,12 @@ return function(T: any)
 					if jumps then
 						d.b:script(`{bass - 0.14} Space`)
 					end
-					local health = d.b.fighter.Health
+					local health = d.b.fighter.State.hp
 					d:run(2)
 					if jumps then
-						T.eq(d.b.fighter.Health, health, "the bass hit somebody in the air: " .. Duel.text(d.b))
+						T.eq(d.b.fighter.State.hp, health, "the bass hit somebody in the air: " .. Duel.text(d.b))
 					else
-						T.truthy(d.b.fighter.Health < health, "the bass hit nobody")
+						T.truthy(d.b.fighter.State.hp < health, "the bass hit nobody")
 					end
 					T.eq(d:problems(), "")
 				end
@@ -145,10 +145,10 @@ return function(T: any)
 			d.a:script(`{PRESS} Two`)
 			d.b:script(`{PRESS + 0.35} F:0.75`)
 			d:run(PRESS + PING / 2 + (MOVES.TheBluff.Startup + 4) / 60 + 0.1)
-			local health = d.a.fighter.Health
+			local health = d.a.fighter.State.hp
 			d.b:script("0.25 M1:0.6")
 			d:run(1.6)
-			T.truthy(d.a.fighter.Health < health, "no free hit: " .. Duel.text(d.b))
+			T.truthy(d.a.fighter.State.hp < health, "no free hit: " .. Duel.text(d.b))
 			T.eq(d:problems(), "")
 		end)
 	end)

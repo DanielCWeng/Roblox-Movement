@@ -52,7 +52,6 @@ Predict.AirJump = nil :: ((direction: Vector3) -> ())?
 Predict.Expected = nil :: ((castId: number, moveId: string, victim: any, at: Vector3) -> ())?
 
 local waiting: Press?
-local held: { [string]: boolean } = {}
 local lastSeq = 0
 local startedSeq = 0 -- the newest press that has done something here
 local toldSeq = 0 -- the newest press whose refusal the player has heard before the server's
@@ -167,7 +166,7 @@ function Predict.press(button: string, down: boolean)
 	if button == "Jump" then
 		Movement.jump(down, down and Grapple.jump())
 	end
-	held[button] = down
+	Own.Down[button] = down
 	if not down or button == "Jump" or button == "Block" then
 		lastSeq += 1
 		if button == "Block" and down then
@@ -203,7 +202,7 @@ function Predict.press(button: string, down: boolean)
 end
 
 function Predict.isHeld(button: string): boolean
-	return held[button] == true
+	return Own.Down[button] == true
 end
 
 function Predict.isBlocking(): boolean
@@ -370,8 +369,8 @@ function Predict.step()
 	OwnCast.step()
 	OwnDash.step(strike)
 	try()
-	Own.Blocking = held.Block == true and DashTries.mayBlock()
-	if held.M1 and not held.Block and not waiting and Settings.get("HoldM1") and Tries.move("M1") then
+	Own.Blocking = Own.Down.Block == true and DashTries.mayBlock()
+	if Own.Down.M1 and not Own.Down.Block and not waiting and Settings.get("HoldM1") and Tries.move("M1") then
 		Predict.press("M1", true)
 	end
 	Report.aim()

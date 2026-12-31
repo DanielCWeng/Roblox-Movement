@@ -38,7 +38,7 @@ local function shadow(cue: Cue)
 	local at = Glow.floor(cue.Data.At.Position)
 	local frames = cue.Data.Frames
 	local disc = Pool.take("Cylinder", Vector3.new(0.05, 1, 1), Pool.Away, { Color = Paint.Night, Transparency = 0.5 })
-	local edge = Glow.circle(28, if cue.Mine then Paint.Green else FLAG, true)
+	local edge = Glow.circle(28, if cue.Mine then Paint.Green else FLAG, true, cue.Detail)
 	Hands.draw(cue.Body, frames, function(frame, t)
 		local wide = STOMP * 2 * (0.25 + 0.75 * t)
 		disc.Size = Vector3.new(0.05, wide, wide)
@@ -83,7 +83,7 @@ local function goes(cue: Cue)
 	local body = cue.Body
 	local at = Glow.floor(cue.Data.At.Position)
 	local bring = Carried.hide(body)
-	local edge = Glow.circle(20, if cue.Mine then Paint.Green else FLAG, true)
+	local edge = Glow.circle(20, if cue.Mine then Paint.Green else FLAG, true, cue.Detail)
 	local near = (workspace.CurrentCamera.CFrame.Position - body.Root.Position).Magnitude < 60
 	if near then
 		Sounds.hush("ThrowMe", true) -- the scream has no sound, and neither has anything else

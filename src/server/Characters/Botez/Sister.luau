@@ -129,6 +129,13 @@ function Sister.trade(fighter: Fighter, sister: Minion): boolean
 	return moved
 end
 
+-- The fighter has changed places with the enemy: she comes out behind them again, not in the middle of the picture.
+function Sister.comeAlong(fighter: Fighter, sister: Minion, enemy: Fighter)
+	local at = place(fighter, enemy)
+	Sister.stand(sister, at, enemy.Root.Position - at)
+	sister.Memory.Goal, sister.Memory.LookIn = at, 0
+end
+
 ------------------------------------------------------------------------------------------------
 -- Hitting for the fighter
 ------------------------------------------------------------------------------------------------

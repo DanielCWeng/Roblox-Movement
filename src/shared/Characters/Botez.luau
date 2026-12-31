@@ -210,6 +210,7 @@ return Types.character({
 			Recovery = 13,
 			Cooldown = 11,
 			Hit = { Damage = 1, Stun = 14, Stop = 1, Guard = 3, KeepsString = true, Shake = "Tiny" },
+			Whole = 12, -- three that stick, and all three going off
 			Family = "Projectile",
 			Speed = { Startup = 0.8, Active = 0.7 },
 			Labels = { "KEEPS M1" },

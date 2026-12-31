@@ -127,6 +127,10 @@ function Clap.withThem(cast: Cast)
 	Fighters.place(fighter, facing(theirs.Position, mine.Position))
 	Fighters.place(victim, facing(mine.Position, theirs.Position))
 	turnTo(fighter, victim)
+	local sister = Sister.of(fighter)
+	if sister and not Lives.isSisterDown(fighter) then
+		Sister.comeAlong(fighter, sister, victim)
+	end
 	Puppets.face(victim, victim.Root.CFrame.LookVector)
 	cast:Show("ClapTraded", { Victim = victim.Id, From = mine, To = theirs })
 	cast:Recover()

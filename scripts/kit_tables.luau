@@ -39,7 +39,7 @@ local function damageText(move): string
 		local last = if params.Last then ` + {number(params.Last.Damage)}` else ""
 		return `{times} × {number(move.Hit.Damage)}{last}`
 	end
-	return number(move.Hit.Damage)
+	return number(move.Hit.Damage) .. (if move.Whole then ` ({number(move.Whole)} in all)` else "")
 end
 
 -- What happens to somebody who is hit, from the last hit of the move.

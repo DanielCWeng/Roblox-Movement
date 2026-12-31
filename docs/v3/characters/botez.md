@@ -55,7 +55,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 2 | **The Drop** `TheDrop` | 36 / 6 / 26 | 13 | down 58, 5 away, 14 up | can't block | 18 s | finisher |
 | 3 | **Round One** `RoundOne` | 14 / 24 / 15 | 3 + 3 + 6 | down 46, 12 away, 5 up | block, guard 40 | 12 s | i-frames 3 to 11; moves 14; moves 2.4; finisher |
 | 4 | **The Gambit** `Gambit` | 34 / 2 / 28 | 21 | down 64, 26 away, 9 up | block, guard 70, no parry | 22 s | finisher |
-| Big Sis 1 | **Card Trick** `CardTrick` | 13 / 6 / 13 | 1 | stun 14 | block, guard 3, no parry | 11 s | - |
+| Big Sis 1 | **Card Trick** `CardTrick` | 13 / 6 / 13 | 1 (12 in all) | stun 14 | block, guard 3, no parry | 11 s | - |
 | Big Sis 2 | **The Bluff** `TheBluff` | 40 / 8 / 20 | 13 | down 52, 16 away, 6 up | block, guard 30, no parry | 15 s | moves 10; finisher |
 | Big Sis 3 | **All In** `AllIn` | 24 / 8 / 26 | 9 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
 | R | **Clap** `Clap` | 4 / 9 / 3 | - | - | - | 5 s | - |

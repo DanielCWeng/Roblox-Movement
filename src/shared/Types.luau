@@ -104,6 +104,7 @@ export type Move = {
 	Chain: { From: number, Into: { string } }?, -- on hit, may be cancelled into "M1", "Dash", "Skill" from here
 	Cost: { Eval: number?, HealthShare: number?, Clock: number? }?,
 	Labels: { string }?, -- shown on the button; see Labels in docs/v3/CHARACTERS.md
+	Whole: number?, -- damage of all of it together, where that isn't the sum of its hits: shown in lists and tables
 	Finisher: boolean?, -- a K.O. by this move plays the character's finisher scene
 	Cut: boolean?, -- when it lands, the signature cut Strike may play first (server/Fight/Cuts)
 	Counter: { Catches: { string }, Into: string }?, -- active frames catch these attack families

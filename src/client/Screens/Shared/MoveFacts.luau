@@ -27,7 +27,9 @@ local MoveFacts = {}
 -- Everything a move does if all of it hits one person once.
 function MoveFacts.damage(move: any): number?
 	local sum = 0
-	if move.Hits then
+	if move.Whole then
+		return move.Whole
+	elseif move.Hits then
 		for _, hit in move.Hits do
 			sum += hit.Damage or 0
 		end

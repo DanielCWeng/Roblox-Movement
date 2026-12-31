@@ -71,6 +71,13 @@ local EXPRESSIONS: { [string]: Expression } = {
 		Mouth = { 0, -0.27, 0.42, 0.17, 0 },
 		Teeth = { 0.02, 0.37, 0.1 },
 	},
+	-- With the eyes shut: somebody who can't help it.
+	Laugh = {
+		Brow = { 0.25, 0.34, 9 },
+		Eye = { 0.25, 0.05, 0 },
+		Mouth = { 0, -0.29, 0.42, 0.28, 0 },
+		Teeth = { 0.08, 0.37, 0.1 },
+	},
 }
 
 local Face = {}

@@ -469,6 +469,7 @@ return Types.character({
 		Hikaru = "Slow down. It's correct at any speed.",
 		Fischer = "There's only one chair.",
 		Polgar = "Fine. No odds this time.",
+		Tal = "It can't be correct. I'll find out why.",
 		Gukesh = "You sit properly. Good. Now move.",
 		Botez = "One chair. One player. Decide.",
 		Anna = "No animals. It's in the rules. It is now.",

@@ -146,6 +146,7 @@ export type Scene =
 		EndsAt: number,
 	}
 	| { Kind: "DomainShow", Slot: number, Cue: string, Data: { [string]: any }? }
+	| { Kind: "DomainLeft", Slot: number } -- to whoever got out of one that still stands
 	| { Kind: "DomainEnd", Slot: number, Reason: string }
 	| { Kind: "Clash", Slot: number, Fighters: { number }, Seam: number, EndsAt: number } -- seam: studs from the middle
 

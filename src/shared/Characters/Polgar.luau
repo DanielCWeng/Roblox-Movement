@@ -521,6 +521,7 @@ return Types.character({
 		Fischer = "I solved your puzzles at breakfast.",
 		Niemann = "Speak up. The board is over here.",
 		Polgar = "Then one of us has to defend.",
+		Tal = "Attack against attack. Leave a light on.",
 		Gukesh = "Think as long as you like. I'm already here.",
 		Botez = "I have two sisters. I know how this ends.",
 		Anna = "I played your mother. Say hello.",

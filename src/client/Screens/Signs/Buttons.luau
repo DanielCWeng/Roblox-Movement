@@ -509,6 +509,19 @@ xx..........]],
 .ooooxoooo..
 .ooooxoooo..
 ............]],
+	Present = [[
+...xx..xx...
+..x..xx..x..
+...xxxxxx...
+............
+.oooo..oooo.
+.oooo..oooo.
+............
+.oooo..oooo.
+.oooo..oooo.
+.oooo..oooo.
+.oooo..oooo.
+............]],
 	Lamp = [[
 .....xx.....
 ....x..x....

@@ -10,6 +10,7 @@ return {
 	["HITS FLOOR"] = "Also hits people who are down, once per fall.",
 	["ARMOUR"] = "Small hits won't stop it.",
 	["COUNTER"] = "Does nothing unless you are hit while it is up.",
+	["LOOK AWAY"] = "Only holds whoever is looking. Turn your view away in time.",
 	["TIMED"] = "Press again on the flash.",
 	["TARGET"] = "Needs somebody in your sights.",
 	["KEEPS M1"] = "Your punch count goes on where it was.",

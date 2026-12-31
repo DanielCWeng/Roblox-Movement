@@ -92,9 +92,20 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 
 | Where | What it does |
 |---|---|
-| `Face.Own` | A head that isn't a head: put a function in there under your id and set the attribute `FaceOf` on the head; every expression of the eight goes to it instead of to brows, eyes and mouth |
+| `Face.Own` | A head that isn't a head: put a function in there under your id and set the attribute `FaceOf` on the head; every expression goes to it instead of to brows, eyes and mouth |
 | `Poses/Steady` (Pigeon) | A head that stays where it is in the air while the body moves under it, worked out from the pose itself |
 | `Flock` (Pigeon) | Many small animals from few parts, one call for each picture. Lent from the pool, so a domain full of them costs nothing on the server |
+
+**What the Night Magician brought with him** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| `domain:LetOut(fighter)` (server) | One of those inside goes home before the domain ends; it goes on with the rest |
+| `Report.judged(seconds)` (client) | A move asks where a player looks: for so long the server hears of every turn of their camera, also from somebody standing about. Call it on the wind-up |
+| Label `LOOK AWAY` | On the button of a skill that turning the camera beats |
+| `Kit/Numbers.write(number)` | Every number of health or damage on a screen goes through it, so that they can lie where he says so (`Numbers.confuse`) |
+| Expression `Laugh` | Eyes shut, mouth open. `Grin` is wary, this one isn't |
+| `Heartbeat` of a costume | Doesn't run on the doubles in a scene. Cloth that hangs by its own sums must be laid by the stage in every shot (`Tal/Stage/Props.cape`) |
 
 **What Anna's cow brought with it** (free for everybody):
 
@@ -166,7 +177,7 @@ Jab = Clip.new(24, { { 0, GUARD }, { 7, WINDUP, "Out" }, { 11, HIT, "In" }, { 14
 - Whole turns must be said: `Spin = { 360, 0 }` in a key.
 - Reach: the middle of a hand gets about 1.7 studs from the shoulder. Ask for more and the arm is only stretched. For a longer blow move the hips (`Root` z) and put the front foot out.
 - **What makes it look alive:** the wind-up goes the other way and is held; "Out" into it, "In" into the contact; two or three frames past the contact; hips first, then chest, then hand (give them different keys). A pose where both arms do the same thing looks like a doll.
-- **Faces:** Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut. Brow slant above 0 is angry, below 0 worried.
+- **Faces:** Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Laugh, Shut. Brow slant above 0 is angry, below 0 worried.
 - Names that replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, AirJump, AirJumpLand, Block, Parry, Domain, Win, Portrait. At least Idle, the four punches, AirJump, Block and Win should be yours. Everything else is found by the name of the move.
 - **The second jump** (`AirJump`, FEEL.md, section 2) is a must: a test looks for `Poses/AirJump.luau`, `Effects/AirJump.luau` and `AirJump` in `Sounds`, and
   `SecondJump = { Name, Hint }` in the data. Until you have them a plain one plays. It is the smallest place in which to say who somebody is, so one idea:

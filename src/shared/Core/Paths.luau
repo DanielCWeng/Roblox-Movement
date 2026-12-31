@@ -92,7 +92,7 @@ function Paths.throw(launch: Types.Launch, gravity: number): Path
 		Exit = 0,
 		Steer = 0,
 		SteerUntil = 0,
-		Reach = launch.Distance + 2 * math.max(launch.Height, 0),
+		Reach = math.abs(launch.Distance) + 2 * math.max(launch.Height, 0),
 		Lift = math.max(launch.Height, 0),
 	}
 end

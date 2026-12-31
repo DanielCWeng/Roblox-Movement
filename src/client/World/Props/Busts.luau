@@ -49,6 +49,32 @@ local BUSTS: { [string]: Bust } = {
 			bench:ball(0.6, CFrame.new(0, 1.35, -0.85), "Brass", DRAWN)
 		end,
 	},
+	Tal = {
+		Piece = "Rook",
+		Paint = "Felt--",
+		Mark = function(bench) -- a cape that stands open to both sides, and the lining is a chessboard
+			for side = -1, 1, 2 do
+				for column = 1, 2 do
+					for row = 0, 3 do
+						local isLight = (column + row + (if side > 0 then 1 else 0)) % 2 == 0
+						bench:block(
+							Vector3.new(0.52, 0.66, 0.1),
+							CFrame.new(side * (0.55 + column * 0.42), 0.4 + row * 0.66, 0.62 - column * 0.16)
+								* CFrame.Angles(0, math.rad(20 * side), 0),
+							if isLight then "Ivory" else "Ebony",
+							DRAWN
+						)
+					end
+				end
+				bench:block(
+					Vector3.new(0.96, 0.12, 0.14),
+					CFrame.new(side * 1.18, 0.05, 0.38) * CFrame.Angles(0, math.rad(20 * side), 0),
+					"Lamp",
+					GLOW
+				)
+			end
+		end,
+	},
 	Pigeon = {
 		Piece = "Pawn",
 		Paint = "Sky--",

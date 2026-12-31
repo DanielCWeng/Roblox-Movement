@@ -388,6 +388,7 @@ return Types.character({
 		Fischer = "Love the suit. Hate the silence.",
 		Niemann = "There can be only one wild card.",
 		Polgar = "Someone who likes an entrance.",
+		Tal = "A cape. Why didn't I think of a cape.",
 		Gukesh = "Say something. Anything. Please.",
 		Botez = "Nice crowd. They came for me.",
 		Anna = "She got more applause than I did. The cow.",

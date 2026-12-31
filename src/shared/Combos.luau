@@ -115,6 +115,24 @@ local Combos: { [string]: { Route } } = {
 			Note = "Ten hits for the sheet in one go.",
 		},
 	},
+	Tal = {
+		{
+			Name = "There and back",
+			Steps = { "P1", "P2", "P3", "SmallPresent", "ComeBack" },
+			Travel = { ComeBack = 7 },
+			Note = "The present lands behind them. Home is through them.",
+		},
+		{
+			Name = "Nobody here",
+			Steps = { "P1", "P2", "P3", "Vanish", "P4" },
+			Note = "Look at a piece behind them. They still guard the side you were on.",
+		},
+		{
+			Name = "Look me in the eye",
+			Steps = { "Stare", "P1", "P2", "P3", "SmallPresent", "P4" },
+			Note = "Only if they looked. Walk in while they are held.",
+		},
+	},
 	Gukesh = {
 		{
 			Name = "All in one line",

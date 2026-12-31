@@ -14,6 +14,7 @@ tells something the person is really known for.
 | [Wild Card](docs/v3/characters/niemann.md) | Showman | 3 |
 | [Cold Warrior](docs/v3/characters/fischer.md) | Assassin | 4 |
 | [Crown Taker](docs/v3/characters/polgar.md) | Attacker | 4 |
+| [Night Magician](docs/v3/characters/tal.md) | Trickster | 4 |
 | [Quiet Prodigy](docs/v3/characters/gukesh.md) | Calculator | 4 |
 | [Queen Sisters](docs/v3/characters/botez.md) | Tag team | 4 |
 | [The Pigeon](docs/v3/characters/pigeon.md) | Nuisance | 2 |

@@ -68,6 +68,19 @@ local READ: { [string]: (model: Instance, passive: { [string]: any }) -> Passive
 			}
 			else nil
 	end,
+	-- One present for each piece he has given away, and what that is worth to him.
+	Tal = function(model)
+		local row = (model:GetAttribute("Row") :: string?) or ""
+		local _, given = string.gsub(row, "0", "")
+		local share = Characters.get("Tal").Passive.Params.PerPiece
+		return if given > 0
+			then {
+				Drawing = Signs.button("Present"),
+				Count = given,
+				Text = `+{math.floor(given * share * 100 + 0.5)}%`,
+			}
+			else nil
+	end,
 }
 
 -- nil: nothing to show.

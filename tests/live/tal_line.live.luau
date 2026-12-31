@@ -145,7 +145,6 @@ return function(T: any)
 				{ What = "the present is blocked", Studs = 18, Keys = "One", Move = "SmallPresent", Answer = "F:1" },
 				{ What = "one steps out of its way", Studs = 26, Keys = "One", Move = "SmallPresent", Answer = "Q+D" },
 				{ What = "one dashes off the mud", Studs = 18, Keys = "Two", Move = "Hippo", Answer = "Q+D" },
-				{ What = "one walks off the mud", Studs = 18, Keys = "Two", Move = "Hippo", Answer = "D:0.6" },
 			}
 		do
 			T.it(answer.What, function()

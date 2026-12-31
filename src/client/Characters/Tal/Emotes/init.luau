@@ -1,5 +1,5 @@
 --!strict
--- Tal's emotes: props and sound by the emote's id. The poses are in Poses/Emotes; frames here follow their keys.
+-- Tal's emotes, and what he does when he has won (lost is the scene Defeat): props and sound by the emote's id. The poses are in Poses/Emotes; frames here follow their keys.
 
 local Bubble = require("@self/Bubble")
 local Build = require("../../Model/Build")
@@ -69,7 +69,7 @@ local function biggerGlasses(cue: Cue)
 end
 
 ------------------------------------------------------------------------------------------------
--- Pick a card. It is the knight. It is always the knight, and it isn't a card
+-- Pick a card. It was a bishop all along, and it was never a card
 ------------------------------------------------------------------------------------------------
 
 local OPENS, FANNED, DRAWS, SHOWS, STANDS, ENDS = 14, 26, 78, 90, 126, 188
@@ -89,7 +89,7 @@ local function pickACard(cue: Cue)
 		fan[i], backs[i] = card(cue), card(cue)
 		backs[i].Size, backs[i].Color = Vector3.new(0.4, 0.68, 0.05), if i % 2 == 0 then Look.Fir else Look.Ember
 	end
-	local knight = Look.put(Look.piece("Knight", 1.5), cue.Maid)
+	local bishop = Look.put(Look.piece("Bishop", 1.6), cue.Maid)
 	cue.Maid:Add(Hands.draw(cue.Body, 210, function(frame)
 		local facing = way(cue)
 		local left, right = Hands.at(cue.Body, "Left"), Hands.at(cue.Body, "Right")
@@ -113,9 +113,9 @@ local function pickACard(cue: Cue)
 		if frame >= STANDS and frame < ENDS then
 			local jump = math.exp(-(frame - STANDS) * 0.2)
 			local bows = CFrame.Angles(0.12 * math.sin(frame * 0.2) * math.clamp((frame - 145) / 10, 0, 1), 0, 0)
-			knight:PivotTo((facing + right) * CFrame.new(0, 0.18 + 0.4 * jump, 0) * bows)
+			bishop:PivotTo((facing + right) * CFrame.new(0, 0.18 + 0.4 * jump, 0) * bows)
 		else
-			knight:PivotTo(Pool.Away)
+			bishop:PivotTo(Pool.Away)
 		end
 	end))
 	cue:Wait(FANNED)
@@ -185,7 +185,7 @@ local function gone(cue: Cue)
 end
 
 ------------------------------------------------------------------------------------------------
--- Won, and lost
+-- Won
 ------------------------------------------------------------------------------------------------
 
 local THROWN, STILL_UP = 92, 144
@@ -212,24 +212,10 @@ local function doesntComeDown(cue: Cue)
 	cue:Wait(210 - STILL_UP)
 end
 
-local GIVEN = 78
-local function hadItForAYear(cue: Cue)
-	local crown = Look.put(Props.crown(), cue.Maid)
-	cue.Maid:Add(Hands.draw(cue.Body, GIVEN, function()
-		crown:PivotTo(way(cue) + Hands.between(cue.Body) + Vector3.new(0, 0.32, 0))
-	end))
-	cue:Wait(GIVEN)
-	Look.sound("ScenePiece", cue.Body.Root)
-	Look.puff(Hands.between(cue.Body) + Vector3.new(0, 0.4, 0), 1.8, 0.4, Look.Brass)
-	crown:PivotTo(Pool.Away)
-	cue:Wait(195 - GIVEN)
-end
-
 return {
 	BiggerGlasses = { Pose = "BiggerGlasses", Effect = biggerGlasses },
 	PickACard = { Pose = "PickACard", Effect = pickACard },
 	ThinksOfHippo = { Pose = "ThinksOfHippo", Loop = true, Effect = Bubble.hippo },
 	Gone = { Pose = "Gone", Effect = gone },
 	Win = { Pose = "Win", Effect = doesntComeDown },
-	Lose = { Pose = "Defeat", Effect = hadItForAYear },
 }

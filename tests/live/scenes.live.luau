@@ -233,7 +233,9 @@ return function(T)
 						mostPaper = math.max(mostPaper, paper.count())
 					end
 				end
-				print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper, {mostMap} pieces of the map`)
+				print(
+					`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper, {mostMap} pieces of the map`
+				)
 				T.truthy(mostPaper <= limits.LooseSquares, `{mostPaper} squares`)
 				-- Everybody at the same moment: new effects are small by then, the first ones are not.
 				T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)

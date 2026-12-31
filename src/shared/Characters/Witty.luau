@@ -50,6 +50,7 @@ return Types.character({
 		Params = {
 			BeamRadius = 7,
 			BeamDamagePerSecond = 4,
+			OwnerShare = 0.5, -- of it he gets himself: his own ship, his own fault, but not half his fight
 			BeamWarnSeconds = 0.8,
 			BeamSpeed = 15,
 			BeamMiss = 9, -- studs it aims beside them

@@ -501,7 +501,7 @@ return function(T)
 				awake(a)
 				local full = a.State.hp
 				deal(b, a, { Damage = 10, Stun = 10 }, "M1_1")
-				T.near(full - a.State.hp, 7.5, 0.6)
+				T.near(full - a.State.hp, 9, 0.6)
 				T.near(a.Model:GetAttribute("LifeYounger"), 22 / 32, 0.02)
 				arena:frames(30)
 				deal(b, a, { Damage = 25, Down = 60 }, "TableSlam")

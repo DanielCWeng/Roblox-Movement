@@ -45,37 +45,33 @@ local SITS = with(READY, {
 local function wriggle(roll: number)
 	return with(SITS, { Root = { -12, roll * 0.6, roll, 0, -0.74, 0 }, Look = { 0, 40, 0 } })
 end
-local Brood = clip(
-	240,
+local Brood = clip(240, {
+	{ 0, SITS },
+	{ 10, wriggle(9), "InOut" },
+	{ 18, wriggle(-9), "InOut" },
+	{ 26, wriggle(7), "InOut" },
+	{ 34, SITS, "InOut" },
+	{ 80, with(SITS, { Look = { -4, 40, 0 }, Neck = { 0, -0.36, 0 } }), "InOut" }, -- nearly asleep
+	{ 84, with(SITS, { Look = { 6, -44, 0 }, Neck = { 0, 0.3, 0 } }), "Out" }, -- who is there?
+	{ 122, with(SITS, { Look = { 6, -44, 0 }, Neck = { 0, 0.3, 0 } }), "Linear" },
 	{
-		{ 0, SITS },
-		{ 10, wriggle(9), "InOut" },
-		{ 18, wriggle(-9), "InOut" },
-		{ 26, wriggle(7), "InOut" },
-		{ 34, SITS, "InOut" },
-		{ 80, with(SITS, { Look = { -4, 40, 0 }, Neck = { 0, -0.36, 0 } }), "InOut" }, -- nearly asleep
-		{ 84, with(SITS, { Look = { 6, -44, 0 }, Neck = { 0, 0.3, 0 } }), "Out" }, -- who is there?
-		{ 122, with(SITS, { Look = { 6, -44, 0 }, Neck = { 0, 0.3, 0 } }), "Linear" },
-		{
-			130,
-			with(SITS, { Root = { -30, 0, 0, 0, -0.5, 0.2 }, Look = { -84, 0, 0 }, Neck = { 0, 0.4, 0 } }),
-			"InOut",
-		}, -- still there
-		{
-			168,
-			with(SITS, { Root = { -30, 0, 0, 0, -0.5, 0.2 }, Look = { -84, 0, 14 }, Neck = { 0, 0.4, 0 } }),
-			"InOut",
-		},
-		{ 184, wriggle(6), "InOut" },
-		{ 194, wriggle(-6), "InOut" },
-		{ 206, SITS, "InOut" },
-		{ 240, SITS, "Linear" },
+		130,
+		with(SITS, { Root = { -30, 0, 0, 0, -0.5, 0.2 }, Look = { -84, 0, 0 }, Neck = { 0, 0.4, 0 } }),
+		"InOut",
+	}, -- still there
+	{
+		168,
+		with(SITS, { Root = { -30, 0, 0, 0, -0.5, 0.2 }, Look = { -84, 0, 14 }, Neck = { 0, 0.4, 0 } }),
+		"InOut",
 	},
-	{
-		Looped = true,
-		Faces = { { 0, "Calm" }, { 50, "Shut" }, { 84, "Fierce" }, { 126, "Calm" }, { 200, "Shut" }, { 214, "Calm" } },
-	}
-)
+	{ 184, wriggle(6), "InOut" },
+	{ 194, wriggle(-6), "InOut" },
+	{ 206, SITS, "InOut" },
+	{ 240, SITS, "Linear" },
+}, {
+	Looped = true,
+	Faces = { { 0, "Calm" }, { 50, "Shut" }, { 84, "Fierce" }, { 126, "Calm" }, { 200, "Shut" }, { 214, "Calm" } },
+})
 
 ------------------------------------------------------------------------------------------------
 -- The Contract (330): the paper off its foot (40), every line of it (60 to 200), and down (220)

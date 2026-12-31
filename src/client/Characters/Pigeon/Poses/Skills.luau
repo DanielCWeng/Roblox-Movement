@@ -116,15 +116,12 @@ local Mess = clip(34, {
 	},
 	{
 		21,
-		with(
-			FLUFFS,
-			{
-				Root = { -26, 0, 0, 0, -0.4, -0.3 },
-				LeftArm = { 60, 0, -70, 6 },
-				RightArm = { 60, 0, 70, 6 },
-				Look = { 0, 40, 0 },
-			}
-		),
+		with(FLUFFS, {
+			Root = { -26, 0, 0, 0, -0.4, -0.3 },
+			LeftArm = { 60, 0, -70, 6 },
+			RightArm = { 60, 0, 70, 6 },
+			Look = { 0, 40, 0 },
+		}),
 		"Out",
 	},
 	{ 34, READY, "InOut" },
@@ -203,15 +200,12 @@ local SwoopLands = clip(26, {
 	{ 5, with(THUMP, { Root = { -66, 0, 8, 0, -1.0, -0.2 }, RightLeg = { 50, 0, 14, -80, -20 } }), "Out" },
 	{
 		13,
-		with(
-			READY,
-			{
-				Root = { -34, 0, 0, 0, -0.8, 0 },
-				Look = { 6, 20, 0 },
-				LeftArm = { 0, 0, -60, 10 },
-				RightArm = { 0, 0, 60, 10 },
-			}
-		),
+		with(READY, {
+			Root = { -34, 0, 0, 0, -0.8, 0 },
+			Look = { 6, 20, 0 },
+			LeftArm = { 0, 0, -60, 10 },
+			RightArm = { 0, 0, 60, 10 },
+		}),
 		"InOut",
 	},
 	{ 26, READY, "InOut" },

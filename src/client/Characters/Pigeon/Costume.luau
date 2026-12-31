@@ -8,6 +8,8 @@ local Bird = require("./Bird")
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local Habits = require("./Habits")
+local Party = require("./Party")
 local Tail = require("./Tail")
 
 Face.Own.Pigeon = Bird.show
@@ -29,7 +31,7 @@ local LIMBS =
 		LowerLeg = { 0.27, 0.27 },
 		Foot = { 0.34, 0.42 },
 	}
-local CROWN = CFrame.new(0.13, 0.6, 0.06) * CFrame.Angles(math.rad(8), 0, math.rad(-15))
+local CROWN = CFrame.new(0.13, 0.72, 0.06) * CFrame.Angles(math.rad(8), 0, math.rad(-15))
 local CROWN_AWAKE = 1.35 -- bigger: it has been a good day
 
 local at, turn = CFrame.new, Build.turn
@@ -60,15 +62,20 @@ local function body(add: Add, colors: ClientTypes.CostumeColors)
 	add("UpperTorso", "Ball", Vector3.new(1.96, 1.3, 1.96), at(0, 0.44, -0.24) * turn(-12, 0, 0), PURPLE, "NeckLow")
 	add("UpperTorso", "Ball", Vector3.new(1.62, 1.0, 1.62), at(0, 0.74, -0.16) * turn(-8, 0, 0), GREEN, "NeckMiddle")
 	add("Head", "Ball", Vector3.new(1.36, 0.9, 1.34), at(0, -0.44, 0.03), Build.darker(GREEN, 0.22), "NeckHigh")
-	for i = 1, 9 do -- scales that catch the light
-		local round = (i - 5) * 31
-		local place = CFrame.Angles(0, math.rad(round), 0) * at(0, 0.36 + (i % 3) * 0.16, -1.14 + (i % 3) * 0.12)
+	for i = 1, 11 do -- scales that catch the light, on the lower ring
+		local round, up = (i - 6) * 25, ((i * 2) % 3 - 1) * 0.2
+		local out = 0.98 * math.sqrt(1 - (up / 0.65) ^ 2)
+		local place = at(0, 0.44, -0.24)
+			* turn(-12, 0, 0)
+			* CFrame.Angles(0, math.rad(round), 0)
+			* at(0, up, -out)
+			* turn(math.deg(up * 1.4), 0, 0)
 		local scale = add(
 			"UpperTorso",
 			"Ball",
-			Vector3.new(0.34, 0.24, 0.1),
-			place * turn(-22, 0, 0),
-			if i % 2 == 0 then Build.lighter(GREEN, 0.35) else Build.lighter(PURPLE, 0.3),
+			Vector3.new(0.3, 0.2, 0.1),
+			place,
+			if i % 2 == 0 then Build.lighter(GREEN, 0.35) else Build.lighter(PURPLE, 0.34),
 			"Shine" .. i,
 			Enum.Material.Glass
 		)
@@ -80,12 +87,12 @@ local function wing(add: Add, side: string, sign: number, colors: ClientTypes.Co
 	local main = colors.Main
 	local light = Build.lighter(main, 0.42)
 	local pale = Build.lighter(main, 0.56)
-	add(side .. "UpperArm", "Ball", Vector3.new(0.72, 1.6, 1.62), at(-0.2 * sign, 0, 0.3), light, `Wing{side}Upper`)
+	add(side .. "UpperArm", "Ball", Vector3.new(0.78, 1.64, 1.62), at(-0.06 * sign, 0, 0.26), light, `Wing{side}Upper`)
 	add(
 		side .. "LowerArm",
 		"Ball",
-		Vector3.new(0.56, 1.6, 1.85),
-		at(-0.12 * sign, -0.02, 0.42),
+		Vector3.new(0.62, 1.66, 1.85),
+		at(-0.02 * sign, -0.02, 0.38),
 		pale,
 		`Wing{side}Lower`
 	)
@@ -95,7 +102,7 @@ local function wing(add: Add, side: string, sign: number, colors: ClientTypes.Co
 			side .. "LowerArm",
 			"Ball",
 			Vector3.new(0.5 - i * 0.05, 1.3 - i * 0.18, 0.2),
-			at(-0.06 * sign, -0.04, z),
+			at(0.03 * sign, -0.04, z),
 			colors.Ink,
 			`Wing{side}Bar{i}`
 		)
@@ -219,8 +226,8 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	waist.Size = Vector3.new(waist.Size.X * 0.7, waist.Size.Y, waist.Size.Z)
 	chest.Color, waist.Color = colors.Main, colors.Main
 	local skin = Build.darker(colors.Main, 0.26)
-	limbs.Head.Color = skin
-	add("Head", "Ball", Vector3.new(1.25, 1.32, 1.3), at(0, 0.02, 0.02), skin, "Skull")
+	limbs.Head.Transparency = 1 -- a person's head is flat on top
+	add("Head", "Ball", Vector3.new(1.3, 1.5, 1.34), at(0, 0.03, 0.02), skin, "Skull")
 
 	body(add, colors)
 	for side, sign in { Left = -1, Right = 1 } :: { [string]: number } do
@@ -247,6 +254,8 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		)
 	end
 	Tail.wear(model, maid)
+	Party.wear(model, maid)
+	Habits.keep(model, maid)
 	crown(add)
 	for name, part in
 		Bird.build(model, {

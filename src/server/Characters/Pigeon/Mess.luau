@@ -46,7 +46,7 @@ function Mess.drop(cast: FightTypes.Cast)
 		Until = now + params.Seconds,
 		Met = {},
 	}
-	cast:Show("Mess", { At = CFrame.new(at), Radius = params.Radius, Seconds = params.Seconds })
+	cast:Show("MessLies", { At = CFrame.new(at), Radius = params.Radius, Seconds = params.Seconds })
 	cast:Recover()
 end
 

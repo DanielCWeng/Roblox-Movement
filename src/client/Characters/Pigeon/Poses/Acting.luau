@@ -96,17 +96,14 @@ local ChestOut = clip(80, {
 	},
 	{
 		80,
-		with(
-			READY,
-			{
-				Root = { 12, 0, 0, 0, 0, -0.3 },
-				Waist = { 26, 0, 0 },
-				Look = { -10, 0, 12 },
-				Neck = { 0, 0.4, 0.1 },
-				LeftArm = { -34, 0, -40, 20 },
-				RightArm = { -34, 0, 40, 20 },
-			}
-		),
+		with(READY, {
+			Root = { 12, 0, 0, 0, 0, -0.3 },
+			Waist = { 26, 0, 0 },
+			Look = { -10, 0, 12 },
+			Neck = { 0, 0.4, 0.1 },
+			LeftArm = { -34, 0, -40, 20 },
+			RightArm = { -34, 0, 40, 20 },
+		}),
 		"InOut",
 	},
 }, { Faces = { { 0, "Calm" }, { 26, "Smug" } } })
@@ -115,16 +112,13 @@ local ChestOut = clip(80, {
 local Entrance = clip(81, {
 	{
 		0,
-		with(
-			WIDE,
-			{
-				Root = { -30, 0, 0, 0, 0.2, 0 },
-				LeftArm = { 0, 0, -150, 0 },
-				RightArm = { 0, 0, 150, 0 },
-				LeftLeg = { 50, 0, -8, -30, 20 },
-				RightLeg = { 50, 0, 8, -30, 20 },
-			}
-		),
+		with(WIDE, {
+			Root = { -30, 0, 0, 0, 0.2, 0 },
+			LeftArm = { 0, 0, -150, 0 },
+			RightArm = { 0, 0, 150, 0 },
+			LeftLeg = { 50, 0, -8, -30, 20 },
+			RightLeg = { 50, 0, 8, -30, 20 },
+		}),
 	},
 	{
 		12,
@@ -138,28 +132,22 @@ local Entrance = clip(81, {
 	},
 	{
 		24,
-		with(
-			READY,
-			{
-				Root = { -40, 0, 0, 0, -0.9, 0 },
-				LeftArm = { 0, 0, -80, 0 },
-				RightArm = { 0, 0, 80, 0 },
-				Look = { 0, 0, 0 },
-			}
-		),
+		with(READY, {
+			Root = { -40, 0, 0, 0, -0.9, 0 },
+			LeftArm = { 0, 0, -80, 0 },
+			RightArm = { 0, 0, 80, 0 },
+			Look = { 0, 0, 0 },
+		}),
 		"In",
 	},
 	{
 		34,
-		with(
-			READY,
-			{
-				Root = { -10, 0, 7, 0, -0.1, 0 },
-				LeftArm = { 0, 0, -70, 0 },
-				RightArm = { 0, 0, 30, 0 },
-				Look = { 0, 0, -7 },
-			}
-		),
+		with(READY, {
+			Root = { -10, 0, 7, 0, -0.1, 0 },
+			LeftArm = { 0, 0, -70, 0 },
+			RightArm = { 0, 0, 30, 0 },
+			Look = { 0, 0, -7 },
+		}),
 		"Out",
 	},
 	{ 44, with(READY, { Look = { 0, 0, 0 }, Neck = { 0, 0.3, 0 } }), "InOut" },
@@ -177,75 +165,64 @@ local function bows(yaw: number, up: boolean)
 		Neck = { 0, if up then 0.4 else -0.2, 0 },
 	})
 end
-local Win = clip(
-	96,
-	{
-		{ 0, bows(0, true) },
-		{ 12, bows(-40, false), "InOut" },
-		{ 24, bows(-40, true), "Over" },
-		{ 44, bows(-40, true), "Linear" },
-		{ 56, bows(40, false), "InOut" },
-		{ 68, bows(40, true), "Over" },
-		{ 88, bows(40, true), "Linear" },
-		{ 96, bows(0, true), "InOut" },
+local Win = clip(96, {
+	{ 0, bows(0, true) },
+	{ 12, bows(-40, false), "InOut" },
+	{ 24, bows(-40, true), "Over" },
+	{ 44, bows(-40, true), "Linear" },
+	{ 56, bows(40, false), "InOut" },
+	{ 68, bows(40, true), "Over" },
+	{ 88, bows(40, true), "Linear" },
+	{ 96, bows(0, true), "InOut" },
+}, {
+	Looped = true,
+	Faces = {
+		{ 0, "Grin" },
+		{ 12, "Shut" },
+		{ 22, "Shout" },
+		{ 40, "Grin" },
+		{ 56, "Shut" },
+		{ 66, "Shout" },
+		{ 84, "Grin" },
 	},
-	{
-		Looped = true,
-		Faces = {
-			{ 0, "Grin" },
-			{ 12, "Shut" },
-			{ 22, "Shout" },
-			{ 40, "Grin" },
-			{ 56, "Shut" },
-			{ 66, "Shout" },
-			{ 84, "Grin" },
-		},
-	}
-)
+})
 
 -- Lost (207): the board beside it says so. A look at it. A wing behind the board, and now it says something else.
 local AT_BOARD = with(READY, { Look = { -8, -62, 0 } })
-local Defeat = clip(
-	207,
+local Defeat = clip(207, {
+	{ 0, with(READY, { Look = { 0, 0, 0 } }) },
+	{ 20, with(READY, { Look = { 0, 0, 0 } }), "Linear" },
+	{ 25, AT_BOARD, "Out" }, -- the board
+	{ 46, AT_BOARD, "Linear" },
+	{ 50, with(READY, { Look = { 0, 6, 0 }, Neck = { 0, 0.2, 0 } }), "Out" }, -- you
+	{ 62, with(READY, { Look = { 0, 6, 0 }, Neck = { 0, 0.2, 0 } }), "Linear" },
+	{ 68, with(AT_BOARD, { RightArm = { 66, 0, 50, 10 }, RightWrist = { 0, 0, 0 } }), "InOut" },
 	{
-		{ 0, with(READY, { Look = { 0, 0, 0 } }) },
-		{ 20, with(READY, { Look = { 0, 0, 0 } }), "Linear" },
-		{ 25, AT_BOARD, "Out" }, -- the board
-		{ 46, AT_BOARD, "Linear" },
-		{ 50, with(READY, { Look = { 0, 6, 0 }, Neck = { 0, 0.2, 0 } }), "Out" }, -- you
-		{ 62, with(READY, { Look = { 0, 6, 0 }, Neck = { 0, 0.2, 0 } }), "Linear" },
-		{ 68, with(AT_BOARD, { RightArm = { 66, 0, 50, 10 }, RightWrist = { 0, 0, 0 } }), "InOut" },
-		{
-			78,
-			with(
-				AT_BOARD,
-				{ Root = { -20, 14, 0, 0, -0.16, 0 }, RightArm = { 80, 0, 10, 14 }, RightWrist = { 0, 0, 0 } }
-			),
-			"In",
-		},
-		{ 92, with(READY, { Look = { 0, 6, 0 } }), "InOut" },
-		{ 104, bows(0, true), "Over" },
-		{ 130, bows(0, true), "Linear" },
-		{ 142, bows(-36, false), "InOut" },
-		{ 154, bows(-36, true), "Over" },
-		{ 172, bows(-36, true), "Linear" },
-		{ 184, bows(36, false), "InOut" },
-		{ 196, bows(36, true), "Over" },
-		{ 207, bows(36, true), "Linear" },
+		78,
+		with(AT_BOARD, { Root = { -20, 14, 0, 0, -0.16, 0 }, RightArm = { 80, 0, 10, 14 }, RightWrist = { 0, 0, 0 } }),
+		"In",
 	},
-	{
-		Faces = {
-			{ 0, "Calm" },
-			{ 24, "Thin" },
-			{ 48, "Shock" },
-			{ 62, "Thin" },
-			{ 80, "Smug" },
-			{ 98, "Grin" },
-			{ 150, "Shout" },
-			{ 176, "Grin" },
-		},
-	}
-)
+	{ 92, with(READY, { Look = { 0, 6, 0 } }), "InOut" },
+	{ 104, bows(0, true), "Over" },
+	{ 130, bows(0, true), "Linear" },
+	{ 142, bows(-36, false), "InOut" },
+	{ 154, bows(-36, true), "Over" },
+	{ 172, bows(-36, true), "Linear" },
+	{ 184, bows(36, false), "InOut" },
+	{ 196, bows(36, true), "Over" },
+	{ 207, bows(36, true), "Linear" },
+}, {
+	Faces = {
+		{ 0, "Calm" },
+		{ 24, "Thin" },
+		{ 48, "Shock" },
+		{ 62, "Thin" },
+		{ 80, "Smug" },
+		{ 98, "Grin" },
+		{ 150, "Shout" },
+		{ 176, "Grin" },
+	},
+})
 
 return {
 	Domain = Domain,

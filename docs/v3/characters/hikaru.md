@@ -105,7 +105,7 @@ their head. The big dial always shows the lower one. For the length of the domai
 
 ## Playing him, playing against him
 
-- **With him:** 90 health. Never trade blow for blow. Premove is your way in and your way out, and you only have one. King Toss wants
+- **With him:** 93 health. Never trade blow for blow. Premove is your way in and your way out, and you only have one. King Toss wants
   friends of theirs behind them.
 - **Against him:** wait for the ghost and hit **it**. Throw a cheap jab to use up Time Edge. When the shirt is dark, go in. Dash out of
   Bullet Brawl's cone rather than blocking it.

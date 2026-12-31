@@ -7,11 +7,11 @@
 
 local Animator = require("../Anim/Animator")
 local Bodies = require("../Bodies")
-local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
 local Doubles = require("./Doubles")
 local Light = require("./Light")
-local SharedSets = require("./SharedSets")
+local Sets = require("./Sets")
+local Shelf = require("./Shelf")
 local ShotTools = require("./ShotTools")
 local ShotList = require("@game/ReplicatedStorage/Shared/Core/ShotList")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -49,8 +49,6 @@ export type Running = {
 	Passed: number, -- how much of the shot was over when it began here
 }
 
--- Far from the map and from every domain; only this client has anything there.
-local PRIVATE = CFrame.new(0, 2600, 2400)
 local VOID = 320 -- studs from wall to wall
 local ARC = math.rad(Config.Fight.Domain.ArcDegrees)
 local MARK = Config.Fight.Domain.MarkDistance
@@ -105,22 +103,18 @@ local VOID_LIGHT = {
 }
 
 local function openSet(running: Running, owner: string, name: string)
-	local folder = Instance.new("Folder")
-	folder.Name = name
-	folder.Parent = running.Stage.Folder
-	running.Maid:Add(folder)
-	running.Set = PRIVATE
-	running.Stage.Origin = PRIVATE
+	running.Set = Sets.Origin
+	running.Stage.Origin = Sets.Origin
 	if name == "Void" then
-		void(folder, PRIVATE)
+		local folder = Instance.new("Folder")
+		folder.Name = name
+		folder.Parent = running.Stage.Folder
+		running.Maid:Add(folder)
+		void(folder, Sets.Origin)
 		Light.push("Set", VOID_LIGHT)
 	else
-		local world: ClientTypes.World? = Characters.part(owner, "World")
-		local sets: { [string]: any }? = if owner == "Shared" then SharedSets else world and world.Sets
-		local set: any = sets and sets[name]
-		assert(set, `{owner} has no set called {name}`)
-		set.Build(folder, PRIVATE, running.Maid)
-		Light.push("Set", set.Lighting)
+		Shelf.set(owner, name, running.Maid).Parent = running.Stage.Folder
+		Light.push("Set", Sets.of(owner, name).Lighting)
 	end
 	running.Maid:Add(function()
 		Light.pop("Set")

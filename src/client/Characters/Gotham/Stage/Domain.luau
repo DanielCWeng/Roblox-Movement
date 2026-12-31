@@ -11,6 +11,7 @@ local Dome = require("../../../Model/Dome")
 local Fx = require("../../../Fx/Fx")
 local Impacts = require("./Impacts")
 local Props = require("./Props")
+local Shelf = require("../../../Scenes/Shelf")
 local Studio = require("../World/Studio")
 
 type Stage = ClientTypes.Stage
@@ -65,17 +66,9 @@ local function lidShare(t: number): number
 	return math.clamp(t / LID_SECONDS, 0, 1) ^ LID_EASE
 end
 
-local function theLid(stage: Stage)
-	stage:World("Lid")
-	stage:Pose(1, "Frame", { From = 1 })
-	everyVictim(stage, "LookUp", { Speed = 0.8 })
-	if not stage.Close then
-		return
-	end
-	stage:Rim(2, LILAC, { Side = 1 })
+local function makeDome(maid: ClientTypes.Maid): { Folder: Folder, Dome: Dome.Dome }
 	local folder = Instance.new("Folder")
-	folder.Parent = stage.Folder
-	stage.Maid:Add(folder)
+	maid:Add(folder)
 	local dome = Dome.new({
 		Radius = 31,
 		Rows = LID_ROWS,
@@ -84,6 +77,20 @@ local function theLid(stage: Stage)
 		Gap = 0.012,
 		Thick = 1.4,
 	}, folder)
+	return { Folder = folder, Dome = dome }
+end
+
+local function theLid(stage: Stage)
+	stage:World("Lid")
+	stage:Pose(1, "Frame", { From = 1 })
+	everyVictim(stage, "LookUp", { Speed = 0.8 })
+	if not stage.Close then
+		return
+	end
+	stage:Rim(2, LILAC, { Side = 1 })
+	local made = Shelf.thing("Dome", makeDome, stage.Maid)
+	made.Folder.Parent = stage.Folder
+	local dome: Dome.Dome = made.Dome
 	local middle = stage.Origin * CFrame.new(0, -0.2, -8)
 	for row = 1, LID_ROWS + 1 do
 		local at = LID_SECONDS * (row / (LID_ROWS + 1)) ^ (1 / LID_EASE)
@@ -101,6 +108,12 @@ local function theLid(stage: Stage)
 	end)
 end
 
+local function makeHalo(maid: ClientTypes.Maid): { Folder: Folder, Draw: (CFrame, number, number) -> () }
+	local folder = Instance.new("Folder")
+	maid:Add(folder)
+	return { Folder = folder, Draw = Props.halo(folder, maid) }
+end
+
 local LIGHTS_UP = 0.42 -- seconds of nothing at all, and then the tube catches
 local function ringLight(stage: Stage)
 	stage:World("Void")
@@ -112,7 +125,9 @@ local function ringLight(stage: Stage)
 	if not stage.Close then
 		return
 	end
-	local halo = Props.halo(stage.Folder, stage.Maid)
+	local made = Shelf.thing("Halo", makeHalo, stage.Maid)
+	made.Folder.Parent = stage.Folder
+	local halo = made.Draw
 	local shadow = Build.part("Block", Vector3.new(14, 0.05, 9), stage.Origin * CFrame.new(0, 0.03, 0), Props.Cream, {
 		Material = Enum.Material.Neon,
 		Transparency = 1,
@@ -254,9 +269,12 @@ local function twoThousand(stage: Stage)
 end
 
 return {
-	["The frame"] = theFrame,
-	["The lid"] = theLid,
-	["Ring light"] = ringLight,
-	["The studio"] = theStudio,
-	["Two thousand"] = twoThousand,
+	Shots = {
+		["The frame"] = theFrame,
+		["The lid"] = theLid,
+		["Ring light"] = ringLight,
+		["The studio"] = theStudio,
+		["Two thousand"] = twoThousand,
+	},
+	Ahead = { Things = { Dome = makeDome, Halo = makeHalo }, Sets = { "Lid" } },
 }

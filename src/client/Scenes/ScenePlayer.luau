@@ -374,6 +374,19 @@ function ScenePlayer.opens(slot: number): boolean
 	return false
 end
 
+-- Whose scene somebody here is in or will be drawn into, and which one: what it needs can be made in time.
+function ScenePlayer.coming(): (string?, string?)
+	if own then
+		return own.Owner, own.Name
+	end
+	for _, scene in playing do
+		if scene.Slot then
+			return scene.Owner, scene.Name
+		end
+	end
+	return nil, nil
+end
+
 -- The slot of the domain that the running scene opens.
 function ScenePlayer.slot(): number?
 	return if own then own.Slot else nil

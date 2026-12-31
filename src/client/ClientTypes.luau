@@ -172,7 +172,13 @@ export type Stage = {
 export type PoseOptions = { At: number?, Speed: number?, Fade: number?, Mirror: boolean?, From: number? }
 
 -- client/Characters/<Id>/Stage.luau: by scene, then by the Name of the shot. A shot without an entry just plays its camera.
+-- `Ahead` in it isn't a scene: what is made before a scene begins, by scene (Scenes/Shelf).
 export type Stages = { [string]: { [string]: (Stage) -> () } }
+
+-- Makes something with many parts, outside the world, and calls rest(parts) after every few of them. What has to go
+-- again goes into maid.
+export type AheadMaker = (maid: Maid, rest: (parts: number) -> ()) -> any
+export type Ahead = { Things: { [string]: AheadMaker }, Sets: { string } }
 
 -- client/Characters/<Id>/World.luau: a domain interior.
 export type World = {

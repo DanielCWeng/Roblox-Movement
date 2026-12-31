@@ -15,6 +15,8 @@ local Interior = require("./Interior")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local OwnMail = require("../Control/OwnMail")
 local ScenePlayer = require("./ScenePlayer")
+local Shelf = require("./Shelf")
+local Vitals = require("../Vitals")
 
 local HOLD = Config.Fight.Scenes.SkipHoldSeconds
 
@@ -60,6 +62,17 @@ local on: { [string]: (any) -> () } = {
 	end,
 }
 
+-- What the next scene needs is made while there is time: G is ready, or somebody nearby is opening a domain.
+local function shelve()
+	local owner, scene = ScenePlayer.coming()
+	local vitals = Vitals.read()
+	if not owner and (vitals.Awaken.Ready or vitals.Awaken.DomainReady) then
+		owner = vitals.Character
+		scene = if vitals.Awaken.Ready then "Awakening" else "Domain"
+	end
+	Shelf.prepare(owner, scene)
+end
+
 local function skip(dt: number)
 	local holds = UserInputService:IsKeyDown(Enum.KeyCode.Space)
 		or UserInputService:IsGamepadButtonDown(Enum.UserInputType.Gamepad1, Enum.KeyCode.ButtonA)
@@ -104,6 +117,7 @@ return {
 		RunService:BindToRenderStep("Scenes", Enum.RenderPriority.Camera.Value + 1, function(dt)
 			skip(dt)
 			ScenePlayer.step()
+			shelve()
 		end)
 		RunService.Heartbeat:Connect(ScenePlayer.watchdog)
 		RunService.Heartbeat:Connect(DomainWatch.step)

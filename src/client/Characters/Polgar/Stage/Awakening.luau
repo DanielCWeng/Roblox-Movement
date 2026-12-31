@@ -9,8 +9,10 @@ local Impacts = require("./Impacts")
 local Look = require("../Look")
 local Pieces = require("../../../Model/Pieces")
 local Props = require("./Props")
+local Shelf = require("../../../Scenes/Shelf")
 
 type Stage = ClientTypes.Stage
+type Row = { Folder: Folder, Kings: { Paper } }
 type Paper = { Low: { Bit }, High: { Bit }, At: CFrame }
 type Bit = { Part: BasePart, From: CFrame }
 
@@ -25,11 +27,10 @@ local function kingAt(i: number): number
 	return FIRST - (i - 1) * APART
 end
 
--- Made once and kept for the scene: each king in two halves, that can go their own ways.
-local function row(stage: Stage): { Paper }
-	if stage.Memory.Row then
-		return stage.Memory.Row
-	end
+-- Each king in two halves, that can go their own ways.
+local function makeRow(maid: ClientTypes.Maid, rest: (number) -> ()): Row
+	local folder = Instance.new("Folder")
+	maid:Add(folder)
 	local list: { Paper } = {}
 	for i = 1, KINGS do
 		local model =
@@ -42,12 +43,21 @@ local function row(stage: Stage): { Paper }
 				table.insert(half, { Part = part, From = part.CFrame })
 			end
 		end
-		model.Parent = stage.Folder.Parent
-		stage.SceneMaid:Add(model)
+		model.Parent = folder
 		list[i] = king
+		rest(#king.Low + #king.High)
 	end
-	stage.Memory.Row = list
-	return list
+	return { Folder = folder, Kings = list }
+end
+
+-- Kept for the whole scene.
+local function row(stage: Stage): { Paper }
+	if not stage.Memory.Row then
+		local made: Row = Shelf.thing("Row", makeRow, stage.SceneMaid)
+		made.Folder.Parent = stage.Folder.Parent
+		stage.Memory.Row = made.Kings
+	end
+	return stage.Memory.Row
 end
 
 local function put(stage: Stage, bits: { Bit }, at: CFrame)
@@ -225,4 +235,7 @@ local function gold(stage: Stage)
 	end)
 end
 
-return { Thirteen = thirteen, ["And a half"] = andAHalf, Gold = gold }
+return {
+	Shots = { Thirteen = thirteen, ["And a half"] = andAHalf, Gold = gold },
+	Ahead = { Things = { Row = makeRow }, Sets = { "Olympiad" } },
+}

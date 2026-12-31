@@ -259,8 +259,8 @@ return Types.character({
 			Hint = "The same lunge. Press again, up to three times, and turn between them.",
 			Kind = "BestAndBest",
 			Startup = 10,
-			Active = 8,
-			Recovery = 16,
+			Active = 11, -- 3 longer than the way: on the server a player's body arrives late
+			Recovery = 13,
 			Cooldown = 12,
 			Hit = {
 				Damage = 6,
@@ -279,8 +279,8 @@ return Types.character({
 			Hint = "And the same again.",
 			Kind = "BestAndBest",
 			Startup = 9,
-			Active = 8,
-			Recovery = 16,
+			Active = 11,
+			Recovery = 13,
 			Hit = {
 				Damage = 6,
 				Stun = 44,
@@ -297,8 +297,8 @@ return Types.character({
 			Hint = "The line closes.",
 			Kind = "BestAndBest",
 			Startup = 10,
-			Active = 8,
-			Recovery = 18,
+			Active = 11,
+			Recovery = 15,
 			Hit = {
 				Damage = 6,
 				Down = 50,

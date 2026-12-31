@@ -17,10 +17,19 @@ local WORTH = {
 	Fischer = { TheQueen = 15, BackRoom = 9, SwapPiece = 1.5, BestByTest = 11 },
 	Niemann = { FlickedPawn = 10, FoldingBoards = 12, SpeaksForItself = 12, GrandEntrance = 14, NoComment = 8 },
 	Polgar = { Hook = 11 },
+	Botez = { SoundCheck = 11, Clap = 2 },
 }
 -- Passives and speed, as a share on top. Magnus pays for his health: slower on foot, slower fists, bigger body.
-local EXTRA =
-	{ Gotham = 0.03, Witty = 0.08, Magnus = -0.08, Hikaru = 0.1, Fischer = 0.1, Niemann = 0.05, Polgar = 0.06 }
+local EXTRA = {
+	Gotham = 0.03,
+	Witty = 0.08,
+	Magnus = -0.08,
+	Hikaru = 0.1,
+	Fischer = 0.1,
+	Niemann = 0.05,
+	Polgar = 0.06,
+	Botez = 0.08,
+}
 
 local ALLOWED = 0.12
 

@@ -87,11 +87,9 @@ return function(T)
 						T.truthy(moves[name].Cooldown, `{name} has no cooldown`)
 					end
 				end
-				if character.Id == "Fischer" then
-					for _, piece in character.Styles do
-						for _, name in piece.Slots do
-							T.truthy(moves[name].Cooldown, name)
-						end
+				for _, style in character.Styles or {} do
+					for _, name in style.Slots do
+						T.truthy(moves[name] and moves[name].Cooldown, name)
 					end
 				end
 			end)
@@ -173,13 +171,13 @@ return function(T)
 	end
 
 	T.describe("Roster", function()
-		T.it("has seven places in the character select, each taken once", function()
+		T.it("gives everybody a place of their own in the character select", function()
 			local taken = {}
 			for id, character in Roster.All do
+				T.truthy(character.Order, `{id} has no place`)
 				T.falsy(taken[character.Order], id)
 				taken[character.Order] = id
 			end
-			T.eq(#taken, 7)
 		end)
 	end)
 end

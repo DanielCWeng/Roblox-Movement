@@ -400,6 +400,7 @@ return Types.character({
 		Niemann = "Okay, that entrance was good.",
 		Hikaru = "I'm better at being me.",
 		Polgar = "Okay, she's actually fast.",
+		Botez = "Two against one? That's a normal Tuesday.",
 	},
 	Emotes = {
 		{ Id = "ArrowDoodle", Name = "Just One Arrow", Hint = "It is never just one." },

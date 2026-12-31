@@ -111,6 +111,14 @@ local Goods: { Good } = {
 	costume("Fischer", "Brown Suit", "The other good one.", { 206, 190, 168 }, { 96, 60, 40 }, { 40, 32, 28 }),
 	costume("Niemann", "Second Night", "Sold out as well.", { 130, 232, 214 }, { 232, 90, 90 }, { 20, 30, 50 }),
 	costume("Polgar", "Blue Thread", "For the long evenings.", { 74, 128, 206 }, { 232, 206, 150 }, { 22, 30, 54 }),
+	costume(
+		"Botez",
+		"Swapped Hoodies",
+		"They took each other's. Again.",
+		{ 60, 190, 214 },
+		{ 246, 176, 66 },
+		{ 26, 32, 58 }
+	),
 }
 
 return Goods

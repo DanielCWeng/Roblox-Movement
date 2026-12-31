@@ -380,6 +380,7 @@ return Types.character({
 		Witty = "Please don't sacrifice that. It's a horse!",
 		Gotham = "You there! Nice jacket.",
 		Polgar = "Tell me that rook is safe. It isn't, is it?",
+		Botez = "Two of you? That's not in my course!",
 	},
 	Emotes = {
 		{ Id = "FaceInHands", Name = "Face in Hands", Hint = "After a blunder. Yours or theirs." },

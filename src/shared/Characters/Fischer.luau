@@ -415,6 +415,7 @@ return Types.character({
 		Hikaru = "Slow down. It's correct at any speed.",
 		Fischer = "There's only one chair.",
 		Polgar = "Fine. No odds this time.",
+		Botez = "One chair. One player. Decide.",
 	},
 	Emotes = {
 		{ Id = "ChairSpin", Name = "The Good Chair", Hint = "He had it flown in." },

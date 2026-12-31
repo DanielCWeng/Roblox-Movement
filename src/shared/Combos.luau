@@ -115,6 +115,23 @@ local Combos: { [string]: { Route } } = {
 			Note = "Ten hits for the sheet in one go.",
 		},
 	},
+	Botez = {
+		{
+			Name = "In time",
+			Steps = { "SoundCheck", "P1", "P2", "P3", "RoundOne" },
+			Note = "The waves come a beat apart, and so can your punches: watch the ring at her feet.",
+		},
+		{
+			Name = "Change places",
+			Steps = { "P1", "P2", "P3", "Clap", "AllIn" },
+			Note = "Clap the moment the third punch lands. She comes in from the other side.",
+		},
+		{
+			Name = "Both of us",
+			Steps = { "CatchHer", "P1", "P2", "P3", "BothSides" },
+			Note = "Every hit by the other one of the two lights a lamp.",
+		},
+	},
 }
 
 return Combos

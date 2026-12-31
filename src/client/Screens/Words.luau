@@ -76,6 +76,7 @@ Words.Refused = {
 	Missing = "Not on the board",
 	Traded = "Traded off",
 	KingTooFar = "Your king is too far away",
+	SisterDown = "Your sister has to get up first",
 	NotDown = "You are standing",
 	Dead = "",
 	Menu = "Close the menu first",

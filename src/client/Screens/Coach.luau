@@ -34,6 +34,7 @@ local SQUARE, GAP = 50, 14
 local SQUARE_COMPACT, GAP_COMPACT = 44, 10
 local PIP = 9
 local TEXT = 104 -- wide, to the left of the squares; on a phone over them, where the bar and the thumb leave no room beside
+local LINE, LINE_UP = 18, 10 -- how high the line is, and how far over the squares
 local OVER_CLOCK = 48 -- a phone held sideways has the chess clock at the end of the row, once it is there
 local WAITING = 0.3 -- how see-through the line gets while a skill of it is cooling down
 local POP = 1.3
@@ -162,15 +163,19 @@ function Coach.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): 
 		Size = UDim2.fromOffset(4 * (size + gap) - gap, size),
 		Parent = root,
 	})
-	local line = Write.over(frame, "", {
-		Name = "Line",
-		TextSize = Look.Small,
-		TextWrapped = not small,
-		TextXAlignment = if small then Enum.TextXAlignment.Center else Enum.TextXAlignment.Right,
-		AnchorPoint = if small then Vector2.new(0.5, 1) else Vector2.new(1, 0),
-		Position = if small then UDim2.new(0.5, 0, 0, -10) else UDim2.fromOffset(-gap, 0),
-		Size = if small then UDim2.fromOffset(TEXT * 2, 18) else UDim2.new(0, TEXT, 1, 0),
-	})
+	local line = Write.over(frame, "", { Name = "Line", TextSize = Look.Small })
+	-- While the row is away the line stands in its place.
+	local function layLine(waits: boolean)
+		local isBeside = not small and not waits
+		line.TextWrapped = isBeside
+		line.TextXAlignment = if isBeside then Enum.TextXAlignment.Right else Enum.TextXAlignment.Center
+		line.AnchorPoint = if isBeside then Vector2.new(1, 0) else Vector2.new(0.5, 1)
+		line.Size = if isBeside then UDim2.new(0, TEXT, 1, 0) else UDim2.fromOffset(TEXT * 2, LINE)
+		line.Position = if isBeside
+			then UDim2.fromOffset(-gap, 0)
+			elseif waits then UDim2.fromScale(0.5, 1)
+			else UDim2.new(0.5, 0, 0, -LINE_UP)
+	end
 	local row = Make("Frame", { Name = "Row", Size = UDim2.fromScale(1, 1), Parent = frame })
 	local squares: { Square } = {}
 	local whose, looks = "", ""
@@ -191,6 +196,7 @@ function Coach.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): 
 			frame.Size = UDim2.fromOffset(#groups * (size + gap) - gap, size)
 		end
 		frame.Position = place(shape)
+		ComboCoach.Top = size - frame.Position.Y.Offset + if small then LINE_UP + LINE else 0
 		local isLit = ComboCoach.Lit ~= nil
 		local waits = route.Done == 0 and not isLit and ComboCoach.ReadyIn > 0.05
 		line.Text = if waits
@@ -198,9 +204,7 @@ function Coach.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): 
 			else Words.coachLine((Mine.get("Combos")[whose] or 0) + 1, TIMES)
 		line.TextTransparency = if waits then WAITING else 0
 		row.Visible = not waits
-		if small then
-			line.Position = if waits then UDim2.fromScale(0.5, 1) else UDim2.new(0.5, 0, 0, -10)
-		end
+		layLine(waits)
 		local now = `{route.Done}/{route.Broke}/{isLit}`
 		if now ~= looks then
 			looks = now

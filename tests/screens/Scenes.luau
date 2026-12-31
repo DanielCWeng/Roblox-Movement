@@ -83,6 +83,10 @@ return {
 			visit:run(function(game)
 				game.Events.Said:Fire(game.Bodies.mine(), "THE ROOOOK!", 4)
 			end)
+			visit.Stage:advance(0.2)
+			visit:run(function(game)
+				game.Events.Refused:Fire("M1", "Stunned")
+			end)
 		end,
 	},
 	{

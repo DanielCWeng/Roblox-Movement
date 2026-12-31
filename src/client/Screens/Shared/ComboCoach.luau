@@ -33,6 +33,7 @@ local ComboCoach = {
 	Route = nil :: Route.Route?,
 	Lit = nil :: string?, -- the button to press now
 	ReadyIn = 0, -- seconds until all its skills are there again
+	Top = 0, -- how high over the lower edge Screens/Coach reaches, in design pixels
 	Landed = Signal.new() :: Signal.Signal<Route.Route, number>, -- done; and how often by now
 }
 
@@ -70,6 +71,11 @@ function ComboCoach.teaches(): boolean
 	local id = route.Character.Id
 	local with = Mine.with(id)
 	return times(id) < RULES.Times and with.Knockouts + with.Falls < RULES.Fights and not Now.State.InDuel
+end
+
+-- What else stands over the health bar stays above this.
+function ComboCoach.reach(): number
+	return if ComboCoach.teaches() then ComboCoach.Top else 0
 end
 
 local function someoneWithin(studs: number): boolean

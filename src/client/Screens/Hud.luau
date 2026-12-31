@@ -40,7 +40,7 @@ type Plan = {
 	Eval: { X: number, Y: number, Width: number, Height: number, Lying: boolean }, -- lower left corner
 	Slate: { X: number, Y: number }, -- middle of its lower edge
 	Clock: { X: number, Y: number, Small: boolean }, -- lower right corner
-	Signs: { X: number, Y: number }, -- lower left corner of the row of statuses
+	Signs: { X: number, Y: number, CoachX: number? }, -- lower left corner of the row of statuses; CoachX: right of the Coach
 	Passive: { X: number, Y: number }, -- lower right corner
 }
 
@@ -95,7 +95,7 @@ local function plan(shape: Shape.Shape): Plan
 		Eval = { X = -ROW / 2 - 50, Y = -16, Width = 38, Height = skills + 26, Lying = false },
 		Slate = { X = -ROW / 2 - 50 + 7, Y = -16 - skills - 26 - CAPTION }, -- clear of the signs
 		Clock = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -16, Small = false },
-		Signs = { X = -ROW / 2, Y = -skills - 52 },
+		Signs = { X = -ROW / 2, Y = -skills - 52, CoachX = 136 },
 		Passive = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -skills - 14 },
 	}
 end
@@ -190,12 +190,13 @@ local function statusRow(cluster: Frame, at: Plan): (list: { { Id: string, Secon
 	local row = Make("Frame", {
 		Name = "Statuses",
 		AnchorPoint = Vector2.new(0, 1),
-		Position = UDim2.new(0.5, at.Signs.X, 1, at.Signs.Y),
 		Size = UDim2.fromOffset(200, 34),
 		Parent = cluster,
 	}, { Lay.row(6) })
 	local signs: { [string]: StatusSign.StatusSign } = {}
 	return function(list)
+		local x = if at.Signs.CoachX and ComboCoach.teaches() then at.Signs.CoachX else at.Signs.X
+		row.Position = UDim2.new(0.5, x, 1, at.Signs.Y)
 		local seen: { [string]: boolean } = {}
 		for i, status in list do
 			if i > STATUSES then
@@ -293,10 +294,10 @@ local function refusals(cluster: Frame, at: Plan, maid: ClientTypes.Maid, shaken
 		Name = "Refused",
 		TextSize = Look.Body,
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, at.Health.X, 1, at.Signs.Y - 38),
 		Size = UDim2.fromOffset(320, 24),
+		Visible = false,
 	})
-	local homes = { [line] = line.Position } :: { [GuiObject]: UDim2 }
+	local homes = {} :: { [GuiObject]: UDim2 }
 	for _, object in shaken :: { [string]: GuiObject } do
 		homes[object] = object.Position
 	end
@@ -306,6 +307,9 @@ local function refusals(cluster: Frame, at: Plan, maid: ClientTypes.Maid, shaken
 		if hammered or not Hud.Shows(Now.State) then
 			return
 		end
+		local up = math.max(38 - at.Signs.Y, ComboCoach.reach() + 4) -- over the statuses, and over the Coach
+		homes[line] = UDim2.new(0.5, at.Health.X, 1, -up)
+		line.Position = homes[line]
 		local object = shaken[button] or line
 		Motion.shake(object, homes[object])
 		local now = os.clock()

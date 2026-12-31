@@ -22,6 +22,8 @@ local Theme = require("./Kit/Theme")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
+local OVER_COACH = 34 -- over Screens/Coach, with room for one line of Screens/Hud in between
+local BELOW_SAFE = 22 -- on a phone this screen begins lower than theirs: under the safe area
 local BAR = 0.11 -- of the height, each
 local TITLE_SECONDS = 1.7
 local SECONDS_PER_LETTER, LEAST_SECONDS = 0.055, 1.6
@@ -53,6 +55,7 @@ end
 -- Outside of scenes: above the HUD; next to an open menu; under the top edge while the K.O. card is up.
 local function place(shape: Shape.Shape): UDim2
 	local now = Now.State
+	local overCoach = ComboCoach.reach() + OVER_COACH + if shape.Touch then BELOW_SAFE else 0
 	if Column.isUsed(shape, now) then
 		return UDim2.fromOffset(Column.width(shape) / 2, shape.Top + 170)
 	elseif now.PageKind == "Whole" and shape.Portrait then
@@ -62,9 +65,9 @@ local function place(shape: Shape.Shape): UDim2
 	elseif now.Phase == "KnockedOut" then
 		return UDim2.new(0.5, 0, 0, 200)
 	elseif shape.Compact and not shape.Portrait then
-		return UDim2.new(0.44, 0, 1, if ComboCoach.teaches() then -190 else -150) -- left of the skills, over the Coach
+		return UDim2.new(0.44, 0, 1, -math.max(150, overCoach)) -- left of the skills
 	end
-	return UDim2.new(0.5, 0, 1, if shape.Portrait then -410 else -250)
+	return UDim2.new(0.5, 0, 1, -math.max(if shape.Portrait then 410 else 250, overCoach))
 end
 
 function Subtitles.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()

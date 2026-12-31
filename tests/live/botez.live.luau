@@ -5,6 +5,7 @@ local Data = require("../../src/shared/Characters/Botez")
 
 local Vector3 = roblox.Vector3
 local ENEMIES = require("../Roster").Ids
+local STEERED = Data.Awakening.Params.SteeredPart -- what a blow on her costs them both
 local BEAT = Data.Passive.Params.BeatSeconds
 
 return function(T)
@@ -672,7 +673,7 @@ return function(T)
 				local before = to.State.hp
 				deal(from, to, { Damage = 4, Stun = 2 }, "M1_4")
 				local taken = before - to.State.hp
-				T.near(taken, if guestsHit then 2.5 else 5, 1.3)
+				T.near(taken, if guestsHit then 5 * STEERED else 5, 1.3)
 			end
 		end)
 

@@ -12,7 +12,7 @@ Her impact frames are made of spots.
 - **Our version:** No oath, no sign of the fingers. She calls, as cows are called home up there: high, and very far.
 - **Everybody else sees:** A green hill mown in squares, a red cottage near its top with smoke coming out of it, and on the very top a cow, eating.
 - **In a clash:** her half has grass, the lake, the sun and two cows; the seam is a fence.
-- **Marks the server keeps (full / short):** the world changes 1.25 / 1.25, the guaranteed effect starts 6.2 / 2.4, everybody can move 7.6 / 2.45
+- **Marks the server keeps (full / short):** the world changes 1.75 / 1.45, the guaranteed effect starts 6.2 / 2.4, everybody can move 7.6 / 2.45
 - **Short version:** shot 1 (1.25 s), shot 2 (0.7 s), shot 3 (0.5 s), shot 6 (0.4 s)
 
 | # | Time | Shot | Figures | World | Sound | Words |

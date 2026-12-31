@@ -4,7 +4,9 @@
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
+local Evening = require("../World/Evening")
 local Fx = require("../../../Fx/Fx")
+local Light = require("../../../Scenes/Light")
 local Look = require("../Look")
 local Marks = require("../../../Scenes/Marks")
 local Moves = require("../Cow/Moves")
@@ -41,6 +43,7 @@ local function sheCalls(stage: Stage)
 end
 
 -- Nobody is there. One lane after the other falls, from here to the lake, and what was a field is a board.
+local LIGHT = "Mown"
 local FIRST, EACH, TAKES = 0.1, 0.085, 0.42
 
 local function mown(stage: Stage)
@@ -52,6 +55,11 @@ local function mown(stage: Stage)
 	if not stage.Close then
 		return
 	end
+	-- We see the meadow half a second before we are in it: until then the server may still say that nobody came along.
+	Light.push(LIGHT, Evening)
+	stage.Maid:Add(function()
+		Light.pop(LIGHT)
+	end)
 	local reach = LANES * CELL / 2
 	local strips: { { Part: BasePart, X: number, At: number } } = {}
 	for lane = 1, LANES do

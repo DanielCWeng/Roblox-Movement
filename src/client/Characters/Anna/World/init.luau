@@ -4,6 +4,7 @@
 local Bodies = require("../../Bodies")
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
+local Evening = require("@self/Evening")
 local Fx = require("../../Fx/Fx")
 local Look = require("./Look")
 local Meadow = require("@self/Meadow")
@@ -114,17 +115,7 @@ end
 
 return {
 	Build = build,
-	Lighting = {
-		Ambient = Color3.fromRGB(168, 150, 140),
-		OutdoorAmbient = Color3.fromRGB(168, 150, 140),
-		Brightness = 2.5,
-		ClockTime = 16.4,
-		EnvironmentDiffuseScale = 0.2,
-		EnvironmentSpecularScale = 0.1,
-		Atmosphere = false,
-		Bloom = { Intensity = 0.4, Size = 22, Threshold = 1.5 },
-		ColorCorrection = { Contrast = 0.08, Saturation = 0.08, TintColor = Color3.fromRGB(255, 244, 226) },
-	},
+	Lighting = Evening,
 	Cues = Cues,
 	Shell = Shell,
 	Break = falls,

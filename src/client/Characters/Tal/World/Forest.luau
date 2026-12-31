@@ -8,7 +8,6 @@
 local Bodies = require("../../../Bodies")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
-local Look = require("../Look")
 local Night = require("./Night")
 local Numbers = require("../../../Screens/Kit/Numbers")
 local Paper = require("../../../Fx/Paper")

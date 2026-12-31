@@ -20,7 +20,8 @@ local DEEP = 6.5 -- studs under the floor it comes from
 local EARS_FROM = 0.45 -- of the wait: from here on one sees who it is
 local EARS = 2.7 -- studs out of the mud with only ears and eyes
 local BUBBLES, REEDS = 7, 7
-local MUD = { Color = Look.Mud }
+-- Smooth, it mirrored the sky and lay there like a sheet of steel.
+local MUD = { Color = Look.Mud, Material = Enum.Material.Mud }
 local WET = Color3.fromRGB(52, 46, 34)
 local REED = Color3.fromRGB(74, 112, 66)
 
@@ -58,7 +59,7 @@ local function marsh(cue: Cue)
 			Pool.give(part)
 		end
 	end)
-	local pool, wet = take("Cylinder", MUD), take("Cylinder", { Color = WET })
+	local pool, wet = take("Cylinder", MUD), take("Cylinder", { Color = WET, Material = Enum.Material.Mud })
 	local isSimple = Look.isSimple(middle)
 	local bubbles, reeds = {}, {}
 	for i = 1, if isSimple then 3 else BUBBLES do

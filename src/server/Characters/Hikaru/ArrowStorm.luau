@@ -1,6 +1,6 @@
 --!strict
 --[[
-	ArrowStorm: Fifteen Arrows. The fan lies on the floor for everybody to read, then the arrows go off from left to right.
+	ArrowStorm: Fifteen Arrows. They lie on the floor for everybody to read, then all of them go off as one beam.
 	One arrow is enough for anybody: the others pass them by. If he is hit before, the rest of them stay chalk.
 ]]
 

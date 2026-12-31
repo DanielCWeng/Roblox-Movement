@@ -50,6 +50,7 @@ local THICK, CORE, HEAD, BEAM_UP = 7, 3.4, 2.8, 2.6 -- studs
 local POINT = 9 -- studs that its point is ahead of the beam
 local FLIES, STAYS = 0.12, 0.62 -- shares of its time, until it has arrived and until it closes
 local SECONDS = 0.55
+local AHEAD = 4 -- frames before the hit: the hit stops him, and the arrow has to be there for it
 
 local function hugeArrow(at: CFrame, length: number)
 	local function tube(color: Color3, transparency: number): BasePart
@@ -108,7 +109,7 @@ local function arrowFan(cue: Cue)
 			Fx.arrow(from, to, 0.55, fires - born + 0.1, color)
 		end)
 	end
-	cue:Wait(warn)
+	cue:Wait(warn - AHEAD)
 	hugeArrow(floor * CFrame.new(0, BEAM_UP, -2), length - 2)
 	if cue.Mine then
 		Fx.speedLines(0.5, 0.35)

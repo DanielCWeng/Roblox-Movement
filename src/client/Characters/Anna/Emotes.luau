@@ -12,6 +12,7 @@ local Fx = require("../../Fx/Fx")
 local Hands = require("../../Moves/Hands")
 local Look = require("./Look")
 local Props = require("./Props")
+local Speech = require("../../Moves/Speech")
 
 type Cue = ClientTypes.Cue
 
@@ -205,10 +206,36 @@ local function win(cue: Cue)
 	to(ENDLESS)
 end
 
+local CLAPS = { 16, 30, 44, 58 }
+local SITS_DOWN = 26
+-- A duel lost. One of the two takes it well.
+local function goodSport(cue: Cue)
+	Costume.bell(cue.Body, false)
+	cue.Maid:Add(function()
+		Costume.bell(cue.Body, true)
+	end)
+	withCow(cue, CFrame.new(-2.7, 0, 0.6) * CFrame.Angles(0, math.rad(150), 0), function(frame)
+		local pose = CowMoves.blend(P.Rest, P.Sits, Look.smooth((frame - SITS_DOWN) / 22))
+		return CowMoves.plus(pose, { Neck = { 0, 0, 0 }, Head = { 0, 10 * during(frame, 140, 190, 14), 0 } })
+	end)
+	local to = steps(cue)
+	for i, at in CLAPS do
+		to(at)
+		Look.sound("Claps", cue.Body.Root)
+		if i == 2 then
+			Speech.line(cue.Body, "Knockout")
+		end
+	end
+	to(150)
+	Look.sound("SmallMoo", cue.Body.Root, { Pitch = 0.8 })
+	to(ENDLESS)
+end
+
 return {
 	Handshake = { Pose = "Handshake", Loop = true, Effect = handshake },
 	BellSolo = { Pose = "BellSolo", Effect = bellSolo },
 	GroomTheCow = { Pose = "GroomTheCow", Loop = true, Effect = groomTheCow },
 	Picnic = { Pose = "Picnic", Loop = true, Effect = picnic },
 	Win = { Pose = "Win", Effect = win },
+	Lose = { Pose = "GoodSport", Loop = true, Effect = goodSport }, -- after a duel she has lost
 }

@@ -217,6 +217,45 @@ local Win = clip(200, {
 	{ 200, TOGETHER, "InOut" },
 }, { Faces = { { 0, "Calm" }, { 20, "Shout" }, { 46, "Grin" } } })
 
+-- A duel lost: she claps for whoever has won it, and means it. Then an arm on the cow, who has sat down with her back to all this.
+local OPEN = stands({
+	Root = { -3, 0, 0, 0, -0.05, 0 },
+	Waist = { 2, 0, 0 },
+	Look = { 4, 0, 5 },
+	LeftHand = { -0.75, 4.1, -1.35, -0.9, -0.6, 0.2 },
+	RightHand = { 0.75, 4.1, -1.35, 0.9, -0.6, 0.2 },
+})
+local MEET = with(OPEN, {
+	LeftHand = { -0.16, 4.05, -1.5, -0.9, -0.6, 0.2 },
+	RightHand = { 0.16, 4.15, -1.5, 0.9, -0.6, 0.2 },
+})
+local ON_HER = stands({
+	Root = { 0, 12, 7, -0.2, -0.06, 0 },
+	Waist = { 2, 0, 3 },
+	Look = { 0, -10, -6 },
+	LeftHand = { -1.9, 4.5, -0.35, -1, -0.2, 0.4 },
+	RightHand = { 0.95, 3.1, 0.1, 1, 0.1, 0.6 },
+	LeftFoot = { -0.4, 0, 0, 0, 6 },
+	RightFoot = { 0.35, -0.5, 0.05, -16, 24 },
+})
+local GoodSport = clip(260, {
+	{ 0, STANDS },
+	{ 10, OPEN, "InOut" },
+	{ 16, MEET, "In" },
+	{ 24, OPEN, "Out" },
+	{ 30, MEET, "In" },
+	{ 38, OPEN, "Out" },
+	{ 44, MEET, "In" },
+	{ 52, OPEN, "Out" },
+	{ 58, MEET, "In" },
+	{ 68, OPEN, "Out" },
+	{ 96, ON_HER, "InOut" },
+	{ 130, with(ON_HER, { Look = { -4, 38, -4 } }), "InOut" }, -- never mind, Rosa
+	{ 176, with(ON_HER, { Look = { -4, 38, 6 } }), "InOut" },
+	{ 206, ON_HER, "InOut" },
+	{ 260, ON_HER },
+}, { Faces = { { 0, "Grin" }, { 124, "Calm" }, { 200, "Grin" } } })
+
 -- For the card: the bell over her shoulder, and a hand that says hi.
 local Portrait = clip(60, {
 	{
@@ -239,5 +278,6 @@ return {
 	GroomTheCow = GroomTheCow,
 	Picnic = Picnic,
 	Win = Win,
+	GoodSport = GoodSport,
 	Portrait = Portrait,
 }

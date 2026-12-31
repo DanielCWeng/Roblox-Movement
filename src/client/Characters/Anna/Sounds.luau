@@ -194,6 +194,7 @@ return {
 		0
 	),
 	OfferTaken = fight({ { Ids = bell, Pitch = 1.8, Volume = 0.35 } }, 70, 0),
+	Claps = fight({ { Ids = wood, Pitch = 2.2, Volume = 0.35 } }, 60),
 	HandsMeet = fight({
 		{ Ids = wood, Pitch = 1.9, Volume = 0.6 },
 		{ Ids = bell, Pitch = 1.2, Volume = 0.45, Delay = 0.05 },

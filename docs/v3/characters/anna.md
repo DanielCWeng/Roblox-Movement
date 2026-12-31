@@ -152,7 +152,7 @@ Staging in [scenes/anna.md](../scenes/anna.md).
 | **Brush Her** | Long strokes; then behind the ear, which is what it is all about |
 | **Picnic** | A blanket, a basket, a bun. While she looks the other way there is one bun less, and nobody has seen anything |
 
-Win: a jump, one arm over the cow's neck, the bell in the air.
+Win: a jump, one arm over the cow's neck, the bell in the air. A duel lost (`Lose`): she claps for whoever has won it and means it; the cow has sat down with her back to all this.
 
 ## Titles
 

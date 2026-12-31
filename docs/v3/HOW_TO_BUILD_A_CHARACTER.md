@@ -22,6 +22,7 @@ read the log.
 | `.../Stage/` | What happens in front of those cameras | one file per scene |
 | `.../World/` | The inside of the domain, its shell, its half for the clash, private sets for scenes | 4 files |
 | `.../Emotes.luau` | Four emotes | 1 file |
+| `client/Screens/Signs/<Id>.luau`, and a head in `Signs/Heads` | The drawings on the buttons, and what they are known by in every list | 1 file, 12 lines |
 
 A folder with an `init.luau` works like a file; inside an `init.luau` its neighbours are `require("@self/Name")`. Files over 300 lines get split.
 

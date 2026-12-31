@@ -69,6 +69,9 @@ return function(T: any)
 					end
 				end
 				swung += if flew then 1 else 0
+				if i % 6 == 0 then
+					print(`    {i} flights, {swung} of them on a cord, {#wrong} wrong`)
+				end
 				local rest = fighter.Root.Position
 				if not walker:free(rest.X, rest.Y - 2.8, rest.Z) then
 					table.insert(wrong, `flight {i} from {at}: stuck at {rest}`)

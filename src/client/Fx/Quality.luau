@@ -69,7 +69,7 @@ function Quality.at(at: Vector3, small: boolean?): number
 	local limits = Quality.limits()
 	local far = 1 - 0.6 * math.clamp((distance - CLOSE) / (reach - CLOSE), 0, 1)
 	local full = math.max(Paper.count() / limits.LooseSquares, Pool.used() / limits.Parts)
-	local room = math.clamp(1.4 - full, 0.15, 1)
+	local room = math.clamp(1.3 - full, 0.08, 1)
 	return limits.Detail * far * math.min(room, crowd())
 end
 

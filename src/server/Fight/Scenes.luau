@@ -179,8 +179,10 @@ local function tellPlay(state: State, fighters: { Fighter }, audience: { Player 
 		end
 	end
 	local function send(player: Player, viewer: string)
+		local own = Fighters.ofPlayer(player)
 		Net.tell("Scene", { player }, {
 			Kind = "Play",
+			Fighter = own and own.Id, -- a body they may not have yet: then it waits there (client/Control/OwnMail)
 			Scene = scene.Id,
 			Owner = scene.Owner,
 			Name = scene.Name,

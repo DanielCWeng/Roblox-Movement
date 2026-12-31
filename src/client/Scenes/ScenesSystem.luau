@@ -13,6 +13,7 @@ local DomainWatch = require("./DomainWatch")
 local Events = require("../Events")
 local Interior = require("./Interior")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
+local OwnMail = require("../Control/OwnMail")
 local ScenePlayer = require("./ScenePlayer")
 
 local HOLD = Config.Fight.Scenes.SkipHoldSeconds
@@ -20,9 +21,16 @@ local HOLD = Config.Fight.Scenes.SkipHoldSeconds
 local heldFor = 0
 local fingers = 0
 
+local stopped: { [number]: boolean } = {} -- one can be over before we have the body it was for
+
 local on: { [string]: (any) -> () } = {
-	Play = ScenePlayer.play,
+	Play = function(message)
+		if not stopped[message.Scene] then
+			ScenePlayer.play(message)
+		end
+	end,
 	Stop = function(message)
+		stopped[message.Scene] = true
 		ScenePlayer.stop(message.Scene)
 	end,
 	Domain = function(message)
@@ -72,7 +80,11 @@ return {
 	init = function()
 		Net.listen("Scene", function(message: any)
 			local handler = on[message.Kind]
-			if handler then
+			if handler and message.Kind == "Play" and message.Fighter then
+				OwnMail.hold(message.Fighter, function()
+					handler(message)
+				end)
+			elseif handler then
 				handler(message)
 			end
 		end)

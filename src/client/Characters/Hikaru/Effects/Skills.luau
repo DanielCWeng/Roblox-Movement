@@ -14,6 +14,7 @@ local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
 local Poses = require("../Poses")
 local Shout = require("../../../Fx/Shout")
+local Swings = require("../../../Moves/Swings")
 local Timeline = require("../../../Fx/Timeline")
 local Words = require("../../../Screens/Words")
 
@@ -259,6 +260,8 @@ type Count = { Number: Look.Number, Hits: { [Body]: number }, Best: number }
 local counts: { [Body]: Count } = {}
 
 local FAN_EVERY = 1.5 -- frames, as often as he hits
+local ARC_EVERY = 4 -- frames: left and right in turn, past his own back
+local ARC: Swings.Style = { Color = MINT, Awake = AMBER, Radius = 4.8, Width = 0.75, Seconds = 0.11 }
 
 local function countText(count: Count, of: number)
 	count.Number.Text.Text = `{count.Best}/{of}`
@@ -282,9 +285,15 @@ local function bulletBrawl(cue: Cue)
 	cue:Wait(move.Startup)
 	-- Between the fists one sees the air is full of them.
 	local step = FAN_EVERY / math.clamp(cue.Detail * 1.3, 0.35, 1)
-	local gone = 0
+	local gone, arcs = 0, 0
 	while gone < move.Active do
 		local root = body.Root.CFrame
+		if gone >= arcs * ARC_EVERY then
+			arcs += 1
+			local side = if arcs % 2 == 0 then 1 else -1
+			local cut = { Up = 0.8, Roll = random:NextNumber(-45, 45), From = 115 * side, To = 5 * side }
+			Swings.cut(cue, ARC, { cut :: Swings.Cut })
+		end
 		local aim = root
 			* CFrame.new(random:NextNumber(-1.1, 1.1), random:NextNumber(-0.6, 1.5), -1.2)
 			* CFrame.Angles(random:NextNumber(-0.16, 0.2), random:NextNumber(-0.34, 0.34), 0)

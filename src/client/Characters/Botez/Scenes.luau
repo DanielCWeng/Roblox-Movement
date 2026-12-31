@@ -198,9 +198,9 @@ return {
 			{
 				Name = "Ours",
 				Seconds = 1.2,
-				From = { Pos = { 10, 17, -10 }, Look = { 0, 16, -3 }, Fov = 50, Roll = -6 },
+				From = { Pos = { 11, 16, -11 }, Look = { 0, 17.8, -3 }, Fov = 58, Roll = -6 },
 				Keys = {
-					{ At = 0.6, Pos = { 9, 17.4, -9 }, Look = { 0, 16, -3 }, Fov = 46, Roll = -4, Ease = "Out" },
+					{ At = 0.6, Pos = { 10, 16, -10 }, Look = { 0, 17.6, -3 }, Fov = 56, Roll = -4, Ease = "Out" },
 					{ At = 0.94, Pos = { 11, 2.4, -12 }, Look = { 0, 3.4, -4 }, Fov = 60, Roll = 4, Ease = "In" },
 					{ At = 1.2, Pos = { 11, 2.4, -12 }, Look = { 0, 3.4, -4 }, Fov = 56, Roll = 3, Ease = "Linear" },
 				},

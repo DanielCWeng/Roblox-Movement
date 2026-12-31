@@ -98,7 +98,8 @@ return function(T: any)
 		for _, ping in { 0, 0.2 } do
 			local duel = Duel.new({ ping = ping, distance = 12 })
 			duel.b:script("0.1 look:0, 0.2 W:2.5")
-			duel.a:script("0.1 lock:on, 0.2 Q+W, 0.2 W:2.5, 1.5 Q+W")
+			-- The strike of the first dash holds the runner until 1.4; with a slow line they are seen to run half a second later.
+			duel.a:script("0.1 lock:on, 0.2 Q+W, 0.2 W:2.5, 1.9 Q+W")
 			duel:run(2.6)
 			T.truthy(during(duel.a, "kind", "DashChase"), `no chase at {ping} s`)
 			clean(duel)

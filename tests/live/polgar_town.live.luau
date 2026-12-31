@@ -16,7 +16,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local FLIGHTS = tonumber(process.env.FLIGHTS) or 36
 local EDGE = Place.Table.HalfSize + Place.Table.RimWidth + 1
-local FEW = 0.25 -- of all tries at least: she looks anywhere, and in the middle of the Board and at the rim there is nothing
+local FEW = 0.25 -- of all tries at least: she looks anywhere, and at the rim there is nothing
 local INSIDE = Vector3.new(0.5, 1.5, 0.5)
 local WAYS_OFF = { "", ", 0.75 Space", ", 0.7 Q+W" }
 
@@ -48,6 +48,26 @@ return function(T: any)
 	end
 
 	T.describe("the cord in town", function()
+		T.it("holds on the lamps over the open Board, wherever she stands on it", function()
+			local at = Place.Board.Lamps.At
+			for _, try in { { 0, 0, at, at }, { 0, 0, -at, at }, { 44, -10, at, -at }, { -48, 48, -at, at } } do
+				local feet = Vector3.new(try[1], 0, try[2])
+				local toward = Vector3.new(try[3], 0, try[4])
+				cast:become(ann, "Polgar", CFrame.lookAt(feet, toward))
+				arena:frames(20)
+				ann:aim(toward + Vector3.new(0, 16, 0)) -- over their heads, not at the lamp itself
+				arena:frames(12)
+				ann:script("0 Three:0.9")
+				local far = 0
+				for _ = 1, 20 do
+					arena:frames(4)
+					if own.Cast and own.Cast.MoveId == "HookSwing" then
+						far = math.max(far, (own.Body.Root.Position - feet).Magnitude)
+					end
+				end
+				T.truthy(far > 15, `from {feet} she swings {far} studs`)
+			end
+		end)
 		T.it("carries her wherever there is a house, and never out of the map or into one", function()
 			local swung, wrong, corrected = 0, {}, 0
 			arena.stage:module(ann, "Shared.Net").listen("Body", function(message)

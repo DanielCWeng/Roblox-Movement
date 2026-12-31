@@ -67,7 +67,7 @@ return Types.character({
 			Startup = 24,
 			Active = 10,
 			Recovery = 22,
-			Cooldown = 15,
+			Cooldown = 13,
 			Family = "Area",
 			Hit = {
 				Damage = 14,
@@ -171,7 +171,7 @@ return Types.character({
 			Cooldown = 14,
 			Every = 10,
 			Hit = {
-				Damage = 2,
+				Damage = 2.5,
 				Stun = 40,
 				Stop = 3,
 				Guard = 9,

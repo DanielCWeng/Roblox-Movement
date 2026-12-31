@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Cape: his cape, four strips side by side, near-black outside and a chessboard inside. No physics: each plate follows the wind of a moment
+	Cape: his cape, four strips side by side, dark fir outside and a chessboard inside. No physics: each plate follows the wind of a moment
 	ago, the later the further down it is, so the same speed always gives the same picture. `wear` keeps it moving on a body;
 	`lay` puts it somewhere for scenes, whose copies of a body have nobody to move it. How far he holds it open is the attribute `Open`
 	of his model: 0 hangs, 1 stands out to both sides.

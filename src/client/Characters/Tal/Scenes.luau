@@ -211,9 +211,9 @@ return {
 			{
 				Name = "The last one comes home",
 				Seconds = 1.35,
-				From = { Pos = { -3.2, 3.7, -5 }, Look = { 0, 4, 0 }, Fov = 44, Roll = 2 },
+				From = { Pos = { -2.2, 4, -6.6 }, Look = { 0.3, 4.4, 0 }, Fov = 44, Roll = 2 },
 				Keys = {
-					{ At = 0.6, Pos = { -3, 3.8, -4.8 }, Look = { 0, 4, 0 }, Fov = 42, Roll = 2, Ease = "Linear" },
+					{ At = 0.6, Pos = { -2, 4.1, -6.3 }, Look = { 0.3, 4.4, 0 }, Fov = 42, Roll = 2, Ease = "Linear" },
 					{ At = 0.85, Pos = { 4.6, 2.2, 5.8 }, Look = { 0, 3.6, -3 }, Fov = 52, Roll = -2, Ease = "Hold" },
 					{ At = 1.35, Pos = { 4.3, 2.2, 5.4 }, Look = { 0, 3.5, -3 }, Fov = 50, Roll = -2, Ease = "Linear" },
 				},
@@ -266,8 +266,8 @@ return {
 			{
 				Name = "One year with it",
 				Seconds = 1.7,
-				From = { Pos = { -2.6, 3.8, -5.6 }, Look = { 0, 3.8, 0 }, Fov = 42, Roll = -2 },
-				To = { Pos = { -2, 3.9, -5 }, Look = { 0, 3.8, 0 }, Fov = 40, Roll = -1 },
+				From = { Pos = { -3.9, 5.7, -5.3 }, Look = { 0, 4.1, -0.4 }, Fov = 42, Roll = -2 },
+				To = { Pos = { -3.5, 5.7, -4.9 }, Look = { 0, 4.2, -0.4 }, Fov = 40, Roll = -1 },
 				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "InOut",
 				Out = "Cut",

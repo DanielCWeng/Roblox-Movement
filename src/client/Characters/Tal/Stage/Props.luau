@@ -18,8 +18,8 @@ Props.FACING = CFrame.Angles(0, math.pi, 0)
 Props.AWAY = CFrame.new(0, -60, 0)
 -- His shots on the map: the lamps have been turned down.
 Props.Evening = {
-	Brightness = -0.05,
-	Contrast = 0.18,
+	Brightness = 0.02,
+	Contrast = 0.09,
 	Saturation = -0.06,
 	TintColor = Color3.fromRGB(232, 236, 222),
 }

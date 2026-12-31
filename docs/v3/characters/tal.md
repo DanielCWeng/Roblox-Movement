@@ -27,7 +27,7 @@ Bored King (who takes) and of Quiet Prodigy (who waits).
 
 | | |
 |---|---|
-| Clothes | A dark suit the colour of aubergines, late 1950s, one button; ivory shirt, collar open, an ember-orange tie pulled loose. Over it a cape to the calves: nearly black fir outside, a **chessboard** inside, a thin ember seam along the hem, collar turned up |
+| Clothes | A dark suit the colour of aubergines, late 1950s, one button; ivory shirt, collar open, an ember-orange tie pulled loose. Over it a cape to the calves: dark fir outside, a **chessboard** inside, a thin ember seam along the hem, collar turned up |
 | Props | A brass watch chain across his waistcoat with four small pieces on it: pawn, knight, bishop, rook. Whatever he has given away is missing there, and everybody can see it |
 | Hair and face | Black hair that goes where it wants, one lock on the forehead, heavy brows, dark deep eyes, a smile with one corner |
 | Colours | Fir black, ivory, ember. The moon's pale green only in his forest |

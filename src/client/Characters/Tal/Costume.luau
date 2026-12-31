@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Night Magician's clothes: a dark checked suit of the late fifties, its tie pulled loose, a watch chain with four chess pieces on it, and a
-	cape: near-black outside, a chessboard inside, with a tall collar lined in ember. Wild dark hair, heavy straight brows, deep eyes.
+	cape: dark fir outside, a chessboard inside, with a tall collar lined in ember. Wild dark hair, heavy straight brows, deep eyes.
 	docs/v3/characters/tal.md
 ]]
 
@@ -53,7 +53,9 @@ Costume.Piece = "Knight"
 
 function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
 	local limbs = model :: any
-	local ember, cloth = colors.Main, colors.Ink
+	-- His ink is a letter's black. Cloth of it would be a hole in the picture wherever no light falls.
+	local h, sat, value = colors.Ink:ToHSV()
+	local ember, cloth = colors.Main, Color3.fromHSV(h, sat, math.min(1, value * 1.75))
 	-- Beside the limbs, not among them: an afterimage copies whatever is a direct part of the body.
 	local clothes = Instance.new("Folder")
 	clothes.Name = "Clothes"

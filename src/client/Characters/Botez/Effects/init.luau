@@ -9,7 +9,7 @@ for _, part in
 		require("@self/Decks") :: any,
 		require("@self/Drop") :: any,
 		require("@self/Cards") :: any,
-		require("@self/AllIn") :: any,
+		require("@self/EveryCard") :: any,
 		require("@self/Bluff") :: any,
 		require("@self/Gambit") :: any,
 		require("@self/LooseQueen") :: any,

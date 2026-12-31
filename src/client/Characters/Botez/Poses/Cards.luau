@@ -1,7 +1,7 @@
 --!nonstrict
 --[[
 	Big Sis's skills. Card Trick is one long line of the arm. The Bluff holds a sign up in one hand while the other one stays
-	where nobody can see it. All In is both hands and no plan B. Contact frames are the startups in shared/Characters/Botez.
+	where nobody can see it. Every Card is both hands and no plan B. Contact frames are the startups in shared/Characters/Botez.
 ]]
 
 local Clip = require("../../../Anim/Clip")
@@ -165,7 +165,7 @@ local BluffCalled = clip(54, {
 }, { Faces = { { 0, "Shock" }, { 32, "Hurt" }, { 48, "Calm" } } })
 
 ------------------------------------------------------------------------------------------------
--- All In
+-- Every Card
 ------------------------------------------------------------------------------------------------
 
 local GATHERS = {
@@ -190,7 +190,7 @@ local ALL_OF_IT = {
 	LeftFoot = { -0.5, -1.7, 0, 0, 6 },
 	RightFoot = { 0.5, 1.5, 0, -60, -8 },
 }
-local AllIn = clip(58, {
+local EveryCard = clip(58, {
 	{ 0, READY },
 	{ 10, GATHERS, "Out" },
 	{ 19, with(GATHERS, { Root = { 14, 24, 0, 0, -0.62, 0.55 } }), "InOut" },
@@ -216,5 +216,5 @@ return {
 	PlaysTower = PlaysTower,
 	PlaysHorse = PlaysHorse,
 	BluffCalled = BluffCalled,
-	AllIn = AllIn,
+	EveryCard = EveryCard,
 }

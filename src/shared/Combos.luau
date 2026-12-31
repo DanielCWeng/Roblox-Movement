@@ -140,7 +140,7 @@ local Combos: { [string]: { Route } } = {
 		},
 		{
 			Name = "Change places",
-			Steps = { "P1", "P2", "P3", "Clap", "AllIn" },
+			Steps = { "P1", "P2", "P3", "Clap", "EveryCard" },
 			Note = "Clap the moment the third punch lands. She comes in from the other side.",
 		},
 		{

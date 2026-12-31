@@ -1,7 +1,7 @@
 --!strict
 -- The sisters on the server: which behaviour does what, who is out, what they do together. Design: docs/v3/characters/botez.md
 
-local AllIn = require("@self/AllIn")
+local EveryCard = require("@self/EveryCard")
 local Alone = require("@self/Alone")
 local Bluff = require("@self/Bluff")
 local Cards = require("@self/Cards")
@@ -34,7 +34,7 @@ local Kit: FightTypes.Kit = {
 		Remix = Decks.remix,
 		CardTrick = Cards.throw,
 		TheBluff = Bluff,
-		AllIn = AllIn.run,
+		EveryCard = EveryCard.run,
 		Gambit = Queens.gambit,
 		DoubleGambit = Queens.double,
 		BothSides = Together.bothSides,

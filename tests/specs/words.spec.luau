@@ -51,6 +51,8 @@ local NEVER = {
 	"casino",
 	"bet",
 	"gamble",
+	"wager",
+	"poker",
 	"slot",
 	"jackpot",
 	"lottery",

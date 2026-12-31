@@ -67,7 +67,7 @@ x...........
 .ooooo.x.o.x
 .......xxxxx
 ............]],
-	AllIn = [[
+	EveryCard = [[
 o....oo....o
 .o........o.
 ..xxxxxxxx..

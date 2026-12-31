@@ -48,7 +48,7 @@ return Types.character({
 		},
 		Elder = {
 			Name = "Big Sis",
-			Slots = { "CardTrick", "TheBluff", "AllIn", "Gambit" },
+			Slots = { "CardTrick", "TheBluff", "EveryCard", "Gambit" },
 			M1 = { Shape = { Kind = "Box", Size = { 7, 7, 8.6 }, Offset = { 0, 0, -4.8 } }, Guard = 12 },
 		},
 	},
@@ -83,7 +83,7 @@ return Types.character({
 			Turns = 8, -- lamps: one for each blow that comes from the other sister than the last
 			TurnsDamage = 34,
 			TurnsDown = 60,
-			LastMoves = { "BothSides", "CatchHer", "RoundOne", "AllIn" },
+			LastMoves = { "BothSides", "CatchHer", "RoundOne", "EveryCard" },
 		},
 	},
 	Domain = {
@@ -283,10 +283,10 @@ return Types.character({
 			Active = 8,
 			Recovery = 20,
 		},
-		AllIn = {
-			Name = "All In",
-			Hint = "The whole deck at once. The less health she has, the harder it is, but that only once until you fall.",
-			Kind = "AllIn",
+		EveryCard = {
+			Name = "Every Card",
+			Hint = "Both hands full, thrown at once. The less health she has, the harder it is, but that only once until you fall.",
+			Kind = "EveryCard",
 			Startup = 24,
 			Active = 8,
 			Recovery = 26,
@@ -553,7 +553,7 @@ return Types.character({
 		TheDrop = "Wait for it...",
 		BluffCalled = "Okay, that was obvious.",
 		BluffLied = "You believed the sign?",
-		AllIn = "Everything I have!",
+		EveryCard = "Everything I have!",
 		CatchHer = "Catch!",
 		BothSides = "Left. No, my left!",
 		SisterDown = "Get up, get up!",
@@ -586,8 +586,8 @@ return Types.character({
 		{ Id = "OhNoMyQueen", Name = "Oh No. My Queen.", Task = "Miss with The Gambit 50 times", Goal = 50 },
 		{ Id = "InTime", Name = "In Time", Task = "Clap on the beat 100 times", Goal = 100 },
 		{
-			Id = "NobodyCalled",
-			Name = "Nobody Called It",
+			Id = "NobodySaw",
+			Name = "Nobody Saw It Coming",
 			Task = "Land 30 bluffs that the sign didn't show",
 			Goal = 30,
 		},
@@ -596,7 +596,7 @@ return Types.character({
 	Sparring = {
 		Range = 5,
 		Openers = { "SoundCheck", "RoundOne", "CardTrick" },
-		Punishes = { "RoundOne", "TheDrop", "AllIn", "Gambit" },
-		Finishers = { "RoundOne", "Gambit", "AllIn" },
+		Punishes = { "RoundOne", "TheDrop", "EveryCard", "Gambit" },
+		Finishers = { "RoundOne", "Gambit", "EveryCard" },
 	},
 })

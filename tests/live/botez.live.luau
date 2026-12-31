@@ -150,7 +150,7 @@ return function(T)
 			T.eq((arena:cast(a, "Clap", b)), true)
 			arena:finish(a, 40)
 			local full = b.State.hp
-			T.eq((arena:cast(a, "AllIn", b)), true)
+			T.eq((arena:cast(a, "EveryCard", b)), true)
 			arena:finish(a, 90)
 			assert(b.State.hp < full - 8, `the elder didn't arrive in time: {full - b.State.hp}`)
 		end)
@@ -363,7 +363,7 @@ return function(T)
 				block(other)
 			end)
 			assert(b.State.hp <= b.State.maxHp - 12, "the sign said tower, and it was the horse")
-			T.eq(deeds.NobodyCalled, 1)
+			T.eq(deeds.NobodySaw, 1)
 			local a, c = bluff(true, true, function(_, other)
 				block(other)
 			end)
@@ -371,27 +371,27 @@ return function(T)
 			assert(isOpen(a), "she stands open")
 		end)
 
-		T.it("All In is harder the less she has left, once", function()
+		T.it("Every Card is harder the less she has left, once", function()
 			local taken = {}
 			for i, share in { 1, 0.5, 0.2 } do
 				local a, b = pair(8, nil, "Elder")
 				arena:run(function()
 					a.State.hp = a.State.maxHp * share
 				end)
-				arena:cast(a, "AllIn", b)
+				arena:cast(a, "EveryCard", b)
 				arena:finish(a, 100)
 				taken[i] = b.State.maxHp - b.State.hp
 				if i == 3 then
 					arena:frames(120)
 					arena:run(function()
-						arena:get("Fight.Moves").cooldown(a, "AllIn", 0)
+						arena:get("Fight.Moves").cooldown(a, "EveryCard", 0)
 						b.State.hp = b.State.maxHp
 					end)
 					arena:run(function()
 						arena.fighters.place(b, arena.fighters.feet(a) * roblox.CFrame.new(0, 0, -8))
 					end)
 					arena:frames(20)
-					arena:cast(a, "AllIn", b)
+					arena:cast(a, "EveryCard", b)
 					arena:finish(a, 100)
 					taken[4] = b.State.maxHp - b.State.hp
 				end
@@ -706,7 +706,7 @@ return function(T)
 					"RoundOne",
 					"CardTrick",
 					"TheBluff",
-					"AllIn",
+					"EveryCard",
 					"Gambit",
 					"Clap",
 					"BothSides",

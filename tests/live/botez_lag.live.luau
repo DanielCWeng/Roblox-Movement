@@ -63,7 +63,7 @@ return function(T: any)
 			T.eq(d:problems(), "")
 		end)
 
-		T.it("three punches, a clap into the third, and All In still connects", function()
+		T.it("three punches, a clap into the third, and Every Card still connects", function()
 			local d = duel(5)
 			d.a:script("0.2 M1:1.05, 1.25 R, 1.45 Three")
 			d:run(3.4)
@@ -75,7 +75,7 @@ return function(T: any)
 			end
 			T.truthy(moves["M1_1:Younger"] or moves["M1_2:Younger"], "no punch landed: " .. Duel.text(d.b))
 			T.eq(d.a.fighter.Style, "Elder")
-			T.truthy(moves.AllIn, "All In didn't land: " .. Duel.text(d.a))
+			T.truthy(moves.EveryCard, "Every Card didn't land: " .. Duel.text(d.a))
 			T.eq(d:problems(), "")
 		end)
 

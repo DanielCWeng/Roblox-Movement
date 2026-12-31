@@ -33,6 +33,13 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - On a small phone the clock is no longer hidden behind the Block button.
 - With twenty people fighting in one place there are fewer pieces of effects in the air, above all afterimages and the Visitor's circles of light.
 - Leaping off the floor just before a blow lands no longer pulls you back.
+- Every punch leaves an arc in the air that its own player can see past their back, in the colours and at the speed of the character. Squeeze, Trade, Flicked Pawn and everything Quiet Prodigy draws can be seen from behind as well.
+- Jumping, rising, hanging and landing run into each other; nobody snaps from one pose into the next any more.
+- Whoever pulls themselves up a high ledge is no longer put back on the ground.
+- Everybody has a back now: hair, collars and hems are finished on all sides.
+- In the lesson an arrow hangs over the king it is about, and a sign points back to him. The first sparring partner is the Cold Warrior, not one's own double.
+- On a phone, good news waits until the lesson has finished speaking. Clicking very fast can no longer leave the block stuck.
+- Cheating: whoever ignores being put back is put back until it holds, and nobody hangs in the air.
 
 **Balance**
 - Knight Visitor: 102 health instead of 95, and his own king and his own beam hurt him half as much as before.

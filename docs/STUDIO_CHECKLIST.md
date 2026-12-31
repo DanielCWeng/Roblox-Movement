@@ -1,75 +1,83 @@
 # Fifteen minutes in Studio
 
-For Daniel. Everything here is something no test can tell: whether it feels, looks and sounds right. Tick what is good, and
-write one line about what isn't: which step, and what you saw. You don't have to finish the list in one go.
+For Daniel. Everything here is something no test and no picture can tell: whether it feels, moves and sounds right. Tick what is
+good. For everything else write one line: the number of the step, what you saw, and roughly when. You don't have to finish it in one go;
+the first two blocks matter most.
 
-**Before you start:** open `ChessShenanigans_Draft7.rbxl` in Roblox Studio, press **Play** (F5), put headphones on.
-If something looks broken, open *View, Output* and copy the red lines into your note.
+**Before you start**
 
-## The first evening (4 minutes)
+1. Open the newest `ChessShenanigans_Draft….rbxl` (Draft 8 or later) in Roblox Studio and put headphones on.
+2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
+3. Press **Play** (F5).
 
-1. **Play the short lesson** when it is offered (press Y).
-   *You should see:* seven short steps in large letters, and each one ends the moment you have done it, the jump in the air too. Was
-   there ever a moment in which you didn't know what to do?
-2. **Then stand still on the Board.**
-   *You should see:* one line at the top that says what to do next, a small sign that points to a partner, and within about 15 seconds the
-   partner walks up to you. Only one of them fights you at a time.
-3. **Knock that partner out.** Hold left click for four punches, then try 1, 2, 3 and 4.
-   *You should see and hear:* a white flash, a tiny stop and a thud on every hit, each punch a bit higher in pitch; the last punch throws
-   them. At the end "K.O.!" is slammed onto the picture. Do the hits feel strong enough? Is the flash too much?
-4. **Lose once on purpose, then press "Get even".**
-   *You should see:* a card with who got you and how much health they had left. You come back a short walk away, and a sign leads you there.
+## A. The first five minutes (5 minutes)
 
-## Moving (1 minute)
+1. **Press Y when the lesson is offered** and do what it says.
+   - *You should see:* seven short steps in big letters. A brass arrow bobs over the king you are meant to hit; if you walk away, a sign at the
+     edge of the screen points back to him.
+   - *Tell us if:* there was a moment in which you didn't know what to do or whom to hit. Which step?
+2. **Hit the king with four clicks, slowly, then again by holding the button.**
+   - *You should see and feel:* every punch leaves a coloured arc in the air that you can see past your own back, then a white flash, a tiny
+     stop, a small shake and a thud. The fourth one throws him.
+   - *Tell us if:* the punches feel weak, the arcs are too much, or the stop feels like lag.
+3. **Stand still on the Board when the lesson is over.**
+   - *You should see:* within about 15 seconds a sparring partner walks up. It is the **Cold Warrior** (steel blue suit, briefcase), not
+     somebody who looks like you.
+   - *Tell us if:* nobody comes, more than one attacks you at once, or the first fight is too hard or too easy.
+4. **Beat him, then lose once on purpose and press "Get even".**
+   - *You should see:* "K.O.!" slammed onto the picture. After your own defeat: who it was, how much health they had left, one tip. You come back
+     close by and a sign leads you there.
+   - *Tell us if:* you waited too long, or the card said something that wasn't true.
 
-5. **Jump, and jump again in the air.** Once more with A, S or D held on the second jump.
-   *You should see:* a second, slightly lower jump with an effect of its own, and you turn in the air. Is it high enough?
-6. **Press Left Shift** (shift lock) and run, dash (Q) and jump around the Board.
-   *You should see:* your back stays to the camera and nothing jerks. Press it again: the camera comes loose without a jump.
+## B. Moving (3 minutes)
 
-## Awakening and domain (2 minutes)
+This is what you called janky, and it was changed the most. Take your time here.
 
-7. **Fight until the bar says MAX, then press G,** also once in the middle of a punch.
-   *You should see:* a short scene, then four new buttons that work in the moment the camera is yours again.
-8. **Press G again with nobody near, then with somebody close to you.**
-   *You should see:* first "Nobody near" and nothing else. Then the big scene, your own world, and the fight inside it. When the last one
-   inside is out, the cover falls after about a second and a half. Do sound and picture hit together?
+5. **Run, stop, turn round, and keep W pressed until you sprint** (that comes by itself after a quarter of a second).
+   - *You should feel:* you go the moment you press and stop the moment you let go; only out of a sprint there is a tiny braking slide.
+   - *Tell us if:* anything ever pulls you back to where you just were. Note the place: that should never happen to you.
+6. **Jump on the spot, jump while running, and jump a second time in the air.**
+   - *You should see:* push off, rise, hang, fall and land run into each other. The body never snaps from one pose into another.
+   - *Tell us if:* you see a jerk. On the way up, at the top, or on landing?
+7. **Run at a low bench, then jump at a ledge a bit higher than your head.** The stage and the walls round the Board are good for it.
+   - *You should see:* you go over the bench without losing speed, and pull yourself up the ledge in one movement.
+   - *Tell us if:* you hang there, slide down, or are put back on the ground.
+8. **Left Shift** (shift lock), then run, dash (Q with W, A, S and D) and jump round somebody.
+   - *You should see:* your back stays to the camera; dashes go exactly where you point.
+   - *Tell us if:* the camera jerks, or a dash goes somewhere else.
 
-## The new character (2 minutes)
+## C. Awakening and domain (2 minutes)
 
-9. **Press C and choose Crown Taker.** Stand on the Board, look a little up at one of the four hanging lamps and **hold 3**.
-   *You should see:* a small square where the cord will catch, then she swings. Let go, and the speed carries on. Jump once more in the air.
-10. **Go into the streets and swing from the roofs** for half a minute. Then **tap 3** with somebody in your sights: the cord pulls her to them.
-    Too fast, too slow? Is it still fun the tenth time?
+9. **Fight until the bar says MAX and press G.** (Quicker: walk into a practice bay, switch on *Full bar* at the board.)
+   - *You should see:* a scene of about five seconds, then new buttons that work as soon as the camera is yours again.
+10. **Press G again next to somebody.**
+    - *You should see:* the big scene of about eight seconds, then the fight inside your own world.
+    - *Tell us if:* you lost track of what was happening, it is too long, or sound and picture don't hit together.
 
-## The others (4 minutes)
+## D. Four characters, one minute each (4 minutes)
 
-11. **Cold Warrior (Fischer).** Press B; on the left lie his own emotes. Pick Under the Blackboard: is it the picture you had in mind? Then **hold 2** at somebody, and once
-    at nobody. *You should see:* a white pawn, a long lunge, and if he misses he is stuck for a second. Fill his six squares, press G,
-    and hit somebody with 3 (Windmill): their skills change places for a few seconds. Funny, or unfair?
-12. **Bored King (Magnus): go into the Playing Hall, press B and pick The Slam.**
-    *You should see:* his fist, all pieces in the hall jump, one king rolls on, silence, "...sorry." Is the silence long enough?
-13. **Wild Card (Niemann):** G alone gives him his new moves at once. The second G, near somebody, is the show.
-14. **Quick Draw, Rookie Coach, Knight Visitor:** one awakening each. Whose moves feel weak? With the Quick Draw, stand around for 7 seconds:
-    he looks at the ceiling. Too often?
+Press **C** to change. For each: four punches, then 1, 2, 3, 4 and R at somebody.
 
-## The map (2 minutes)
+11. **Bored King.** Heavy gold arcs from one hand; Squeeze (4) lays marble squares and pushes four frames forward, the last one gold.
+    *Tell us if* he feels slow instead of heavy.
+12. **Quiet Prodigy** (new). Frames of light; The Long Line (1) puts lit posts along the floor; Eyes Closed (4) answers a blow while his eyes are
+    shut. *Tell us if* you can't see where the line goes.
+13. **Queen Sisters** (new). R changes the sister, held it changes places with the opponent. *Tell us if* you ever don't know which one you are.
+14. **The Pigeon** (new). R struts, 3 throws crumbs, 4 takes off. Does it make you laugh? If not, what falls flat?
 
-15. **Take any subway stair down, run through the hall, and come up another one.** Wait for the train once on the platform and
-    once on the track. *You should see and hear:* a bell, red rails, light in the tunnel, then the train. It throws you onto the
-    platform. Is the warning fair?
-16. **Try to get stuck:** behind the Playing Hall, between the books, under roofs, in the Cold Room.
-    *You should see:* you always get out by walking, jumping or dashing. If not, note the place.
+Then look at all ten on the character page, from the front and in a fight from behind. **Which three look weakest to you?** That is the most
+useful line in the whole note.
 
-## If you have a phone or a second person
+## E. One minute on a phone or with a second person (when you can)
 
-- **Phone:** publish the place privately, open it on the phone, and fight in the subway hall. Does the picture stutter? Do your thumbs find
-  every button?
-- **Two players:** in Studio, tab *Test*, *Local Server*, 2 players. Fight each other, press G, and let one of you leave in the middle of
-  a scene. The other one should be free at once.
+15. **Phone:** in Studio, tab *Test*, *Device*, pick a small phone, press Play. Better: publish the place privately and use a real one.
+    - *You should see:* nothing covers the king during the lesson, every button is under a thumb, no word is cut off.
+16. **Two players:** tab *Test*, *Clients and Servers*, 2 players, *Start*. Fight, then let one of the two leave in the middle of a scene.
+    - *You should see:* the other one is free at once. On each screen the other person runs and jumps smoothly.
 
-## What we can't know without you
+## What only you can judge
 
-- Every sound: nobody has heard the game yet.
-- Whether scenes of eight seconds are right the first time, and the short ones the fifth time. *Settings, Full cutscenes* changes it.
-- The frame rate, above all in the subway and with many people.
+- **Every sound.** No machine here can hear; we have checked that they play, at the right moment and not too often.
+- **Weight and speed:** whether a punch feels strong, whether the camera is too close, whether the second jump is high enough.
+- **The frame rate,** above all in the subway, with the arcs of many people at once, and on a phone.
+- **The jokes.**

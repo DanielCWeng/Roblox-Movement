@@ -9,6 +9,7 @@
 export type Rules = {
 	Range: number,
 	Least: number,
+	PullLeast: number,
 	Share: number,
 	ReelSpeed: number,
 	Clearance: number,

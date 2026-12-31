@@ -84,7 +84,7 @@ local function search(rules: Rope.Rules): Grip?
 		return { At = up, Swings = true }
 	end
 	local point = Aim.point()
-	local clear = Grips.check(here, point, { Range = rules.Range }, arena)
+	local clear = Grips.check(here, point, { Range = rules.Range, Least = rules.PullLeast }, arena)
 	if clear and point.Y - here.Y >= rules.Least then
 		return { At = point, Swings = true }
 	end

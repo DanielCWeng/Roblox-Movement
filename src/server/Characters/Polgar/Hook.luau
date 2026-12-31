@@ -102,7 +102,7 @@ function Hook.run(cast: Cast)
 		Swings = Swings.used(fighter),
 		CanSwing = Grips.check(here, point, rules, fighter.Arena, SLACK),
 		HasTarget = target ~= nil,
-		HasWall = Grips.check(here, point, { Range = rules.Range }, fighter.Arena, SLACK),
+		HasWall = Grips.check(here, point, { Range = rules.Range, Least = rules.PullLeast }, fighter.Arena, SLACK),
 	})
 	if into then
 		cast:Become(into)

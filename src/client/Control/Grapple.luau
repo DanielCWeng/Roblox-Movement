@@ -48,7 +48,8 @@ local function choose(cast: Own.Cast, held: boolean)
 		Swings = Own.Swings,
 		CanSwing = point ~= nil and Grips.check(here, point, rules, arena, SLACK),
 		HasTarget = cast.Target ~= nil,
-		HasWall = point ~= nil and Grips.check(here, point, { Range = rules.Range }, arena, SLACK),
+		HasWall = point ~= nil
+			and Grips.check(here, point, { Range = rules.Range, Least = rules.PullLeast }, arena, SLACK),
 	})
 	if not into then
 		return

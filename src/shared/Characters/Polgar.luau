@@ -6,6 +6,7 @@ local Types = require("../Types")
 local ROPE = {
 	Range = 62, -- studs from her to where it may catch
 	Least = 9, -- the shortest the cord gets, and the lowest over her that a place may be
+	PullLeast = -1.5, -- how much lower a place may be that she is only pulled to: never the floor she stands on
 	Share = 0.84, -- of its length is left once it has been reeled in
 	ReelSpeed = 30, -- studs per second
 	Clearance = 5.2, -- studs over the floor in the lowest point of the swing

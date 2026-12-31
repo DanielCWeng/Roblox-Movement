@@ -4,7 +4,7 @@ local stdio = require("@lune/stdio")
 
 local Args = require("./lib/Args")
 
-local COMMANDS = { "model", "pose", "lineup", "move", "map", "screen", "fight", "scene", "run", "list", "smoke" }
+local COMMANDS = { "model", "pose", "lineup", "move", "map", "plan", "screen", "fight", "scene", "run", "list", "smoke" }
 
 local list = table.clone(process.args)
 local name = table.remove(list, 1)
@@ -22,6 +22,7 @@ local commands = {
 	lineup = require("./commands/lineup"),
 	move = require("./commands/move"),
 	map = require("./commands/map"),
+	plan = require("./commands/plan"),
 	scene = require("./commands/scene"),
 	screen = require("./commands/screen"),
 	fight = require("./commands/fight"),

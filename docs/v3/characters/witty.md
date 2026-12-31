@@ -52,6 +52,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 4 | **Castling** `Castling` | 8 / 1 / 8 | - | - | - | 8 s | i-frames 6 to 14 |
 | follow-up | **Bonjour (behind you)** `ComeUp` | 1 / 1 / 8 | - | - | - | - | - |
 | follow-up | **Martian Gambit** `MartianGambit` | 14 / 24 / 18 | 14 | down 52, 12 away, 9 up | breaks block, no parry | - | finisher |
+| follow-up | **Alien Gambit (in the saddle)** `RideOff` | 8 / 1 / 1 | - | - | - | - | - |
 | follow-up | **Ride the Knight** `RideTheKnight` | 2 / 26 / 10 | - | - | - | - | i-frames 3 to 12; finisher |
 | follow-up | **Pawn Storm (from below)** `StormSurf` | 8 / 6 / 16 | 12 | down 46, 14 away, 7 up | block, guard 30 | - | moves 20 |
 

@@ -1,14 +1,13 @@
 --!strict
 --[[
 	Decks: everything the little sister does with sound. Three waves straight ahead; the bass, that lifts whoever stands near
-	her on the floor; and together with her sister four rings that run outwards, one on every beat.
+	her on the floor; and together with her sister four rings that run outwards, one every half second.
 ]]
 
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Hitbox = require("../../Fight/Hitbox")
 local Jumps = require("./Jumps")
-local Rhythm = require("./Rhythm")
 
 type Fighter = FightTypes.Fighter
 type Cast = FightTypes.Cast
@@ -62,8 +61,7 @@ end
 function Decks.remix(cast: Cast)
 	local fighter, params = cast.Fighter, cast.Params
 	cast:Startup()
-	Rhythm.start(fighter) -- the first ring is count one
-	local every = (fighter.Character.Passive.Params :: any).BeatSeconds
+	local every = params.EverySeconds
 	local rings, feet = fighter.Memory.Rings or {}, Fighters.feet(fighter)
 	fighter.Memory.Rings = rings
 	for i = 1, params.Rings do

@@ -79,7 +79,7 @@ return function(T)
 	-- Throws the cord of this move at a place. hold: the button stays down.
 	local function throw(fighter: any, moveId: string, point: any, hold: boolean, target: any?): (boolean, string?)
 		return arena:run(function()
-			fighter.Held.Skill3 = hold
+			fighter.Held.Special = hold
 			local look = Vector3.new(point.X, fighter.Root.Position.Y, point.Z) - fighter.Root.Position
 			fighter.Aim = { Look = look.Unit, Point = point, Move = look.Unit, Locked = false, Target = target }
 			return arena.moves.start(fighter, moveId, fighter.Aim)
@@ -88,7 +88,7 @@ return function(T)
 
 	local function letGo(fighter: any)
 		arena:run(function()
-			fighter.Held.Skill3 = false
+			fighter.Held.Special = false
 		end)
 	end
 

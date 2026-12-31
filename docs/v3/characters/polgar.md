@@ -52,14 +52,14 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 |---|---|---|---|---|---|---|---|
 | 1 | **No Quiet Moves** `NoQuietMoves` | 13 / 22 / 14 | 4 + 6 | stun 44 | block, guard 30 | 14 s | moves 27 |
 | 2 | **Wall Breaker** `WallBreaker` | 26 / 26 / 20 | 12 | down 50, 20 away, 5 up | breaks block | 17 s | moves 46; finisher |
-| 3 | **Hook** `Hook` | 9 / 4 / 16 | - | - | - | 13 s | - |
+| 3 | **Off with the Crown** `CrownOff` | 14 / 16 / 18 | 3 + 6 | down 46, 10 away, 7 up | block, guard 30 | 10 s | moves 9; finisher |
 | 4 | **Mind Game** `MindGame` | 24 / 10 / 26 | 14 | down 48, 12 away, 5 up | block, guard 30 | 16 s | moves 9; finisher |
-| R | **Off with the Crown** `CrownOff` | 14 / 16 / 18 | 3 + 6 | down 46, 10 away, 7 up | block, guard 30 | 10 s | moves 9; finisher |
+| R | **Hook** `Hook` | 9 / 4 / 16 | - | - | - | 11 s | - |
 | awake 1 | **Thirteen Rounds** `ThirteenRounds` | 15 / 54 / 16 | 6 × 2 + 8 | down 52, 18 away, 7 up | block, guard 60 | 13 s | i-frames 16 to 60; moves 32; finisher |
 | awake 2 | **No Wall Holds** `EveryWall` | 24 / 38 / 20 | 14 | down 56, 26 away, 8 up | breaks block | 16 s | moves 72; finisher |
-| awake 3 | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 12 s | - |
+| awake 3 | **All the Crowns** `CrownsOff` | 14 / 28 / 18 | 4 + 4 + 8 | down 52, 16 away, 9 up | block, guard 49 | 10 s | moves 14; finisher |
 | awake 4 | **Everything Is a Threat** `WebOfThreats` | 20 / 46 / 16 | 17 | stun 50 | can't block | 17 s | - |
-| awake R | **All the Crowns** `CrownsOff` | 14 / 28 / 18 | 4 + 4 + 8 | down 52, 16 away, 9 up | block, guard 49 | 10 s | moves 14; finisher |
+| awake R | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 12 s | - |
 | follow-up | **Off with the Crown (from above)** `CrownFall` | 8 / 40 / 16 | 9 | down 46, 10 away, 5 up | block, guard 28 | - | finisher |
 | follow-up | **All the Crowns (from above)** `CrownsFall` | 8 / 40 / 16 | 14 | down 52, 14 away, 7 up | block, guard 35 | - | finisher |
 | follow-up | **Hook (to a wall)** `HookPull` | 4 / 22 / 2 | - | - | - | - | moves 40 |

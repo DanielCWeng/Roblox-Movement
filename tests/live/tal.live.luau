@@ -129,18 +129,14 @@ return function(T)
 			end
 		end)
 
-		T.it("an empty row costs health, but never the last of it", function()
+		T.it("an empty row gives the oldest one again, for nothing", function()
 			local a = pair(60)
-			for _ = 1, 4 do
+			for _ = 1, 5 do
 				throwOne(a)
+				T.eq(a.State.hp, a.State.maxHp)
 			end
 			T.eq(row(a), "1111")
-			local full = a.State.hp
-			throwOne(a)
-			T.eq(full - a.State.hp, ROW.Price)
-			a.State.hp = 2
-			throwOne(a)
-			assert(a.State.hp >= 1 and not a.State.dead, "he has given himself away")
+			T.eq(#lying(a), 4)
 		end)
 
 		T.it("whoever walks over one has it, and is a little better", function()

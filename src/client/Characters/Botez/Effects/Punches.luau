@@ -68,16 +68,6 @@ local function downslamLands(cue: Cue)
 	end
 end
 
--- Hit as the ring shut: the bars stand up round whoever took it, and one clear note.
-local function onBeat(cue: Cue)
-	local victim = cue.Victim
-	if victim then
-		Look.ring(Hands.feet(victim) + Vector3.new(0, 1.4, 0), 1.8, 4, 0.24, { High = 2.4, Count = 14 })
-		Fx.star(victim.Root.Position + Vector3.new(0, 1, 0), 3.2, Look.Paper)
-		Look.sound("OnBeat", victim.Root)
-	end
-end
-
 return {
 	["M1_1:Younger"] = fist("Left", 4, 0.9),
 	["M1_2:Younger"] = fist("Right", 4, 1),
@@ -92,5 +82,4 @@ return {
 	["M1_Uppercut:Elder"] = kick("Right", 0.9, true),
 	["M1_Downslam:Elder"] = kick("Right", 0.9, true),
 	M1_DownslamHit = downslamLands,
-	OnBeat = onBeat,
 }

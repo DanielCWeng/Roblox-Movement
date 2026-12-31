@@ -6,7 +6,6 @@
 ]]
 
 local Animator = require("../../Anim/Animator")
-local BeatRing = require("./BeatRing")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../../ClientTypes")
 local Doubles = require("../../Scenes/Doubles")
@@ -77,9 +76,7 @@ local function put(cue: Cue, fights: boolean)
 	local body = cue.Body
 	local sister = Sister.new(body.Model, workspace:FindFirstChild("Effects") :: Instance, cue.Maid)
 	figures[body] = sister
-	local ring = BeatRing.new(body)
 	local showPlates = if fights then plates(cue, sister) else nil
-	cue.Maid:Add(ring.Give)
 	cue.Maid:Add(body.Model:GetAttributeChangedSignal("Style"):Connect(function()
 		sister.Model:SetAttribute("Style", Sister.other(body.Model))
 	end))
@@ -173,7 +170,6 @@ local function put(cue: Cue, fights: boolean)
 				Doubles.unhide(sister, "Company")
 			end
 		end
-		ring.Step()
 		if showPlates then
 			showPlates(not off)
 		end

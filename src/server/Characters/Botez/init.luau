@@ -1,7 +1,6 @@
 --!strict
 -- The sisters on the server: which behaviour does what, who is out, what they do together. Design: docs/v3/characters/botez.md
 
-local EveryCard = require("@self/EveryCard")
 local Alone = require("@self/Alone")
 local Bluff = require("@self/Bluff")
 local Cards = require("@self/Cards")
@@ -14,7 +13,6 @@ local Lives = require("@self/Lives")
 local LooseQueens = require("@self/LooseQueens")
 local Out = require("@self/Out")
 local Queens = require("@self/Queens")
-local Rhythm = require("@self/Rhythm")
 local Sister = require("@self/Sister")
 local Together = require("@self/Together")
 local Turns = require("@self/Turns")
@@ -28,13 +26,11 @@ Sister.Hurt = Lives.sisterHurt
 local Kit: FightTypes.Kit = {
 	Moves = {
 		Clap = Clap.run,
-		ClapOther = Clap.withThem,
 		SoundCheck = Decks.soundCheck,
 		TheDrop = Decks.theDrop,
 		Remix = Decks.remix,
 		CardTrick = Cards.throw,
 		TheBluff = Bluff,
-		EveryCard = EveryCard.run,
 		Gambit = Queens.gambit,
 		DoubleGambit = Queens.double,
 		BothSides = Together.bothSides,
@@ -48,7 +44,6 @@ local Kit: FightTypes.Kit = {
 	end,
 	Spawned = function(fighter)
 		Out.hold(fighter, Out.First)
-		Rhythm.start(fighter)
 	end,
 	Step = function(fighter, dt)
 		Clap.look(fighter)
@@ -62,7 +57,6 @@ local Kit: FightTypes.Kit = {
 	BeforeHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Attacker then
 			Sister.judge(blow)
-			Rhythm.sharpen(fighter, blow)
 			Turns.last(fighter, blow)
 		else
 			Lives.beforeHit(fighter, blow)

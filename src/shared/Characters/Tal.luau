@@ -19,13 +19,12 @@ return Types.character({
 	},
 	Passive = {
 		Name = "Given Away",
-		Hint = "Skills leave a piece on the floor. Each one you've given makes you hit harder. None left? It costs health.",
+		Hint = "Every skill leaves a piece on the floor. The more of them lie around, the harder you hit. R calls them home.",
 		Params = {
 			Row = { "Pawn", "Knight", "Bishop", "Rook" }, -- given away in this order
 			PerPiece = 0.04, -- more damage for each one that isn't in his row
 			LiesSeconds = 16, -- then it is back in his row by itself
 			TakenSeconds = 12, -- the same for one that somebody has taken
-			Price = 5, -- health, when the row is empty; never the last of it
 			TakeRadius = 2.2,
 			TakeAfterSeconds = 0.8,
 			TakerHeals = 4, -- what whoever steps on one gets for it

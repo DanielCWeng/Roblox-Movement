@@ -13,11 +13,9 @@ type Fighter = FightTypes.Fighter
 type Cast = FightTypes.Cast
 
 local INTO_A_STRING = 0.5 -- of the third punches that land
-local FAR = 13 -- studs: the other one stands behind them, so a clap is the shortest way there
+local FAR = 13 -- studs: a clap is the shortest way there
 local FAR_PER_SECOND = 0.7
 local NEAR_PER_SECOND = 0.12 -- for no reason, as people do
-local FOR_THEM = 0.2 -- of the claps from afar: held, so that it takes the opponent
-local HELD_SECONDS = 0.4
 local LIES = 0.4 -- of the bluffs
 local LIES_AT = 16 -- frames into the sign
 
@@ -49,14 +47,7 @@ local function during(fighter: Fighter, cast: Cast)
 end
 
 function Habits.step(fighter: Fighter, dt: number)
-	local memory, now = fighter.Memory, Fighters.time(fighter)
-	if memory.ClapUntil then
-		if now >= memory.ClapUntil then
-			memory.ClapUntil = nil
-			Driver.hold(fighter, "Special", false)
-		end
-		return
-	end
+	local now = Fighters.time(fighter)
 	local target = Driver.opponent(fighter)
 	if not target then
 		return
@@ -68,12 +59,7 @@ function Habits.step(fighter: Fighter, dt: number)
 	end
 	local isFar = (target.Root.Position - fighter.Root.Position).Magnitude > FAR
 	if random:NextNumber() < (if isFar then FAR_PER_SECOND else NEAR_PER_SECOND) * dt then
-		if isFar and random:NextNumber() < FOR_THEM then
-			memory.ClapUntil = now + HELD_SECONDS
-			Driver.hold(fighter, "Special", true)
-		else
-			Driver.press(fighter, "Special")
-		end
+		Driver.press(fighter, "Special")
 	end
 end
 

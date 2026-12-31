@@ -51,26 +51,25 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
-| 1 | **Sound Check** `SoundCheck` | 16 / 34 / 12 | 3 + 3 + 5 | stun 34, pushed 6 | block, guard 35, no parry | 11 s | - |
+| 1 | **Round One** `RoundOne` | 14 / 24 / 15 | 3 + 3 + 6 | down 46, 12 away, 5 up | block, guard 40 | 12 s | i-frames 3 to 11; moves 14; moves 2.4; finisher |
 | 2 | **The Drop** `TheDrop` | 36 / 6 / 26 | 13 | down 58, 5 away, 14 up | can't block | 18 s | finisher |
-| 3 | **Round One** `RoundOne` | 14 / 24 / 15 | 3 + 3 + 6 | down 46, 12 away, 5 up | block, guard 40 | 12 s | i-frames 3 to 11; moves 14; moves 2.4; finisher |
+| 3 | **Sound Check** `SoundCheck` | 16 / 34 / 12 | 3 + 3 + 5 | stun 34, pushed 6 | block, guard 35, no parry | 11 s | - |
 | 4 | **The Gambit** `Gambit` | 34 / 2 / 28 | 21 | down 64, 26 away, 9 up | block, guard 70, no parry | 22 s | finisher |
-| Big Sis 1 | **Card Trick** `CardTrick` | 13 / 6 / 13 | 1 (12 in all) | stun 14 | block, guard 3, no parry | 11 s | - |
+| Big Sis 1 | **Everything** `EveryCard` | 24 / 8 / 26 | 14 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
 | Big Sis 2 | **The Bluff** `TheBluff` | 40 / 8 / 20 | 13 | down 52, 16 away, 6 up | block, guard 30, no parry | 15 s | moves 10; finisher |
-| Big Sis 3 | **Everything** `EveryCard` | 24 / 8 / 26 | 9 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
-| R | **Clap** `Clap` | 4 / 9 / 3 | - | - | - | 5 s | - |
+| Big Sis 3 | **Card Trick** `CardTrick` | 13 / 6 / 13 | 1 (12 in all) | stun 14 | block, guard 3, no parry | 11 s | - |
+| R | **Clap** `Clap` | 4 / 6 / 3 | - | - | - | 6 s | - |
 | awake 1 | **From Both Sides** `BothSides` | 22 / 26 / 16 | 4 + 4 + 7 | down 52, 8 away, 12 up | block, guard 60 | 13 s | moves 24; finisher |
 | awake 2 | **Catch Her!** `CatchHer` | 22 / 10 / 14 | 11 | stun 50 | block, guard 35, no parry | 12 s | finisher |
 | awake 3 | **Remix** `Remix` | 26 / 30 / 14 | 4 | stun 20 | can't block | 17 s | - |
 | awake 4 | **Double Gambit** `DoubleGambit` | 34 / 26 / 22 | 15 + 15 | down 60, 24 away, 9 up | block, guard 100, no parry | 19 s | finisher |
-| awake R | **Your Turn** `YourTurn` | 4 / 9 / 3 | - | - | - | 2.4 s | - |
+| awake R | **Your Turn** `YourTurn` | 4 / 6 / 3 | - | - | - | 4 s | - |
 | follow-up | **The Bluff (the other one)** `BluffOther` | 40 / 8 / 20 | - | - | - | - | - |
-| follow-up | **Clap (with them)** `ClapOther` | 34 / 2 / 9 | - | - | - | - | - |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| In time | Sound Check > M1 > M1 > M1 > Round One | 33 | 7 | The waves come a beat apart, and so can your punches: watch the ring at her feet. |
-| Change places | M1 > M1 > M1 > Clap > Everything | 19 | 7 | Clap the moment the third punch lands. She comes in from the other side. |
+| Little sister alone | Sound Check > M1 > M1 > M1 > Round One | 33 | 7 | The third wave holds them until your first punch is there. |
+| Change places | M1 > M1 > M1 > Clap > Everything | 24 | 6 | Clap the moment the third punch lands. The big one goes on, from where they were standing. |
 | Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 36 | 5 | Every hit by the other one of the two lights a lamp. |
 <!-- /numbers -->
 

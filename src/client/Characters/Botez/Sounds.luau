@@ -97,20 +97,16 @@ return {
 		{ Ids = whoosh, Pitch = 1.05, Volume = 0.65, Delay = 0.14 },
 		{ Ids = wood, Pitch = 1.1, Volume = 0.3, Delay = 0.25 },
 	}),
-	OnBeat = fight({
+	FreezeCatches = fight({
 		{ Ids = drum, Pitch = 0.9, Volume = 0.6 },
 		{ Ids = bell, Pitch = 2, Volume = 0.34, Delay = 0.02 },
 	}, 90, 0),
 
 	-- The clap, and who comes in: up for the little one, down for the big one
 	Clap = fight(palms(1, 1), 140, 0),
-	ClapInTime = fight({
-		{ Ids = bell, Pitch = 1.5, Volume = 0.4 },
-		{ Ids = bell, Pitch = 2.25, Volume = 0.34, Delay = 0.06 },
-	}, 90, 0),
 	YoungerIn = fight(run(drum, 2, 0.07, 1.2, 1.7, 0.4), 90, 0),
 	ElderIn = fight(run(click, 4, 0.03, 1.9, 1.1, 0.45), 90, 0),
-	-- Held: two short knocks that get closer. Everybody in it hears that.
+	-- The rings: two short knocks that get closer. Everybody in it hears that.
 	ClapHeld = fight(with(run(wood, 4, 0.08, 1.4, 2, 0.5), { { Ids = riser, Pitch = 2.4, Volume = 0.3 } }), 120, 0),
 	ClapTraded = fight(
 		{ { Ids = whoosh, Pitch = 0.9, Volume = 0.8 }, { Ids = drum, Pitch = 0.9, Volume = 0.6 } },

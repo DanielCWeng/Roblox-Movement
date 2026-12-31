@@ -110,7 +110,7 @@ return function(T: any)
 
 		T.it("he stands where his king stood, on both machines", function()
 			meet(14)
-			duel.a:script(`{PRESS} Three, {PRESS + 0.95} Three`)
+			duel.a:script(`{PRESS} Four, {PRESS + 0.95} Four`)
 			duel:run(2.4)
 			T.eq(count(landed, "KingGoes Hit"), 1)
 			T.eq(count(landed, "KingHere Hit"), 1, table.concat(landed, ", "))
@@ -126,7 +126,7 @@ return function(T: any)
 			meet(9, "Magnus")
 			duel.b:script(`{PRESS} One`)
 			sees(duel, duel.a, "the slam", begins("TableSlam"))
-			duel.a:script("0 Four")
+			duel.a:script("0 Three")
 			duel:run(1.6)
 			T.eq(count(landed, "TableSlam Countered"), 1, table.concat(landed, ", "))
 			T.eq(count(landed, "TheAnswer Hit"), 1, table.concat(landed, ", "))
@@ -137,11 +137,11 @@ return function(T: any)
 			{
 				{ What = "The Long Line is blocked", Studs = 16, Keys = "One", Move = "LongLine", Answer = "F:1" },
 				{ What = "one steps off The Long Line", Studs = 20, Keys = "One", Move = "LongLine", Answer = "Q+D" },
-				{ What = "the king is blocked", Studs = 16, Keys = "Three", Move = "KingGoes", Answer = "F:1.4" },
+				{ What = "the king is blocked", Studs = 16, Keys = "Four", Move = "KingGoes", Answer = "F:1.4" },
 				{
 					What = "one walks out of the king's way",
 					Studs = 18,
-					Keys = "Three",
+					Keys = "Four",
 					Move = "KingGoes",
 					Answer = "D:0.8",
 				},
@@ -152,7 +152,7 @@ return function(T: any)
 					Move = "FiveDeep",
 					Answer = "F:3",
 				},
-				{ What = "whoever waits before closed eyes is safe", Studs = 7, Keys = "Four", Move = "EyesClosed" },
+				{ What = "whoever waits before closed eyes is safe", Studs = 7, Keys = "Three", Move = "EyesClosed" },
 			}
 		do
 			T.it(answer.What, function()

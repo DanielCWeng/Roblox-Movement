@@ -1,7 +1,7 @@
 --!strict
 --[[
 	The clap. Palms meet: one white star, one ring in pink and one in teal, and from that moment the other sister stands
-	there. Held, a ring closes round both of them first, so that whoever is about to be moved sees it coming.
+	there. Then she and whoever she looks at change places: a ring closes round both of them first, so that they see it coming.
 ]]
 
 local ClientTypes = require("../../../ClientTypes")
@@ -20,7 +20,7 @@ local CHEST = Vector3.new(0, 3, 0)
 
 --[[
 	The buttons of the other sister count on their own screen from the moment she is out, not a round trip later: a quick press
-	after the clap means her skill. Let go early it is the sisters who change; held, it isn't.
+	after the clap means her skill.
 ]]
 local function foresee(other: string)
 	local cast = Own.Cast
@@ -28,11 +28,7 @@ local function foresee(other: string)
 		return
 	end
 	task.spawn(function()
-		local params: any = cast.Move.Params
-		while Own.Cast == cast and (Own.castFrame() <= cast.Move.Startup or Own.Down.Special) do
-			if Own.castFrame() >= params.HoldFrames then
-				return -- held long enough: that is the clap with them, if the server finds anybody
-			end
+		while Own.Cast == cast and Own.castFrame() <= cast.Move.Startup do
 			task.wait()
 		end
 		local body = Own.Body
@@ -60,16 +56,6 @@ local function begins(cue: Cue)
 	Fx.star(hands, 3.4, Look.Paper)
 	Fx.ring(CFrame.new(hands) * cue.Body.Root.CFrame.Rotation, 6, 0.2, Look.Pink)
 	Fx.ring(CFrame.new(hands) * cue.Body.Root.CFrame.Rotation, 4.2, 0.26, Look.Teal)
-end
-
--- The server's word on whether it was in time: then it rings louder and comes back sooner.
-local function heard(cue: Cue)
-	if cue.Data.InTime then
-		local hands = Hands.between(cue.Body)
-		Look.sound("ClapInTime", cue.Body.Root)
-		Fx.star(hands, 5.2, Look.Brass)
-		Fx.streaks(CFrame.new(hands), 8, 3, Look.Paper)
-	end
 end
 
 local function changed(cue: Cue)
@@ -127,19 +113,9 @@ local function traded(cue: Cue)
 	end
 end
 
-local function nothing() end
-
 return {
-	-- The cue called Clap comes twice: with the press, and from the server with whether it was in time.
-	Clap = function(cue: Cue)
-		if cue.Data.InTime == nil then
-			begins(cue)
-		else
-			heard(cue)
-		end
-	end,
+	Clap = begins,
 	YourTurn = begins,
-	ClapOther = nothing,
 	Changed = changed,
 	ClapRings = rings,
 	ClapMissed = missed,

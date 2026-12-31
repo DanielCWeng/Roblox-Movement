@@ -47,23 +47,6 @@ local function clap(ready)
 		{ 16, ready, "InOut" },
 	}, { Contact = 4, Face = "Grin" })
 end
--- Held: hands together, looking through them at whoever it is going to be.
-local HOLDS = with(SHUT, {
-	Root = { -6, 0, 0, 0, -0.44, 0 },
-	LeftHand = { -0.17, 3.95, -1.6, -1, -0.4, 0.1 },
-	RightHand = { 0.17, 3.95, -1.6, 1, -0.4, 0.1 },
-	LeftWrist = { 30, 0, 0 },
-	RightWrist = { 30, 0, 0 },
-})
-local ClapOther = clip(45, {
-	{ 0, SHUT },
-	{ 6, HOLDS, "Out" },
-	{ 22, with(HOLDS, { Root = { -8, 0, 0, 0, -0.52, 0.02 } }), "InOut" },
-	{ 31, OPEN, "Out" },
-	{ 34, SHUT, "In" },
-	{ 45, YOUNGER, "InOut" },
-}, { Contact = 34, Faces = { { 0, "Smug" }, { 33, "Grin" } } })
-
 ------------------------------------------------------------------------------------------------
 -- The Gambit: she is bigger than they are, and she goes over the shoulder
 ------------------------------------------------------------------------------------------------
@@ -214,7 +197,6 @@ return {
 	["Clap:Elder"] = clap(ELDER),
 	YourTurn = clap(YOUNGER),
 	["YourTurn:Elder"] = clap(ELDER),
-	ClapOther = ClapOther,
 	Gambit = gambit(YOUNGER),
 	["Gambit:Elder"] = gambit(ELDER),
 	DoubleGambit = gambit(YOUNGER),

@@ -15,7 +15,6 @@ type Fighter = FightTypes.Fighter
 
 local SWAP_CHANCE = 0.55 -- per hit
 local FOLLOW_AFTER = 0.25 -- seconds: long enough to see where she landed
-local HOLD_CHANCE = 0.35 -- of a Long Diagonal
 local SNEAK_PER_SECOND = 0.25 -- doors and lamps, while the other one is far away
 local SNEAK_FROM = 12 -- studs
 
@@ -34,31 +33,12 @@ local function swap(fighter: Fighter)
 	end
 end
 
--- He keeps the button of Long Diagonal down now and then, more willingly when the other one can't get out of the way.
-local function hold(fighter: Fighter, target: Fighter)
-	local cast, memory = fighter.Cast, fighter.Memory
-	local isDiagonal = cast ~= nil and cast.MoveId == "LongDiagonal"
-	if isDiagonal and memory.HoldThoughtOf ~= cast then
-		memory.HoldThoughtOf = cast
-		local slot = table.find(fighter.Slots, "LongDiagonal")
-		local isOpen = target.Cast ~= nil or not Driver.isFree(target)
-		if slot and random:NextNumber() < (if isOpen then 2 * HOLD_CHANCE else HOLD_CHANCE) then
-			memory.Holds = Driver.button(fighter, slot)
-			fighter.Held[memory.Holds] = true
-		end
-	elseif memory.Holds and not isDiagonal then
-		fighter.Held[memory.Holds] = false
-		memory.Holds = nil
-	end
-end
-
 function Habits.step(fighter: Fighter, dt: number)
 	local target = Driver.opponent(fighter)
 	if not target then
 		return
 	end
 	swap(fighter)
-	hold(fighter, target)
 	local now, queen = Fighters.time(fighter), fighter.Memory.Queen
 	if queen and queen.Victim == target and fighter.Cast == nil then
 		local stays = (fighter.Character.Moves.TheQueen.Params :: any).StaysSeconds

@@ -76,7 +76,7 @@ local Combos: { [string]: { Route } } = {
 		{
 			Name = "Change of piece",
 			Steps = { "BestByTest", "P1", "P2", "P3", "SwapPiece", "CrushTheMind" },
-			Note = "The swap takes two frames right after a hit. The hammer needs every one that is left.",
+			Note = "The swap takes two frames right after a hit. The slam needs every one that is left.",
 		},
 	},
 	Niemann = {
@@ -152,14 +152,14 @@ local Combos: { [string]: { Route } } = {
 	},
 	Botez = {
 		{
-			Name = "In time",
+			Name = "Little sister alone",
 			Steps = { "SoundCheck", "P1", "P2", "P3", "RoundOne" },
-			Note = "The waves come a beat apart, and so can your punches: watch the ring at her feet.",
+			Note = "The third wave holds them until your first punch is there.",
 		},
 		{
 			Name = "Change places",
 			Steps = { "P1", "P2", "P3", "Clap", "EveryCard" },
-			Note = "Clap the moment the third punch lands. She comes in from the other side.",
+			Note = "Clap the moment the third punch lands. The big one goes on, from where they were standing.",
 		},
 		{
 			Name = "Both of us",

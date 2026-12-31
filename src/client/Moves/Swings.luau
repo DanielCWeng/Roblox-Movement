@@ -38,15 +38,20 @@ local OUTER = { Radius = 1.18, Width = 0.6, Seconds = 1.2, Up = 0.35, Delay = 0.
 
 local Swings = {}
 
+-- The plane of a cut: its y is the axis that is turned about, -z is straight ahead.
+function Swings.plane(root: CFrame, cut: Cut): CFrame
+	return root
+		* CFrame.new(cut.Side or 0, cut.Up, BEHIND)
+		* CFrame.Angles(math.rad(LEAN), 0, 0)
+		* CFrame.Angles(0, 0, math.rad(cut.Roll))
+end
+
 -- In front of the body, now.
 function Swings.cut(cue: Cue, style: Style, cuts: { Cut })
 	local root = cue.Body.Root.CFrame
 	local awake = if cue.Body.Model:GetAttribute("Awake") then style.Awake else nil
 	for _, c in cuts do
-		local at = root
-			* CFrame.new(c.Side or 0, c.Up, BEHIND)
-			* CFrame.Angles(math.rad(LEAN), 0, 0)
-			* CFrame.Angles(0, 0, math.rad(c.Roll))
+		local at = Swings.plane(root, c)
 		local radius, seconds = c.Radius or style.Radius, c.Seconds or style.Seconds
 		local width = (c.Width or style.Width) * (if cue.Body.IsLocal then 1 else OTHERS)
 		Fx.crescent(at, radius, c.From, c.To, width, seconds, style.Color, style.Core)

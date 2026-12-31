@@ -1,36 +1,10 @@
 local Across = require("../../src/shared/Core/Across")
-local Beat = require("../../src/shared/Core/Beat")
 local Botez = require("../../src/shared/Characters/Botez")
 local ChatVote = require("../../src/shared/Core/ChatVote")
 local TakingTurns = require("../../src/shared/Core/TakingTurns")
 local TwoLives = require("../../src/shared/Core/TwoLives")
 
 return function(T)
-	T.describe("Beat", function()
-		T.it("counts from the clap", function()
-			T.near(Beat.phase(10.25, 10, 0.5), 0.5, 1e-9)
-			T.near(Beat.off(10.45, 10, 0.5), 0.05, 1e-9)
-			T.near(Beat.off(10.55, 10, 0.5), -0.05, 1e-9)
-		end)
-		T.it("forgives as many frames before as after", function()
-			local window = Botez.Passive.Params.WindowFrames / 60
-			for _, off in { -window, 0, window } do
-				T.truthy(Beat.isOn(20 + off, 10, 0.5, window), `{off}`)
-			end
-			T.falsy(Beat.isOn(20 + window + 0.02, 10, 0.5, window))
-			T.falsy(Beat.isOn(20.25, 10, 0.5, window))
-		end)
-		T.it("names the beat after next, and never one that is nearly here", function()
-			T.near(Beat.after(10.1, 10, 0.5, 2), 11, 1e-9)
-			T.near(Beat.after(10.45, 10, 0.5, 1, 0.1), 11, 1e-9)
-			T.near(Beat.after(10.5, 10, 0.5, 1), 10.5, 1e-9)
-		end)
-		T.it("comes as fast as a string can hold somebody", function()
-			-- One punch on each beat has to be a real string.
-			local every = Botez.Passive.Params.BeatSeconds * 60
-			T.truthy(every < 36, "the first punch stuns for 36 frames")
-		end)
-	end)
 	T.describe("Across", function()
 		local rules = Botez.Passive.Params.Sister
 		T.it("is behind whoever stands in front", function()

@@ -47,11 +47,11 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Best by Test** `BestByTest` | 13 / 9 / 16 | 11 | stun 44, pushed 6 | block, guard 28 | 12 s | moves 26; finisher |
-| 2 | **Long Diagonal** `LongDiagonal` | 20 / 14 / 18 | 6 + 7 | down 46, 12 away, 4 up | block, guard 38 | 14 s | finisher |
+| 2 | **Long Diagonal** `LongDiagonal` | 20 / 14 / 18 | 6 + 8 | down 46, 12 away, 4 up | block, guard 38 | 14 s | finisher |
 | 3 | **The Queen** `TheQueen` | 18 / 1 / 18 | 11 | stun 50, pushed 8 | block, guard 35, no parry | 16 s | finisher |
 | 4 | **The Back Room** `BackRoom` | 10 / 34 / 10 | - | - | - | 18 s | i-frames 11 to 40 |
-| Rook 1 | **Back Rank** `BackRank` | 16 / 26 / 18 | 4 + 5 | down 44, 8 away, 3 up | block, guard 35 | 14 s | armour 12 to 42 (1 hits); moves 32 |
-| Rook 2 | **Crush the Mind** `CrushTheMind` | 24 / 5 / 20 | 12 | down 46, slammed down, Tilted | breaks block | 15 s | finisher |
+| Rook 1 | **Back Rank** `BackRank` | 20 / 22 / 16 | 4 + 8 | down 52, 24 away, 6 up | can't block | 14 s | finisher |
+| Rook 2 | **Crush the Mind** `CrushTheMind` | 26 / 5 / 20 | 12 | down 46, slammed down | breaks block | 15 s | finisher |
 | R | **Swap Piece** `SwapPiece` | 14 / 1 / 4 | - | - | - | 4 s | - |
 | awake 1 | **Best, Best, Best** `BestAndBest` | 10 / 11 / 13 | 6 | stun 44 | block, guard 22 | 12 s | moves 22; finisher |
 | awake 2 | **Fortress Breaker** `FortressBreaker` | 24 / 8 / 20 | 16 | down 56, 22 away, 5 up | breaks block | 14 s | armour 10 to 32 (2 hits); moves 16; finisher |
@@ -61,13 +61,11 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | follow-up | **The Queen (again)** `AfterTheQueen` | 8 / 5 / 16 | 6 | down 44, 10 away, 5 up | block, guard 20 | - | i-frames 4 to 8; finisher |
 | follow-up | **Best, Best, Best (second)** `BestAgain` | 9 / 11 / 13 | 6 | stun 44 | block, guard 22 | - | moves 22; finisher |
 | follow-up | **Best, Best, Best (third)** `BestLast` | 10 / 11 / 15 | 6 | down 50, 14 away, 4 up | block, guard 22 | - | moves 22; finisher |
-| follow-up | **The Poisoned Pawn (locked in)** `LockedIn` | 0 / 52 / 10 | - | - | - | - | - |
-| follow-up | **The Poisoned Pawn** `PoisonedPawn` | 22 / 10 / 18 | 19 | down 58, 16 away, 6 up | block, guard 45 | - | moves 28; finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 34 | 7 | Bishop all the way. |
-| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 33 | 12 | The swap takes two frames right after a hit. The hammer needs every one that is left. |
+| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 35 | 7 | Bishop all the way. |
+| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 33 | 12 | The swap takes two frames right after a hit. The slam needs every one that is left. |
 <!-- /numbers -->
 
 M1s with the Rook: +1 damage, +2 frames wind-up, guard 18 instead of 8, reach 6.5 instead of 9.

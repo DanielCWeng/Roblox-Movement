@@ -10,7 +10,6 @@ local Look = require("../Look")
 local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
 local Pool = require("../../../Fx/Pool")
-local Rook = require("./Rook")
 local Sounds = require("../../../Sound/Sounds")
 local Timeline = require("../../../Fx/Timeline")
 
@@ -115,13 +114,48 @@ local function rubble(from: Vector3, look: Vector3)
 	end)
 end
 
+local BOARD = 1.8 -- studs, along the way
+local BOARD_JUMP = 0.34 -- seconds
+
+-- A board beside his way jumps and falls back: laid across the way he runs.
+local function rattle(at: Vector3, look: Vector3)
+	local height = Paper.floor(at, 8)
+	if not height then
+		return
+	end
+	local boards = {}
+	for side = -1, 1, 2 do
+		table.insert(boards, {
+			Part = Pool.take("Block", Vector3.new(3, 0.22, BOARD), Pool.Away, {
+				Color = Look.Wood:Lerp(Look.Ink, random:NextNumber(0, 0.3)),
+				Material = Enum.Material.WoodPlanks,
+			}),
+			At = CFrame.lookAlong(Vector3.new(at.X, height + 0.06, at.Z), look) * CFrame.new(1.6 * side, 0, 0),
+			High = random:NextNumber(0.7, 1.3),
+			Tip = -side * random:NextNumber(0.25, 0.5),
+		})
+	end
+	Timeline.add(BOARD_JUMP * 1.7, function(t)
+		local now = t * 1.7
+		local up = if now < 1 then 4 * now * (1 - now) else 0
+		for _, board in boards do
+			board.Part.CFrame = board.At * CFrame.new(0, board.High * up, 0) * CFrame.Angles(0, 0, board.Tip * up)
+			board.Part.Transparency = math.clamp((now - 1.2) / 0.5, 0, 1)
+		end
+	end, function()
+		for _, board in boards do
+			Pool.give(board.Part)
+		end
+	end)
+end
+
 local DRAGS_FROM, DRAGS_TO = 9, 22
 
 local function fortressBreaker(cue: Cue)
 	local body, move = cue.Body, cue.Move
 	local startup = if move then move.Startup else 24
 	cue:Wait(DRAGS_FROM)
-	-- The hammer lies on the floor and comes along: a scratch, and chips off the boards.
+	-- The Rook lies on the floor and comes along: a scratch, and chips off the boards.
 	local last = Hands.feet(body)
 	Sounds.play("Drags", body.Root, { Character = "Fischer" })
 	cue.Maid:Add(Hands.draw(body, DRAGS_TO - DRAGS_FROM, function()
@@ -144,7 +178,7 @@ local function fortressBreaker(cue: Cue)
 	Fx.dust(feet + look * 3, 8)
 	Fx.streaks(CFrame.lookAlong(feet + Vector3.new(0, 3, 0), look), 9, 14, Look.Ivory)
 	for i = 1, 3 do
-		Rook.rattle(feet + look * (4 * i), look)
+		rattle(feet + look * (4 * i), look)
 	end
 end
 

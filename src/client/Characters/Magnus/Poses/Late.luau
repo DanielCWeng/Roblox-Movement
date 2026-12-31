@@ -47,6 +47,13 @@ local DRINKS = with(SITS, {
 })
 local PUTS_DOWN =
 	with(SITS, { Waist = { -10, -8, 0 }, Look = { -12, -10, 0 }, RightHand = { 1.55, 2.95, -1.75, 1, -0.4, 0.1 } })
+-- Leans back, hands where they hide nothing, and looks at whoever has been waiting.
+local LOOKS = with(SITS, {
+	Waist = { 5, 0, 0 },
+	Look = { 3, -8, 3 },
+	LeftHand = { -0.85, 2.6, -1.35, -1, 0, 0.3 },
+	RightHand = { 0.85, 2.6, -1.35, 1, 0, 0.3 },
+})
 local MOVES = with(SITS, {
 	Waist = { -16, 6, 0 },
 	Look = { 4, 0, 0 },
@@ -62,16 +69,16 @@ local PRESSES = with(SITS, {
 
 local Late = Clip.new(150, {
 	{ 0, STANDS },
-	{ 8, with(STANDS, { Look = { -14, 0, 4 } }), "InOut" },
-	{ 22, with(SITS, { Root = { -14, 0, 0, 0, -0.6, 0.5 }, Waist = { -12, 0, 0 } }), "InOut" },
-	{ 30, with(SITS, { Root = { 8, 0, 0, 0, -0.92, 0.75 } }), "In" },
-	{ 36, SITS, "InOut" },
-	{ 44, DRINKS, "InOut" },
-	{ 56, with(DRINKS, { Look = { 20, 0, 0 }, RightWrist = { 42, 0, 0 } }), "Linear" },
-	{ 66, PUTS_DOWN, "InOut" },
-	{ 70, PUTS_DOWN, "Linear" },
-	{ 76, with(SITS, { Look = { 2, 0, 0 } }), "Out" }, -- one look
-	{ 90, with(SITS, { Look = { 3, 0, 3 } }), "Linear" },
+	{ 6, with(STANDS, { Look = { -14, 0, 4 } }), "InOut" },
+	{ 17, with(SITS, { Root = { -14, 0, 0, 0, -0.6, 0.5 }, Waist = { -12, 0, 0 } }), "InOut" },
+	{ 24, with(SITS, { Root = { 8, 0, 0, 0, -0.92, 0.75 } }), "In" },
+	{ 29, SITS, "InOut" },
+	{ 36, DRINKS, "InOut" },
+	{ 45, with(DRINKS, { Look = { 20, 0, 0 }, RightWrist = { 42, 0, 0 } }), "Linear" },
+	{ 54, PUTS_DOWN, "InOut" },
+	{ 57, PUTS_DOWN, "Linear" },
+	{ 64, LOOKS, "Out" }, -- one look
+	{ 91, with(LOOKS, { Look = { 4, -8, 6 } }), "Linear" },
 	{ 100, MOVES, "InOut" },
 	{ 110, with(MOVES, { RightHand = { 0.35, 3.25, -2.75, 1, -0.5, 0.1 }, Waist = { -22, 6, 0 } }), "InOut" },
 	{ 116, with(MOVES, { RightHand = { 0.35, 3.1, -2.8, 1, -0.5, 0.1 }, Waist = { -22, 6, 0 } }), "Out" },
@@ -81,7 +88,7 @@ local Late = Clip.new(150, {
 	{ 150, SITS, "InOut" },
 }, {
 	Contact = 130,
-	Faces = { { 0, "Calm" }, { 40, "Shut" }, { 60, "Calm" }, { 84, "Smug" }, { 98, "Calm" }, { 132, "Smug" } },
+	Faces = { { 0, "Calm" }, { 33, "Shut" }, { 49, "Calm" }, { 78, "Smug" }, { 98, "Calm" }, { 132, "Smug" } },
 })
 
 return { Strolls = Strolls, Late = Late }

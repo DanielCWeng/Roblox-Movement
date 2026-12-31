@@ -151,6 +151,9 @@ Every loss of health, also from a wall, the Express, a clause or a flag that fel
 | Stage | Functions by scene and name of the shot | Scenes/ScenePlayer |
 | World | The inside of the domain, its shell, its half for the clash | Scenes/ScenePlayer |
 | Emotes | By id: pose, effect, sound | Modes/EmoteSystem, through `MovePlayer.emote(body, id, emote?)`, which returns the function that ends it |
+| Habits | What the body does after standing around for a while, given to `Anim/Patience` by its costume (Hikaru, Niemann) | Anim/Patience, on the layer Habit |
+
+**Saying something** without a move or a scene: `Moves/Speech.say(body, text)` or `.line(body, name)`; heard within 80 studs. **Outfits:** a costume colour with an `Outfit` (Config/Goods) may give the character other words, by the usual ones, in its data (`Outfits.<Name>`); everything said goes through `Model/Outfits.words`. **A blow that shakes tables** fires `Events.TableShook(at, reach?)`; pieces, pigeons and the cat listen.
 
 **Step by step:** [HOW_TO_BUILD_A_CHARACTER.md](HOW_TO_BUILD_A_CHARACTER.md).
 

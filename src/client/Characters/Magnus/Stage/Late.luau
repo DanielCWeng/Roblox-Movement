@@ -25,7 +25,7 @@ local CLOCK = TABLE * CFrame.new(-2.02, TOP, 0.4) * CFrame.Angles(0, math.rad(62
 local CLOCK_LONG = 1.7
 local LEFT = 34 -- seconds on his clock when the picture begins
 local TICKS = 0.35 -- they go by faster than seconds: it is a picture
-local SAT_AT, PUT_AT = 30 / FPS, 66 / FPS -- in the pose "Late"
+local SAT_AT, PUT_AT = 24 / FPS, 54 / FPS -- in the pose "Late"
 local FIRST_MOVE = { From = 104, To = 114, Pressed = 130 } -- its frames
 local SHOT_THREE = 90 -- where the third shot goes on in it
 
@@ -101,12 +101,15 @@ local function waiting(stage: Stage): Table_
 	return own
 end
 
-local function runs(stage: Stage, table_: Table_, before: number)
-	local text = digits(table_.Clock, stage)
-	stage.Maid:Add(text.Parent :: any)
-	stage:Each(function(t)
-		text.Text = string.format("0:%02d", math.max(0, LEFT - math.floor((before + t) / TICKS)))
-	end)
+-- before: seconds of the scene that are over. unseen: the clock isn't in the picture, one only hears it.
+local function runs(stage: Stage, table_: Table_, before: number, unseen: boolean?)
+	if not unseen then
+		local text = digits(table_.Clock, stage)
+		stage.Maid:Add(text.Parent :: any)
+		stage:Each(function(t)
+			text.Text = string.format("0:%02d", math.max(0, LEFT - math.floor((before + t) / TICKS)))
+		end)
+	end
 	local first = TICKS - before % TICKS
 	for at = first, stage.Seconds, TICKS do
 		stage:Sound("SceneClick", at)
@@ -153,7 +156,7 @@ local function sitsDown(stage: Stage)
 	look(stage)
 	local table_ = waiting(stage)
 	Props.chair(stage, stage.Origin * CFrame.new(0, 0, 0.05))
-	runs(stage, table_, 1.4)
+	runs(stage, table_, 1.4, true)
 	stage:Pose(1, "Late", { Fade = 0 })
 	stage:Rim(1, GOLD, { Side = 1 })
 	stage:Focus(6, 4, 0.35)
@@ -166,7 +169,7 @@ local function sitsDown(stage: Stage)
 			table_.Cup:PivotTo(rests)
 			return
 		end
-		local sip = Props.smooth((t * FPS - 38) / 8) * Props.smooth((62 - t * FPS) / 6)
+		local sip = Props.smooth((t * FPS - 31) / 6) * Props.smooth((51 - t * FPS) / 5)
 		table_.Cup:PivotTo(
 			CFrame.new(Hands.at(own, "Right"))
 				* own.Root.CFrame.Rotation
@@ -180,7 +183,7 @@ local function firstMove(stage: Stage)
 	look(stage)
 	local table_ = waiting(stage)
 	Props.chair(stage, stage.Origin * CFrame.new(0, 0, 0.05))
-	runs(stage, table_, 2.85)
+	runs(stage, table_, 2.9)
 	stage:Pose(1, "Late", { From = SHOT_THREE / FPS, Fade = 0 })
 	stage:Rim(1, GOLD, { Side = 1 })
 	local pressed = (FIRST_MOVE.Pressed - SHOT_THREE) / FPS

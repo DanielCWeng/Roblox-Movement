@@ -8,6 +8,8 @@ local FreeSpot = require("./FreeSpot")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
 local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")
 
+local FAR_ENOUGH = Config.Game.Spawn.MinEnemyDistance
+
 local Place = {}
 
 local function lookingAtMiddle(x: number, z: number): CFrame
@@ -15,7 +17,8 @@ local function lookingAtMiddle(x: number, z: number): CFrame
 	return if at.Magnitude < 1 then CFrame.new(at) else CFrame.lookAt(at, Vector3.zero)
 end
 
--- A spawn point away from enemies: the one whose nearest avoided position is farthest. Feet on the ground, facing the middle.
+-- A spawn point away from enemies, but no farther than it has to be: on a server with one other person the farthest one is
+-- half a minute's walk from the next fight. When none is far enough, the farthest. Feet on the ground, facing the middle.
 function Place.spawnPoint(avoid: { Vector3 }): CFrame
 	local best, bestDistance = Config.Place.Spawns[1], -1
 	for _, spawn in Config.Place.Spawns do
@@ -23,7 +26,11 @@ function Place.spawnPoint(avoid: { Vector3 }): CFrame
 		for _, other in avoid do
 			nearest = math.min(nearest, (Vector3.new(spawn[1], 0, spawn[2]) - other).Magnitude)
 		end
-		if nearest > bestDistance then
+		local isBetter = nearest > bestDistance
+		if bestDistance >= FAR_ENOUGH then
+			isBetter = nearest >= FAR_ENOUGH and nearest < bestDistance
+		end
+		if isBetter then
 			best, bestDistance = spawn, nearest
 		end
 	end

@@ -24,6 +24,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - After a defeat the card names who got you, partners too, and how much health they had left. The big button says "Get even", and the sign leads you there.
 - The lesson has seven short steps in plain words, in large letters.
 - Punches flash white, shake more and rise in pitch; the last one of a string pushes the camera.
+- After a defeat you come back near the next fight, not at the other end of the town.
 - Healing starts after 6 seconds instead of 8 and is two and a half times as fast.
 - G awakens in the middle of a punch. The key for the domain leaves the screen once the domain is used.
 - A full bar says MAX. News no longer covers the title or, on phones, the lesson.

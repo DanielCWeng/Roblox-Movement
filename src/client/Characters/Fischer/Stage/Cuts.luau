@@ -3,6 +3,7 @@
 -- docs/v3/scenes/fischer.md
 
 local Air = require("../../../Scenes/Air")
+local Blackboard = require("../Blackboard")
 local Case = require("../Case")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
@@ -174,10 +175,36 @@ local function next(stage: Stage)
 	end)
 end
 
+-- He has won. It doesn't show.
+local function underTheBlackboard(stage: Stage)
+	local own = stage.Cast[1]
+	Props.dress(stage, 1, false)
+	stage:World("Black")
+	stage:Pose(1, "UnderTheBoard", { From = 5.2, Fade = 0 })
+	stage:Sound("SceneTick", 0.1)
+	stage:Sound("SceneTick", 0.6)
+	stage:Sound("SceneTick", 1.1)
+	stage:Grade({ Saturation = -1, Contrast = 0.16, Brightness = 0.01 })
+	if not stage.Close then
+		return
+	end
+	Spot.fill(stage, Vector3.new(-3, 7, -9), 1.4)
+	local room = Blackboard.new(stage.Folder)
+	stage.Maid:Add(room.Remove)
+	local hand = own and own.Model:FindFirstChild("RightHand") :: BasePart?
+	stage:Each(function()
+		room.Place(stage.Origin, 1)
+		if hand then
+			room.Cup(Blackboard.held(hand.CFrame, stage.Origin, 0), 1)
+		end
+	end)
+end
+
 return {
 	Strike = { ["Through the wall"] = throughTheWall },
 	Answer = { ["Already known"] = alreadyKnown },
 	LastHit = { ["The last move"] = theLastMove },
 	Entrance = { ["The empty chair"] = theEmptyChair },
 	Victory = { Next = next },
+	VictoryOther = { ["Under the blackboard"] = underTheBlackboard },
 }

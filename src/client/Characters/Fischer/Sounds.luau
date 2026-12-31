@@ -198,6 +198,15 @@ return {
 	LampsBack = fight({ { Ids = click, Pitch = 0.75, Volume = 0.9 }, { Ids = low, Pitch = 1.6, Volume = 0.25 } }, 120),
 	ChairTouched = fight({ { Ids = swing, Pitch = 0.5, Volume = 0.5 }, { Ids = wood, Pitch = 0.6, Volume = 0.5 } }, 60),
 
+	-- Under the Blackboard.
+	BoardOpens = fight(
+		{ { Ids = whoosh, Pitch = 1.2, Volume = 0.35 }, { Ids = wood, Pitch = 0.6, Volume = 0.4, Delay = 0.2 } },
+		60,
+		0
+	),
+	SlidesDown = fight({ { Ids = swing, Pitch = 0.45, Volume = 0.4 } }, 40),
+	SitsDown = fight({ { Ids = wood, Pitch = 0.5, Volume = 0.45 }, { Ids = drum, Pitch = 1.8, Volume = 0.2 } }, 50),
+
 	-- Win and emotes.
 	Glass = fight({ { Ids = bell, Pitch = 2.4, Volume = 0.25 }, { Ids = wood, Pitch = 1.6, Volume = 0.5 } }, 50),
 	ChairTurns = fight({ { Ids = swing, Pitch = 0.4, Volume = 0.35 } }, 50),

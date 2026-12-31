@@ -326,4 +326,21 @@ return {
 		},
 		Short = {},
 	},
+	VictoryOther = {
+		Shots = {
+			{
+				Name = "Under the blackboard",
+				Seconds = 1.5,
+				From = { Pos = { 0.9, 3.7, -11.6 }, Look = { 0.5, 3.7, 0 }, Fov = 42 },
+				To = { Pos = { 0.6, 3.4, -10.2 }, Look = { 0.4, 3.4, 0 }, Fov = 42 },
+				Stand = { { At = { 0, 0, 0 } } },
+				Ease = "Linear",
+				Out = "Cut",
+				Caption = "I hate chess.",
+				CaptionAt = 0.45,
+			},
+			{ Name = "Hand back", Seconds = 0.1, Ease = "InOut", Out = "Cut" },
+		},
+		Short = {},
+	},
 }

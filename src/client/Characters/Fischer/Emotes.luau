@@ -8,6 +8,7 @@ local Furniture = require("./Furniture")
 local Hands = require("../../Moves/Hands")
 local Look = require("./Look")
 local Pool = require("../../Fx/Pool")
+local SitsDown = require("./SitsDown")
 local Sounds = require("../../Sound/Sounds")
 
 type Cue = ClientTypes.Cue
@@ -175,6 +176,9 @@ local function win(cue: Cue)
 end
 
 return {
+	Blackboard = SitsDown.Blackboard,
+	Lose = SitsDown.Lose, -- after the last round of a duel, by whoever has lost it
+	Portrait = SitsDown.Portrait, -- now and then in the character select
 	ChairSpin = { Pose = "ChairSpin", Loop = true, Effect = chairSpin },
 	MoveCameras = { Pose = "MoveCameras", Effect = moveCameras },
 	OrangeJuice = { Pose = "OrangeJuice", Effect = orangeJuice },

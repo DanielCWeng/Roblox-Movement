@@ -443,6 +443,7 @@ return Types.character({
 		LastHit = { Full = 1.5, Cut = true, Marks = { Return = 1.4 }, ShortMarks = {} },
 		Entrance = { Full = 1.5, Cut = true, Marks = { Return = 1.4 }, ShortMarks = {} },
 		Victory = { Full = 1.5, Cut = true, Marks = { Return = 1.4 }, ShortMarks = {} },
+		VictoryOther = { Full = 1.6, Cut = true, Marks = { Return = 1.5 }, ShortMarks = {} },
 	},
 	Lines = {
 		Awakening = "No cameras.",

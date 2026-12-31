@@ -189,7 +189,8 @@ export type World = {
 }
 
 -- client/Characters/<Id>/Emotes.luau, by the emote's Id
-export type Emote = { Pose: string, Loop: boolean?, Effect: Effect?, Sound: string? }
+-- FacesCamera: the player's own body first turns round to them. For emotes with a wall behind them.
+export type Emote = { Pose: string, Loop: boolean?, FacesCamera: boolean?, Effect: Effect?, Sound: string? }
 export type Emotes = { [string]: Emote }
 
 -- client/Characters/<Id>/Sounds.luau: a name to one sound or a layered list, see Sound/Library

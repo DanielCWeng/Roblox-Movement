@@ -123,6 +123,7 @@ Fight.Cuts = {
 	EverySeconds = 40, -- for each player, whatever cut it is
 	SameEverySeconds = 100,
 	AloneStuds = 35, -- a third fighter this close: no cut
+	OtherVictoryShare = 0.3, -- of the duels won by somebody who has two pictures for it
 	ClashFrames = 6, -- both blows within so many frames
 	ClashMostFrames = 60, -- slow moves don't clash
 	ClashStuds = 11,

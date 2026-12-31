@@ -194,6 +194,9 @@ local function play(duel: Duel)
 		if standing and not (result ~= "Next" and showOff(duel, standing, index)) then
 			Emotes.show(standing, "Win")
 		end
+		if standing and result ~= "Next" and not duel.Void then
+			DuelRound.showLoser(duel, 3 - index, standing)
+		end
 		if result == "Next" and not duel.Over then
 			local ends = Tell.now() + RULES.BetweenRoundsSeconds
 			Duels.setStage(duel, "BetweenRounds", ends)

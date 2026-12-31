@@ -74,28 +74,33 @@ function DuelRound.takeAway(side: Side)
 	end
 end
 
+-- A new body for this side.
+local function embody(duel: Duel, index: number, at: CFrame): Fighter?
+	local side, arena = duel.Sides[index], `Duel{duel.Board}`
+	DuelRound.takeAway(side)
+	if side.Session then
+		Sessions.setPhase(side.Session, "Playing")
+		return Figures.give(side.Session, { At = at, Arena = arena, NoMeter = true })
+	end
+	return Sparring.addPartner({
+		Character = side.Character,
+		Difficulty = side.Difficulty :: string,
+		At = at,
+		Name = side.Name,
+		Arena = arena,
+		Target = duel.Sides[3 - index].Fighter,
+		StaysDown = true,
+	})
+end
+
 -- Both get new bodies on their marks: full health, cooldowns ready, clocks full. Only the Eval bar goes on.
 local function setUp(duel: Duel)
 	local starts = { Place.duelStarts(duel.Board) }
 	for index, side in duel.Sides do
-		local arena = `Duel{duel.Board}`
-		DuelRound.takeAway(side)
-		local fighter: Fighter?
 		if side.Session then
 			side.Character = side.Session.Character
-			Sessions.setPhase(side.Session, "Playing")
-			fighter = Figures.give(side.Session, { At = starts[index], Arena = arena, NoMeter = true })
-		else
-			fighter = Sparring.addPartner({
-				Character = side.Character,
-				Difficulty = side.Difficulty :: string,
-				At = starts[index],
-				Name = side.Name,
-				Arena = arena,
-				Target = duel.Sides[3 - index].Fighter,
-				StaysDown = true,
-			})
 		end
+		local fighter = embody(duel, index, starts[index])
 		if fighter then
 			fighter.Eval.value = side.Eval
 			fighter.Model:SetAttribute("Eval", side.Eval)
@@ -147,6 +152,27 @@ end
 ------------------------------------------------------------------------------------------------
 -- A round
 ------------------------------------------------------------------------------------------------
+
+-- Whoever has lost the duel is there again for the result, on the mark that is farther from the winner and looking at them, and
+-- shows what they think of it.
+function DuelRound.showLoser(duel: Duel, index: number, winner: Fighter)
+	local side = duel.Sides[index]
+	if side.Gone or DuelRound.alive(side) then
+		return
+	end
+	local feet = Fighters.feet(winner).Position
+	local spot = Vector3.zero
+	for _, start in { Place.duelStarts(duel.Board) } do
+		if (start.Position - feet).Magnitude > (spot - feet).Magnitude or spot == Vector3.zero then
+			spot = start.Position
+		end
+	end
+	local fighter = embody(duel, index, CFrame.lookAt(spot, Vector3.new(feet.X, spot.Y, feet.Z)))
+	side.Fighter = fighter
+	if fighter then
+		Emotes.show(fighter, "Lose", true)
+	end
+end
 
 function DuelRound.countdown(duel: Duel)
 	local curtain = if duel.Score.Round == 1 then RULES.CurtainSeconds else 0

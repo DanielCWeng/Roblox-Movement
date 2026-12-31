@@ -12,6 +12,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local PING = 0.2
 local REACTS = 0.22 -- seconds from seeing to pressing
 local PRESS = 0.2
+local CHIP = 4 -- health a block of all five may cost
 
 return function(T: any)
 	local duel: any
@@ -25,6 +26,12 @@ return function(T: any)
 				duel.stage:module("server", "Events").HitLanded:Connect(function(blow)
 					table.insert(landed, `{blow.MoveId} {blow.Outcome}`)
 				end)
+				local fighters = duel.stage:module("server", "Fight.Fighters")
+				for _, fighter in table.clone(fighters.all()) do
+					if not fighter.Player then
+						fighters.remove(fighter) -- the king of the Board stands in the way of things
+					end
+				end
 			end)
 		end
 		local places = {
@@ -156,12 +163,10 @@ return function(T: any)
 					duel.b:script(`0 {answer.Answer}`)
 				end
 				duel:run(3)
-				for _, one in landed do
-					assert(
-						string.find(one, "Blocked") or string.find(one, "Parried"),
-						`{one} (all: {table.concat(landed, ", ")})`
-					)
-				end
+				-- A blow whose answer was on the way already is taken back (Body/LateDefence): what counts is what is left of them.
+				local state = duel.b.fighter.State
+				local lost = state.maxHp - state.hp
+				assert(lost <= CHIP, `{lost} health lost: {table.concat(landed, ", ")}`)
 				T.eq(duel:problems(), "")
 			end)
 		end

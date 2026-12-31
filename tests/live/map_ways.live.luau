@@ -38,6 +38,7 @@ return function(T: any)
 	arena:run(function()
 		breaks.smash({ breaks.named("LooseBoards") }, Vector3.zero, 1, nil)
 	end)
+	arena:frames(5) -- they come off with the next step
 	local walker = Walker.new(arena.server)
 	local board = walker:at(6, 6)
 	walker:explore(board)

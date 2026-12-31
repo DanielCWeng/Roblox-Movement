@@ -15,7 +15,7 @@ local Sounds = require("../../../Sound/Sounds")
 type Cue = ClientTypes.Cue
 
 local GATE = 5
-local STROKE, WIDE, APART = Vector3.new(0.06, 0.95, 0.12), 0.27, 1.5 -- studs: one stroke, between two, between two gates
+local STROKE, WIDE, APART = Vector3.new(0.05, 0.85, 0.08), 0.26, 1.75 -- studs: one stroke, between two, between two gates
 local BESIDE = Vector3.new(0, 3.9, 0) -- above the middle of his body
 local LEANS = { 0.05, -0.04, 0.07, -0.06 } -- nobody draws them all alike
 local COUNTS, WIPES = 54, 30 -- frames

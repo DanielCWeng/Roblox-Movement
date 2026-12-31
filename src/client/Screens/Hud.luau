@@ -87,7 +87,7 @@ local function plan(shape: Shape.Shape): Plan
 	return {
 		Health = { X = 0, Y = -skills - 14, Width = ROW, Height = 28 },
 		Eval = { X = -ROW / 2 - 50, Y = -16, Width = 38, Height = skills + 26, Lying = false },
-		Slate = { X = -ROW / 2 - 50 + 19, Y = -16 - skills - 26 - CAPTION },
+		Slate = { X = -ROW / 2 - 50 + 7, Y = -16 - skills - 26 - CAPTION }, -- clear of the signs
 		Clock = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -16, Small = false },
 		Signs = { X = -ROW / 2, Y = -skills - 52 },
 		Passive = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -skills - 14 },

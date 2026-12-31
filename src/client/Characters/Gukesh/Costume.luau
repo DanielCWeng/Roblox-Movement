@@ -31,7 +31,7 @@ local TUFTS = {
 	{ 0.02, 0.76, -0.4, 0, -4 },
 }
 
--- 18, the age he was and the how-manieth he was: x to the right, y, width, height.
+-- 18, his age when he won it and his place in the row of champions: x to the right, y, width, height.
 local EIGHTEEN = {
 	{ -0.13, 0, 0.06, 0.28 },
 	{ 0.03, 0, 0.055, 0.28 },

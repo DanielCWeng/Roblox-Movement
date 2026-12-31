@@ -26,7 +26,7 @@ who like to be right more than to be fast; the opposite of Hikaru (speed) and Ni
 
 | | |
 |---|---|
-| Clothes | A dark navy suit, one button closed; white shirt, no tie; brown shoes. His own is what the jacket is lined with: a woven border of marigold and sandstone, seen on the turned-back cuffs, along the lapels, under the breast pocket and as a thin line in the hem. In the pocket the card of his chair: 18, how old he was, and the eighteenth he was |
+| Clothes | A dark navy suit, one button closed; white shirt, no tie; brown shoes. His own is what the jacket is lined with: a woven border of marigold and sandstone, seen on the turned-back cuffs, along the lapels, under the breast pocket and as a thin line in the hem. In the pocket the card of his chair: 18, his age when he won it and his place in the row of champions |
 | Props | Three small lamps at his feet, plain lanterns. They burn when he is behind |
 | Hair and face | Thick short black hair that falls a little over the forehead, a full trimmed beard and moustache (looked up in three public photographs), strong straight brows, dark calm eyes |
 | Colours | Deep blue, marigold, sandstone; ghost blue for what only he sees |

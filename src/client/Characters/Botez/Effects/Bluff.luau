@@ -32,7 +32,8 @@ local function show(cue: Cue, sign: Sign, frames: number, turned: boolean)
 	if before then
 		before.Stop()
 	end
-	local card = Look.put(Props.card(sign, SIZE, COLORS[sign]), cue.Maid)
+	-- She sees her own sign, too: it is on the back for her alone.
+	local card = Look.put(Props.card(sign, SIZE, COLORS[sign], body.IsLocal), cue.Maid)
 	local mine: Shown = { Card = card, Stop = function() end }
 	mine.Stop = Hands.draw(body, frames, function(frame)
 		local hand = Hands.at(body, "Left")

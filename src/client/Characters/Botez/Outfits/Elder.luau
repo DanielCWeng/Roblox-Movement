@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Big Sis: a teal bomber jacket open over a white tee, dark jeans, white trainers, and long, very dark waves which all fall
-	over one shoulder. A card with a crown on it looks out of her sleeve.
+	over one shoulder. A card looks out of her sleeve.
 ]]
 
 local Build = require("../../../Model/Build")
@@ -82,9 +82,16 @@ function Elder.Dress(add: Younger.Add, colors: ClientTypes.CostumeColors): { [st
 		TEE,
 		{ Name = "SleeveCard" }
 	)
-	add("RightLowerArm", Vector3.new(0.07, 0.16, 0.16), at(0.425, -0.34, -0.12) * turn(45, 0, 0), pink, {
-		Name = "SleeveCardMark",
-	})
+	-- Two fields of a board on it, straight: on its corner a square would be a suit.
+	for i = -1, 1, 2 do
+		add(
+			"RightLowerArm",
+			Vector3.new(0.07, 0.11, 0.11),
+			at(0.425, -0.32 + 0.055 * i, -0.12 + 0.055 * i) * turn(14, 0, 0),
+			pink,
+			{ Name = "SleeveCardMark" }
+		)
+	end
 
 	-- Hair: high at the parting, all of it over to her right, one wave down the other cheek.
 	local shine = Build.lighter(HAIR, 0.12)

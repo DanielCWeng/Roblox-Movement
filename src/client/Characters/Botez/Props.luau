@@ -60,15 +60,21 @@ local function mark(parts: { BasePart }, kind: Mark, at_: CFrame, s: number, col
 end
 
 -- A card, upright, its face to -z, the pivot in its middle. height in studs.
-function Props.card(kind: Mark, height: number, color: Color3?): Model
+function Props.card(kind: Mark, height: number, color: Color3?, bothSides: boolean?): Model
 	local parts: { BasePart } = {}
 	local h, tint = height, color or Look.Pink
 	draw(parts, Vector3.new(0.68 * h, h, 0.05), CFrame.identity, Look.Paper)
 	draw(parts, Vector3.new(0.6 * h, 0.92 * h, 0.058), at(0, 0, 0), tint)
 	draw(parts, Vector3.new(0.55 * h, 0.87 * h, 0.066), at(0, 0, 0), Look.Paper)
 	mark(parts, kind, at(0, 0, -0.045), 0.62 * h, Look.Ink)
-	-- The back: one square on its corner.
-	draw(parts, Vector3.new(0.3 * h, 0.3 * h, 0.03), at(0, 0, 0.045) * turn(0, 0, 45), tint)
+	if bothSides then
+		mark(parts, kind, at(0, 0, 0.045) * turn(0, 180, 0), 0.62 * h, Look.Ink)
+	else
+		-- The back: four fields of a board. Never a square on its corner, that would be a suit.
+		for side = -1, 1, 2 do
+			draw(parts, Vector3.new(0.2 * h, 0.2 * h, 0.03), at(0.1 * h * side, 0.1 * h * side, 0.045), tint)
+		end
+	end
 	return Build.model("Card", parts)
 end
 
@@ -76,7 +82,7 @@ end
 function Props.slip(height: number, color: Color3): Model
 	local parts: { BasePart } = {}
 	draw(parts, Vector3.new(0.68 * height, height, 0.05), CFrame.identity, Look.Paper, NEON)
-	draw(parts, Vector3.new(0.3 * height, 0.3 * height, 0.08), turn(0, 0, 45), color, NEON)
+	draw(parts, Vector3.new(0.46 * height, 0.2 * height, 0.08), CFrame.identity, color, NEON)
 	return Build.model("Slip", parts)
 end
 

@@ -146,7 +146,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 - **The silhouette test:** at 60 studs, all black, everyone must recognise every character. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.
 - **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. They all share the
-  eight expressions; `Face.build` gives each their own brows (width, height, tilt), lids and mouth width. The face is never a portrait: who it is, one sees by hair, glasses, beard and clothes.
+  expressions; `Face.build` gives each their own brows (width, height, tilt), lids and mouth width. The face is never a portrait: who it is, one sees by hair, glasses, beard and clothes.
 - **Hair is the first thing one recognises:** curls are balls (Gotham's tuft, Niemann's mop), waves and strands are turned blocks (Magnus, Hikaru, Fischer, Witty). Give it height or width that shows in black.
 - **Glasses** come from `Model/Glasses`: the eyes are painted on the lenses, so every expression stays readable. A face behind them takes `Glasses.EyeOut` and `Glasses.BrowUp`.
 - **Hands** matter: closed for blows, open for commands, one finger for Magnus. `HeroHand` is the detailed hand for close-ups.

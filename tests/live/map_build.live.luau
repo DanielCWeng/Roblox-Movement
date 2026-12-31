@@ -68,6 +68,23 @@ return function(T: any)
 		T.truthy(count <= 1000, `{count} parts`)
 	end)
 
+	T.it("every sign fills its board with its words", function()
+		local small, count = {}, 0
+		for _, item in place:GetDescendants() do
+			if item:IsA("TextLabel") then
+				count += 1
+				if not item.TextScaled then
+					table.insert(small, `"{item.Text}"`)
+				end
+			end
+		end
+		T.truthy(count > 0, "no signs found")
+		T.truthy(
+			#small == 0,
+			`{#small} of {count} signs keep the default text size: {table.concat(small, ", ", 1, math.min(8, #small))}`
+		)
+	end)
+
 	T.it("nothing moves and nothing falls", function()
 		for _, part in parts do
 			T.truthy(part.Anchored, part:GetFullName())

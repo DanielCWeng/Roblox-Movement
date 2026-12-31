@@ -31,4 +31,5 @@ stylua --check src tests scripts --glob '**/*.luau' --glob '!**/Vendor/**'
 echo "== Rojo build"
 mkdir -p build
 rojo build default.project.json --output build/ChessShenanigans.rbxl
+lune run scripts/built_place
 echo "All checks passed."

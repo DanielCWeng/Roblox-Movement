@@ -85,7 +85,7 @@ local function mess(cue: Cue)
 	for i = 1, RIM do
 		local color = if i % 2 == 0 then Look.Orange else Look.Crumb
 		local place = CFrame.Angles(0, i / RIM * math.pi * 2, 0) * CFrame.new(0, 0.06, -radius)
-		lay("Block", Vector3.new(radius * 0.17, 0.1, 0.34), place, color, true)
+		lay("Block", Vector3.new(radius * 0.17, 0.1, 0.34), place, color, i % 2 == 0)
 	end
 	for i = 1, math.ceil(PIECES * detail) do
 		local far = math.sqrt(random:NextNumber(0.02, 0.92)) * radius
@@ -111,13 +111,9 @@ local function mess(cue: Cue)
 			if i % 2 == 0 then Look.Grey else Look.Pale
 		)
 	end
-	cue.Maid:Add(function()
-		for _, bit in bits do
-			Pool.give(bit.Part)
-		end
-	end)
 	local hop = Vector3.new(from.X, floor + 1, from.Z)
-	cue.Maid:Add(Hands.draw(cue.Body, math.ceil(seconds * 60), function(frame)
+	-- Not in the cue's maid: the bread lies there long after the move is over.
+	Hands.draw(cue.Body, math.ceil(seconds * 60), function(frame)
 		local now = frame / 60
 		for _, bit in bits do
 			local u = math.clamp((now - bit.Delay) / (ROLLS - 0.14), 0, 1)
@@ -130,8 +126,11 @@ local function mess(cue: Cue)
 				+ Vector3.new(0, bit.Up * 4 * u * (1 - u) - sinks * 0.8, 0)
 			bit.Part.CFrame = CFrame.new(place) * bit.At.Rotation * CFrame.Angles((1 - u) * 9, 0, (1 - u) * 7)
 		end
-	end))
-	cue:Wait(math.ceil(seconds * 60))
+	end, function()
+		for _, bit in bits do
+			Pool.give(bit.Part)
+		end
+	end)
 end
 
 local function slip(cue: Cue)

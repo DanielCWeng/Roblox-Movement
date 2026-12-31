@@ -21,6 +21,8 @@ local OUT_OF = 7 -- frame at which the loaf comes out from under its wing
 local BIRDS, SIZE = 9, 0.95
 local STUCK = 10 -- crumbs on them
 local LEAVE = 30 -- frames
+local LATE = 15 -- frames the server's word that there are crumbs may arrive after the crumbs
+local LONGEST = 600
 
 local function throws(cue: Cue)
 	local body = cue.Body
@@ -74,20 +76,21 @@ local function crumbsOn(cue: Cue)
 	end
 	local flock =
 		Flock.new(math.ceil(BIRDS * math.max(0.5, cue.Detail)), SIZE, if cue.Detail < 0.6 then "Plain" else "Fine")
-	local over = false
-	cue.Maid:Add(function()
-		over = true
-		for _, bit in bits do
-			Pool.give(bit)
-		end
-		flock.Give()
-	end)
 	Look.sound("FlockCalled", victim.Root, { Volume = 0.7 })
-	local frame, left = 0, 0
-	while left < LEAVE do
+	local leftAt: number?
+	local wasOn = false
+	local stop: (() -> ())?
+	-- Not in the cue's maid: they stay with their bread long after the throw is over.
+	stop = Hands.draw(owner, LONGEST, function(frame)
 		local on = victim.Model:GetAttribute("Crumbs") == owner.Id and victim.Model.Parent ~= nil
-		if not on then
-			left += 1
+		wasOn = wasOn or on
+		if not on and not leftAt and (wasOn or frame > LATE) then
+			leftAt = frame
+		end
+		local left = if leftAt then frame - leftAt else 0
+		if left >= LEAVE and stop then
+			stop()
+			return
 		end
 		local hidden = Doubles.isCovered(victim)
 		local root = victim.Root.Position
@@ -116,12 +119,12 @@ local function crumbsOn(cue: Cue)
 			flock.Put(i, CFrame.lookAt(place.Position, goal), Flock.flap(frame / 60, i, 32), dart * 0.8)
 		end
 		flock.Show()
-		cue:Wait(1)
-		if over then
-			return
+	end, function()
+		for _, bit in bits do
+			Pool.give(bit)
 		end
-		frame += 1
-	end
+		flock.Give()
+	end)
 end
 
 local function peck(cue: Cue)

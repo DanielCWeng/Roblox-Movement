@@ -232,7 +232,7 @@ Red lines: safe area. M1 is Brass and biggest. The HUD's own information sits in
 - **We have no licensed music files yet.** Use only pieces found in Roblox's own free music library with a page we have seen, noted in THIRD_PARTY.md; until then the pieces are made of single sounds in code (a sequencer
   in `Sounds`, wood blocks, bells, bass hits). It must not sound empty without them.
 - **Voices:** none recorded. Lines are subtitles with a character-specific scribble sound (short pitched knocks, two per word).
-- Volumes: hits 0.7, own swing 0.45, others' swing 0.25, interface 0.4, music 0.35. Never more than 24 sounds at once; the oldest quiet one goes.
+- Volumes: hits 0.7, own swing 0.45, others' swing 0.25, interface 0.4, music 0.35. Never more than 24 sounds at once; the least important one goes: noise around, then the usual, warnings about somebody's blow, what one does and what is done to one, and last a K.O. (`Sound/Speakers`, ranks in `Sound/Library`).
 - **The sounds in the Library were chosen by title and nobody has heard them.** Whoever can listen must go through them once.
 
 ## 10. Places for better files later

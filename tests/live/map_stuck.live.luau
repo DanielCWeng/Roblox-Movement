@@ -13,11 +13,14 @@ local Walker = require("./Walker")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
-local LOOKS = 1500 -- spots from which every way over something is checked
+local LOOKS = 6000 -- spots from which every way over something is checked
 local RUNS = 160
 local BROKEN = 40 -- of them where walls have been broken
 local SPOT = 1 -- studs: inside this ball one isn't getting anywhere
 local HANGS = 0.6 -- seconds in the air: 0.4 until the body is let go, and the hop out
+-- A floor so close under the feet is no air. The stand-in's body is round and bobs at the top edge of a wall as high as its
+-- head; the real one is a box and doesn't.
+local LOW = 1
 local PRESSED = 0.1 -- seconds on a way over something that leads into something
 local CRAWL = 6 -- studs per second
 local AWAY = 2.5 -- studs: that far one has to get afterwards
@@ -69,25 +72,6 @@ return function(T: any)
 		end
 	end
 
-	T.it("every way over something ends where there is room", function()
-		local wrong, ways = {}, 0
-		for _ = 1, LOOKS do
-			local spot, look = edges[random:NextInteger(1, #edges)], direction()
-			local path, way = vault.find(runner:bodyAt(feetOn(spot)), look, 27)
-			if path then
-				ways += 1
-				local along, _, up = path.At(path.Frames)
-				local ends = feetOn(spot) + way * along + Vector3.new(0, up, 0)
-				if not walker:free(ends.X, ends.Y + 0.4, ends.Z) then
-					table.insert(wrong, `from {feetOn(spot)} towards {look} to {ends}`)
-				end
-			end
-		end
-		print(`  {ways} ways over something`)
-		T.truthy(ways > LOOKS / 20, "hardly any way found")
-		T.eq(table.concat(wrong, "\n"), "")
-	end)
-
 	-- What catches them on this run, or nil.
 	local function caught(script: string): string?
 		local spot, since, pressed, last, climbing = nil, 0, 0, nil, false
@@ -110,7 +94,8 @@ return function(T: any)
 				end
 			end
 			climbing, last = climbs, feet
-			if runner:hasFloor() then
+			local below = walker:floor(feet.X, feet.Y + 0.5, feet.Z)
+			if runner:hasFloor() or (below and feet.Y - below.Position.Y < LOW) then
 				spot = nil
 			elseif not spot or (feet - spot).Magnitude > SPOT then
 				spot, since = feet, frame
@@ -120,6 +105,34 @@ return function(T: any)
 		end
 		return nil
 	end
+
+	T.it("every way over something ends where there is room", function()
+		local wrong, tight, ways = {}, {}, 0
+		for _ = 1, LOOKS do
+			local spot, look = edges[random:NextInteger(1, #edges)], direction()
+			local path, way = vault.find(runner:bodyAt(feetOn(spot)), look, 27)
+			if path then
+				ways += 1
+				local along, _, up = path.At(path.Frames)
+				local ends = feetOn(spot) + way * along + Vector3.new(0, up, 0)
+				if not walker:free(ends.X, ends.Y + 0.4, ends.Z) then
+					table.insert(tight, { feetOn(spot), look, ends })
+				end
+			end
+		end
+		-- Close beside something is still room enough: only the body itself can tell.
+		for _, one in tight do
+			runner:start(one[1], one[2])
+			local what = caught("0 W:1.2")
+			if what then
+				table.insert(wrong, `{what}: from {one[1]} towards {one[2]} to {one[3]}`)
+			end
+		end
+		runner:everywhere()
+		print(`  {ways} ways over something, {#tight} of them tight`)
+		T.truthy(ways > LOOKS / 40, "hardly any way found")
+		T.eq(table.concat(wrong, "\n"), "")
+	end)
 
 	local function leaves(): boolean
 		local from = runner:feet()

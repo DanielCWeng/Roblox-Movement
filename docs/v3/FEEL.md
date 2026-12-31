@@ -64,7 +64,8 @@ slopes up to 45 degrees; dashes on the ground follow it up and down as well and 
 Whoever moves a floor faster than people sprint tells the movement check so (`MoveBudget.allow` or `forgive`) for the ones on it.
 
 **Nobody gets caught on an edge.** Before a hop or a climb starts, `Control/Clearance` sweeps a body the whole way: up, over, down. Only
-if it fits, and can stand or fall on behind the edge, does it go; close beside a corner it goes 20° to the side where there is room. A way that
+if it fits, and can stand or fall on behind the edge, does it go; close beside a corner it goes 20° to the side where there is room. A roof may
+stick out up to 3 studs over its wall (`Feel.Vault.EavesStuds`); under a low ceiling the feet pass closer to the edge. A way that
 turns out to be blocked is given up after 1.2 studs and that edge is left alone for 1.5 s. Whoever falls into a gap narrower than a body, and has neither a floor
 nor got a stud away after 0.4 s, hops out to the nearest free side (`Control/Release`); if that fails too, they are put there. Roblox's own climbing state is off:
 it takes stacked boxes and thin edges for ladders. So a gap in the map should be at least 2.5 studs wide or closed.

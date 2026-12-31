@@ -14,7 +14,10 @@ local Town = require("./Town")
 type Fighter = FightTypes.Fighter
 
 local PLAN = Config.Place.Training
+local PRACTICE = Config.Game.Practice
 local PEACE_SECONDS = Config.Game.Spawn.ChangeOutOfCombatSeconds
+
+local AWAY = "Domain" -- how the arenas of domains begin
 
 export type Plan = { Dummy: string, Difficulty: string, Character: string }
 
@@ -27,6 +30,7 @@ local bayOf: { [Fighter]: number } = {}
 local cameAt: { [Fighter]: number } = {} -- into this bay
 local practising: { [Fighter]: boolean } = {}
 local foughtAt: { [Fighter]: number } = {} -- another player, last
+local awayUntil: { [Fighter]: number } = {} -- in a domain, or just back
 local wants: { [Player]: Player } = {} -- would like to practise with
 
 local function bayAt(at: Vector3): number?
@@ -123,6 +127,12 @@ end
 function Bays.look()
 	local now = os.clock()
 	for _, fighter in table.clone(Fighters.all()) do
+		if string.sub(fighter.Arena, 1, #AWAY) == AWAY then
+			awayUntil[fighter] = now + PRACTICE.BackSeconds
+		end
+		if now < (awayUntil[fighter] or 0) then
+			continue -- a domain has taken them away and brings them back; till then they are where they were
+		end
 		local at = fighter.Root.Position
 		local inside = fighter.Arena == "Town" and not fighter.State.dead and Place.districtAt(at) == "Training"
 		local bay = if inside then bayAt(at) else nil
@@ -158,7 +168,9 @@ function Bays.watch()
 			Bays.Moved(fighter, nil, bayOf[fighter])
 		end
 		task.defer(function() -- a K.O. at the moment of leaving still has to know
-			bayOf[fighter], cameAt[fighter], practising[fighter], foughtAt[fighter] = nil, nil, nil, nil
+			for _, list in { bayOf, cameAt, practising, foughtAt, awayUntil } :: { { [Fighter]: any } } do
+				list[fighter] = nil
+			end
 		end)
 	end)
 end

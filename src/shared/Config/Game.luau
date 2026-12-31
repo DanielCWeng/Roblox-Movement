@@ -270,6 +270,7 @@ Game.Tutorial = {
 Game.Roster = { EverySeconds = 1 }
 Game.Practice = {
 	LookEverySeconds = 0.2, -- who stands in which bay
+	BackSeconds = 0.6, -- after a domain the bay waits this long: on a slow line a player still reports from inside
 	TidyAfterSeconds = 15, -- an empty bay goes back to what its sign says
 	Options = { "NoCooldowns", "FullMeter", "EndlessAwakening" },
 }

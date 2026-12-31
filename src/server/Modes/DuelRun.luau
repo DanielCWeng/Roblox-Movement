@@ -160,10 +160,7 @@ local function goHome(duel: Duel)
 		if session and Sessions.of(session.Player) == session then
 			Figures.take(session)
 			session.Meter = side.TownMeter
-			local fighter = Town.enter(session, if side.Home then Place.freeSpot(side.Home) else nil)
-			if fighter and duel.Winner == 3 - index then
-				Emotes.show(fighter, "Lose", true) -- a character without one simply stands there
-			end
+			Town.enter(session, if side.Home then Place.freeSpot(side.Home) else nil)
 		end
 	end
 	DuelBoard.write(duel.Board, "READY")
@@ -188,16 +185,19 @@ local function showOff(duel: Duel, standing: Fighter, winner: number): boolean
 	return watch(duel, Cuts.victory(standing, audience(duel, winner)))
 end
 
--- What the loser thinks of it: a picture, if they have one, and then for as long as the result is read the emote Lose.
+-- What the loser thinks of it, once: their own picture, or else the emote Lose for as long as the result is read.
 local function sulk(duel: Duel, loser: number)
 	local fighter = if duel.Void then nil else DuelRound.standAgain(duel, loser)
-	if fighter then
-		if Characters.get(duel.Sides[loser].Character).Scenes.Defeat then
-			task.wait(RULES.StandAgainSeconds)
-			watch(duel, Cuts.defeat(fighter, audience(duel, loser)))
-		end
-		Emotes.show(fighter, "Lose", true)
+	if not fighter then
+		return
 	end
+	if Characters.get(duel.Sides[loser].Character).Scenes.Defeat then
+		task.wait(RULES.StandAgainSeconds)
+		if watch(duel, Cuts.defeat(fighter, audience(duel, loser))) then
+			return
+		end
+	end
+	Emotes.show(fighter, "Lose", true)
 end
 
 local function play(duel: Duel)

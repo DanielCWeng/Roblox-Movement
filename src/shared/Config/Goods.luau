@@ -139,6 +139,7 @@ local Goods: { Good } = {
 		{ 246, 176, 66 },
 		{ 26, 32, 58 }
 	),
+	costume("Anna", "Red Barn", "Matches the cottage.", { 214, 84, 64 }, { 250, 226, 150 }, { 48, 30, 34 }),
 }
 
 return Goods

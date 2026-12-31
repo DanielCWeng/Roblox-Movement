@@ -38,6 +38,7 @@ Roster.Scenes = {
 	Niemann = require("../src/client/Characters/Niemann/Scenes"),
 	Polgar = require("../src/client/Characters/Polgar/Scenes"),
 	Botez = require("../src/client/Characters/Botez/Scenes"),
+	Anna = require("../src/client/Characters/Anna/Scenes"),
 }
 
 -- Everything a character says, in the words of the public version: lines, greetings and captions.

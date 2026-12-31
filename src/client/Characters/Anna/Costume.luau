@@ -11,10 +11,36 @@ local Company = require("./Company")
 local Face = require("../../Model/Face")
 local Hair = require("./Hair")
 
-local JACKET = Color3.fromRGB(240, 226, 200)
-local JEANS = Color3.fromRGB(74, 100, 148)
-local TRAINERS = Color3.fromRGB(250, 248, 242)
-local HAIR = Color3.fromRGB(238, 204, 128)
+type Look = {
+	Jacket: Color3,
+	Shirt: Color3?, -- nil: the colour one can buy
+	Trousers: Color3,
+	Shoes: Color3,
+	Hair: Color3,
+	Long: number, -- pieces of each strand of hair
+	Fringe: boolean?,
+	Plain: boolean?, -- no cow on the jacket, no bell
+}
+
+local OWN: Look = {
+	Jacket = Color3.fromRGB(240, 226, 200),
+	Trousers = Color3.fromRGB(74, 100, 148),
+	Shoes = Color3.fromRGB(250, 248, 242),
+	Hair = Color3.fromRGB(238, 204, 128),
+	Long = 4,
+}
+-- Her mother: a black cardigan over something light, darker blond hair down to the chin, and a fringe.
+local MOTHER: Look = {
+	Jacket = Color3.fromRGB(52, 46, 58),
+	Shirt = Color3.fromRGB(236, 226, 210),
+	Trousers = Color3.fromRGB(84, 76, 92),
+	Shoes = Color3.fromRGB(98, 66, 54),
+	Hair = Color3.fromRGB(206, 170, 112),
+	Long = 1,
+	Fringe = true,
+	Plain = true,
+}
+local WHITE = Color3.fromRGB(250, 248, 242)
 local BRASS = Color3.fromRGB(248, 196, 88)
 local STRAP = Color3.fromRGB(140, 60, 50)
 local BLACK = Color3.fromRGB(42, 38, 48)
@@ -31,10 +57,11 @@ local Costume = {}
 Costume.Skin = { 246, 210, 184 }
 Costume.Piece = "Knight"
 
-function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
+local function dress(model: Model, maid: ClientTypes.Maid, main: Color3, look: Look): { [string]: Instance }
 	local limbs = model :: any
 	local pieces: { [string]: Instance } = {}
-	local hoodie = colors.Main
+	local JACKET, JEANS, TRAINERS, HAIR = look.Jacket, look.Trousers, look.Shoes, look.Hair
+	local hoodie = look.Shirt or main
 	local shade, seam = Build.darker(hoodie, 0.18), Build.darker(JACKET, 0.16)
 
 	local function add(
@@ -96,14 +123,16 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("UpperTorso", v(2.12, 0.14, 1.2), at(0, -0.5, 0.02), seam, FABRIC, "Hem")
 	add("UpperTorso", v(0.92, 0.3, 0.05), at(0, -0.5, -0.62), hoodie, FABRIC) -- the hem is open in front, too
 
-	-- The cow on her jacket: a face as big as a coin.
-	local badge = at(-0.74, 0.26, -0.63)
-	add("UpperTorso", v(0.36, 0.34, 0.05), badge, TRAINERS, nil, "Badge")
-	add("UpperTorso", v(0.13, 0.2, 0.06), badge * at(-0.115, 0.06, 0), BLACK)
-	add("UpperTorso", v(0.24, 0.13, 0.07), badge * at(0, -0.12, 0), PINK)
-	for side = -1, 1, 2 do
-		add("UpperTorso", v(0.14, 0.08, 0.05), badge * at(0.23 * side, 0.1, 0), BLACK)
-		add("UpperTorso", v(0.05, 0.05, 0.07), badge * at(0.07 * side, 0.05, 0), if side < 0 then TRAINERS else BLACK)
+	if not look.Plain then
+		-- The cow on her jacket: a face as big as a coin.
+		local badge = at(-0.74, 0.26, -0.63)
+		add("UpperTorso", v(0.36, 0.34, 0.05), badge, WHITE, nil, "Badge")
+		add("UpperTorso", v(0.13, 0.2, 0.06), badge * at(-0.115, 0.06, 0), BLACK)
+		add("UpperTorso", v(0.24, 0.13, 0.07), badge * at(0, -0.12, 0), PINK)
+		for side = -1, 1, 2 do
+			add("UpperTorso", v(0.14, 0.08, 0.05), badge * at(0.23 * side, 0.1, 0), BLACK)
+			add("UpperTorso", v(0.05, 0.05, 0.07), badge * at(0.07 * side, 0.05, 0), if side < 0 then WHITE else BLACK)
+		end
 	end
 
 	add("LowerTorso", v(1.8, 0.14, 1.02), at(0, 0.06, 0), Build.darker(STRAP, 0.2), Enum.Material.Leather)
@@ -119,19 +148,21 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		add(`{sideName}Foot`, v(0.5, 0.06, 0.34), at(0, 0.23, -0.34) * turn(-12, 0, 0), Build.darker(TRAINERS, 0.2))
 	end
 
-	-- The bell: a loop of leather out of her fist, and a kilo of brass at the end of it.
-	add("RightHand", v(0.42, 0.18, 0.5), at(0, -0.06, 0), STRAP, Enum.Material.Leather, "BellGrip")
-	add("RightHand", v(0.12, 0.72, 0.34), at(0, -0.52, 0), STRAP, Enum.Material.Leather, "BellStrap")
-	add("RightHand", v(0.66, 0.24, 0.6), at(0, -0.94, 0), BRASS, METAL, "BellTop")
-	add("RightHand", v(0.86, 0.6, 0.78), at(0, -1.3, 0), BRASS, METAL, "Bell")
-	add("RightHand", v(1.08, 0.2, 0.98), at(0, -1.66, 0), BRASS, METAL, "BellRim")
-	add("RightHand", v(0.9, 0.12, 0.82), at(0, -1.06, 0), hoodie, FABRIC, "BellBand")
-	add("RightHand", v(0.26, 0.26, 0.26), at(0, -1.82, 0), BLACK, METAL, "BellClapper", "Ball")
+	if not look.Plain then
+		-- The bell: a loop of leather out of her fist, and a kilo of brass at the end of it.
+		add("RightHand", v(0.42, 0.18, 0.5), at(0, -0.06, 0), STRAP, Enum.Material.Leather, "BellGrip")
+		add("RightHand", v(0.12, 0.72, 0.34), at(0, -0.52, 0), STRAP, Enum.Material.Leather, "BellStrap")
+		add("RightHand", v(0.66, 0.24, 0.6), at(0, -0.94, 0), BRASS, METAL, "BellTop")
+		add("RightHand", v(0.86, 0.6, 0.78), at(0, -1.3, 0), BRASS, METAL, "Bell")
+		add("RightHand", v(1.08, 0.2, 0.98), at(0, -1.66, 0), BRASS, METAL, "BellRim")
+		add("RightHand", v(0.9, 0.12, 0.82), at(0, -1.06, 0), hoodie, FABRIC, "BellBand")
+		add("RightHand", v(0.26, 0.26, 0.26), at(0, -1.82, 0), BLACK, METAL, "BellClapper", "Ball")
+	end
 
 	-- Hair: a cap with a parting, two halves that fall to the sides, and Hair for all that hangs.
 	local light = Build.lighter(HAIR, 0.16)
-	add("Head", v(1.36, 0.96, 1.36), at(0, 0.27, 0.08), HAIR, nil, nil, "Ball")
-	add("Head", v(1.12, 0.2, 1.02), at(0, 0.58, 0), HAIR)
+	add("Head", v(1.36, 0.94, 1.16), at(0, 0.27, 0.16), HAIR, nil, nil, "Ball")
+	add("Head", v(1.2, 0.24, 1.16), at(0, 0.56, 0.04), HAIR)
 	add("Head", v(1.22, 0.9, 0.5), at(0, 0.02, 0.44), HAIR)
 	for side = -1, 1, 2 do
 		add("Head", v(0.6, 0.24, 0.24), at(0.31 * side, 0.5, -0.5) * turn(14, 0, -30 * side), HAIR)
@@ -139,7 +170,11 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		add("Head", v(0.22, 0.72, 0.72), at(0.59 * side, 0.12, 0.06), HAIR)
 	end
 	add("Head", v(0.05, 0.05, 0.9), at(0, 0.69, -0.02), Build.darker(HAIR, 0.22)) -- the parting
-	Hair.grow(model, HAIR)
+	if look.Fringe then
+		add("Head", v(1.16, 0.26, 0.16), at(0, 0.36, -0.6) * turn(-8, 0, 0), HAIR)
+		add("Head", v(0.5, 0.2, 0.1), at(-0.26, 0.3, -0.68) * turn(-8, 0, 5), light)
+	end
+	Hair.grow(model, HAIR, look.Long)
 
 	for name, part in
 		Face.build(model, {
@@ -177,8 +212,24 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	maid:Connect(head:GetAttributeChangedSignal("Face"), draw)
 
 	Hair.wear(model, maid)
-	Company.wear(model, maid, hoodie)
 	return pieces
+end
+
+function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
+	local pieces = dress(model, maid, colors.Main, OWN)
+	Company.wear(model, maid, colors.Main)
+	return pieces
+end
+
+-- Her mother out of a mannequin of herself: off with everything that isn't body, and on with other things.
+function Costume.mother(model: Model, maid: ClientTypes.Maid)
+	model:SetAttribute("Alone", true)
+	for _, item in model:GetChildren() do
+		if item:IsA("BasePart") and item.Name ~= "HumanoidRootPart" and not item:FindFirstChildWhichIsA("Motor6D") then
+			item:Destroy()
+		end
+	end
+	dress(model, maid, WHITE, MOTHER)
 end
 
 -- Away with something she carries, or back with it.

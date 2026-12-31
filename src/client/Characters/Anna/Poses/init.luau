@@ -16,6 +16,8 @@ for _, part in
 		require("@self/AirJump"),
 		require("@self/Bell"),
 		require("@self/Skills"),
+		require("@self/Acting"),
+		require("@self/Emotes"),
 	}
 do
 	for name, anim in part do

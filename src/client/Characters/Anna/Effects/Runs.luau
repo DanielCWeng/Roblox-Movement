@@ -18,6 +18,7 @@ type Run = { Stop: (at: CFrame?) -> () }
 type Trotter = Company.Trotter
 
 local DUST_EVERY = 7 -- studs
+local HEAD = 5.2 -- studs from her middle to whoever is on her head
 local FADES = 0.3 -- seconds a borrowed cow needs to be gone
 -- Where the others are, seen from the middle of the herd, in studs. She herself is the seventh.
 local HERD = {
@@ -121,12 +122,23 @@ local function cow(cue: Cue)
 	local stranger = own == nil
 	local it: Trotter = own or borrow(from)
 	local start0 = it.At
+	local shown = 0
+	if own then
+		(own :: Company.Company).Load = nil
+	end
 	local dust = dusty(from)
 	Look.sound("Gallop", if data.Move == "Domain" then from.Position else cue.Body.Root)
 	start(data, function(gone, _, dt)
 		if isMine and not isMine() then
 			return
 		end
+		-- Whoever she carries is where the server last said, a moment ago: she stays behind them, not in them.
+		local load = own and (own :: Company.Company).Load
+		if load and load.Root.Parent then
+			local along = -from:PointToObjectSpace(load.Root.Position).Z - HEAD
+			gone = math.clamp(along, shown, gone)
+		end
+		shown = gone
 		local at = from * CFrame.new(0, 0, -gone)
 		-- She was somewhere else when the word came: the first few studs bring her onto her line.
 		local on = Look.smooth(gone / 9)

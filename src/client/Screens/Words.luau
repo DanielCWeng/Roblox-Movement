@@ -79,6 +79,7 @@ Words.Refused = {
 	Shuffled = "Resting",
 	KingTooFar = "Your king is too far away",
 	SisterDown = "Your sister has to get up first",
+	InSaddle = "No block in the saddle",
 	NotDown = "You are standing",
 	Dead = "",
 	Menu = "Close the menu first",

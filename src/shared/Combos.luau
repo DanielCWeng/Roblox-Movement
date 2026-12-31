@@ -132,6 +132,23 @@ local Combos: { [string]: { Route } } = {
 			Note = "Every hit by the other one of the two lights a lamp.",
 		},
 	},
+	Anna = {
+		{
+			Name = "First one to learn",
+			Steps = { "P1", "P2", "P3", "TheCow" },
+			Note = "She comes from behind you, so whistle the moment the third punch lands. A wall makes it better.",
+		},
+		{
+			Name = "You go ahead",
+			Steps = { "HopOff", "P1", "P2", "P3", "P4" },
+			Note = "Get off right in front of them. The cow holds them for you.",
+		},
+		{
+			Name = "Awakened",
+			Steps = { "P1", "P2", "P3", "HerdMoo" },
+			Note = "They all moo three times, and the last one is the one they'll remember.",
+		},
+	},
 }
 
 return Combos

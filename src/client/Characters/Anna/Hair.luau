@@ -91,10 +91,14 @@ local function hang(model: Model, strand: Strand, wind: (index: number) -> Vecto
 	end
 end
 
-function Hair.grow(model: Model, color: Color3)
+-- long: pieces of each strand; all of them unless somebody wears it short.
+function Hair.grow(model: Model, color: Color3, long: number?)
 	local head = model:FindFirstChild("Head") :: BasePart
 	for _, strand in STRANDS do
 		for i, size in strand.Pieces do
+			if i > (long or 99) then
+				break
+			end
 			local part =
 				Build.part("Block", size, head.CFrame, if i % 2 == 0 then Build.lighter(color, 0.12) else color, {
 					Name = strand.Name .. i,

@@ -129,9 +129,14 @@ function DashTries.dash(stick: Vector3): (Choice?, Refusals.No?)
 	return { Kind = kind, Direction = Vector3.new(x, 0, z), Escapes = false }, nil
 end
 
-function DashTries.mayBlock(): boolean
+-- Some have no hands for it: in the saddle, for one.
+function DashTries.hasNoBlock(): boolean
 	local body = Own.Body
-	if body and Stature.of(body.Character, body.Model:GetAttribute("Style")).NoBlock then
+	return body ~= nil and Stature.of(body.Character, body.Model:GetAttribute("Style")).NoBlock
+end
+
+function DashTries.mayBlock(): boolean
+	if DashTries.hasNoBlock() then
 		return false
 	end
 	local can, why = Own.canAct()

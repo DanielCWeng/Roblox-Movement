@@ -12,7 +12,7 @@ local Posture = require("../../../Anim/Posture")
 local clip, with = Clip.new, Posture.with
 
 local LIFT = 2.55 -- studs from where hips are when one stands to where they are in the saddle (Seat.Lift)
-local PIVOT, BACK = 3, 1.4 -- where the cow's body turns, and how far above that one sits
+local BACK = 1.4 -- how far above the middle the cow's body turns about one sits
 local LEANS = 0.55 -- of what the cow leans she leans too; the rest is balance
 local LEFT_LEG, RIGHT_LEG = { 40, 0, -46, -62, 16 }, { 40, 0, 46, -62, 16 }
 

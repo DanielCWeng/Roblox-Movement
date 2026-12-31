@@ -18,6 +18,7 @@ local WORTH = {
 	Niemann = { FlickedPawn = 10, FoldingBoards = 12, SpeaksForItself = 12, GrandEntrance = 14, NoComment = 8 },
 	Polgar = { Hook = 11 },
 	Botez = { SoundCheck = 11, Clap = 2 },
+	Anna = { MilkBreak = 9, HopOn = 3 },
 }
 -- Passives and speed, as a share on top. Magnus pays for his health: slower on foot, slower fists, bigger body.
 local EXTRA = {
@@ -29,6 +30,7 @@ local EXTRA = {
 	Niemann = 0.05,
 	Polgar = 0.06,
 	Botez = 0.08,
+	Anna = 0.05,
 }
 
 local ALLOWED = 0.12

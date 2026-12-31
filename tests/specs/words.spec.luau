@@ -37,6 +37,11 @@ local REAL_NAMES = {
 	"botezlive",
 	"alexandra",
 	"andrea",
+	"anna",
+	"cramling",
+	"pia",
+	"juan",
+	"bellon",
 }
 local NEVER = {
 	-- accusations, gambling, drugs, sex, politics, lawsuits

@@ -171,6 +171,9 @@ function Predict.press(button: string, down: boolean)
 		lastSeq += 1
 		if button == "Block" and down then
 			Own.defend(lastSeq)
+			if DashTries.hasNoBlock() then
+				Events.Refused:Fire(button, "InSaddle")
+			end
 		end
 		Report.button(button, down, lastSeq)
 		return

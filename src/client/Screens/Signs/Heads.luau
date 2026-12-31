@@ -96,6 +96,19 @@ oo.oo...ooo.
 .oooooooooo.
 ...oooooo...
 ...ooo......]],
+	Anna = [[
+.oo......oo.
+.o........o.
+xx.xxooxx.xx
+xxxxxooxxxxx
+..xxxooxxx..
+..x.xoox.x..
+..xxxooxxx..
+...oooooo...
+..++++++++..
+..+.++++.+..
+..++++++++..
+....++++....]],
 	Botez = [[
 .oooo..xxxx.
 oooooooxxxxx

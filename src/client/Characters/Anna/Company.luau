@@ -35,6 +35,7 @@ export type Company = Trotter & {
 	Coming: { From: CFrame, Began: number, Seconds: number }?, -- on her way under her rider
 	Act: { Name: string, Began: number }?, -- something she does by herself, on foot
 	Under: number, -- 0 beside her, 1 under her
+	Load: Body?, -- whom she carries along on her head
 }
 
 local BESIDE = CFrame.new(-5.4, 0, 0.6) -- where she likes to be: not behind her, where the camera is
@@ -305,7 +306,7 @@ function Company.wear(model: Model, maid: Maid, cloth: Color3)
 	end
 	maid:Connect(RunService.RenderStepped, function(dt: number)
 		local body = Bodies.of(model)
-		if not body then
+		if not body or model:GetAttribute("Alone") then
 			return -- a mannequin that nobody plays anything on
 		end
 		local own = all[model] or arrive(body)

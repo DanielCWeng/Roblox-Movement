@@ -90,6 +90,10 @@ end
 local function carried(cue: Cue)
 	local victim = cue.Victim
 	if victim then
+		local own = Company.of(cue.Body)
+		if own then
+			own.Load = victim
+		end
 		local at = victim.Root.Position
 		Fx.star(at, 4, Look.Milk)
 		Fx.squares(CFrame.new(at) * CFrame.Angles(math.pi / 2, 0, 0), 8, 20, Look.Spot)

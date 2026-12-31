@@ -173,7 +173,7 @@ end
 
 -- The server says when it is out, and how far it goes. Two rings: what is heard, and what comes after.
 local function mooRing(cue: Cue)
-	local floor = Look.floor(cue.Data.At) + Vector3.new(0, 0.1, 0)
+	local floor = Look.floor((cue.Data.At :: CFrame).Position) + Vector3.new(0, 0.1, 0)
 	local radius: number = cue.Data.Radius
 	Look.moo(floor, radius, 0.42, 3.2)
 	Look.moo(floor, radius * 0.72, 0.4, 1.8, 0.09)

@@ -115,6 +115,23 @@ local Combos: { [string]: { Route } } = {
 			Note = "Ten hits for the sheet in one go.",
 		},
 	},
+	Gukesh = {
+		{
+			Name = "All in one line",
+			Steps = { "LongLine", "P1", "P2", "P3", "P4" },
+			Note = "The line keeps your count. Walk in while the squares go off.",
+		},
+		{
+			Name = "One more move",
+			Steps = { "P1", "P2", "P3", "LongLine", "P4" },
+			Note = "Hold jump on the last punch: it goes up instead of away.",
+		},
+		{
+			Name = "The king first",
+			Steps = { "KingHere", "P1", "P2", "P3", "LongLine" },
+			Note = "Press 3 again the moment he meets somebody.",
+		},
+	},
 	Botez = {
 		{
 			Name = "In time",
@@ -123,7 +140,7 @@ local Combos: { [string]: { Route } } = {
 		},
 		{
 			Name = "Change places",
-			Steps = { "P1", "P2", "P3", "Clap", "AllIn" },
+			Steps = { "P1", "P2", "P3", "Clap", "EveryCard" },
 			Note = "Clap the moment the third punch lands. She comes in from the other side.",
 		},
 		{
@@ -147,6 +164,23 @@ local Combos: { [string]: { Route } } = {
 			Name = "Awakened",
 			Steps = { "P1", "P2", "P3", "HerdMoo" },
 			Note = "They all moo three times, and the last one is the one they'll remember.",
+		},
+	},
+	Pigeon = {
+		{
+			Name = "First one to learn",
+			Steps = { "P1", "P2", "P3", "Peck", "P4" },
+			Note = "The pecks keep your count. Hold jump on the last one and it goes up with them.",
+		},
+		{
+			Name = "Off the board",
+			Steps = { "Peck", "P1", "P2", "P3", "KnockThemOver" },
+			Note = "They are down, so it celebrates: the next one hits harder.",
+		},
+		{
+			Name = "Awakened",
+			Steps = { "P1", "P2", "P3", "EverybodyEats" },
+			Note = "Point first, then count the courses.",
 		},
 	},
 }

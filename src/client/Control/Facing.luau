@@ -200,7 +200,8 @@ function Facing.step(dt: number)
 		local wish = Movement.wish()
 		local goal = yawOf(wish)
 		if goal then
-			local turn = Stature.of(own.Character, own.Model:GetAttribute("Style")).TurnDegrees or Feel.Walk.TurnDegreesPerSecond
+			local turn = Stature.of(own.Character, own.Model:GetAttribute("Style")).TurnDegrees
+				or Feel.Walk.TurnDegreesPerSecond
 			follow(goal, turn * (if Movement.isAirborne() then 0.5 else 1), dt)
 		end
 	end

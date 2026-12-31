@@ -43,6 +43,7 @@ local FPS = Feel.FPS
 local STUNS: { [string]: any } = { Hit = "Hitstun", GuardBreak = "GuardBreak", Stagger = "Parried", Freeze = "Stun" }
 
 local DEFENCE_SLACK = 0.1 -- seconds on top of the ping
+local STYLE_SLACK = 0.35 -- the same, for the server's word on a style
 
 local Own = {
 	Body = nil :: ClientTypes.Body?,
@@ -119,6 +120,23 @@ function Own.become(body: ClientTypes.Body?)
 	end
 end
 
+local expected: any = nil -- the style we have changed to on our own word, and what was there before
+
+--[[
+	A move that changes the style counts on the own screen from the moment it is seen, not a round trip later. If the server
+	says nothing about it (the move was interrupted over there), everything is as it was.
+]]
+function Own.expectStyle(style: string?, slots: { string }, special: string)
+	local before = { Slots = Own.Slots, Special = Own.Special, Style = Own.Style, Body = Own.Body }
+	expected = before
+	Own.Slots, Own.Special, Own.Style = slots, special, style
+	task.delay(Players.LocalPlayer:GetNetworkPing() + STYLE_SLACK, function()
+		if expected == before and Own.Body == before.Body then
+			Own.Slots, Own.Special, Own.Style = before.Slots, before.Special, before.Style
+		end
+	end)
+end
+
 local function fall(message: any)
 	local state, now = Own.State, Own.time()
 	if message.On then
@@ -183,6 +201,7 @@ local onBody: { [string]: (any) -> () } = {
 
 local onVitals: { [string]: (any) -> () } = {
 	Slots = function(message)
+		expected = nil
 		Own.Slots, Own.Special, Own.Style, Own.Locked = message.Slots, message.Special, message.Style, message.Locked
 		Own.Order = message.Order
 	end,

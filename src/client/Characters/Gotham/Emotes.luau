@@ -261,6 +261,7 @@ end
 return {
 	FaceInHands = { Pose = "FaceInHands", Loop = true, Effect = comfort, Sound = "Sigh" },
 	Whiteboard = { Pose = "Whiteboard", Effect = whiteboard },
+	Lose = { Pose = "FaceInHands", Loop = true, Effect = comfort, Sound = "Sigh" }, -- after a duel he has lost
 	HeadsetThrow = { Pose = "HeadsetThrow", Effect = headsetThrow, Sound = "RookThrow" },
 	Pointer = { Pose = "Pointer", Effect = readTheBoard },
 }

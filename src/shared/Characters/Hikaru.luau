@@ -401,13 +401,17 @@ return Types.character({
 		Ceiling = "Takes, takes, takes. And I'm just winning.",
 	},
 	Meets = {
+		Gotham = "Ten minutes for one move? You explain, I'll play.",
+		Witty = "You gave up a rook. On purpose. Okay. Sure.",
 		Magnus = "Traffic.",
 		Fischer = "Shuffled pieces? I like shuffled pieces.",
 		Niemann = "Okay, that entrance was good.",
 		Hikaru = "I'm better at being me.",
 		Polgar = "Okay, she's actually fast.",
+		Gukesh = "You move in a minute. I'm done in one.",
 		Botez = "Two against one? That's a normal Tuesday.",
 		Anna = "Is that a cow? Okay. That's a cow.",
+		Pigeon = "Chat, that's a pigeon. Chat. That's just a pigeon.",
 	},
 	Emotes = {
 		{ Id = "Ceiling", Name = "The Ceiling", Hint = "There is a board up there. Only he can see it." },

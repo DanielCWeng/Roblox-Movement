@@ -256,4 +256,5 @@ return {
 	CrownSpin = { Pose = "CrownSpin", Effect = crownSpin },
 	KitchenBoard = { Pose = "KitchenBoard", Loop = true, Effect = kitchenBoard },
 	Win = { Pose = "Win", Effect = win },
+	Lose = { Pose = "KitchenBoard", Loop = true, Effect = kitchenBoard }, -- she plays it through again, and saves you a chair
 }

@@ -75,7 +75,7 @@ Gamepad: while the card is visible, D-pad left accepts instead of opening the me
 | Fighting | ≤ 99 | Full health, cooldowns ready, clocks full. Eval 0 in the first round and carried over later |
 | (time over) | ≤ 20 | **Sudden death:** both lose 5 % of their full health per second, blocking doesn't matter |
 | BetweenRounds | 3 | Winner of the round poses, score on the board. Changing character is possible |
-| Result | ≤ 12 | Whoever has lost stands on the board again and does their `Lose` (Fischer sits down under his blackboard, the others lay down their king). "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
+| Result | ≤ 12 | Whoever has lost stands on the board again and shows once what they think of it: their picture `Defeat`, or else their emote `Lose` (Fischer sits down under his blackboard, the coach hides his face, Polgár plays it through again). "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
 
 - Best of 3. Both fall on the same tick: the round is a draw and is played again; after two of those the duel is ½-½.
 - **Pictures:** while 3, 2, 1 runs, each fighter's entrance (2.25 s); after the last K.O. the winner's victory, and only then the result card. Characters without them, and players who have switched scenes off, see the bow and the win pose. A loser with a `Defeat` has the last word after that. The countdown gets as long as the entrance of the first side needs: 1 s or so more when Magnus arrives late.
@@ -84,7 +84,7 @@ Gamepad: while the card is visible, D-pad left accepts instead of opening the me
 - Leaving: loss, nobody waits. Disconnect in the countdown: no result. If the server closes: no result.
 - **Watching:** from the player list or the big board in the Playing Hall: the camera circles around either one; the stick turns it.
 - **Rating** starts at 1000, floor 100, K 32 (16 after 30 games), normal Elo formula, at most 3 rated duels against the same player per day. In the interface it's called "Duel rating". Not rated: private servers with changed rules, sparring partners.
-- After it: back to where you were, 4 s safe.
+- After it: back to where you were, 4 s safe. Nobody loses a second time in town: the defeat was shown beside the result.
 - A duel with a sparring partner: `DuelPartner` in a Bay, three strengths, same rules, no rating. It plays whom the Bay's partner is set to.
 - **Music:** `client/Modes/DuelMusicSystem`: the duel's own, double time in the last 15 s of a round and in sudden death, a fanfare for whoever won.
 

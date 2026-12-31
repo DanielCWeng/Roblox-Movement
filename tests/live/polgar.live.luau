@@ -401,7 +401,7 @@ return function(T)
 			return a, b
 		end
 
-		T.it("opens with the first king down, against each of the seven", function()
+		T.it("opens with the first king down, against everybody", function()
 			for _, enemy in ENEMIES do
 				local a = open(enemy)
 				T.eq(a.Model:GetAttribute("KingsFallen"), 1, enemy)

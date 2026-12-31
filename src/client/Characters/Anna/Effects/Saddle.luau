@@ -6,10 +6,34 @@ local Company = require("../Company")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
+local Own = require("../../../Control/Own")
 
 type Cue = ClientTypes.Cue
 
+-- Her buttons change under her fingers with the jump, not when the server has answered.
+local function foresee(cue: Cue, style: string?)
+	local cast = Own.Cast
+	if not cue.Mine or not cast or cue.Body.Model:GetAttribute("Awake") == true then
+		return
+	end
+	task.spawn(function()
+		while Own.Cast == cast and Own.castFrame() <= cast.Move.Startup do
+			task.wait()
+		end
+		if Own.Cast ~= cast then
+			return
+		end
+		local character = cue.Body.Character
+		Own.expectStyle(
+			style,
+			table.clone(if style then (character.Styles :: any)[style].Slots else character.Slots),
+			if style then "HopOff" else character.Special
+		)
+	end)
+end
+
 local function hopOn(cue: Cue)
+	foresee(cue, "Riding")
 	local body, move = cue.Body, cue.Move
 	Company.come(body, (if move then move.Startup else 16) / 60)
 	Look.sound("HopOn", body.Root)
@@ -35,6 +59,7 @@ local function dismount(cue: Cue)
 end
 
 local function hopOff(cue: Cue)
+	foresee(cue, nil)
 	Look.sound("HopOff", cue.Body.Root)
 	cue:Wait(15)
 	Fx.dust(Look.floor(Hands.feet(cue.Body)), 2.4)

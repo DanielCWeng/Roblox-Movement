@@ -308,7 +308,7 @@ return function(T)
 			local a, b, domain = endgame()
 			T.eq(#domain.Memory.Guests[b].Taken, 1)
 			local lost = b.State.maxHp - b.State.hp
-			T.near(lost, 3, 0.1, "the price of the first")
+			T.near(lost, a.Character.Domain.Params.TradeDamage, 0.1, "the price of the first")
 			for trades = 2, 4 do
 				arena:frames(60 * 4 + 2)
 				T.eq(#domain.Memory.Guests[b].Taken, trades)

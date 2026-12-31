@@ -16,6 +16,8 @@ local NEEDS_A_CAST = "Takeback" -- the kind that has nothing to do when nothing 
 local HARMLESS: { [string]: string } = {
 	MindGame = "whoever just stands there has read it",
 	WebOfThreats = "it takes who moves",
+	ThreeAhead = "whoever does nothing has answered it",
+	EverybodysThree = "whoever does nothing has answered it",
 }
 local print = print
 

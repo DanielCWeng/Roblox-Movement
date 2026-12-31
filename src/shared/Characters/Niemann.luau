@@ -382,13 +382,16 @@ return Types.character({
 		Knockout = "That was the warm-up.",
 	},
 	Meets = {
+		Witty = "A scream without a sound. That's timing.",
 		Hikaru = "Finally, an audience.",
 		Gotham = "Get my good side.",
 		Fischer = "Love the suit. Hate the silence.",
 		Niemann = "There can be only one wild card.",
 		Polgar = "Someone who likes an entrance.",
+		Gukesh = "Say something. Anything. Please.",
 		Botez = "Nice crowd. They came for me.",
 		Anna = "She got more applause than I did. The cow.",
+		Pigeon = "Look at that walk. That's my walk.",
 	},
 	Emotes = {
 		{ Id = "MicTap", Name = "Is This On", Hint = "Tap, tap. Then he says nothing." },

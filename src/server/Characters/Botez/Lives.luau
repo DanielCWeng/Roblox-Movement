@@ -72,7 +72,7 @@ function Lives.beforeHit(fighter: Fighter, blow: Blow)
 		return
 	end
 	local result = lose(fighter, fighter.Style :: string, blow.Damage)
-	blow.Damage *= RULES.SharedPart
+	blow.Damage *= RULES.SteeredPart
 	if result ~= "Hurt" then
 		fighter.Memory.Falls = result
 	end

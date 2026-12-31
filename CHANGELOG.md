@@ -2,7 +2,14 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
-## After draft 7
+## Draft 8, 31 December 2026
+
+**Quiet Prodigy, a new character**
+- A dark navy suit with a woven border of marigold, folded hands, and nothing in a hurry. For players who read, hold and pay back.
+- Eyes Closed (4) answers the blow he has already seen. Five Moves Deep (2) counts as long as you hold it. The King Goes First (3): his king walks ahead, and he steps out where the king stands. Three Moves Ahead (R) lights a lamp for each thing they do; the third one closes the square.
+- The further he is behind, the faster he counts and the more forgiving his parry gets: up to three lamps at his feet.
+- His domain is a courtyard board of sandstone and marble with the four arms of the oldest chess: foot, horse, elephant, chariot, always in this order. Only he sees where the next three will go.
+- A fist on the table is nothing new to him: his parry also takes a Table Slam.
 
 **Queen Sisters**
 - Two sisters, one player. R is a clap: they change places in the middle of a combo. Hold it and you change places with your opponent.
@@ -11,6 +18,12 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Awakened, both are out: you steer one, the other fights along, and R changes which. Take turns hitting to light eight lamps.
 - Their domain is a live stream in which the chat votes on the rules.
 - The move list shows the skills of every way of fighting now, those of the Cold Warrior's Rook too.
+
+**The Pigeon**
+- It knocks over the pieces, makes a mess of the board, and struts around as if it had won. Its head stays still while the rest of it walks. It says "Coo.", and the subtitle takes it from there.
+- Peck (1) keeps your punch count. Whoever sprints or dashes over the crumbs (3) sits down; walking is safe. Take Off (4) and come down where you look. Strut (R): if nobody stops it, the meter fills.
+- After each knockdown it celebrates and hits harder, until somebody hits it.
+- Its domain is a park in which everybody is as small as a pigeon. Whoever has the bread is followed by the flock: hit somebody, and it is theirs.
 
 ## Draft 7, 31 December 2026
 

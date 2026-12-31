@@ -61,6 +61,14 @@ function Push.motion(fighter: Fighter, motion: Types.Motion, direction: Vector3)
 	end
 end
 
+-- The same way, only permitted: their own machine may have begun it before it heard that it won't happen.
+function Push.excuse(fighter: Fighter, motion: Types.Motion)
+	local path = Paths.of(motion)
+	if path then
+		MoveBudget.allow(fighter, path.Reach, path.Lift)
+	end
+end
+
 -- Along a cord to that place.
 function Push.zip(fighter: Fighter, motion: Types.Motion, to: Vector3, look: Vector3)
 	local from = fighter.Root.Position

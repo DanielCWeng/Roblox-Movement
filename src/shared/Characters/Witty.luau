@@ -39,7 +39,7 @@ return Types.character({
 			AdaptPerRepeat = 0.25,
 			AdaptMax = 0.6,
 			HurtsSummonerWithin = 6,
-			SummonerDamage = 3,
+			SummonerDamage = 1.5,
 		},
 	},
 	Domain = {
@@ -50,6 +50,7 @@ return Types.character({
 		Params = {
 			BeamRadius = 7,
 			BeamDamagePerSecond = 4,
+			OwnerShare = 0.5, -- of it he gets himself: his own ship, his own fault, but not half his fight
 			BeamWarnSeconds = 0.8,
 			BeamSpeed = 15,
 			BeamMiss = 9, -- studs it aims beside them
@@ -398,13 +399,17 @@ return Types.character({
 		Knockout = "Take it. It's a gift!",
 	},
 	Meets = {
+		Hikaru = "Too fast! Even my spaceship has a speed limit!",
+		Niemann = "You have lights. I have lights. Friends?",
 		Magnus = { Parody = "You look like my big friend. Smaller.", Real = "The big one! In person!" },
 		Fischer = "I know what's coming. Wait. No, I don't.",
 		Gotham = "You gave up a ROOK? Respect.",
 		Witty = "We are not alone.",
 		Polgar = "She sacrifices. I love her.",
+		Gukesh = "Is he asleep? Shh. Everybody shh.",
 		Botez = "You lose the queen by accident? Artists.",
 		Anna = "Horns! Hooves! Is it a knight? A big one?",
+		Pigeon = "It threw away every single piece. This bird is a genius.",
 	},
 	Emotes = {
 		{ Id = "SilentScream", Name = "Silent Scream", Hint = "All of the scream, none of the sound." },

@@ -381,6 +381,8 @@ return function(T)
 			T.falsy(crowd:get("Core.FighterState").canAct(b:fighter().State, crowd.fighters.time(b:fighter())))
 			T.truthy(toResult(crowd, a))
 			T.eq(table.concat(shown, ", "), "Entrance, Victory, Defeat")
+			-- That was his defeat: no second one right after it, and none back in town.
+			T.falsy(string.find(b:fighter().Model:GetAttribute("Emote") or "", "^Lose/"), "two defeats in a row")
 			a:ask("DuelRematch", false)
 			crowd:wait(0.6)
 			isHome(crowd, a)

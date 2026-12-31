@@ -1,13 +1,14 @@
 --!strict
 -- The sisters on the server: which behaviour does what, who is out, what they do together. Design: docs/v3/characters/botez.md
 
-local AllIn = require("@self/AllIn")
+local EveryCard = require("@self/EveryCard")
 local Alone = require("@self/Alone")
 local Bluff = require("@self/Bluff")
 local Cards = require("@self/Cards")
 local Clap = require("@self/Clap")
 local Decks = require("@self/Decks")
 local FightTypes = require("../Fight/FightTypes")
+local Habits = require("@self/Habits")
 local Live = require("@self/Live")
 local Lives = require("@self/Lives")
 local LooseQueens = require("@self/LooseQueens")
@@ -33,7 +34,7 @@ local Kit: FightTypes.Kit = {
 		Remix = Decks.remix,
 		CardTrick = Cards.throw,
 		TheBluff = Bluff,
-		AllIn = AllIn.run,
+		EveryCard = EveryCard.run,
 		Gambit = Queens.gambit,
 		DoubleGambit = Queens.double,
 		BothSides = Together.bothSides,
@@ -49,13 +50,14 @@ local Kit: FightTypes.Kit = {
 		Out.hold(fighter, Out.First)
 		Rhythm.start(fighter)
 	end,
-	Step = function(fighter)
+	Step = function(fighter, dt)
 		Clap.look(fighter)
 		Sister.step(fighter)
 		Lives.step(fighter)
 		Cards.step(fighter)
 		Decks.step(fighter)
 		LooseQueens.step(fighter)
+		Habits.step(fighter, dt)
 	end,
 	BeforeHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Attacker then

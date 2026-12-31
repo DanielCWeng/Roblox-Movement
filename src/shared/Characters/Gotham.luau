@@ -379,13 +379,17 @@ return Types.character({
 		Knockout = "Took my soul in one move.",
 	},
 	Meets = {
+		Fischer = "Sir, I teach your games. Please don't grade me.",
+		Niemann = "What an entrance. Do we clap now or later?",
 		Magnus = "Okay. Nobody panic. I'm panicking.",
 		Hikaru = "Chat, is he even looking at me?",
 		Witty = "Please don't sacrifice that. It's a horse!",
 		Gotham = "You there! Nice jacket.",
 		Polgar = "Tell me that rook is safe. It isn't, is it?",
+		Gukesh = "Eyes closed? That's either genius or a nap.",
 		Botez = "Two of you? That's not in my course!",
 		Anna = "I have a chapter on this. I need a bigger chapter.",
+		Pigeon = "There's a pigeon on the board. THERE'S A PIGEON ON THE BOARD!",
 	},
 	-- The coach in the black jacket says the opposite. By the words he would say otherwise.
 	Outfits = {

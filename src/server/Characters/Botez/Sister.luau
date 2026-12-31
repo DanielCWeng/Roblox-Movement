@@ -72,7 +72,9 @@ end
 
 -- Behind the enemy, else beside her sister, else close to her: never on the other side of a wall.
 local function place(owner: Fighter, enemy: Fighter?, across: number?): Vector3
-	local feet, look = Fighters.feet(owner).Position, owner.Root.CFrame.LookVector
+	-- Her sister jumps and flies; she stays on the floor below.
+	local feet = Ground.under(owner.Root.Position) or Fighters.feet(owner).Position
+	local look = owner.Root.CFrame.LookVector
 	local rules = if across then { Across = across, Beside = RULES.Beside, Behind = RULES.Behind } else RULES
 	for _, about in { enemy or false, false } :: { any } do
 		local spot = Across.spot(flat(feet), flat(look), about and flat(about.Root.Position), rules)

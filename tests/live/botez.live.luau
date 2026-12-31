@@ -102,6 +102,19 @@ return function(T)
 			end
 		end)
 
+		T.it("she stays on the floor while her sister is in the air", function()
+			local a = pair(6)
+			arena:frames(60)
+			local floor = sisterOf(a).At.Position.Y
+			for _ = 1, 20 do
+				a.Root.CFrame += Vector3.new(0, 1, 0)
+				arena:frames(1)
+			end
+			local up = a.Root.Position.Y - floor
+			assert(up > 10, `only {up} studs up`)
+			T.near(sisterOf(a).At.Position.Y, floor, 0.3)
+		end)
+
 		T.it("one clap and they have changed places, skills and punches", function()
 			local a, b = pair(6)
 			arena:frames(60)
@@ -137,7 +150,7 @@ return function(T)
 			T.eq((arena:cast(a, "Clap", b)), true)
 			arena:finish(a, 40)
 			local full = b.State.hp
-			T.eq((arena:cast(a, "AllIn", b)), true)
+			T.eq((arena:cast(a, "EveryCard", b)), true)
 			arena:finish(a, 90)
 			assert(b.State.hp < full - 8, `the elder didn't arrive in time: {full - b.State.hp}`)
 		end)
@@ -350,7 +363,7 @@ return function(T)
 				block(other)
 			end)
 			assert(b.State.hp <= b.State.maxHp - 12, "the sign said tower, and it was the horse")
-			T.eq(deeds.NobodyCalled, 1)
+			T.eq(deeds.NobodySaw, 1)
 			local a, c = bluff(true, true, function(_, other)
 				block(other)
 			end)
@@ -358,27 +371,27 @@ return function(T)
 			assert(isOpen(a), "she stands open")
 		end)
 
-		T.it("All In is harder the less she has left, once", function()
+		T.it("Every Card is harder the less she has left, once", function()
 			local taken = {}
 			for i, share in { 1, 0.5, 0.2 } do
 				local a, b = pair(8, nil, "Elder")
 				arena:run(function()
 					a.State.hp = a.State.maxHp * share
 				end)
-				arena:cast(a, "AllIn", b)
+				arena:cast(a, "EveryCard", b)
 				arena:finish(a, 100)
 				taken[i] = b.State.maxHp - b.State.hp
 				if i == 3 then
 					arena:frames(120)
 					arena:run(function()
-						arena:get("Fight.Moves").cooldown(a, "AllIn", 0)
+						arena:get("Fight.Moves").cooldown(a, "EveryCard", 0)
 						b.State.hp = b.State.maxHp
 					end)
 					arena:run(function()
 						arena.fighters.place(b, arena.fighters.feet(a) * roblox.CFrame.new(0, 0, -8))
 					end)
 					arena:frames(20)
-					arena:cast(a, "AllIn", b)
+					arena:cast(a, "EveryCard", b)
 					arena:finish(a, 100)
 					taken[4] = b.State.maxHp - b.State.hp
 				end
@@ -481,40 +494,43 @@ return function(T)
 			assert(longest <= 5, `{longest} at once`)
 		end)
 
-		T.it("a blow is shared; one down gets up after six seconds, both down is the end", function()
-			local a, b = pair(6)
-			awake(a)
-			local full = a.State.hp
-			deal(b, a, { Damage = 10, Stun = 10 }, "M1_1")
-			T.near(full - a.State.hp, 5, 0.6)
-			T.near(a.Model:GetAttribute("LifeYounger"), 22 / 32, 0.02)
-			arena:frames(30)
-			deal(b, a, { Damage = 25, Down = 60 }, "TableSlam")
-			arena:frames(2)
-			T.eq(a.Style, "Elder", "the other one takes over")
-			assert(a.Model:GetAttribute("UpYounger"), "the countdown")
-			T.eq(
-				arena:run(function()
-					return arena.moves.canAct(a)
-				end),
-				true
-			)
-			T.eq((arena:cast(a, "YourTurn", b)), false, "nobody to change with")
-			for _ = 1, 380 do
-				arena:frames(1)
-				if not a.Model:GetAttribute("UpYounger") then
-					break
+		T.it(
+			"a blow costs her bar and their health; one down gets up after six seconds, both down is the end",
+			function()
+				local a, b = pair(6)
+				awake(a)
+				local full = a.State.hp
+				deal(b, a, { Damage = 10, Stun = 10 }, "M1_1")
+				T.near(full - a.State.hp, 9, 0.6)
+				T.near(a.Model:GetAttribute("LifeYounger"), 22 / 32, 0.02)
+				arena:frames(30)
+				deal(b, a, { Damage = 25, Down = 60 }, "TableSlam")
+				arena:frames(2)
+				T.eq(a.Style, "Elder", "the other one takes over")
+				assert(a.Model:GetAttribute("UpYounger"), "the countdown")
+				T.eq(
+					arena:run(function()
+						return arena.moves.canAct(a)
+					end),
+					true
+				)
+				T.eq((arena:cast(a, "YourTurn", b)), false, "nobody to change with")
+				for _ = 1, 380 do
+					arena:frames(1)
+					if not a.Model:GetAttribute("UpYounger") then
+						break
+					end
 				end
+				T.near(a.Model:GetAttribute("LifeYounger"), 0.6, 0.02)
+				deal(b, a, { Damage = 33, Stun = 5 }, "TableSlam")
+				arena:frames(50)
+				deal(b, a, { Damage = 20, Stun = 5 }, "TableSlam")
+				arena:frames(3)
+				T.eq(a.Model:GetAttribute("Awake"), false)
+				T.eq(a.Model:GetAttribute("LifeElder"), nil)
+				T.eq(a.State.dead, false)
 			end
-			T.near(a.Model:GetAttribute("LifeYounger"), 0.6, 0.02)
-			deal(b, a, { Damage = 40, Stun = 5 }, "TableSlam")
-			arena:frames(50)
-			deal(b, a, { Damage = 40, Stun = 5 }, "TableSlam")
-			arena:frames(3)
-			T.eq(a.Model:GetAttribute("Awake"), false)
-			T.eq(a.Model:GetAttribute("LifeElder"), nil)
-			T.eq(a.State.dead, false)
-		end)
+		)
 
 		T.it("From Both Sides hits three times, and a block only helps against the first", function()
 			local taken = {}
@@ -690,7 +706,7 @@ return function(T)
 					"RoundOne",
 					"CardTrick",
 					"TheBluff",
-					"AllIn",
+					"EveryCard",
 					"Gambit",
 					"Clap",
 					"BothSides",

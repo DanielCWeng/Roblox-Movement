@@ -118,7 +118,7 @@ return function(T)
 			assert(flat(a, b) > 20, `thrown {flat(a, b)} studs`)
 		end)
 
-		T.it("King Toss can't be blocked, by nobody of the seven", function()
+		T.it("King Toss can't be blocked, by nobody at all", function()
 			for _, enemy in ENEMIES do
 				local a, b = pair(4, enemy)
 				local full = b.State.hp
@@ -272,9 +272,9 @@ return function(T)
 			T.eq(deal(b, a, PUNCH, "M1_2"), "Hit")
 			arena:frames(60)
 			T.eq(deal(b, a, PUNCH, "M1_1"), "Hit", "not twice")
-			arena:frames(60 * 13)
+			arena:frames(60 * a.Character.Passive.Params.RechargeSeconds)
 			T.eq(a.Model:GetAttribute("TimeEdge"), true)
-			T.eq(deal(b, a, PUNCH, "M1_1"), "Dodged", "twelve seconds later")
+			T.eq(deal(b, a, PUNCH, "M1_1"), "Dodged", "rested")
 		end)
 
 		T.it("he really is half a step aside", function()

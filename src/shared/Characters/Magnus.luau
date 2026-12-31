@@ -67,7 +67,7 @@ return Types.character({
 			Startup = 24,
 			Active = 10,
 			Recovery = 22,
-			Cooldown = 15,
+			Cooldown = 13,
 			Family = "Area",
 			Hit = {
 				Damage = 14,
@@ -171,7 +171,7 @@ return Types.character({
 			Cooldown = 14,
 			Every = 10,
 			Hit = {
-				Damage = 2,
+				Damage = 2.5,
 				Stun = 40,
 				Stop = 3,
 				Guard = 9,
@@ -334,13 +334,16 @@ return Types.character({
 		Knockout = "Hm. Interesting.",
 	},
 	Meets = {
+		Fischer = "Nice chair. Mind if I slouch in it?",
 		Hikaru = "You're late.",
 		Witty = "What is that. No. Don't tell me.",
 		Gotham = "Do you want the lesson or the short version?",
 		Magnus = "One of us is overdressed.",
 		Polgar = "You'll attack. I'll sit here.",
+		Gukesh = "Sorry in advance. About the table.",
 		Botez = "Take your time. Both of you.",
 		Anna = "Nice cow. I mean it.",
+		Pigeon = "Not one legal move so far. It looks very sure of itself.",
 	},
 	Emotes = {
 		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },

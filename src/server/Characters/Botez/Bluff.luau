@@ -86,7 +86,7 @@ return function(cast: Cast)
 		for _, outcome in cast.Landed do
 			if outcome == "Hit" or outcome == "GuardBreak" then
 				cast:Say("BluffLied")
-				Events.Deed:Fire(fighter, "NobodyCalled", 1)
+				Events.Deed:Fire(fighter, "NobodySaw", 1)
 				break
 			end
 		end

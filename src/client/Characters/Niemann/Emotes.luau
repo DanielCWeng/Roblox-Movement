@@ -193,4 +193,5 @@ return {
 	Bow = { Pose = "Bow", Effect = bow },
 	SignAutograph = { Pose = "SignAutograph", Effect = signAutograph },
 	CollarFlick = { Pose = "CollarFlick", Effect = collarFlick },
+	Lose = { Pose = "CollarFlick", Effect = collarFlick }, -- a duel he has lost is dust, too
 }

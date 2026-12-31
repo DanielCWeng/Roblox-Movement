@@ -78,10 +78,16 @@ Seconds, before (measured on 30-12, without the hand-back) and now, and what som
 | Crown Taker · Twelve and a Half | new | 4.4 / 2.7, 3, 1.33 | Thirteen against one. Twelve and a half of them. She is happy with that |
 | Crown Taker · Check | new | 4.3 / 2.6, 3, 1.3 | A thread, and nobody there. She comes from above. Their crown is hers |
 | Crown Taker · The thirteenth round | new | 5.1 / 2.8, 4, 1.18 | Half a point is missing. Every thread ends in you. One straight line. Gold |
+| Quiet Prodigy · The First Board | new | 8.6 / 2.85, 5, 1.57 | He closes his eyes and lays a hand on the air. Down the steps of a well. A court at dusk, and he is small in it. Four arms are set down. The square is meant for you |
+| Quiet Prodigy · I'll Bring It Back | new | 4.8 / 2.7, 3, 1.47 | A boy in the last row. His shadow is a man's. Eyes open |
+| Quiet Prodigy · One Quiet Move | new | 4.8 / 2.7, 3, 1.47 | Everything they could do. One small piece. It hits them, and he puts it back |
 | Queen Sisters · We Are Live | new | 8.55 / 2.85, 5, 1.57 | One clap. ON AIR. A set as big as a street, and two small figures on it. Hi chat. You are the guest |
 | Queen Sisters · Both of Us | new | 4.7 / 2.7, 3, 1.43 | Me first. No, me. One clap: both |
 | Queen Sisters · Oh No. Our Queen. | new | 5 / 2.7, 3, 1.53 | Much too high. Whose fault was that? There she is |
 | Queen Sisters · Perfect Turns | new | 4.9 / 2.8, 4, 1.13 | One sends them up. The other is already there. Down, together |
+| The Pigeon · The Park | new | 8.4 / 2.85, 5, 1.53 | It eats a crumb and looks up. A bigger one comes down. It is all as big as that: a park, and we are small. They all look at you. You have the bread |
+| The Pigeon · The Flock | new | 4.4 / 2.7, 3, 1.33 | It says coo. On a wire far away the heads turn. All of them are here |
+| The Pigeon · The Only Move It Knows | new | 4.8 / 2.9, 3, 1.47 | There is a crumb by the rook. It pecks, and that was mate. It looks at you. It has no idea |
 | Two Boards | 4.22, 4, 0.84 | 5.55 / 2.6, 3, 1.7 | Both do it at once. Two worlds meet and neither gives way. Now fists |
 | One Board | 1.95, 2, 0.65 | 3.1 / 2.55, 2, 1.38 | One gives. The other's world folds over it |
 | Double King Walk | 5.55, 6, 0.79 | 6.85 / 2.9, 4, 1.61 | Two kings, very serious. Too serious. They dance. A draw |
@@ -135,7 +141,9 @@ Every slot: floor of radius 60, wall; server only. The rest is built by `World.l
 | The Endgame | Marble board to the horizon, tower of captured pieces, one chair, four pieces beside each victim | Every 4 s a line shows the next piece to go; it snaps; the outer squares fall: 60 → 35 studs | Dark squares fall first, then light ones, the tower last | No dome: the board lies open on the map, figures as still silhouettes |
 | The Mothership | Silver grass, crop circle board, ship disc with 8×8 lamps, ghost knights | A beam of 14 studs wanders; its squares glow 0.8 s before; low gravity only in the beam | Lamps out row by row, the ship tilts away, gravity returns with a thump | The ship hangs low over the place, its light a cylinder |
 | All the Stars Aligned | Show stage, results board, coaster track of 60 pieces, lamps, star dots | The car's position is his progress; the board mixes names; the spotlight follows whoever leads | Win: the tent opens. Loss: work light on | Striped show tent; the score in lamps |
+| The First Board | Sandstone and marble board of 8 × 8, water, double flights of steps, arcade, four pavilions, dusk; four carved arms | The floor shows the next blow in gold; one arm after the other is set down; the owner alone sees three outlines | The lamps go out row by row, squares fall from the edge | A pyramid of steps in sandstone with a lamp on every step |
 | We Are Live | Dance floor of light, a ring of lamps and a ring light, three walls of chat, decks as big as a house, three giant cards | The chat runs; every 6 s two rules and their bars go up on three walls; the light goes after the guests; the floor freezes with the music | Lamps out one by one, ON AIR goes dark, the last message says bye | A drum of dark screens that flicker, ON AIR over it |
+| The Park | A square of old paving seen from a pigeon's height: a bench like a house, a man on it with a bag of bread, a stone chess table with a game nobody finished, trees; some 180 others round the floor | A loaf over the head of whoever has the bread, a ring at their feet, the flock behind them; the crowd is the edge, and it comes closer | They all fly up at once | A pigeon as big as a house, sitting on everybody |
 
 **Fischer inside:** a circle of 4 studs of plain wooden floor goes with him, in which nothing of the domain applies.
 
@@ -178,6 +186,8 @@ Each owner builds only his own half (`World.Side`): one half from each makes eve
 | Mad laughter, flooded ground, creatures | Shadows, dogs, frogs, ink | Ship, crop circle, ghost knights |
 | Fast opening, rules, near miss, unstoppable music | Gambling machines, trains, dancing | Tournament show, coaster, four rounds |
 | A friendly place that judges you | Railway station, home town | The stream studio |
+| Someone who sees what comes next | Glowing eyes, a pointed finger, a clock of light | Closed eyes, a table, the pieces of the oldest form of the game |
+| A bird that fights | A superhero with wings, talons, a scream | A plump one with a crown that isn't its own, a wing like a hand, and coo |
 | Fighters on cables among giants | Uniform, gas, tanks, straps, walls round a town, names, poses | Thread on two chess reels, a scarf, kings as tall as houses |
 | Two who fight as one and change places with a clap | Names, poses and signs of the hands, stitched wounds, a red glove | One plain clap on a beat, a double ring in two colours, two sisters who can't agree |
 | The intruder nobody senses | Chains, worm, scar, bare torso | A door, a grey suit, an empty chair |
@@ -196,7 +206,7 @@ Scenes of 1.2 to 1.6 seconds, one shot and one blow, that interrupt a fight at i
 | `LastHit` | The blow that decides a duel, if the finisher doesn't play | Attacker |
 | `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back and get their moves back | Whoever was first |
 | `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them. Who also has a `VictoryOther` gets that one three times in ten | |
-| `Defeat` | After a duel, when the winner's victory is over, for a character that has one (`Cuts.defeat`); so far Magnus, Hikaru and Botez | Who lost |
+| `Defeat` | After a duel, when the winner's victory is over, for a character that has one (`Cuts.defeat`): Magnus, Hikaru, the sisters, the Pigeon. Everybody else has the emote `Lose` for this moment; nobody has both | Who lost |
 
 - **Only for the people in it, and seldom:** 40 s between two cuts of a player, 100 s for the same one, never if a third fighter is within 35 studs, never for somebody with cutscenes on Short or Off, in duels only `LastHit`. If a cut doesn't play, the blow lands as always.
 - **To give a character one:** shots in `Scenes.luau` under that name (a last shot `Hand back` of 0.1 to 0.2 s), the length in the data file (`Strike = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} }`), a table of that name in `Stage/`. No short version. For `Strike` also `Cut = true` on the move. A name that isn't there never plays.

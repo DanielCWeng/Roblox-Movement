@@ -462,14 +462,17 @@ return Types.character({
 		Knockout = "The lights. It was the lights.",
 	},
 	Meets = {
+		Niemann = "Too many lamps. I counted forty.",
 		Gotham = "That's a very good question. Is this my chair?",
 		Magnus = "So you're what came after.",
 		Witty = "Whatever you are, sit still.",
 		Hikaru = "Slow down. It's correct at any speed.",
 		Fischer = "There's only one chair.",
 		Polgar = "Fine. No odds this time.",
+		Gukesh = "You sit properly. Good. Now move.",
 		Botez = "One chair. One player. Decide.",
 		Anna = "No animals. It's in the rules. It is now.",
+		Pigeon = "I asked for no noise. Who let the bird in?",
 	},
 	Emotes = {
 		{ Id = "Blackboard", Name = "Under the Blackboard", Hint = "He sits down under it and has had enough." },

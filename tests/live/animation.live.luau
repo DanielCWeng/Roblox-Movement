@@ -82,6 +82,15 @@ return function(T: any)
 			T.eq(table.concat(found, "\n"), "")
 		end)
 
+		T.it("everybody has one way to have lost: the scene Defeat or the emote Lose", function()
+			local duel = Duel.new({ ping = 0 })
+			local characters = duel.stage:module(duel.a.player, "Client.Characters")
+			for _, id in Roster.Ids do
+				local scene, emote = Roster.All[id].Scenes.Defeat ~= nil, characters.part(id, "Emotes").Lose ~= nil
+				T.truthy(scene ~= emote, `{id}: {if scene then "both" else "neither"}`)
+			end
+		end)
+
 		T.it("somebody who sprints up a ramp runs and doesn't fall", function()
 			for _, slope in { 20, 35 } do
 				local seen = jumpingPose("0.05 W:1.1", 1.1, slope)

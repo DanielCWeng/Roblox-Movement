@@ -17,7 +17,7 @@ local FLOOR = PLAN.Floor
 local PEOPLE = 20
 local ROUNDS = 14
 local MIDDLE = Vector3.new(-20, FLOOR, 27)
-local CHARACTERS = { "Gotham", "Fischer", "Hikaru", "Magnus", "Niemann", "Witty" }
+local CHARACTERS = require("../Roster").Ids
 
 return function(T: any)
 	T.it("twenty people fight in the middle of the hall, within all limits", function()

@@ -6,7 +6,8 @@ the first two blocks matter most.
 
 **Before you start**
 
-1. Open the newest `ChessShenanigans_Draft….rbxl` (Draft 8 or later) in Roblox Studio and put headphones on.
+1. Open the newest `ChessShenanigans_Draft….rbxl` in Roblox Studio and put headphones on. It has to be **Draft 9 or later**: the arcs, the
+   brass arrow and the smoother jump of this list are not in Draft 8.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
 

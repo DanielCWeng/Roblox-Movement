@@ -323,7 +323,12 @@ return function(T: any)
 				T.truthy(sum > 0.12, `dark: {sum}`)
 				T.truthy(sum < 0.9, `burnt out: {sum}`)
 			end
-			T.eq(checked, 2)
+			local turned = 0
+			for _, entrance in Place.Subway.Entrances do
+				turned += if entrance.Turn then 1 else 0
+			end
+			T.eq(checked, turned)
+			T.truthy(checked > 0, "no staircase turns a corner")
 		end)
 
 		T.it("the loose boards give way, and the other sock is behind them", function()

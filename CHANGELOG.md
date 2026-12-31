@@ -23,7 +23,8 @@ button, and to the button where one looks for it.
 - **Fewer rules in small print.** Rookie Coach takes 30 % less from the same skill twice in a row (it was the fourth time in twelve seconds). Quiet Prodigy's
   lamps only help him parry. Cold Warrior no longer hits harder for each enemy around him,
   and a swap after a hit is quick and nothing else: it doesn't shorten the other cooldowns any more. He has 90 health instead of 95,
-  and following the queen does 4 instead of 6: partner against partner he won too much.
+  and following the queen does 4 instead of 6: partner against partner he won too much. For the same reason the punches with the Rook reach
+  half a stud less far, and 1 and 4 hit a little softer.
 - **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
 - **Night Magician.** An empty row costs him nothing any more.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.
@@ -59,6 +60,10 @@ button, and to the button where one looks for it.
 - Cold Warrior is no longer hidden by his own chalk board.
 - The two staircases into the subway that turn a corner are lit like the others.
 - Characters are read in little by little after joining, instead of all at once when somebody new walks up.
+- The worlds of Rookie Coach's domain and Crown Taker's awakening are put together while your bar is full, a few pieces per frame, instead of all at once when
+  you press G.
+- With your back to a wall the camera comes forward, in front of the wall. It used to look through it from inside the house.
+- With a gamepad one gets from one costume colour of a character to the next.
 
 **The first two minutes: one combo instead of hammering**
 - Every character has a first combo: three punches, a skill, three punches, a skill. It lies over your health bar, and the button to press next lights up at the moment it would land. After it has landed three times it goes away. A setting switches it off.

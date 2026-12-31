@@ -110,18 +110,18 @@ oo.oo...ooo.
 ...oooooo...
 ...ooo......]],
 	Tal = [[
-..oo.oooo...
-.ooooooooo..
-oooooooooooo
-.oooxooxooo.
-.oo..xx..oo.
+...ooooooo..
+.ooo.oo.ooo.
+.o.o......oo
+o..........o
+o..xx.xxx..o
+o.x..xx..x.o
 ..xx.xx.xx..
-..xxxxxxxx..
-+.xxxxx..x.+
+..xxxxxx.x..
++.xx....xx.+
 ++.xxxxxx.++
-++++.xx.++++
-+++++..+++++
-+++.+..+.+++]],
+++++.oo.++++
++++.+oo+.+++]],
 	Botez = [[
 .oooo..xxxx.
 oooooooxxxxx

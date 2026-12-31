@@ -44,6 +44,7 @@
         "ExposureCompensation": 0.15,
         "GlobalShadows": true,
         "ShadowSoftness": 0.25,
+        "Technology": "Unified",
         "LightingStyle": "Realistic",
         "PrioritizeLightingQuality": false
       },

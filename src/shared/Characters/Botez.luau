@@ -375,7 +375,7 @@ return Types.character({
 			Name = "Clap (with them)",
 			Hint = "A ring under both of you first, then you stand where they stood. A dodge at the right moment stays put.",
 			Kind = "ClapOther",
-			Startup = 30,
+			Startup = 34,
 			Active = 2,
 			Recovery = 9,
 			Speed = { Startup = 0.5, Active = 0.5 },

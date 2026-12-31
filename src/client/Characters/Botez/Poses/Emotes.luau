@@ -76,8 +76,8 @@ local GlovesOnHers = clip(200, {
 	{
 		60,
 		stands({
-			LeftHand = { 0.46, 3.55, -1.0, -1, -0.5, 0 },
-			RightHand = { -0.46, 3.75, -1.12, 1, -0.5, 0 },
+			LeftHand = { 0.42, 3.0, -0.98, -1, -0.8, 0 },
+			RightHand = { -0.42, 3.2, -1.1, 1, -0.8, 0 },
 			Look = { 0, -40, 0 },
 		}),
 		"InOut",
@@ -85,8 +85,8 @@ local GlovesOnHers = clip(200, {
 	{
 		118,
 		stands({
-			LeftHand = { 0.46, 3.55, -1.0, -1, -0.5, 0 },
-			RightHand = { -0.46, 3.75, -1.12, 1, -0.5, 0 },
+			LeftHand = { 0.42, 3.0, -0.98, -1, -0.8, 0 },
+			RightHand = { -0.42, 3.2, -1.1, 1, -0.8, 0 },
 			Look = { 6, -40, 0 },
 		}),
 		"InOut",

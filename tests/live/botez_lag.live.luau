@@ -113,7 +113,10 @@ return function(T: any)
 			d.b:script("0 Q+D")
 			d:run(1.4)
 			T.truthy((d.b:at("server", 9).at - theirs).Magnitude < 24, "they have been moved")
-			T.truthy((d.a:at("server", 9).at - theirs).Magnitude > 14, "she stands where they stood")
+			T.truthy(
+				(d.a:at("server", 9).at - theirs).Magnitude > 14,
+				"she stands where they stood: " .. Duel.text(d.b)
+			)
 			T.eq(d:problems(), "")
 		end)
 

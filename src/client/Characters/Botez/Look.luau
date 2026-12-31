@@ -4,6 +4,8 @@
 	big one's is cards, ours, with a chess piece on them. Whatever they do together has a bit of both. docs/v3/ART.md
 ]]
 
+local Players = game:GetService("Players")
+
 local ClientTypes = require("../../ClientTypes")
 local Pool = require("../../Fx/Pool")
 local Quality = require("../../Fx/Quality")
@@ -41,6 +43,14 @@ end
 function Look.flat(v: Vector3): Vector3
 	local f = Vector3.new(v.X, 0, v.Z)
 	return if f.Magnitude > 0.01 then f.Unit else -Vector3.zAxis
+end
+
+-- Seconds to the server and back.
+function Look.ping(): number
+	local ok, seconds = pcall(function()
+		return Players.LocalPlayer:GetNetworkPing()
+	end)
+	return if ok and type(seconds) == "number" then math.clamp(seconds, 0, 0.6) else 0
 end
 
 function Look.sound(name: string, at: (BasePart | Vector3)?, options: { Pitch: number?, Volume: number? }?)

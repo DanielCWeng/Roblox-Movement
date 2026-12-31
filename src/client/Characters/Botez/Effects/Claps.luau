@@ -14,6 +14,8 @@ local Sister = require("../Sister")
 type Cue = ClientTypes.Cue
 
 local RING_FROM, RING_TO = 6.5, 1.6 -- studs: the rings that ask whether you'll dodge
+local LAST_CHANCE = 3 / 60 -- seconds before they change places: a dodge from then on is too late
+local SHORTEST = 0.12
 local CHEST = Vector3.new(0, 3, 0)
 
 --[[
@@ -92,10 +94,12 @@ local function rings(cue: Cue)
 		return t
 	end
 	for _, one in { cue.Body, victim or cue.Body } do
-		-- It goes along with whoever it is about.
-		local stop = Look.ring(Hands.feet(one), RING_FROM, RING_TO, seconds, { High = 0.9, Fades = false }, straight)
-		cue.Maid:Add(stop)
-		cue.Maid:Add(Fx.square(Fx.down(Hands.feet(one) + Vector3.new(0, 0.1, 0)), 4, seconds, Look.Paper, {}))
+		-- It shuts for whoever is asked at the moment when their dodge still reaches the server in time.
+		local shuts = if one.IsLocal and not cue.Mine
+			then math.max(SHORTEST, seconds - LAST_CHANCE - Look.ping())
+			else seconds
+		cue.Maid:Add(Look.ring(Hands.feet(one), RING_FROM, RING_TO, shuts, { High = 0.9, Fades = false }, straight))
+		cue.Maid:Add(Fx.square(Fx.down(Hands.feet(one) + Vector3.new(0, 0.1, 0)), 4, shuts, Look.Paper, {}))
 	end
 	Look.sound("ClapHeld", cue.Body.Root)
 	if victim then

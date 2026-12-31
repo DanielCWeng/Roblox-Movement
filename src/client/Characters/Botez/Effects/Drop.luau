@@ -18,6 +18,7 @@ type Cue = ClientTypes.Cue
 local HUSH = "TheDrop"
 local HEARD_WITHIN = 60 -- studs: farther away nothing goes quiet
 local COLUMNS = 22
+local LENS, LOW = 10, 1.6 -- so near to the camera they stay so low that one sees over them
 local QUIET = { Saturation = -0.45, Brightness = -0.04, Contrast = 0.1 }
 
 local function near(at: Vector3): boolean
@@ -27,14 +28,15 @@ end
 -- The bass: columns that shoot out of the floor all over the circle and fall back one after the other.
 local function lift(floor: Vector3, radius: number)
 	local count = math.floor(COLUMNS * Quality.at(floor))
+	local lens = workspace.CurrentCamera.CFrame.Position
 	for i = 1, count do
 		local angle, far = i * 2.4, radius * math.sqrt((i - 0.4) / count)
 		local part = Pool.take("Block", Vector3.one * 0.05, Pool.Away, {
 			Color = if i % 4 == 0 then Look.Paper elseif i % 2 == 0 then Look.Teal else Look.Pink,
 			Material = Enum.Material.Neon,
 		})
-		local high = 11 - far * 0.4
 		local at = CFrame.new(floor) * CFrame.Angles(0, angle, 0) * CFrame.new(0, 0, -far)
+		local high = if (at.Position - lens).Magnitude < LENS then LOW else 11 - far * 0.4
 		Timeline.add(0.5, function(t)
 			local tall = high * (if t < 0.22 then Look.out(t / 0.22) else 1 - Look.smooth((t - 0.22) / 0.78)) + 0.05
 			local wide = 0.75 * (1 - t * 0.6)

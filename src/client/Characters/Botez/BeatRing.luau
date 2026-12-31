@@ -11,7 +11,6 @@ local ClientTypes = require("../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Doubles = require("../../Scenes/Doubles")
 local Look = require("./Look")
-local Players = game:GetService("Players")
 local Pool = require("../../Fx/Pool")
 
 type Body = ClientTypes.Body
@@ -25,13 +24,6 @@ local SEEN = 55 -- studs, for everybody else
 local FAINT = 0.55 -- transparency, for everybody else
 
 local BeatRing = {}
-
-local function oneWay(): number
-	local ok, seconds = pcall(function()
-		return Players.LocalPlayer:GetNetworkPing()
-	end)
-	return if ok and type(seconds) == "number" then math.clamp(seconds, 0, 0.6) / 2 else 0
-end
 
 -- Called in every picture by the figure of the other sister (Company), as long as they are in the fight.
 function BeatRing.new(body: Body): { Step: () -> (), Give: () -> () }
@@ -59,7 +51,7 @@ function BeatRing.new(body: Body): { Step: () -> (), Give: () -> () }
 			end
 			local now = workspace:GetServerTimeNow()
 			if body.IsLocal and now - asked > 1 then
-				asked, ping = now, oneWay()
+				asked, ping = now, Look.ping() / 2
 			end
 			local at = now + (if body.IsLocal then ping else 0)
 			local share = ((at - began) / EVERY) % 1

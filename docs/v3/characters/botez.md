@@ -65,7 +65,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 4 | **Double Gambit** `DoubleGambit` | 34 / 26 / 22 | 15 + 15 | down 60, 24 away, 9 up | block, guard 100, no parry | 19 s | finisher |
 | awake R | **Your Turn** `YourTurn` | 4 / 9 / 3 | - | - | - | 2.4 s | - |
 | follow-up | **The Bluff (the other one)** `BluffOther` | 40 / 8 / 20 | - | - | - | - | - |
-| follow-up | **Clap (with them)** `ClapOther` | 30 / 2 / 9 | - | - | - | - | - |
+| follow-up | **Clap (with them)** `ClapOther` | 34 / 2 / 9 | - | - | - | - | - |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
@@ -83,9 +83,9 @@ R is the heart of them.
 - **Tapped:** one clap, 10 frames, and the other one stands there. No gap in the string: the next punch is hers. It cuts into your own
   blow the moment that blow has landed, so "her last punch, clap, my first kick" is one combo. The skills that belong to the one who left
   go on counting down while she rests. Nobody heals, nothing is refilled.
-- **Held, 9 frames:** the clap is for *them*. A double ring closes round your feet and round theirs for 30 frames, half a second; then you two have
-  changed places, and you both look at each other. Up to 46 studs. **The answer:** a dodge while the ring closes. Then nobody goes anywhere and her
-  clap is gone for 12 s.
+- **Held, 9 frames:** the clap is for *them*. A double ring closes round your feet and round theirs for 34 frames; then you two have
+  changed places, and you both look at each other. Up to 46 studs. **The answer:** a dodge as the ring shuts. On their screen it shuts earlier by
+  their ping, so that the picture is right at 200 ms, too. Then nobody goes anywhere and her clap is gone for 12 s.
 - **In time:** a clap as the ring at her feet shuts costs 2.5 s instead of 5.
 
 What it is for: getting out of a corner by putting them into it; pulling somebody off a friend; being where their queen was going to land.
@@ -153,7 +153,7 @@ Staging in [scenes/botez.md](../scenes/botez.md).
 
 - **Win pose:** both, arms crossed, back to back; then each points at herself. "I did that." "No, I did."
 - **Defeat:** both sit on the floor and each points at the other. Behind them the queen thinks about it and falls over.
-- **Emotes:** Your Fault (they argue for as long as you let them); Gloves On (the little one laces up, the big one holds the pads);
+- **Emotes:** Your Fault (they argue for as long as you let them); Gloves On (the little one laces up, the big one folds her arms until the cross);
   High Five (on the third try); Lost Queen (both look for her. She stands behind them).
 - **First words** with everybody, both ways, in the data.
 

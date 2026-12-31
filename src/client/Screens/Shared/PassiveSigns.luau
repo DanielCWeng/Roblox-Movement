@@ -32,6 +32,10 @@ local READ: { [string]: (model: Instance, passive: { [string]: any }) -> Passive
 		end
 		return if bulbs then { Drawing = Signs.button("Awaken"), Count = bulbs } else nil
 	end,
+	Gukesh = function(model)
+		local lamps = model:GetAttribute("Lamps") :: number?
+		return if lamps and lamps > 0 then { Drawing = Signs.button("Lamp"), Count = lamps } else nil
+	end,
 	Polgar = function(model)
 		local score = model:GetAttribute("Rounds") :: number?
 		return if score

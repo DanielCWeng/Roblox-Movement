@@ -339,6 +339,7 @@ return Types.character({
 		Gotham = "Do you want the lesson or the short version?",
 		Magnus = "One of us is overdressed.",
 		Polgar = "You'll attack. I'll sit here.",
+		Gukesh = "Sorry in advance. About the table.",
 	},
 	Emotes = {
 		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },

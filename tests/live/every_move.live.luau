@@ -7,7 +7,7 @@
 local process = require("@lune/process")
 local Keyboard = require("./Keyboard")
 
-local IDS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann", "Polgar" }
+local IDS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann", "Polgar", "Gukesh" }
 local JUMP = 6 -- studs: about the top of a jump
 local NEAREST, FARTHEST = 5, 14 -- studs to the victim, by how far the move reaches
 local MOST = 6 -- seconds that one press is watched
@@ -16,6 +16,8 @@ local NEEDS_A_CAST = "Takeback" -- the kind that has nothing to do when nothing 
 local HARMLESS: { [string]: string } = {
 	MindGame = "whoever just stands there has read it",
 	WebOfThreats = "it takes who moves",
+	ThreeAhead = "whoever does nothing has answered it",
+	EverybodysThree = "whoever does nothing has answered it",
 }
 local print = print
 

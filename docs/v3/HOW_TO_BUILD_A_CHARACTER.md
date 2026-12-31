@@ -73,6 +73,12 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | tag `Grip` on a part | A cord catches here although the part isn't solid map (crowns in her hall) |
 | `Data.Stun` in `<Move>Hit` | How many frames the victim is held |
 
+**What Gukesh brought with him** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| Nothing counts the characters | Texts, the last page in town and the shelf work with any number. Write "all characters", never a number |
+
 ## 4. A move on the server
 
 A behaviour is a function that runs from top to bottom. When the fighter is hit, it simply never comes back from the wait it is in.
@@ -183,6 +189,7 @@ See `Costume.luau`. `Dress(model, maid, colors)` welds parts to a standard body 
 - `Piece` is what is left of him after a K.O.
 - `Awaken(body)` and `Calm(body)` change it and change it back.
 - Hands need room: check the block, the walk and the face palm with the costume on. Sleeves and shoulders are where things cut into each other.
+- Put the parts into a `Folder` in the model, not straight beside the limbs (`Gukesh/Costume.luau`): an afterimage copies every part that lies directly in the body, and with the clothes that was 90 instead of 15. Twenty of him went over the limit for effects that way.
 
 ## 9. Scenes
 

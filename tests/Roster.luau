@@ -1,5 +1,5 @@
 --[[
-	Roster: the seven data files for the specs, and small sums about them. Loaded one by one, because the game's own loader
+	Roster: the data files of all characters for the specs, and small sums about them. Loaded one by one, because the game's own loader
 	(shared/Characters) looks for instances, which Lune doesn't have.
 ]]
 
@@ -16,6 +16,7 @@ Roster.All = {
 	Fischer = require("../src/shared/Characters/Fischer"),
 	Niemann = require("../src/shared/Characters/Niemann"),
 	Polgar = require("../src/shared/Characters/Polgar"),
+	Gukesh = require("../src/shared/Characters/Gukesh"),
 }
 
 Roster.Scenes = {
@@ -26,6 +27,7 @@ Roster.Scenes = {
 	Fischer = require("../src/client/Characters/Fischer/Scenes"),
 	Niemann = require("../src/client/Characters/Niemann/Scenes"),
 	Polgar = require("../src/client/Characters/Polgar/Scenes"),
+	Gukesh = require("../src/client/Characters/Gukesh/Scenes"),
 }
 
 -- Everything a character says, in the words of the public version: lines, greetings and captions.

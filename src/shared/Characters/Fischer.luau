@@ -468,6 +468,7 @@ return Types.character({
 		Hikaru = "Slow down. It's correct at any speed.",
 		Fischer = "There's only one chair.",
 		Polgar = "Fine. No odds this time.",
+		Gukesh = "You sit properly. Good. Now move.",
 	},
 	Emotes = {
 		{ Id = "Blackboard", Name = "Under the Blackboard", Hint = "He sits down under it and has had enough." },

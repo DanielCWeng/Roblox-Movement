@@ -212,7 +212,7 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 			beside, taken = wants, TopPlace.Taken
 			width = if beside and narrow then math.min(roomy, Column.width(shape)) else roomy
 			for i, one in shown do
-				one.Frame.Position = home(i)
+				Motion.to(one.Frame, { Position = home(i) }) -- one may still be on its way in
 				one.Frame.Size = UDim2.fromOffset(width, tall())
 			end
 		end

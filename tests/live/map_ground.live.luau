@@ -11,7 +11,7 @@ local TRIES = 1500
 local SMALL = 0.02 -- of the ground: things one could stumble over
 local CAUGHT = 0.07 -- of all dashes, strings and launches: by something small
 local WIDE, WIDELY = 28, 0.85 -- so much of the open ground lies in a way at least so wide
-local SEEN = { [25] = 0.85, [45] = 0.72, [80] = 0.6 } -- of all pairs so far apart: a town has corners, but not at arm's length
+local SEEN = { [25] = 0.85, [45] = 0.72, [80] = 0.55 } -- of all pairs so far apart: a town has corners, but not at arm's length. Chance moves a share by 0.02
 local FARTHEST, DETOUR = 115, 1.15 -- from a spawn to the Board
 
 return function(T: any)

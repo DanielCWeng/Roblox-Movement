@@ -15,6 +15,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - After a skill the string always starts again at the first punch. Before, it did so for some skills and not for others.
 - After the fourth punch the next string comes after two seconds, not one.
 - A skill that hits nobody, or is blocked, leaves you open up to twice as long.
+- A skill that lands right after three punches is back in 60 % of its time.
 - "Try it" beside a combo in a practice bay works now: it never counted your blows before.
 
 ## Draft 8, 31 December 2026

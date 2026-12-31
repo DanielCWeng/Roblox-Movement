@@ -88,6 +88,7 @@ Feel.M1 = {
 	ChainWindowFrames = 36, -- press the next one this long after a swing ends, or the string starts over
 	StringEndLockFrames = 120, -- after hit 4: whoever only hammers on the button stands there for two seconds
 	BlockedRecoveryMultiplier = 2, -- a blocked swing recovers this much slower: the blocker gets a turn
+	MissedFrames = 0, -- a swing at the air recovers this much longer
 	StepStuds = 2.2, -- the step forward, added to the speed you already have
 	StepFrames = 8,
 	PullStuds = 1, -- a landed hit draws the victim this much toward the ideal punching distance

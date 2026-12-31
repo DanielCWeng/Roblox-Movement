@@ -19,8 +19,8 @@
 	  - Jumps: one roll per approach, over the last studs, and instead of a side dash that isn't ready; often a second one in
 	    the air after it.
 	  - Spacing: circles at SpacingStuds, walks in, swings the 4-hit string, then backs off.
-	  - The easy ones show when it is your turn: after their string they stand there winded (WindedSeconds) instead of backing
-	    off at once.
+	  - The easy ones show when it is your turn: after their string they stand there winded instead of backing off at once, for
+	    WindedSeconds from when you are on your feet.
 	  - Whoever only hammers on the punch button (targetMashed) gets blocked more and more often (MashBlockChance), and the
 	    answer is a short, soft string (SoftHits). A skill that lands makes them forget it.
 	  - Fair offence: never presses an attack while it can't act (stun, hitstop, ragdoll), never attacks a downed
@@ -600,7 +600,9 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 				then { Type = "Walk", Mode = "Hold" }
 				else { Type = "Walk", Mode = "Range", Range = cfg.SpacingStuds }
 		)
-		if now >= b.pauseUntil then
+		if b.winded and view.targetDown then
+			b.pauseUntil = now + (b.diff.WindedSeconds or 0) -- on the floor nobody can use it
+		elseif now >= b.pauseUntil then
 			toNeutral(b, now)
 		end
 	end

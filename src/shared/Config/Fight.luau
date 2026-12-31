@@ -17,6 +17,10 @@ Fight.Health = {
 -- The fifty-point rule: a combo that has done this much ends itself. The victim drops and is safe until standing.
 Fight.Combo = { DamageCap = 50, FreeFramesToReset = 40 }
 
+-- Three punches on somebody set them up: a skill that lands before they are out of it is back sooner. The other half of
+-- Feel.Miss: a skill thrown out blindly costs more, one that belongs to a combo costs less.
+Fight.SetUp = { Punches = 3, CooldownLeft = 0.6 }
+
 -- The Eval bar. Kept on a K.O.; emptied by awakening.
 Fight.Eval = {
 	Max = 100,

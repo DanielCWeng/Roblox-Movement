@@ -28,6 +28,7 @@ local DIFFICULTY = process.args[5] or "First"
 
 local AT_ONCE, APART, FLOOR = 6, 70, 200
 local MOST_SECONDS = 150 -- a fight longer than this is a draw
+local PAUSE = 1 -- seconds without a blow: the next one is a new opening
 local PARTNER = "Fischer" -- who comes first in town
 local KINDS = { "Masher", "One combo", "Combo and block" }
 
@@ -104,6 +105,8 @@ type Side = {
 	Won: number,
 	Finished: number, -- combos, by hands that have been put away
 	By: Tally,
+	Openings: number, -- times it got its first blow in
+	LastBlowAt: number,
 	FirstAt: number?, -- the first K.O., in seconds
 	FallenAt: number?,
 }
@@ -176,6 +179,10 @@ events.HitLanded:Connect(function(blow)
 	if side and blow.Outcome == "Hit" then
 		local by = side.By[moveClass.of(blow.MoveId)]
 		by.Damage += blow.Damage or 0
+		if stage:now() - side.LastBlowAt > PAUSE then
+			side.Openings += 1
+		end
+		side.LastBlowAt = stage:now()
 		local cast = blow.Cast
 		if cast and not counted[cast] then
 			counted[cast] = true
@@ -212,6 +219,8 @@ local function side(kind: string, character: string): Side
 		Won = 0,
 		Finished = 0,
 		By = tally(),
+		Openings = 0,
+		LastBlowAt = -math.huge,
 	}
 end
 
@@ -317,13 +326,25 @@ type Sum = {
 	First: { number },
 	Finished: number,
 	By: { [string]: Tally }, -- kind of hands
+	Openings: { [string]: number },
 }
 local sums: { [string]: Sum } = {}
 local names: { string } = {}
 local function add(name: string, match: Match)
 	local sum = sums[name]
 	if not sum then
-		sum = { Matches = 0, Won = 0, Lost = 0, Dealt = 0, Taken = 0, Seconds = 0, First = {}, Finished = 0, By = {} }
+		sum = {
+			Matches = 0,
+			Won = 0,
+			Lost = 0,
+			Dealt = 0,
+			Taken = 0,
+			Seconds = 0,
+			First = {},
+			Finished = 0,
+			By = {},
+			Openings = {},
+		}
 		sums[name] = sum
 		table.insert(names, name)
 	end
@@ -342,6 +363,7 @@ local function add(name: string, match: Match)
 	for _, one in match.Sides do
 		local whole = sum.By[one.Kind] or tally()
 		sum.By[one.Kind] = whole
+		sum.Openings[one.Kind] = (sum.Openings[one.Kind] or 0) + one.Openings
 		for class, by in one.By do
 			whole[class].Thrown += by.Thrown
 			whole[class].Landed += by.Landed
@@ -394,6 +416,15 @@ for _, name in names do
 	)
 	if string.sub(name, 1, 1) ~= " " then
 		for kind, by in sum.By do
+			local openings = sum.Openings[kind]
+			print(
+				string.format(
+					"      %-16s got in %4.1f times a minute, %4.1f damage each time",
+					kind,
+					openings / sum.Seconds * 60,
+					(by.M1.Damage + by.Skill.Damage) / math.max(1, openings)
+				)
+			)
 			for class, one in by do
 				print(
 					string.format(

@@ -52,6 +52,7 @@ end
 function ComboChain.startOver(c: Chain)
 	c.lastIndex = 0
 	c.chainDeadline = -math.huge
+	c.hitsLanded = 0
 end
 
 -- Call when a swing starts. `totalSeconds` is the swing's full length (used to lock after the last hit).

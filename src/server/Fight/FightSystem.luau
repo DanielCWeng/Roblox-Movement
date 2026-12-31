@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local Clash = require("./Clash")
 local Delayed = require("./Delayed")
 local Domains = require("./Domains")
+local Events = require("../Events")
 local Fighters = require("./Fighters")
 local History = require("../Body/History")
 local InputIntake = require("../Body/InputIntake")
@@ -40,6 +41,9 @@ local function step(dt: number)
 end
 
 return {
+	init = function()
+		Events.HitLanded:Connect(Moves.landed)
+	end,
 	start = function()
 		Scenes.watchPlayers()
 		RunService.Heartbeat:Connect(function(dt)

@@ -174,6 +174,7 @@ catch in `Core/HookChoice` and `shared/Cords`. Numbers: `Params.Rope` of her Hoo
 - **The pull:** a landed hit draws the victim up to 1 stud towards 4 studs of distance, so strings don't drift apart.
 - **Blocked:** no damage, and your recovery doubles.
 - **A skill that gets through to nobody costs.** Blocked, dodged or thrown at the air, a blow of one's own body recovers twice as long, by 24f at most (`Config.Feel.Miss`, `MoveClass.missed`). What flies, burns or walks by itself may miss, and so may moves marked `Loose`. The client adds the same frames, so nothing jumps.
+- **A skill out of three punches is back sooner.** Three punches on somebody set them up. A skill that lands on them before they are out of it has only 60 % of its cooldown left (`Config.Fight.SetUp`, `Moves.landed`; the blind on its tile drops at that moment). Thrown out blindly, the same skill costs all of it.
 - **A combo that lands** (`Screens/Combo`): the word "Combo" with its damage and, the first time, what four punches do; the picture closes in by 5 degrees for 0.35 s, a brass flash, three notes (`Config.Feel.ComboMoment`). For the first combo of a character always, for any other from 34 damage on (`Config.Game.Coach.StampDamage`). A K.O. has the bigger word and goes first.
 - **Sprinting M1** is not a separate move. Your speed carries into the step; that is enough.
 

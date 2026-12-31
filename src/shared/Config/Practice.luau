@@ -29,8 +29,8 @@ Practice.Sparring = {
 	DefaultDifficulty = "Normal",
 	-- ReactionSeconds: delay before it answers anything, with jitter. The three chances: what it does when you attack;
 	-- the rest of the time it takes the hit. Aggression 2 waits half as long between attacks. WindedSeconds: so long it stands
-	-- there open after its string. MashBlockChance: on top of BlockChance, for whoever only hammers on the punch button; the
-	-- answer has SoftHits punches.
+	-- there open after its string, counted from when the other one is on their feet. MashBlockChance: on top of BlockChance,
+	-- for whoever only hammers on the punch button; the answer has SoftHits punches.
 	Difficulties = {
 		-- For somebody's first fight: it comes at them and hits, but is easy to read and hardly defends itself.
 		First = {

@@ -208,6 +208,33 @@ function Moves.cooldown(fighter: Fighter, moveId: string, seconds: number)
 	Tell.vitals(fighter, { Kind = "Cooldown", Move = key, EndsAt = Tell.now() + seconds, Seconds = seconds })
 end
 
+-- Whom three punches have just set up and still hold.
+local function setUp(fighter: Fighter): Fighter?
+	local chain = fighter.Chain
+	local victim = chain.target
+	if victim and chain.hitsLanded >= Config.Fight.SetUp.Punches then
+		return if FighterState.isStunned(victim.State, Fighters.time(victim)) then victim else nil
+	end
+	return nil
+end
+
+-- Every blow comes by here. The first one of a skill on somebody who was set up for it brings that skill back sooner.
+function Moves.landed(blow: FightTypes.Blow)
+	local cast = blow.Cast
+	if not cast or blow.Outcome ~= "Hit" or cast.SetUp ~= blow.Victim then
+		return
+	end
+	cast.SetUp = nil
+	local fighter = cast.Fighter
+	local key, now = MoveClass.cooldownKey(fighter.Character, cast.Began), Fighters.time(fighter)
+	local left = Cooldowns.remaining(fighter.Cooldowns, key, now) * Config.Fight.SetUp.CooldownLeft
+	if left > 0 then
+		Cooldowns.clear(fighter.Cooldowns, key)
+		Cooldowns.start(fighter.Cooldowns, key, now, left)
+		Tell.vitals(fighter, { Kind = "Cooldown", Move = key, EndsAt = Tell.now() + left, Seconds = left })
+	end
+end
+
 local function pay(fighter: Fighter, cast: Cast)
 	local cost = cast.Move.Cost
 	if not cost then
@@ -257,13 +284,16 @@ function Moves.start(fighter: Fighter, moveId: string, aim: FightTypes.Aim): (bo
 	end
 	Fighters.endProtection(fighter)
 	FighterState.clearIFrames(fighter.State, "WakeUp")
+	local victim = nil
 	if MoveClass.startsAfresh(moveId, move) then
+		victim = setUp(fighter)
 		ComboChain.startOver(fighter.Chain)
 	end
 
 	local cast = Casts.start(fighter, moveId, move, aim, function(cast: Cast)
 		cast.Target = target
 		cast.Instead = old
+		cast.SetUp = victim
 		if fighter.Kit.Starting then
 			fighter.Kit.Starting(fighter, cast)
 		end

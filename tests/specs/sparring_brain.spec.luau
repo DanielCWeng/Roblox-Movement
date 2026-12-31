@@ -292,6 +292,16 @@ return function(T)
 			T.near(to - from, First.WindedSeconds, 0.05)
 		end)
 
+		T.it("its time begins when the other one is on their feet", function()
+			local b = SparringBrain.new(S, "First", lcg(5))
+			SparringBrain.activate(b, 0)
+			b.phase, b.winded, b.pauseUntil = "Pause", true, 1 + First.WindedSeconds
+			SparringBrain.update(b, view(2, { targetDown = true }))
+			SparringBrain.update(b, view(2 + First.WindedSeconds - 0.1))
+			T.eq(b.phase, "Pause")
+			T.truthy(has(SparringBrain.update(b, view(2 + First.WindedSeconds + 0.1)), isWinded(false)))
+		end)
+
 		T.it("a blow ends it at once, and so does turning it off", function()
 			local b = SparringBrain.new(S, "First", lcg(5))
 			SparringBrain.activate(b, 0)

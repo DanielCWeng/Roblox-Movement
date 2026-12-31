@@ -18,18 +18,19 @@ function Entrances.kick(cast: Cast)
 	local move, params = cast.Move, cast.Params
 	Boards.open(cast)
 	cast:Say("GrandEntrance")
+	local from = cast:Here().Position -- he is through somebody close by before the first active frame
 	cast:Startup()
 	local rush = (move.Motion :: any)[1]
 	local ahead = Boards.ahead(cast.Fighter, cast:Here(), rush.Distance)
 	if not ahead then
-		cast:Sweep(move.Active)
+		cast:Sweep(move.Active, nil, from)
 		cast:Recover()
 		return
 	end
 	-- They burst when his foot gets there, not his belt: whoever stands right behind them has to get the better kick.
 	local foot = ahead - (move.Hit :: any).Shape.Size[3]
 	local before = math.clamp(math.floor(foot / rush.Distance * rush.Frames), 0, move.Active - 4)
-	cast:Sweep(before)
+	cast:Sweep(before, nil, from)
 	Boards.burst(cast.Fighter)
 	cast:Show("ThroughBoards")
 	local better: any = table.clone(move.Hit :: any)

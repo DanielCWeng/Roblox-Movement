@@ -57,6 +57,7 @@ is pressed twice.
   stand. The combo counter turns into a small flag when it happens, so it reads as a rule and not as a bug.
 - A blocked M1 does nothing and makes the attacker recover twice as slowly: the blocker gets a turn.
 - A skill that gets through to nobody recovers up to twice as long: 24 frames more at most.
+- Three punches set somebody up: a skill that lands on them right after is back after 60 % of its cooldown.
 - Blocked skills do a quarter of their damage and fill the guard meter. At 100 it breaks: 60 frames open.
 - Someone on the floor can only be hit by moves with HITS FLOOR, once per fall.
 

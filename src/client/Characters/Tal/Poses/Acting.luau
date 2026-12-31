@@ -141,7 +141,7 @@ local Awaken = clip(96, {
 	{ 62, BLAZES, "In" },
 	{ 82, with(BLAZES, { Root = { 6, 0, 0, 0, -0.16, -0.1 } }), "InOut" },
 	{ 96, READY, "InOut" },
-}, { Contact = 62, Faces = { { 0, "Calm" }, { 28, "Smug" }, { 38, "Grin" }, { 60, "Shout" }, { 76, "Grin" } } })
+}, { Contact = 62, Faces = { { 0, "Calm" }, { 28, "Smug" }, { 38, "Laugh" }, { 60, "Shout" }, { 76, "Grin" } } })
 local LastPiece = clip(90, {
 	{ 0, with(LETS_GO, { RightHand = { 0.45, 3.9, -1.7, 1, 0, 0.2 }, Look = { -8, 0, 0 } }) },
 	{ 36, with(LETS_GO, { RightHand = { 0.45, 3.95, -1.7, 1, 0, 0.2 }, Look = { -8, 0, 0 } }), "Linear" },
@@ -158,7 +158,7 @@ for i = 0, 4 do
 		"InOut",
 	})
 end
-local Laughs = clip(80, laughter, { Faces = { { 0, "Shut" }, { 10, "Smug" }, { 16, "Grin" } } })
+local Laughs = clip(80, laughter, { Faces = { { 0, "Shut" }, { 8, "Smug" }, { 20, "Laugh" } } })
 local Blazes = clip(90, {
 	{ 0, with(LAUGHS, { Root = { -20, 0, 0, 0, -0.5, 0 }, Waist = { -14, 0, 0 }, Look = { -20, 0, 0 } }) },
 	{
@@ -410,7 +410,7 @@ local Win = clip(
 	}
 )
 local Victory =
-	clip(87, joined({ { 0, TOSSES } }, throws(1, 87)), { Faces = { { 0, "Smug" }, { 54, "Shock" }, { 62, "Grin" } } })
+	clip(87, joined({ { 0, TOSSES } }, throws(1, 87)), { Faces = { { 0, "Smug" }, { 54, "Shock" }, { 62, "Laugh" } } })
 
 ------------------------------------------------------------------------------------------------
 -- When he has lost: he had it for a year. He looks at it once more, hands it on, and laughs at himself
@@ -452,7 +452,7 @@ local Defeat = clip(195, {
 	{ 140, SCRATCHES, "InOut" },
 	{ 156, SO_WHAT, "Out" },
 	{ 195, with(SO_WHAT, { Look = { 0, 0, -8 } }), "InOut" },
-}, { Faces = { { 0, "Calm" }, { 60, "Shut" }, { 100, "Hurt" }, { 116, "Mutter" }, { 150, "Grin" } } })
+}, { Faces = { { 0, "Calm" }, { 60, "Shut" }, { 100, "Hurt" }, { 116, "Mutter" }, { 150, "Laugh" } } })
 -- The whole scene is played on this one clip: the second shot begins where the first one ends.
 local Portrait = clip(260, {
 	{ 0, with(LINING, { Look = { 0, 0, 4 }, LeftHand = { -1.7, 4.4, -1.0, -1, 0, 0.3 } }) },

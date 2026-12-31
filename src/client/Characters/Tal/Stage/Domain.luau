@@ -28,7 +28,7 @@ local function whatsInTheCape(stage: Stage)
 	stage:Pose(1, "OpensCape", { Fade = 0.06 })
 	stage:Sound("SceneCloth", OPEN - 0.18)
 	stage:Sound("Owl", OPEN + 0.1)
-	Props.opens(stage, function(t)
+	Props.cape(stage, function(t)
 		return Props.out((t - OPEN + 0.14) / 0.2)
 	end)
 	stage:Rim(1, Look.Ember, { Side = -1 })
@@ -54,6 +54,7 @@ local function lightsOut(stage: Stage)
 	local at = math.min(PINCH, stage.Seconds - 0.12)
 	stage:Strike(1, "PutsOutTheSun", at, { Fade = 0 })
 	stage:Sound("SceneSnap", at)
+	Props.cape(stage)
 	stage:Grade(Props.Evening)
 	Props.eachVictim(stage, function(index)
 		stage:Pose(index, "LookUp", { At = 0.1 })
@@ -93,6 +94,9 @@ end
 
 local function twoAndTwo(stage: Stage)
 	stage:Pose(1, "CountsToFive", { Fade = 0, Speed = math.min(2, 2.7 / stage.Seconds) })
+	Props.cape(stage, function(t)
+		return 0.35 * Props.out((t - 1.55) / 0.2) -- so what?
+	end)
 	stage:Sound("SceneTheme", 0.1)
 	stage:Sound("WrongSum", stage.Seconds * 0.55)
 	stage:Rim(1, Look.Moon, { Side = 1, Width = 0.1 })
@@ -156,7 +160,7 @@ local function countAgain(stage: Stage)
 			end
 		end
 		local jumps = 0.35 * math.exp(-since * 14)
-		digits:Show(text, stage.Origin * ALONE * CFrame.new(0, 6.7 + jumps, 0) * CFrame.Angles(math.rad(8), 0, 0))
+		digits:Show(text, stage.Origin * ALONE * CFrame.new(0, 6.35 + jumps, 0) * CFrame.Angles(math.rad(8), 0, 0))
 	end)
 end
 

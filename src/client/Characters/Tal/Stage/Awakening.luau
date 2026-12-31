@@ -34,7 +34,7 @@ local function onePieceLeft(stage: Stage)
 		local home = CFrame.new(x, 0, -4 - math.abs(x) * 0.25)
 		local model = Props.piece(stage, plan.Kind, tall)
 		stage:Each(function(t)
-			model:PivotTo(stage.Origin * (if t < at then home else Props.AWAY))
+			model:PivotTo(stage.Origin * (if t < at then home * CFrame.Angles(0, 1.1, 0) else Props.AWAY))
 		end)
 		stage:Sound("Gone", at)
 		stage:Once(at, function()
@@ -65,6 +65,7 @@ local function heLaughs(stage: Stage)
 	stage:Sound("SceneLaugh", 0.22)
 	stage:Rim(1, Look.Ember, { Side = 1 })
 	stage:Focus(4, 3, 0.5)
+	Props.cape(stage)
 	if stage.Close then
 		stage:World("Show")
 		Props.embers(stage, Vector3.new(0, 4, 1), Vector3.new(0, 1.6, 0))
@@ -83,7 +84,8 @@ local function flames(stage: Stage)
 	for i = 1, TONGUES do
 		local color = if i % 3 == 0 then Look.Paper elseif i % 3 == 1 then Look.Ember else Look.Coal
 		local part = Props.glow(stage, "Block", color)
-		local turn, late = i / TONGUES * math.pi * 2, (i * 0.37) % 0.14
+		-- All round him but not before the lens.
+		local turn, late = math.rad(50 + 260 * i / TONGUES), (i * 0.37) % 0.14
 		stage:Each(function(t)
 			local since = t - BURNS - late
 			local up = Props.out(since / 0.16) * (1 - Props.smooth((since - 0.25) / 0.5))
@@ -91,7 +93,7 @@ local function flames(stage: Stage)
 				part.CFrame = stage.Origin * Props.AWAY
 				return
 			end
-			local side = (0.8 + i % 3 * 0.35) * up
+			local side = (0.6 + i % 3 * 0.25) * up
 			part.Size = Vector3.new(side, side * 3, 0.12)
 			part.CFrame = stage.Origin
 				* CFrame.Angles(0, turn, 0)
@@ -108,7 +110,7 @@ local function oneBrightYear(stage: Stage)
 	stage:Sound("SceneBurns", BURNS)
 	stage:Shake(BURNS, Vector3.new(0, 0.35, 0), 0.4, 3)
 	Air.shock(stage, BURNS, Vector3.new(0, 0.3, 0), 20, Look.Ember, 0.4)
-	Air.dust(stage, BURNS, Vector3.zero, 8, { Count = 18 })
+	Air.dust(stage, BURNS, Vector3.zero, 6, { Count = 14, Size = 0.7 })
 	flames(stage)
 	stage:Once(BURNS, function()
 		Fx.squares(CFrame.lookAlong(stage.Origin.Position + Vector3.new(0, 2, 0), Vector3.yAxis), 14, 18, Look.Ember)
@@ -119,8 +121,10 @@ local function oneBrightYear(stage: Stage)
 	end
 	stage:World("Show")
 	Costume.Calm(own)
-	Props.opens(stage, function(t)
+	Props.cape(stage, function(t)
 		return Props.out((t - BURNS + 0.04) / 0.12)
+	end, function(t)
+		return Vector3.new(0, 26 * Props.smooth((t - BURNS) / 0.2), 0) -- the heat lifts it
 	end)
 	stage:Rim(1, Look.Ember, { Side = 1, Width = 0.1, At = BURNS })
 	Props.embers(stage, Vector3.new(0, 5, 0), Vector3.new(0, 7, 0), BURNS, 46)

@@ -184,7 +184,9 @@ return function(T)
 			arena:cast(a, "ComeBack", b)
 			for _ = 1, 60 do
 				arena:frames(1)
-				fell = fell or b.Model:GetAttribute("Ragdolled") == true or b.State.ragdollUntil > arena.fighters.time(b)
+				fell = fell
+					or b.Model:GetAttribute("Ragdolled") == true
+					or b.State.ragdollUntil > arena.fighters.time(b)
 			end
 			local taken = before - b.State.hp
 			assert(taken > 13 and taken < 19, `{taken} damage for three`)

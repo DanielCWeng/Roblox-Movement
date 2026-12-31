@@ -12,6 +12,7 @@ export type Sum = {
 	Answer: { { Part: BasePart, At: CFrame, Name: string } },
 	Right: number, -- the one thing it never says
 	Says: number,
+	Stays: boolean, -- two and two are five, today and tomorrow
 }
 
 local QUESTIONS: { { any } } = {
@@ -76,7 +77,7 @@ function Sums.new(
 	local question = QUESTIONS[(which - 1) % #QUESTIONS + 1]
 	local first, second = tonumber(question[1]) :: number, tonumber(question[3]) :: number
 	local right = if question[2] == "+" then first + second else first - second
-	local sum: Sum = { Parts = {}, Answer = {}, Right = right, Says = right }
+	local sum: Sum = { Parts = {}, Answer = {}, Right = right, Says = right, Stays = which == 1 }
 	local function stroke(name: string, column: number, row: number, color: Color3): (BasePart, CFrame)
 		local s = STROKES[name]
 		-- Its left is the reader's right.
@@ -98,8 +99,7 @@ function Sums.new(
 		local part, at = stroke(name, 0.5, -0.5, Look.Ember)
 		table.insert(sum.Answer, { Part = part, At = at, Name = name })
 	end
-	-- The one everybody has heard of begins as everybody has heard it.
-	sum.Says = if which == 1 then 5 else wrongly(right, right)
+	sum.Says = if sum.Stays then 5 else wrongly(right, right)
 	return sum
 end
 

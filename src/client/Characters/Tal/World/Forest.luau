@@ -115,7 +115,7 @@ local function live(forest: Forest, maid: ClientTypes.Maid, watching: { Night.Pa
 	local waited, clock, changed = 0, 0, 0
 	local withSums = {}
 	for _, tree in forest.Trees do
-		if tree.Sum then
+		if tree.Sum and not tree.Sum.Stays then
 			table.insert(withSums, tree)
 		end
 	end

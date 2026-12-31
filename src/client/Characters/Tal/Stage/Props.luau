@@ -3,6 +3,7 @@
 
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
+local Cape = require("../Cape")
 local ClientTypes = require("../../../ClientTypes")
 local Forest = require("../World/Forest")
 local Look = require("../Look")
@@ -72,17 +73,18 @@ function Props.emptyCape(stage: Stage, isHot: boolean?): Models.Empty
 	return cape
 end
 
--- How far his cape stands open, at each time of the shot.
-function Props.opens(stage: Stage, open: (t: number) -> number)
+--[[
+	A double's cape hangs still until somebody moves it. open: how far it stands open, 0 to 1. wind: what blows at it, in the scene, studs a
+	second. Called for every shot he is in.
+]]
+function Props.cape(stage: Stage, open: ((t: number) -> number)?, wind: ((t: number) -> Vector3)?)
 	local body = stage.Cast[1]
 	if not (body and stage.Close) then
 		return
 	end
-	stage:Each(function(t)
-		Look.opens(body, open(t))
-	end)
-	stage.Maid:Add(function()
-		Look.opens(body, 0)
+	stage:After(function(t)
+		local blows = if wind then stage.Origin:VectorToWorldSpace(wind(t)) else Vector3.zero
+		Cape.lay(body.Model, blows, t, if open then open(t) else 0)
 	end)
 end
 

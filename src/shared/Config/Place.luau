@@ -218,10 +218,16 @@ Place.Subway = {
 	Speed = 100,
 	Damage = 25,
 	Launch = { Distance = 18, Height = 11 },
-	-- Real light goes along with whoever is down there: the lamps nearest to the eye shine, the others only glow.
-	Lamps = { Most = 7, MostLow = 4, FadeSeconds = 0.35, Brightness = 1.5, Range = 60 },
 	-- The light for whoever is down there, from one height of the camera to another. See client/World/Gloom.
 	Gloom = { From = -5, To = -26, Steps = 10, Ambient = { 134, 118, 106 }, Air = { 58, 48, 52 }, Density = 0.16 },
+}
+
+-- Real light goes along with the eye: of the lamps with this tag (under the table, and in the houses) the nearest shine, the
+-- others only glow. Low: how many on a phone. Near: studs.
+Place.Lamplight = {
+	FadeSeconds = 0.35,
+	Under = { Tag = "SubwayLamp", Most = 7, MostLow = 4, Brightness = 1.5, Range = 60, Near = 1000 },
+	Above = { Tag = "RoomLamp", Most = 6, MostLow = 2, Brightness = 1.6, Range = 50, Near = 110 },
 }
 
 -- Feet of the spawn points, all looking at the middle.

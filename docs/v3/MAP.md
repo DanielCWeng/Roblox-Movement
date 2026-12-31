@@ -278,7 +278,7 @@ One hall under the middle of the table, from one side of the Back Street to the 
 - Nobody gets farther than 5 studs into the tunnels.
 
 **Not drawn, not lit**
-- **Light:** `client/World/Gloom` takes the afternoon away between y = -5 and -26 of the camera. The hall has no lamp of the server's: some thirty strips glow, and `client/World/Lamplight` hangs seven real lights (four on phones) on those nearest to the eye.
+- **Light:** `client/World/Gloom` takes the afternoon away between y = -5 and -26 of the camera. The hall has no lamp of the server's: some thirty strips glow, and `client/World/Lamplight` hangs seven real lights (four on phones) on those nearest to the eye. Over the table the same lights go along through the rooms of the houses (`Place.Lamplight`).
 - **From above** nothing of the hall is drawn (attribute `Deep` on its models), stairs only within 50 studs or so (`FarDetail.Below`), and a curtain of dark (`Curtain`) hangs in every stairwell. **From below** nothing of the town and of the study is drawn, except near the stairs.
 - **Sound:** in the hall everything echoes (`MapSounds.Echo`).
 - **A small secret**, not on the list of section 6: behind loose boards in the southern wall (x = 20) is the lost property, and in it the other sock. Whoever takes it finds the pair together in the drawer for two minutes.

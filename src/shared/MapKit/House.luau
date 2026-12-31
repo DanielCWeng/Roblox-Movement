@@ -122,6 +122,17 @@ function House.shell(bench: Bench, plan: Plan): (Bench, Bench)
 	for _, y in floors do
 		deck(top, plan.Wide - WALL * 2, plan.Deep - WALL * 2, y, plan.Floor or "Street-", true, PLAIN)
 	end
+	-- Two lamps under each ceiling. They only glow; the clients hang real light on the near ones (client/World/Lamplight).
+	for _, y in { plan.High, table.unpack(floors) } do
+		for side = -1, 1, 2 do
+			local lamp = top:stand(3, 0.4, 12, side * plan.Wide / 3.4, y - LID - 0.4, 0, "Lamp", {
+				Drawn = true,
+				Shadow = false,
+				Material = Enum.Material.Neon,
+			})
+			lamp:AddTag("RoomLamp")
+		end
+	end
 	Cut.even(-plan.Wide / 2, plan.Wide / 2, 40, function(x, wide)
 		bench:slab(wide, plan.Deep, x, 0, 0.02, plan.Floor or "Street", {
 			Shadow = false,

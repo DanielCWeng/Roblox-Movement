@@ -1,7 +1,8 @@
 --!strict
 --[[
-	Lamplight: the hall under the table has far more lamps than a phone can light. All of them glow, and a handful of real
-	lights goes along with the eye: each hangs on one of the nearest lamps, and fades out before it moves on to another.
+	Lamplight: the hall under the table and the houses have far more lamps than a phone can light. All of them glow, and a
+	handful of real lights goes along with the eye: each hangs on one of the nearest lamps, and fades out before it moves on
+	to another.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -10,9 +11,10 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Quality = require("../Fx/Quality")
 
-type Slot = { Light: PointLight, Lamp: BasePart?, Share: number }
+type Rule = typeof(Config.Place.Lamplight.Under)
+type Slot = { Light: PointLight, Lamp: BasePart?, Share: number, Full: number } -- Full: its brightness once it is there
 
-local RULE = Config.Place.Subway.Lamps
+local PLAN = Config.Place.Lamplight
 local LOOK_EVERY = 0.25
 local FULL_DETAIL = 0.7 -- of Quality.limits().Detail: from here on it is no phone
 
@@ -25,21 +27,23 @@ local lookedAt = 0
 local function newSlot(): Slot
 	local light = Instance.new("PointLight")
 	light.Color = Paint.color("Lamp")
-	light.Range = RULE.Range
 	light.Brightness = 0
 	light.Shadows = false
-	return { Light = light, Lamp = nil, Share = 0 }
+	return { Light = light, Lamp = nil, Share = 0, Full = 0 }
 end
 
-local function choose(eye: Vector3)
-	local most = if Quality.limits().Detail >= FULL_DETAIL then RULE.Most else RULE.MostLow
+local function choose(eye: Vector3, rule: Rule)
+	local most = if Quality.limits().Detail >= FULL_DETAIL then rule.Most else rule.MostLow
 	while #slots < most do
 		table.insert(slots, newSlot())
 	end
 	local lamps: { { Lamp: BasePart, Away: number } } = {}
-	for _, item in CollectionService:GetTagged("SubwayLamp") do
+	for _, item in CollectionService:GetTagged(rule.Tag) do
 		local lamp = item :: BasePart
-		table.insert(lamps, { Lamp = lamp, Away = (lamp.Position - eye).Magnitude })
+		local away = (lamp.Position - eye).Magnitude
+		if away < rule.Near then
+			table.insert(lamps, { Lamp = lamp, Away = away })
+		end
 	end
 	table.sort(lamps, function(a, b)
 		return a.Away < b.Away
@@ -59,34 +63,34 @@ local function lit(lamp: BasePart): boolean
 	return false
 end
 
-local function give(slot: Slot)
+local function give(slot: Slot, rule: Rule)
 	for lamp in wanted do
 		if not lit(lamp) then
-			slot.Lamp = lamp
+			slot.Lamp, slot.Full = lamp, rule.Brightness
+			slot.Light.Range = rule.Range
 			slot.Light.Parent = lamp
 			return
 		end
 	end
 end
 
--- Every frame. under: is the eye under the table? If not, all of them go out.
+-- Every frame. under: is the eye under the table?
 function Lamplight.step(eye: Vector3, under: boolean, dt: number)
 	local now = os.clock()
-	if not under then
-		table.clear(wanted)
-	elseif now - lookedAt > LOOK_EVERY then
+	local rule: Rule = if under then PLAN.Under else PLAN.Above
+	if now - lookedAt > LOOK_EVERY then
 		lookedAt = now
-		choose(eye)
+		choose(eye, rule)
 	end
 	for _, slot in slots do
 		if not slot.Lamp then
-			give(slot)
+			give(slot, rule)
 		end
 		local lamp = slot.Lamp
 		if lamp then
 			local way = if wanted[lamp] then 1 else -1
-			slot.Share = math.clamp(slot.Share + way * dt / RULE.FadeSeconds, 0, 1)
-			slot.Light.Brightness = RULE.Brightness * slot.Share
+			slot.Share = math.clamp(slot.Share + way * dt / PLAN.FadeSeconds, 0, 1)
+			slot.Light.Brightness = slot.Full * slot.Share
 			if slot.Share == 0 and way < 0 then
 				slot.Lamp = nil
 				slot.Light.Parent = nil

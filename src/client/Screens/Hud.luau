@@ -53,6 +53,7 @@ local STATUSES = 4
 local CAPTION = 38 -- over the bar, where it says what the key does
 local FIELD = Vector2.new(9, 20) -- of a score sheet
 local REFUSED_SECONDS = 0.9
+local BUTTONS_REACH = 256 -- of the buttons at the foot of Shared/TouchPlan, with a little air
 local BUTTONS = { "Skill1", "Skill2", "Skill3", "Skill4" }
 
 local Hud = { Order = Look.Layers.Hud }
@@ -75,13 +76,15 @@ local function plan(shape: Shape.Shape): Plan
 		}
 	elseif shape.Touch then
 		local width = if shape.Compact then 256 else 330
+		-- In the middle, but on a narrow phone further left: the Block button starts BUTTONS_REACH from the right edge.
+		local x = math.min(-8, shape.Width / 2 - BUTTONS_REACH - width / 2)
 		return {
-			Health = { X = -8, Y = -14, Width = width, Height = 26 },
-			Eval = { X = -8 - width / 2 - 42, Y = -14, Width = 36, Height = 104, Lying = false },
-			Slate = { X = -8 - width / 2 - 42 + 18, Y = -150 },
-			Clock = { X = -8 + width / 2, Y = -50, Small = true },
-			Signs = { X = -8 - width / 2, Y = -52 },
-			Passive = { X = -8 + width / 2, Y = -92 },
+			Health = { X = x, Y = -14, Width = width, Height = 26 },
+			Eval = { X = x - width / 2 - 42, Y = -14, Width = 36, Height = 104, Lying = false },
+			Slate = { X = x - width / 2 - 42 + 18, Y = -150 },
+			Clock = { X = x + width / 2, Y = -50, Small = true },
+			Signs = { X = x - width / 2, Y = -52 },
+			Passive = { X = x + width / 2, Y = -92 },
 		}
 	end
 	local skills = TILE + NAMED + 16

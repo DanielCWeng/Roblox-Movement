@@ -19,6 +19,7 @@ local AIM_DEGREES = 0.5
 local Report = {}
 
 local told = { At = 0, Look = Vector3.zero, Locked = false }
+local judgedUntil = 0 -- on os.clock
 
 -- Where the server should think our attacks go: the direction the body is turning to, with the camera's up and down.
 local function lookNow(): Vector3

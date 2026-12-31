@@ -206,6 +206,7 @@ return function(T)
 				local limits = arena:get("Shared.Config").Art.Limits.High
 				local pool, paper = arena.stage:module(watcher, "Fx.Pool"), arena.stage:module(watcher, "Fx.Paper")
 				local scars = arena.stage:module(watcher, "World.Scars")
+				local rubble = arena.stage:module(watcher, "World.Rubble")
 				local all = {}
 				for i = 1, 20 do
 					local angle = i / 20 * math.pi * 2
@@ -213,7 +214,7 @@ return function(T)
 					all[i] = arena:fighter(character, at.X, at.Z, Vector3.new(100, 0, 100))
 				end
 				arena:frames(30)
-				local mostParts, mostPaper = 0, 0
+				local mostParts, mostPaper, mostMap = 0, 0, 0
 				for round = 1, 12 do
 					for i, fighter in all do
 						arena:run(function()
@@ -225,17 +226,20 @@ return function(T)
 					end
 					for _ = 1, 10 do
 						arena:frames(3)
-						mostParts = math.max(mostParts, pool.used())
+						-- Craters, cracks and rubble are drawn with the same parts and have limits of their own (docs/v3/ART.md).
+						local map = scars.count() + rubble.count()
+						mostMap = math.max(mostMap, map)
+						mostParts = math.max(mostParts, pool.used() - map)
 						mostPaper = math.max(mostPaper, paper.count())
 					end
 				end
-				print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper`)
+				print(`    most at once: {mostParts} parts for effects, {mostPaper} squares of paper, {mostMap} pieces of the map`)
 				T.truthy(mostPaper <= limits.LooseSquares, `{mostPaper} squares`)
 				-- Everybody at the same moment: new effects are small by then, the first ones are not.
 				T.truthy(mostParts <= limits.Parts * 2, `{mostParts} parts`)
 				clear()
 				arena.stage:advance(4)
-				-- Craters and cracks are drawn with the same parts and stay longer, by a limit of their own.
+				-- Craters and cracks stay longer.
 				local left = pool.used() - scars.count()
 				T.truthy(left < 20, `{left} parts never came back`)
 			end)

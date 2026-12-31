@@ -81,7 +81,7 @@ local function writing(object: any, node: any): (Box, number, boolean)
 	end
 	local x = area.x + (area.w - laid.width) * ALIGN[object.TextXAlignment.Name]
 	local y = area.y + (area.h - laid.height) * ALIGN[object.TextYAlignment.Name]
-	return { x = x, y = y, w = laid.width, h = laid.height }, size, object.TextFits
+	return { x = x, y = y, w = laid.width, h = laid.height }, size, object.TextFits and not laid.cut
 end
 
 local function luminance(c: any): number

@@ -113,7 +113,7 @@ local function skills(cluster: Frame): { [string]: SkillTile.SkillTile }
 		AnchorPoint = Vector2.new(0, 1),
 		Position = UDim2.new(0.5, ROW / 2 + 20, 1, -16),
 		Parent = cluster,
-	}, SPECIAL, { Named = true, Button = "Special" })
+	}, SPECIAL, { Named = true, Button = "Special", NameHeight = NAMED + TILE - SPECIAL }) -- as high as its neighbours, for long names
 	return tiles
 end
 

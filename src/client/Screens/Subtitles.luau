@@ -4,6 +4,7 @@
 	lower bar; in a fight above the health bar, on a dark strip, so that they never depend on what is behind them.
 ]]
 
+local BoothPage = require("./Shared/BoothPage")
 local ClientTypes = require("../ClientTypes")
 local Column = require("./Shared/Column")
 local Events = require("../Events")
@@ -23,6 +24,7 @@ local Write = require("./Kit/Write")
 
 local BAR = 0.11 -- of the height, each
 local TITLE_SECONDS = 1.7
+local BESIDE = 46 -- the strip is so much wider than its words
 local SECONDS_PER_LETTER, LEAST_SECONDS = 0.055, 1.6
 
 type Line = { Text: string, Color: Color3?, Until: number }
@@ -49,13 +51,13 @@ function Subtitles.start()
 	end)
 end
 
--- Outside of scenes: above the HUD; next to an open menu; under the top edge while the K.O. card is up.
+-- Outside of scenes: above the HUD; over the shelf with the figures; next to an open menu; under the top edge while the K.O. card is up.
 local function place(shape: Shape.Shape): UDim2
 	local now = Now.State
 	if Column.isUsed(shape, now) then
 		return UDim2.fromOffset(Column.width(shape) / 2, shape.Top + 170)
-	elseif now.PageKind == "Whole" and shape.Portrait then
-		return UDim2.new(0.5, 0, 0.44, -84)
+	elseif now.PageKind == "Whole" then
+		return (BoothPage.saysAt(shape))
 	elseif now.Page and not shape.Portrait then
 		return UDim2.new(0.22, 0, 1, if shape.Compact then -72 else -Look.Margin - 120)
 	elseif now.Phase == "KnockedOut" then
@@ -64,6 +66,16 @@ local function place(shape: Shape.Shape): UDim2
 		return UDim2.new(0.44, 0, 1, -150) -- left of the skills
 	end
 	return UDim2.new(0.5, 0, 1, if shape.Portrait then -410 else -250)
+end
+
+local function widthOf(shape: Shape.Shape, widest: number): number
+	if Column.isUsed(shape, Now.State) then
+		return Column.width(shape) - BESIDE
+	elseif Now.State.PageKind == "Whole" then
+		local _, width = BoothPage.saysAt(shape)
+		return math.min(widest, width - BESIDE)
+	end
+	return widest
 end
 
 function Subtitles.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
@@ -160,10 +172,7 @@ function Subtitles.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shap
 				words.Text = said.Text
 			end
 			speaker.BackgroundColor3 = said.Color or Theme.color("Brass")
-			limit.MaxSize = Vector2.new(
-				if not inScene and Column.isUsed(shape, Now.State) then Column.width(shape) - 46 else widest,
-				math.huge
-			)
+			limit.MaxSize = Vector2.new(if inScene then widest else widthOf(shape, widest), math.huge)
 			strip.Position = if inScene
 				then UDim2.new(0.5, 0, 1 - math.max(bar, 0.06), if shape.Portrait then -60 else -10)
 				else place(shape)

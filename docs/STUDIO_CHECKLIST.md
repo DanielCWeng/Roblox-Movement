@@ -1,4 +1,4 @@
-# Fifteen minutes in Studio
+# Eighteen minutes in Studio
 
 For Daniel. Everything here is something no test and no picture can tell: whether it feels, moves and sounds right. Tick what is
 good. For everything else write one line: the number of the step, what you saw, and roughly when. You don't have to finish it in one go;
@@ -46,7 +46,7 @@ This is what you called janky, and it was changed the most. Take your time here.
 10. **Run, stop, turn round, jump on the spot, jump while running, and jump a second time in the air.**
    - *You should see:* push off, rise, hang, fall and land run into each other. The body never snaps from one pose into another.
    - *Tell us if:* you see a jerk, or anything ever pulls you back to where you just were. Note the place: that should never happen to you.
-11. **Jump at a ledge a bit higher than your head.** The stage and the walls round the Board are good for it.
+11. **Jump at a ledge a bit higher than your head.** The boxes behind the houses of the outer ring are good for it (the green Tea Tin in the north, for one).
    - *Tell us if:* you hang there, slide down, or are put back on the ground.
 12. **Hit somebody with four clicks, slowly, then again by holding the button.** Try it with Bored King and Wild Card, too.
    - *You should see and feel:* every punch leaves a coloured arc that you can see past your own back, then a white flash, a tiny stop, a small
@@ -61,11 +61,24 @@ This is what you called janky, and it was changed the most. Take your time here.
 14. **Lose once on purpose and press "Get even".**
    - *You should see:* who it was, how much health they had left, one tip. You come back close by and a sign leads you there.
 
-## D. A last look (1 minute)
+## D. The new town (3 minutes)
 
-15. **Press C and look at all twelve** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
+15. **From the Board run straight on in any direction until you are at the rim,** then around one block and back.
+   - *You should see:* a street with houses on both sides; the king on the Tower always tells you where the middle is.
+   - *Tell us if:* anything stops you that you didn't see coming, a way feels empty and long, or you ever don't know where you are.
+16. **Fight the partner in a street, in a room and on a roof:** the Radio (red, in the north) has a large room, a ramp behind it, and a ruler from its
+    roof to the next one.
+   - *Tell us if:* you lose sight of the partner, the camera gets stuck in a wall, or getting onto the roof takes too long.
+17. **Throw the partner through a wall, and onto the ground from a jump (dive).**
+   - *Tell us if:* the hole or the crater looks wrong, or the slabs hide somebody.
+18. **Look at the colours:** can you see every fighter at once, also far away and in the shade? Is the town too pale now, or still too loud?
+19. **Wait at the rails until the Rook Express comes** (a sign over the stops counts), jump on its roof and ride.
+
+## E. A last look (1 minute)
+
+20. **Press C and look at all twelve** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
    useful line in the whole note.
-16. **The Trophy Rotunda** (the round hall in the east): the new characters stand on small pillars between the old ones. Press E at one.
+21. **The Trophy Rotunda** (the round hall in the east): the new characters stand on small pillars between the old ones. Press E at one.
 
 ## If you have a phone or a second person
 
@@ -78,6 +91,6 @@ This is what you called janky, and it was changed the most. Take your time here.
 
 - **Every sound.** No machine here can hear; we have only checked that they play, at the right moment and not too often.
 - **Weight and speed:** whether a punch feels strong, whether the camera is too close, whether the second jump is high enough.
-- **The frame rate,** above all in the subway, with the arcs of many people at once, and on a phone.
+- **The frame rate,** above all in the subway and on a roof with the whole town in view, with the arcs of many people at once, and on a phone.
 - **Balance against people.** Knight Visitor, Bored King, Quick Draw and the Queen Sisters were changed after simulated fights only.
 - **The jokes.**

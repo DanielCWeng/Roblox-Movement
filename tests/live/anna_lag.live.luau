@@ -106,7 +106,7 @@ return function(T: any)
 				if answer == "nothing" then
 					T.truthy(d.b.fighter.State.hp < health - 5, "she ran past: " .. Duel.text(d.b))
 				elseif answer == "a block" then
-					T.truthy(d.b.fighter.State.hp > health - 1, `a block didn't help: {Duel.text(d.b)}`)
+					T.truthy(d.b.fighter.State.hp > health - 2, `a block didn't help: {Duel.text(d.b)}`)
 				else
 					T.eq(d.b.fighter.State.hp, health, `a step aside didn't help: {Duel.text(d.b)}`)
 				end

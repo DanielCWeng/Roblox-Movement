@@ -255,7 +255,7 @@ return Types.character({
 			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
 			Params = {
 				Pace = 1.18,
-				Weight = 0.85, -- of every blow she takes up there; half a ton of cow takes the rest
+				Weight = 0.88, -- of every blow she takes up there; half a ton of cow takes the rest
 				SmallBlow = 10, -- a blow under this doesn't trip her
 				SmallStun = 26, -- it only holds her up
 				Patience = 26, -- damage in the saddle until even small ones throw her
@@ -397,7 +397,7 @@ return Types.character({
 			Recovery = 16,
 			Cooldown = 17,
 			Hit = {
-				Damage = 11,
+				Damage = 10,
 				Down = 54,
 				Stop = 7,
 				Launch = { Distance = 12, Height = 5 },
@@ -428,7 +428,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 13,
 			Hit = {
-				Damage = 17,
+				Damage = 16,
 				Down = 58,
 				Stop = 13,
 				Guard = 60,

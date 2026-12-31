@@ -69,8 +69,8 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 1 | **Stampede** `Stampede` | 32 / 44 / 14 | 4 + 16 | down 58, 24 away, 11 up | block, guard 90, no parry | 15 s | moves 40; finisher |
 | awake 2 | **All Together Now** `HerdMoo` | 20 / 46 / 14 | 4 + 4 + 8 | down 48, 22 away, 8 up | block, guard 105, no parry | 14 s | finisher |
 | awake 3 | **Four Knights** `FourKnights` | 16 / 36 / 10 | 4 + 12 | down 60, 3 away, 14 up | block, guard 60, no parry | 14 s | finisher |
-| awake 4 | **A Round for Everybody** `MilkRound` | 26 / 8 / 16 | 11 | down 54, 12 away, 5 up | can't block | 17 s | - |
-| awake R | **Over the Moon** `OverTheMoon` | 18 / 52 / 20 | 17 | down 58, 12 away, 9 up | block, guard 60, no parry | 13 s | i-frames 22 to 52; moves 34; finisher |
+| awake 4 | **A Round for Everybody** `MilkRound` | 26 / 8 / 16 | 10 | down 54, 12 away, 5 up | can't block | 17 s | - |
+| awake R | **Over the Moon** `OverTheMoon` | 18 / 52 / 20 | 16 | down 58, 12 away, 9 up | block, guard 60, no parry | 13 s | i-frames 22 to 52; moves 34; finisher |
 | follow-up | **Hop Off** `HopOff` | 9 / 6 / 6 | 5 | stun 46, pushed 4 | block, guard 20, no parry | 3 s | - |
 
 | Combo | Steps | Damage | Spare frames | Note |
@@ -89,7 +89,7 @@ R, tapped. The cow swings in under her in 16 frames; a hit in that time and noth
 | Speed | 16 / 26 | 18 % more |
 | Turning while running | as everybody | 230 degrees a second: she needs a bow |
 | How wide she is to hit | as everybody | 1.3 times |
-| What a blow does | all of it | 15 % less: half a ton of cow takes the rest |
+| What a blow does | all of it | 12 % less: half a ton of cow takes the rest |
 | Block | yes | **none** |
 | Skill 1 | The Cow | Headbutt |
 | M1 | bell | hooves and horns: 2 frames slower, a step farther, half a point harder |
@@ -164,7 +164,7 @@ Good Game! (25 hands shaken), Coming Through (100 people taken along), Spilt Mil
 - **The name.** "Cow and Company": warm, says who is in charge, and stays away from "cowgirl".
 - **The saddle is a style** (`Styles.Riding`), like Fischer's openings and the two sisters. What it does to the body is `Stature` in the data
   (`shared/Core/Stature`): girth, turning, no block, eye height. Anybody could have one; today only she does.
-- **Fifteen per cent less in the saddle** came late, from the fights bench: without a block and a third wider, she lost nearly every fight in which she was awake.
+- **Twelve per cent less in the saddle** came late, from the fights bench: without a block and a third wider, she lost nearly every fight in which she was awake.
 - **One hit doesn't stop the whistle.** From close by the cow needs half a second to arrive, and whoever stood in front of her always hit first. A move for
   beginners can't be one that never comes.
 - **Her sparring partner has habits** (`server/Characters/Anna/Habits`): it gets on when it is far away, gets off right in front of somebody, moos at

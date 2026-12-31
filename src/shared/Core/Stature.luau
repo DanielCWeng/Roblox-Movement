@@ -16,14 +16,14 @@ local PLAIN: Stature = table.freeze({ Girth = 1, TurnDegrees = nil, NoBlock = fa
 
 local Stature = {}
 
-function Stature.of(character: any, style: string?): Stature
+function Stature.of(character: any, style: any): Stature
 	local styles = character.Styles
 	local own = style and styles and styles[style]
 	return (own and own.Stature) or PLAIN
 end
 
 -- What the hitbox of the body is multiplied by.
-function Stature.girth(character: any, style: string?): number
+function Stature.girth(character: any, style: any): number
 	return (character.Scale or 1) * Stature.of(character, style).Girth
 end
 

@@ -138,9 +138,22 @@ function Saddle.after(fighter: Fighter, blow: Blow)
 	end
 end
 
--- Nobody is lifted out of a saddle together with the cow.
+--[[
+	Nobody is lifted out of a saddle together with the cow. With the herd behind her she only lets go for as long as she is held or
+	on the floor, and is up again when she is.
+]]
 function Saddle.step(fighter: Fighter)
-	if Saddle.isUp(fighter) and Grabs.isHeld(fighter) and not Awakenings.isAwake(fighter) then
+	local up, held = Saddle.isUp(fighter), Grabs.isHeld(fighter)
+	if Awakenings.isAwake(fighter) then
+		local down = held or fighter.Model:GetAttribute("Downed") == true or fighter.Humanoid.Health <= 0
+		if up == down then
+			if down then
+				Saddle.leave(fighter, "Held")
+			else
+				Saddle.mount(fighter)
+			end
+		end
+	elseif up and held then
 		Saddle.leave(fighter, "Held")
 		Moves.cooldown(fighter, "HopOn", rules(fighter).ThrownCooldown)
 	end

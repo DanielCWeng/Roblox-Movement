@@ -55,6 +55,7 @@ export type Costume = {
 	Dress: (model: Model, maid: Maid, colors: CostumeColors) -> { [string]: Instance },
 	Awaken: ((body: Body) -> ())?,
 	Calm: ((body: Body) -> ())?,
+	Double: ((double: Body) -> ())?, -- a copy for a scene has just been made
 }
 
 -- client/Characters/<Id>/Poses.luau. The names Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike,

@@ -6,6 +6,7 @@
 
 local Animator = require("../Anim/Animator")
 local Bodies = require("../Bodies")
+local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
 local KeyframeSampler = require("@game/ReplicatedStorage/Shared/Core/KeyframeSampler")
 local PoseLayers = require("@game/ReplicatedStorage/Shared/Core/PoseLayers")
@@ -101,6 +102,11 @@ function Doubles.make(body: Body, folder: Instance, maid: ClientTypes.Maid): Bod
 		elseif item:IsA("BillboardGui") then
 			item:Destroy()
 		end
+	end
+	-- What a character changes about a copy of itself: somebody in a saddle stands in a scene of others.
+	local costume: ClientTypes.Costume? = Characters.part(body.Character.Id, "Costume")
+	if costume and costume.Double then
+		costume.Double(double)
 	end
 	return double
 end

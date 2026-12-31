@@ -203,6 +203,32 @@ function Animator.poseOf(body: Body, layer: string): string?
 	return if track then track.Pose else nil
 end
 
+-- How far into its animation the track is, and whether it is over.
+local function timeIn(track: Track, now: number): (number, boolean)
+	local anim, o = track.Anim, track.Options
+	if o.Time then
+		return o.Time(), false
+	end
+	local t = (now - track.StartedAt) * (o.Speed or 1)
+	local seconds = o.Seconds or anim.Length
+	if o.Startup and o.Seconds and anim.Contact then
+		return PoseLayers.bendTime(t, o.Startup, seconds, anim.Contact, anim.Length), t >= seconds
+	elseif o.Seconds and anim.Length > 0 and not anim.Looped then
+		t *= anim.Length / o.Seconds
+	end
+	return t, not anim.Looped and t >= anim.Length
+end
+
+-- The same, with how many seconds into it that layer is: for whatever moves together with a body and isn't part of it.
+function Animator.playing(body: Body, layer: string): (string?, number)
+	local state = states[body.Model]
+	local track = state and state.Layers[layer]
+	if not track or track.StoppedAt then
+		return nil, 0
+	end
+	return track.Pose, (timeIn(track, Bodies.time(body)))
+end
+
 -- As the legs see it: a staircase is no jump. True for a moment after a jump of somebody else has begun.
 function Animator.isAirborne(body: Body): boolean
 	local state = states[body.Model]
@@ -232,22 +258,6 @@ local function faceAt(anim: Anim, t: number): string?
 		end
 	end
 	return name
-end
-
--- How far into its animation the track is, and whether it is over.
-local function timeIn(track: Track, now: number): (number, boolean)
-	local anim, o = track.Anim, track.Options
-	if o.Time then
-		return o.Time(), false
-	end
-	local t = (now - track.StartedAt) * (o.Speed or 1)
-	local seconds = o.Seconds or anim.Length
-	if o.Startup and o.Seconds and anim.Contact then
-		return PoseLayers.bendTime(t, o.Startup, seconds, anim.Contact, anim.Length), t >= seconds
-	elseif o.Seconds and anim.Length > 0 and not anim.Looped then
-		t *= anim.Length / o.Seconds
-	end
-	return t, not anim.Looped and t >= anim.Length
 end
 
 -- Puts one layer on the pose below it. Returns the new pose and the face it asks for.

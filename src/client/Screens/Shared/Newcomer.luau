@@ -9,7 +9,7 @@ local Mine = require("./Mine")
 local Own = require("../../Control/Own")
 local Vitals = require("../../Vitals")
 
-export type Part = "Clock" | "Dash" | "Eval" | "Special" | "Corner" | "News"
+export type Part = "Clock" | "Dash" | "Eval" | "Special"
 
 local EVAL_FROM = 35 -- of 100
 

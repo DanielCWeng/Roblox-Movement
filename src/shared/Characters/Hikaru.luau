@@ -9,7 +9,7 @@ return Types.character({
 	Role = "Speed",
 	Tagline = "Already moved. Three times.",
 	Difficulty = 5,
-	Health = 90,
+	Health = 93,
 	Walk = 18,
 	Sprint = 29,
 	Colors = { Main = { 110, 230, 215 }, Accent = { 255, 190, 70 }, Ink = { 14, 20, 30 } },

@@ -114,7 +114,7 @@ dome: from outside you see a bare board spread over the ground and the tower of 
 - **King Walk** bumps by itself when somebody in front is within 4.5 studs; the second press does it earlier. The sparring partner
   starts it from up to 24 studs.
 - **Squeeze** counts as six threats: one for each hit, two more on the last. Squeeze and four punches are exactly ten.
-- **Awakened skills** wear armour for one hit, which still does 85 % of its damage. Punches don't.
+- **Awakened skills** wear armour for one hit, which still does 92 % of its damage. Punches don't.
 - **Matter of Principle:** three beats of 40 frames. Each beat gives the next skill 2 damage and 15 % size, for five seconds, once.
 - **Own chair** (`Chair.luau`): the shared one is as high as a bar stool. **Clothes and face** grow with him (`Costume.sizeOf`),
   because he is 8 % larger than what the shared builder expects.

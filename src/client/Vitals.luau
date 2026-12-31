@@ -128,7 +128,7 @@ function Vitals.landed(damage: number)
 	ComboMeter.record(combo, os.clock(), damage, COMBO_SECONDS)
 end
 
--- A new body: nothing of the old one counts any more, except the eval bar, which the server tells again anyway.
+-- A new body: nothing of the old one counts any more. What the server says about the new one comes after this (OwnMail).
 function Vitals.reset()
 	EvalBar.reset(eval)
 	ComboMeter.reset(combo)

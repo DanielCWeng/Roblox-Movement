@@ -99,7 +99,7 @@ end
 --[[
 	options: project (repo folder), players (names, or join settings { name, ping, fps, screen }), ping (seconds, both
 	ways together), jitter, loss, screen, studio (true gives the players the game's developer tools), echo (print game output),
-	warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
+	streaming (seconds that a new model comes after the messages sent with it), warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
 	joints, signals (see World.new), dataStores (another stage's world.dataStores: the same saved data, seen by a
 	second server), privateOwner (user id: this is their private server), title (true: newcomers start at the title screen, as
 	in the game; otherwise they are past it, because it covers the picture and takes the first press), idle (names of systems
@@ -118,6 +118,7 @@ function Stage.new(options: { [string]: any }?): any
 		clientFps = o.clientFps,
 		joints = o.joints,
 		signals = o.signals,
+		streaming = o.streaming,
 		dataStores = o.dataStores,
 		privateOwner = o.privateOwner,
 	})

@@ -12,7 +12,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
-local Net = require("@game/ReplicatedStorage/Shared/Net")
+local OwnMail = require("./OwnMail")
 local Players = game:GetService("Players")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
@@ -237,7 +237,7 @@ local onVitals: { [string]: (any) -> () } = {
 -- Called once, by ControlSystem, before anybody else who listens to these channels.
 function Own.listen()
 	for channel, handlers in { Body = onBody, Vitals = onVitals } :: { [string]: { [string]: (any) -> () } } do
-		Net.listen(channel, function(message: any)
+		OwnMail.listen(channel, function(message: any)
 			local handler = handlers[message.Kind]
 			if handler then
 				handler(message)

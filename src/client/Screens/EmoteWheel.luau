@@ -10,7 +10,6 @@ local Input = require("../Control/Input")
 local KeyCap = require("./Kit/KeyCap")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
-local Mine = require("./Shared/Mine")
 local Motion = require("./Kit/Motion")
 local Pages = require("./Kit/Pages")
 local Tile = require("./Kit/Tile")
@@ -40,7 +39,7 @@ return {
 			if down or Pages.top() ~= PAGE or os.clock() - openedAt < HOLD_SECONDS then
 				return
 			end
-			local wheel = Mine.get("Wheel")
+			local wheel = EmoteList.wheel()
 			if pointed and wheel[pointed] then
 				play(EmoteList.find(wheel[pointed]))
 			end
@@ -75,7 +74,7 @@ return {
 			OnPoint = function(field, on)
 				if on then
 					pointed = field
-					local emote = EmoteList.find(Mine.get("Wheel")[field])
+					local emote = EmoteList.find(EmoteList.wheel()[field])
 					hint.Text = if emote then emote.Hint else Words.WheelEdit
 				elseif pointed == field then
 					pointed = nil

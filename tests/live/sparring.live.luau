@@ -54,6 +54,7 @@ return function(T)
 		end)
 	end
 	arena:frames(60)
+	arena:get("Modes.Sessions").of(player().Player).OfferedUntil = 0 -- nobody hits somebody who is still being offered the lesson
 
 	T.describe("live sparring", function()
 		T.it("four bays and the king on the Board", function()

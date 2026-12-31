@@ -169,7 +169,6 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 	local purse, purseWhole = Sheet({
 		Name = "Pawns",
 		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.new(1, -wide - Look.Margin, 0, 16),
 		Size = UDim2.fromOffset(116, 38),
 		Visible = false,
 		Parent = root,
@@ -193,6 +192,10 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		end
 		purseWhole.Visible = now < pawnsUntil and not shape.Compact -- there a slip at the top says it
 		if purseWhole.Visible then
+			-- Beside our buttons, or below them while the strip at the top is in use: it reaches as far as here.
+			purseWhole.Position = if TopPlace.Taken > 0
+				then UDim2.new(1, -gap, 0, top)
+				else UDim2.new(1, -wide - Look.Margin, 0, 16)
 			-- Counts up, like everything that is counted here.
 			local goal = Mine.get("Pawns")
 			counted += (goal - counted) * 0.15

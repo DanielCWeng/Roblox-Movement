@@ -46,9 +46,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 3 | **Tractor Beam** `TractorBeam` | 18 / 24 / 10 | 3 | stun 52 | block, guard 15, no parry | 14 s | - |
 | 4 | **Loyal Knight** `LoyalKnight` | 14 / 1 / 10 | 4 + 4 + 8 | down 45, 10 away, 6 up | block, guard 54 | 20 s | - |
 | R | **Bonjour** `Bonjour` | 6 / 72 / 8 | - | - | - | 10 s | - |
-| awake 1 | **Stomp!** `BigStomp` | 26 / 6 / 6 | 16 | down 55, 10 away, 6 up | block, guard 60, no parry | 9 s | finisher |
-| awake 2 | **Sweep!** `BigSweep` | 26 / 10 / 10 | 14 | down 50, 24 away, 6 up | block, guard 50, no parry | 10 s | - |
-| awake 3 | **Throw Me!** `Catch` | 24 / 24 / 14 | 15 | down 50, 12 away, 5 up | block, guard 45 | 10 s | i-frames 10 to 24; finisher |
+| awake 1 | **Stomp!** `BigStomp` | 26 / 6 / 6 | 16 | down 55, 10 away, 6 up | block, guard 60, no parry | 8 s | finisher |
+| awake 2 | **Sweep!** `BigSweep` | 26 / 10 / 10 | 15 | down 50, 24 away, 6 up | block, guard 50, no parry | 10 s | - |
+| awake 3 | **Throw Me!** `Catch` | 24 / 24 / 14 | 17 | down 50, 12 away, 5 up | block, guard 45 | 10 s | i-frames 10 to 24; finisher |
 | awake 4 | **Castling** `Castling` | 8 / 1 / 8 | - | - | - | 8 s | i-frames 6 to 14 |
 | follow-up | **Bonjour (behind you)** `ComeUp` | 1 / 1 / 8 | - | - | - | - | - |
 | follow-up | **Martian Gambit** `MartianGambit` | 14 / 24 / 18 | 14 | down 52, 12 away, 9 up | breaks block, no parry | - | finisher |

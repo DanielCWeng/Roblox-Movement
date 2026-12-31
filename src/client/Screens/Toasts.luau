@@ -7,6 +7,7 @@
 local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
 local Column = require("./Shared/Column")
+local KnockoutStamp = require("./KnockoutStamp")
 local Look = require("./Kit/Look")
 local Motion = require("./Kit/Motion")
 local Notice = require("./Shared/Notice")
@@ -34,7 +35,7 @@ local waiting: { Toast } = {}
 local reward: Reward? = nil
 
 function Toasts.Shows(now: Now.Now): boolean
-	return now.Phase ~= "Loading" and now.Phase ~= "Title" and not now.InScene
+	return now.Phase ~= "Loading" and now.Phase ~= "Title" and not now.InScene and os.clock() > KnockoutStamp.Until
 end
 
 local READ: { [string]: (data: any) -> Toast } = {

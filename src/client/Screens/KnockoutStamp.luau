@@ -22,10 +22,11 @@ local Sounds = require("../Sound/Sounds")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
-type Stamp = { Name: string, Even: boolean }
+type Stamp = { Name: string, Even: boolean, At: number }
 
 local FEEL = Config.Feel.KnockoutMoment
 local SECONDS, FADE = 1.5, 0.2
+local STALE_SECONDS = 15 -- longer than any finisher: whatever kept it back, the moment has passed
 local SLAM_FROM, SLAM_SECONDS = 2.4, 0.13
 local BRASS = Build.rgb(Config.Art.Colors.Brass)
 
@@ -44,6 +45,9 @@ function KnockoutStamp.start()
 	Events.KnockoutSeen:Connect(function(knockout)
 		local own = Bodies.mine()
 		local victim = Bodies.get(knockout.Victim)
+		if own and victim == own then
+			waiting = nil
+		end
 		if not own or not victim or victim == own or knockout.By ~= own.Id or Now.State.InDuel then
 			return
 		end
@@ -51,17 +55,17 @@ function KnockoutStamp.start()
 		if isEven then
 			Avenge.over()
 		end
-		waiting = { Name = People.body(victim), Even = isEven }
+		waiting = { Name = People.body(victim), Even = isEven, At = os.clock() }
 	end)
 	Avenge.start()
 end
 
 function KnockoutStamp.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
-	local size = if shape.Compact then 60 else 96
+	local size = if shape.Compact then 72 else 120
 	local frame = Make("CanvasGroup", {
 		Name = "Stamp",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, if shape.Compact then 0.3 else 0.27),
+		Position = UDim2.fromScale(0.5, if shape.Compact then 0.34 else 0.3),
 		Size = UDim2.fromOffset(size * 5, size * 2),
 		Rotation = -5,
 		Visible = false,
@@ -83,8 +87,8 @@ function KnockoutStamp.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.
 	local since = -math.huge
 	return function()
 		local new = waiting
-		if new then
-			waiting = nil
+		waiting = nil
+		if new and os.clock() - new.At < STALE_SECONDS then
 			since = os.clock()
 			KnockoutStamp.Until = since + SECONDS + FADE
 			big.Text = if new.Even then Words.EvenStamp else Words.KnockoutStamp

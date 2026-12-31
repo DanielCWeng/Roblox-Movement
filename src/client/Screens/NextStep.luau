@@ -34,7 +34,7 @@ type Line = { Text: string, Sign: string, Color: string, Goes: ClientTypes.Body?
 local STEPS = Config.Game.FirstSteps
 local LAST = STEPS[#STEPS].Id -- against the partners on the last step of their ladder
 local RUNGS = #Config.Practice.Sparring.Ladder
-local HIGH, WIDE = 42, 440
+local HIGH, WIDE = 46, 500
 local DONE_SECONDS = 2.6
 local NEAR_STUDS = 14 -- closer than this nobody has to be shown the way
 
@@ -169,13 +169,13 @@ function NextStep.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 	local face, whole = Sheet(props)
 	local text = Write.fit(face, "", 12, {
 		Name = "Goal",
-		TextSize = if shape.Compact then Look.Small else Look.Body,
+		TextSize = if shape.Compact then Look.Small else Look.Big,
 		Position = UDim2.fromOffset(HIGH + 2, 0),
 		Size = UDim2.new(1, -HIGH - 50, 1, 0),
 	})
 	local count = Write.line(face, "", {
 		Font = "Clock",
-		TextSize = Look.Tiny,
+		TextSize = Look.Small,
 		TextColor3 = "Quiet",
 		TextXAlignment = Enum.TextXAlignment.Right,
 		AnchorPoint = Vector2.new(1, 0),

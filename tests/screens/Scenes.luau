@@ -131,6 +131,14 @@ return {
 				local own = game.Bodies.mine()
 				for id, body in game.Bodies.all() do
 					if body ~= own and id > 0 then
+						-- The blow first: whoever hits somebody has answered the offer of the lesson.
+						game.Events.HitSeen:Fire({
+							Attacker = own.Id,
+							Victim = id,
+							Damage = 14,
+							Outcome = "Hit",
+							At = body.Root.Position,
+						})
 						game.Events.KnockoutSeen:Fire({
 							Victim = id,
 							By = own.Id,

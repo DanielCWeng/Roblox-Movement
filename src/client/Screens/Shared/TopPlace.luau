@@ -13,6 +13,7 @@ local TopPlace = {
 
 local ROBLOX_BUTTONS = 122
 local OUR_BUTTONS = 196
+local OUR_BUTTONS_COMPACT = 252 -- four squares: "Change character" is one of them there
 local BUTTON_ROW = 60
 
 -- wanted: how wide it would like to be. Returns the props for the frame, and how wide it may be.
@@ -25,8 +26,8 @@ function TopPlace.of(shape: Shape.Shape, wanted: number): ({ [string]: any }, nu
 		},
 			width
 	elseif shape.Compact then
-		local width = math.min(wanted, shape.Width - ROBLOX_BUTTONS - OUR_BUTTONS)
-		local middle = ROBLOX_BUTTONS + (shape.Width - ROBLOX_BUTTONS - OUR_BUTTONS) / 2
+		local width = math.min(wanted, shape.Width - ROBLOX_BUTTONS - OUR_BUTTONS_COMPACT)
+		local middle = ROBLOX_BUTTONS + (shape.Width - ROBLOX_BUTTONS - OUR_BUTTONS_COMPACT) / 2
 		return { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(middle, 6) }, width
 	end
 	return {

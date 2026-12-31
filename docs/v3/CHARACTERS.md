@@ -62,9 +62,10 @@ is pressed twice.
 
 **The Eval bar**
 - 0.625 for each point of damage you do, 0.25 for each you take. It stays after a K.O.
-- Shown as an evaluation from `0.0` to `+9.9`; full is **M1**, mate in one. Fischer has six score pips instead.
+- Shown as an evaluation from `0.0` to `+9.9`; full is **MAX**. Fischer has six score pips instead.
 
-**Awakening** (G, 40 s, heals 20): four other skills, 25 % shorter cooldowns, a new look, own music in the world. No meter
+**Awakening** (G, 40 s, heals 20): four other skills, 25 % shorter cooldowns, a new look, own music in the world. G cuts into your own punch, at any
+moment of it, but not into a skill: whoever hammers on the punch button isn't told to wait. No meter
 is gained while it runs. **Domain** (G again): once per awakening; the awakening's clock stands still inside.
 
 **Statuses.** A small drawing over the fighter, and a line in the HUD of whoever has it.

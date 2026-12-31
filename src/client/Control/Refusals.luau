@@ -99,6 +99,9 @@ function Refusals.awaken(): No?
 		return no("Meter")
 	end
 	local cast = Own.Cast
+	if cast and not meter.Awake and MoveClass.yieldsToAwakening(cast.MoveId) then
+		cast = nil
+	end
 	return Refusals.body()
 		or (if cast then Refusals.busy(cast.Move, "Domain") else nil)
 		or (if Movement.isAirborne() then Refusals.airborne() else nil)

@@ -110,6 +110,28 @@ return function(T)
 			end
 		)
 
+		T.it("G awakens in the middle of a punch", function()
+			local town = Crowd.new({ guests = 1 })
+			local one = town.guests[1]
+			one:ask("Begin")
+			town:wait(0.3)
+			one:ask("Lesson", "Skip")
+			local fighter = one:fighter()
+			fighter.Eval.value = Config.Fight.Eval.Max
+			one:press("M1")
+			T.truthy(
+				town:waitFor(1, function()
+					return fighter.Cast ~= nil
+				end),
+				"no punch"
+			)
+			one:press("Awaken")
+			town:wait(0.2)
+			T.truthy(town:get("Fight.Awakenings").isAwake(fighter))
+			T.truthy(table.find(one:data().FirstSteps, "Awaken"))
+			T.eq(#town:errors(), 0, table.concat(town:errors(), "\n"))
+		end)
+
 		T.it("the last goal is a win against the strongest", function()
 			begin()
 			T.truthy(crowd:waitFor(10, function()

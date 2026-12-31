@@ -49,6 +49,9 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 **Balance**
 - Awakened, the Bored King and the Wild Card were far too strong: less damage, thinner armour, longer rests. The Knight Visitor's big king lasts longer, and the Quick Draw's awakened moves hit harder and come back sooner.
 
+**Emotes**
+- Empty squares of the emote wheel show the own emotes of the character you play. Before, nobody saw them without editing the wheel.
+
 **Repaired**
 - Four stairs of the subway had a gap where the last step before a landing or corridor should have been.
 - Whoever leaves the map is out everywhere, and a dummy that falls off the table comes back.

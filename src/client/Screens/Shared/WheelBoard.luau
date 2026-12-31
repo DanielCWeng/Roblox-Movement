@@ -9,7 +9,6 @@ local Emblem = require("./Emblem")
 local EmoteList = require("./EmoteList")
 local Look = require("../Kit/Look")
 local Make = require("../Kit/Make")
-local Mine = require("./Mine")
 local Sign = require("../Kit/Sign")
 local Signs = require("../Signs")
 local Tile = require("../Kit/Tile")
@@ -32,7 +31,7 @@ function WheelBoard.new(props: { [string]: any }, options: Options): Frame
 	props.Name = "Wheel"
 	props.Size = UDim2.fromOffset(3 * size + 2 * gap, 3 * size + 2 * gap)
 	local board = Make("Frame", props)
-	local wheel: { string } = Mine.get("Wheel")
+	local wheel: { string } = EmoteList.wheel()
 	for field = 1, Config.Game.Emotes.WheelSlots do
 		local step = STEPS[field]
 		local emote = EmoteList.find(wheel[field])

@@ -9,7 +9,6 @@ local Emblem = require("./Shared/Emblem")
 local EmoteList = require("./Shared/EmoteList")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
-local Mine = require("./Shared/Mine")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Notice = require("./Shared/Notice")
@@ -46,7 +45,7 @@ return {
 		end)
 		local field = page.Keep.Field or 1
 		local inHand = EmoteList.find(page.Keep.InHand) -- from the shop: waits for a square
-		local wheel: { string } = Mine.get("Wheel")
+		local wheel: { string } = EmoteList.wheel()
 		-- The board beside the list where there is room, above it on a phone held upright.
 		local beside = page.Width > 460
 		local square = if beside then math.min(80, (page.Height - 60) / 3) else 74

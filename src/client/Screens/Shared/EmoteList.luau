@@ -5,6 +5,7 @@
 ]]
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
+local ClientState = require("../../Modes/ClientState")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Mine = require("./Mine")
 local OwnEmotes = require("@game/ReplicatedStorage/Shared/Core/OwnEmotes")
@@ -61,6 +62,17 @@ function EmoteList.find(id: string?): Emote?
 		end
 	end
 	return nil
+end
+
+-- What lies on the eight squares: their own choice, and on the empty ones what the character they are playing does.
+function EmoteList.wheel(): { string }
+	local own = {}
+	for _, emote in EmoteList.all() do
+		if emote.Yours and emote.Character == ClientState.State.Character then
+			table.insert(own, emote.Id)
+		end
+	end
+	return OwnEmotes.fill(Mine.get("Wheel"), own, Config.Game.Emotes.WheelSlots)
 end
 
 return EmoteList

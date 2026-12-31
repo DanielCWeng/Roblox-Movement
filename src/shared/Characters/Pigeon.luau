@@ -171,7 +171,7 @@ return Types.character({
 		},
 		Swoop = {
 			Name = "Take Off (down again)",
-			Hint = "Beak first along the line you look. A block stops it, a step aside leaves it standing there.",
+			Hint = "Beak first along the line you look. It may land behind you: block that way, or step aside and it stands there.",
 			Kind = "Swoop",
 			Startup = 7,
 			Active = 45,

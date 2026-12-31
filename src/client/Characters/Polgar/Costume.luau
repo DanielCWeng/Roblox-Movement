@@ -22,6 +22,7 @@ local METAL, HIDE, FABRIC = Enum.Material.Metal, Enum.Material.Leather, Enum.Mat
 local SLIM = { UpperArm = 0.8, LowerArm = 0.72, Hand = 0.68, UpperLeg = 0.8, LowerLeg = 0.74, Foot = 0.72 }
 local PLATES = { ScarfLeft = 6, ScarfRight = 5, Hair = 4 }
 local LONGER = 1.5 -- the scarf, awakened
+local EYE_Y, OPEN = 0.06, 0.1 -- on the head; the height from which on an eye is open, as in Model/Face
 
 local at, turn = CFrame.new, Build.turn
 
@@ -158,25 +159,15 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			BrowHeight = 0.72,
 			Iris = IRIS,
 			EyeWidth = 1.08,
-			Lid = Build.rgb(Costume.Skin),
-			LidShare = 0.2,
 		})
 	do
 		pieces[name] = part
 	end
-	-- A line over each eye, a little longer than the eye itself.
-	for side = -1, 1, 2 do
-		add(
-			"Head",
-			Vector3.new(0.27, 0.035, 0.05),
-			CFrame.Angles(0, -0.42 * side, 0) * at(0, 0.2, -0.6) * turn(0, 0, 9 * side),
-			colors.Ink
-		)
-	end
-	-- The corners of a smile, for as long as her face is calm.
+	-- A line over each open eye, a little longer than the eye itself, and the corners of a smile while her face is calm.
 	local head = limbs.Head :: BasePart
-	local corners = {}
+	local lines, corners = {}, {}
 	for side = -1, 1, 2 do
+		lines[side] = add("Head", Vector3.new(0.27, 0.05, 0.06), CFrame.identity, colors.Ink)
 		corners[side] = add(
 			"Head",
 			Vector3.new(0.09, 0.045, 0.05),
@@ -184,11 +175,21 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			colors.Ink
 		)
 	end
-	maid:Connect(head:GetAttributeChangedSignal("Face"), function()
-		for _, corner in corners do
-			corner.Transparency = if head:GetAttribute("Face") == "Calm" then 0 else 1
+	local function draw()
+		for side = -1, 1, 2 do
+			local eye = pieces[if side < 0 then "FaceEyeL" else "FaceEyeR"] :: BasePart
+			local high = eye.Size.Y
+			local line = lines[side]
+			Build.move(
+				line,
+				CFrame.Angles(0, -0.42 * side, 0) * at(0, EYE_Y + high / 2 - 0.01, -0.61) * turn(0, 0, 7 * side)
+			)
+			line.Transparency = if high > OPEN then 0 else 1
+			corners[side].Transparency = if head:GetAttribute("Face") == "Calm" then 0 else 1
 		end
-	end)
+	end
+	draw()
+	maid:Connect(head:GetAttributeChangedSignal("Face"), draw)
 
 	-- The scarf: twice round, one fold hanging over the shirt, a knot behind, two ends.
 	disc("UpperTorso", 1.66, 0.36, at(0, 0.66, -0.04) * turn(5, 0, -5), scarf, "ScarfRing")

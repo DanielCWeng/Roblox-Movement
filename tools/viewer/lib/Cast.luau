@@ -134,8 +134,10 @@ function Cast:play(
 	local origin = self:feet(caster)
 	local screen = self.stage:module(player, "ScenePlayer")
 	local began = self.stage:now()
-	for _, fighter in scene.Fighters do -- a body that has just appeared can't be drawn into anything
+	-- Nobody can draw a body into anything that has just appeared, or whose player still stands before the title.
+	for _, fighter in scene.Fighters do
 		self:onServer(self.fighters.protect, fighter, 0)
+		self:onServer(self.fighters.setSafe, fighter, false)
 	end
 	self.stage:advance(1 / 60)
 	if not scene.direct then
@@ -155,7 +157,7 @@ function Cast:play(
 			self:onServer(scenes.play, scene.Owner, scene.Name, scene.Fighters, origin)
 		end
 		-- The caster sees it at once, everybody else only when the world changes.
-		for _ = 1, if scene.Name == "Domain" and scene.Viewer ~= "Caster" then 150 else 2 do
+		for _ = 1, if scene.Name == "Domain" and scene.Viewer ~= "Caster" then 90 else 2 do
 			self.stage:advance(1 / 60)
 			if screen and screen.isPlaying() then
 				return began

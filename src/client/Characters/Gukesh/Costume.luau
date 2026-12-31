@@ -2,7 +2,7 @@
 --[[
 	Quiet Prodigy's clothes: a long navy suit jacket, buttoned, over a white shirt without a tie. All that is loud about it is on
 	the inside: a woven border of steps and squares, marigold and sandstone, that shows on the cuffs, behind the lapels, in the
-	breast pocket and as a thin line in the hem. Thick short black hair, a full trimmed beard. Awake, the border is lit from within.
+	hem of the pocket and as a thin line in the skirts. Thick short black hair, a full trimmed beard. Awake, the border is lit from within.
 	The three small lamps at his feet are in Lamps. docs/v3/characters/gukesh.md
 ]]
 
@@ -31,13 +31,23 @@ local TUFTS = {
 	{ 0.02, 0.76, -0.4, 0, -4 },
 }
 
+-- 18, the age he was: x to the right, y, width, height.
+local EIGHTEEN = {
+	{ -0.13, 0, 0.06, 0.28 },
+	{ 0.03, 0, 0.055, 0.28 },
+	{ 0.17, 0, 0.055, 0.28 },
+	{ 0.1, 0.115, 0.14, 0.05 },
+	{ 0.1, 0, 0.14, 0.05 },
+	{ 0.1, -0.115, 0.14, 0.05 },
+}
+
 local NAVY = 0.7 -- the cloth is so much darker than the colour of his effects
 
 local at, turn = CFrame.new, Build.turn
 
 local Costume = {}
 
-Costume.Skin = { 188, 134, 98 }
+Costume.Skin = { 198, 146, 108 }
 Costume.Piece = "Knight"
 
 function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes.CostumeColors): { [string]: Instance }
@@ -106,7 +116,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		add("UpperTorso", "Block", Vector3.new(0.72, 1.66, 0.13), at(0.68 * side, 0, -0.525), navy, FABRIC)
 		add("UpperTorso", "Block", Vector3.new(0.4, 0.62, 0.13), at(0.2 * side, -0.52, -0.53), navy, FABRIC)
 		-- The lapel is cloth; what is woven looks out from behind it, along the edge.
-		local lapel = at(0.36 * side, 0.26, -0.6) * turn(0, 0, 13 * side)
+		local lapel = at(0.4 * side, 0.26, -0.6) * turn(0, 0, 15 * side)
 		add("UpperTorso", "Block", Vector3.new(0.3, 1.14, 0.09), lapel, light, FABRIC)
 		add(
 			"UpperTorso",
@@ -116,10 +126,10 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			light,
 			FABRIC
 		)
-		border("UpperTorso", Vector3.new(0.14, 1.08, 0.05), lapel * at(-0.18 * side, -0.02, 0))
+		border("UpperTorso", Vector3.new(0.07, 1.08, 0.05), lapel * at(-0.17 * side, -0.02, 0))
 		for i = -2, 2 do
 			local color = if i % 2 == 0 then SANDSTONE else colors.Ink
-			diamond("UpperTorso", lapel * at(-0.18 * side, 0.21 * i - 0.02, -0.025), 0.09, color)
+			diamond("UpperTorso", lapel * at(-0.17 * side, 0.21 * i - 0.02, -0.025), 0.06, color)
 		end
 		add("LowerTorso", "Block", Vector3.new(1.03, 0.5, 0.13), at(0.53 * side, 0, -0.51), navy, FABRIC)
 		add("LowerTorso", "Block", Vector3.new(0.13, 0.5, 1.1), at(1.02 * side, 0, 0), navy, FABRIC)
@@ -128,9 +138,19 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("LowerTorso", "Block", Vector3.new(2.1, 0.5, 0.13), at(0, 0, 0.52), navy, FABRIC)
 	add("UpperTorso", "Block", Vector3.new(1.2, 0.2, 0.32), at(0, 0.84, 0.36), light)
 	disc("UpperTorso", 0.12, 0.05, at(0.02, -0.42, -0.61) * turn(90, 0, 0), Build.lighter(navy, 0.4))
-	-- A folded corner of the same cloth in the breast pocket.
-	border("UpperTorso", Vector3.new(0.26, 0.12, 0.04), at(-0.72, 0.34, -0.6))
-	diamond("UpperTorso", at(-0.72, 0.4, -0.59), 0.15, SANDSTONE)
+	-- In the breast pocket, over a hem of the same border, the card of his chair: 18. Made of blocks, as writing would hang in the air.
+	local card = at(-0.76, 0.3, -0.6) * turn(0, 0, -4)
+	add("UpperTorso", "Block", Vector3.new(0.48, 0.42, 0.05), card, SHIRT)
+	for _, bar in EIGHTEEN do
+		add(
+			"UpperTorso",
+			"Block",
+			Vector3.new(bar[3], bar[4], 0.03),
+			card * at(-bar[1], bar[2] + 0.02, -0.025),
+			colors.Ink
+		)
+	end
+	border("UpperTorso", Vector3.new(0.6, 0.1, 0.08), at(-0.76, 0.06, -0.6))
 
 	for _, name in { "Left", "Right" } do
 		local side = if name == "Left" then -1 else 1

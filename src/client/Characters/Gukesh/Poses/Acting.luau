@@ -320,13 +320,12 @@ local Defeat = clip(190, {
 	{ 190, BEHIND, "InOut" },
 }, { Faces = { { 0, "Calm" }, { 72, "Shut" }, { 132, "Calm" }, { 144, "Grin" }, { 172, "Calm" } } })
 local Portrait = clip(240, {
-	{ 0, READY },
-	{ 60, with(READY, { Waist = { 6, 4, 0 }, Root = { 1, -8, 0, 0, -0.03, 0 } }), "InOut" },
-	{ 130, with(READY, { Look = { -8, 0, 0 } }), "InOut" },
-	{ 170, with(READY, { Look = { -8, 0, 0 } }), "Linear" },
-	{ 186, with(READY, { Look = { 0, 0, 0 } }), "InOut" },
-	{ 240, READY, "InOut" },
-}, { Looped = true, Faces = { { 0, "Calm" }, { 128, "Shut" }, { 180, "Calm" } } })
+	{ 0, BEHIND },
+	{ 60, with(BEHIND, { Waist = { 6, 4, 0 }, Root = { 1, -8, 0, 0, -0.03, 0 }, Look = { 6, 0, 0 } }), "InOut" },
+	{ 150, with(BEHIND, { Look = { 6, 0, 0 } }), "InOut" },
+	{ 176, with(BEHIND, { Look = { 0, 0, 0 } }), "InOut" },
+	{ 240, BEHIND, "InOut" },
+}, { Looped = true, Faces = { { 0, "Shut" }, { 164, "Calm" }, { 228, "Shut" } } })
 
 return {
 	Waits = Waits,

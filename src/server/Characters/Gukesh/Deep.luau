@@ -44,6 +44,17 @@ function Deep.count(cast: Cast)
 	cast:Become(params.Into)
 end
 
+-- He is quicker than his line: the first blow waits until the server, too, has him in front of them.
+local function arrives(cast: Cast)
+	local target, params = cast.Target, cast.Params
+	for _ = 1, params.ArriveFrames do
+		if not target or (target.Root.Position - cast.Fighter.Root.Position).Magnitude <= params.Reach then
+			return
+		end
+		cast:Wait(1)
+	end
+end
+
 local function lastBlow(cast: Cast, count: number): any
 	local params = cast.Params
 	local last = table.clone(cast.Move.Hit :: any)
@@ -66,6 +77,7 @@ function Deep.play(cast: Cast)
 	cast.Move = small
 	cast:Show("DeepBlows", { Count = count, Every = move.Every })
 	cast:Startup()
+	arrives(cast)
 	for _ = 1, count - 1 do
 		cast:Strike()
 		cast:Wait(move.Every :: number)

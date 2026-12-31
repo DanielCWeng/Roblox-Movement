@@ -67,12 +67,12 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 3 | **The King Walks On** `KingWalksOn` | 16 / 170 / 1 | 11 | down 50, 11 away, 7 up | block, guard 35, no parry | 13 s | - |
 | awake 4 | **Already Seen** `AlreadySeen` | 7 / 60 / 22 | - | - | - | 15 s | catches melee, area, summon |
 | awake R | **Everybody's Next Three** `EverybodysThree` | 14 / 2 / 12 | 16 | down 52, 4 away, 14 up | block, guard 40, no parry | 12 s | - |
-| follow-up | **Already Seen (the answers)** `AllAnswers` | 10 / 5 / 14 | 18 | down 54, 17 away, 8 up | can't block | - | i-frames 1 to 15; moves 34; finisher |
+| follow-up | **Already Seen (the answers)** `AllAnswers` | 10 / 8 / 11 | 18 | down 54, 17 away, 8 up | can't block | - | i-frames 1 to 18; moves 34; finisher |
 | follow-up | **Five Moves Deep (the blows)** `FiveBlows` | 9 / 34 / 18 | 4 × 2 + 4 | down 48, 13 away, 6 up | block, guard 36 | - | moves 28; finisher |
 | follow-up | **The King Goes First (go to him)** `KingHere` | 7 / 4 / 14 | 5 | stun 38 | block, guard 16 | - | - |
 | follow-up | **The King Walks On (go to him)** `KingThere` | 6 / 4 / 14 | 8 | down 44, 12 away, 7 up | block, guard 24 | - | finisher |
 | follow-up | **To the Very End (the blows)** `SevenBlows` | 8 / 40 / 18 | 6 × 2 + 6 | down 56, 20 away, 8 up | block, guard 48 | - | moves 38; finisher |
-| follow-up | **Eyes Closed (the answer)** `TheAnswer` | 9 / 5 / 14 | 13 | down 46, 12 away, 6 up | can't block | - | i-frames 1 to 14; moves 26; finisher |
+| follow-up | **Eyes Closed (the answer)** `TheAnswer` | 9 / 8 / 11 | 13 | down 46, 12 away, 6 up | can't block | - | i-frames 1 to 17; moves 26; finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|

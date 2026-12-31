@@ -161,6 +161,8 @@ return Types.character({
 			Motion = { { Kind = "Zip", At = 3, Speed = 170, Distance = 28, Short = 4, Exit = 0, Level = true } },
 			Finisher = true,
 			Params = {
+				ArriveFrames = 14, -- on the server a player's body arrives late: so long the first blow waits for it
+				Reach = 8, -- studs between the two, near enough to begin
 				Hits = 4, -- before the last one, when he counted to the end
 				PerCount = 1.6, -- on the last blow, for each move counted
 				Last = { Damage = 4, Down = 48, Stop = 9, Launch = { Distance = 13, Height = 6 }, Shake = "Medium" },
@@ -239,8 +241,8 @@ return Types.character({
 			Hint = "One step past the blow he has already seen, and his own.",
 			Kind = "Strike",
 			Startup = 9,
-			Active = 5,
-			Recovery = 14,
+			Active = 8, -- 3 longer than the way: on the server a player's body arrives late
+			Recovery = 11,
 			Hit = {
 				Damage = 13,
 				Down = 46,
@@ -252,7 +254,7 @@ return Types.character({
 			},
 			Facing = { Startup = "Target", Active = "Target" },
 			Motion = { { Kind = "Zip", At = 2, Speed = 230, Distance = 26, Short = 3.6 } },
-			IFrames = { From = 1, To = 14 },
+			IFrames = { From = 1, To = 17 },
 			Finisher = true,
 		},
 		ThreeAhead = {
@@ -360,6 +362,8 @@ return Types.character({
 			Motion = { { Kind = "Zip", At = 2, Speed = 200, Distance = 38, Short = 4, Exit = 0, Level = true } },
 			Finisher = true,
 			Params = {
+				ArriveFrames = 14,
+				Reach = 9,
 				Hits = 6,
 				PerCount = 1.8,
 				BreaksGuardFrom = 7,
@@ -440,8 +444,8 @@ return Types.character({
 			Hint = "One answer for each of them, in the same breath.",
 			Kind = "Strike",
 			Startup = 10,
-			Active = 5,
-			Recovery = 14,
+			Active = 8,
+			Recovery = 11,
 			Hit = {
 				Damage = 18,
 				Down = 54,
@@ -453,7 +457,7 @@ return Types.character({
 			},
 			Facing = { Startup = "Target", Active = "Target" },
 			Motion = { { Kind = "Zip", At = 2, Speed = 230, Distance = 34, Short = 3.6 } },
-			IFrames = { From = 1, To = 15 },
+			IFrames = { From = 1, To = 18 },
 			Finisher = true,
 		},
 		EverybodysThree = {

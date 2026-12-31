@@ -7,22 +7,41 @@ local roblox = require("@lune/roblox")
 
 local Duel = require("./Duel")
 
-local Vector3 = roblox.Vector3
+local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local PING = 0.2
 local REACTS = 0.22 -- seconds from seeing to pressing
 local PRESS = 0.2
 
 return function(T: any)
-	-- Gukesh at 0, 0 and somebody `studs` ahead of him. Everything that lands is written down as "MoveId Outcome".
+	local duel: any
+	local landed: { string } = {}
+
+	-- Gukesh at 0, 0 and somebody `studs` ahead of him, both as good as new. Everything that lands is written down as "MoveId Outcome".
 	local function meet(studs: number, enemy: string?): (any, { string })
-		local duel = Duel.new({ ping = PING, characters = { "Gukesh", enemy or "Gotham" }, distance = studs })
-		local landed = {}
-		duel.cast:onServer(function()
-			duel.stage:module("server", "Events").HitLanded:Connect(function(blow)
-				table.insert(landed, `{blow.MoveId} {blow.Outcome}`)
+		if not duel then
+			duel = Duel.new({ ping = PING, characters = { "Gukesh", "Gotham" }, distance = studs })
+			duel.cast:onServer(function()
+				duel.stage:module("server", "Events").HitLanded:Connect(function(blow)
+					table.insert(landed, `{blow.MoveId} {blow.Outcome}`)
+				end)
 			end)
-		end)
+		end
+		local places = {
+			{ duel.a, "Gukesh", CFrame.new() },
+			{ duel.b, enemy or "Gotham", CFrame.new(0, 0, -studs) * CFrame.Angles(0, math.pi, 0) },
+		}
+		for _, place in places do
+			local side, character, at = table.unpack(place)
+			duel.cast:become(side.player, "Fischer", at) -- somebody else for a moment: then every button is ready again
+			side.fighter = duel.cast:become(side.player, character, at)
+		end
+		duel:run(1)
+		duel.a.player:aim(Vector3.new(0, 3, -100))
+		duel.b.player:aim(Vector3.new(0, 3, 100))
+		duel:run(0.3)
+		duel:watch()
+		table.clear(landed)
 		return duel, landed
 	end
 
@@ -68,7 +87,7 @@ return function(T: any)
 
 	T.describe("Gukesh at 200 ms", function()
 		T.it("as many blows as he has counted", function()
-			local duel, landed = meet(10)
+			meet(10)
 			duel.a:script(`{PRESS} Two:1.2`)
 			duel:run(3.4)
 			local counted = 0
@@ -78,13 +97,13 @@ return function(T: any)
 				end
 			end
 			assert(counted >= 3 and counted <= 5, `{counted} counted in 1.2 s`)
-			T.eq(count(landed, "FiveBlows Hit"), counted)
+			T.eq(count(landed, "FiveBlows Hit"), counted, table.concat(landed, ", "))
 			T.eq(corrections(duel.a), 0, "corrections")
 			T.eq(duel:problems(), "")
 		end)
 
 		T.it("he stands where his king stood, on both machines", function()
-			local duel, landed = meet(14)
+			meet(14)
 			duel.a:script(`{PRESS} Three, {PRESS + 0.95} Three`)
 			duel:run(2.4)
 			T.eq(count(landed, "KingGoes Hit"), 1)
@@ -98,12 +117,13 @@ return function(T: any)
 		end)
 
 		T.it("Eyes Closed answers a slam he has seen begin", function()
-			local duel, landed = meet(9, "Magnus")
+			meet(9, "Magnus")
 			duel.b:script(`{PRESS} One`)
 			sees(duel, duel.a, "the slam", begins("TableSlam"))
 			duel.a:script("0 Four")
 			duel:run(1.6)
 			T.eq(count(landed, "TableSlam Countered"), 1, table.concat(landed, ", "))
+			T.eq(count(landed, "TheAnswer Hit"), 1, table.concat(landed, ", "))
 			T.eq(duel:problems(), "")
 		end)
 
@@ -130,7 +150,7 @@ return function(T: any)
 			}
 		do
 			T.it(answer.What, function()
-				local duel, landed = meet(answer.Studs)
+				meet(answer.Studs)
 				duel.a:script(`{PRESS} {answer.Keys}`)
 				sees(duel, duel.b, answer.Move, begins(answer.Move))
 				if answer.Answer then
@@ -148,7 +168,7 @@ return function(T: any)
 		end
 
 		T.it("he sits: one runs up and punches him out of it", function()
-			local duel, landed = meet(14)
+			meet(14)
 			duel.a:script(`{PRESS} Two:1.8`)
 			sees(duel, duel.b, "FiveDeep", begins("FiveDeep"))
 			duel.b:script("0 W:1, 0.35 M1, 0.5 M1, 0.65 M1, 0.8 M1")
@@ -158,7 +178,7 @@ return function(T: any)
 		end)
 
 		T.it("the third light: a dash leaves the square", function()
-			local duel, landed = meet(16)
+			meet(16)
 			duel.a:script(`{PRESS} R`)
 			sees(duel, duel.b, "the lights", shows("LightsOn"))
 			duel.b:script("0 M1, 0.6 M1, 1.2 F:0.1")
@@ -169,7 +189,7 @@ return function(T: any)
 		end)
 
 		T.it("the third light: whoever stays is struck", function()
-			local duel, landed = meet(16)
+			meet(16)
 			duel.a:script(`{PRESS} R`)
 			sees(duel, duel.b, "the lights", shows("LightsOn"))
 			duel.b:script("0 M1, 0.6 M1, 1.2 F:0.1")

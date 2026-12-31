@@ -8,7 +8,8 @@
 		Answer    a parry
 		LastHit   the blow that decides a duel, unless the finisher plays
 		Collide   two awakened fighters strike at the same time (a shared scene)
-		Entrance, Victory, Defeat   before and after a duel: pictures only, nobody is locked by them
+		Entrance, Victory, Defeat   before and after a duel: pictures only, nobody is locked by them.
+		          Who has a VictoryOther, too, is seen in that one now and then
 ]]
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
@@ -30,6 +31,7 @@ local Cuts = {}
 
 local last: { [any]: { [string]: number } } = setmetatable({}, { __mode = "k" }) :: any
 local ANY = "Any"
+local random = Random.new()
 
 local function inDuel(fighter: Fighter): boolean
 	return string.sub(fighter.Arena, 1, 4) == "Duel"
@@ -157,8 +159,19 @@ end
 
 -- After it: the winner alone. others: whoever lost has no body any more, but sees it too.
 function Cuts.victory(winner: Fighter, others: { Player }?): Scenes.Scene?
-	return if winner.Character.Scenes.Victory and not winner.State.dead
-		then start(winner.Character.Id, "Victory", { winner }, { Show = true, Audience = others })
+	local scenes = winner.Character.Scenes
+	if not scenes.Victory or winner.State.dead then
+		return nil
+	end
+	local other = scenes.VictoryOther ~= nil and random:NextNumber() < RULES.OtherVictoryShare
+	local name = if other then "VictoryOther" else "Victory"
+	return start(winner.Character.Id, name, { winner }, { Show = true, Audience = others })
+end
+
+-- And whoever lost, if they have something to say about it. The caller has given them a body to say it with.
+function Cuts.defeat(loser: Fighter, others: { Player }?): Scenes.Scene?
+	return if loser.Character.Scenes.Defeat and not loser.State.dead
+		then start(loser.Character.Id, "Defeat", { loser }, { Show = true, Audience = others })
 		else nil
 end
 

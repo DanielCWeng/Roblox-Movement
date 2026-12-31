@@ -13,9 +13,11 @@ local Ground = require("../Body/Ground")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Moves = require("./Moves")
 local Punches = require("@game/ReplicatedStorage/Shared/Core/Punches")
+local Statuses = require("./Statuses")
 
 type Fighter = FightTypes.Fighter
-type Kit = { Slots: { string }, Special: string, Until: number } -- Until: own time from which on it no longer counts
+-- Until: own time from which on it no longer counts. Order: Core/Shuffle.
+type Kit = { Slots: { string }, Special: string, Order: { number }?, Until: number }
 
 local RULES = Config.Feel.Network
 local LAST = `M1_{#Config.Feel.M1.Hits}`
@@ -26,7 +28,9 @@ local Meaning = {}
 local kits: { [Fighter]: { Now: Kit, Before: Kit? } } = setmetatable({}, { __mode = "k" }) :: any
 
 local function same(kit: Kit, fighter: Fighter): boolean
-	return kit.Special == fighter.Special and table.concat(kit.Slots, ",") == table.concat(fighter.Slots, ",")
+	return kit.Special == fighter.Special
+		and kit.Order == Statuses.order(fighter)
+		and table.concat(kit.Slots, ",") == table.concat(fighter.Slots, ",")
 end
 
 -- Looks whether the kit is still the one it knows. Upkeep calls it in every step, and a press may come sooner.
@@ -39,7 +43,12 @@ function Meaning.look(fighter: Fighter)
 		old.Until = Fighters.time(fighter) + RULES.OldKitSeconds
 	end
 	kits[fighter] = {
-		Now = { Slots = table.clone(fighter.Slots), Special = fighter.Special, Until = math.huge },
+		Now = {
+			Slots = table.clone(fighter.Slots),
+			Special = fighter.Special,
+			Order = Statuses.order(fighter),
+			Until = math.huge,
+		},
 		Before = old,
 	}
 end
@@ -51,7 +60,8 @@ local function inOldKit(fighter: Fighter, button: string, meant: string): boolea
 	if not old or Fighters.time(fighter) >= old.Until then
 		return false
 	end
-	local id = Buttons.slotMove({ Slots = old.Slots, Special = old.Special, Airborne = false }, button)
+	local situation = { Slots = old.Slots, Special = old.Special, Order = old.Order, Airborne = false }
+	local id = Buttons.slotMove(situation, button)
 	return id ~= nil and MoveClass.cooldownKey(fighter.Character, meant) == id
 end
 

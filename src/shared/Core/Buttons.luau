@@ -6,6 +6,7 @@
 	Punches are chosen by Core/ComboChain and Core/M1Variant; block, dash, escape and G are not moves.
 ]]
 
+local Shuffle = require("./Shuffle")
 local Types = require("../Types")
 
 local Buttons = {}
@@ -13,6 +14,7 @@ local Buttons = {}
 export type Situation = {
 	Slots: { string },
 	Special: string,
+	Order: { number }?, -- while the skills lie on each other's buttons: Core/Shuffle
 	Airborne: boolean,
 	Casting: string?, -- the move being done
 	Frame: number?, -- how far it is, from 1
@@ -21,11 +23,16 @@ export type Situation = {
 -- Start: a new move. Again: the second press of the running one. With: a second button joins the wind-up.
 export type Meaning = { Move: string, How: "Start" | "Again" | "With" }
 
+local function indexOf(situation: Situation, button: string): number?
+	local index = tonumber(string.match(button, "^Skill(%d)$"))
+	return if index then Shuffle.skillOn(situation.Order, index) else nil
+end
+
 function Buttons.slotMove(situation: Situation, button: string): string?
 	if button == "Special" then
 		return situation.Special
 	end
-	local index = tonumber(string.match(button, "^Skill(%d)$"))
+	local index = indexOf(situation, button)
 	return if index then situation.Slots[index] else nil
 end
 
@@ -52,7 +59,8 @@ function Buttons.meaning(character: Types.Character, situation: Situation, butto
 		if again and Buttons.isOwn(character, situation, button) and frame >= again.From and frame <= again.To then
 			return { Move = again.Move, How = "Again" }
 		end
-		local with = casting.With and casting.With[button]
+		local index = indexOf(situation, button)
+		local with = casting.With and casting.With[if index then `Skill{index}` else button]
 		if with and frame <= casting.Startup then
 			return { Move = with, How = "With" }
 		end

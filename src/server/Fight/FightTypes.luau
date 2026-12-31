@@ -85,8 +85,9 @@ export type Cast = {
 	Recover: (Cast) -> (), -- waits for the end of the active frames, then starts the recovery
 	-- Hits now, once. Without arguments it uses Move.Hit. Returns who was really hit (not blocked, not dodged).
 	Strike: (Cast, hit: Types.Hit?, at: CFrame?) -> { Fighter },
-	-- Hits for this many frames; everyone at most once. Yields.
-	Sweep: (Cast, frames: number, hit: Types.Hit?) -> { Fighter },
+	-- Hits for this many frames; everyone at most once. Yields. from: also whoever stands between there and here, for moves
+	-- that go through people: a player's own body has often passed them before the blow opens on the server.
+	Sweep: (Cast, frames: number, hit: Types.Hit?, from: Vector3?) -> { Fighter },
 	-- Hits one fighter without a shape test: throws, counters, delayed hits.
 	Give: (Cast, victim: Fighter, hit: Types.Hit?) -> string,
 	Shoot: (Cast, shot: Shot) -> (),

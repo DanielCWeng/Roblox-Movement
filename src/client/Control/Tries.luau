@@ -135,6 +135,7 @@ function Tries.move(button: string): (Plan?, Refusals.No?)
 		local situation: Buttons.Situation = {
 			Slots = Own.Slots,
 			Special = Own.Special,
+			Order = Own.Order,
 			Airborne = Movement.isAirborne(),
 			Casting = if Own.Cast then Own.Cast.MoveId else nil,
 			Frame = Own.castFrame(),

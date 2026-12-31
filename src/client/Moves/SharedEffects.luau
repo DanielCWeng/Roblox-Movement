@@ -125,6 +125,50 @@ local function mark(color: { number }): ClientTypes.Effect
 	end
 end
 
+-- Four squares in a row before the feet that go over and under each other, and never lie as they lay before.
+local ROW_STEP, ROW_AHEAD = 0.8, 2.3
+local PASS_SECONDS = 0.5
+local ROWS = { { 1, 2, 3, 4 }, { 3, 1, 4, 2 }, { 4, 3, 2, 1 }, { 2, 4, 1, 3 } }
+local function shuffled(cue: Cue)
+	local body = cue.Body
+	local tiles: { BasePart } = {}
+	local folder = Instance.new("Folder")
+	folder.Name = "Status"
+	folder.Parent = workspace:FindFirstChild("Effects")
+	cue.Maid:Add(folder)
+	for i = 1, 4 do
+		local tile = Build.part(
+			"Block",
+			Vector3.new(0.66, 0.1, 0.66),
+			CFrame.identity,
+			Build.rgb(if i % 2 == 0 then COLORS.Sky else COLORS.Ivory),
+			{ Material = Enum.Material.Neon }
+		)
+		tile.Anchored = true
+		tile.Parent = folder
+		tiles[i] = tile
+	end
+	local passed = 0
+	cue.Data.Each(function(_, dt: number?)
+		passed += dt or 1 / 60
+		local row = passed // PASS_SECONDS
+		local share = math.min(1, (passed / PASS_SECONDS - row) * 1.5)
+		share = share * share * (3 - 2 * share)
+		local from, to = ROWS[row % #ROWS + 1], ROWS[(row + 1) % #ROWS + 1]
+		local feet = if Doubles.isCovered(body)
+			then Pool.Away
+			else CFrame.lookAlong(
+				body.Root.Position - Vector3.new(0, 2.85, 0),
+				Vector3.new(body.Root.CFrame.LookVector.X, 0, body.Root.CFrame.LookVector.Z)
+			)
+		for i, tile in tiles do
+			local a, b = table.find(from, i) :: number, table.find(to, i) :: number
+			local hop = math.sin(share * math.pi) * (if b > a then 1 else 0.35)
+			tile.CFrame = feet * CFrame.new((a + (b - a) * share - 2.5) * ROW_STEP, hop, -ROW_AHEAD)
+		end
+	end)
+end
+
 return {
 	M1_1 = swing({ "LeftHand" }, 0.9),
 	M1_2 = swing({ "RightHand" }, 0.9),
@@ -147,4 +191,5 @@ return {
 	StatusSlowed = mark(COLORS.Sky),
 	StatusMisfire = mark(COLORS.Ink),
 	StatusTraded = mark(COLORS.Maple),
+	StatusShuffled = shuffled,
 } :: { [string]: ClientTypes.Effect }

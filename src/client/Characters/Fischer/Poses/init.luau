@@ -8,10 +8,12 @@ local parts = {
 	require("@self/Punches"),
 	require("@self/Hammer"),
 	require("@self/Skills"),
+	require("@self/Pawn"),
 	require("@self/Heavy"),
 	require("@self/Awake"),
 	require("@self/Acting"),
 	require("@self/Gestures"),
+	require("@self/Blackboard"),
 }
 for _, part in parts do
 	for name, anim in part do

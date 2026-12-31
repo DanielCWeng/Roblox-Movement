@@ -3,6 +3,7 @@
 
 local BackRank = require("@self/BackRank")
 local BackRoom = require("@self/BackRoom")
+local Diagonal = require("@self/Diagonal")
 local EmptyChair = require("@self/EmptyChair")
 local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
@@ -10,6 +11,7 @@ local Habits = require("@self/Habits")
 local Lunges = require("@self/Lunges")
 local Pieces = require("@self/Pieces")
 local Queen = require("@self/Queen")
+local Run = require("@self/Run")
 local Score = require("@self/Score")
 local Unseen = require("@self/Unseen")
 local Visitor = require("@self/Visitor")
@@ -20,6 +22,9 @@ type Blow = FightTypes.Blow
 local Kit: FightTypes.Kit = {
 	Moves = {
 		SwapPiece = Pieces.swap,
+		LongDiagonal = Diagonal.long,
+		PoisonedPawn = Diagonal.deep,
+		LockedIn = Diagonal.lockedIn,
 		BackRank = BackRank,
 		TheQueen = Queen.throw,
 		AfterTheQueen = Queen.follow,
@@ -48,11 +53,13 @@ local Kit: FightTypes.Kit = {
 		Queen.step(fighter)
 		Unseen.step(fighter)
 		Visitor.step(fighter)
+		Run.step(fighter)
 		Habits.step(fighter, dt)
 	end,
 	BeforeHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Attacker then
 			Score.sharpen(fighter, blow)
+			Run.sharpen(fighter, blow)
 			Unseen.spend(fighter, blow)
 		end
 	end,
@@ -61,6 +68,7 @@ local Kit: FightTypes.Kit = {
 		if fighter == blow.Attacker and (blow.Outcome == "Hit" or blow.Outcome == "GuardBreak") then
 			Pieces.remember(fighter)
 			Score.count(fighter, blow)
+			Run.count(fighter, blow)
 			if blow.MoveId == "BestByTest" and blow.Outcome == "Hit" then
 				Events.Deed:Fire(fighter, "BestByTest", 1)
 			end

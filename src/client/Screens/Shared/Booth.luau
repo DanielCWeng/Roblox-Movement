@@ -11,6 +11,7 @@ local RunService = game:GetService("RunService")
 local Animator = require("../../Anim/Animator")
 local Build = require("../../Model/Build")
 local Camera = require("../../View/Camera")
+local Characters = require("../../Characters")
 local ClientTypes = require("../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Costumes = require("../../Model/Costumes")
@@ -50,6 +51,8 @@ local LIGHTING = {
 	ClockTime = 15.2,
 	Atmosphere = false,
 }
+
+local random = Random.new()
 
 local Booth = {}
 Booth.__index = Booth
@@ -203,6 +206,13 @@ function Booth.choose(self: any, character: string, pose: string?)
 	if figure and not again then
 		self.Shown = `{character}/{pose}`
 		Animator.play(figure.Body, pose or "Portrait", "Stance", { FadeSeconds = 0.15, Hold = true })
+		-- Who has another portrait, with things around it, is seen in that one now and then.
+		local own: ClientTypes.Emotes? = Characters.part(character, "Emotes")
+		if not pose and own and own.Portrait and random:NextNumber() < Look.Booth.OtherPortraitShare then
+			self:act(function(body)
+				return MovePlayer.emote(body, "Portrait")
+			end)
+		end
 	end
 end
 
@@ -221,6 +231,7 @@ function Booth.dress(self: any, character: string, colors: string)
 	local old = self.Figures[character]
 	self.Colors[character] = colors
 	if old then
+		self:act(nil)
 		self.Figures[character] = nil
 		self.Shown = nil
 		old.Model:Destroy()
@@ -230,6 +241,7 @@ end
 
 function Booth.preview(self: any, moveId: string)
 	local figure = self.Figures[self.Chosen]
+	self:act(nil)
 	if figure then
 		MovePlayer.preview(figure.Model, self.Chosen, moveId)
 	end

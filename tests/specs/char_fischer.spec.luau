@@ -40,6 +40,28 @@ return function(T)
 			T.truthy(swap.Params.QuickCooldown < swap.Cooldown)
 		end)
 
+		T.it("the poisoned pawn: deeper and harder than the diagonal, later, and dear if nobody is there", function()
+			local plain, deep, locked = Moves.LongDiagonal, Moves.PoisonedPawn, Moves.LockedIn
+			local plainDamage = 0
+			for _, hit in plain.Hits do
+				plainDamage += hit.Damage
+			end
+			T.truthy(plain.Params.HeldAt < plain.Startup, "it turns before the first cut")
+			T.truthy(deep.Hit.Damage >= plainDamage * 1.25, "much harder")
+			T.truthy(plain.Params.HeldAt + deep.Startup > plain.Startup + 10, "and there is more to see coming")
+			T.truthy(deep.Hit.Guard < 100, "a block holds it")
+			T.truthy(length(locked) >= 50 and length(locked) <= 80, "a moment, not a sentence")
+			T.truthy(not locked.Hit and not locked.Armour and not locked.IFrames, "he can only be hit")
+		end)
+
+		T.it("twenty in a row is worth what it takes from the others of his passive", function()
+			local params = Fischer.Passive.Params
+			local most = params.RunMost * params.PerStroke
+			T.truthy(most <= 0.2 + 1e-6, `at the very end +{most}`)
+			T.truthy(params.PerExtraEnemy <= 0.06 and params.MaxExtra <= 0.18)
+			T.truthy(params.RunSeconds >= 10, "time to find the next one")
+		end)
+
 		T.it("the back room: the knock comes before him, and nothing can hit him between the doors", function()
 			local move = Moves.BackRoom
 			local params, free = move.Params, move.IFrames

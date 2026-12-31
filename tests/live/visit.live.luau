@@ -165,6 +165,7 @@ return function(T)
 				crowd:run(function()
 					crowd.profiles.change(me.player, function(data)
 						data.Pawns = 5000
+						data.Knockouts = 1 -- the wheel has its button from then on: Screens/Shared/Newcomer
 					end)
 				end)
 				crowd:wait(0.3)

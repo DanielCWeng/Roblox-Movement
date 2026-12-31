@@ -21,29 +21,7 @@ local STEP = 1 / 30
 local AGAIN_SECONDS = 2
 local LOOK_EVERY = 3 -- steps from one look between their heads to the next
 
--- Everywhere one might meet somebody: the Board, streets, corners, the ground in front of every district.
-local PLACES: { { any } } = {
-	{ "Board, middle", 0, 0 },
-	{ "Board, corner", 50, -50 },
-	{ "Board, south edge", 0, 62 },
-	{ "north-west street", -68, -100 },
-	{ "before the Tower", -30, -70 },
-	{ "beside the Tower", 40, -110 },
-	{ "before the Hall", -118, -76 },
-	{ "in the Hall", -118, -108 },
-	{ "before Studio Row", 140, -86 },
-	{ "between the houses", 122, -116 },
-	{ "before the Rotunda", 104, -14 },
-	{ "in the Rotunda", 146, 2 },
-	{ "before Opening Theory", -96, 0 },
-	{ "behind Opening Theory", -188, 0 },
-	{ "in the Cold Room", -138, 134 },
-	{ "before the Cold Room", -92, 126 },
-	{ "Park, north", -10, 98 },
-	{ "Park, west", -50, 150 },
-	{ "before the Bays", 78, 70 },
-	{ "south-east corner", 170, 186 },
-}
+local PLACES: { { any } } = require("../../tools/viewer/scenes/places")
 if process.args[3] then
 	PLACES = {}
 	for _, text in string.split(process.args[3], " ") do

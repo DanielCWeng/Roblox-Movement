@@ -122,6 +122,19 @@ function Stationery.pencil(bench: Bench, width: number, from: Vector3, to: Vecto
 	on(long - tip * 0.2, long, 0.16, "Ebony", DRAWN)
 end
 
+-- The dots of half a domino on a canvas: where its middle is and how much of the canvas' height it takes.
+local function pips(gui: SurfaceGui, count: number, middle: number, share: number)
+	for _, spot in (Config.Place.Pips :: any)[count] do
+		local pip = Instance.new("Frame")
+		pip.BorderSizePixel = 0
+		pip.BackgroundColor3 = Paint.color("Ivory")
+		pip.AnchorPoint = Vector2.new(0.5, 0.5)
+		pip.Position = UDim2.fromScale(0.5 + spot[1] * 0.27, middle + spot[2] * 0.27 * share)
+		pip.Size = UDim2.fromScale(0.17, 0.17 * share)
+		pip.Parent = gui
+	end
+end
+
 -- A tile standing on its short edge, looking to -z: 3 wide, 6 high, 0.9 thick unless told otherwise.
 function Stationery.domino(bench: Bench, high: number, top: number, bottom: number)
 	local wide = high * 0.5
@@ -136,18 +149,25 @@ function Stationery.domino(bench: Bench, high: number, top: number, bottom: numb
 		line.Size = UDim2.fromScale(0.8, 0.02)
 		line.Parent = gui
 		for half, count in { top, bottom } do
-			for _, spot in (Config.Place.Pips :: any)[count] do
-				local pip = Instance.new("Frame")
-				pip.BorderSizePixel = 0
-				pip.BackgroundColor3 = Paint.color("Ivory")
-				pip.AnchorPoint = Vector2.new(0.5, 0.5)
-				pip.Position = UDim2.fromScale(0.5 + spot[1] * 0.27, (half - 0.5) * 0.5 + spot[2] * 0.135)
-				pip.Size = UDim2.fromScale(0.17, 0.085)
-				pip.Parent = gui
-			end
+			pips(gui, count, (half - 0.5) * 0.5, 0.5)
 		end
 	end
 	return tile
+end
+
+-- The same tile as a wall one is thrown through: on a brittle bench its dots go with the piece they are on.
+function Stationery.dominoWall(bench: Bench, high: number, top: number, bottom: number)
+	local wide, thick = high * 0.5, high * 0.12
+	bench:stand(wide - 0.1, high, thick, 0, 0, 0, "Ebony+", { Material = Enum.Material.SmoothPlastic })
+	for side = -1, 1, 2 do
+		local face = bench:at(0, 0, side * thick / 2, if side > 0 then 180 else 0)
+		for half, count in { top, bottom } do
+			local plate =
+				face:stand(wide * 0.8, wide * 0.8, 0.12, 0, (2 - half) * wide + wide * 0.1, 0, "Ebony+", DRAWN)
+			pips(Signs.canvas(plate, Enum.NormalId.Front, 6, "Pips"), count, 0.5, 1)
+		end
+		face:stand(wide * 0.8, 0.3, 0.14, 0, wide - 0.15, 0, "Ivory-", DRAWN)
+	end
 end
 
 -- A spool of thread, standing: as wide as it is high.
@@ -227,28 +247,31 @@ function Stationery.clip(bench: Bench, long: number, paint: string)
 	end
 end
 
--- A wooden ruler as a floor or a bridge: depth along z, marks on both edges.
+-- A wooden ruler as a floor or a bridge: depth along z, marks on both edges, every tenth stud with its number. from: which
+-- stud it begins with, for a ruler of several pieces.
 function Stationery.ruler(bench: Bench, width: number, depth: number, top: number, from: number, paint: string?)
 	local slab =
 		bench:slab(width, depth, 0, 0, top, paint or "Maple+", { Shadow = false, Material = Enum.Material.Wood })
 	local gui = Signs.canvas(slab, Enum.NormalId.Top, 10, "Marks")
-	for i = 0, math.floor(depth / 2) do
-		local long = if i % 5 == 0 then 1.9 else 0.9
+	local share = width / 18 -- the wider the ruler, the larger its marks
+	for stud = math.ceil(from / 2) * 2, from + depth, 2 do
+		local isTen = stud % 10 == 0
+		local y = -(stud - from) * 10
 		for side = 0, 1 do
 			local mark = Instance.new("Frame")
 			mark.BorderSizePixel = 0
 			mark.BackgroundColor3 = Paint.color("Ebony")
 			mark.AnchorPoint = Vector2.new(side, 0)
-			mark.Position = UDim2.new(side, 0, 1, -i * 20)
-			mark.Size = UDim2.fromOffset(long * 10, 2)
+			mark.Position = UDim2.new(side, 0, 1, y)
+			mark.Size = UDim2.fromOffset((if isTen then 19 else 9) * share, 1 + share)
 			mark.Parent = gui
 		end
-		if i % 5 == 0 and i * 2 < depth - 2 and i > 0 then
+		if isTen and stud > from + 2 and stud < from + depth - 2 then
 			Signs.label(
 				gui,
-				tostring(from + i * 2),
-				UDim2.new(0, 34, 1, -i * 20),
-				UDim2.fromOffset(28, 22),
+				tostring(stud),
+				UDim2.new(0, 36 * share, 1, y),
+				UDim2.fromOffset(30 * share, 22 * share),
 				{ Font = "Clock" }
 			)
 		end

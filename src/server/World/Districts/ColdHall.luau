@@ -8,15 +8,15 @@ local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
-local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
+local PLAN = Config.Place.ColdRoom
 local X, Z = 28, 22
 local WALL = 2
 local HIGH = 16
-local DOOR = 10
+local DOOR, DOOR_HIGH = 14, 11
 local LAMP = 9.6
 
 local DEMANDS = {
@@ -49,8 +49,8 @@ local function shell(hall: Bench)
 		for z = -1, 1, 2 do
 			bench:stand(WALL, HIGH - 1, half, wall, 0, z * (DOOR / 2 + half / 2), "Plaster")
 		end
-		bench:stand(WALL, HIGH - 1 - DOOR, DOOR, wall, DOOR, 0, "Plaster")
-		Carpentry.frame(bench:at(side * X, 0, 0, 90), DOOR, DOOR, 0.7, "Ink+")
+		bench:stand(WALL, HIGH - 1 - DOOR_HIGH, DOOR, wall, DOOR_HIGH, 0, "Plaster")
+		Carpentry.frame(bench:at(side * X, 0, 0, 90), DOOR, DOOR_HIGH, 0.7, "Ink+")
 	end
 	for x = -1, 1, 2 do
 		bench:stand(X - 0.05, 1, Z * 2, x * X / 2, HIGH - 1, 0, "Plaster")
@@ -84,7 +84,9 @@ local function lamps(bench: Bench)
 	end
 end
 
-local function middle(bench: Bench)
+-- One table at the northern wall: whoever plays here has the wall behind the board to look at.
+local function game(room: Bench)
+	local bench = room:at(0, 0, PLAN.Table)
 	bench:stand(5.4, 0.4, 5.4, 0, 2.7, 0, "Walnut-")
 	bench:disc(1, 2.7, CFrame.new(0, 1.35, 0), "Ebony", { Shadow = false })
 	bench:disc(3.4, 0.3, CFrame.new(0, 0.15, 0), "Ebony", DRAWN)
@@ -101,7 +103,7 @@ local function middle(bench: Bench)
 	seat:AddTag("SwivelChair")
 
 	-- Only readable in the dark. Transparency is the business of SecretSystem.
-	local wall = bench:stand(34, 6, 0.05, 0, 5, -Z + WALL + 0.06, "Plaster", { Drawn = true, Transparency = 1 })
+	local wall = room:stand(34, 6, 0.05, 0, 6, -Z + WALL + 0.06, "Plaster", { Drawn = true, Transparency = 1 })
 	wall.Name = "Writing"
 	wall:AddTag("ColdWriting")
 	local words =
@@ -112,7 +114,7 @@ end
 -- What tells from outside how warm it is in there. -z looks away from the house.
 local function front(bench: Bench, side: number)
 	local ice: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Glass, Transparency = 0.25 }
-	local name = bench:stand(26, 3, 0.4, 0, 11.6, -0.2, "Ink+", DRAWN)
+	local name = bench:stand(26, 2.8, 0.4, 0, 12, -0.2, "Ink+", DRAWN)
 	Signs.write(name, Enum.NormalId.Front, "THE COLD ROOM", { Color = "ColdLamp", Glow = true, Fill = 0.8 })
 	for i = 0, 15 do
 		-- Icicles, never two of a length next to each other; none where one walks in.
@@ -145,8 +147,9 @@ local function front(bench: Bench, side: number)
 	end
 end
 
--- The room is a fridge, and from the long sides one sees it. -z looks away from the house.
-local function back(bench: Bench, word: string?)
+-- The room is a fridge, and from the north one sees it; in the south the matchbox of the subway stands against it, the step to
+-- its roof. -z looks away from the house.
+local function back(bench: Bench)
 	local grille = bench:at(-9, 0, -0.3)
 	grille:stand(26, 0.5, 0.5, 0, 2.6, 0, "Ink+", DRAWN)
 	grille:stand(26, 0.5, 0.5, 0, 12, 0, "Ink+", DRAWN)
@@ -162,11 +165,8 @@ local function back(bench: Bench, word: string?)
 			grille:rod(0.6, Vector3.new(x, y - 0.3, -0.4), Vector3.new(x, y + 1.8, -0.4), "Ebony", DRAWN)
 		end
 	end
-	if not word then
-		return
-	end
 	local board = bench:stand(16, 5, 0.1, 15, 6, -0.06, "Plaster", DRAWN)
-	Signs.write(board, Enum.NormalId.Front, word, { Color = "Ink+", Fill = 0.9 })
+	Signs.write(board, Enum.NormalId.Front, "QUIET.", { Color = "Ink+", Fill = 0.9 })
 	for i = 0, 3 do
 		bench:stand(10, 0.4, 0.12, 15, 2.4 + i * 0.8, -0.06, "Ink+", DRAWN)
 	end
@@ -182,7 +182,7 @@ local function outside(bench: Bench)
 			bench,
 			5,
 			8,
-			CFrame.new(side * (X + 0.2), 5.4, side * 9.4) * CFrame.Angles(0, math.rad(-90) * side, 0),
+			CFrame.new(side * (X + 0.2), 5.4, side * 11) * CFrame.Angles(0, math.rad(-90) * side, 0),
 			text,
 			{ Frame = "Ink+", Text = { Lines = 16, Font = "Text", Fill = 0.92, Align = Enum.TextXAlignment.Left } }
 		)
@@ -192,16 +192,13 @@ local function outside(bench: Bench)
 	for side = -1, 1, 2 do
 		front(drawn:at(side * X, 0, 0, side * -90), side)
 	end
-	back(drawn:at(0, 0, -Z), "QUIET.")
-	back(drawn:at(0, 0, Z, 180))
-	-- The way onto the roof: a box somebody left when they moved out.
-	Stationery.matchbox(bench:at(-8, 0, Z + 5), 14, 8, 10, "Ivory-", "CHAIR (OLD)")
+	back(drawn:at(0, 0, -Z))
 end
 
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	shell(bench)
 	lamps(bench)
-	middle(bench)
+	game(bench)
 	outside(bench)
 end

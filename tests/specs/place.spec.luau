@@ -4,7 +4,7 @@ local Place = require("../../src/shared/Config/Place")
 local Regions = require("../../src/shared/Core/Regions")
 local WaysDown = require("../../src/shared/Core/WaysDown")
 
-local STREET = 14
+local STREET = Place.Street
 
 local function edges(district)
 	return district.At[1] - district.Size[1] / 2,
@@ -15,16 +15,29 @@ end
 
 return function(T)
 	T.describe("The map plan", function()
-		T.it("leaves a street between any two districts", function()
+		T.it("leaves room to fight between a house and anything else", function()
 			for a, one in Place.Districts do
 				for b, two in Place.Districts do
 					if a < b then
 						local ax, az, aX, aZ = edges(one)
 						local bx, bz, bX, bZ = edges(two)
 						local gap = math.max(ax - bX, bx - aX, az - bZ, bz - aZ)
-						T.truthy(gap >= STREET, `{a} and {b} are {gap} apart`)
+						local least = if one.Open and two.Open then 0 else STREET
+						T.truthy(gap >= least, `{a} and {b} are {gap} apart`)
 					end
 				end
+			end
+		end)
+		T.it("keeps the Avenue around the Board and the Back Street along the rim free of houses", function()
+			local from, to = Place.Avenue.From, Place.Avenue.To
+			T.eq(from, Place.Board.Squares * Place.Board.SquareSize / 2 + Place.Board.FrameWidth)
+			T.truthy(to - from >= 40)
+			for name, district in Place.Districts do
+				local x, z, X, Z = edges(district)
+				local far = math.max(x, -X, z, -Z)
+				T.truthy(district.Open or far >= to, `{name} stands on the Avenue`)
+				local rim = Place.Table.HalfSize - math.max(-x, X, -z, Z)
+				T.truthy(district.Open or rim >= STREET, `{name} is {rim} from the rim`)
 			end
 		end)
 		T.it("keeps districts on the table and off the rails", function()
@@ -32,7 +45,7 @@ return function(T)
 			for name, district in Place.Districts do
 				local x, z, X, Z = edges(district)
 				local half = Place.Table.HalfSize
-				T.truthy(math.min(x, z) >= -half + 8 and math.max(X, Z) <= half - 8, `{name} hangs over the rim`)
+				T.truthy(math.min(x, z) >= -half and math.max(X, Z) <= half, `{name} hangs over the rim`)
 				T.truthy(X < rail.X - rail.HalfWidth or x > rail.X + rail.HalfWidth, `{name} is on the rails`)
 			end
 		end)
@@ -73,7 +86,7 @@ return function(T)
 		end)
 		T.it("has wide stairs all over the table, clear of spawns, rails, the Board and the pawns", function()
 			local ways = WaysDown.all()
-			T.truthy(#ways >= 5 and plan.Stairs.Width >= 16)
+			T.truthy(#ways >= 4 and plan.Stairs.Width >= 16)
 			T.truthy(plan.Stairs.Rise <= Feel.Walk.StepUp, "a step is too high to be walked up")
 			local spawns = table.clone(Place.Spawns)
 			table.insert(spawns, Place.FirstSpawn)
@@ -254,8 +267,9 @@ return function(T)
 			for _, spawn in Place.Spawns do
 				T.eq(Regions.at(spawn[1], spawn[2]), "Outside")
 			end
-			T.eq(Regions.at(58, 0), "Outside")
-			T.eq(Regions.at(58, 0, 4), "Board")
+			local beside = Place.Avenue.From + 2
+			T.eq(Regions.at(beside, 0), "Outside")
+			T.eq(Regions.at(beside, 0, 4), "Board")
 		end)
 	end)
 end

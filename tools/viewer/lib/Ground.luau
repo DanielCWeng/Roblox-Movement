@@ -18,7 +18,8 @@ local STEP = 1.4 -- Feel.Walk.StepUp: what is lower is walked over
 local HEAD = 5.2
 local LEVEL = 0.6 -- a floor this close to the table is flat ground
 local REACH = 40 -- what is higher doesn't matter to anybody down here
-local WALL_LONG, WALL_HIGH = 16, 8 -- of a thing one can be thrown against
+local WALL_LONG, WALL_HIGH = 16, 7 -- of a thing one can be thrown against
+local UP = 6 -- a floor up to here is walked up to; what is higher, a roof or a terrace, stands in the way of whoever is below
 local BODY = 1.2 -- half a body
 local WIDTHS = { 14, 20, 28, 36, 44 }
 
@@ -104,10 +105,7 @@ function Ground.read(place: any, half: number): any
 			continue
 		end
 		for i = math.max(0, math.ceil(frame.X - rx + half - 0.5)), math.min(wide - 1, math.floor(frame.X + rx + half - 0.5)) do
-			for k = math.max(0, math.ceil(frame.Z - rz + half - 0.5)), math.min(
-				wide - 1,
-				math.floor(frame.Z + rz + half - 0.5)
-			) do
+			for k = math.max(0, math.ceil(frame.Z - rz + half - 0.5)), math.min(wide - 1, math.floor(frame.Z + rz + half - 0.5)) do
 				local low, high = span(solid, i - half + 0.5, k - half + 0.5)
 				if low then
 					local cell = k * wide + i
@@ -209,14 +207,10 @@ function Ground:walk()
 		local flat, raised, pit = false, false, false
 		for _, y in reached[cell] or {} do
 			flat = flat or math.abs(y) <= LEVEL
-			raised = raised or y > LEVEL
+			raised = raised or (y > LEVEL and y <= UP)
 			pit = pit or y < -LEVEL
 		end
-		buffer.writeu8(
-			self.Kind,
-			cell,
-			if flat then OPEN elseif raised then RAISED elseif pit then PIT else PROP
-		)
+		buffer.writeu8(self.Kind, cell, if flat then OPEN elseif raised then RAISED elseif pit then PIT else PROP)
 		if flat then
 			for _, y in reached[cell] do
 				if y > 0.3 and y <= LEVEL then
@@ -366,7 +360,14 @@ function Ground:widths(): { [number]: number }
 end
 
 -- What a body on the ground runs into on its way; nil if the way is free. Things at least `over` high count.
-function Ground:meets(x: number, z: number, dx: number, dz: number, length: number, height: ((number) -> number)?): (number?, number?)
+function Ground:meets(
+	x: number,
+	z: number,
+	dx: number,
+	dz: number,
+	length: number,
+	height: ((number) -> number)?
+): (number?, number?)
 	for step = 1, length do
 		for side = -1, 1 do
 			local px, pz = x + dx * step - dz * side * BODY, z + dz * step + dx * side * BODY

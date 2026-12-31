@@ -106,7 +106,7 @@ A tram shaped like a rook on its side, 12 wide, 14 high, 30 long, on a dead stra
 - Every 45 s. 3 s before: two strokes of its bell at the point of the line nearest to you, rails light up in Flag from the side it comes from. Then 408 studs at 90 studs/s: 4.5 s.
 - It hits once per person and ride: 25 damage, launched 40 studs sideways and 14 up. A K.O. belongs to whoever hit the victim within the last 5 s. Block doesn't help, i-frames do, a jump on its roof (14) with a leap does too.
 - **You can ride it:** the roof is flat. Standing on it carries you; at the end the tunnel sweeps you off without damage.
-- Two stops, painted on the ground at (174, 96) and (174, -84). Across the rails hang a timetable ("sometimes") and a sign of the remaining seconds, large, on the rim.
+- Two stops, painted on the ground at (174, 100) and (174, -100). Across the rails hang a timetable ("sometimes") and a sign of the remaining seconds, large, on the rim.
 - Moved on the server by time alone (position = function of server time), drawn by each client from the same function. No physics.
 
 ## 4. Edges and backdrop
@@ -156,12 +156,12 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 |---|---|---|
 | UnderTheTable | Under the largest stone table in the park a hatch leads into the drawer below: a tiny room with lost pieces and one sock | "Lift" at the hatch; the ladder leads out again |
 | TowerWeights | Behind the pendulum, up inside the tower to the weights | Every Express sets one of the two weights going: stand on it when the tram passes. Down again through the opening |
-| WrongRook | The crooked rook at the Board | Straighten it: hit it four times from the south, then it stands straight for a minute and all others are crooked |
+| WrongRook | The crooked rook at the southern end of Opening Theory | Straighten it: hit it four times from the south, then it stands straight for a minute and all others are crooked |
 | ColdLight | The Cold Room with all four lamps broken: something is written on the wall that can only be read in the dark: "Good. Now we can play." | |
 | LastPage | The highest book in Opening Theory: the last page can be opened. It's empty, except for a small drawing of pieces holding hands, one for each character, drawn while you watch | Hold E for 3 s, during which someone will usually hit you |
 | Promotion | The Board | Walk one file from the first rank to the last without leaving it, at the pace of a pawn (5 to 40 s: a sprint is too fast, stop now and then) |
-| MateInOne | A table at the north edge, behind Flagfall | "White to move": play the rook to the last rank, and the black king tips over |
-| Stalemate | A table in the north-east corner, behind Studio Row | Black has no move and isn't in check: shake hands |
+| MateInOne | A table in the north-west corner, behind the Playing Hall | "White to move": play the rook to the last rank, and the black king tips over |
+| Stalemate | A table at the southern rim, beside the large stone table | Black has no move and isn't in check: shake hands |
 | Resigned | A king lying on his side in the south-west corner, behind the Cold Room | Stand him up. Nobody should resign that early |
 
 ## 7. Duel boards and domain slots

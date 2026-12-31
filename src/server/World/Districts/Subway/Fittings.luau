@@ -1,7 +1,6 @@
 --!strict
 --[[
-	Fittings: what stands along the walls and between the columns of the hall. The middle of a platform stays free, and
-	nearly everything here breaks.
+	Fittings: what stands along the walls of the hall, and only there. Nearly everything of it breaks.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
@@ -18,8 +17,8 @@ local PLAN = Config.Place.Subway
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 
--- X along the line; Side: which wall. Off: studs from the wall, for what stands in the open between two columns.
-type Thing = { Kind: string, X: number, Side: number, Off: number?, Word: string? }
+-- X along the line; Side: which wall.
+type Thing = { Kind: string, X: number, Side: number, Word: string? }
 local THINGS: { Thing } = {
 	{ Kind = "Poster", X = -184, Side = -1, Word = "Pawns" },
 	{ Kind = "Seat", X = -172, Side = -1 },
@@ -31,15 +30,9 @@ local THINGS: { Thing } = {
 	{ Kind = "Seat", X = 2, Side = -1 },
 	{ Kind = "Sugar", X = 26, Side = -1 },
 	{ Kind = "Bin", X = 33, Side = -1 },
-	{ Kind = "Poster", X = 56, Side = -1, Word = "Move" },
-	{ Kind = "Luggage", X = 72, Side = -1 },
+	{ Kind = "Poster", X = 48, Side = -1, Word = "Move" },
+	{ Kind = "Luggage", X = 60, Side = -1 },
 	{ Kind = "Poster", X = 184, Side = -1, Word = "Pieces" },
-	{ Kind = "Seat", X = 180, Side = -1, Off = 40 },
-	{ Kind = "Seat", X = -20, Side = -1, Off = 41 },
-	{ Kind = "Seat", X = 100, Side = -1, Off = 41 },
-	{ Kind = "Seat", X = -100, Side = 1, Off = 41 },
-	{ Kind = "Seat", X = 20, Side = 1, Off = 41 },
-	{ Kind = "Seat", X = -180, Side = 1, Off = 41 },
 	{ Kind = "Luggage", X = -184, Side = 1 },
 	{ Kind = "Poster", X = -108, Side = 1, Word = "Draw" },
 	{ Kind = "Seat", X = -92, Side = 1 },
@@ -90,7 +83,7 @@ local makers: { [string]: (Bench, Thing, string) -> () } = {
 return function(bench: Bench)
 	for number, thing in THINGS do
 		local north = thing.Side < 0
-		local z = (if north then PLAN.Hall[2] else PLAN.Hall[4]) - thing.Side * (thing.Off or 0)
+		local z = if north then PLAN.Hall[2] else PLAN.Hall[4]
 		makers[thing.Kind](bench:at(thing.X, 0, z, if north then 180 else 0), thing, `Subway{thing.Kind}{number}`)
 	end
 end

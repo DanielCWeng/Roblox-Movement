@@ -1,9 +1,10 @@
 --!strict
--- The line of the Rook Express: bed, sleepers, rails, two stops and the tunnels in the rim. MAP.md, section 3.
+-- The line of the Rook Express: bed, sleepers and rails level with the street, two stops, the tunnels in the rim. MAP.md, section 3.
 -- The tram itself is drawn by the clients (client/World/ExpressSystem).
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 
 type Bench = Bench.Bench
@@ -12,18 +13,23 @@ local PLAN = Config.Place.Express
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local WIDE = 13.6
 local SLEEPERS = 6 -- studs from one to the next
+local STRIPE = 4.25
 local PIECE = 34
-local CROSSINGS = { { -168, -152 }, { -9, 9 }, { 58, 72 } }
 local TUNNEL = 40
 local GATE, GATE_HIGH = 9, 15.4
 
-local function crosses(z: number): boolean
-	for _, crossing in CROSSINGS do
-		if z > crossing[1] and z < crossing[2] then
-			return true
-		end
+-- The edge of the line: from here on it is your own fault.
+local function striped(edge: BasePart)
+	local gui = Signs.canvas(edge, Enum.NormalId.Top, 4, "Stripes")
+	gui.MaxDistance = 200
+	for i = 0, PIECE / STRIPE - 1 do
+		local stripe = Instance.new("Frame")
+		stripe.BorderSizePixel = 0
+		stripe.BackgroundColor3 = Paint.color("Flag")
+		stripe.Position = UDim2.fromScale(0, i * STRIPE / PIECE)
+		stripe.Size = UDim2.fromScale(1, STRIPE / 2 / PIECE)
+		stripe.Parent = gui
 	end
-	return false
 end
 
 local function line(bench: Bench)
@@ -36,40 +42,11 @@ local function line(bench: Bench)
 			local rail = bench:slab(0.6, PIECE - 0.1, side * 3.4, z, 0.16, "Brass-", { Shadow = false })
 			rail.Name = "Rail"
 			rail:AddTag("Rail")
+			striped(bench:slab(1, PIECE, side * (WIDE / 2 - 0.5), z, 0.02, "Ivory", { Shadow = false }))
 		end
 	end
 	for z = -half + 3, half - 3, SLEEPERS do
-		if not crosses(z) then
-			bench:slab(11, 1.7, 0, z, 0, "Walnut", { Vary = true, Shadow = false })
-		end
-	end
-	for _, crossing in CROSSINGS do
-		local z, deep = (crossing[1] + crossing[2]) / 2, crossing[2] - crossing[1]
-		for _, plank in { { 0, 6 }, { -5.2, 3 }, { 5.2, 3 } } do
-			bench:slab(
-				plank[2],
-				deep - 0.6,
-				plank[1],
-				z,
-				0.02,
-				"Maple-",
-				{ Vary = true, Shadow = false, Material = Enum.Material.WoodPlanks }
-			)
-		end
-		-- Striped edges: from here on it is your own fault.
-		for side = -1, 1, 2 do
-			for i = 0, math.floor(deep / 2) - 1 do
-				bench:slab(
-					1,
-					1.9,
-					side * (WIDE / 2 - 0.4),
-					crossing[1] + 1 + i * 2,
-					0.07,
-					if i % 2 == 0 then "Flag" else "Ivory",
-					{ Shadow = false }
-				)
-			end
-		end
+		bench:slab(11, 1.7, 0, z, 0, "Walnut", { Vary = true, Shadow = false })
 	end
 end
 
@@ -101,26 +78,18 @@ local function tunnel(bench: Bench)
 	warning:AddTag("ExpressLamp")
 end
 
+-- Where one waits: a field on the ground. What there is to read hangs across the rails, on the rim. The bench looks at it (+x).
 local function stop(bench: Bench)
-	bench:slab(7.4, 14, 0, 0, 0.1, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
-	bench:slab(0.8, 14, 3.2, 0, 0.16, "Flag", { Shadow = false })
-	-- A shelter: half a matchbox.
-	local shelter = bench:brittle({ Look = "Wood" })
-	for side = -1, 1, 2 do
-		shelter:stand(0.5, 9, 0.5, -3, 0, side * 6, "Walnut-", { Shadow = false })
-	end
-	shelter:stand(5.4, 0.5, 14, -1.4, 9, 0, "Felt-")
-	shelter:stand(5.8, 0.3, 14.4, -1.4, 9.4, 0, "Ivory", { Shadow = false })
-	bench:stand(1.8, 0.5, 8, -2.4, 1.5, 0, "Maple-", { Shadow = false })
-	bench:stand(1.2, 1.5, 0.6, -2.4, 0, -3, "Walnut", DRAWN)
-	bench:stand(1.2, 1.5, 0.6, -2.4, 0, 3, "Walnut", DRAWN)
-	local times = Signs.board(bench, 4, 3, CFrame.new(-2.8, 5.6, -3.4) * CFrame.Angles(0, math.rad(-90), 0))
+	bench:slab(9, 20, 0, 0, 0.05, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
+	bench:slab(0.8, 20, 4.1, 0, 0.08, "Flag", { Shadow = false })
+	local rim = Config.Place.Table.HalfSize + 0.8 - bench.Origin.X
+	local times = Signs.board(bench, 9, 6, CFrame.new(rim, 6.4, -5.4) * CFrame.Angles(0, math.rad(90), 0))
 	Signs.write(times, Enum.NormalId.Front, "DEPARTURES\nSometimes", { Lines = 2, Fill = 0.76 })
 	local seconds = Signs.board(
 		bench,
-		4,
-		3,
-		CFrame.new(-2.8, 5.6, 3.4) * CFrame.Angles(0, math.rad(-90), 0),
+		9,
+		6,
+		CFrame.new(rim, 6.4, 5.4) * CFrame.Angles(0, math.rad(90), 0),
 		nil,
 		{ Paper = "Ebony", Frame = "Brass" }
 	)

@@ -46,7 +46,7 @@ Place.Avenue = { From = 72, To = 112 } -- from the middle of the table
 Place.Districts = {
 	Board = { Name = "The Board", At = { 0, 0 }, Size = { 144, 144 }, Top = 0, Open = true },
 	ClockTower = { Name = "Flagfall Tower", At = { 0, -138 }, Size = { 26, 26 }, Top = 56 },
-	TournamentHall = { Name = "The Playing Hall", At = { -128, -138 }, Size = { 80, 60 }, Top = 24 },
+	TournamentHall = { Name = "The Playing Hall", At = { -128, -142 }, Size = { 80, 60 }, Top = 24 },
 	StudioRow = { Name = "Studio Row", At = { 131, -138 }, Size = { 74, 44 }, Top = 32 },
 	TrophyHall = { Name = "The Trophy Rotunda", At = { 140, -8 }, Size = { 56, 56 }, Top = 16 },
 	BookStacks = { Name = "Opening Theory", At = { -140, -1 }, Size = { 56, 96 }, Top = 24 },
@@ -70,9 +70,14 @@ Place.Ribbon = { Height = 24, Width = 8 } -- from the highest book to the roof o
 -- to the south, and from there one has to be able to hit it.
 Place.CornerRooks = {
 	Height = 12,
-	At = { { -81, -106 }, { 84, -117 }, { 147, 67 }, { -118, 52 } },
+	At = { { -81, -109 }, { 84, -117 }, { 147, 67 }, { -118, 52 } },
 	Crooked = 4,
 }
+
+-- Stone Table Park: the bandstand on its low hill, and the largest stone table, at the rim west of the lawn.
+Place.Park = { Stage = { 0, 176 }, StageHeight = 5, StageWidth = 40, Table = { -92, 188 }, TableHeight = 3.8 }
+
+Place.ColdRoom = { Table = -14 } -- where its one table stands: studs from the middle of the room along z
 
 -- The secret room under the largest stone table: middle of its floor, inner size.
 Place.Drawer = { At = { -92, -18, 188 }, Size = { 22, 11, 16 } }
@@ -91,7 +96,7 @@ Place.Express = {
 	Speed = 90,
 	Damage = 25,
 	Launch = { Distance = 40, Height = 14 },
-	Stations = { { 174, 96 }, { 174, -84 } },
+	Stations = { { 174, 100 }, { 174, -100 } },
 }
 
 -- The Bishop Line: one hall under the whole table, from rim to rim, with a track along x through its middle and one train that
@@ -230,14 +235,14 @@ Place.Throwables = {
 		{ 70, -124 },
 		{ 109, -30 },
 		{ 109, 14 },
-		{ 109, 80 },
+		{ 108, 82 },
 		{ -109, 50 },
 		{ -109, -73 },
 		{ -109, 97 },
 		{ -28, 111 },
 		{ 28, 111 },
 		{ -26, -120 },
-		{ 34, -120 },
+		{ 25, -122 },
 		{ -100, -26, -60 },
 		{ 20, 27, -60 },
 		{ 120, -26, -60 },
@@ -298,7 +303,7 @@ Place.ColdLight = { ReadSeconds = 6 } -- how long one has to look at the writing
 -- A pawn's walk over the Board: from one edge to the other in one file, no faster than a pawn.
 Place.Promotion = { LeastSeconds = 5, MostSeconds = 40 }
 -- Small scenes in quiet corners. BackSeconds: how long what was done to them lasts.
-Place.Riddles = { MateInOne = { -190, -186 }, Stalemate = { 0, -194 }, Resigned = { -190, 188 }, BackSeconds = 20 }
+Place.Riddles = { MateInOne = { -196, -194 }, Stalemate = { -69, 196 }, Resigned = { -196, 194 }, BackSeconds = 20 }
 
 Place.Secrets = {
 	"UnderTheTable",

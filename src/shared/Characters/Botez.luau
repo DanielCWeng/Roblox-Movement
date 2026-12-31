@@ -176,7 +176,7 @@ return Types.character({
 					Stun = 34,
 					Stop = 3,
 					Guard = 10,
-					Shape = { Kind = "Box", Size = { 7, 7, 7.5 }, Offset = { 0, 0, -4 } },
+					Shape = { Kind = "Box", Size = { 7, 10, 7.5 }, Offset = { 0, -1.5, -4 } }, -- deep: she also starts it in a jump
 				},
 				{ Damage = 3, At = 9, Stun = 34, Stop = 3, Guard = 10 },
 				{

@@ -103,6 +103,7 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | `Styles.X.Stature = { Girth, TurnDegrees, NoBlock, EyeStuds }` | What a style does to the body itself: how wide it is to be hit, how fast it turns, that it can't block (the button says why), how high the camera sits. Server and client read the same table (`shared/Core/Stature`) |
 | `Motion.SteerDegrees`, `Motion.Exit` on a slide | It can be steered a little while it lasts; the speed that is left over at its end |
 | `Own.expectStyle(style, slots, special)` | The buttons of a new style count on the own screen with the move that brings it; taken back if the server says nothing about it |
+| `Hitbox.find(..., true)` as the fifth argument | For something that runs by itself and that everybody sees coming: only where people are now counts, not where the attacker saw them |
 | `Double(double)` in `Costume.luau` | Called for each double of theirs in a scene, for whatever comes along with them |
 | `Animator.playing(body, layer)` | The name of the clip on a layer, for something that moves with its owner |
 

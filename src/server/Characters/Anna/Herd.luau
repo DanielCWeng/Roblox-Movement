@@ -91,6 +91,7 @@ function Herd.knights(cast: Cast)
 			Throw = if hits then hits[2] else nil,
 			Rest = if hits then nil else (cast.Move.Hit :: any).Stun - params.BackFrames,
 			Ahead = 1.5,
+			Jump = true,
 			Tall = 1.2, -- any jump clears a knight that runs with its head down
 			Met = met,
 			Wait = out,

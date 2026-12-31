@@ -145,7 +145,7 @@ end
 function Saddle.step(fighter: Fighter)
 	local up, held = Saddle.isUp(fighter), Grabs.isHeld(fighter)
 	if Awakenings.isAwake(fighter) then
-		local down = held or fighter.Model:GetAttribute("Downed") == true or fighter.Humanoid.Health <= 0
+		local down = held or fighter.Model:GetAttribute("Downed") == true or fighter.State.dead
 		if up == down then
 			if down then
 				Saddle.leave(fighter, "Held")

@@ -54,9 +54,9 @@ local COMES = stands({
 	RightHand = { 0.9, 3.0, -0.6, 1, -0.4, 0.3 },
 })
 local LEANS_OVER = stands({
-	Root = { -26, 8, 0, 0, -0.12, 0.35 },
-	Waist = { -22, 6, 0 },
-	Look = { -30, 8, 0 },
+	Root = { -14, 12, 0, 0, -0.1, 0.3 },
+	Waist = { -16, 10, 0 },
+	Look = { -20, 14, 0 },
 	LeftHand = { -1.15, 4.3, -1.5, -1, -0.2, 0.2 }, -- on her daughter's shoulder
 	RightHand = { 0.7, 3.7, -1.5, 1, 0, 0.3 },
 	LeftFoot = { -0.5, -0.5, 0, 0, 8 },
@@ -66,9 +66,9 @@ local LooksOver = clip(100, {
 	{ 0, COMES },
 	{ 18, with(COMES, { Look = { -24, 10, 0 } }), "InOut" },
 	{ 38, LEANS_OVER, "InOut" },
-	{ 56, with(LEANS_OVER, { Look = { -34, 2, 6 } }), "InOut" },
-	{ 72, with(LEANS_OVER, { RightHand = { 0.2, 4.0, -2.4, 1, 0, 0.3 }, Look = { -30, 14, 0 } }), "InOut" },
-	{ 100, with(LEANS_OVER, { RightHand = { 0.1, 3.8, -2.5, 1, 0, 0.3 }, Look = { -30, 14, 0 } }), "InOut" },
+	{ 56, with(LEANS_OVER, { Look = { -26, 10, 6 } }), "InOut" },
+	{ 72, with(LEANS_OVER, { RightHand = { 0.2, 4.0, -2.4, 1, 0, 0.3 }, Look = { -22, 20, 0 } }), "InOut" },
+	{ 100, with(LEANS_OVER, { RightHand = { 0.1, 3.8, -2.5, 1, 0, 0.3 }, Look = { -22, 20, 0 } }), "InOut" },
 }, { Faces = { { 0, "Calm" }, { 50, "Smug" } } })
 
 ------------------------------------------------------------------------------------------------

@@ -126,7 +126,7 @@ local function herMove(stage: Stage)
 	stage:Each(function(t)
 		stage:Place(1, CFrame.identity)
 		local near = Look.smooth(t / 0.55)
-		stage:Place(Props.MOTHER, CFrame.new(1.5 - 0.35 * near, 0, 3.4 - 1.7 * near))
+		stage:Place(Props.MOTHER, CFrame.new(2.4 - 0.5 * near, 0, 3.4 - 1.9 * near))
 	end)
 end
 

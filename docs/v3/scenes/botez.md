@@ -119,5 +119,5 @@ Colours in all of them: night plum, pink, teal, paper. There are always two of t
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 3 | Her idea | Both sit down hard. They look at the floor. Then two arms go out at the same time: it was her. | The giant queen stands behind them, wobbles, and falls over. | Two thumps, a sad little scale, bickering, a cricket, one very large thump. | "That was her idea." |
+| 1 | 0 to 3 | Her idea | The little one sits down hard, the big one stands beside her. They look at the floor. Then two arms go out at the same time: it was her. | The giant queen stands behind them, wobbles, and falls over. | Two thumps, a sad little scale, bickering, a cricket, one very large thump. | "That was her idea." |
 | 2 | 3 to 3.15 | Hand back |  | Live map. |  |  |

@@ -152,7 +152,7 @@ Staging in [scenes/botez.md](../scenes/botez.md).
 ## Win, defeat, emotes, first words
 
 - **Win pose:** both, arms crossed, back to back; then each points at herself. "I did that." "No, I did."
-- **Defeat:** both sit on the floor and each points at the other. Behind them the queen thinks about it and falls over.
+- **Defeat:** the little one sits on the floor, the big one stands beside her, and each points at the other. Behind them the queen thinks about it and falls over.
 - **Emotes:** Your Fault (they argue for as long as you let them); Gloves On (the little one laces up, the big one folds her arms until the cross);
   High Five (on the third try); Lost Queen (both look for her. She stands behind them).
 - **First words** with everybody, both ways, in the data.

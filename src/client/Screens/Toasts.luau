@@ -26,6 +26,7 @@ type Shown = { Frame: Frame, Until: number }
 
 local MOST = 2 -- one on a phone
 local HEIGHT = 54
+local NARROW_RIGHT = 246 -- beside the four buttons of a phone held sideways
 local REWARD_SECONDS, NEWS_SECONDS, ERROR_SECONDS = 2.2, 4, 4.5
 local TOGETHER_SECONDS = 0.25 -- rewards this close to each other are one slip
 
@@ -136,7 +137,7 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 		then math.min(290, shape.Width - 124)
 		elseif narrow then math.min(290, shape.Width - 320)
 		else 290
-	local beside = false
+	local beside, taken = false, TopPlace.Taken
 	local roomy = width
 	local function tall(): number
 		return if width < roomy then HEIGHT * 1.6 else HEIGHT
@@ -154,7 +155,7 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 				if beside then shape.Top + 4 else shape.Top + 82 + TopPlace.Taken
 			)
 		elseif narrow then
-			return UDim2.new(1, -190, 0, 6 + TopPlace.Taken)
+			return UDim2.new(1, -NARROW_RIGHT, 0, 6 + TopPlace.Taken)
 		end
 		return UDim2.new(1, -Look.Margin / 2 - Look.Shadow, 0, 270 + (index - 1) * (HEIGHT + 10))
 	end
@@ -207,8 +208,8 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 		local wants = if narrow
 			then Column.isUsed(shape, Now.State)
 			else Now.State.PageKind ~= nil and Now.State.PageKind ~= "Middle"
-		if beside ~= wants then
-			beside = wants
+		if beside ~= wants or taken ~= TopPlace.Taken then
+			beside, taken = wants, TopPlace.Taken
 			width = if beside and narrow then math.min(roomy, Column.width(shape)) else roomy
 			for i, one in shown do
 				one.Frame.Position = home(i)

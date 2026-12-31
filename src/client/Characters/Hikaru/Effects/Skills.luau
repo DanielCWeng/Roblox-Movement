@@ -95,12 +95,10 @@ local function wake(victim: Body, seconds: number, weight: number)
 	end)
 end
 
--- He counts along. Every one of them is louder than the one before, and they climb on the left of the fight: over it are
--- the badge and the bar, on the right the numbers.
+-- He counts along. Every one of them is louder than the one before and stands higher.
 local function counted(at: Vector3, count: number)
-	local left = -workspace.CurrentCamera.CFrame.RightVector
 	Shout.word(
-		at + left * (3.4 + 0.5 * count) + Vector3.new(0, 1.7 * count - 1, 0),
+		Shout.beside(at, 3.4 + 0.5 * count, 1.7 * count - 1),
 		Words.Shouts.Takes[count],
 		{ Color = if count == 3 then PAPER else MINT, Height = 1.1 + 0.45 * count }
 	)

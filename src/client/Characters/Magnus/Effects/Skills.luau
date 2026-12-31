@@ -296,7 +296,7 @@ local function unmoved(cue: Cue)
 	Sounds.play("Glass", body.Root, OWN)
 	-- What he thinks of it.
 	shrugged = shrugged % #Words.Shouts.Unmoved + 1
-	Shout.word(from + Vector3.new(0, 4.6, 0), Words.Shouts.Unmoved[shrugged], { Color = GOLD, Height = 1.2 })
+	Shout.word(Shout.beside(from, 3, 2.4), Words.Shouts.Unmoved[shrugged], { Color = GOLD, Height = 1.2 })
 end
 
 local function kingBump(cue: Cue)

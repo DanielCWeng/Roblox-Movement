@@ -25,6 +25,11 @@ local random = Random.new()
 
 local Shout = {}
 
+-- A place on the left of the fight, for whoever is looking: over it are the badge and the bar, on the right the numbers.
+function Shout.beside(at: Vector3, studs: number, up: number): Vector3
+	return at - workspace.CurrentCamera.CFrame.RightVector * studs + Vector3.new(0, up, 0)
+end
+
 function Shout.word(at: Vector3, text: string, options: Options?)
 	local o: Options = options or {}
 	local height = o.Height or 1.6

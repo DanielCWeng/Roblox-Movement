@@ -154,7 +154,7 @@ local function premoveKickHit(cue: Cue)
 		Fx.crack(floor, 6)
 		Fx.dust(floor, 5)
 		Fx.ring(Fx.down(floor + Vector3.new(0, 0.3, 0)), 13, 0.24, MINT)
-		Shout.word(floor + Vector3.new(0, 6.5, 0), Words.Shouts.Premoved, { Color = MINT, Height = 1.9 })
+		Shout.word(Shout.beside(floor, 5, 4.5), Words.Shouts.Premoved, { Color = MINT, Height = 1.9 })
 	end
 end
 

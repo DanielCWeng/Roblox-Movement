@@ -9,7 +9,7 @@ local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Ground = require("../../Body/Ground")
 local PremoveSide = require("@game/ReplicatedStorage/Shared/Core/PremoveSide")
-local Blinks = require("./Blinks")
+local Blinks = require("../../Body/Blinks")
 
 type Cast = FightTypes.Cast
 type Fighter = FightTypes.Fighter

@@ -5,6 +5,7 @@
 
 local RunService = game:GetService("RunService")
 
+local AirJumps = require("./AirJumps")
 local Bearing = require("./Bearing")
 local Blows = require("./Blows")
 local Bodies = require("../Bodies")
@@ -29,7 +30,7 @@ end
 
 local function start(body: Body, message: any)
 	local predicted = message.Seq and Casts.get(-message.Seq)
-	if predicted and predicted.MoveId == message.Move then
+	if predicted and predicted.Began == message.Move then
 		Casts.rename(-message.Seq, message.Cast)
 		Blows.rename(-message.Seq, message.Cast)
 	else
@@ -71,6 +72,11 @@ end
 local onFight: { [string]: (Body, any) -> () } = {
 	Start = start,
 	Turn = function(_, message)
+		local playing = Casts.get(message.Cast)
+		if playing and playing.Guessed == message.Move then
+			playing.Guessed = nil -- the own hand was quicker
+			return
+		end
 		Casts.turn(message.Cast, message.Move, target(message))
 	end,
 	End = function(_, message)
@@ -81,6 +87,11 @@ local onFight: { [string]: (Body, any) -> () } = {
 	Dash = function(body, message)
 		if not body.IsLocal then -- the own one was shown at the press
 			Bearing.dash(body, message.Dash, message.Direction)
+		end
+	end,
+	AirJump = function(body, message)
+		if not body.IsLocal then
+			AirJumps.begin(body, message.Direction)
 		end
 	end,
 	Ragdoll = function(body, message)
@@ -128,6 +139,7 @@ end
 local function forget(body: Body)
 	Casts.forget(body)
 	Bearing.forget(body)
+	AirJumps.forget(body)
 	Flights.forget(body)
 end
 
@@ -141,10 +153,26 @@ local function predict()
 	Predict.Undo = function(castId)
 		Casts.finish(castId, "Refused")
 	end
+	Predict.Turn = function(castId, moveId, victim)
+		Casts.turn(castId, moveId, victim)
+		local playing = Casts.get(castId)
+		if playing then
+			playing.Guessed = moveId
+		end
+	end
+	Predict.Leave = function(castId)
+		Casts.finish(castId, "Left")
+	end
 	Predict.Dash = function(kind, direction)
 		local own = Bodies.mine()
 		if own then
 			Bearing.dash(own, kind, direction)
+		end
+	end
+	Predict.AirJump = function(direction)
+		local own = Bodies.mine()
+		if own then
+			AirJumps.begin(own, direction)
 		end
 	end
 	Predict.Expected = Blows.expected
@@ -172,6 +200,7 @@ return {
 			Cues.step()
 			Casts.step()
 			Bearing.step(dt)
+			AirJumps.step()
 			Flights.step(dt)
 			HitboxView.step()
 		end)

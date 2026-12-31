@@ -47,6 +47,12 @@ return {
 		},
 	},
 
+	-- A switch, one step, the switch again.
+	AirJump = fight({
+		{ Ids = click, Pitch = 0.75, Volume = 0.7 },
+		{ Ids = wood, Pitch = 0.62, Volume = 0.55, Delay = 0.02 },
+		{ Ids = click, Pitch = 0.62, Volume = 0.45, Delay = 0.15 },
+	}, 80, 0.03),
 	-- His shoes: heard from everywhere he could be.
 	StepLeft = fight(
 		{ { Ids = wood, Pitch = 0.62, Volume = 0.42 }, { Ids = click, Pitch = 0.6, Volume = 0.2 } },

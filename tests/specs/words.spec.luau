@@ -11,6 +11,9 @@ local Words = require("../../src/client/Screens/Words")
 
 -- Whole words, lower case. Only the Real version of a text may use the first list.
 local REAL_NAMES = {
+	"judit",
+	"polgar",
+	"polgár",
 	"gotham",
 	"gothamchess",
 	"levy",
@@ -98,12 +101,13 @@ return function(T)
 				text("Name", character.Name)
 				look("Role", character.Role)
 				look("Tagline", character.Tagline)
-				for _, part in { character.Passive, character.Awakening, character.Domain or {} } do
+				for _, part in { character.Passive, character.SecondJump, character.Awakening, character.Domain or {} } do
 					look("Name", (part :: any).Name or "")
 					look("Hint", (part :: any).Hint or "")
 				end
 				for name, move in character.Moves do
 					text(name, move.Name)
+					look(name, move.Tag or "")
 					look(name, move.Hint)
 				end
 				for name, line in character.Lines do

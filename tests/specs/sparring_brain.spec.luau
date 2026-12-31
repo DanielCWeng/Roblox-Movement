@@ -519,6 +519,31 @@ return function(T)
 			T.truthy(pressed[1] and pressed[1] > 1 + S.MinReactionSeconds, "at once, or never")
 			T.truthy(#pressed <= 2, `{#pressed} presses`)
 		end)
+		T.it("comes in through the air now and then, sometimes with a second jump, and never with a third", function()
+			local jumps, seconds = 0, 0
+			for seed = 1, 200 do
+				local b = SparringBrain.new(S, "Normal", lcg(seed))
+				SparringBrain.activate(b, 0)
+				local leftAt, used = nil, 0
+				for i = 0, 60 * 4 do
+					local now = i * DT
+					if leftAt and now - leftAt > 0.7 then
+						leftAt, used = nil, 0
+					end
+					for _, c in SparringBrain.update(b, view(now, { distance = 12, selfAirborne = leftAt ~= nil })) do
+						if c.Type == "Jump" then
+							leftAt = leftAt or now
+							used += 1
+							jumps += if used == 1 then 1 else 0
+							seconds += if used == 2 then 1 else 0
+							T.truthy(used <= 2, "a third one")
+						end
+					end
+				end
+			end
+			T.truthy(jumps > 15 and jumps < 150, `{jumps} jumps in 200 fights`)
+			T.truthy(seconds > jumps * 0.3 and seconds < jumps, `{seconds} of {jumps} with a second one`)
+		end)
 		T.it("in Zugzwang it never tries to block or parry", function()
 			for seed = 1, 40 do
 				local b = SparringBrain.new(S, "Hard", lcg(seed))

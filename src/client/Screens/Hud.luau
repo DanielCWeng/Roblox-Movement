@@ -51,6 +51,7 @@ local LABELS_LIFT = 42 -- over the health bar
 local LABELS_SECONDS = 5 -- in training, after a skill was used
 local STATUSES = 4
 local CAPTION = 38 -- over the bar, where it says what the key does
+local FIELD = Vector2.new(9, 20) -- of a score sheet
 local REFUSED_SECONDS = 0.9
 local BUTTONS = { "Skill1", "Skill2", "Skill3", "Skill4" }
 
@@ -209,12 +210,43 @@ local function statusRow(cluster: Frame, at: Plan): (list: { { Id: string, Secon
 	end
 end
 
+-- One field for each round; a half fills the lower half of it.
+local function scoreSheet(slip: Instance, rounds: number, score: number)
+	local row = Make("Frame", {
+		Name = "ScoreSheet",
+		LayoutOrder = 8,
+		Size = UDim2.fromOffset(rounds * (FIELD.X + 2), FIELD.Y),
+		Parent = slip,
+	})
+	for i = 1, rounds do
+		local field = Make("Frame", {
+			Name = `Round{i}`,
+			Position = UDim2.fromOffset((i - 1) * (FIELD.X + 2), 0),
+			Size = UDim2.fromOffset(FIELD.X, FIELD.Y),
+			BackgroundColor3 = "Rule",
+			Parent = row,
+		})
+		local share = math.clamp(score - i + 1, 0, 1)
+		if share > 0 then
+			Make("Frame", {
+				AnchorPoint = Vector2.new(0, 1),
+				Position = UDim2.fromScale(0, 1),
+				Size = UDim2.fromScale(1, share),
+				BackgroundColor3 = "Brass",
+				Parent = field,
+			})
+		end
+	end
+end
+
 local function passiveChip(cluster: Frame, at: Plan): (body: ClientTypes.Body, vitals: Vitals.Vitals) -> ()
 	local chip: Frame? = nil
 	local known = ""
 	return function(body, vitals)
 		local sign = PassiveSigns(body.Character.Id, body.Model, vitals.Passive)
-		local key = if sign then `{body.Character.Id}/{sign.Drawing}/{sign.Count}/{sign.Text}` else ""
+		local key = if sign
+			then `{body.Character.Id}/{sign.Drawing}/{sign.Count}/{sign.Text}/{sign.Sheet ~= nil}`
+			else ""
 		if key == known then
 			return
 		end
@@ -232,6 +264,9 @@ local function passiveChip(cluster: Frame, at: Plan): (body: ClientTypes.Body, v
 			}, 30)
 			for i = 1, sign.Count do
 				Sign(sign.Drawing, { Size = 24, LayoutOrder = i, Parent = slip }, { Main = "Brass" })
+			end
+			if sign.Sheet then
+				scoreSheet(slip, sign.Sheet.Rounds, sign.Sheet.Score)
 			end
 			if sign.Text then
 				Write.line(slip, sign.Text, {

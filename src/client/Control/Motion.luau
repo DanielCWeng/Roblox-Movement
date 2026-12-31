@@ -7,12 +7,14 @@
 local Camera = require("../View/Camera")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cords = require("@game/ReplicatedStorage/Shared/Cords")
 local Mover = require("@game/ReplicatedStorage/Shared/Mover")
 local Neighbours = require("./Neighbours")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Overlay = require("./Overlay")
 local Own = require("./Own")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
+local Rope = require("@game/ReplicatedStorage/Shared/Core/Rope")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
@@ -56,10 +58,27 @@ function Motion.play(motion: Types.Motion, direction: Vector3, castId: number?)
 	end
 end
 
--- With a cast: only what that cast has started.
-function Motion.stop(castId: number?)
+-- Along a cord to that place.
+function Motion.zip(motion: Types.Motion, to: Vector3, look: Vector3, castId: number?)
+	local own = Own.Body
+	if own then
+		local path, direction = Cords.zip(motion, own.Root.Position, to, look)
+		Motion.carry(path, direction, { CastId = castId })
+	end
+end
+
+-- On a cord from that place, until Motion.stop. The stick pushes.
+function Motion.swing(at: Vector3, rules: Rope.Rules, look: Vector3, castId: number?)
+	if mover then
+		owner = castId
+		mover:swing(at, rules, look, { CastId = castId, Drift = Motion.Wish })
+	end
+end
+
+-- With a cast: only what that cast has started. jumps: off a cord with a push.
+function Motion.stop(castId: number?, jumps: boolean?)
 	if mover and (castId == nil or castId == owner) then
-		mover:stop()
+		mover:stop("Stopped", jumps)
 	end
 end
 
@@ -89,9 +108,10 @@ function Motion.isGrounded(): boolean
 	return mover ~= nil and mover.Grounded
 end
 
-function Motion.jump(power: number)
+-- flat: the speed along the floor from now on, for a jump that turns the flight.
+function Motion.jump(power: number, flat: Vector3?)
 	if mover then
-		mover:jump(power)
+		mover:jump(power, flat)
 	end
 end
 

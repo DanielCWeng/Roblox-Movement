@@ -2,7 +2,7 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
-## After draft 6
+## After draft 7
 
 **Cold Warrior**
 - New emote, Under the Blackboard. He also sits there after a duel he has lost, and now and then after one he has won.
@@ -14,6 +14,26 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 
 **Duels**
 - Whoever has lost is there for the result, too, and shows what they think of it.
+
+## Draft 7, 31 December 2026
+
+**Crown Taker, the seventh character**
+- A leather jacket, a red scarf and two slim blades. Hook (3) pulls her to somebody when tapped; held, she swings from roofs, walls and bridges.
+- Who has more health than she has takes more damage from her: a small crown over their head says how much.
+- Awakened, twelve and a half good hits fill her score sheet, and the next one is the thirteenth round. Her domain is a hall of seven giant kings that fall one by one.
+- Four lamps hang over the Board now, so that she can swing there as well.
+
+**The second jump**
+- Everybody can jump once more in the air, at any height. It ends a fall, and with the stick held it turns the flight.
+- Each character does it in their own way: a rook, an afterimage, two marble steps, the light of the ship, a lit square, a somersault, a short cord.
+- One second jump and one dash each time you are in the air, in any order. Standing gives them back, a hit doesn't.
+- The slam (last punch while falling) reaches the floor from twice the height, and takes a little longer to recover from.
+- Dummies set to "Jump" and sparring partners use it. The lesson and the move list explain it.
+
+**Repaired**
+- Two stairs of the subway had a gap where the last step before the landing should have been.
+- Whoever leaves the map is out everywhere, and a dummy that falls off the table comes back.
+- Fischer's Best, Best, Best hits what he runs into, also on a slow connection.
 
 ## Draft 6, 30 December 2026
 

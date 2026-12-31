@@ -7,11 +7,16 @@
 local process = require("@lune/process")
 local Keyboard = require("./Keyboard")
 
-local IDS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann" }
+local IDS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann", "Polgar" }
 local JUMP = 6 -- studs: about the top of a jump
 local NEAREST, FARTHEST = 5, 14 -- studs to the victim, by how far the move reaches
 local MOST = 6 -- seconds that one press is watched
 local NEEDS_A_CAST = "Takeback" -- the kind that has nothing to do when nothing is running
+-- Pressed where they don't do what the check looks for, and why that is right.
+local HARMLESS: { [string]: string } = {
+	MindGame = "whoever just stands there has read it",
+	WebOfThreats = "it takes who moves",
+}
 local print = print
 
 return function(T)
@@ -47,7 +52,7 @@ return function(T)
 			return `{id} draws nothing`
 		elseif #deed.Sounds == 0 then
 			return `{id} is silent`
-		elseif (move.Hit or move.Hits) and deed.Damage <= 0 then
+		elseif (move.Hit or move.Hits) and deed.Damage <= 0 and not HARMLESS[id] then
 			return `{id} hurts nobody`
 		end
 		return nil

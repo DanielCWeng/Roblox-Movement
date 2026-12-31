@@ -45,6 +45,7 @@ export type Fight =
 	| { Kind: "Show", Fighter: number, Cast: number, Cue: string, Data: { [string]: any }? }
 	| { Kind: "Say", Fighter: number, Line: string } -- a key of Character.Lines, or "Meets/<Id>"
 	| { Kind: "Dash", Fighter: number, Dash: string, Direction: Vector3, At: number } -- "Side", "Back", "Front", "Chase"
+	| { Kind: "AirJump", Fighter: number, Direction: Vector3 } -- the second jump; flat, zero without a stick
 	| { Kind: "Push", Fighter: number, Push: Push } -- so that others draw the same flight
 	| { Kind: "Time", Fighters: { number }, Rate: number, Seconds: number, At: number } -- slow motion; 0 = hitstop; 0 seconds: as fast as ever again
 	| { Kind: "Ragdoll", Fighter: number, On: boolean, Frames: number }

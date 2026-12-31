@@ -108,6 +108,9 @@ local function look(body: Body)
 	-- Fast downwards with the floor under the feet is a slope or a staircase, not a fall.
 	local grounded = math.abs(speed) < LANDED or onFloor(body)
 	if not grounded then
+		if speed > LANDED then
+			watch.Falling, watch.Top = false, height -- a second jump has ended the fall
+		end
 		watch.Falling = watch.Falling or speed < -FALLING
 	else
 		if watch.Falling and Bodies.time(body) > watch.Busy then

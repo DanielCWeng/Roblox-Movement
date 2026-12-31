@@ -14,6 +14,10 @@ return Types.character({
 	Sprint = 29,
 	Colors = { Main = { 110, 230, 215 }, Accent = { 255, 190, 70 }, Ink = { 14, 20, 30 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Already Upstairs",
+		Hint = "Jump again in the air: what you see down there is where he was.",
+	},
 	Passive = {
 		Name = "Time Edge",
 		Hint = "He has already moved: the first punch of an enemy's string misses him. Comes back after 15 seconds.",
@@ -399,6 +403,7 @@ return Types.character({
 		Fischer = "Shuffled pieces? I like shuffled pieces.",
 		Niemann = "Okay, that entrance was good.",
 		Hikaru = "I'm better at being me.",
+		Polgar = "Okay, she's actually fast.",
 	},
 	Emotes = {
 		{ Id = "ArrowDoodle", Name = "Just One Arrow", Hint = "It is never just one." },

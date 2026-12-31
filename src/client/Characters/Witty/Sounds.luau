@@ -76,6 +76,7 @@ return {
 	},
 
 	-- His hands, and what is in them.
+	AirJump = fight(slide(1.1, 2.3, 6, 0.26, 0.32), 90, 0.04),
 	KnightCaught = fight({ { Ids = wood, Pitch = 1.7, Volume = 0.6 } }, 60),
 	Kiss = fight({ { Ids = click, Pitch = 2.4, Volume = 0.5 }, { Ids = swing, Pitch = 2.8, Volume = 0.2 } }, 60),
 	Hoof = fight({

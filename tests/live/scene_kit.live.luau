@@ -121,7 +121,7 @@ return function(T)
 	end)
 
 	T.describe("the way back", function()
-		for _, owner in { "Shared", "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann" } do
+		for _, owner in { "Shared", "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann", "Polgar" } do
 			if ONLY and ONLY ~= owner then
 				continue
 			end
@@ -193,7 +193,7 @@ return function(T)
 			for _ = 1, 40 do
 				arena:frames(1)
 				clashed = arena:run(function()
-					return cuts.clash(a, b)
+					return cuts.clash(a, b, "M1_1")
 				end)
 				if clashed then
 					break

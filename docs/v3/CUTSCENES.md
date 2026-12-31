@@ -74,6 +74,10 @@ Seconds, before (measured on 30-12, without the hand-back) and now, and what som
 | Cold Warrior · Six-Nil | 3.25, 4, 0.65 | 4.8 / 2.7, 3, 1.47 | He sends the cameras away. The jacket comes off. 6 to 0 |
 | Cold Warrior · Not My Board | 4.9, 5, 0.82 | 5.8 / 2.5, 4, 1.32 | A door in somebody else's world. Where he walks the floor is wood. The owner can't be heard. Nothing here applies to him |
 | Cold Warrior · Standing Ovation | 4.8, 5, 0.8 | 5 / 2.65, 3, 1.53 | A queen, thrown like a spear. One stands up, then all. He nods |
+| Crown Taker · The Hall of Kings | new | 8.4 / 2.85, 5, 1.53 | She is pulled up out of the street. Through a crown. Kings as tall as houses. She sits on one of them. You are on the floor |
+| Crown Taker · Twelve and a Half | new | 4.4 / 2.7, 3, 1.33 | Thirteen against one. Twelve and a half of them. She is happy with that |
+| Crown Taker · Check | new | 4.3 / 2.6, 3, 1.3 | A thread, and nobody there. She comes from above. Their crown is hers |
+| Crown Taker · The thirteenth round | new | 5.1 / 2.8, 4, 1.18 | Half a point is missing. Every thread ends in you. One straight line. Gold |
 | Two Boards | 4.22, 4, 0.84 | 5.55 / 2.6, 3, 1.7 | Both do it at once. Two worlds meet and neither gives way. Now fists |
 | One Board | 1.95, 2, 0.65 | 3.1 / 2.55, 2, 1.38 | One gives. The other's world folds over it |
 | Double King Walk | 5.55, 6, 0.79 | 6.85 / 2.9, 4, 1.61 | Two kings, very serious. Too serious. They dance. A draw |
@@ -169,6 +173,7 @@ Each owner builds only his own half (`World.Side`): five halves make all ten pai
 | Mad laughter, flooded ground, creatures | Shadows, dogs, frogs, ink | Ship, crop circle, ghost knights |
 | Fast opening, rules, near miss, unstoppable music | Gambling machines, trains, dancing | Tournament show, coaster, four rounds |
 | A friendly place that judges you | Railway station, home town | The stream studio |
+| Fighters on cables among giants | Uniform, gas, tanks, straps, walls round a town, names, poses | Thread on two chess reels, a scarf, kings as tall as houses |
 | The intruder nobody senses | Chains, worm, scar, bare torso | A door, a grey suit, an empty chair |
 
 Names from the anime appear nowhere, not even in names of files that reach the client. Nothing in the Wild Card's or Bored King's scenes refers to the 2022 affair, "for no reason" least of all. No gambling machine, no imitation of a real voice.

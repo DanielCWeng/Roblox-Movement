@@ -39,6 +39,16 @@ Feel.Jump = {
 	HardLandingStuds = 14, -- falls higher than this land in a crouch, or a roll if you are moving
 	HardLandingFrames = 10,
 	RollKeepsSpeed = true,
+	-- The second jump, in the air. It ends a fall, and the stick turns the flight.
+	Air = {
+		PerJump = 1, -- between two floors, like the dash
+		Power = 40.5, -- 4.2 studs: 85 % of the first
+		TurnShare = 0.7, -- this much of the speed goes where the stick points; the rest keeps its way
+		LandingFrames = 5, -- a press this short before the floor waits for it and is a jump from the ground
+		Fov = 3, -- degrees the view opens for a moment
+		CameraLag = 0.35, -- share of the leap that the view stays behind at first, and comes after softly
+		CameraLagSharpness = 9,
+	},
 }
 
 -- Sprinting into something low goes over it without a key press. Off during fights in a duel arena or a domain.
@@ -103,6 +113,11 @@ Feel.M1 = {
 			Grounded = true,
 			Stop = 9,
 			Hop = { Frames = 15, Distance = 2, Height = 2 },
+			-- Then straight down with the fists ahead, from as high as two jumps go. The blow stays open longer than the
+			-- way down takes: the server sees a player's body land a few frames after the button that sent it there.
+			Dive = { Speed = 90, Forward = 6 },
+			Active = 12,
+			Recovery = 16,
 		},
 	},
 	RisingMinSpeed = 1,
@@ -156,6 +171,23 @@ Feel.Dash = {
 	NoDirection = "Front",
 	PerJump = 1, -- dashes in the air; they stop a rise, then you fall as usual
 	CancelStartupFrames = 6, -- a side or back dash may cancel the first frames of your own M1 or skill
+}
+
+-- Aiming a cord (Control/Grip) and checking it (server). How it swings is in the move that throws it (Core/Rope).
+Feel.Cord = {
+	-- Lines felt from the body when the middle of the screen has nothing to swing from: degrees over the horizon, one row a
+	-- frame, and degrees to the sides of where the camera looks.
+	Rises = { 14, 26, 40, 54, 68 },
+	Asides = { -32, -16, 0, 16, 32 },
+	BestRise = 42, -- the angle that makes the best swing; looking higher asks for a higher place
+	RiseWeight = 0.5, -- degrees too high or too low count half as much as degrees to the side
+	LongEnough = 45, -- studs: longer cords swing further, up to here
+	LengthWeight = 0.3, -- degrees a stud of it is worth
+	KeepDegrees = 14, -- so much better something else has to be before the mark moves
+	MostDegrees = 34, -- further off than this isn't where anybody looked
+	TaggedDegrees = 26, -- places put up for it: this far from the middle of the screen
+	Slack = 10, -- studs a body may be elsewhere on the server
+	AfterSeconds = 1.1, -- how long the speed of a swing is still allowed after it
 }
 
 Feel.PerfectDodge = {
@@ -257,6 +289,15 @@ Feel.MoveBudget = {
 	DebtStuds = 25, -- this far beyond everything allowed is no accident
 	FreeRise = 60, -- studs per second upwards that never count: jumps, steps, ragdolls
 	AfterCorrectionSeconds = 0.6,
+	-- Upwards: one jump, one more in the air, a climb beside a wall, and whatever the server lifts them.
+	Rise = {
+		Slack = 2,
+		GraceSeconds = 0.6, -- so long the button may arrive after the body that has already jumped
+		MemorySeconds = 0.35,
+		LiftSeconds = 1.5,
+		FloorStuds = 2.6, -- the lowest point of a jump on the spot is seldom seen: this near was on the floor
+		WallStuds = 3,
+	},
 }
 
 Feel.Camera = {

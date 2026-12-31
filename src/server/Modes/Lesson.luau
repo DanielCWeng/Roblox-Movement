@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Lesson: one learner, one king of their own, eight steps. docs/v3/GAME.md, section 8; the steps are listed in
+	Lesson: one learner, one king of their own, nine steps. docs/v3/GAME.md, section 8; the steps are listed in
 	Config.Game.Tutorial. It happens in the middle of the running town: nobody can hit the learner, and they can hit nobody else.
 ]]
 
@@ -195,6 +195,13 @@ end
 function Lesson.awakened(fighter: Fighter)
 	local lesson = byFighter(fighter)
 	if lesson and idOf(lesson) == "Awaken" then
+		progress(lesson, 1)
+	end
+end
+
+function Lesson.airJumped(fighter: Fighter)
+	local lesson = byFighter(fighter)
+	if lesson and lesson.Learner == fighter and idOf(lesson) == "AirJump" then
 		progress(lesson, 1)
 	end
 end

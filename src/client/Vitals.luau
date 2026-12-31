@@ -160,7 +160,7 @@ local function slot(button: string): Slot?
 	local whole = body.Character.Moves[key]
 	return {
 		Move = meaning.Move,
-		Name = Names.text(move.Name),
+		Name = move.Tag or Names.text(move.Name),
 		Labels = move.Labels or {},
 		ReadyIn = Cooldowns.remaining(Own.Cooldowns, key, Own.time()),
 		Cooldown = (whole and whole.Cooldown) or move.Cooldown or 0,

@@ -14,6 +14,10 @@ return Types.character({
 	Sprint = 28,
 	Colors = { Main = { 178, 190, 202 }, Accent = { 122, 82, 52 }, Ink = { 34, 38, 46 } },
 	Meter = "Score",
+	SecondJump = {
+		Name = "Reserved Square",
+		Hint = "Jump again in the air: one square, lit for as long as he needs it.",
+	},
 	Passive = {
 		Name = "One Against All",
 		Hint = "No bar, just a score: a knockdown is one point, a K.O. two, six awaken him. Every hit in a row makes the next one harder, up to twenty; the first one he takes wipes the slate. Domains can't see him for 12 seconds.",
@@ -290,8 +294,8 @@ return Types.character({
 			Hint = "The same lunge. Press again, up to three times, and turn between them.",
 			Kind = "BestAndBest",
 			Startup = 10,
-			Active = 8,
-			Recovery = 16,
+			Active = 11, -- 3 longer than the way: on the server a player's body arrives late
+			Recovery = 13,
 			Cooldown = 12,
 			Hit = {
 				Damage = 6,
@@ -310,8 +314,8 @@ return Types.character({
 			Hint = "And the same again.",
 			Kind = "BestAndBest",
 			Startup = 9,
-			Active = 8,
-			Recovery = 16,
+			Active = 11,
+			Recovery = 13,
 			Hit = {
 				Damage = 6,
 				Stun = 44,
@@ -328,8 +332,8 @@ return Types.character({
 			Hint = "The line closes.",
 			Kind = "BestAndBest",
 			Startup = 10,
-			Active = 8,
-			Recovery = 18,
+			Active = 11,
+			Recovery = 15,
 			Hit = {
 				Damage = 6,
 				Down = 50,
@@ -463,6 +467,7 @@ return Types.character({
 		Witty = "Whatever you are, sit still.",
 		Hikaru = "Slow down. It's correct at any speed.",
 		Fischer = "There's only one chair.",
+		Polgar = "Fine. No odds this time.",
 	},
 	Emotes = {
 		{ Id = "Blackboard", Name = "Under the Blackboard", Hint = "He sits down under it and has had enough." },

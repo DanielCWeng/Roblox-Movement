@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Characters: all six on the shelf under the lamp; the chosen one steps forward and says something. Beside them who that
+	Characters: everybody on the shelf under the lamp; the chosen one steps forward and says something. Beside them who that
 	is and what they can do, and every move is shown on the figure when one points at it. Fight changes at once.
 
 	It opens before the server has answered. Only Fight needs the server, and that button says how long a fight still keeps
@@ -42,6 +42,8 @@ local LESSON = -1 -- instead of the seconds a fight still lasts
 local HEAD = 122
 local HEAD_COMPACT = 92
 local HEAD_NARROW = 68
+local THUMB = 44 -- smaller than this nobody hits with a thumb: then they stand in two rows
+local ROWED = 48 -- and may be this large
 local NAMED = 76 -- from this width on there is room for a name under the emblem
 local NAME_HIGH = 20
 local STATS_HIGH = 64
@@ -66,23 +68,33 @@ local function speak(character: any)
 	)
 end
 
--- Six emblems to choose from: always there, so that one can go straight to anybody.
+-- An emblem for everybody: always there, so that one can go straight to anybody.
 local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pick: (string) -> ())
 	local all = CharacterData.all()
 	local gap = if page.Shape.Compact then 6 else 10
-	local size = math.min((at.Free.Width - (#all - 1) * gap) / #all, if page.Shape.Compact then 52 else 104)
-	size = math.floor(size)
-	local whole = #all * size + (#all - 1) * gap
+	local perRow = #all
+	local function fits(): number
+		return math.floor((at.Free.Width - (perRow - 1) * gap) / perRow)
+	end
+	local size = math.min(fits(), if page.Shape.Compact then 52 else 104)
+	if size < THUMB then
+		perRow = math.ceil(#all / 2)
+		size = math.min(fits(), ROWED)
+	end
+	local rows = math.ceil(#all / perRow)
 	local named = size >= NAMED
 	local high = if named then 68 + NAME_HIGH else math.min(size, 68)
 	for i, character in all do
 		local isChosen = character.Id == chosen
+		local row = math.floor((i - 1) / perRow)
+		local inRow = math.min(perRow, #all - row * perRow)
+		local x = ((i - 1) % perRow - inRow / 2) * (size + gap) + gap / 2
 		local tile = Tile.new({
 			Parent = page.Root,
 			Name = `Pick{character.Id}`,
 			Chosen = isChosen,
 			AnchorPoint = Vector2.new(0, 1),
-			Position = UDim2.fromOffset(at.Free.X - whole / 2 + (i - 1) * (size + gap), at.Free.Y),
+			Position = UDim2.fromOffset(at.Free.X + x, at.Free.Y - (rows - 1 - row) * (high + gap)),
 			Size = UDim2.fromOffset(size, high),
 			OnPress = function()
 				pick(character.Id)

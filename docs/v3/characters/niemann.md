@@ -22,7 +22,7 @@ people are against him the better his evening gets. Funny because he means it.
 | Props | A gold lanyard with a tournament pass: WILD CARD, and under it PLAYER until he draws a card (never dots or a question mark there: people read an accusation into them), folding demonstration boards, a stand microphone that is always where he needs it |
 | Hair and face | **A mop of brown curls** that covers the ears and falls into his forehead, wide rather than round; low brows, half-lowered lids, a small sullen mouth, two days of stubble. No glasses |
 | Colours | Marquee gold and raspberry on deep violet |
-| Silhouette | The mop, wide collar, one hand out as if presenting something. The most open pose of the six |
+| Silhouette | The mop, wide collar, one hand out as if presenting something. The most open pose of the seven |
 | Awakened | Blazer over the shoulders like a cape, a ring of marquee bulbs behind him, gold rim light wherever he goes |
 
 ## Body language

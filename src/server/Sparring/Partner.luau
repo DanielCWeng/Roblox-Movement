@@ -17,6 +17,7 @@ local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
+local Ground = require("../Body/Ground")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local MoveReach = require("@game/ReplicatedStorage/Shared/Core/MoveReach")
 local Moves = require("../Fight/Moves")
@@ -209,6 +210,7 @@ local function view(partner: Partner, target: Fighter): SparringBrain.View
 		skills = skillsOf(own),
 		selfMayChain = Moves.mayCancel(own, "Skill"),
 		targetOpenSeconds = openFor,
+		selfAirborne = Ground.isAirborne(own),
 		awakenWithin = awakenWithin(own),
 	}
 end
@@ -243,6 +245,12 @@ local function carryOut(partner: Partner, target: Fighter, command: SparringBrai
 		Driver.press(own, "M1")
 	elseif kind == "Skill" then
 		Driver.press(own, command.Button)
+	elseif kind == "Jump" then
+		if Ground.isAirborne(own) then
+			Driver.jumpAgain(own)
+		else
+			Driver.jump(own)
+		end
 	elseif kind == "Awaken" then
 		Driver.press(own, "Awaken")
 	elseif kind == "Block" then

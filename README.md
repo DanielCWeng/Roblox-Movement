@@ -1,6 +1,6 @@
 # Chess Shenanigans (working title)
 
-A Roblox battlegrounds game: anime fighting with chess personalities, on a table where a chess set has come to life. Six characters, free roam, duels, shift lock, domains with full cutscenes.
+A Roblox battlegrounds game: anime fighting with chess personalities, on a table where a chess set has come to life. Seven characters, free roam, duels, shift lock, domains with full cutscenes.
 
 **Core rule: copy the control feel, change the flavour.** Each character follows a type that anime players already know (brawler, summoner, untouchable speedster, final boss, assassin without powers, gambler). Buttons sit where they expect them. Names, pictures and jokes come from chess. Every move
 tells something the person is really known for.
@@ -12,6 +12,7 @@ tells something the person is really known for.
 | [Knight Visitor](docs/v3/characters/witty.md) | Summoner | 3 |
 | [Wild Card](docs/v3/characters/niemann.md) | Showman | 3 |
 | [Cold Warrior](docs/v3/characters/fischer.md) | Assassin | 4 |
+| [Crown Taker](docs/v3/characters/polgar.md) | Attacker | 4 |
 | [Quick Draw](docs/v3/characters/hikaru.md) | Speed | 5 |
 
 ## Playing it in Roblox Studio
@@ -32,6 +33,7 @@ You then stand in a town on a chess table. A lone king on the Board lets you hit
 | | Keyboard and mouse | Gamepad | Touch |
 |---|---|---|---|
 | Walk; run by keeping on | W A S D | Left stick | Left thumb |
+| Jump; once more in the air | Space | A | Button |
 | Punch (hold) | Left click | RT | Big button |
 | Block; just before a hit: parry | F | LT | Button |
 | Dash; when knocked down: escape | Q | B | Button |

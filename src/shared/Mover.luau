@@ -9,8 +9,10 @@
 ]]
 
 local Config = require("./Config")
+local Cords = require("./Cords")
 local Footing = require("./Footing")
 local Paths = require("./Core/Paths")
+local Rope = require("./Core/Rope")
 local Turning = require("./Core/Turning")
 
 export type Options = {
@@ -32,8 +34,9 @@ export type Mover = {
 	Grounded: boolean, -- the feet follow the floor, over steps and down slopes as well
 	step: (Mover, dt: number, rate: number, walking: Vector3) -> (),
 	play: (Mover, path: Paths.Path, direction: Vector3, options: Options?) -> (),
-	stop: (Mover, reason: string?) -> (),
-	jump: (Mover, power: number) -> (),
+	swing: (Mover, at: Vector3, rules: Rope.Rules, direction: Vector3, options: Options?) -> (),
+	stop: (Mover, reason: string?, jumps: boolean?) -> (), -- jumps: pushed off a cord, not just let go
+	jump: (Mover, power: number, flat: Vector3?) -> (),
 	speed: (Mover) -> Vector3,
 	destroy: (Mover) -> (),
 }
@@ -82,6 +85,7 @@ function Mover.new(root: BasePart, humanoid: Humanoid): Mover
 			due = nil :: Vector3?, -- where the last step along the path should have brought the body
 			behind = Vector3.zero, -- how far it has been kept from there since the path began: X ahead, Y up
 			left = nil :: Vector3?, -- what the body keeps when the path is over
+			rope = nil :: Rope.Rope?, -- it hangs on a cord
 		}, Mover) :: any
 	) :: Mover
 end
@@ -132,21 +136,36 @@ function Mover.play(self: any, path: Paths.Path, direction: Vector3, options: Op
 		else 0
 end
 
-function Mover.stop(self: any, reason: string?)
+-- Hangs on a cord that is caught at this place, until something else comes or it is stopped.
+function Mover.swing(self: any, at: Vector3, rules: Rope.Rules, direction: Vector3, options: Options?)
+	local flat, now = self:speed(), self.root.AssemblyLinearVelocity
+	local speed = Vector3.new(flat.X, now.Y, flat.Z)
+	self:play(Cords.SWING, direction, options)
+	self.rope = Cords.catch(self.root, self.humanoid, at, rules, speed, self.Direction)
+	self.Grounded = false
+end
+
+function Mover.stop(self: any, reason: string?, jumps: boolean?)
 	local path = self.Path
 	if path then
-		if path.Mode ~= "Add" then
+		if self.rope then
+			local x, y, z = Rope.leave(self.rope, jumps == true)
+			self.left = Vector3.new(x, y, z)
+			self.root.AssemblyLinearVelocity = self.left
+			self.rope = nil
+		elseif path.Mode ~= "Add" then
 			self.left = Vector3.zero -- the feet start from a stand, not from the speed of the dash
 		end
 		finish(self, reason or "Stopped")
 	end
 end
 
-function Mover.jump(self: any, power: number)
+-- flat: the speed along the floor from now on; without it that stays as it is.
+function Mover.jump(self: any, power: number, flat: Vector3?)
 	local root = self.root
-	local speed = root.AssemblyLinearVelocity
+	local speed = if flat then flat + self.ride else root.AssemblyLinearVelocity
 	root.AssemblyLinearVelocity = Vector3.new(speed.X, power, speed.Z)
-	self.Grounded, self.pulled = false, false
+	self.Grounded, self.pulled, self.fall = false, false, nil
 end
 
 -- The body's speed; right after a path, the speed that is left of it.
@@ -317,6 +336,13 @@ function Mover.step(self: any, dt: number, rate: number, walking: Vector3)
 			self.floating = (Footing.below(self.root, self.humanoid, 1.5) == nil)
 		end
 		self.fall = nil
+		if self.rope then
+			local wish = if self.options.Drift then self.options.Drift() else Vector3.zero
+			self.ride = Vector3.zero
+			self.Frame += dt * rate * Config.Feel.FPS
+			drive(self, Cords.step(self.rope, self.root, self.humanoid, wish, dt * rate) * rate, false)
+			return
+		end
 		follow(self, path, dt, rate, walking)
 		return
 	end

@@ -31,6 +31,8 @@ export type Playing = {
 	StartedAt: number, -- the body's own time
 	Maid: ClientTypes.Maid,
 	Ghost: number, -- frame of the next afterimage
+	Began: string, -- the move it was at first
+	Guessed: string?, -- what it has turned into here before the server said so
 }
 
 local FPS = 60
@@ -143,6 +145,7 @@ function Casts.begin(body: Body, id: number, moveId: string, startup: number?, t
 		StartedAt = Bodies.time(body),
 		Maid = Trove.new() :: any,
 		Ghost = if move.IFrames then move.IFrames.From else math.huge,
+		Began = moveId,
 	}
 	byId[id], byBody[body] = playing, playing
 	show(playing, move.Startup, target)

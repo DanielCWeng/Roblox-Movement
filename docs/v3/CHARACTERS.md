@@ -1,12 +1,12 @@
-# Characters: the rules all six share
+# Characters: the rules all of them share
 
 One page per character, with its look, its moves shot by shot and its numbers:
-[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md)
+[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md) · [Polgar](characters/polgar.md)
 
 The numbers live in `src/shared/Characters/<Id>.luau`. The tables on the pages are written from them by
 `lune run scripts/kit_tables`; never edit a table by hand. Rules shared by everybody are in `Config/Fight.luau` and
 `Config/Feel.luau`. Tests check every kit: combos connect, nothing unblockable comes out too fast, no real names in the
-public version, all six within 12 % of each other on paper.
+public version, all seven within 12 % of each other on paper.
 
 ## 1. The cast
 
@@ -17,6 +17,7 @@ public version, all six within 12 % of each other on paper.
 | Witty | **Knight Visitor** | Witty Alien | Summoner | Shadow summoner with one giant summon | 3 |
 | Niemann | **Wild Card** | Hans Niemann | Showman | The showman who can't be killed while the applause lasts | 3 |
 | Fischer | **Cold Warrior** | Bobby Fischer | Assassin | The man without a power who walks into domains | 4 |
+| Polgar | **Crown Taker** | Judit Polgár | Attacker | The one on cables: never on the ground, never waiting | 4 |
 | Hikaru | **Quick Draw** | Hikaru Nakamura | Speed | The untouchable one | 5 |
 
 - **Names.** `Names.Mode` in `shared/Names.luau` is `"Parody"`. Nothing shown to a player may contain an id or a real name
@@ -110,6 +111,7 @@ Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
 | The Endgame | Magnus | 20 s | Every 4 s a skill is traded off; the floor shrinks from 60 to 35 studs | Hit him with a finisher, a skill or a parry to win one back; use a skill before it is taken |
 | One Plus Zero | Hikaru | 12 s | Everybody has a one-minute clock running six times too fast. Acting stops yours and starts theirs. At zero you freeze for 1.5 s and lose 12, once | Act, always. Standing still for 1.5 s freezes you for half a second |
 | All the Stars Aligned | Niemann | 40 s | Four rounds of 10 s. Two different skills win him one, and with it the show: a longer, stronger awakening. Two stops win you one. Four lost still pay him a little | Stop his show moves: block, parry, hit him out of them |
+| The Hall of Kings | Polgar | 14 s at most | Seven giant kings with threads from crown to crown: she swings, the others stay on the floor. Each hit of hers fells a king and makes the floor smaller (48 to 22 studs); the last one falls into the middle for 9 and ends it | Parry: one king stands up again. Block the last one. Fight on the ground: she has to come down to hit |
 | (none) | Fischer | | He walks into other people's | |
 
 **Two Boards, the clash.** Two owners finish a cast within 1.25 s and 40 studs of each other. 15 s, fists only, no
@@ -146,7 +148,7 @@ line in a subtitle; there are no imitated voices.
 
 - Aim: everybody wins 45 to 55 % against the field with equal players; no pairing worse than 40 to 60.
 - Easy characters win by being reliable, hard ones by having answers. Difficulty never buys more damage.
-- On paper (`tests/specs/balance.spec.luau`) all six are within 10 % of the middle. That only catches a number that got out of hand:
+- On paper (`tests/specs/balance.spec.luau`) all seven are within 10 % of the middle. That only catches a number that got out of hand:
   the worth of pulls and dodges in it is a guess.
 - Simulated: `lune run tests/stress/fights 3 21 all Hard 0` lets the sparring brain play every pairing. Last run, 45 fights with
   empty meters: Hikaru and Fischer won 60 %, Witty 53, Gotham 47, Niemann 40, Magnus 33; half of the K.O.s came within 37 s, nine

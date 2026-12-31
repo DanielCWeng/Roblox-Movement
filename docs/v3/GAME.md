@@ -116,6 +116,7 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
 Every learner gets a king of their own on one of six spots of the Board. You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
 
+- **First steps** (`Config.Game.FirstSteps`, `server/Modes/FirstStepsSystem`): knock somebody out 50 Pawns, awaken 50, open your inside or play your ultimate 100, win as somebody else 50, beat a partner on the last step of the ladder 150. Each once, in any order; not in the lesson, a bay or a private server with changed rules. The strip at the top (`Screens/NextStep`) shows the first one that is open and points to the nearest partner. Today's tasks stay out of sight until four are done.
 ## 9. What stays
 
 - **Rank** from K.O.s: Pawn 0, Knight 50, Bishop 200, Rook 500, Queen 1000, King 2500, Grandmaster 10 000. Shown as a piece next to the name.
@@ -152,6 +153,8 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Touch | device Touch | Buttons, and the editor for moving them |
 | Reticle | lock, gamepad | Reticle, sign over the lock-on target |
 | WorldTags | always | Name plates, health, badges, damage numbers, edge arrow to the crown |
+| NextStep | Playing, until the first steps are done | One line: get even, or the next of the first steps; a sign on the edge of the screen shows the way |
+| KnockoutStamp | you knock somebody out in town | "K.O." or "Even", for 1.5 s; other big words wait |
 | Nearby | somebody one could ask or join | The key E over them: tap joins the emote, hold asks for a duel. On touch two tiles. With a gamepad one asks in the list of players |
 | Subtitles | always | Lines, scene titles, letterbox bars |
 | Announce | events | Streaks, district names (first time only), Express warning, ends of domains |
@@ -229,7 +232,7 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Passes | Those that exist, bought or not |
 | Closing | Server time at which this server stops |
 
-Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?, Id, Name}, `Secret` {Id, Found, Of}, `Badge` {Id, Name}, `Streak` {Name, Count}, `Crown` {Name, On}, `Offer` {} (tutorial), `Error` {Text}. Reasons of `Rewards`: Knockout, Assist, Bounty, DuelWin, DuelLoss, Task, LevelUp, Secret, Tutorial, FirstDay, Bought. `Streak` and `Crown` also carry UserId.
+Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?, Id, Name}, `Secret` {Id, Found, Of}, `Badge` {Id, Name}, `Streak` {Name, Count}, `Crown` {Name, On}, `Offer` {} (tutorial), `Error` {Text}. Reasons of `Rewards`: Knockout, Partner, FirstStep, Assist, Bounty, DuelWin, DuelLoss, Task, LevelUp, Secret, Tutorial, FirstDay, Bought. `Streak` and `Crown` also carry UserId.
 
 **Requests with `ClientState.ask(name, value)`.** The server answers with changed fields or an `Error` toast. Unknown names and impossible wishes are ignored.
 

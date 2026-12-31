@@ -116,6 +116,7 @@ Game.Duel = {
 Game.Xp = {
 	Knockout = 50,
 	Assist = 20,
+	Partner = 25, -- a partner made of clockwork; counts fully as often as the same player does
 	DuelWin = 120,
 	DuelLoss = 40,
 	Task = 150,
@@ -129,6 +130,7 @@ Game.Xp = {
 Game.Pawns = {
 	Knockout = 5,
 	Assist = 2,
+	Partner = 3,
 	DuelWin = 15,
 	DuelLoss = 5,
 	Task = 50,
@@ -152,6 +154,18 @@ Game.Tasks = {
 	{ Id = "Streak", Text = "Reach a streak of 4", Goal = 4 },
 }
 Game.TasksPerDay = 3
+
+--[[
+	The first evening: something to go for from the first minute on, one after the other in the strip at the top. Each is
+	done once and paid once, in any order. Today's tasks only show up when these are over. The words: Screens/Words.
+]]
+Game.FirstSteps = {
+	{ Id = "Knockout", Pawns = 50 },
+	{ Id = "Awaken", Pawns = 50 },
+	{ Id = "Inside", Pawns = 100 },
+	{ Id = "Another", Pawns = 50 }, -- a K.O. with a second character
+	{ Id = "Strongest", Pawns = 150 }, -- a K.O. against a partner on the last step of the ladder
+}
 
 --[[
 	The Pawn Shop sells the things in Config.Goods for Pawns, the currency you earn by playing. What costs Robux has no
@@ -288,6 +302,8 @@ Game.NewProfile = {
 	Owned = {} :: { string },
 	Worn = {} :: { [string]: string }, -- kind of goods to id; costume colours by "CostumeColors/<character>"
 	Wheel = { "Wave", "Bow", "Clap", "Handshake" },
+	FirstSteps = {} :: { string }, -- of Game.FirstSteps, by id
+	FirstWith = "", -- the character of the first K.O.
 	Tasks = { Day = 0, Progress = {} :: { [string]: number }, Paid = {} :: { string } },
 	Badges = {} :: { string },
 	Secrets = {} :: { string },

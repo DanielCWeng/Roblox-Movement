@@ -22,6 +22,7 @@ type Session = Sessions.Session
 
 local Game = Config.Game
 local STREAKS = Game.Streaks
+local CLOCKWORK = 0 -- the user id of all partners together
 
 local Progress = {
 	StreakReached = Signal.new() :: Signal.Signal<Player, number>, -- one of those that are announced
@@ -88,29 +89,37 @@ local function allSix(data: Profiles.Data): boolean
 	return true
 end
 
-local function shareOf(winner: Player, victim: Player): number
+local function shareOf(winner: Player, victim: number): number
 	local people = beaten[winner] or {}
 	beaten[winner] = people
-	local times = people[victim.UserId] or {}
-	people[victim.UserId] = times
+	local times = people[victim] or {}
+	people[victim] = times
 	return Payout.share(times, os.clock(), Game.Xp)
 end
 
--- victim nil: a partner made of clockwork. That counts for the tasks, nothing else.
-function Progress.knockout(session: Session, character: string, victim: Player?)
+-- A partner made of clockwork: tasks and a little pay, but no rank, no streak and nothing on the boards.
+function Progress.partner(session: Session, character: string)
 	local player = session.Player
 	Daily.count(player, "Knockouts", 1)
 	Daily.count(player, "Characters", 1, character)
-	if not victim then
-		return
+	if Private.counts() then
+		local share = shareOf(player, CLOCKWORK)
+		Profiles.give(player, { Pawns = Game.Pawns.Partner * share, Xp = Game.Xp.Partner * share, Reason = "Partner" })
+		Badges.give(player, "FirstKnockout")
 	end
+end
+
+function Progress.knockout(session: Session, character: string, victim: Player)
+	local player = session.Player
+	Daily.count(player, "Knockouts", 1)
+	Daily.count(player, "Characters", 1, character)
 	session.Knockouts += 1
 	longer(session)
 	Look.refresh(player)
 	if not Private.counts() then
 		return
 	end
-	local share = shareOf(player, victim)
+	local share = shareOf(player, victim.UserId)
 	Profiles.give(player, { Pawns = Game.Pawns.Knockout * share, Xp = Game.Xp.Knockout * share, Reason = "Knockout" })
 	Badges.give(player, "FirstKnockout")
 	if share < 1 then

@@ -151,6 +151,7 @@ Words.Secrets = {
 } :: { [string]: string }
 Words.Reasons = {
 	Knockout = "K.O.",
+	Partner = "Clockwork beaten",
 	Assist = "Assist",
 	DuelWin = "Duel won",
 	DuelLoss = "Duel played",
@@ -160,7 +161,35 @@ Words.Reasons = {
 	Secret = "Secret found",
 	Tutorial = "Lesson finished",
 	Bounty = "Streak ended",
+	FirstStep = "First steps",
 } :: { [string]: string }
+
+-- The strip that says what to do now. {Button}: its key, or its name on touch. Now: once the bar is there.
+Words.FirstSteps = {
+	Knockout = "Knock somebody out",
+	Awaken = "Hit and get hit: fill the tall bar",
+	Inside = "Awaken again and press {Awaken} twice",
+	Another = "Win a fight as somebody else: {Characters}",
+} :: { [string]: string }
+Words.FirstStepsNow = {
+	Awaken = "Your bar is full: press {Awaken}",
+	Inside = "Stand close to somebody and press {Awaken}",
+}
+function Words.strongest(rung: number, of: number): string
+	return if rung < of
+		then `Beat clockwork {rung} of {of}. It gets stronger`
+		else `Beat clockwork {of} of {of}, the strongest`
+end
+function Words.stepDone(pawns: number): string
+	return `Done. +{pawns} Pawns`
+end
+function Words.getEven(name: string): string
+	return `Get even with {name}`
+end
+
+-- When you knock somebody out
+Words.KnockoutStamp = "K.O.!"
+Words.EvenStamp = "Even!"
 
 -- K.O. card
 Words.KnockedOut = "0-1"

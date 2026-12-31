@@ -13,6 +13,7 @@ local KeyCap = require("./Kit/KeyCap")
 local LeftEdge = require("./Shared/LeftEdge")
 local Look = require("./Kit/Look")
 local Mine = require("./Shared/Mine")
+local NextStep = require("./NextStep")
 local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
 local Numbers = require("./Shared/Numbers")
@@ -62,7 +63,8 @@ function Corner.start()
 	end
 	ClientState.Changed:Connect(function(field)
 		if field == "Tasks" then
-			todayUntil = os.clock() + TODAY_SECONDS
+			-- One goal at a time: somebody new has the strip at the top.
+			todayUntil = if NextStep.isNew() then 0 else os.clock() + TODAY_SECONDS
 		elseif field == "Profile" then
 			local new = Mine.get("Pawns")
 			if pawns and pawns ~= new then

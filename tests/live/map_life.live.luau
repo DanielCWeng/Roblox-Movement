@@ -91,42 +91,42 @@ return function(T: any)
 	end
 
 	T.describe("breaking", function()
-		T.it("a skill breaks a crate, everybody sees it go, and it comes back", function()
-			local crate = thing("RowCrate2")
-			local at = crate.Middle.Position
+		T.it("a skill breaks a table, everybody sees it go, and it comes back", function()
+			local seat = thing("CafeTable2")
+			local at = seat.Middle.Position
 			stand(ann, at.X, at.Z + 6)
-			T.truthy(seenBy(ben, "RowCrate2"), "it isn't there to begin with")
+			T.truthy(seenBy(ben, "CafeTable2"), "it isn't there to begin with")
 			arena:run(function()
 				arena:get("World.Place").breakAt(at, 2, 1, nil)
 			end)
 			arena:frames(12)
-			T.falsy(breaks.isWhole(crate))
-			T.falsy(seenBy(ben, "RowCrate2"), "Ben still sees it")
+			T.falsy(breaks.isWhole(seat))
+			T.falsy(seenBy(ben, "CafeTable2"), "Ben still sees it")
 			-- Somebody stands where it was: it waits.
 			stand(ann, at.X, at.Z)
 			arena:frames(60 * (RETURN + 1))
-			T.falsy(breaks.isWhole(crate), "it came back into somebody")
+			T.falsy(breaks.isWhole(seat), "it came back into somebody")
 			stand(ann, at.X, at.Z + 12)
 			arena:frames(20)
-			T.truthy(breaks.isWhole(crate), "it doesn't come back")
-			T.truthy(seenBy(ben, "RowCrate2"), "Ben doesn't see it again")
+			T.truthy(breaks.isWhole(seat), "it doesn't come back")
+			T.truthy(seenBy(ben, "CafeTable2"), "Ben doesn't see it again")
 		end)
 		T.it("a punch is enough for small things", function()
-			local crate = thing("RowCrate3")
-			local at = crate.Middle.Position
+			local seat = thing("CafeTable2")
+			local at = seat.Middle.Position
 			stand(ann, at.X, at.Z + 5.5)
 			ann:script("0 M1")
 			arena:frames(30)
-			T.falsy(breaks.isWhole(crate))
+			T.falsy(breaks.isWhole(seat))
 		end)
-		T.it("a dash goes through a crate as if it weren't there", function()
-			local crate = thing("Sugar4")
-			local at = crate.Middle.Position
-			local fighter = stand(ann, at.X, at.Z + 10)
+		T.it("a dash goes through a table as if it weren't there", function()
+			local seat = thing("HallTable3")
+			local at = seat.Middle.Position
+			local fighter = stand(ann, at.X, at.Z - 10, 0, -AHEAD)
 			local from = fighter.Root.Position
 			ann:script("0 Q+W")
 			arena:frames(50)
-			T.falsy(breaks.isWhole(crate))
+			T.falsy(breaks.isWhole(seat))
 			T.truthy((fighter.Root.Position - from).Magnitude > 18, "it caught the dash")
 		end)
 	end)
@@ -196,7 +196,7 @@ return function(T: any)
 
 	T.describe("secrets", function()
 		T.it("under the table, and out again", function()
-			local fighter = stand(ann, -40, 150)
+			local fighter = stand(ann, Place.Park.Table[1] + 9, Place.Park.Table[2])
 			use(ann, "Hatch")
 			arena:frames(20)
 			T.near(fighter.Root.Position.Y, Place.Drawer.At[2] + 3, 1)
@@ -213,7 +213,7 @@ return function(T: any)
 				rook = if item:GetAttribute("Crooked") then item else rook
 			end
 			local at = rook:GetPivot().Position
-			local fighter = stand(ann, at.X, at.Z + 4)
+			local fighter = stand(ann, at.X, at.Z + 5.5)
 			local leaning = rook:GetPivot()
 			for _ = 1, 4 do
 				arena:cast(fighter, "M1_1")
@@ -251,7 +251,7 @@ return function(T: any)
 		T.it("the riddles in the corners: a piece moves, and later all is as it was", function()
 			for _, id in { "MateInOne", "Stalemate", "Resigned" } do
 				local at = Place.Riddles[id]
-				stand(ann, at[1], at[2] + 9)
+				stand(ann, at[1] + 9, at[2])
 				local before = {}
 				for _, item in server:service("CollectionService"):GetTagged("Riddle") do
 					if item:GetAttribute("Riddle") == id then
@@ -286,7 +286,7 @@ return function(T: any)
 		end)
 		T.it("the last page", function()
 			local book = Place.Districts.BookStacks.At
-			stand(ann, book[1] - 18, book[2] - 34, 26)
+			stand(ann, book[1] + 20, book[2] - 34, 24)
 			use(ann, "LastPage")
 			arena:frames(60 * 5)
 			T.truthy(found["Ann LastPage"])
@@ -305,7 +305,7 @@ return function(T: any)
 			arena:frames(45)
 			T.truthy(fighter.State.dead, `still alive at {at[1]}, {at[2]}, {at[3]}`)
 		end
-		local fighter = stand(ann, 208, 30, Place.Table.RimHeight)
+		local fighter = stand(ann, 208, 60, Place.Table.RimHeight)
 		arena:frames(30)
 		T.falsy(fighter.State.dead, "on the rim")
 	end)

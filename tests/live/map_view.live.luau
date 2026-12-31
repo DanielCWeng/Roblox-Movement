@@ -19,14 +19,14 @@ local SPOTS = {
 	Place.Spawns[8],
 	Place.Spawns[10],
 	{ 0, 0 },
-	{ -62, 29 },
+	{ -108, -60 },
 	-- In the hall under the table: both ends, the middle, a bridge, and on the stairs, where one sees something of both sides.
 	{ -190, 40, Place.Subway.Floor },
 	{ 190, -30, Place.Subway.Floor },
 	{ 0, 60, Place.Subway.Floor },
 	{ 60, 0, Place.Subway.Floor + Place.Subway.Bridges.Height },
-	{ -90, 29, -9 },
-	{ -110, 169, -6.2 },
+	{ -130, -60, -9 },
+	{ -126.5, 155, -6.2 },
 }
 local LOOKS = 16 -- directions
 local DOWN = 0.12

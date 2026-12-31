@@ -73,7 +73,7 @@ local cameras: { any } = {
 	{ name = "subway-hall-east", from = { 192, -52, -30 }, to = { 0, -46, -6 }, stand = { 185, -60, -28 }, fov = 75 },
 	{ name = "subway-hall-middle", from = { 4, -53, 74 }, to = { -10, -44, -40 }, stand = { 3, -60, 66 }, fov = 80 },
 	{ name = "subway-aisle", from = { -30, -53, -68 }, to = { 120, -46, -60 }, stand = { -22, -60, -67 }, fov = 75 },
-	{ name = "subway-bridge", from = { 40, -37, 15 }, to = { -60, -52, -14 }, stand = { 40, -45, 6 }, fov = 80 },
+	{ name = "subway-bridge", from = { 60, -37, 15 }, to = { -40, -52, -14 }, stand = { 60, -45, 6 }, fov = 80 },
 	{ name = "subway-under", from = { -104, -53, 60 }, to = { -150, -38, 6 }, stand = { -110, -60, 54 }, fov = 80 },
 	{
 		name = "subway-stairs-north",

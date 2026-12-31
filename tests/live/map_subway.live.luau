@@ -77,7 +77,7 @@ return function(T: any)
 			local spots = {
 				{ -202, 0 },
 				{ -190, 7 },
-				{ -139, 0 },
+				{ -140, 0 },
 				{ -60, 5 },
 				{ -20, -7.3 },
 				{ 0, 0 },
@@ -125,7 +125,7 @@ return function(T: any)
 			for i, pair in
 				{
 					{ { -40, FLOOR, 11 }, { 90, FLOOR, -11 } },
-					{ { 60, FLOOR + PLAN.Bridges.Height, 0 }, { -139, FLOOR + PLAN.Bridges.Height, 4 } },
+					{ { 60, FLOOR + PLAN.Bridges.Height, 0 }, { -140, FLOOR + PLAN.Bridges.Height, 4 } },
 				}
 			do
 				before(1.2)
@@ -274,7 +274,7 @@ return function(T: any)
 			end
 		end)
 		T.it("a pawn stands ready on the platform, and one can throw it down there", function()
-			local spot = Place.Throwables.At[16]
+			local spot = Place.Throwables.At[14]
 			local a = stand(ann, spot[1] + 3, spot[3], spot[2] + 1)
 			local b = stand(ben, spot[1] + 15, spot[3], spot[2])
 			arena:frames(20)

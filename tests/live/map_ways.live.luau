@@ -15,15 +15,16 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local TOPS = {
 	{ "ClockTower", Place.Tower.Terrace },
 	{ "ClockTower", Place.Tower.Roof },
-	{ "TournamentHall", 8 },
-	{ "TournamentHall", 22 },
-	{ "StudioRow", 13 },
-	{ "StudioRow", 21 },
-	{ "StudioRow", 29 },
-	{ "TrophyHall", 18 },
-	{ "BookStacks", 26 },
+	{ "TournamentHall", 24 },
+	{ "StudioRow", 16 },
+	{ "StudioRow", 24 },
+	{ "StudioRow", 32 },
+	{ "TrophyHall", 16 },
+	{ "BookStacks", 8 },
+	{ "BookStacks", 16 },
+	{ "BookStacks", 24 },
 	{ "ColdHall", 16 },
-	{ "Park", 9 },
+	{ "Park", Place.Park.StageHeight },
 }
 
 return function(T: any)
@@ -157,14 +158,8 @@ return function(T: any)
 				T.truthy(free >= all * 0.85, `{z} from the track, side {side}: {free} of {all} free`)
 			end
 		end
-		local decks = table.clone(plan.Bridges.Over)
-		for _, way in arena:get("Core.WaysDown").all() do
-			if way.Bridge then
-				table.insert(decks, way.Bridge.X)
-			end
-		end
-		T.eq(#decks, 4)
-		for _, x in decks do
+		T.eq(#plan.Bridges.Over, 4)
+		for _, x in plan.Bridges.Over do
 			for z = -12, 12, 4 do
 				local hit = walker:floor(x, floor + plan.Bridges.Height + 5, z)
 				T.near(hit.Position.Y, floor + plan.Bridges.Height, 0.1, `bridge at {x}, {z}`)

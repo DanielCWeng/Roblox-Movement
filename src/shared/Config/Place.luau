@@ -144,7 +144,7 @@ Place.Subway = {
 		Sleeve = { Inside = 7.8, Roof = 8.4 }, -- over the street
 	},
 	-- Over the track from platform to platform, high enough for the train and low enough to drop onto it. Over: their x.
-	Bridges = { Height = 15, Width = 12, Half = 13, Over = { -120, -40, 40, 120 } },
+	Bridges = { Height = 15, Width = 12, Half = 13, Over = { -140, -60, 60, 140 } },
 	-- Behind the loose boards of a doorway in the southern wall: { wide, high } of the door, then the room.
 	LostProperty = { X = 20, Door = { 9, 11 }, Deep = 6.5, Size = { 16, 14 } },
 	Train = { Length = 56, Width = 15, Height = 12.4 },

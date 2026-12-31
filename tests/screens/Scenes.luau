@@ -39,7 +39,7 @@ return {
 				CanEscape = true,
 				Statuses = {
 					{ Id = "Zugzwang", SecondsLeft = 2 },
-					{ Id = "Tilted", SecondsLeft = 1 },
+					{ Id = "Slowed", SecondsLeft = 1 },
 					{ Id = "Misfire", SecondsLeft = 1 },
 					{ Id = "Traded", SecondsLeft = 3 },
 				},

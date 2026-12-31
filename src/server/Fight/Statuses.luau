@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Statuses: Zugzwang, Pinned, Tilted, Slowed, Misfire, Traded, Shuffled. Numbers: Config.Fight.Statuses.
+	Statuses: Zugzwang, Pinned, Slowed, Misfire, Traded, Shuffled. Numbers: Config.Fight.Statuses.
 	Time runs on the fighter's own clock. Everybody near is told, because everybody near sees the small drawing.
 ]]
 
@@ -89,11 +89,6 @@ function Statuses.clear(fighter: Fighter, id: string?)
 	if own then
 		setPace(fighter)
 	end
-end
-
--- What they do to the damage somebody deals.
-function Statuses.damage(fighter: Fighter): number
-	return if Statuses.has(fighter, "Tilted") then NUMBERS.Tilted.DamageMultiplier else 1
 end
 
 -- Is this skill's slot traded off? Info is the move id, or a list of them.

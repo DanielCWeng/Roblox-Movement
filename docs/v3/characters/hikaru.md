@@ -67,10 +67,10 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12,
 |---|---|---|---|---|
 | **Takes** | Points two fingers like a mouse pointer; a square lights up under them | They are dragged to him over the floor, he kicks them up without looking | The line of the drag stays as an arrow. "Takes, takes, takes." Three clicks | The square under them goes dark |
 | **Takes, Takes** (with R) | The same, but he smiles | He is there instead | The arrow points the other way | |
-| **King Toss** | Open hand at their collar | Lifts them, one turn, throws | Whoever they hit gets hurt too | Dusts his hands off |
-| **thrown spare king** | Reaches into the pocket | A brass king spins through the air | Coin sound | It rolls in a circle and falls |
-| **Bullet Brawl** | Cracks his neck; a counter 0/52 appears over his head | Fists as a fan of mint lines, the body still | A tick per hit going up in pitch; the counter runs; the last one a full kick | One thin line stands over his knuckles |
-| **Increment** | A small hop | Kick, a beat of nothing, kick | `+2` in clock type flies to his own clock | Lands on the front foot, string goes on |
+| **King Toss** | Open hand; somebody's king grows in it, glowing amber | Flies 40 studs and goes off where it lands, over everybody near | Whistle, then a square burst; coins of light roll away | Dusts his hands off |
+| **from behind** (R in the wind-up) | The same throw, but his ghost already stands behind them | He is there, and the king goes off in his hand | One click, then the burst right away | They fly back to where he came from. It costs him his Premove |
+| **Bullet Brawl** | Cracks his neck; a counter 0/52 appears over his head | Fists as a fan of mint lines, the body still. Turns with the camera: hold it on them | A tick per hit going up in pitch; the counter runs; the last one a full kick | One thin line stands over his knuckles |
+| **Increment** | A small hop towards them | Kick, a beat of nothing, kick | `+2` in clock type flies to his own clock | Lands on the front foot, the string goes on |
 | **Premove** | None. His ghost stands beside them for 8 frames: that is the tell | He steps into the ghost | Two clicks 8 frames apart, no whoosh | Where he was, a mint outline in a pose of thinking |
 | **in the air** | Same ghost above them, heel up | An axe kick down. Also with the camera level, when they are right above him: Takes, then R, is his own way there | One line straight down, a crack where they land | |
 | **King Walk** | Hands in pockets, small crown | Three tiny blinks of six studs, a smug look between each | Lounge waltz, one bar | If someone else is King Walking: see Double King Walk |
@@ -79,7 +79,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12,
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Fifteen Arrows** | Draws in the air with both hands, faster and faster | Fifteen arrows fan over the floor for 24 frames, then go off one after another | Scribble sound, then a zip per arrow | The arrows fade like chalk |
+| **Fifteen Arrows** | Draws in the air with both hands, faster and faster; the arrows gather in front of him | All fifteen at once in one direction: one huge arrow of light, half a map long | Scribble sound, a breath, then one long roar. Off the line nothing happens | The arrow on the floor fades like chalk |
 | **King, Launched** | The biggest throw he has, one leg up | A king that glows amber, steered with the camera, bursts | Whistling that follows the turn. Everyone near ducks | King's cross stuck in the ground |
 | **Hyperbullet** | Is gone | Blows from six sides; only the arrows between the places are visible | A clock at double speed, then silence, then one kick | He stands where he started, chewing |
 | **Mouse Slip** | "Oh no." | He is 20 studs over there | The ghost he left goes off with an embarrassed pop | He looks at his hand |
@@ -104,8 +104,8 @@ their head. The big dial always shows the lower one. For the length of the domai
 
 ## Playing him, playing against him
 
-- **With him:** 93 health. Never trade blow for blow. Premove is your way in and your way out, and you only have one. King Toss wants
-  friends of theirs behind them.
+- **With him:** 93 health. Never trade blow for blow. Premove is your way in and your way out, and you only have one. King Toss is for
+  somebody who keeps away; with R in the wind-up it is for somebody who is waiting for it.
 - **Against him:** wait for the ghost and hit **it**. Throw a cheap jab to use up Time Edge. When the shirt is dark, go in. Dash out of
   Bullet Brawl's cone rather than blocking it.
 - **Shift lock:** Premove comes out on the side the camera swings to during the 8 frames: left of them or right of them, or

@@ -2,6 +2,28 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Next draft
+
+**Characters you recognise by the hand**
+
+Whoever has played a game of this kind should know after a few seconds what the buttons of a character are for. So the kits went back to one idea per
+button, and to the button where one looks for it.
+
+- **Rookie Coach.** 1 runs at them with seven quick hits and keeps your punches. 2 grabs; if nobody is there he throws the rook. 3 lands twice, and a press
+  on the flash puts him behind them, up to three times. Awakened, 3 is a long run that pins and 4 the shot through everybody.
+- **Quick Draw.** 2 throws a king that explodes, and R in the wind-up puts him behind them with it. Fifteen Arrows is one huge beam now.
+- **Bored King.** 2 is a quick grab that no block stops. 3 is one long charge that lifts whoever is in the way and puts them down again. Taking a skill away
+  is for when he is awake (Simplify).
+- **Cold Warrior.** His Rook hangs on a chain: 1 pulls them in and kicks them away, 2 brings the whole chain down, and the last punch goes all the way round.
+  The Poisoned Pawn and the slate of chalk strokes are gone.
+- **Queen Sisters.** One clap does it all: you and they change places, and the other sister goes on. No holding, no beat to keep. Little Sis has Round One
+  on 1 and Sound Check on 3; Big Sis has Everything on 1 and her cards on 3.
+- **Crown Taker.** The cord is on R: tap to be there, hold to swing. The spinning cut is on 3.
+- **Quiet Prodigy.** The counter is on 3, the king who walks ahead on 4.
+- **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
+- **Night Magician.** An empty row costs him nothing any more.
+- The character select says in one short line how each of them plays, and in a few words what every button is for.
+
 ## Draft 8, 31 December 2026
 
 **Quiet Prodigy, a new character**
@@ -10,13 +32,6 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - The further he is behind, the faster he counts and the more forgiving his parry gets: up to three lamps at his feet.
 - His domain is a courtyard board of sandstone and marble with the four arms of the oldest chess: foot, horse, elephant, chariot, always in this order. Only he sees where the next three will go.
 - A fist on the table is nothing new to him: his parry also takes a Table Slam.
-
-**Night Magician, a new character**
-- A black cape with a chessboard for a lining, wild hair, and four small pieces on a watch chain. He gives them away one after the other; each one that is gone makes him hit harder, and whoever steps on one may keep it for a while.
-- A Small Present (1) leaves a piece behind you. Out of the Marsh (2) is a hippopotamus. Vanishing Trick (3) puts him where one of his pieces lies. They All Come Back (R) brings them home, through you.
-- The Stare (4) holds whoever looks at him. Look away and nothing happens.
-- Awakened he burns brighter than anybody, and shorter.
-- His domain is a forest at night in which two and two are five: everybody hits harder, no number is true (a "?" says so), and one lit path leads out, wide enough for one.
 
 **Queen Sisters**
 - Two sisters, one player. R is a clap: they change places in the middle of a combo. Hold it and you change places with your opponent.

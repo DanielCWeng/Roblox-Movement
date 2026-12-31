@@ -14,7 +14,7 @@ type Fighter = FightTypes.Fighter
 type Beats = { Count: number, Until: number, Params: { [string]: any } }
 
 local ATTRIBUTE = "Principle"
-local SHRUGGED_OFF = { "Pinned", "Slowed", "Tilted" }
+local SHRUGGED_OFF = { "Pinned", "Slowed" }
 
 local Principle = {}
 

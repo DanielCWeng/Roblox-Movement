@@ -12,18 +12,18 @@ public version, all of them within 12 % of the middle on paper.
 
 | Id in code | Public name | Real name (switched off) | Role | Archetype it follows | Difficulty |
 |---|---|---|---|---|---|
-| Gotham | **Rookie Coach** | GothamChess | Brawler | The straightforward fighter with timing rewards | 1 |
+| Gotham | **Rookie Coach** | GothamChess | Brawler | The straightforward fighter: in, hold, hit, and one press on the flash | 1 |
 | Anna | **Cow and Company** | Anna Cramling | Rider | The friendly one for new players, whose depth is getting on and off a cow | 1 |
-| Magnus | **Bored King** | Magnus Carlsen | Boss | The final boss: slow, heavy, takes things away | 2 |
+| Magnus | **Bored King** | Magnus Carlsen | Boss | The final boss: slow, heavy, walks through hits | 2 |
 | Witty | **Knight Visitor** | Witty Alien | Summoner | Shadow summoner with one giant summon | 3 |
 | Niemann | **Wild Card** | Hans Niemann | Showman | The showman who can't be killed while the applause lasts | 3 |
-| Fischer | **Cold Warrior** | Bobby Fischer | Assassin | The man without a power who walks into domains | 4 |
+| Fischer | **Cold Warrior** | Bobby Fischer | Assassin | The man without a power: two weapons, a swap between them, and he walks into domains | 4 |
 | Polgar | **Crown Taker** | Judit Polgár | Attacker | The one on cables: never on the ground, never waiting | 4 |
 | Tal | **Night Magician** | Mikhail Tal | Trickster | The gambler: gives his things away, gets stronger for it, and calls them back through you | 4 |
 | Gukesh | **Quiet Prodigy** | Gukesh Dommaraju | Calculator | The one who sits still, has seen your next blow, and is still there when it was lost | 4 |
-| Botez | **Queen Sisters** | Alexandra and Andrea Botez | Tag team | Two sisters, one player: who is out, and when do you clap | 4 |
+| Botez | **Queen Sisters** | Alexandra and Andrea Botez | Tag team | The one who claps and has changed places with you | 4 |
 | Pigeon | **The Pigeon** | the one from the old saying about arguing | Nuisance | It knocks over the pieces, makes a mess of the board and struts around as if it had won | 2 |
-| Hikaru | **Quick Draw** | Hikaru Nakamura | Speed | The untouchable one | 5 |
+| Hikaru | **Quick Draw** | Hikaru Nakamura | Speed | The untouchable one: pulls you in, throws you, and is behind you | 5 |
 
 - **Names.** `Names.Mode` in `shared/Names.luau` is `"Parody"`. Nothing shown to a player may contain an id or a real name
   while it is. Text with two versions is written `{ Parody = "...", Real = "..." }` and goes through `Names.text`.
@@ -41,13 +41,50 @@ public version, all of them within 12 % of the middle on paper.
 | M1 | Four punches. Hit 4 on the ground sends them flying, holding jump turns it into an uppercut, falling into a downslam |
 | F | Block. The first 9 frames are a parry |
 | Q | Dash: forward ends in a strike, sideways and back dodge. While knocked down it is the clock escape |
-| 1 to 4 | Skills. 1 is what you open with, 2 is the big one, 3 gets you to them or them to you, 4 is the clever one |
+| 1 to 4 | Skills: see the table below |
 | R | The special: a tool that belongs to nobody else |
 | G | Awaken when the meter is full. Awakened, G again opens the domain or the ultimate |
 
-The layout per slot is loose on purpose where the archetype demands it (Gotham's timing move is on 3, his counter on 4).
-What must not change is the input a player expects from the archetype: which button pulls, which one is held, which one
-is pressed twice.
+**Whoever has played a game of this kind before must recognise a character by the hand.** Each kit follows one known way of fighting (the
+archetype above), and the moves such a player looks for sit on the button where they look for them: which one pulls, which one is held, which
+one wants a second press, which one swaps. That comes before any order that would look tidier across all twelve. Three rules follow from it:
+
+- **One idea per button.** What needs a paragraph goes, or waits for the awakening.
+- **One large picture per move** that shows what it did: a rook on a chain, a king that explodes, two people who have changed places.
+- **Each button says what it is for in at most thirty letters** (`Does` in the data), each character in forty (`Plays`). The character select, the
+  move list and the table below show the same words.
+
+<!-- numbers -->
+|  | How it plays | 1 | 2 | 3 | 4 | R |
+|---|---|---|---|---|---|---|
+| **Rookie Coach** | Rushes in, punches, grabs. Time the 3. | Rush, keeps your punches | Grab. Misses? He throws it | Hits twice. Press on the flash | Counter | Cancels your own move |
+| **Knight Visitor** | Summons fight for him. | Swarm runs at them | Knight jumps and blows up | Pulls them to you | Knight fights beside you | Sink away, come up behind |
+| **Bored King** | Slow and heavy. Walks through hits. | Shockwave along the ground | Quick grab, can't be blocked | Long charge, up and down | Flurry, keeps your punches | Hold: next skill gets bigger |
+| **Quick Draw** | Teleports, kicks, never stands still. | Pulls them in, kicks them up | Thrown king that blows up | Barrage, hold it on them | Two kicks, keeps your punches | Teleport beside your target |
+| **Cold Warrior** | Two weapons. Swap to go on hitting. | Straight lunge / Pulls them in, kicks them away | Two crossing cuts / Long slam, breaks blocks | Thrown spear. Press: go there | Comes out behind them | Changes your weapon |
+| **Wild Card** | Bounces things, sends hits back. | Bouncing shot | Boards shut on them from afar | A tap that hits later | Flying kick | Counter, sends shots back |
+| **Crown Taker** | Swings on cords, cuts from behind. | Charges in, keeps punches | Charge through blocks, walls | Spinning cut, best from behind | Fake dive, comes from behind | Pull yourself there, or swing |
+| **Night Magician** | Leaves pieces around, calls them back. | Throws a piece behind them | Hippo from below, pulls in | Swap places with a piece | Holds whoever looks at you | All your pieces fly home |
+| **Queen Sisters** | Two sisters. A clap swaps places. | Three quick punches / All cards at once, close | Big slow blast around her / Fake: high or low | Three waves of sound / Cards that go off later | Thrown queen, very hard | Swap places with them |
+| **Quiet Prodigy** | Sees it coming. Hits where you'll be. | Three blasts in a line | Hold to count, then hit | Counter | King walks, you follow | Marks them: three moves left |
+| **The Pigeon** | Pecks, struts, makes a mess. | Five pecks, keeps punches | Wing all round, pieces fly | Crumbs: runners fall over | Flies up, comes down on them | Walk through hits |
+| **Cow and Company** | Has a cow. Rides it. | The cow runs them over / Mounted: long charge | Pushes everybody away | Knights jump at both sides | Heals you while it stands | Ride the cow |
+
+| Awakened | 1 | 2 | 3 | 4 | R |
+|---|---|---|---|---|---|
+| **Rookie Coach** | Long-range barrage | Huge throw, hits twice | Long rush, holds them | Shot through everybody | Cancels your own move |
+| **Knight Visitor** | Giant king stamps | Giant king swings | Giant king throws you | Swap places with the king | Sink away, come up behind |
+| **Bored King** | Shockwave in every direction | Instant hit, takes a skill | Crosses the board and lifts | They mustn't do anything | Hold: next skill gets bigger |
+| **Quick Draw** | Huge throw, you steer it | Hits from every side | One huge beam of arrows | Away, and the ghost blows up | Teleport beside your target |
+| **Cold Warrior** | Three lunges in a row | Breaks walls and blocks | Spinning cuts, mixes up keys | Invisible for a moment | Changes your weapon |
+| **Wild Card** | Five bouncing shots | A box shuts around them | The tap, for everybody near | You ride, they are run over | Next two skills are faster |
+| **Crown Taker** | Six cuts from six sides | Long charge, you steer it | Spinning cuts all round | Whoever moves is caught | Pull four to you, or swing |
+| **Night Magician** | Huge throw, comes back | Three hippos in a line | Gone. The cape blows up | Holds all who look | A ring of pieces flies home |
+| **Queen Sisters** | Both sisters at once | Throws her sister | Four rings, jump them | Two thrown queens | Swap places with them |
+| **Quiet Prodigy** | Blasts where they will be | Hold to count to seven | Counter that hits everybody | Huge king, you follow | Marks everybody near |
+| **The Pigeon** | The flock eats there | Both wings, breaks blocks | Thrown roll, the flock follows | The whole flock comes down | Walk over people |
+| **Cow and Company** | Seven cows in a row | Three rings, breaks blocks | Knights from four sides | Wave of milk, heals you | The cow falls on them |
+<!-- /numbers -->
 
 ## 3. Rules of the fight
 
@@ -80,7 +117,6 @@ is gained while it runs. **Domain** (G again): once per awakening; the awakening
 |---|---|---|
 | Zugzwang | For 2.5 s, attacking, dashing or blocking costs 10 health and a stagger. Walking and waiting are free | A question mark that ticks |
 | Pinned | 1.2 s: no dashes, half speed | A brass pin through the shadow |
-| Tilted | 5 s: 20 % less damage | A crooked little crown |
 | Slowed | 2 s: 30 % slower | Pawns hanging on the ankles |
 | Misfire | Your next skill slips out of your hands and is on cooldown for 3 s | A cracked `?!` tile |
 | Traded | 5 s: one skill slot is gone. Never M1, block or dash | The slot tile lies in a box |

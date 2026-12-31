@@ -2,7 +2,7 @@
 --[[
 	Company: the other sister in the fight, on every screen. The server moves her about as a minion; here she gets a body, and
 	what she is told becomes a pose. She is always the one who the fighter isn't: after a clap the two bodies only swap clothes,
-	so nobody ever sees a third one. Also the home of whatever is there as long as they are: the beat, and the two bars.
+	so nobody ever sees a third one. Also the home of whatever is there as long as they are: the two bars.
 ]]
 
 local Animator = require("../../Anim/Animator")

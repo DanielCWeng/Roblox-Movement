@@ -10,7 +10,7 @@ there. Loud, quick, bickering the whole time, never sorry. When something goes w
 - **Lore we use** (each checked in two sources, 31-12-2026):
   - The two have streamed chess together for years, and losing the queen by accident and calling it a gambit is a joke the whole chess
     world knows by their name. *The Gambit; "Oh no. My queen."*
-  - The younger one makes music and plays as a DJ since 2023. *Sound Check, The Drop, On the Beat.*
+  - The younger one makes music and plays as a DJ since 2023. *Sound Check, The Drop, Remix.*
   - The younger one fought at a chess boxing event in Los Angeles in December 2022. *Round One, Gloves On.*
   - The elder one plays cards as seriously as chess. *Card Trick, The Bluff, Everything.*
 - **What we don't:** faces; anything private; money of any kind; who beat whom; that two women play chess as a joke or a reason for
@@ -77,23 +77,16 @@ M1s of Little Sis: one frame less wind-up, reach 7.5, guard 9. Of Big Sis: reach
 
 ## The clap
 
-R is the heart of them.
+R is the heart of them, and it is one thing: **you and they change places, and the other sister goes on.**
 
-- **Tapped:** one clap, 10 frames, and the other one stands there. No gap in the string: the next punch is hers. It cuts into your own
-  blow the moment that blow has landed, so "her last punch, clap, my first kick" is one combo. The skills that belong to the one who left
-  go on counting down while she rests. Nobody heals, nothing is refilled.
-- **Held, 9 frames:** the clap is for *them*. A double ring closes round your feet and round theirs for 34 frames; then you two have
-  changed places, and you both look at each other. Up to 46 studs. **The answer:** a dodge as the ring shuts. On their screen it shuts earlier by
-  their ping, so that the picture is right at 200 ms, too. Then nobody goes anywhere and her clap is gone for 12 s.
-- **In time:** a clap as the ring at her feet shuts costs 2.5 s instead of 5.
+- **Somebody in your sights** (40 studs): 4 frames for the clap, then a double ring closes round your feet and round theirs, 4 frames close up and 34 at
+  the far end, and you have changed places and look at each other. The other sister is out from the clap on, and the next punch is hers.
+- **It cuts into your own blow** the moment that blow has landed, so "her last punch, clap, my first kick" is one combo.
+- **The answer:** a dodge as the ring shuts. On their screen it shuts earlier by their ping, so that the picture is right at 200 ms, too. Then nobody goes anywhere.
+- **Nobody in sight:** only the sisters change, and it costs 3 s instead of 6.
+- The skills that belong to the one who left go on counting down while she rests. Nobody heals, nothing is refilled.
 
-What it is for: getting out of a corner by putting them into it; pulling somebody off a friend; being where their queen was going to land.
-
-## On the Beat
-
-A ring round her feet closes twice a second, 120 to the minute. It is drawn on her own screen ahead by half her ping, so that what she sees
-is what the server counts. The little one's punches, Sound Check and Round One do a quarter more (3 at most) and hold 6 frames longer when
-they land within 5 frames of it. A clap starts the beat anew: whoever claps well always has it. **Together:** the big one's cards go off on that beat.
+What it is for: standing where they stood, behind their own friends; getting out of a corner by putting them into it; being gone when the big hit lands.
 
 ## The moves
 
@@ -102,9 +95,9 @@ they land within 5 frames of it. A clap starts the beat anew: whoever claps well
 | **Sound Check** | Her decks unfold in front of her, one hand at the headset | Three waves, a quarter of a second apart | Arches of bars that fly; each one a drum | Block, or go round: they fly straight |
 | **The Drop** | Everything goes quiet: the ring opens as far as it will reach, bars in it sink to nothing, 36 frames | The bass. Everybody on the floor in it flies up | Bars shoot up all round; the picture drops with them | Be in the air. A block doesn't help |
 | **Round One** | Slips low under your punch, untouchable for 9 frames | Left, right, hook | Gloves' stars, short and dry | Block; hit her after the hook |
-| **Card Trick** | Draws from the other shoulder | Three cards that stick where they hit, body or wall | They blink with the beat, twice, and go off together | Block as they go off; or don't stand by the wall |
+| **Card Trick** | Draws from the other shoulder | Three cards that stick where they hit, body or wall | They blink twice and go off together a second later | Block as they go off; or don't stand by the wall |
 | **The Bluff** | A sign goes up over her, as big as she is: **tower** or **horse** | Tower: a blow you can block. Horse: she takes hold of whoever just stands there | The sign; the corner of her mouth for 12 frames when it lies | **Tower: block. Horse: step in.** Called right, she stands open for 54 frames |
-| **Everything** | All her cards at once in both hands. They glow the brighter, the less health she has | One blow, 9 to 22 | A wall of cards | Block, dash. After it she is open, and the extra is gone until she falls |
+| **Everything** | All her cards at once in both hands | One blow, 14, right in front of her | A wall of cards | Block, dash. After it she is open |
 | **The Gambit** | Both hold a queen of nine studs over their heads for 34 frames | The hardest blow in the game that isn't a scene | She turns as she flies; the ground jumps | Step aside. Then she is **yours**: hold the button at her and throw her back, once |
 
 **Your sign.** Press The Bluff with the stick pulled back and the sign is the horse; otherwise the tower. Press it a second time before frame
@@ -118,7 +111,7 @@ they land within 5 frames of it. A clap starts the beat anew: whoever claps well
 | **Catch Her!** | Throws her sister. She lands on her feet beside you and stays there | Block or step aside |
 | **Remix** | Four rings over the floor in time, cards riding on them | Jump, four times |
 | **Double Gambit** | A queen each, from two places | Both can come back |
-| **Your Turn** | R: now you are the other one, there where she stands. Held: as before | |
+| **Your Turn** | R: the same clap. Now you are the other one, and you stand where they stood | A dodge as the ring shuts |
 
 - **The other one fights along.** One plain blow every 2.6 s with a wind-up of 28 frames, a kick from near, a card from afar. Nothing she
   does alone ends a string or knocks anybody down.
@@ -158,8 +151,8 @@ Staging in [scenes/botez.md](../scenes/botez.md).
 
 ## Playing them, playing against them
 
-- **With them:** Little Sis to get in, Big Sis to keep them out. Start with 1 or three punches, clap in time, finish with hers. Never throw the
-  queen at somebody who is looking at you, unless you want her back. Under a third of your health, clap to the big one: Everything is the reason.
-- **Against them:** count the claps: 5 s, 12 after a big one. Walk up to the horse, block the tower, and if she has lied to you twice watch her
+- **With them:** Little Sis to get in, Big Sis to keep them out. Three punches, clap, and the big one goes on from the other side of them: Everything ends it.
+  Clap also when something big is on its way to you: then they stand in it. Never throw the queen at somebody who is looking at you, unless you want her back.
+- **Against them:** count the claps: 6 s. See the ring at your feet, dash as it shuts. Walk up to the horse, block the tower, and if she has lied to you twice watch her
   mouth. The big one hates it when you stand close; the little one when you don't. Awakened: always the same sister, until she sits.
 - **Touch and gamepad:** the same buttons; the horse is the stick pulled back.

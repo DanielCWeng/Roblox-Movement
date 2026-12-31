@@ -166,7 +166,7 @@ Staging in [scenes/gukesh.md](../scenes/gukesh.md).
 ## Playing him, playing against him
 
 - **With him:** don't be first. 1 to stop them, then punches. Hold 2 only when they lie on the ground or stand far away, and let go at three
-  if they come. R when they are in a hurry. Close your eyes when you are sure, not when you are afraid.
+  if they come. R when they are in a hurry. Close your eyes (3) when you are sure, not when you are afraid.
 - **Against him:** don't give him the blow he waits for. Walk up and grab. If he sits down, run: he has nothing while he sits. With three
   lights over you, stop, and look what he does.
 - **A partner who plays him** closes his eyes for about every third attack he sees and sits down to count, to four, about every second time

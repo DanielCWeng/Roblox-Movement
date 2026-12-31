@@ -74,7 +74,7 @@ local function cut(blade: Swings.Cut): ClientTypes.Effect
 	return swing(blade, blade)
 end
 
--- The last one: the lunge leaves a thin line in the air, the hammer knocks the dust out of the floor.
+-- The last one: the lunge leaves a thin line in the air, the rook knocks the dust out of the floor.
 local function lastSwing(cue: Cue)
 	edge(cue)
 	cue:Wait(LEAD)

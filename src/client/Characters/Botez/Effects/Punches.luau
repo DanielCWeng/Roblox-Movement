@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Their punches. Little Sis: a short row of bars jumps out of her glove, like a meter that hits the red. Big Sis: one long
-	clean ribbon behind her heel. And whatever lands on the beat rings.
+	clean ribbon behind her heel.
 ]]
 
 local ClientTypes = require("../../../ClientTypes")

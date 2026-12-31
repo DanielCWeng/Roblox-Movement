@@ -72,7 +72,7 @@ local function best(side: number, startup: number, length: number, two: boolean?
 	}, { Contact = startup, Face = "Fierce" })
 end
 
--- Fortress Breaker: puts the hammer on the floor, drags it along, and brings it through whatever is there.
+-- Fortress Breaker: puts the rook on the floor, drags it along, and brings it through whatever is there.
 local ON_THE_FLOOR = both({
 	Root = { -14, -70, 0, 0, -0.75, 0.3 },
 	Waist = { -8, -16, 0 },

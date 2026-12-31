@@ -438,7 +438,7 @@ function Hits.deal(attacker: Fighter, victim: Fighter, hit: any, options: Option
 	local from = options.From or attacker.Root.Position
 	local numbers: Types.Hit = table.clone(hit)
 	local angle = angleTo(victim, from)
-	local damage = numbers.Damage * Statuses.damage(attacker)
+	local damage = numbers.Damage
 	local counter = openCounter(victim)
 
 	if counter and family == "Projectile" and counter.Params.ProjectileDodge then

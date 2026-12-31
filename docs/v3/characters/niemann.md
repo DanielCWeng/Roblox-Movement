@@ -113,8 +113,8 @@ broken: none of its moves ever turned up. So now the show is his domain, on the 
   stopping two: block, parry, counter, or hit him out of the wind-up. Rules in [CHARACTERS.md](../CHARACTERS.md#4-domains-in-play),
   staging in [scenes/niemann.md](../scenes/niemann.md).
 - **The clock stands still on his stage,** and so do the bulbs and the healing: what happens there decides about the show and nothing else.
-- **He wins a round:** the show is over. 10 seconds more, 9 health a second instead of 1.5, all twelve bulbs lit again.
-- **He loses all four:** 5 seconds more and 4 health a second. He always gets something; the enemies decide how much.
+- **He wins a round:** the show is over. 10 seconds more, 6 health a second instead of 1, all twelve bulbs lit again.
+- **He loses all four:** 5 seconds more and 3 health a second. He always gets something; the enemies decide how much.
 - A tap is no hit yet. The blow after it is. A blocked, parried, countered or interrupted skill is a stop; one that simply misses is
   neither, the clock already punishes it.
 - His four cooldowns start fresh with every round, so each round can be won.

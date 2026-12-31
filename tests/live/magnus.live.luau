@@ -157,7 +157,7 @@ return function(T)
 			local full = b.State.hp
 			arena:cast(a, "Squeeze", b)
 			arena:finish(a, 120)
-			T.near(b.State.hp, full - 8, 0.6)
+			T.near(b.State.hp, full - 10, 0.6)
 			T.eq((arena:cast(a, "M1_1", b)), true)
 		end)
 

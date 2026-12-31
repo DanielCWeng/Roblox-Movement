@@ -66,12 +66,12 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Knight Fork** | Drops low, one knee up: a horse about to jump. An L lights up on the floor: two squares ahead, one across | Three quick strikes from the new side: palm, elbow, both fists apart like a fork | The L is drawn as brass squares; every strike throws paper squares. Hoof-clack, clack, CLACK. Small push-in on the third | The three squares fade one after another |
+| **Knight Fork** | Drops low, one knee up: a horse about to jump. The squares he will run over light up | Two squares forward, then seven quick hits, left, right, left, right; the last one like a fork | Every hit throws paper squares, the clacks go up in pitch. Small push-in on the last | They are held: his punches go on where they were |
 | **Fork Stomp** (air) | Knees to the chest at the top | Both feet on them | Ring in the floor along the squares; can catch two people, each under one foot | Cracked square, dust |
-| **THE ROOOOK!** | Reaches back over his head with both hands; a brass rook as tall as he is unfolds from squares into them. His mouth is the biggest thing in the frame | Slams it down on them like a stamp | Subtitle shakes. Low bell plus stone impact, Heavy shake, dust in a square, not a circle | The rook lies there for 2 s on its side. Teammates cannot use it, but it is something to jump over |
-| **thrown** | Same pose, then a hammer throw turn | The rook flies end over end | Whoosh per turn. On a miss his line is "...oh no." and the `?` badge pops over him | Rolls 6 studs and breaks into squares |
-| **En Passant** | A half turn past their shoulder, one hand trailing | Backhand from behind | Two diagonal lines show the capture. At the timed moment a thin brass flash on his fist (8 frames, also as a ring on the button) | He looks over his shoulder at them |
-| **En Passant!!** | Gone; a violet outline where he was | He is on the other side already | `!!` badge, chord one step higher each time, FOV push. The third knocks down | Three outlines stay for 0.4 s: a triangle around the victim |
+| **THE ROOOOK!** | Reaches back over his head with both hands; a brass rook as tall as he is unfolds from squares into them. His mouth is the biggest thing in the frame | Grabs whoever is close and slams it down on them like a stamp. A block doesn't help | Subtitle shakes. Low bell plus stone impact, Heavy shake, dust in a square, not a circle | The rook lies there for 2 s on its side. Teammates cannot use it, but it is something to jump over |
+| **thrown** | Nobody there: the same swing goes on into a hammer throw, by itself | The rook flies 60 studs, end over end. This one can be blocked | Whoosh per turn. On a miss his line is "...oh no." and the `?` badge pops over him | Rolls 6 studs and breaks into squares |
+| **En Passant** | A step in, one fist far behind him | A punch that lands, and lands again a moment later | After the first hit his fist flashes brass, and so does the ring on the button: that is the moment to press again | The second hit throws them |
+| **En Passant!!** (3 on the flash) | Gone; a violet outline where he was | He is behind them already, a backhand. The fist flashes again: up to three in a row | `!!` badge, chord one step higher each time, FOV push. The third knocks down | Three outlines stay for 0.4 s: a triangle around the victim |
 | **Counter-Gambit** | Arms wide, chin out, sheet dropped: come on then. He stands in a brass square | Catches the wrist | Colours drain for 6 frames, "You took it?!" | The dropped sheet floats down |
 | **Gambit Accepted** | Coils under their arm | A rising kick, body in one line | `×` badge, upward streaks | He picks his sheet out of the air |
 | **Takeback** | Any | Both palms out, everything he was doing runs backwards for 6 frames | Tape-rewind squeak, the pose really plays backwards | A tiny hourglass over the button |
@@ -83,7 +83,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | **Chat Storm** | Takes a breath and points with the whole arm | A stream of white and violet bubbles 9 studs wide and 34 long | Messages from our own list ("!!", "forced", "ROOK?", "book move", "gg", "no way"). Hundreds of soft pops becoming a roar | Loose bubbles drift up and burst |
 | **THE ROOOOKS!** | One rook on each shoulder | The first is thrown flat, the second falls from the sky where the first one hit | A square shadow grows for 24 frames where it will land | Two rooks lying crossed |
 | **Discovered Attack** | He sidesteps, bows, one arm presenting | A giant paper bishop was standing behind him and shoots down the line | One long diagonal of light, 60 studs; everything on it is cut out as a silhouette for 3 frames | The bishop's outline is left in the far wall as a hole of squares if it is breakable |
-| **The Pin** | Winds up a whiteboard pointer like a javelin | Drives it through their shadow into the floor | The pin is brass, the line behind them lights up; metallic ring | The pin quivers until the status ends |
+| **The Pin** | Winds up a whiteboard pointer like a javelin and runs half the board with it | Drives it through the first one's shadow into the floor | The pin is brass, the line behind them lights up; metallic ring | They can't dash: go on punching. The pin quivers until the status ends |
 
 ## Passive: Seen It Before
 
@@ -102,10 +102,10 @@ windows show the same face-in-hands silhouette. At 300 he may use the finisher.
 
 ## Rules the code decides
 
-- **En Passant** on somebody who has dashed a moment ago takes them "in passing": the first hit counts as a Stunner by itself. If nobody is there at all, he doesn't look back and is free sooner.
-- **Pressing again** too early is as good as not pressing; the flash is the only moment.
+- **THE ROOOOK!** is one button: with somebody in reach of his hands it is a grab, otherwise it is a throw. The player decides by distance, not by a second press.
+- **Pressing 3 again** too early is as good as not pressing; the flash is the only moment.
 - **Discovered Attack**: the line lies where he stood when he pressed and doesn't turn with him. Everybody sees it on the floor for its 18 frames.
-- **THE ROOOOK!** costs 8 % of his health and gives it back when it lands, held or thrown. When it lands on somebody his whole chat writes at once, and the pieces on the boards nearby jump.
+- When the rook lands on somebody, his whole chat writes at once, and the pieces on the boards nearby jump.
 
 ## Win, emotes, first words
 
@@ -124,8 +124,8 @@ version is simply said as it is.
 
 ## Playing him, playing against him
 
-- **With him:** Fork keeps your count, so weave it in after the third punch. Save the Rook for people without a clock. Takeback a
-  Rook that will miss; it costs a little eval and no cooldown.
-- **Against him:** the Rook's arms go up for 18 frames: dash. The fork always lands two ahead and one across, so step
-  the other way. Never swing into open arms.
-- **Shift lock:** the fork's side follows A or D, otherwise the side nearer to the target. En Passant passes on the side you look towards.
+- **With him:** 1 gets you in and holds them, so the punches go on. 2 ends it when they are close, and is a shot when they aren't. 3 is the
+  one to practise: wait for the flash. 4 when you know that they will swing. Takeback a skill that will miss; the skill isn't used up.
+- **Against him:** the Rook's arms go up for 18 frames: dash, a block doesn't help. From far away it is a throw: block. Between the two
+  hits of En Passant you can still dash. Never swing into open arms.
+- **Shift lock:** everything goes where the camera looks, the thrown rook included.

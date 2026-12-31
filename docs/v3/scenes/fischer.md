@@ -10,7 +10,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 - **Our version:** The empty chair of the second game in Reykjavik: the clock runs, the chair turns, nobody comes. Then he does.
 - **Everybody else sees:** No dome. The lamps within 30 studs click off for the length of the scene, he is gone, a chair stands there turning, and then one
   white line goes through the victim.
-- **Marks the server keeps (full / short):** the damage lands 5.1 / 1.85
+- **Marks the server keeps (full / short):** the damage lands 5.1 / 1.85, everybody can move 7.7 / 2.7
 - **Short version:** shot 1 (1.25 s), shot 3 (0.6 s), shot 4 (0.85 s), shot 6 (0.3 s)
 - **Everything after the wind-up** plays in a black room of its own (`World.Black`), lit by one lamp on a cable.
 - **He himself:** white shirt and rolled sleeves, as he is when awakened, and empty hands except in "The hit".
@@ -121,3 +121,12 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 |---|---|---|---|---|---|---|
 | 1 | 0 to 1.4 | Next | He walks away through a door that wasn't there, and shuts it. |  | Steps, a door. | "Next." |
 | 2 | 1.4 to 1.5 | Hand back |  |  |  |  |
+
+## The other victory: Under the blackboard
+
+**1.6 s.** Three duels in ten that he has won. Played by the duel mode instead of "Next." (`Fight.Cuts.OtherVictoryShare`).
+
+| # | Time | Shot | Figures | World | Sound | Words |
+|---|---|---|---|---|---|---|
+| 1 | 0 to 1.5 | Under the blackboard | He sits on the floor under a blackboard, cup beside him, and looks at nobody. He doesn't move. | A white wall, a dark board. Black and white. | Three ticks. | "I hate chess." |
+| 2 | 1.5 to 1.6 | Hand back |  |  |  |  |

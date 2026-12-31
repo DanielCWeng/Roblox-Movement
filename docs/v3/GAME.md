@@ -73,7 +73,7 @@ Gamepad: while the card is visible, D-pad left accepts instead of opening the me
 | Fighting | ≤ 99 | Full health, cooldowns ready, clocks full. Eval 0 in the first round and carried over later |
 | (time over) | ≤ 20 | **Sudden death:** both lose 5 % of their full health per second, blocking doesn't matter |
 | BetweenRounds | 3 | Winner of the round poses, score on the board. Changing character is possible |
-| Result | ≤ 12 | "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
+| Result | ≤ 12 | Whoever has lost stands on the board again and does their `Lose` (Fischer sits down under his blackboard, the others lay down their king). "1-0" / "0-1" / "½-½", change in rating, *Rematch*, *Back to town*. Both press rematch: at once again, at most 5 in a row |
 
 - Best of 3. Both fall on the same tick: the round is a draw and is played again; after two of those the duel is ½-½.
 - **Pictures:** while 3, 2, 1 runs, each fighter's entrance (2.25 s); after the last K.O. the winner's victory, and only then the result card. Characters without them, and players who have switched scenes off, see the bow and the win pose. Nobody waits longer at the start because of them.
@@ -131,7 +131,7 @@ Every learner gets a king of their own on one of six spots of the Board. You pla
 
 - Five shelves: emotes, title colours, K.O. effects, trails, costume colours. Everything can be tried on the figure first. A price, a button, no countdown, no "only today", no random boxes.
 - Robux: products (three sizes of Pawns) and passes are prepared. **Without an id they aren't shown at all.** `server/Modes/Purchases` handles `ProcessReceipt` exactly once per receipt, stored in the profile; Roblox is told "done" only after the profile has really been saved, otherwise it asks again.
-- **Emotes:** hold B (gamepad D-pad right, touch the button): wheel with 8 fields; let go on a field to play. Moving, attacking, jumping or being hit ends it. Shared emotes are free or in the shop. Of a character's own four the first two are free, the third comes at 10 and the fourth at 25 K.O.s with them.
+- **Emotes:** hold B (gamepad D-pad right, touch the button): wheel with 8 fields; let go on a field to play. Moving, attacking, jumping or being hit ends it. Shared emotes are free or in the shop. Of a character's own four or five the first two are free, the third comes at 10 and the rest at 25 K.O.s with them (`CharacterUnlocks`).
   Two-person emotes (Handshake, Curtain Call, King Shuffle, A Present, Autograph) show the other a small "E": a tap joins. Who stands how far apart: `Config.Game.Emotes.Joinable`. A character's own emote comes before the shared one of the same id.
 - K.O. effects take the wooden piece the loser has become and do something else with it than let it topple (`Cosmetics/Endings`, entered into `Knockouts.Endings`). `Cosmetics.preview(body, kind, id)` shows them in the shop.
 - K.O. effects and trails are drawn by `client/Modes/Cosmetics` from the profile's `Worn`, which the server puts on the model as attributes. They're never larger than 8 studs and never last longer than 1.5 s, and stay off in duels for the opponent if they chose Effects Low.

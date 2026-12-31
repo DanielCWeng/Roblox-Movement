@@ -13,6 +13,7 @@ local Roster = require("../tests/Roster")
 local SharedScenes = require("../src/client/Scenes/SharedScenes")
 
 local HEADINGS = {
+	["The other victory"] = "VictoryOther",
 	["Break-in"] = "BreakIn",
 	["Clash, opening"] = "ClashOpen",
 	["Clash, ending"] = "ClashEnd",

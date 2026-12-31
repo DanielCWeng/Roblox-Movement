@@ -21,7 +21,7 @@ read the log.
 | `.../Scenes.luau` | Cameras of the cutscenes (exists already) | data |
 | `.../Stage/` | What happens in front of those cameras | one file per scene |
 | `.../World/` | The inside of the domain, its shell, its half for the clash, private sets for scenes | 4 files |
-| `.../Emotes.luau` | Four emotes | 1 file |
+| `.../Emotes.luau` | Four emotes or five; `Win`; if you like `Lose` (after a lost duel; without it they resign like everybody) and `Portrait` (a second portrait with things around it) | 1 file |
 
 A folder with an `init.luau` works like a file; inside an `init.luau` its neighbours are `require("@self/Name")`. Files over 300 lines get split.
 

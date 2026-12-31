@@ -2,6 +2,19 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## After draft 6
+
+**Cold Warrior**
+- New emote, Under the Blackboard. He also sits there after a duel he has lost, and now and then after one he has won.
+- Awake he wears an open pale shirt, without jacket and tie.
+- Long Diagonal, held: The Poisoned Pawn. Deep, hard, and he is locked in for a second if nobody was there.
+- Twenty in a Row: each move that lands makes the next a little harder, until somebody hurts him. The slate is above his meter. Fighting several at once pays a little less in exchange.
+- The Windmill's last blow shuffles the four skill buttons for 4.5 seconds. Settings, Controls: "Skills may change buttons".
+- He has a word for the interviewer.
+
+**Duels**
+- Whoever has lost is there for the result, too, and shows what they think of it.
+
 ## Draft 6, 30 December 2026
 
 **Scenes**

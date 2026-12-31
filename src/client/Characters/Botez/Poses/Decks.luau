@@ -170,7 +170,7 @@ local RoundOne = clip(53, {
 	{ 34, HOOKS, "In" },
 	{
 		39,
-		with(HOOKS, { Root = { -10, -100, -10, 0.1, -0.24, -0.7 }, LeftHand = { 1.4, 4.7, -1.5, -1, 0.3, -0.5 } }),
+		with(HOOKS, { Root = { -10, -84, -10, 0.1, -0.24, -0.7 }, LeftHand = { 1.4, 4.7, -1.5, -1, 0.3, -0.5 } }),
 		"Out",
 	},
 	{ 53, READY, "InOut" },

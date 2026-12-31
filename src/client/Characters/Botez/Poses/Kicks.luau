@@ -51,7 +51,7 @@ local M1_2 = clip(25, {
 	{ 0, with(READY, { Root = { 0, 30, 0, 0, -0.1, 0 } }) },
 	{ 6, with(SNAP, { Root = { 0, -60, -10, 0, -0.16, 0.1 }, LeftLeg = { 62, 0, -34, -120, 0 } }), "Out" },
 	{ 10, SNAP, "In" },
-	{ 13, with(SNAP, { Root = { 0, -92, -36, 0.1, -0.12, -0.4 } }), "Out" },
+	{ 13, with(SNAP, { Root = { 0, -86, -36, 0.1, -0.12, -0.4 } }), "Out" },
 	{ 25, READY, "InOut" },
 }, { Contact = 10, Face = "Calm" })
 

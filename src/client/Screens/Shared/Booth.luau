@@ -45,7 +45,7 @@ local OWNER = "Booth"
 local STEP = Look.Booth.Between
 local FEET = 3 -- from the floor to the middle of a body
 local BLEND_SECONDS = 0.35
-local SECOND_BACK, SECOND_AWAY, SECOND_NEAR = 0.9, 2.3, 1.1 -- studs: behind, and beside, when chosen and when not
+local SECOND_BACK, SECOND_AWAY, SECOND_NEAR = 0.9, 2.8, 1.1 -- studs: behind, and beside, when chosen and when not
 
 local LIGHTING = {
 	Ambient = Color3.fromRGB(116, 100, 92),

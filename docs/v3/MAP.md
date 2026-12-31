@@ -16,7 +16,7 @@ The map is a place to fight in that happens to be a town, in this order.
 
 1. **A fight can start anywhere, run in any direction and use what stands around it.** Nobody is stopped by a thing at their feet, by a narrow street or by a corner, and nobody loses the opponent from sight.
 2. **It is a town, not a round.** Long straight streets with houses on both sides, blocks one can run around, squares, and a second storey of roofs. Daniel, 31-12: "multiple buildings and streets", "taller buildings", "larger rooms", but "authentic and our own", and in the middle "just like a chessboard".
-3. **People still find each other:** the Board is in the middle, no spawn is farther than 106 studs from it (4 s at a sprint), partners, dummies, goals and boards stand around it. What draws people out to the rim is the Rook Express, the riddles, the pawns to throw and the way over the roofs.
+3. **People still find each other:** the Board is in the middle, no spawn is farther than 106 studs from it (4 s at a sprint), partners, dummies, goals and boards stand around it. What draws people out to the rim is the Rook Express, the House of Cards, the riddles, the pawns to throw and the way over the roofs.
 4. **Never lose your way:** the Tower with its king is higher than everything; every house has one shape and one colour; the rim carries the letters and numbers of a board.
 5. **Give people something to hit each other into:** a big plain wall within one launch (40 studs) of nearly every open place, and it breaks.
 6. **The fighters are the strongest thing in the picture:** calm colours of a middle brightness, no pattern under the feet ([ART.md](ART.md), section 2).
@@ -58,7 +58,7 @@ Order: the middle, the inner ring clockwise from the north, the outer ring clock
 ### The streets
 - All streets have one quiet tone, all blocks another; nothing on them but thin joints. Along the Board the Avenue is four rulers with marks every 2 studs and numbers every 10: one sees how far a launch went.
 - Two pairs of dominoes, 24 high, stand like two walls between Avenue and Park. One goes through them, and they grow back.
-- **The squares** (north-east and south-west corner, west between Pencil Pot and Digital Clock) are open lawns between houses, with pawns to throw.
+- **The squares** (north-east and south-west corner, west between Pencil Pot and Digital Clock) are open lawns between houses, with pawns to throw. In the north-eastern one stands the House of Cards.
 
 ### Flagfall Tower · north, 26 × 26, roof 56, king 104 · *the landmark*
 - A chess clock as big as a church, upright, two pairs of dials of 12.6 studs (south and north). They show the **real** time in the server's time zone on the left, and the time to the next Rook Express on the right. A red flag of 5 studs falls when the Express comes. On the bell frame stands an ivory king of 38 studs: one sees him from every street.
@@ -118,7 +118,7 @@ Things that lie about on such a table, each one box with one colour (`server/Wor
 | The Tea Tin | north | 56 | Solid. Boxes of tea bags as stairs |
 | The Tissue Box | north | 24 | Solid. The next tissue looks out |
 | The Typewriter | north | 24 | One room. The keys are painted on the roof, the letter in it is a wall that breaks |
-| *Square* | NE corner | | Open |
+| *Square*: The House of Cards | NE corner | 58 | Three storeys of leaning cards in the middle of a lawn, there to be knocked down: with three of the six cards at its foot gone all of it falls, and builds itself again |
 | The Chess Computer | east | 32 | One room. A board on the roof |
 | The Second Place Case | east | 40 | Solid. Cups nobody asks about, behind glass |
 | The Globe | east | 16, ball to 72 | A stand of two steps to fight on, all the way round the ball |
@@ -169,7 +169,7 @@ The town gives way where it is hit, and grows back. No statics, no loose physics
 **A thrown body** takes a doorway along (4.6 wide, from the feet to over the head), through at most three walls, loses 4 health once and flies on as far as the throw goes. If the wall holds: a crack, 3 damage, 12f longer down. Once per launch.
 The server works out the whole flight when it begins (`Body/WallHits`, `GivesWay`), and tells the thrown player's own machine which panels will open. Their body, which arrives half a ping before the news, therefore never bumps into a wall that is already a hole for everybody else.
 
-**Sections** (`Config.Place.Sections`): a front or a roof that has lost what carries it creaks for 0.8 s and comes down once, as a whole. The Hall's front needs 2 of 4 columns, the Bandstand's roof 3 of 6 posts, the café's roof 2 of 3 walls. It returns after its supports.
+**Sections** (`Config.Place.Sections`): a front or a roof that has lost what carries it creaks for 0.8 s and comes down once, as a whole. The Hall's front needs 2 of 4 columns, the Bandstand's roof 3 of 6 posts, the café's roof 2 of 3 walls, the House of Cards 4 of 6 cards. It returns after its supports.
 
 **Growing back.** 24 s after the last blow, or 9 s if nobody is within 70 studs, one panel every 0.3 s, from below, each seen coming for 0.9 s. A panel waits as long as somebody is in its place or will be there in 0.35 s. If one appears at a body all the same (its owner is always a little ahead), that body can walk out of it. Things return after 25 s with a pencil outline 1.5 s before.
 

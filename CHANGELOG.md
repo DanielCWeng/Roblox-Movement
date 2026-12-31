@@ -8,6 +8,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - The map is a town now, nearly three times as large as before: long straight streets from rim to rim, two rings of houses on both sides of them, blocks one can run around, three squares. In the middle still just a chessboard, and nothing on it.
 - Nothing lies at your feet any more. What was small and charming stands on the rim, on roofs and on walls. A dash, a string or a launch ends at a wall or not at all.
 - Seventeen new houses around the old ones: a card index one can climb inside, a radio that has played the same study since 1974, a globe, a pencil pot to fight in, a tin without biscuits, a camera that has seen everything. The old houses have grown: higher, with larger rooms.
+- In one of the squares stands a house of cards, three storeys high. Knock it down; it builds itself again.
 - Rooms are single great halls with doorways a fight goes through without noticing. Walls, roofs and floors break and grow back, as before.
 - Every roof can be reached by a ramp or a row of boxes behind the house, and fought on. Rulers lead from roof to roof over the streets.
 - The Rook Express runs in a circle: south in the east, back north in the west. On its roof one sees the whole town.

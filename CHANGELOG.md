@@ -30,6 +30,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - There is one way to have lost, and it is shown once: either the picture of it or an emote, never one after the other.
 - The new characters stand in the Trophy Rotunda, on small pillars between the niches. E in front of one opens their page.
 - The character page shows every emblem with its name again: two rows on a big screen.
+- The Queen Sisters stand side by side there, both with their faces to you.
 - On a small phone the clock is no longer hidden behind the Block button.
 - With twenty people fighting in one place there are fewer pieces of effects in the air, above all afterimages and the Visitor's circles of light.
 - Leaping off the floor just before a blow lands no longer pulls you back.

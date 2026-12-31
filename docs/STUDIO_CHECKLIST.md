@@ -59,11 +59,13 @@ This is what you called janky, and it was changed the most. Take your time here.
 Press **C** to change. For each: four punches, then 1, 2, 3, 4 and R at somebody.
 
 11. **Bored King.** Heavy gold arcs from one hand; Squeeze (4) lays marble squares and pushes four frames forward, the last one gold.
-    *Tell us if* he feels slow instead of heavy.
+    *Tell us if* he feels slow instead of heavy. He and the Knight Visitor were made a little stronger: too much?
 12. **Quiet Prodigy** (new). Frames of light; The Long Line (1) puts lit posts along the floor; Eyes Closed (4) answers a blow while his eyes are
-    shut. *Tell us if* you can't see where the line goes.
+    shut. *Tell us if* you can't see where the line goes, or if his counting (hold 2) is dull
+    instead of exciting.
 13. **Queen Sisters** (new). R changes the sister, held it changes places with the opponent. *Tell us if* you ever don't know which one you are.
-14. **The Pigeon** (new). R struts, 3 throws crumbs, 4 takes off. Does it make you laugh? If not, what falls flat?
+14. **The Pigeon** (new). R struts, 3 throws crumbs, 4 takes off. Does it make you laugh, and do its subtitles stay long
+    enough to be read? If not, what falls flat?
 
 Then look at all ten on the character page, from the front and in a fight from behind. **Which three look weakest to you?** That is the most
 useful line in the whole note.

@@ -9,7 +9,7 @@ return Types.character({
 	Role = "Summoner",
 	Tagline = "A full piece down. Perfect.",
 	Difficulty = 3,
-	Health = 95,
+	Health = 102,
 	Colors = { Main = { 126, 217, 87 }, Accent = { 72, 78, 160 }, Ink = { 16, 26, 46 } },
 	Meter = "Eval",
 	SecondJump = {

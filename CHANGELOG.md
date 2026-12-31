@@ -35,7 +35,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Leaping off the floor just before a blow lands no longer pulls you back.
 
 **Balance**
-- Knight Visitor: his own king and his own beam hurt him half as much as before.
+- Knight Visitor: 102 health instead of 95, and his own king and his own beam hurt him half as much as before.
 - Bored King, before he is awakened: his Table Slam is ready two seconds sooner, and Squeeze does 10 instead of 8.
 - Queen Sisters, awakened: the sister who fights along hits a little softer, and From Both Sides does 16 instead of 17. They won two thirds of their fights.
 

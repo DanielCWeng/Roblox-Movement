@@ -7,7 +7,7 @@ local MOVE = "Name Tag Hint Kind Startup Active Recovery Cooldown Hit Hits Every
 	.. " Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded KeepsString"
 	.. " NonLethal Status Shake Badge"
-local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive M1 Styles Slots Special Awakening"
+local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive M1 Styles Beside Slots Special Awakening"
 	.. " Domain Ultimate Moves Scenes Lines Meets Emotes Titles Sparring"
 local FAMILIES = "Melee Projectile Grab Area Summon Domain"
 local MOTIONS = {

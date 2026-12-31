@@ -38,14 +38,17 @@ return Types.character({
 	M1 = { Hint = "The little one boxes, close and quick. The big one kicks, a step farther out." },
 	Styles = { -- who is out; the clap changes it
 		Younger = {
+			Name = "Little Sis",
 			Slots = { "SoundCheck", "TheDrop", "RoundOne", "Gambit" },
 			M1 = { Shape = { Kind = "Box", Size = { 7, 7, 7 }, Offset = { 0, 0, -4 } }, StartupAdd = -1, Guard = 9 },
 		},
 		Elder = {
+			Name = "Big Sis",
 			Slots = { "CardTrick", "TheBluff", "AllIn", "Gambit" },
 			M1 = { Shape = { Kind = "Box", Size = { 7, 7, 8.6 }, Offset = { 0, 0, -4.8 } }, Guard = 12 },
 		},
 	},
+	Beside = "Elder",
 	Slots = { "SoundCheck", "TheDrop", "RoundOne", "Gambit" },
 	Special = "Clap",
 	Awakening = {

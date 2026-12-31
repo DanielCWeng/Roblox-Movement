@@ -162,6 +162,19 @@ local function tables(character): string
 	for i, id in character.Slots do
 		row(tostring(i), id)
 	end
+	local styles = {}
+	for style in character.Styles or {} do
+		table.insert(styles, style)
+	end
+	table.sort(styles)
+	for _, style in styles do
+		local plan = character.Styles[style]
+		for i, id in plan.Slots do
+			if not listed[id] then
+				row(`{plan.Name or style} {i}`, id)
+			end
+		end
+	end
 	row("R", character.Special)
 	for i, id in character.Awakening.Slots do
 		row(`awake {i}`, id)

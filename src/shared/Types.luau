@@ -139,7 +139,8 @@ export type Character = {
 	Meter: "Eval" | "Score",
 	Passive: { Name: string, Hint: string, Params: { [string]: any } },
 	M1: { Hits: { [number]: { [string]: any } }?, Shape: Shape?, Hint: string }?, -- changes to Config.Feel.M1
-	Styles: { [string]: { Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
+	Styles: { [string]: { Name: string?, Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
+	Beside: string?, -- the style of somebody who stands next to them on the shelf of the character select
 	Slots: { string }, -- skills 1 to 4
 	Special: string, -- R
 	Awakening: {

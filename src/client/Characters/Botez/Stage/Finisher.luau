@@ -131,7 +131,7 @@ local function thereSheIs(stage: Stage)
 	stage:Each(function(t)
 		local after = Look.out((t - HITS) / 0.6)
 		-- Out from under her, flat over the floor, towards the lens.
-		stage:Place(2, CFrame.new(-3.6 * after, 0, -14 - 3.4 * after) * Props.FACING)
+		stage:Place(2, CFrame.new(-2.9 * after, 0, -14 - 1.6 * after) * Props.FACING)
 	end)
 	if not stage.Close then
 		return

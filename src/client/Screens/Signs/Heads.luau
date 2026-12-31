@@ -96,4 +96,17 @@ oo.oo...ooo.
 .oooooooooo.
 ...oooooo...
 ...ooo......]],
+	Botez = [[
+.oooo..xxxx.
+oooooooxxxxx
+ooo..oo..xxx
+oo.oo..oo.xx
+oo.oo..oo.xx
+oo.oo..oo.xx
+ooo..oo..xxx
+oo.oo..xx.xx
+oo.......xxx
+.o.......xx.
+.oo......x..
+............]],
 }

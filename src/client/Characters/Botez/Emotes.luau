@@ -143,5 +143,5 @@ return {
 	HighFive = { Pose = "HighFive", Effect = highFive },
 	SearchParty = { Pose = "SearchParty", Loop = true, Effect = searchParty },
 	Win = { Pose = "Win", Effect = win },
-	Defeat = { Pose = "Defeat", Effect = defeat },
+	Lose = { Pose = "Defeat", Effect = defeat },
 }

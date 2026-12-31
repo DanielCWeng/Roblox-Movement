@@ -64,6 +64,7 @@ local function lines(character: any, awakened: boolean): { Line }
 			Drawing = Signs.move(character, entry.Id),
 			Button = entry.Button,
 			Name = entry.Name,
+			Small = entry.Style,
 			Hint = entry.Hint,
 			Damage = entry.Damage,
 			Cooldown = entry.Cooldown,

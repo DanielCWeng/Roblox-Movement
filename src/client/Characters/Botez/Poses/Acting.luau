@@ -107,14 +107,14 @@ local HER = stands({
 	Root = { 2, 0, 0, 0, -0.06, 0 },
 	Waist = { 4, 0, 0 },
 	Look = { 0, 6, 0 },
-	RightHand = { 1.95, 4.35, -0.75, 0.4, -1, 0.2 },
+	RightHand = { 1.75, 3.85, -0.95, 0.4, -1, 0.2 },
 	LeftHand = { -1.36, 2.85, 0.1, -1, 0, 0.5 },
 })
 local ItWasHer = clip(80, {
 	{ 0, STANDS },
 	{ 8, with(HER, { RightHand = { 1.3, 3.4, -0.9, 0.25, -1, 0.2 } }), "InOut" },
 	{ 14, HER, "In" },
-	{ 26, with(HER, { RightHand = { 1.6, 4.3, -0.9, 0.4, -1, 0.2 } }), "InOut" },
+	{ 26, with(HER, { RightHand = { 1.45, 3.8, -1.05, 0.4, -1, 0.2 } }), "InOut" },
 	{ 32, HER, "In" },
 	{ 80, with(HER, { Look = { 2, 10, 4 } }), "InOut" },
 }, { Faces = { { 0, "Shock" }, { 10, "Shout" }, { 40, "Fierce" } } })

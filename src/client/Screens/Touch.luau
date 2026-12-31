@@ -11,6 +11,7 @@ local ClientTypes = require("../ClientTypes")
 local Events = require("../Events")
 local Input = require("../Control/Input")
 local Look = require("./Kit/Look")
+local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
 local Settings = require("../Modes/Settings")
 local Shape = require("./Kit/Shape")
@@ -79,8 +80,9 @@ function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 		end
 	end)
 	maid:Connect(Events.Refused, function(button: string)
-		if tiles[button] then
-			tiles[button]:refuse()
+		local own = buttons[button]
+		if own then
+			Motion.shake(own.Block, UDim2.new())
 		end
 	end)
 	return function()

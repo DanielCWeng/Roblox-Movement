@@ -10,17 +10,17 @@ that people like him: awakened, his whole chat fights along.
 
 - **Lore we use:** guess-the-rating shows, "THE ROOOOK", en passant as a running gag, taking moves back, head in hands
   after a blunder, being a master who never quite made the last title and jokes about it.
-- **What we don't:** his face, logo, or channel name in the public version.
+- **What we don't:** a portrait of his face, his logo, or channel name in the public version.
 
 ## Look
 
 | | |
 |---|---|
-| Clothes | Varsity coach jacket: ink-violet body, ivory sleeves, brass knit cuffs, a brass rook on the chest. Ivory shirt, dark trousers, white trainers |
+| Clothes | Varsity coach jacket: ink-violet body, ivory sleeves, brass knit cuffs, a brass rook on the chest. Under it a lavender hoodie; dark trousers, white trainers |
 | Props | Headset round the neck with a coiled cord, whistle on a string, a rolled lesson sheet in the back pocket |
-| Hair and face | Short dark hair, strong brows that do all the acting, short beard as one painted shape |
+| Hair and face | A tuft of black curls over shaved sides and a high forehead; **round dark glasses**, strong brows above them that do all the acting; a full short beard with a moustache |
 | Colours | Brass and stream violet on ink violet |
-| Silhouette | Square shoulders, headset ring at the neck, wide stance. The widest of them all |
+| Silhouette | The tuft of curls on a narrow head, headset ring at the neck, square shoulders, wide stance. The widest of the seven |
 | Awakened | Headset on, jacket open and flying, a halo of chat bubbles circling at chest height |
 
 ## Body language

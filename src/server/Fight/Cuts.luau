@@ -12,8 +12,10 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FightTypes = require("./FightTypes")
 local Fighters = require("./Fighters")
+local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Push = require("../Body/Push")
 local Rules = require("./Rules")
 local Scenes = require("./Scenes")
@@ -86,9 +88,10 @@ end
 
 --[[
 	In the middle of a fight. The first one is the hero. Returns nil if it isn't the moment for one; then everything goes on
-	as if nobody had asked. What the cut has interrupted has to go on in scene.Ended.
+	as if nobody had asked. What the cut has interrupted has to go on in scene.Returned.
+	holds: the hero's move waits for the end of the cut and then goes on.
 ]]
-function Cuts.play(name: string, hero: Fighter, other: Fighter): Scenes.Scene?
+function Cuts.play(name: string, hero: Fighter, other: Fighter, holds: boolean?): Scenes.Scene?
 	local owner = if name == "Collide" then "Shared" else hero.Character.Id
 	local exists = if owner == "Shared" then (Config.Fight.Scenes.Shared :: any)[name] else hero.Character.Scenes[name]
 	local now = Tell.now()
@@ -101,11 +104,18 @@ function Cuts.play(name: string, hero: Fighter, other: Fighter): Scenes.Scene?
 	elseif not alone(hero, other) then
 		return nil
 	end
-	return start(owner, name, { hero, other })
+	return start(owner, name, { hero, other }, { Holds = if holds then hero else nil })
+end
+
+-- Neither of the two moves has done anything, so neither is used up.
+local function giveBack(fighter: Fighter, moveId: string)
+	local key = MoveClass.cooldownKey(fighter.Character, moveId)
+	Cooldowns.clear(fighter.Cooldowns, key)
+	Tell.vitals(fighter, { Kind = "Cooldown", Move = key, EndsAt = Tell.now(), Seconds = 0 })
 end
 
 -- Two awakened fighters hit each other in the same moment. They are thrown apart, and nobody is hurt.
-function Cuts.clash(a: Fighter, b: Fighter): boolean
+function Cuts.clash(a: Fighter, b: Fighter, blowOfA: string): boolean
 	local cast = b.Cast
 	if not (cast and a.Model:GetAttribute("Awake") and b.Model:GetAttribute("Awake")) then
 		return false
@@ -122,12 +132,12 @@ function Cuts.clash(a: Fighter, b: Fighter): boolean
 	if not scene then
 		return false
 	end
-	scene.Ended = function(reason)
-		if reason == "Done" then
-			local way = facing(a, b).LookVector
-			Push.slide(a, -way, RULES.ClashApartStuds, RULES.ClashApartFrames)
-			Push.slide(b, way, RULES.ClashApartStuds, RULES.ClashApartFrames)
-		end
+	giveBack(a, blowOfA)
+	giveBack(b, cast.MoveId)
+	scene.Returned = function()
+		local way = facing(a, b).LookVector
+		Push.slide(a, -way, RULES.ClashApartStuds, RULES.ClashApartFrames)
+		Push.slide(b, way, RULES.ClashApartStuds, RULES.ClashApartFrames)
 	end
 	return true
 end

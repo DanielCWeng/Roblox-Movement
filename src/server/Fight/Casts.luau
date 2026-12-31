@@ -19,6 +19,7 @@ local Place = require("../World/Place")
 local Projectiles = require("./Projectiles")
 local Puppets = require("../Body/Puppets")
 local Push = require("../Body/Push")
+local SlowMotion = require("../Body/SlowMotion")
 local Tell = require("./Tell")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
@@ -39,6 +40,8 @@ type Run = {
 	Pressed: number?, -- the frame of the second press
 	Resuming: boolean, -- its frame has come in this very step
 	StopAfter: string?, -- it was hit in the step in which it hits: both count
+	Longer: number, -- frames that it takes on top of its data, as far as its player has been told
+	Recovering: boolean,
 	Broke: boolean, -- has already broken what stood around
 	Over: boolean,
 }
@@ -74,8 +77,20 @@ end
 -- Waiting and ending
 ------------------------------------------------------------------------------------------------
 
+-- A hold or a walk that goes on after the active frames puts the end off. The player's screen has to know, or their next
+-- press would begin there while this move still runs here.
+local function tellLonger(run: Run)
+	local cast = run.Cast
+	local longer = math.round((run.Due - run.StartedAt) / FRAME) - cast.Move.Startup - cast.Move.Active
+	if longer > run.Longer and not run.Recovering then
+		run.Longer = longer
+		Tell.vitals(cast.Fighter, { Kind = "Longer", Cast = cast.Id, Frames = longer })
+	end
+end
+
 local function waitUntil(run: Run, due: number)
 	run.Due = due
+	tellLonger(run)
 	if Fighters.time(run.Cast.Fighter) < due - EPSILON then
 		coroutine.yield()
 	end
@@ -263,6 +278,7 @@ end
 function Tools.Recover(cast: Cast)
 	local run = runOf(cast)
 	waitUntil(run, math.max(run.Due, run.StartedAt + (cast.Move.Startup + cast.Move.Active) * FRAME))
+	run.Recovering = true
 	Tools.Wait(cast, cast.Move.Recovery)
 end
 
@@ -299,11 +315,22 @@ local function shapeOf(cast: Cast, hit: Types.Hit?): Types.Shape?
 	return (hit and hit.Shape) or (move.Hit and move.Hit.Shape) or (move.Hits and move.Hits[1].Shape)
 end
 
+-- The blow has set off a scene, which comes first: what the move does next would happen behind it.
+local function letScenePass(cast: Cast)
+	local run, fighter = runs[cast], cast.Fighter
+	if run and run.Thread == coroutine.running() and SlowMotion.isHeld(fighter) then
+		local due = run.Due
+		waitUntil(run, Fighters.time(fighter) + FRAME / 2)
+		run.Due = due
+	end
+end
+
 local function give(cast: Cast, victim: Fighter, hit: Types.Hit?): string
 	local numbers = hit or cast.Move.Hit or (cast.Move.Hits and cast.Move.Hits[1])
 	assert(numbers, `{cast.MoveId} has nothing to hit with`)
 	local outcome = Hits.deal(cast.Fighter, victim, numbers, { Cast = cast, MoveId = cast.MoveId })
 	cast.Landed[victim] = outcome
+	letScenePass(cast)
 	if not cast.Target and outcome ~= "Dodged" then
 		cast.Target = victim
 	end
@@ -414,7 +441,7 @@ local function begin(run: Run, moveId: string, move: Types.Move)
 	run.NextMotion = 1
 	run.Reached = {}
 	run.Pressed = nil
-	run.Broke = false
+	run.Broke, run.Longer, run.Recovering = false, 0, false
 	protect(run)
 end
 
@@ -484,6 +511,8 @@ function Casts.start(fighter: Fighter, moveId: string, move: Types.Move, aim: Ai
 		Resuming = false,
 		StopAfter = nil,
 		Broke = false,
+		Longer = 0,
+		Recovering = false,
 		Over = false,
 	}
 	runs[cast] = run

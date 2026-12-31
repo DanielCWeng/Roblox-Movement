@@ -131,6 +131,53 @@ return function(T)
 			clean(crowd)
 		end)
 
+		T.it("a domain or a clash is still on when it is decided: nothing of it is left on the board", function()
+			local crowd, guests = town(2, { "Fight.Domain.CastRadius=400", "Fight.Clash.Range=400" }) -- the marks are far apart
+			local a, b = guests[1], guests[2]
+			local domains, awakenings = crowd:get("Fight.Domains"), crowd:get("Fight.Awakenings")
+			local clash = crowd:get("Fight.Clash")
+			local function open(guest: any)
+				crowd:run(function()
+					awakenings.give(guest:fighter())
+				end)
+				local why
+				local done = crowd:waitFor(2, function() -- as soon as their feet are on the board
+					return crowd:run(function()
+						local ok, reason = awakenings.press(guest:fighter())
+						why = reason
+						return ok
+					end)
+				end)
+				T.truthy(done, tostring(why))
+			end
+			local function isFree(): boolean
+				return #crowd.server.globals.workspace.Interiors:GetChildren() == 0
+			end
+			agree(crowd, a, b)
+			T.truthy(toFight(crowd, a))
+			open(a)
+			T.truthy(crowd:waitFor(10, function()
+				return domains.of(b:fighter()) ~= nil
+			end))
+			a:knockOut(b)
+			T.truthy(crowd:waitFor(3, isFree), "the domain is gone")
+			T.truthy(toFight(crowd, a))
+			open(a)
+			crowd:wait(0.3)
+			open(b)
+			T.truthy(crowd:waitFor(3, function()
+				return clash.of(a:fighter())
+			end))
+			crowd:wait(3)
+			crowd:leave(b)
+			T.truthy(crowd:waitFor(RULES.ResultSeconds + 8, function()
+				return stage(a) == nil
+			end))
+			T.truthy(isFree(), "the clash is gone")
+			isHome(crowd, a)
+			clean(crowd)
+		end)
+
 		T.it("no, silence, taking it back, asking each other", function()
 			local crowd, guests = town(3)
 			local a, b, c = guests[1], guests[2], guests[3]

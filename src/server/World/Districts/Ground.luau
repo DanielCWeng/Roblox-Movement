@@ -6,7 +6,9 @@
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cut = require("@game/ReplicatedStorage/Shared/MapKit/Cut")
 local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
+local WaysDown = require("@game/ReplicatedStorage/Shared/Core/WaysDown")
 
 type Bench = Bench.Bench
 
@@ -88,64 +90,11 @@ local MATS: { { number } } = {
 
 local PLAIN: Bench.Options = { Shadow = false }
 
--- Where the stairs of the subway go down, { from x, from z, to x, to z }: the walls around them included, and the part of it
--- that is a hole in the table itself.
-local WAYS_DOWN: { { number } }, HOLES: { { number } } = {}, {}
-do
-	local stairs = Config.Place.Subway.Stairs
-	for _, entrance in Config.Place.Subway.Entrances do
-		local x, z, way = entrance.Street[1], entrance.Street[2], entrance.Way
-		local half = stairs.Width / 2
-		local first, last = x + way * stairs.Apron, x + way * (stairs.Apron + stairs.Open)
-		local edge = last + way * stairs.Wall
-		table.insert(
-			HOLES,
-			{ math.min(first, last), z - half - stairs.Wall, math.max(first, last), z + half + stairs.Wall }
-		)
-		table.insert(
-			WAYS_DOWN,
-			{ math.min(x, edge), z - half - stairs.Wall, math.max(x, edge), z + half + stairs.Wall }
-		)
-	end
-end
-
--- What is left of a rectangle when others are cut out of it.
-local function without(whole: { number }, holes: { { number } }): { { number } }
-	local rest = { whole }
-	for _, hole in holes do
-		local pieces = {}
-		for _, one in rest do
-			local x0, z0 = math.max(one[1], hole[1]), math.max(one[2], hole[2])
-			local x1, z1 = math.min(one[3], hole[3]), math.min(one[4], hole[4])
-			if x0 >= x1 or z0 >= z1 then
-				table.insert(pieces, one)
-				continue
-			end
-			for _, piece in
-				{
-					{ one[1], one[2], x0, one[4] },
-					{ x1, one[2], one[3], one[4] },
-					{ x0, one[2], x1, z0 },
-					{ x0, z1, x1, one[4] },
-				}
-			do
-				if piece[3] - piece[1] > 0.01 and piece[4] - piece[2] > 0.01 then
-					table.insert(pieces, piece)
-				end
-			end
-		end
-		rest = pieces
-	end
-	return rest
-end
-
--- Cuts a length into equal pieces that are not longer than `most`.
-local function cut(from: number, to: number, most: number, fn: (middle: number, size: number) -> ())
-	local count = math.max(1, math.ceil((to - from) / most - 0.01))
-	local size = (to - from) / count
-	for i = 1, count do
-		fn(from + (i - 0.5) * size, size)
-	end
+-- Where the stairs of the subway go down: what they take of the streets, and the part of it that is a hole in the table itself.
+local WAYS_DOWN: { Cut.Box }, HOLES: { Cut.Box } = {}, {}
+for _, way in WaysDown.all() do
+	table.insert(WAYS_DOWN, way.Pit)
+	table.insert(HOLES, way.Hole)
 end
 
 local function mat(bench: Bench, x: number, z: number, width: number, depth: number, paint: string)
@@ -160,9 +109,9 @@ end
 
 local function mats(bench: Bench)
 	for index, whole in MATS do
-		for _, plan in without(whole, WAYS_DOWN) do
-			cut(plan[1], plan[3], LARGEST, function(x, width)
-				cut(plan[2], plan[4], LARGEST, function(z, depth)
+		for _, plan in Cut.without(whole, WAYS_DOWN) do
+			Cut.even(plan[1], plan[3], LARGEST, function(x, width)
+				Cut.even(plan[2], plan[4], LARGEST, function(z, depth)
 					local even = (math.floor(x / 20) + math.floor(z / 20) + index) % 2 == 0
 					mat(bench, x, z, width, depth, if even then "Felt+" else "Felt++")
 				end)
@@ -177,7 +126,7 @@ local function street(bench: Bench, plan: { any })
 	local wide = if alongX then z1 - z0 else x1 - x0
 	local middle = if alongX then (z0 + z1) / 2 else (x0 + x1) / 2
 	local edge = 0.9
-	cut(if alongX then x0 else z0, if alongX then x1 else z1, PLANK, function(at, long)
+	Cut.even(if alongX then x0 else z0, if alongX then x1 else z1, PLANK, function(at, long)
 		local floor = wide - edge * 2 - JOINT
 		local boards = { Vary = true, Shadow = false, Material = Enum.Material.WoodPlanks }
 		if alongX then
@@ -186,7 +135,7 @@ local function street(bench: Bench, plan: { any })
 			bench:slab(floor, long - 0.15, middle, at, 0, "Maple", boards)
 		end
 	end)
-	cut(if alongX then x0 else z0, if alongX then x1 else z1, 60, function(at, long)
+	Cut.even(if alongX then x0 else z0, if alongX then x1 else z1, 60, function(at, long)
 		for side = -1, 1, 2 do
 			local off = middle + side * (wide / 2 - edge / 2 - JOINT / 2)
 			if alongX then
@@ -207,7 +156,7 @@ return function(folder: Instance, at: CFrame)
 	local half = size / 2
 	for x = -half, 0, half do
 		for z = -half, 0, half do
-			for _, piece in without({ x, z, x + half, z + half }, HOLES) do
+			for _, piece in Cut.without({ x, z, x + half, z + half }, HOLES) do
 				bench:block(
 					Vector3.new(piece[3] - piece[1], deep, piece[4] - piece[2]),
 					CFrame.new((piece[1] + piece[3]) / 2, -0.15 - deep / 2, (piece[2] + piece[4]) / 2),
@@ -222,7 +171,7 @@ return function(folder: Instance, at: CFrame)
 		street(bench, plan)
 	end
 	for _, plan in RULERS do
-		cut(plan[1], plan[2], 20, function(x, long)
+		Cut.even(plan[1], plan[2], 20, function(x, long)
 			Stationery.ruler(bench:at(x, 0, 0, -90), 18 - JOINT, long - 0.15, 0, math.round(x + 204 - long / 2))
 		end)
 	end

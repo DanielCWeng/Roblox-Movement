@@ -53,4 +53,35 @@ function MoveClass.cutsIn(move: Types.Move, running: Types.Move, frame: number, 
 		or (table.find(when, "Hit") ~= nil and hasHit)
 end
 
+--[[
+	In how many frames the running move makes room for this one: at its end, or where one of them allows it earlier.
+	hits: it has hit somebody, or still may. extra: frames of recovery on top.
+]]
+function MoveClass.roomIn(
+	move: Types.Move,
+	into: string,
+	running: Types.Move,
+	frame: number,
+	hits: boolean,
+	extra: number
+): number
+	local rest = running.Startup + running.Active + running.Recovery + extra - frame + 1
+	for wait = 0, math.max(0, rest) do
+		local at = frame + wait
+		if MoveClass.chains(running, at, hits, into) or MoveClass.cutsIn(move, running, at, hits) then
+			return wait
+		end
+	end
+	return math.max(0, rest)
+end
+
+-- Takeback: is there a wind-up to take back?
+function MoveClass.canTakeBack(running: Types.Move?, frame: number, hasHit: boolean): boolean
+	return running ~= nil
+		and running.Kind ~= "Domain"
+		and running.Kind ~= "Takeback"
+		and not hasHit
+		and frame <= running.Startup
+end
+
 return MoveClass

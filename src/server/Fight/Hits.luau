@@ -397,7 +397,7 @@ local function cutFirst(blow: Blow, from: Vector3): boolean
 	if kills and Rules.DecidesDuel and Rules.DecidesDuel(victim) then
 		name = "LastHit"
 	elseif blow.Outcome == "Hit" and not kills then
-		if Cuts.clash(attacker, victim) then
+		if Cuts.clash(attacker, victim, blow.MoveId) then
 			return true
 		end
 		-- A blow that only takes hold of somebody does no damage; the cut belongs to the one that does.
@@ -405,11 +405,18 @@ local function cutFirst(blow: Blow, from: Vector3): boolean
 	elseif blow.Outcome == "Parried" then
 		name, hero, other = "Answer", victim, attacker
 	end
-	local scene = name and Cuts.play(name, hero, other)
+	local scene = name and Cuts.play(name, hero, other, attacker == hero)
 	if not scene then
 		return false
 	end
-	landAfter(scene, blow, from)
+	if attacker ~= hero then
+		blow.Cast = nil -- it is over; the scene has ended it
+	end
+	scene.Returned = function()
+		if not (attacker.State.dead or victim.State.dead) then
+			land(blow, from)
+		end
+	end
 	return true
 end
 

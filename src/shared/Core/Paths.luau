@@ -95,8 +95,17 @@ function Paths.throw(launch: Types.Launch, gravity: number): Path
 end
 
 -- Over an edge `height` studs up and `toWall` studs ahead. ends: how much higher than here the feet are afterwards.
-function Paths.climb(toWall: number, distance: number, height: number, ends: number, frames: number, exit: number): Path
-	local peak = height + Paths.CLEARANCE
+-- over: how much higher than the edge they go; less than usual under a low ceiling.
+function Paths.climb(
+	toWall: number,
+	distance: number,
+	height: number,
+	ends: number,
+	frames: number,
+	exit: number,
+	over: number?
+): Path
+	local peak = height + (over or Paths.CLEARANCE)
 	local wallAt = math.clamp((toWall - BODY) / distance, 0.05, 0.6)
 	-- Up first: the body may only pass the edge once its feet are above it.
 	local rise = math.clamp(height / 14, 0.25, 0.6)

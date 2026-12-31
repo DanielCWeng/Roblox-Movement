@@ -17,6 +17,7 @@ local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Push = require("../Body/Push")
 local Rules = require("./Rules")
 local SceneRules = require("@game/ReplicatedStorage/Shared/Core/SceneRules")
+local SlowMotion = require("../Body/SlowMotion")
 local Tell = require("./Tell")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
@@ -34,6 +35,7 @@ export type Scene = {
 	-- After a wind-up: these are taken along, and from now on everybody in it is locked and safe.
 	Join: (Scene, victims: { Fighter }) -> (),
 	Stop: (Scene, reason: string) -> (),
+	Returned: (() -> ())?, -- set by whoever plays it: everybody has just been let go, a moment before the last picture
 	Ended: ((reason: string) -> ())?, -- set by whoever plays it: "Done", "CasterLeft", "NobodyLeft" or what Stop was given
 }
 
@@ -43,6 +45,7 @@ export type Options = {
 	Short: boolean?, -- decided by somebody else
 	ShortLocks: { Fighter }?, -- in the short version only these are locked and shown it
 	Show: boolean?, -- pictures only: somebody else already holds them, and goes on doing so
+	Holds: Fighter?, -- their move only waits for the end of the scene; everybody else's is over
 	Audience: { Player }?, -- see it like a victim, without being in it
 }
 
@@ -53,6 +56,8 @@ type State = {
 	StartedAt: number,
 	Domain: number?,
 	Locked: { Fighter },
+	Holds: Fighter?,
+	Back: boolean, -- everybody has been let go
 	Waiting: { Waiting },
 	Tired: { [Player]: boolean }, -- have asked to skip it
 	Winding: boolean, -- the others aren't in it yet
@@ -137,7 +142,9 @@ end
 ------------------------------------------------------------------------------------------------
 
 local function lock(state: State, fighter: Fighter)
-	if fighter.Cast then
+	if fighter == state.Holds then
+		SlowMotion.hold(fighter)
+	elseif fighter.Cast then
 		fighter.Cast:Stop("Scene")
 	end
 	Push.stop(fighter)
@@ -151,6 +158,7 @@ local function unlock(state: State)
 	for _, fighter in state.Locked do
 		if Fighters.get(fighter.Id) == fighter then
 			FighterState.unlock(fighter.State)
+			SlowMotion.release(fighter)
 			MoveBudget.forgive(fighter, 1)
 			Fighters.setSafe(fighter, false)
 			if not fighter.State.dead then
@@ -288,6 +296,8 @@ function Scenes.play(owner: string, name: string, cast: { Fighter }, place: CFra
 		StartedAt = Tell.now(),
 		Domain = how.Domain,
 		Locked = {},
+		Holds = how.Holds,
+		Back = false,
 		Waiting = {},
 		Tired = {},
 		Winding = how.WindUp == true,
@@ -327,8 +337,7 @@ end
 local function skip(state: State, now: number)
 	local scene = state.Scene
 	local passed = now - state.StartedAt
-	local marks = if scene.Short then state.Timing.ShortMarks else state.Timing.Marks
-	local to = marks.Return or (lengthOf(state) - Config.Feel.Camera.SceneBlendSeconds)
+	local to = SceneRules.returnAt(state.Timing, scene.Short, RULES.HandBack)
 	if passed >= to then
 		return
 	end
@@ -371,9 +380,12 @@ local function step(state: State, now: number)
 	if state.Over then
 		return
 	end
-	local marks = if scene.Short then state.Timing.ShortMarks else state.Timing.Marks
-	if marks.Return and #state.Locked > 0 and now >= state.StartedAt + marks.Return then
+	if not state.Back and now >= state.StartedAt + SceneRules.returnAt(state.Timing, scene.Short, RULES.HandBack) then
+		state.Back = true
 		unlock(state)
+		if scene.Returned then
+			scene.Returned()
+		end
 	end
 	if now >= scene.EndsAt then
 		finish(state, "Done")

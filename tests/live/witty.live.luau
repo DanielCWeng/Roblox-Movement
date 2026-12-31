@@ -409,7 +409,7 @@ return function(T)
 			arena:run(function()
 				awakenings.stop(a)
 			end)
-			arena:frames(2)
+			arena:frames(30) -- it waits a moment for an order that is still on its way
 			T.eq(#helpers(a, "BigKing"), 0)
 		end)
 

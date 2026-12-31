@@ -1,16 +1,16 @@
 --!strict
 --[[
 	OwnDash: the own dash as it runs here. A front dash turns into its strike when it arrives. Which dash a press
-	is comes from Tries; Predict starts it.
+	is comes from DashTries; Predict starts it.
 ]]
 
 local Camera = require("../View/Camera")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local DashTries = require("./DashTries")
 local Motion = require("./Motion")
 local Movement = require("./Movement")
 local Own = require("./Own")
 local OwnCast = require("./OwnCast")
-local Tries = require("./Tries")
 
 local Feel = Config.Feel
 local FPS = Feel.FPS
@@ -31,7 +31,7 @@ function OwnDash.start(kind: string, direction: Vector3, seq: number)
 	local own: Own.Dash = { Kind = kind, Seq = seq, StartedAt = Own.time(), Arrived = false }
 	Own.Dash = own
 	local numbers = Feel.Dash[kind]
-	local path = Tries.dashPath(kind, kept)
+	local path = DashTries.dashPath(kind, kept)
 	Motion.carry(path, direction, {
 		Ended = function(reason)
 			own.Arrived = true

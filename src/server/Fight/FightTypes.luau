@@ -141,7 +141,10 @@ export type Behaviour = (Cast) -> ()
 -- What server/Characters/<Id>/init.luau returns. Everything except Moves is optional.
 export type Kit = {
 	Moves: { [string]: Behaviour }, -- by Move.Kind
-	CanStart: ((Fighter, moveId: string) -> (boolean, string?))?, -- extra conditions; the text goes to the player
+	-- Extra conditions; the text goes to the player. Closed is known to their screen beforehand and dims the button; CanStart
+	-- is for what changes from frame to frame.
+	Closed: ((Fighter, moveId: string) -> string?)?,
+	CanStart: ((Fighter, moveId: string) -> (boolean, string?))?,
 	-- Before the first frame: cast.Move is a copy for this cast alone, so its numbers may be changed here.
 	Starting: ((Fighter, Cast) -> ())?,
 	Spawned: ((Fighter) -> ())?,

@@ -136,11 +136,14 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 ![Line-up](img/line_up.png)
 
 - The body is Roblox's blocky R15 with the standard proportions: 5 studs high. The picture shows clothes and outlines, not exact proportions.
-- A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts, no collision, massless, no shadow for anything under 0.4 studs.
+- A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts for clothes and hair as an aim, never more than 120 drawn parts for the whole body with limbs, face and what is in the hands (measured 30-12: 92 to 118, Witty the most), no collision, massless, no shadow for anything under 0.4 studs.
   Beyond 80 studs only its 8 largest parts stay.
 - **The silhouette test:** at 60 studs, all black, everyone must recognise all seven. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.
-- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. Never a likeness.
+- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. All six share the
+  eight expressions; `Face.build` gives each their own brows (width, height, tilt), lids and mouth width. The face is never a portrait: who it is, one sees by hair, glasses, beard and clothes.
+- **Hair is the first thing one recognises:** curls are balls (Gotham's tuft, Niemann's mop), waves and strands are turned blocks (Magnus, Hikaru, Fischer, Witty). Give it height or width that shows in black.
+- **Glasses** come from `Model/Glasses`: the eyes are painted on the lenses, so every expression stays readable. A face behind them takes `Glasses.EyeOut` and `Glasses.BrowUp`.
 - **Hands** matter: closed for blows, open for commands, one finger for Magnus. `HeroHand` is the detailed hand for close-ups.
 - **Movement style.** Strong poses, few in-betweens: anticipation 3 to 6f, one or two frames of smear, held contact, overshoot, settle. Strikes start where the last one ended. A pose must be
   readable as a black shape. The hips lead, the head stays on the opponent.

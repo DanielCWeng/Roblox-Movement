@@ -20,6 +20,10 @@ return function(T)
 	local screen = arena.stage:module(watcher, "ScenePlayer")
 	local lighting = watcher.client:service("Lighting")
 
+	arena:get("Fight.Rules").SceneSetting = function()
+		return "Always" -- the second time as well: a short version has fewer places to break it off, a cut has none
+	end
+
 	local function own(): any
 		for _, fighter in arena.fighters.all() do
 			if fighter.Player then

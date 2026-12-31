@@ -35,7 +35,15 @@ local function lookNow(): Vector3
 	return Vector3.new(flat.X * level, camera.Y, flat.Z * level).Unit
 end
 
-function Report.button(button: string, down: boolean, seq: number, look: Vector3?, target: number?, point: Vector3?)
+function Report.button(
+	button: string,
+	down: boolean,
+	seq: number,
+	look: Vector3?,
+	target: number?,
+	meant: string?,
+	point: Vector3?
+)
 	Net.ask("Input", {
 		Seq = seq,
 		Button = button,
@@ -45,6 +53,7 @@ function Report.button(button: string, down: boolean, seq: number, look: Vector3
 		Point = point or Aim.point(),
 		Move = Movement.wish(),
 		Target = target,
+		Meant = meant,
 	})
 end
 

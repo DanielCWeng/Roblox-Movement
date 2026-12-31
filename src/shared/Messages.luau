@@ -46,7 +46,7 @@ export type Fight =
 	| { Kind: "Say", Fighter: number, Line: string } -- a key of Character.Lines, or "Meets/<Id>"
 	| { Kind: "Dash", Fighter: number, Dash: string, Direction: Vector3, At: number } -- "Side", "Back", "Front", "Chase"
 	| { Kind: "Push", Fighter: number, Push: Push } -- so that others draw the same flight
-	| { Kind: "Time", Fighters: { number }, Rate: number, Seconds: number, At: number } -- slow motion; 0 = hitstop
+	| { Kind: "Time", Fighters: { number }, Rate: number, Seconds: number, At: number } -- slow motion; 0 = hitstop; 0 seconds: as fast as ever again
 	| { Kind: "Ragdoll", Fighter: number, On: boolean, Frames: number }
 	| { Kind: "Status", Fighter: number, Id: string, Seconds: number, Info: any? } -- 0 seconds: over
 	| {
@@ -94,7 +94,6 @@ export type Body =
 	| { Kind: "Pace", Reason: string, Share: number } -- walks this much slower or faster; 1 ends it. server/Body/Pace
 	| { Kind: "Held", By: number?, Offset: CFrame? } -- grabbed; nil: free again
 	| { Kind: "Place", At: CFrame } -- a teleport; the camera turns with it
-	| { Kind: "Shift", By: Vector3, From: Vector3 } -- the same place in another room; nothing else changes
 	| { Kind: "Correct", At: CFrame, Velocity: Vector3 } -- the movement check disagrees
 	| { Kind: "Protected", Seconds: number } -- i-frames without a dash: get-up, spawn
 
@@ -106,6 +105,7 @@ export type Vitals =
 	| { Kind: "Meter", Eval: number, Score: number }
 	| { Kind: "Awake", Awake: boolean, EndsAt: number, Paused: boolean, DomainReady: boolean }
 	| { Kind: "Guard", Share: number }
+	| { Kind: "Longer", Cast: number, Frames: number } -- this move ends so much later than its data says
 	| { Kind: "Again", Move: string, Lit: boolean } -- the button can be pressed again now
 	| { Kind: "Passive", Data: { [string]: any } }
 	| { Kind: "Confirm", Seq: number } -- a button that starts no cast: block, dash, escape

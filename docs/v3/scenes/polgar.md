@@ -11,7 +11,7 @@ Colours in all of them: wine-dark ink, thread red, brass, ivory. Red is thread a
 - **Our version:** She doesn't open a space, she pulls herself up into one. What was a street has kings where the houses were, and she sits on top of them.
 - **Everybody else sees:** A dome of ink with a net of red thread over it. It gets smaller with every king that falls.
 - **In a clash:** her half has three kings and their threads. When she is pushed back they lean.
-- **Marks the server keeps (full / short):** the world changes 1.75 / 1.45, the guaranteed effect starts 6.5 / 2.4, everybody can move 7.8 / 2.45
+- **Marks the server keeps (full / short):** the world changes 1.75 / 1.45, the guaranteed effect starts 6.5 / 2.4, everybody can move 7.65 / 2.45
 - **Short version:** shot 1 (1.25 s), shot 2 (0.4 s), shot 3 (0.8 s), shot 6 (0.4 s)
 
 | # | Time | Shot | Figures | World | Sound | Words |

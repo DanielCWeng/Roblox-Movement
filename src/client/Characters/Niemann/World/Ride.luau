@@ -115,7 +115,7 @@ end
 local function cutout(): Model
 	local parts: { BasePart } = {}
 	local skin, velvet = Build.rgb(Costume.Skin), Glitter.Violet
-	local hair, glasses = Color3.fromRGB(52, 33, 30), Color3.fromRGB(26, 20, 40)
+	local hair = Color3.fromRGB(68, 44, 34)
 	local function add(
 		width: number,
 		height: number,
@@ -148,7 +148,8 @@ local function cutout(): Model
 	add(1.7, 0.7, 0, 3.6, hair)
 	add(0.34, 0.7, -0.76, 3.1, hair, 0, 2)
 	add(0.34, 0.7, 0.76, 3.1, hair, 0, 2)
-	add(1.2, 0.34, 0, 2.95, glasses, 0, 3)
+	add(0.46, 0.14, -0.3, 3.08, hair, -12, 3) -- the brows
+	add(0.46, 0.14, 0.3, 3.08, hair, 12, 3)
 	add(0.7, 0.24, 0, 2.5, Glitter.Ivory, 0, 3)
 	add(0.7, 1.5, 0, 1.2, Glitter.Ivory, 0, 2)
 	add(0.24, 1.4, -0.5, 1.2, Glitter.Raspberry, 10, 3)

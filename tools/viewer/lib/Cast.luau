@@ -78,6 +78,8 @@ function Cast:fillMeter(fighter: any)
 		fighter.Score = fighter.Character.Passive.Params.PointsToAwaken
 	end
 	fighter.Model:SetAttribute("Eval", full)
+	-- Their own screen refuses G until it has heard of it.
+	self:onServer(self.stage:module("server", "Fight.Awakenings").tell, fighter)
 end
 
 function Cast:awaken(fighter: any)

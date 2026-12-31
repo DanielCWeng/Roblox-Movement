@@ -46,6 +46,7 @@ Feel.Vault = {
 	MaxHeight = 4.5, -- hop over
 	MaxClimbHeight = 8.5, -- grab the edge and pull up
 	MaxDepth = 5,
+	EavesStuds = 3, -- a roof that sticks out this far over its wall can still be climbed
 	VaultFrames = 16,
 	ClimbFrames = 28,
 	MinSpeed = 20,
@@ -246,7 +247,9 @@ Feel.Simul = {
 	CooldownSeconds = 12,
 }
 
-Feel.Buffer = { Frames = 12 } -- one buffer for everything: move ends, stun ends, cooldown ends, get-up ends
+-- One buffer for everything: move ends, stun ends, cooldown ends, get-up ends, scene ends.
+-- Slack: the server waits this much longer, because a press may have overtaken what it waits for on the way.
+Feel.Buffer = { Frames = 12, Slack = 6 }
 
 Feel.Network = {
 	SmoothingSeconds = 0.1, -- how far behind other players are drawn
@@ -259,6 +262,8 @@ Feel.Network = {
 	CorrectionSeconds = 0.12, -- a wrong prediction eases back
 	SnapStuds = 8, -- unless it is wronger than this
 	InputsPerSecond = 25,
+	OldKitSeconds = 0.4, -- after the buttons have changed a press may still mean what they were
+	EitherWayStuds = 5, -- this close to the floor the player's screen decides whether they stand or fly
 }
 
 -- The server's check that a body only moves as fast as it was allowed to. Walking counts as sprinting; dashes, pushes and

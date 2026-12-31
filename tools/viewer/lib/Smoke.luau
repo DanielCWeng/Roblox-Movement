@@ -44,6 +44,7 @@ local function referee(world: any, random: any, characters: { string }, seen: { 
 		return assert(Stage.module({ server = world.server }, "server", name), `the server has no module {name}`)
 	end
 	local fighters, scenes, full = find("Fight.Fighters"), find("Fight.Scenes"), find("Shared.Config").Fight.Eval.Max
+	local awakenings = find("Fight.Awakenings")
 	local CFrame = roblox.CFrame
 	find("Events").KnockedOut:Connect(function()
 		seen.Knockouts += 1
@@ -72,6 +73,7 @@ local function referee(world: any, random: any, characters: { string }, seen: { 
 				fighter.Eval.value = full
 				fighter.Score = fighter.Character.Passive.Params.PointsToAwaken or fighter.Score
 				fighter.Model:SetAttribute("Eval", full)
+				awakenings.tell(fighter) -- their own screen refuses G until it has heard of it
 			end
 			local first = all[1]
 			if i > 1 and (first.Root.Position - fighter.Root.Position).Magnitude > APART then

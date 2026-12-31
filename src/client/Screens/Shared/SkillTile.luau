@@ -21,7 +21,6 @@ local Words = require("../Words")
 export type SkillTile = {
 	Whole: Frame,
 	show: (SkillTile, character: any, slot: Vitals.Slot?, withLabels: boolean) -> (),
-	refuse: (SkillTile) -> (),
 }
 
 local NAME_HEIGHT = 18
@@ -240,10 +239,6 @@ function SkillTile.show(self: any, character: any, slot: Vitals.Slot?, withLabel
 	if self.LabelsFrame.Visible ~= labels then
 		self.LabelsFrame.Visible = labels
 	end
-end
-
-function SkillTile.refuse(self: any)
-	Motion.shake(self.Whole, self.Whole.Position)
 end
 
 return SkillTile

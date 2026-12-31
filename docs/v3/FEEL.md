@@ -266,9 +266,17 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
 
 - Lock-on for gamepad: strength 6, range 85, lets go at 100 studs, when they are hidden for 1 s, or on R3. Right stick flicks to the next enemy.
 - **One buffer for everything: 12f.** A press that can't happen yet is kept and done at the first possible frame: end of a move, of a stun, of a
-  cooldown, of getting up. Only the last press is kept. Block is never buffered; it simply counts while held.
+  cooldown, of getting up, of a scene. Only the last press is kept. Block is never buffered; it simply counts while held, also through a scene.
 - Priority if two are due on the same frame: escape, block, dash, skill, M1.
-- A refused press shakes its tile and says why (cooldown, no target, traded). It never fails silently.
+- **A press does the whole move or says no at once.** The client knows cooldowns, stuns, statuses, the meter and how long the running move still
+  takes. If that can't change within the buffer, the button shakes, there is a short knock and a word ("Not ready yet"), and the press isn't
+  sent at all: nothing comes of it later (`Control/Refusals`). Otherwise it waits, here and on the server. Punches hammered in the middle of a
+  punch stay quiet, because that is how one plays a string.
+- **A move that has begun is ended only by a blow.** A signature cut in the middle of it holds its time still; when the cut is over the blow
+  lands and the move goes on where it was. Two moves that collide are both given back.
+  When the awakening runs out in the middle of a move, that move is still finished awakened, and only then the buttons change; a press that was on
+  its way counts for the old buttons (0.4 s), and Witty's Big King waits that long for it.
+- **After a scene the buttons work from the first frame with the player's own camera**: the start of the last shot (CUTSCENES.md, *Return*).
 - Vibration: Light 0.1 s when you hit, Medium when you are hit, Heavy for domains.
 
 ## 10. Prediction and the server
@@ -278,7 +286,7 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
 | At | Client | Server |
 |---|---|---|
 | 0 | Can I? Pose, slowdown, facing, motion, swing sound, first effect. Sends button, look, point, stick, target | |
-| half the ping | | Can they? Starts the move, or refuses with a reason |
+| half the ping | | Can they? Starts the move, keeps the press for the buffer and 6f more (it may have overtaken what it waits for), or refuses with a reason |
 | first active frame | Flash and sound at the contact point if the client's own test touches someone ("expected hit"), no numbers, no stun, own hitstop at most 3f | |
 | first active frame + half the ping | | Rewinds everybody to what the attacker saw, tests, decides, tells everyone near |
 | whole ping later | Real hit: victim reacts, damage number, badge. Nothing there: the small flash stays unanswered | |
@@ -292,7 +300,8 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
 - **Teleports** (Blinks, scenes) start the server's record of a body afresh: nobody is hit where they stood before, or on a way nobody walked.
 - **Rising or falling** decides hit 4 in the air. A body reaches the server 1 to 3 frames after its button, so the server counts it as 0.03 s further on.
 - **Refused:** the pose fades out in 6f, motion stops, speed comes back. Position is not pulled back unless it is more than 8 studs wrong;
-  smaller errors are eased away over 0.12 s.
+  smaller errors are eased away over 0.12 s. What the client can know it doesn't start: with Zugzwang or a misfire on them the player
+  hears so at once, and the server, which is asked all the same, makes them pay. A cooldown that was only shown here goes away again with the move.
 - **Knockback** is sent once, with its starting place. The victim's client flies it from the moment it hears of it, whole: skipping what the message took
   would be a jump at the hit, which is the moment everybody looks at. It aims at the landing place the server worked out, so all agree on that.
 - **Other people's dashes, steps and knockback** are drawn from the order, not from the positions that follow a tenth of a second later:

@@ -92,13 +92,24 @@ Fight.Scenes = {
 	WatchdogSeconds = 0.5,
 	LateSkipSeconds = 1,
 	SkipHoldSeconds = 0.4, -- hold jump; with several players involved, all of them have to
+	HandBack = { Full = 0.4, Short = 0.3, Cut = 0.15 }, -- seconds of the last shot; everybody can act from its start on
 	LetterboxHeight = 0.11,
 	LetterboxSeconds = 0.12,
 	-- The scenes that belong to nobody, like Character.Scenes.
 	Shared = {
-		ClashOpen = { Full = 5.55, Short = 2.6, Marks = { Swap = 3.35 }, ShortMarks = { Swap = 0.8 } },
-		ClashEnd = { Full = 3.1, Short = 2.55, Marks = { Rule = 1.9 }, ShortMarks = { Rule = 1.6 } },
-		Collide = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} }, -- a signature cut, see Fight.Cuts
+		ClashOpen = {
+			Full = 5.55,
+			Short = 2.6,
+			Marks = { Swap = 3.35, Return = 5.1 },
+			ShortMarks = { Swap = 0.8, Return = 2.3 },
+		},
+		ClashEnd = {
+			Full = 3.1,
+			Short = 2.55,
+			Marks = { Rule = 1.9, Return = 2.75 },
+			ShortMarks = { Rule = 1.6, Return = 2.25 },
+		},
+		Collide = { Full = 1.5, Cut = true, Marks = { Return = 1.4 }, ShortMarks = {} }, -- a signature cut, see Fight.Cuts
 		DoubleKingWalk = { Full = 6.85, Short = 2.9, Marks = { Hit = 4.85 }, ShortMarks = { Hit = 1.4 } },
 	},
 	BystanderRadius = 60,

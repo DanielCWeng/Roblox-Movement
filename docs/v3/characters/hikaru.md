@@ -16,11 +16,11 @@ sentence to somebody else.
 
 | | |
 |---|---|
-| Clothes | Black zip hoodie with mint seams that light up when Time Edge is ready, grey joggers, white high-tops |
-| Props | Big headphones; a can of TEMPO in the hoodie pocket; chewing gum |
-| Hair and face | Neat black hair, sharp brows, eyes always slightly to the side as if reading a second screen |
+| Clothes | A loud printed shirt, short sleeves, open over a dark tee: mint leaves, ivory blossoms. Its mint piping lights up when Time Edge is ready. Grey joggers, white high-tops |
+| Props | A big dark headset with a mint ring; a can of TEMPO in the breast pocket; chewing gum |
+| Hair and face | Thick black hair that falls across the forehead in strands, straight black brows, a thin moustache and a beard on the chin. **No glasses** |
 | Colours | Mint on near-black blue; amber for the clock |
-| Silhouette | Round headphones, narrow body, weight on the front foot. Slim even for this lot |
+| Silhouette | Round headset, strands over the brow, narrow body, weight on the front foot. The slimmest of the seven |
 | Awakened | Headphones round the neck, hair lifted, pupils like clock hands. Mint lines trail from hands and feet |
 
 ## Body language
@@ -88,7 +88,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12,
 ## Passive: Time Edge
 
 He has already moved. The first punch of an enemy's string misses him: a ghost takes one step, he is half a step to the side, the
-attacker isn't punished except for the miss. Then 15 s until the seams of the hoodie light up again. Doesn't work against skills, grabs or
+attacker isn't punished except for the miss. Then 15 s until the piping of the shirt lights up again. Doesn't work against skills, grabs or
 throws, so the answer to it is: open with something else, or waste it with a quick jab.
 
 ## Domain, scenes
@@ -105,7 +105,7 @@ their head. The big dial always shows the lower one. For the length of the domai
 
 - **With him:** 90 health. Never trade blow for blow. Premove is your way in and your way out, and you only have one. King Toss wants
   friends of theirs behind them.
-- **Against him:** wait for the ghost and hit **it**. Throw a cheap jab to use up Time Edge. When the hoodie is dark, go in. Dash out of
+- **Against him:** wait for the ghost and hit **it**. Throw a cheap jab to use up Time Edge. When the shirt is dark, go in. Dash out of
   Bullet Brawl's cone rather than blocking it.
 - **Shift lock:** Premove comes out on the side the camera swings to during the 8 frames: left of them or right of them, or
   behind with S held. With a slow connection the ghost stands beside them until he really is there.

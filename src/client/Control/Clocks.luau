@@ -82,6 +82,10 @@ function Clocks.listen()
 		end
 		for _, id in message.Fighters do
 			local seconds = message.Seconds
+			if seconds == 0 then
+				slows[id] = nil
+				continue
+			end
 			if message.Rate == 0 and expected.Id == id and expected.Seconds > 0 then
 				if os.clock() - expected.At < MEMORY then
 					seconds -= expected.Seconds

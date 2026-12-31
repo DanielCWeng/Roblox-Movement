@@ -481,7 +481,7 @@ return Types.character({
 			Full = 8.4,
 			Short = 2.85,
 			WindUp = 1.25,
-			Marks = { Swap = 1.75, Rule = 6.5, Return = 7.8 },
+			Marks = { Swap = 1.75, Rule = 6.5, Return = 7.65 },
 			ShortMarks = { Swap = 1.45, Rule = 2.4, Return = 2.45 },
 		},
 		Awakening = { Full = 4.4, Short = 2.7, Marks = {}, ShortMarks = {} },

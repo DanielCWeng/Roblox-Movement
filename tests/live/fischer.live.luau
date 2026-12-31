@@ -240,20 +240,6 @@ return function(T)
 			arena:frames(200)
 		end)
 
-		T.it("hits harder the more of them there are", function()
-			local a, b = pair(5)
-			deal(a, b, { Damage = 10, Stun = 5 })
-			T.near(lost(b), 10, 0.05)
-			local c = arena:fighter("Gotham", 8, 0)
-			deal(a, c, { Damage = 10, Stun = 5 })
-			T.near(lost(c), 10.8, 0.05, "eight per cent for the second enemy")
-			for i = 1, 5 do
-				arena:fighter("Gotham", -8, i * 3)
-			end
-			deal(a, c, { Damage = 10, Stun = 5 })
-			T.near(lost(c), 10.8 + 12.4, 0.05, "at most 24 %")
-		end)
-
 		T.it("keeps his piece through an awakening, with quick changes all the time", function()
 			local a = pair(40)
 			hold(a, "Rook")

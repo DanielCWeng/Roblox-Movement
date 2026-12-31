@@ -8,6 +8,7 @@ return Types.character({
 	Name = { Parody = "Cold Warrior", Real = "Bobby Fischer" },
 	Role = "Assassin",
 	Tagline = "I don't play on your board.",
+	Plays = "Two weapons. Swap to go on hitting.",
 	Difficulty = 4,
 	Health = 95,
 	Walk = 18,
@@ -74,6 +75,7 @@ return Types.character({
 	Moves = {
 		SwapPiece = {
 			Name = "Swap Piece",
+			Does = "Changes your weapon",
 			Hint = "Bishop or Rook. Swap right after a hit and it is instant, and your cooldowns drop by 1.5 seconds.",
 			Kind = "SwapPiece",
 			Startup = 14,
@@ -91,6 +93,7 @@ return Types.character({
 		},
 		BestByTest = {
 			Name = "Best by Test",
+			Does = "Straight lunge",
 			Hint = "BISHOP. A straight lunge. The simplest move there is, and it always works.",
 			Kind = "Strike",
 			Startup = 13,
@@ -114,6 +117,7 @@ return Types.character({
 		},
 		LongDiagonal = {
 			Name = "Long Diagonal",
+			Does = "Two crossing cuts",
 			Hint = "BISHOP. Two crossing cuts across half a board. Hold it and he goes in himself: much harder, but a miss locks him in.",
 			Kind = "LongDiagonal",
 			Startup = 20,
@@ -173,6 +177,7 @@ return Types.character({
 		},
 		BackRank = {
 			Name = "Back Rank",
+			Does = "Pulls them in from far away",
 			Hint = "ROOK. Drive them in a straight line until something stops you. A wall is best.",
 			Kind = "BackRank",
 			Startup = 16,
@@ -202,6 +207,7 @@ return Types.character({
 		},
 		CrushTheMind = {
 			Name = "Crush the Mind",
+			Does = "Heavy blow from above",
 			Hint = "ROOK. Straight down on the guard. Afterwards they hit 20% softer for five seconds.",
 			Kind = "Strike",
 			Startup = 24,
@@ -224,6 +230,7 @@ return Types.character({
 		},
 		TheQueen = {
 			Name = "The Queen",
+			Does = "Thrown spear. Press: go there",
 			Hint = "Throws his queen like a spear. Press again to be where she landed.",
 			Kind = "TheQueen",
 			Startup = 18,
@@ -268,6 +275,7 @@ return Types.character({
 		},
 		BackRoom = {
 			Name = "The Back Room",
+			Does = "Comes out behind them",
 			Hint = "Opens a door, steps through, closes it. Comes out behind whoever you were looking at.",
 			Kind = "BackRoom",
 			Startup = 10,
@@ -291,6 +299,7 @@ return Types.character({
 		},
 		BestAndBest = {
 			Name = "Best, Best, Best",
+			Does = "Three lunges in a row",
 			Hint = "The same lunge. Press again, up to three times, and turn between them.",
 			Kind = "BestAndBest",
 			Startup = 10,
@@ -348,6 +357,7 @@ return Types.character({
 		},
 		FortressBreaker = {
 			Name = "Fortress Breaker",
+			Does = "Breaks walls and blocks",
 			Hint = "The Rook through whatever they were hiding behind. Walls count.",
 			Kind = "Strike",
 			Startup = 24,
@@ -372,6 +382,7 @@ return Types.character({
 		},
 		Windmill = {
 			Name = "Windmill",
+			Does = "Spinning cuts, mixes up keys",
 			Hint = "Throws away the queen, then check, check, check. The last one shuffles their four skills: same moves, other buttons.",
 			Kind = "Barrage",
 			Startup = 20,
@@ -396,6 +407,7 @@ return Types.character({
 		},
 		NoCameras = {
 			Name = "No Cameras",
+			Does = "Invisible for a moment",
 			Hint = "The lamps go out and he is gone for two and a half seconds. They can still hear his shoes.",
 			Kind = "NoCameras",
 			Startup = 14,

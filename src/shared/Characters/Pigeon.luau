@@ -18,6 +18,7 @@ return Types.character({
 	Name = { Parody = "The Pigeon", Real = "The Pigeon" },
 	Role = "Nuisance",
 	Tagline = "It has already won.",
+	Plays = "Pecks, struts, makes a mess.",
 	Difficulty = 2,
 	Health = 108, -- there is more of it than of the others
 	Walk = 17,
@@ -79,6 +80,7 @@ return Types.character({
 	Moves = {
 		Peck = {
 			Name = "Peck",
+			Does = "Five pecks, keeps punches",
 			Hint = "Five pecks in a row, and your punches go on where they were. It leans forward first.",
 			Kind = "Barrage",
 			Startup = 13,
@@ -105,6 +107,7 @@ return Types.character({
 		},
 		KnockThemOver = {
 			Name = "Knock Them Over",
+			Does = "Wing all round, pieces fly",
 			Tag = "Knock Over",
 			Hint = "One wing all the way round. Three pieces fly on from it, five if there is a board next to you.",
 			Kind = "KnockThemOver",
@@ -135,6 +138,7 @@ return Types.character({
 		},
 		Mess = {
 			Name = "A Mess on the Board",
+			Does = "Crumbs: runners fall over",
 			Tag = "A Mess",
 			Hint = "Crumbs all over the floor. Whoever sprints or dashes over them sits down. Walk or jump. It is only bread.",
 			Kind = "Mess",
@@ -156,6 +160,7 @@ return Types.character({
 		},
 		TakeOff = {
 			Name = "Take Off",
+			Does = "Flies up, comes down on them",
 			Hint = "Straight up, and down on whoever you look at. Press again to come down sooner. It lands badly.",
 			Kind = "TakeOff",
 			Startup = 9,
@@ -193,6 +198,7 @@ return Types.character({
 		},
 		Strut = {
 			Name = "Strut",
+			Does = "Walk through hits",
 			Hint = "Chest out, past them. Nothing touches it for a blink. If nobody hits it by the end, it has won that argument.",
 			Kind = "Strut",
 			Startup = 5,
@@ -210,6 +216,7 @@ return Types.character({
 		},
 		EverybodyEats = {
 			Name = "Everybody Eats",
+			Does = "The flock eats there",
 			Hint = "It points. The whole flock goes there, and stays for seven courses.",
 			Kind = "Barrage",
 			Startup = 18,
@@ -235,6 +242,7 @@ return Types.character({
 		},
 		EveryLastPiece = {
 			Name = "Every Last Piece",
+			Does = "Both wings, breaks blocks",
 			Tag = "Every Piece",
 			Hint = "Both wings. A whole set goes, kings too, and the block of whoever stands in front of it with them.",
 			Kind = "KnockThemOver",
@@ -268,6 +276,7 @@ return Types.character({
 		},
 		Bread = {
 			Name = "Bread",
+			Does = "Thrown roll, the flock follows",
 			Hint = "A whole roll. Whoever it hits is covered in crumbs, and the flock eats off them. A dash shakes it off.",
 			Kind = "Bread",
 			Startup = 17,
@@ -287,6 +296,7 @@ return Types.character({
 		},
 		TheSky = {
 			Name = "The Sky Is Ours",
+			Does = "The whole flock comes down",
 			Tag = "The Sky",
 			Hint = "The flock carries it up. It comes down with all of them, wherever you look. Press again for sooner.",
 			Kind = "TakeOff",
@@ -325,6 +335,7 @@ return Types.character({
 		},
 		VictoryLap = {
 			Name = "Victory Lap",
+			Does = "Walk over people",
 			Hint = "The same walk with the whole flock behind it, and longer out of reach. Whoever stands in the way is walked over.",
 			Kind = "Strut",
 			Startup = 5,

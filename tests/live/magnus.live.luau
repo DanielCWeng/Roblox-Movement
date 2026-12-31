@@ -96,68 +96,60 @@ return function(T)
 			T.near(c.State.hp, fullC - a.Character.Moves.TableQuake.Hit.Damage, 0.6)
 		end)
 
-		T.it("Trade takes the best ready skill for five seconds", function()
-			local a, b = pair(4)
-			local full = b.State.hp
-			arena:cast(a, "Trade", b)
-			arena:finish(a, 160)
-			T.near(b.State.hp, full - 10, 0.6)
-			local slot = locked(b)
-			assert(#slot == 1, `locked: {slot}`)
-			local best, id = 0, nil
-			for _, name in b.Slots do
-				if b.Character.Moves[name].Cooldown > best then
-					best, id = b.Character.Moves[name].Cooldown, name
-				end
+		T.it("Trade steps up to them, and no block helps", function()
+			for _, distance in { 4, 11 } do
+				local a, b = pair(distance)
+				local full, own = b.State.hp, a.State.hp
+				b.Held.Block = true
+				arena:cast(a, "Trade", b)
+				arena:finish(a, 160)
+				T.near(b.State.hp, full - 10, 0.6, `from {distance} studs`)
+				T.eq(a.State.hp, own, "costs nothing")
+				T.eq(locked(b), "", "and takes nothing but health")
 			end
-			T.eq(b.Slots[tonumber(slot) :: number], id)
-			local ok, why = arena:cast(b, id, a)
-			T.eq(ok, false)
-			assert(why == "Traded" or why == "Stunned", why)
-			arena:frames(60 * 5)
-			T.eq(locked(b), "")
 		end)
 
-		T.it("Trade takes the skill they were just using", function()
-			local a, b = pair(4)
-			arena:cast(a, "Trade", b)
-			arena:frames(12)
-			local using = b.Slots[2]
-			T.eq((arena:cast(b, using, nil)), true)
-			arena:finish(a, 160)
-			local slot = tonumber(locked(b)) :: number
-			T.eq(b.Slots[slot], using)
-		end)
-
-		T.it("King Walk: four hits don't stop him, the fifth does", function()
-			local a, b = pair(30)
+		T.it("King Walk: two hits don't stop him, the third does", function()
+			local a, b = pair(60)
 			local full = a.State.hp
 			arena:cast(a, "KingWalk", b)
-			arena:frames(20)
-			for i = 1, 4 do
+			arena:frames(12)
+			for i = 1, 2 do
 				T.eq(deal(b, a, { Damage = 4, Stun = 20 }, "M1_1"), "Armoured", `hit {i}`)
 				arena:frames(2)
 			end
 			assert(a.Cast, "he still walks")
-			T.near(a.State.hp, full - 8, 0.1, "half the damage")
+			T.near(a.State.hp, full - 4, 0.1, "half the damage")
 			T.eq(deal(b, a, { Damage = 4, Stun = 20 }, "M1_1"), "Hit")
 			T.eq(a.Cast, nil)
 		end)
 
-		T.it("King Walk bumps whoever is in the way, and on a second press", function()
-			local a, b = pair(14)
-			local full = b.State.hp
-			arena:cast(a, "KingWalk", b)
-			arena:finish(a, 200)
-			T.near(b.State.hp, full - 12, 0.6, "walked into")
-			a, b = pair(40)
-			arena:cast(a, "KingWalk", b)
-			arena:frames(40)
-			arena:run(function()
-				arena.moves.press(a, "Skill3")
-			end)
-			arena:frames(2)
-			T.eq(a.Cast and a.Cast.MoveId, "KingBump")
+		T.it("King Walk takes along whoever is in the way: up, and down", function()
+			for _, distance in { 6, 20, 44 } do
+				local a, b = pair(distance)
+				local full = b.State.hp
+				arena:cast(a, "KingWalk", b)
+				local highest = 0
+				for _ = 1, 200 do
+					if not a.Cast then
+						break
+					end
+					arena:frames(1)
+					highest = math.max(highest, b.Root.Position.Y)
+				end
+				T.near(b.State.hp, full - 15, 0.6, `from {distance} studs`)
+				assert(highest > 8, `they flew {highest} studs high`)
+			end
+		end)
+
+		T.it("King Walk past everybody ends where it ends", function()
+			local a = pair(90)
+			local from = a.Root.Position
+			arena:cast(a, "KingWalk")
+			local frames = arena:finish(a, 200)
+			assert(frames <= 66, `{frames} frames`)
+			local gone = (a.Root.Position - from).Magnitude
+			assert(gone > 38 and gone < 52, `{gone} studs`)
 		end)
 
 		T.it("Squeeze holds them for four hits and keeps the punches coming", function()
@@ -169,13 +161,11 @@ return function(T)
 			T.eq((arena:cast(a, "M1_1", b)), true)
 		end)
 
-		T.it("Squeeze, three punches, Table Slam: ten threats, and their next skill slips", function()
+		T.it("ten hits, and their next skill slips", function()
 			local a, b = pair(5)
-			arena:cast(a, "Squeeze", b)
-			arena:finish(a, 120)
-			for i = 1, 3 do
-				arena:cast(a, `M1_{i}`, b)
-				arena:finish(a, 120)
+			for _ = 1, 9 do
+				deal(a, b, { Damage = 0.5, Stun = 5 }, "M1_1")
+				arena:frames(6)
 			end
 			T.eq(has(b, "Misfire"), false)
 			arena:cast(a, "TableSlam", b)

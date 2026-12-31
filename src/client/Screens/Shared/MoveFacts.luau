@@ -12,6 +12,7 @@ export type Entry = {
 	Move: string?, -- a move id: can be shown on the figure
 	Button: string?, -- of Control/Input
 	Name: string,
+	Does: string?, -- what the button is for
 	Hint: string,
 	Labels: { string },
 	Damage: number?, -- all hits together
@@ -78,6 +79,7 @@ local function entry(character: any, id: string, button: string): Entry
 		Move = id,
 		Button = button,
 		Name = Names.text(move.Name),
+		Does = move.Does,
 		Hint = move.Hint,
 		Labels = move.Labels or {},
 		Damage = MoveFacts.damage(move),

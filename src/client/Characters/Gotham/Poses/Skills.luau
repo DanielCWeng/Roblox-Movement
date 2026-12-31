@@ -7,7 +7,8 @@ local Posture = require("../../../Anim/Posture")
 
 local clip, with = Clip.new, Posture.with
 
--- Knight Fork: a horse about to jump, then palm, elbow, both fists apart like a fork. Hits at 15, 21 and 27.
+-- Knight Fork: a horse about to jump, low across the floor, then left, right, left, right, left, right and both fists
+-- apart like a fork. Hits at 15, 20, 24, 28, 32, 36 and 44.
 local HORSE = {
 	Root = { -22, -10, 0, 0, -0.75, 0.1 },
 	Waist = { -10, 0, 0 },
@@ -40,14 +41,14 @@ local PALM = {
 	LeftFoot = { -0.65, -1.35, 0, 0, 6 },
 	RightFoot = { 0.7, 0.85, 0, -40, -20 },
 }
-local ELBOW = {
-	Root = { -12, 62, 0, 0, -0.55, -0.75 },
-	Waist = { -6, 26, 0 },
+local CROSS = {
+	Root = { -14, 44, 0, 0, -0.5, -0.6 },
+	Waist = { -8, 24, 0 },
 	Look = { -2, 0, 0 },
-	RightHand = { -0.35, 4.3, -1.05, 1, 0.1, -0.9 },
-	LeftHand = { -0.6, 3.9, -1.2 },
-	LeftFoot = { -0.6, 0.7, 0, -30, 20 },
-	RightFoot = { 0.65, -1.25, 0, 0, 10 },
+	RightHand = { 0.05, 4.2, -2.8, 1, -0.4, 0.1 },
+	LeftHand = { -1, 3.4, -0.3, -0.8, -0.3, 1 },
+	LeftFoot = { -0.65, -1.35, 0, 0, 10 },
+	RightFoot = { 0.7, 0.85, 0, -40, -10 },
 }
 local FORK = {
 	Root = { -16, 0, 0, 0, -0.65, -0.8 },
@@ -64,19 +65,30 @@ local GATHERS = with(FORK, {
 	LeftHand = { -0.55, 3.4, -0.45, -1, 0, 0.8 },
 	RightHand = { 0.55, 3.4, -0.45, 1, 0, 0.8 },
 })
-local KnightFork = clip(42, {
+local LOW = with(LEAPS, {
+	Root = { -34, -12, 0, 0, -0.7, -0.2 },
+	LeftLeg = { 74, 0, -4, -84, 10 },
+	RightLeg = { -34, 0, 6, -40, -40 },
+})
+local flurry = {
 	{ 0, PADS },
-	{ 4, HORSE, "Out" },
-	{ 9, LEAPS, "Out" },
-	{ 12, with(LEAPS, { LeftHand = { -0.9, 3.8, -0.4, -1, 0, 1 }, LeftWrist = { 72, 0, 0 } }), "Linear" },
+	{ 3, HORSE, "Out" },
+	{ 8, LOW, "Out" },
+	{ 12, with(LOW, { LeftHand = { -0.9, 3.8, -0.4, -1, 0, 1 }, LeftWrist = { 72, 0, 0 } }), "Linear" },
 	{ 15, PALM, "In" },
-	{ 18, with(PALM, { Root = { -10, -30, 0, 0, -0.5, -0.4 }, RightHand = { 1.2, 4.2, 0, 1, 0, 1 } }), "Out" },
-	{ 21, ELBOW, "In" },
-	{ 24, GATHERS, "Out" },
-	{ 27, FORK, "In" },
-	{ 31, with(FORK, { Root = { -18, 0, 0, 0, -0.68, -0.9 } }), "Out" },
-	{ 42, PADS, "InOut" },
-}, { Contact = 15, Faces = { { 4, "Smug" }, { 24, "Shout" }, { 34, "Calm" } } })
+}
+for i, frame in { 20, 24, 28, 32, 36 } do -- higher and lower in turn, so that the arms are never the same twice
+	local fist = if i % 2 == 1 then CROSS else PALM
+	local hand = if i % 2 == 1 then "RightHand" else "LeftHand"
+	local at = table.clone((fist :: any)[hand])
+	at[2] += if i % 3 == 0 then -0.7 elseif i % 3 == 1 then 0.35 else -0.2
+	table.insert(flurry, { frame, with(fist, { [hand] = at }), "In" })
+end
+table.insert(flurry, { 40, GATHERS, "Out" })
+table.insert(flurry, { 44, FORK, "In" })
+table.insert(flurry, { 48, with(FORK, { Root = { -18, 0, 0, 0, -0.68, -0.9 } }), "Out" })
+table.insert(flurry, { 56, PADS, "InOut" })
+local KnightFork = clip(56, flurry, { Contact = 15, Faces = { { 3, "Smug" }, { 14, "Shout" }, { 48, "Calm" } } })
 
 local TUCK = {
 	Root = { -24, 0, 0, 0, 0.35, 0 },
@@ -176,25 +188,8 @@ local RookThrow = clip(23, {
 	{ 23, PADS, "InOut" },
 }, { Contact = 1, Faces = { { 0, "Shout" }, { 14, "Calm" } } })
 
--- En Passant: past the shoulder, one hand trailing; a backhand from behind; then he waits with his fist up (27 to 35).
-local SLIPS = {
-	Root = { -20, -84, 10, 0, -0.7, -0.3 },
-	Waist = { -8, -20, 0 },
-	Look = { 0, -40, 0 },
-	LeftHand = { 0.2, 3.4, -1.7, -0.8, -0.4, 0.2 },
-	RightHand = { 1.5, 3.5, 0.95, 0.9, -0.2, 0.4 },
-	LeftFoot = { -0.6, -0.95, 0.1, 0, -40 },
-	RightFoot = { 0.6, 1.1, 0.1, -46, -70 },
-}
-local BACKHAND = {
-	Root = { -10, -14, -6, 0, -0.52, -0.2 },
-	Waist = { 2, -56, 0 },
-	Look = { -2, 10, 0 },
-	RightHand = { 1.75, 4.4, -1.95, 0.5, -0.8, 0.3 },
-	LeftHand = { -0.6, 3.2, -0.4 },
-	LeftFoot = { -0.8, 0.45, 0, 0, 20 },
-	RightFoot = { 0.75, -0.75, 0, 0, -20 },
-}
+-- En Passant: the fist comes up beside the ear and waits there (the flash is on it from 13 to 21), one long step, and it
+-- lands at 26. He has turned away already when the second blow arrives at 47.
 local COCKED = with(PADS, {
 	Root = { -6, -46, 0, 0, -0.58, 0.25 },
 	Waist = { 0, -30, 0 },
@@ -212,18 +207,23 @@ local HAYMAKER = {
 	LeftFoot = { -0.7, -1.4, 0, 0, 12 },
 	RightFoot = { 0.7, 1.2, 0, -52, 24 },
 }
-local EnPassant = clip(54, {
+local WAITS = with(COCKED, { Root = { -7, -54, 0, 0, -0.68, 0.35 }, RightHand = { 1.35, 4.6, 0.7, 0.9, 0, 0.9 } })
+local TURNS_AWAY = with(PADS, {
+	Root = { 2, -58, 0, 0, -0.2, 0 },
+	Waist = { 6, -20, 0 },
+	Look = { 4, -46, 0 },
+	RightHand = { 1.7, 4.7, -0.5, 1, -0.6, 0.2 }, -- over the shoulder: there it comes
+})
+local EnPassant = clip(64, {
 	{ 0, PADS },
-	{ 5, with(SLIPS, { Root = { -16, -50, 14, 0, -0.75, 0 } }), "Out" },
-	{ 8, SLIPS, "Linear" },
-	{ 13, BACKHAND, "In" },
-	{ 17, with(BACKHAND, { Waist = { 4, -68, 0 }, RightHand = { 2.1, 4.2, -1.3, 0.5, -0.8, 0.3 } }), "Out" },
-	{ 26, COCKED, "InOut" },
-	{ 34, with(COCKED, { Root = { -5, -52, 0, 0, -0.62, 0.3 } }), "Linear" },
-	{ 38, HAYMAKER, "In" },
-	{ 43, with(HAYMAKER, { Root = { -22, 60, 0, 0, -0.65, -0.8 } }), "Out" },
-	{ 54, PADS, "InOut" },
-}, { Contact = 9, Faces = { { 5, "Smug" }, { 26, "Grin" }, { 36, "Shout" }, { 48, "Calm" } } })
+	{ 8, COCKED, "Out" },
+	{ 21, WAITS, "Linear" },
+	{ 26, HAYMAKER, "In" },
+	{ 31, with(HAYMAKER, { Root = { -22, 60, 0, 0, -0.65, -0.8 } }), "Out" },
+	{ 40, TURNS_AWAY, "InOut" },
+	{ 47, with(TURNS_AWAY, { RightHand = { 1.9, 5, -0.9, 1, -0.6, 0.2 } }), "Out" },
+	{ 64, PADS, "InOut" },
+}, { Contact = 26, Faces = { { 5, "Smug" }, { 13, "Grin" }, { 24, "Shout" }, { 38, "Smug" }, { 54, "Calm" } } })
 
 local RISES = {
 	Root = { 4, 40, 0, 0, -0.25, -0.5 },
@@ -234,13 +234,16 @@ local RISES = {
 	LeftFoot = { -0.7, -0.95, 0, 0, 12 },
 	RightFoot = { 0.65, 0.8, 0.25, -58, 16 },
 }
+-- From behind and from below; the fist is ready again from 20 to 28. The push at 29, if nobody pressed.
 local Stunner = clip(46, {
 	{ 0, with(COCKED, { Root = { -14, -56, 0, 0, -0.85, 0.2 }, RightHand = { 1.2, 2.4, 0.3, 0.9, 0.2, 0.9 } }) },
 	{ 4, with(COCKED, { Root = { -20, -60, 0, 0, -0.95, 0.1 }, RightHand = { 1.2, 2.1, 0.3, 0.9, 0.2, 0.9 } }), "Out" },
 	{ 7, RISES, "In" },
 	{ 13, with(RISES, { Root = { 8, 48, 0, 0, -0.18, -0.5 }, RightHand = { 0, 5.7, -1.6, 0.9, -0.8, 0.2 } }), "Out" },
-	{ 22, COCKED, "InOut" },
-	{ 32, with(COCKED, { Root = { -5, -52, 0, 0, -0.62, 0.3 } }), "Linear" },
+	{ 20, COCKED, "InOut" },
+	{ 26, WAITS, "Linear" },
+	{ 30, HAYMAKER, "In" },
+	{ 35, with(HAYMAKER, { Root = { -22, 60, 0, 0, -0.65, -0.8 } }), "Out" },
 	{ 46, PADS, "InOut" },
 }, { Contact = 7, Faces = { { 0, "Grin" }, { 5, "Shout" }, { 16, "Grin" }, { 38, "Calm" } } })
 

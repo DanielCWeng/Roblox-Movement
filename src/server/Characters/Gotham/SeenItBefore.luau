@@ -1,7 +1,7 @@
 --!strict
 --[[
 	SeenItBefore: Gotham's passive. Whoever uses the same skill on him three times in a row has taught it to him: from then
-	on it does less and he can parry it for longer, until twelve seconds pass without it.
+	on it does less, until twelve seconds pass without it.
 ]]
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
@@ -34,10 +34,6 @@ end
 local function knows(fighter: Fighter, attacker: Fighter, moveId: string): boolean
 	local lesson = find(fighter, attacker, moveId)
 	return lesson ~= nil and lesson.Uses >= RULE.Uses
-end
-
-function SeenItBefore.parryFrames(fighter: Fighter, attacker: Fighter, moveId: string): number?
-	return if knows(fighter, attacker, moveId) then RULE.ParryFrames else nil
 end
 
 function SeenItBefore.weaken(fighter: Fighter, blow: FightTypes.Blow)

@@ -80,6 +80,7 @@ export type Phases<T> = { Startup: T?, Active: T?, Recovery: T? }
 export type Move = {
 	Name: Text, -- on the button and in the move list
 	Tag: string?, -- instead of the name on the button, where that would be too long to read
+	Does: string?, -- what the button is for, in three or four words. Every skill and R has it; follow-ups don't
 	Hint: string, -- one line for the move list, written to the player
 	Kind: string, -- which behaviour runs it: a shared one (Strike, Projectile, ...) or the character's own
 	Startup: number,
@@ -133,6 +134,7 @@ export type Character = {
 	Name: Text,
 	Role: string,
 	Tagline: string,
+	Plays: string, -- how they play, in one short line: the first thing the character select says about them
 	Difficulty: number, -- 1 to 5
 	Health: number,
 	Walk: number?, -- default Config.Feel.Walk.Speed

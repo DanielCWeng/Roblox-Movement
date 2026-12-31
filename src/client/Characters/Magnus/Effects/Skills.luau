@@ -136,7 +136,7 @@ local function tradeHeld(cue: Cue)
 	if not (victim and move) then
 		return
 	end
-	local hold = (move.Params and move.Params.HoldFrames) or 26
+	local hold = (move.Params and move.Params.HoldFrames) or 12
 	Animator.play(body, "TradeHeld", "Action", { Seconds = (hold + move.Recovery) / 60, FadeSeconds = 0.05 })
 	cue:Wait(1)
 	Marble.tile(Marble.stand(victim), 6, (hold + 12) / 60, IVORY) -- business is done on a square
@@ -152,7 +152,7 @@ local function tradeHeld(cue: Cue)
 	end)
 	local out = false
 	cue.Maid:Add(Hands.draw(body, hold + 12, function(frame)
-		if frame < 8 then
+		if frame < 4 then
 			return
 		end
 		if not out then
@@ -171,11 +171,11 @@ local function tradeHeld(cue: Cue)
 		-- The thread it hung by.
 		local chest = victim.Root.Position + Vector3.new(0, 0.7, 0)
 		local way = hand - chest
-		local snaps = math.clamp((frame - 15) / 2, 0, 1)
+		local snaps = math.clamp((frame - 8) / 2, 0, 1)
 		thread.Size = Vector3.new(0.07 * (1 - snaps) + 0.005, 0.07 * (1 - snaps) + 0.005, math.max(0.05, way.Magnitude))
 		thread.CFrame = if snaps < 1 then CFrame.lookAt(chest + way / 2, hand + Vector3.new(0, 0.001, 0)) else Pool.Away
 	end))
-	cue:Wait(16)
+	cue:Wait(8)
 	Sounds.play("Click", victim.Root, OWN)
 end
 
@@ -216,9 +216,9 @@ end
 type Crown = { Points: number, Shown: { number } }
 local crowns: { [Body]: Crown } = {}
 
-local POINTS = 4 -- as many as the armour takes
+local POINTS = 2 -- as many as the armour takes
 
--- One square at a time, like a king. And a crown of four points: one goes out for every hit he doesn't feel.
+-- A row of squares, one after the other, as far as he goes. And a crown: a point goes out for every hit he doesn't feel.
 local function kingWalk(cue: Cue)
 	local body, move = cue.Body, cue.Move
 	if not move then
@@ -232,7 +232,7 @@ local function kingWalk(cue: Cue)
 	for i = 1, POINTS do
 		band[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = GOLD, Material = Enum.Material.Metal })
 	end
-	local crown: Crown = { Points = POINTS, Shown = { 0, 0, 0, 0 } }
+	local crown: Crown = { Points = POINTS, Shown = table.create(POINTS, 0) }
 	crowns[body] = crown
 	cue.Maid:Add(function()
 		if crowns[body] == crown then
@@ -251,15 +251,17 @@ local function kingWalk(cue: Cue)
 		for i, spike in spikes do
 			local wanted = if i <= crown.Points then out else 0
 			crown.Shown[i] += (wanted - crown.Shown[i]) * 0.35
-			local side = CFrame.new(head) * body.Root.CFrame.Rotation * CFrame.Angles(0, math.rad(90 * i + 45), 0)
+			local side = CFrame.new(head)
+				* body.Root.CFrame.Rotation
+				* CFrame.Angles(0, math.rad(360 / POINTS * i + 90), 0)
 			local tall = 0.75 * crown.Shown[i]
 			spike.Place(
 				side * CFrame.new(0, 0.1, -0.62) * CFrame.Angles(math.pi / 2, 0, 0) * CFrame.Angles(0, 0, math.pi / 2),
 				math.max(0.02, tall),
 				0.5 * crown.Shown[i]
 			)
-			band[i].Size = Vector3.new(0.9 * out, 0.12, 0.08)
-			band[i].CFrame = side * CFrame.Angles(0, math.rad(45), 0) * CFrame.new(0, 0, -0.45)
+			band[i].Size = Vector3.new(1.1 * out, 0.12, 0.08)
+			band[i].CFrame = side * CFrame.new(0, 0, -0.55)
 		end
 		local feet = Hands.feet(body)
 		if
@@ -300,21 +302,40 @@ local function unmoved(cue: Cue)
 	Shout.word(Shout.beside(from, 3, 2.4), Words.Shouts.Unmoved[shrugged], { Color = GOLD, Height = 1.2 })
 end
 
-local function kingBump(cue: Cue)
-	cue:Wait(5)
-	local at = cue.Body.Root.CFrame
-	Fx.streaks(at * CFrame.new(0, 0.2, -2), 5, 9, IVORY)
-	Fx.dust(Hands.feet(cue.Body), 3)
-end
+local BUMP = { Up = 23, Falls = 34, Lands = 47, King = 9 } -- frames of the move; studs: the king is twice as tall as they are
 
-local function kingBumpHit(cue: Cue)
-	local victim = cue.Victim
-	if victim then
-		-- One square to where they are going.
-		local look = Marble.flat(cue.Body.Root.CFrame.LookVector)
-		local from = Hands.feet(victim)
-		Fx.arrow(from + Vector3.new(0, 0.3, 0), from + look * 12 + Vector3.new(0, 0.3, 0), 1, 0.5, IVORY)
+-- The shoulder, the knee; and what comes down on them is a king, out of the light above.
+local function kingBump(cue: Cue)
+	local body, victim = cue.Body, cue.Victim
+	Fx.streaks(body.Root.CFrame * CFrame.new(0, 0.2, -2), 7, 12, IVORY)
+	Fx.dust(Hands.feet(body), 4)
+	cue:Wait(BUMP.Up)
+	Fx.streaks(CFrame.lookAlong(Hands.feet(body) + body.Root.CFrame.LookVector * 3, Vector3.yAxis), 8, 14, GOLD)
+	cue:Wait(BUMP.Falls - BUMP.Up)
+	local function below(): Vector3
+		return if victim then Marble.stand(victim).Position else (Marble.stand(body) * CFrame.new(0, 0, -5)).Position
 	end
+	local king = Marble.piece("King", BUMP.King, IVORY)
+	cue.Maid:Add(king)
+	Marble.square(CFrame.new(below()), 8, 0.4, GOLD)
+	Sounds.play("KingFalls", below(), OWN)
+	local frames = BUMP.Lands - BUMP.Falls
+	cue.Maid:Add(Hands.draw(body, frames, function(_, t)
+		king:PivotTo(CFrame.new(below() + Vector3.new(0, 34 * (1 - t * t), 0)))
+	end))
+	cue:Wait(frames)
+	local at = CFrame.new(below())
+	king:PivotTo(at)
+	Marble.thud(at, 11)
+	Marble.dust(at.Position, 8, 4)
+	Sounds.play("Thud", at.Position, OWN)
+	Events.TableShook:Fire(at.Position)
+	Timeline.add(0.55, function(t) -- stands on them for a moment, and sinks into the board
+		king:PivotTo(at * CFrame.new(0, -BUMP.King * math.clamp((t - 0.45) / 0.55, 0, 1) ^ 2, 0))
+	end, function()
+		king:PivotTo(Pool.Away)
+	end)
+	cue:Wait(40)
 end
 
 ------------------------------------------------------------------------------------------------
@@ -390,7 +411,6 @@ return {
 	KingWalk = kingWalk,
 	Unmoved = unmoved,
 	KingBump = kingBump,
-	KingBumpHit = kingBumpHit,
 	Squeeze = squeeze,
 	MatterOfPrinciple = matterOfPrinciple,
 	PrincipleBeat = principleBeat,

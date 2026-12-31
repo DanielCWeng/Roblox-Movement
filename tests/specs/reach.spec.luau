@@ -6,7 +6,7 @@ return function(T)
 	T.describe("MoveReach", function()
 		T.it("adds the way a move carries to the size of its hit", function()
 			local gotham = Roster.All.Gotham.Moves
-			T.near(MoveReach.of(gotham.KnightFork), 12 * 0.9 + 8, 0.01)
+			T.near(MoveReach.of(gotham.KnightFork), 17 * 0.9 + 8, 0.01)
 			T.eq(MoveReach.of(gotham.CounterGambit), 0, "a counter is not an attack")
 		end)
 		T.it("knows a sensible number for everything a partner may press", function()

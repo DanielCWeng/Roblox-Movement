@@ -3,11 +3,11 @@ local Labels = require("../../src/shared/Core/Labels")
 local Roster = require("../Roster")
 
 -- Every field a move and a hit may have. Something misspelt would otherwise be ignored without a word.
-local MOVE = "Name Tag Hint Kind Startup Active Recovery Cooldown Hit Hits Every Facing Speed Motion Armour IFrames Evasive Air AirJump"
+local MOVE = "Name Tag Does Hint Kind Startup Active Recovery Cooldown Hit Hits Every Facing Speed Motion Armour IFrames Evasive Air AirJump"
 	.. " Whole Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded KeepsString"
 	.. " NonLethal Status Shake Badge"
-local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Beside Slots Special Awakening Outfits"
+local CHARACTER = "Id Order Name Role Tagline Plays Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Beside Slots Special Awakening Outfits"
 	.. " Domain Ultimate Moves Scenes Lines Meets Emotes Titles Sparring"
 local FAMILIES = "Melee Projectile Grab Area Summon Domain"
 local MOTIONS = {
@@ -91,6 +91,20 @@ return function(T)
 				for _, style in character.Styles or {} do
 					for _, name in style.Slots do
 						T.truthy(moves[name] and moves[name].Cooldown, name)
+					end
+				end
+			end)
+			T.it("says in a few words how they play and what every button is for", function()
+				T.truthy(#character.Plays >= 10 and #character.Plays <= 40, `Plays is {#character.Plays} letters`)
+				local lists =
+					{ character.Slots, character.Awakening.Slots, { character.Special, character.Awakening.Special } }
+				for _, style in character.Styles or {} do
+					table.insert(lists, style.Slots)
+				end
+				for _, list in lists do
+					for _, name in list do
+						local does = moves[name].Does
+						T.truthy(does and #does >= 6 and #does <= 30, `{name}: Does is {does}`)
 					end
 				end
 			end)

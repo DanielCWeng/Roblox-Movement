@@ -82,14 +82,16 @@ return {
 		{ Ids = click, Pitch = 1.5, Delay = 0.22 },
 	}, 110, 0),
 	TakesPull = fight({ { Ids = wood, Pitch = 1.1, Volume = 0.9 }, { Ids = whoosh, Pitch = 1.7, Volume = 0.45 } }, 110),
-	TakesBehind = fight({ { Ids = click, Pitch = 1.1 }, { Ids = click, Pitch = 0.9, Delay = 0.1 } }, 90, 0),
-	KingToss = fight({ { Ids = swing, Pitch = 0.9, Volume = 0.6, Delay = 0.2 } }),
-	KingTossHold = fight({ { Ids = wood, Pitch = 0.9 } }),
-	KingTossThrow = fight({ { Ids = whoosh, Pitch = 0.75, Volume = 0.9 } }, 130),
-	SpareKing = fight({
-		{ Ids = bell, Pitch = 2.8, Volume = 0.3 },
-		{ Ids = swing, Pitch = 1.4, Volume = 0.5, Delay = 0.08 },
+	TossBehind = fight({ { Ids = click, Pitch = 1.1 }, { Ids = click, Pitch = 0.9, Delay = 0.1 } }, 90, 0),
+	KingToss = fight({
+		{ Ids = bell, Pitch = 2.8, Volume = 0.3, Delay = 0.06 },
+		{ Ids = swing, Pitch = 0.9, Volume = 0.6, Delay = 0.24 },
 	}),
+	KingTossBursts = fight({
+		{ Ids = drum, Pitch = 1.1 },
+		{ Ids = wood, Pitch = 0.7, Volume = 0.8 },
+		{ Ids = bell, Pitch = 1.6, Volume = 0.35, Delay = 0.03 },
+	}, 170),
 	CoinRolls = fight(run(bell, 7, 0.07, 2.4, 3.1, 0.16), 60, 0),
 	BulletBrawl = fight({
 		{ Ids = wood, Pitch = 1.7, Volume = 0.5, Delay = 0.06 }, -- his neck

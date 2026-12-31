@@ -41,24 +41,24 @@ local Combos: { [string]: { Route } } = {
 		{
 			Name = "Small advantages",
 			Steps = { "Squeeze", "P1", "P2", "P3", "TableSlam" },
-			Note = "Ten threats on the way: their next skill slips.",
+			Note = "Two taps short of ten: after that their next skill fails.",
 		},
 		{
 			Name = "Off the board",
 			Steps = { "P1", "P2", "P3", "Trade" },
-			Note = "Less damage, but the skill they needed is gone for five seconds.",
+			Note = "Quick enough to follow the third punch, and no block helps.",
 		},
 	},
 	Hikaru = {
 		{
 			Name = "Blitz",
 			Steps = { "Increment", "P1", "P2", "P3", "BulletBrawl" },
-			Note = "And two seconds back on the clock.",
+			Note = "Kick, kick, and the count is still yours.",
 		},
 		{
 			Name = "Into the crowd",
 			Steps = { "P1", "P2", "P3", "KingToss" },
-			Note = "Aim the camera at their friends.",
+			Note = "Aim the camera at their friends: it goes off over all of them.",
 		},
 		{
 			Name = "Not coming down",

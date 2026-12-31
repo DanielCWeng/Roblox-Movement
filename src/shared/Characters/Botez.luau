@@ -8,6 +8,7 @@ return Types.character({
 	Name = { Parody = "Queen Sisters", Real = "Botez Sisters" },
 	Role = "Tag team",
 	Tagline = "Oh no. My queen.",
+	Plays = "Two sisters. A clap swaps places.",
 	Difficulty = 4,
 	Health = 100,
 	Walk = 17,
@@ -117,6 +118,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		SoundCheck = {
 			Name = "Sound Check",
+			Does = "Three waves of sound",
 			Hint = "Three waves out of the decks, in rhythm. The last one pushes.",
 			Kind = "SoundCheck",
 			Startup = 16,
@@ -143,6 +145,7 @@ return Types.character({
 		},
 		TheDrop = {
 			Name = "The Drop",
+			Does = "Big slow blast around her",
 			Hint = "Everything goes quiet. Then the bass lifts everybody near her off the floor. Be in the air already.",
 			Kind = "TheDrop",
 			Startup = 36,
@@ -167,6 +170,7 @@ return Types.character({
 		},
 		RoundOne = {
 			Name = "Round One",
+			Does = "Three quick punches",
 			Hint = "Slips under a punch, then left, right, hook. She has really been in that ring.",
 			Kind = "Strike",
 			Startup = 14,
@@ -207,6 +211,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		CardTrick = {
 			Name = "Card Trick",
+			Does = "Cards that go off later",
 			Hint = "Three cards that stick to whatever they hit, and go off together on the beat after next. Block then.",
 			Kind = "CardTrick",
 			Startup = 13,
@@ -234,6 +239,7 @@ return Types.character({
 		},
 		TheBluff = {
 			Name = "The Bluff",
+			Does = "Fake: high or low",
 			Hint = "A sign goes up. Tower: block it. Horse (pull back for it): step in. Press again and she plays the other one.",
 			Kind = "TheBluff",
 			Startup = 40,
@@ -286,6 +292,7 @@ return Types.character({
 		},
 		EveryCard = {
 			Name = "Everything",
+			Does = "All cards at once, close",
 			Hint = "Both hands full, thrown at once. The less health she has, the harder it is, but that only once until you fall.",
 			Kind = "EveryCard",
 			Startup = 24,
@@ -316,6 +323,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Gambit = {
 			Name = "The Gambit",
+			Does = "Thrown queen, very hard",
 			Hint = "They throw the queen, bigger than they are. Nothing hits harder. Miss, and anybody can throw her back.",
 			Kind = "Gambit",
 			Startup = 34,
@@ -357,6 +365,7 @@ return Types.character({
 		},
 		Clap = {
 			Name = "Clap",
+			Does = "Swap places with them",
 			Hint = "One clap and the sisters change places. Keep it held and you change places with them instead.",
 			Kind = "Clap",
 			Startup = 4,
@@ -392,6 +401,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		BothSides = {
 			Name = "From Both Sides",
+			Does = "Both sisters at once",
 			Tag = "Both Sides",
 			Hint = "One from the front, one from behind, and both arrive at once. A block only helps on one side: get out.",
 			Kind = "BothSides",
@@ -420,6 +430,7 @@ return Types.character({
 		},
 		CatchHer = {
 			Name = "Catch Her!",
+			Does = "Throws her sister",
 			Hint = "Throws her sister at them. She lands on her feet, and right beside them. Block it, or step aside.",
 			Kind = "CatchHer",
 			Startup = 22,
@@ -435,6 +446,7 @@ return Types.character({
 		},
 		Remix = {
 			Name = "Remix",
+			Does = "Four rings, jump them",
 			Hint = "Four beats, four rings of sound over the floor, with cards riding on them. Jump every one.",
 			Kind = "Remix",
 			Startup = 26,
@@ -464,6 +476,7 @@ return Types.character({
 		},
 		DoubleGambit = {
 			Name = "Double Gambit",
+			Does = "Two thrown queens",
 			Hint = "A queen each, one after the other and from two places. If both miss, both can come back.",
 			Kind = "DoubleGambit",
 			Startup = 34,
@@ -499,6 +512,7 @@ return Types.character({
 		},
 		YourTurn = {
 			Name = "Your Turn",
+			Does = "Swap places with them",
 			Hint = "Now you are the other one. Held, you change places with them.",
 			Kind = "Clap",
 			Startup = 4,

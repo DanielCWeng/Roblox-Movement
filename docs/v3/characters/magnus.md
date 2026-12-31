@@ -44,8 +44,8 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Table Slam** `TableSlam` | 24 / 10 / 22 | 14 | down 52, 10 away, 6 up | block, guard 45, no parry | 13 s | finisher |
-| 2 | **Trade** `Trade` | 22 / 4 / 24 | 10 | down 44, 6 away, 2 up, Traded | can't block | 16 s | finisher |
-| 3 | **King Walk** `KingWalk` | 10 / 100 / 18 | - | - | - | 18 s | armour 6 to 110 (4 hits) |
+| 2 | **Trade** `Trade` | 16 / 4 / 22 | 10 | down 44, 6 away, 2 up | can't block | 15 s | moves 7; finisher |
+| 3 | **King Walk** `KingWalk` | 20 / 24 / 20 | - | - | - | 18 s | armour 6 to 44 (2 hits); moves 46 |
 | 4 | **Squeeze** `Squeeze` | 18 / 41 / 10 | 4 × 2.5 | stun 40 | block, guard 36 | 14 s | moves 10 |
 | R | **Matter of Principle** `MatterOfPrinciple` | 6 / 120 / 6 | - | - | - | 12 s | armour 1 to 126 (3 hits) |
 | awake 1 | **Every Table** `TableQuake` | 24 / 12 / 20 | 14 | down 58, 12 away, 9 up | block, guard 60, no parry | 15 s | finisher |
@@ -53,12 +53,12 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | awake 3 | **Queen Trade** `QueenTrade` | 20 / 20 / 20 | 14 | down 58, 10 away, 3 up | can't block | 18 s | moves 42; finisher |
 | awake 4 | **Zugzwang** `Zugzwang` | 26 / 4 / 16 | 4 | stun 10, Zugzwang | block, guard 20, no parry | 22 s | - |
 | follow-up | **Trade (from above)** `DivingTrade` | 14 / 8 / 26 | 11 | down 48, slammed down | can't block | - | - |
-| follow-up | **King Bump** `KingBump` | 6 / 4 / 20 | 12 | down 48, 20 away, 4 up | block, guard 40 | - | finisher |
+| follow-up | **King Bump** `KingBump` | 3 / 46 / 18 | 4 + 4 + 7 | down 46, slammed down | can't block | - | moves 16; finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| Small advantages | Squeeze > M1 > M1 > M1 > Table Slam | 35 | 7 | Ten threats on the way: their next skill slips. |
-| Off the board | M1 > M1 > M1 > Trade | 21 | 9 | Less damage, but the skill they needed is gone for five seconds. |
+| Small advantages | Squeeze > M1 > M1 > M1 > Table Slam | 35 | 7 | Two taps short of ten: after that their next skill fails. |
+| Off the board | M1 > M1 > M1 > Trade | 21 | 13 | Quick enough to follow the third punch, and no block helps. |
 <!-- /numbers -->
 
 ## The moves

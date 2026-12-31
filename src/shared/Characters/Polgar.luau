@@ -298,10 +298,10 @@ return Types.character({
 			Startup = 15,
 			Active = 54,
 			Recovery = 16,
-			Cooldown = 12,
+			Cooldown = 13,
 			Every = 9,
 			Hit = {
-				Damage = 2.5,
+				Damage = 2,
 				Stun = 30,
 				Stop = 2,
 				Guard = 10,
@@ -330,7 +330,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 16,
 			Hit = {
-				Damage = 15,
+				Damage = 14,
 				Down = 56,
 				Stop = 12,
 				Guard = 100,
@@ -365,7 +365,7 @@ return Types.character({
 			Startup = 14,
 			Active = 20,
 			Recovery = 16,
-			Cooldown = 11,
+			Cooldown = 12,
 			Hold = "HookSwing",
 			Family = "Area",
 			Hits = {

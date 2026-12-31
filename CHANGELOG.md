@@ -57,10 +57,13 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Whoever has lost is there for the result, too, and shows what they think of it.
 
 **Balance**
-- Awakened, the Bored King and the Wild Card were far too strong: less damage and longer rests. The Knight Visitor's big king lasts longer, and the Crown Taker's two best moves come back sooner.
+- Awakened, the Bored King and the Wild Card were far too strong: less damage, thinner armour, longer rests. The Knight Visitor's big king lasts longer and stomps harder, and the awakened moves of the Quick Draw and the Rookie Coach hit harder and come back sooner.
+
+**Emotes**
+- Empty squares of the emote wheel show the own emotes of the character you play. Before, nobody saw them without editing the wheel.
 
 **Repaired**
-- Two stairs of the subway had a gap where the last step before the landing should have been.
+- Four stairs of the subway had a gap where the last step before a landing or corridor should have been.
 - Whoever leaves the map is out everywhere, and a dummy that falls off the table comes back.
 - Best, Best, Best hits whoever Fischer runs through. A player's own lunge had often passed them before the blow began, and hurt nobody.
 

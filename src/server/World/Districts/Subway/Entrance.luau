@@ -159,7 +159,7 @@ local function corner(town: Bench, deep: Bench, way: WaysDown.WayDown)
 	Tiles.lamp(corner, 10, STAIRS.Headroom - 2)
 
 	local on = deep:at(second.X, second.Y, second.Z, turnOf(second.Way))
-	Stairs.steps(on, second.Steps, true)
+	Stairs.steps(on, second.Steps, false)
 	Stairs.tube(on, 0, second.Run)
 	Stairs.trim(on, 1, second.Run)
 	local dark = town:at(second.X, second.Y, second.Z, turnOf(second.Way))

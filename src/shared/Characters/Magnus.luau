@@ -41,7 +41,7 @@ return Types.character({
 		Hint = "He is paying attention now. That is the whole transformation.",
 		Slots = { "TableQuake", "Simplify", "QueenTrade", "Zugzwang" },
 		Special = "MatterOfPrinciple",
-		Params = { ArmourOnSkills = 1, ArmourDamage = 0.75, ThreatsPerHit = 2 },
+		Params = { ArmourOnSkills = 1, ArmourDamage = 0.85, ThreatsPerHit = 2 },
 	},
 	Domain = {
 		Id = "Endgame",
@@ -51,7 +51,7 @@ return Types.character({
 		Params = {
 			TradeEvery = 4,
 			FirstTradeAt = 4,
-			TradeDamage = 3,
+			TradeDamage = 2,
 			WarnSeconds = 1.5,
 			FloorFrom = 60,
 			FloorTo = 35,
@@ -216,7 +216,7 @@ return Types.character({
 			Cooldown = 15,
 			Family = "Area",
 			Hit = {
-				Damage = 16,
+				Damage = 15,
 				Down = 58,
 				Stop = 14,
 				Guard = 60,
@@ -239,7 +239,7 @@ return Types.character({
 			Cooldown = 14,
 			Family = "Area",
 			Hit = {
-				Damage = 14,
+				Damage = 13,
 				Down = 50,
 				Stop = 10,
 				Guard = 50,
@@ -258,10 +258,10 @@ return Types.character({
 			Startup = 20,
 			Active = 20,
 			Recovery = 20,
-			Cooldown = 17,
+			Cooldown = 18,
 			Family = "Grab",
 			Hit = {
-				Damage = 17,
+				Damage = 14,
 				Down = 58,
 				Stop = 13,
 				Launch = { Distance = 10, Height = 3 },
@@ -283,7 +283,7 @@ return Types.character({
 			Startup = 26,
 			Active = 4,
 			Recovery = 16,
-			Cooldown = 18,
+			Cooldown = 22,
 			Family = "Area",
 			Hit = {
 				Damage = 4,
@@ -291,7 +291,7 @@ return Types.character({
 				Stop = 6,
 				Guard = 20,
 				Shape = { Kind = "Sphere", Radius = 20 },
-				Status = { Id = "Zugzwang", Seconds = 3 },
+				Status = { Id = "Zugzwang", Seconds = 2.5 },
 				Parryable = false,
 			},
 		},

@@ -231,7 +231,7 @@ local function begin(spot: number, pair: { string })
 	end
 	run(function()
 		local a, b = add(1), add(2)
-		a.Partner.Rival, b.Partner.Rival = b.Fighter, a.Fighter
+		a.Partner.Manner.Rival, b.Partner.Manner.Rival = b.Fighter, a.Fighter
 		fights[spot] =
 			{ Spot = spot, Sides = { a, b }, Began = stage:now(), Winner = nil, EndedAt = nil, LastBlow = stage:now() }
 	end)
@@ -488,3 +488,4 @@ for text, count in seen do
 	print(`  {count} x {text}`)
 end
 print(string.format("%.0f s of computing", os.clock() - began))
+assert(#combos > 0, "nobody has hit anybody: the partners don't fight each other")

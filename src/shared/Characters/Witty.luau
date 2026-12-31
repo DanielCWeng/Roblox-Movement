@@ -30,7 +30,7 @@ return Types.character({
 		Special = "Bonjour",
 		Params = {
 			Height = 15,
-			Health = 190,
+			Health = 220,
 			BodyRadius = 3.4,
 			StandsOffStuds = 10, -- from whoever he is after
 			SeesStuds = 60,
@@ -39,7 +39,7 @@ return Types.character({
 			AdaptPerRepeat = 0.25,
 			AdaptMax = 0.6,
 			HurtsSummonerWithin = 6,
-			SummonerDamage = 4,
+			SummonerDamage = 3,
 		},
 	},
 	Domain = {
@@ -261,13 +261,13 @@ return Types.character({
 			Hint = "The Big King jumps to where you point and puts his base down on it. Watch the shadow.",
 			Kind = "BigKingOrder",
 			Cut = true,
-			Startup = 26,
+			Startup = 24,
 			Active = 6,
 			Recovery = 6,
-			Cooldown = 9,
+			Cooldown = 8,
 			Family = "Summon",
 			Hit = {
-				Damage = 16,
+				Damage = 18,
 				Down = 55,
 				Stop = 12,
 				Guard = 60,
@@ -298,7 +298,7 @@ return Types.character({
 			Cooldown = 10,
 			Family = "Summon",
 			Hit = {
-				Damage = 14,
+				Damage = 15,
 				Down = 50,
 				Stop = 10,
 				Guard = 50,
@@ -327,7 +327,7 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 10,
 			Hit = {
-				Damage = 15,
+				Damage = 17,
 				Down = 50,
 				Stop = 11,
 				Guard = 45,

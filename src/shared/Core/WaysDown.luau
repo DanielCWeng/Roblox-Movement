@@ -105,4 +105,10 @@ function WaysDown.boxOf(one: Flight): Box
 	return WaysDown.strip(one.X, one.Z, one.Way, 0, one.Run, HALF)
 end
 
+-- The height of the steps under a place, also a little past either end.
+function WaysDown.stepsAt(one: Flight, x: number, z: number): number
+	local along = (x - one.X) * one.Way[1] + (z - one.Z) * one.Way[2]
+	return one.Y - math.clamp(along / one.Run, 0, 1) * one.Drop
+end
+
 return WaysDown

@@ -38,6 +38,7 @@ return function(T: any)
 	arena:run(function()
 		breaks.smash({ breaks.named("LooseBoards") }, Vector3.zero, 1, nil)
 	end)
+	arena:frames(5) -- they come off with the next step
 	local walker = Walker.new(arena.server)
 	local board = walker:at(6, 6)
 	walker:explore(board)
@@ -119,7 +120,14 @@ return function(T: any)
 			local all, reached = 0, 0
 			for _, spot in walker.spots do
 				local at = Vector3.new(spot.X, spot.Y + 1, spot.Z)
-				if at:Max(room.Low) == at and at:Min(room.High) == at then
+				-- The box around a flight of stairs holds the top of its ceiling as well: there the lowest floor counts.
+				local isTop = false
+				if room.Kind == "Stairs" then
+					for _, other in walker:column(spot.I, spot.K) do
+						isTop = isTop or (other.Y < spot.Y - 1 and other.Y > room.Low.Y - 1)
+					end
+				end
+				if not isTop and at:Max(room.Low) == at and at:Min(room.High) == at then
 					all += 1
 					reached += if spot.Reached and (spot.Back or walker:escapes(spot)) then 1 else 0
 				end

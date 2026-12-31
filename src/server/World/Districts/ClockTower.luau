@@ -246,13 +246,13 @@ local function steps(bench: Bench)
 	pile(-17, -6.5, 8, 13, 8, west, { { "Only Moves", "Flag--" }, { "Even More Only Moves", "Flag-" } })
 	bench:stand(8, 8, 13, -17, 0, -6.5, "Walnut-")
 	pile(-3.5, -17, 35, 8, 16, north, { { "The Long Endgame", "Ink+" }, { "The Longer Endgame", "Ink" } })
-	pile(17, -2.6, 8, 26.8, 24, east, { { "Tea Between Moves", "Brass-" }, { "Second Cup", "Sky--" } })
-	-- The next one begins where the clock overhead ends: whoever climbs it needs air above.
-	pile(17, 15, 8, 8.4, 32, east, { { "Blitz for the Patient", "Felt+" }, { "Hurry Up and Wait", "Walnut+" } })
+	pile(17, -1.6, 8, 28.8, 24, east, { { "Tea Between Moves", "Brass-" }, { "Second Cup", "Sky--" } })
+	-- The next one begins well south of the clock overhead: whoever climbs it needs air above.
+	pile(17, 17, 8, 8.4, 32, east, { { "Blitz for the Patient", "Felt+" }, { "Hurry Up and Wait", "Walnut+" } })
 
 	-- Beside it an open book reaches out, so that one can take a run at the last two.
-	Stationery.openBook(bench:at(25.4, TERRACE - 1.2, 15), 9, 1.2, 14, "Flag--")
-	bench:rod(0.8, Vector3.new(27, TERRACE - 1, 16), Vector3.new(20.5, TERRACE - 7, 15), "Brass", DRAWN)
+	Stationery.openBook(bench:at(25.4, TERRACE - 1.2, 17), 9, 1.2, 14, "Flag--")
+	bench:rod(0.8, Vector3.new(27, TERRACE - 1, 18), Vector3.new(20.5, TERRACE - 7, 17), "Brass", DRAWN)
 	local up = TERRACE
 	pile(22, 0, 8, DEEP, up, east, { { "Zwischenzug and Other Rude Words", "Felt--" }, { "Almost Winning", "Flag--" } })
 	pile(20.5, -12, 11, 8, up + 8, north, { { "On the Roof", "Ink+" }, { "And Now?", "Ink" } })

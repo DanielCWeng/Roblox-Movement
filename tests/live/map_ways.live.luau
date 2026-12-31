@@ -55,7 +55,7 @@ return function(T: any)
 		for i, spawn in spawns do
 			for x = -4, 4, 2 do
 				for z = -4, 4, 2 do
-					local hit = walker:floor(spawn[1] + x, 40, spawn[2] + z)
+					local hit = walker:floor(spawn[1] + x, 20, spawn[2] + z) -- from under the bridges
 					T.near(hit.Position.Y, 0, 0.7, `spawn {i}: the ground`)
 					T.truthy(
 						walker:free(spawn[1] + x, hit.Position.Y, spawn[2] + z),
@@ -72,6 +72,7 @@ return function(T: any)
 	end)
 
 	T.it("every height the map promises can be reached", function()
+		local wrong = {}
 		for _, top in TOPS do
 			local district = Place.Districts[top[1]]
 			local count = 0
@@ -85,8 +86,11 @@ return function(T: any)
 					count += 1
 				end
 			end
-			T.truthy(count >= 5, `{top[1]} at {top[2]}: {count} spots`)
+			if count < 5 then
+				table.insert(wrong, `{top[1]} at {top[2]}: {count} spots`)
+			end
 		end
+		T.eq(table.concat(wrong, "\n"), "")
 	end)
 
 	T.it("nobody can get stuck", function()

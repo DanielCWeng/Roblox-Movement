@@ -189,6 +189,7 @@ See `Costume.luau`. `Dress(model, maid, colors)` welds parts to a standard body 
 - `Piece` is what is left of him after a K.O.
 - `Awaken(body)` and `Calm(body)` change it and change it back.
 - Hands need room: check the block, the walk and the face palm with the costume on. Sleeves and shoulders are where things cut into each other.
+- Put the parts into a `Folder` in the model, not straight beside the limbs (`Gukesh/Costume.luau`): an afterimage copies every part that lies directly in the body, and with the clothes that was 90 instead of 15. Twenty of him went over the limit for effects that way.
 
 ## 9. Scenes
 

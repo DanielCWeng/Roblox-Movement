@@ -20,6 +20,7 @@ return {
 	blocked = Strokes.blocked, -- (at, color?)
 	star = Strokes.star, -- (point, size, color?)
 	streaks = Strokes.streaks, -- (at, count, length, color)
+	crescent = Strokes.crescent, -- (at, radius, from, to, width, seconds, color, core?, delay?) -> stop
 	ring = Strokes.ring, -- (at, size, seconds, color)
 	squares = Strokes.squares, -- (at, count, speed, color): paper squares, our sparks
 	debris = Strokes.debris, -- (point, count, speed, color?): chips, in the colour of the floor if none is given

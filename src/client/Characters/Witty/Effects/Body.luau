@@ -16,6 +16,7 @@ local Pool = require("../../../Fx/Pool")
 local RunService = game:GetService("RunService")
 local Shared = require("../../../Moves/SharedEffects")
 local Sounds = require("../../../Sound/Sounds")
+local Swings = require("../../../Moves/Swings")
 local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
@@ -25,6 +26,15 @@ local LEAD = 4 -- frames before the contact
 local function trail(cue: Cue, limb: string, from: Vector3, to: Vector3)
 	Fx.trail(Hands.limb(cue.Body, limb), from, to, Paint.Green, 0.16, cue.Maid)
 end
+
+local ARC: Swings.Style = {
+	Color = Paint.Green,
+	Core = Paint.Window,
+	Awake = Paint.Indigo,
+	Radius = 4.8,
+	Width = 1.2,
+	Seconds = 0.18,
+}
 
 -- The horse's nose leaves the ribbon, not his fist.
 local function butt(cue: Cue)
@@ -180,9 +190,9 @@ local function aura(cue: Cue)
 end
 
 return {
-	M1_1 = butt,
-	M1_2 = boot,
-	M1_3 = butt,
+	M1_1 = Swings.with(butt, Swings.strike(ARC, { Up = 0.8, Roll = -16, From = 105, To = -15 })),
+	M1_2 = Swings.with(boot, Swings.strike(ARC, { Up = -0.6, Roll = 20, From = -110, To = 30, Radius = 5.2 })),
+	M1_3 = Swings.with(butt, Swings.strike(ARC, { Up = 0.8, Roll = -10, From = 120, To = -70, Width = 1.4 })),
 	M1_4 = throw,
 	M1_Uppercut = uppercut,
 	M1_DownslamHit = sits,

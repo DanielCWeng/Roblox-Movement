@@ -106,6 +106,7 @@ colour, then paper squares that fall down.
 
 - **Blocked:** no star; four square plates slide apart, Sky and Ivory, a wooden knock.
 - **Trails** are flat ribbons with a sharp end, 0.12 to 0.2 s, in Main with an Ivory core. One per limb, never on both hands all the time.
+- **Arcs** (`Moves/Swings`, `Fx.crescent`): every punch also leaves an arc as wide as it reaches, 0.13 to 0.26 s, along the way the fist or foot went. The ribbon on a hand is hidden behind one's own back; the arc is what the player sees. Its outer edge is turned up, because a flat one is only a line from behind. Each character has a style: marble and gold and slow, thin and mint and gone at once, a hammer's broad grey. The Pigeon (feathers), Quiet Prodigy (frames of light) and Queen Sisters (bars, long heel ribbons) have shapes of their own instead.
 - **Afterimage:** a copy of the pose in Main, 45 % to 100 % transparent in 0.25 s, no costume detail.
 - **Telegraphs on the floor:** squares light up. Lines around a square area in the caster's Main, filling from the middle outward exactly as long as the wind-up. Danger to
   *you* has an additional Flag edge. No red circles.

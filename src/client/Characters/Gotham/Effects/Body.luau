@@ -11,12 +11,14 @@ local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Shared = require("../../../Moves/SharedEffects")
+local Swings = require("../../../Moves/Swings")
 local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
 
 local COLORS = Config.Art.Colors
 local IVORY, EBONY, MINT = Build.rgb(COLORS.Ivory), Build.rgb(COLORS.Ebony), Build.rgb(COLORS.Mint)
+local MAIN = Build.rgb(Characters.get("Gotham").Colors.Main)
 local INK = Color3.fromRGB(43, 30, 74)
 
 -- Awakened: three messages run ahead of the fist, as far as the punch reaches.
@@ -63,10 +65,14 @@ local function borrow(cue: Cue, hand: CFrame): ()
 	end
 end
 
-local hook: ClientTypes.Effect = (Shared :: any).M1_2
+-- From high on his right down across them: one swats a fly like that.
+local swat = Swings.strike(
+	{ Color = MAIN, Core = IVORY, Awake = Chat.Lilac, Radius = 5.2, Width = 1.4, Seconds = 0.2 },
+	{ Up = 0.8, Roll = 24, From = -120, To = 80 }
+)
 local function hookWithSheet(cue: Cue)
 	borrow(cue, CFrame.new(0, 0, -0.9) * CFrame.Angles(0, math.pi / 2, 0))
-	task.spawn(hook, cue)
+	task.spawn(swat, cue)
 	chatPunch(cue, "Right")
 end
 

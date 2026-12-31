@@ -15,8 +15,6 @@ local Timeline = require("../../Fx/Timeline")
 type Maid = ClientTypes.Maid
 
 local NEON = Enum.Material.Neon
-local PIECE, MOST_PIECES = 27, 13 -- degrees of a crescent for each piece of it
-local CORE_FROM, CORE = 1.2, 0.36 -- crescents this wide have a light core, so much of their width
 
 local Look = {}
 
@@ -58,10 +56,7 @@ function Look.thread(
 	end, delay)
 end
 
---[[
-	The crescent a blade leaves. at: the middle of the turn, its y the axis; it opens towards -z. from, to: degrees round the
-	axis, 0 = straight ahead, to the left of it positive. It draws itself along the way of the blade, thick in the middle.
-]]
+-- The crescent a blade leaves (Fx.crescent), in her colours.
 function Look.crescent(
 	at: CFrame,
 	radius: number,
@@ -72,37 +67,7 @@ function Look.crescent(
 	color: Color3?,
 	delay: number?
 ): () -> ()
-	local pieces = math.clamp(math.ceil(math.abs(to - from) / PIECE), 5, MOST_PIECES)
-	local parts: { BasePart } = {}
-	local layers = if width >= CORE_FROM and color ~= Look.Paper then 2 else 1
-	for i = 1, pieces * layers do
-		parts[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, {
-			Color = if i > pieces then Look.Paper else color or Look.Red,
-			Material = NEON,
-		})
-	end
-	local sweep = math.rad(to - from)
-	local long = math.abs(sweep) * radius / pieces * 1.12
-	return Timeline.add(seconds, function(t)
-		local head = math.min(1, t * 3.2)
-		local tail = math.clamp((t - 0.3) / 0.7, 0, 1) ^ 1.6
-		for i, part in parts do
-			local isCore = i > pieces
-			local share = ((i - 1) % pieces + 0.5) / pieces
-			local thick = width * math.sin(share * math.pi) ^ 0.7 * (1 - tail) * (if isCore then CORE else 1)
-			if share > head or share < tail * 0.8 or thick < 0.03 then
-				part.CFrame = Pool.Away
-				continue
-			end
-			local angle = math.rad(from) + sweep * share
-			part.Size = Vector3.new(long, if isCore then 0.13 else 0.07, thick) -- the core shows on both sides
-			part.CFrame = at * CFrame.Angles(0, angle, 0) * CFrame.new(0, 0, -radius)
-		end
-	end, function()
-		for _, part in parts do
-			Pool.give(part)
-		end
-	end, delay)
+	return Fx.crescent(at, radius, from, to, width, seconds, color or Look.Red, Look.Paper, delay)
 end
 
 -- A ribbon on her blades until the cast is over.

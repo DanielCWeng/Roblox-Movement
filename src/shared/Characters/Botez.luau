@@ -176,7 +176,7 @@ return Types.character({
 					Stun = 34,
 					Stop = 3,
 					Guard = 10,
-					Shape = { Kind = "Box", Size = { 7, 10, 7.5 }, Offset = { 0, -1.5, -4 } }, -- deep: she also starts it in a jump
+					Shape = { Kind = "Box", Size = { 7, 7, 7.5 }, Offset = { 0, 0, -4 } },
 				},
 				{ Damage = 3, At = 9, Stun = 34, Stop = 3, Guard = 10 },
 				{
@@ -190,7 +190,8 @@ return Types.character({
 				},
 			},
 			Motion = {
-				{ Kind = "Rush", At = 6, Frames = 9, Distance = 14, Exit = 4, StopAtTarget = true },
+				-- To them, also from above, where a rush would go over their heads.
+				{ Kind = "Zip", At = 6, Speed = 105, Distance = 14, Short = 3.4, Exit = 4, Level = true },
 				{ Kind = "Step", At = 30, Frames = 5, Distance = 2.4 },
 			},
 			IFrames = { From = 3, To = 11 },

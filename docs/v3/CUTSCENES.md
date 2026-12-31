@@ -181,7 +181,7 @@ Each owner builds only his own half (`World.Side`): one half from each makes eve
 | Reset, duel ends, server closes | Like leaving; cameras are returned before any other screen appears |
 | Camera hangs | Watchdog: 0.5 s after the planned end the client restores everything whatever happened |
 | Something in the way (scenes on the map) | Asked about the people in the picture, not about the point the lens looks at: as it is; mirrored left-right around the people; nearer, at least 4.5 studs from them; and what still stands in between isn't drawn for this shot (`Scenes/ClearView`). Shots in a set of their own or in a domain are never touched |
-| A narrow screen | The pictures are made for 16:9. If somebody who would be in one is cut off, the lens gets wider, up to 80°, and then the camera steps back (`Core/SceneFrame`) |
+| A narrow screen | The pictures are made for 16:9. If somebody who would be in one is cut off, the lens gets wider, up to 100°, and only then the camera steps back (`Core/SceneFrame`) |
 | Somebody who isn't in the scene in front of the lens | They are hidden for this viewer as long as they stand there. During a domain's wind-up that includes the later victims |
 
 **A clean end always restores:** camera (blend, looks where the body looks), FOV, lighting, colours, volume, letterbox, controls, facing, speed, poses, HeroHand, the world, streaming focus, gravity. Everything a scene creates is in its `Maid`; there is no second list.

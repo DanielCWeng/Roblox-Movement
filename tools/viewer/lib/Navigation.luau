@@ -1,7 +1,7 @@
 --[[
 	Navigation: walking through buttons with a gamepad, the way the engine does it once GuiService.SelectedObject is set:
 	the D-pad goes to the nearest selectable object on that side, A presses it. Groups with SelectionBehavior Stop keep the
-	selection inside. The left stick, which does the same in Roblox, isn't modelled.
+	selection inside, and NextSelectionLeft and its like go first. The left stick, which does the same in Roblox, isn't modelled.
 ]]
 local roblox = require("@lune/roblox")
 
@@ -63,6 +63,10 @@ local function shown(object: any): boolean
 end
 
 local function next(machine: any, from: any, way: any): any
+	local told = from[`NextSelection{way[3]}`]
+	if told and told[PARENT] and shown(told) then
+		return told
+	end
 	local a = Gui.nodeOf(from)
 	local best, least = nil, math.huge
 	local root = fence(from, way[3]) or machine.player:FindFirstChildOfClass("PlayerGui")

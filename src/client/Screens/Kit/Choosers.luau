@@ -246,6 +246,11 @@ function Choosers.choice(
 				changed(one)
 			end,
 		})
+		-- Beside each other for a gamepad too: at the end of a scrolled list a button below it could otherwise lie nearer.
+		if (i - 1) % columns > 0 then
+			local left, right = tiles[values[i - 1]].Button, tiles[one].Button
+			left.NextSelectionRight, right.NextSelectionLeft = right, left
+		end
 	end
 	return show
 end

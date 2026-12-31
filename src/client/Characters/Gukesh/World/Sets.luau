@@ -3,7 +3,9 @@
 
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
+local Court = require("./Court")
 local Look = require("../Look")
+local Quality = require("../../../Fx/Quality")
 
 type Add = (Vector3, CFrame, Color3, boolean?) -> ()
 
@@ -11,7 +13,7 @@ local NIGHT, SEAT = Color3.fromRGB(16, 18, 34), Color3.fromRGB(52, 38, 66)
 local FLOOR = Color3.fromRGB(44, 40, 62)
 local LIGHT, WARM = Color3.fromRGB(255, 236, 196), Color3.fromRGB(232, 176, 116)
 local WOOD = Color3.fromRGB(150, 92, 58)
-local HEADS = { Color3.fromRGB(28, 26, 44), Color3.fromRGB(36, 30, 48), Color3.fromRGB(24, 24, 40) }
+local HEADS = { Color3.fromRGB(58, 50, 78), Color3.fromRGB(74, 58, 82), Color3.fromRGB(50, 48, 74) }
 
 local function adder(folder: Folder, origin: CFrame): Add
 	return function(size, at, color, glows)
@@ -21,6 +23,51 @@ local function adder(folder: Folder, origin: CFrame): Add
 			Shadow = not glows,
 		})
 		part.Parent = folder
+	end
+end
+
+-- The well from above. Each level is a square walk, and between two of them pairs of short stairs that meet, bay beside bay.
+local LEVELS, DEEP, WALK, BOTTOM = 9, 5, 4.4, 8 -- how many, how high one is, how wide, half of the floor
+local function well(folder: Folder, origin: CFrame)
+	local add = adder(folder, origin)
+	local detailed = Quality.limits().Detail >= 0.6
+	for file = 0, 7 do
+		for rank = 0, 7 do
+			local color = if (file + rank) % 2 == 0 then Court.Sandstone else Court.Marble
+			add(Vector3.new(1.84, 0.4, 1.84), CFrame.new((file - 3.5) * 2, 0, (rank - 3.5) * 2), color)
+		end
+	end
+	for level = 1, LEVELS do
+		local half = BOTTOM + (level - 1) * WALK
+		local color = Court.Shade:Lerp(Court.Honey, 0.25 + 0.75 * level / LEVELS)
+		local bays = if detailed then 1 + level // 2 else 1 + level // 4
+		for side = 0, 3 do
+			local turned = CFrame.Angles(0, math.rad(90 * side), 0)
+			local wall = turned * CFrame.new(0, (level - 0.5) * DEEP, -half - WALK / 2)
+			add(Vector3.new(2 * half + WALK * 2, DEEP, WALK), wall, color)
+			add(
+				Vector3.new(2 * half, 0.3, 0.5),
+				wall * CFrame.new(0, DEEP / 2, WALK / 2 - 0.2),
+				color:Lerp(Court.Marble, 0.5)
+			)
+			for bay = 1, bays do
+				local x = ((bay - 0.5) / bays - 0.5) * 2 * half
+				for flight = -1, 1, 2 do
+					-- A stair seen from above: a slab that leans against the wall.
+					local slab = CFrame.new(x + flight * 1.5, 0, WALK / 2 + 0.6)
+						* CFrame.Angles(0, 0, math.rad(-50 * flight))
+					add(Vector3.new(4.4, 0.4, 1.2), wall * slab, color:Lerp(Court.Marble, 0.28))
+				end
+				if (bay + level + side) % 2 == 0 then
+					add(
+						Vector3.new(0.7, 0.7, 0.7),
+						wall * CFrame.new(x, DEEP / 2 + 0.4, WALK / 2 - 0.5),
+						Court.Lamp,
+						true
+					)
+				end
+			end
+		end
 	end
 end
 
@@ -52,14 +99,15 @@ return {
 			-- The box: a stage, a lid of light, posts, and a back wall that glows.
 			local box = CFrame.new(0, 0, -27)
 			add(Vector3.new(17, 1.4, 9), box * CFrame.new(0, 0.7, 0), WOOD)
-			add(Vector3.new(17, 0.6, 9), box * CFrame.new(0, 10.6, 0), LIGHT, true)
-			add(Vector3.new(17, 9, 0.4), box * CFrame.new(0, 6, -4.4), WARM:Lerp(LIGHT, 0.4), true)
+			add(Vector3.new(17, 0.6, 9), box * CFrame.new(0, 10.6, 0), WOOD)
+			add(Vector3.new(15, 0.3, 0.5), box * CFrame.new(0, 10.1, 4), LIGHT, true)
+			add(Vector3.new(17, 9, 0.4), box * CFrame.new(0, 6, -4.4), WARM)
 			for x = -1, 1, 2 do
 				for z = -1, 1, 2 do
 					add(Vector3.new(0.3, 9.4, 0.3), box * CFrame.new(x * 8.4, 6, z * 4.4), Look.Gold)
 				end
 			end
-			add(Vector3.new(4, 0.3, 2.6), box * CFrame.new(0, 4.2, 0), WOOD)
+			add(Vector3.new(4, 0.3, 2.6), box * CFrame.new(0, 4.2, 0), Look.Ink)
 			add(Vector3.new(0.5, 2.8, 2), box * CFrame.new(-1.5, 2.8, 0), Look.Ink)
 			add(Vector3.new(0.5, 2.8, 2), box * CFrame.new(1.5, 2.8, 0), Look.Ink)
 			add(Vector3.new(2.2, 0.16, 2.2), box * CFrame.new(0, 4.44, 0), Look.Paper)
@@ -93,7 +141,14 @@ return {
 				end
 			end
 		end,
-		Lighting = light(Color3.fromRGB(104, 96, 118), 1.1),
+		Lighting = light(Color3.fromRGB(150, 138, 160), 1.4),
+	},
+	-- What he falls into when he lays his hand down.
+	Well = {
+		Build = function(folder: Folder, origin: CFrame, _: ClientTypes.Maid)
+			well(folder, origin)
+		end,
+		Lighting = light(Color3.fromRGB(150, 118, 118), 1.6),
 	},
 	-- A wall with the light on it, for a shadow.
 	Shadow = {

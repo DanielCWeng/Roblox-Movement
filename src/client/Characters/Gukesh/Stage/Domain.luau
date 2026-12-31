@@ -74,6 +74,7 @@ local function downTheSteps(stage: Stage)
 	stage:Sound("StepsPass")
 	stage:Grade({ Contrast = 0.12 })
 	if stage.Close then
+		stage:World("Well") -- while the others are being taken along, there is nothing to see but this
 		stage:Whip(stage.Seconds - 0.16, 0.16, 90)
 	end
 end
@@ -103,17 +104,21 @@ local function theCourt(stage: Stage)
 end
 
 local ELEPHANT, HORSE, CHARIOT = 0.42, 0.98, 1.24
-local function dropsAt(at: number, from: number): (t: number) -> number
+-- On the board for this one picture, side by side and turned a little to the one who looks.
+local function stands(x: number, degrees: number): CFrame
+	return CFrame.new(x, 0, -37.5) * CFrame.Angles(0, math.rad(180 + degrees), 0)
+end
+local function dropsAt(at: number): (t: number) -> number
 	return function(t)
-		return if t >= at then 0 else from * (1 - math.clamp((t - at + 0.3) / 0.3, 0, 1) ^ 2)
+		return if t >= at then 0 else 34 * (1 - math.clamp((t - at + 0.34) / 0.34, 0, 1) ^ 2)
 	end
 end
 
 local function theFourArms(stage: Stage)
 	stage:Grade({ Contrast = 0.12 })
-	Props.arm(stage, "Elephant", dropsAt(ELEPHANT, 4))
-	Props.arm(stage, "Horse", dropsAt(HORSE, 3))
-	Props.arm(stage, "Chariot", dropsAt(CHARIOT, 2))
+	Props.arm(stage, "Elephant", dropsAt(ELEPHANT), stands(-22.5, -24))
+	Props.arm(stage, "Horse", dropsAt(HORSE), stands(7.5, 18))
+	Props.arm(stage, "Chariot", dropsAt(CHARIOT), stands(37.5, 34))
 	stage:Sound("ArmsStand", ELEPHANT)
 	stage:Sound("HorseStrikes", HORSE)
 	stage:Sound("FootStrikes", CHARIOT)

@@ -76,7 +76,7 @@ local Domain = clip(75, {
 			Root = { 5, 0, 0, 0, 0, 0 },
 			Waist = { 8, 0, 0 },
 			Look = { 2, 0, 0 },
-			RightHand = { 0.5, 4.7, -1.5, 1, 0, 0.2 },
+			RightHand = { 1.7, 4.5, -1.2, 1, 0, 0.3 },
 			RightWrist = { 30, 0, 0 },
 		}),
 		"InOut",

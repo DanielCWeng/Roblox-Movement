@@ -15,8 +15,8 @@ local clip, with = Clip.new, Posture.with
 local IN = with(READY, {
 	Root = { 1, -8, 0, 0, -0.02, 0 },
 	Waist = { 6, 4, 0 },
-	LeftHand = { -0.16, 2.78, -1.0, -1, -0.2, 0.35 },
-	RightHand = { 0.2, 2.96, -1.04, 1, -0.2, 0.35 },
+	LeftHand = { -0.22, 2.4, -0.86, -1, -0.1, 0.5 },
+	RightHand = { 0.26, 2.56, -0.92, 1, -0.1, 0.5 },
 })
 local THINKS = with(IN, { Look = { 7, 8, 0 } })
 local Idle = clip(300, {

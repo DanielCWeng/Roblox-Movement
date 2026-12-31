@@ -19,7 +19,7 @@ Colours in all of them: deep blue, marigold, sandstone, warm paper. One thing mo
 | 1 | 0 to 1.25 (wind-up) | Eyes closed | His face. The eyes shut, one breath, one hand rises and is laid on the air as on a table. The eyes open. | From his feet outward the street turns into squares, sandstone and marble. | A breath; a wooden knock. |  |
 | 2 | 1.25 to 2.35 | Down the steps | Nobody. | We fall into the well: flight under flight of steps, the board at the bottom, turning. | Wind past stone. |  |
 | 3 | 2.35 to 4.65 | The court | He, tiny, hands behind his back. | The whole court at dusk, water, arcade, lanterns. Along the far edge eight foot soldiers are set down, one after another. This is the scale shot. | One low chord; eight knocks. | Title **THE FIRST BOARD** |
-| 4 | 4.65 to 6.25 | The four arms | Nobody. | Past them, close: the elephant comes down, then the horse, then the chariot. Each like a piece somebody puts on its square. | A heavy one, two light ones. | "This is where the game began." |
+| 4 | 4.65 to 6.25 | The four arms | Nobody. | On the board in front of us, from low down: the elephant comes down, then the horse, then the chariot, side by side, with the foot soldiers behind them. Each like a piece somebody puts on its square. | A heavy one, two light ones. | "This is where the game began." |
 | 5 | 6.25 to 7.85 | Your square | The victim, from below. They look round, then up. | Three squares close round them, one, two, three; then something very large takes the light away. | Three knocks. A deep breath of something big. | "Foot, horse, elephant, chariot. Always in this order." |
 | 6 | 7.85 to 8.6 | Hand back | Everybody on their marks. | The court stays. | The domain's music. |  |
 

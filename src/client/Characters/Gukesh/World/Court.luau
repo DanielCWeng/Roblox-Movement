@@ -24,17 +24,19 @@ local Court = {}
 Court.Sandstone = Color3.fromRGB(178, 84, 62)
 Court.Marble = Color3.fromRGB(238, 226, 208)
 Court.Shade = Color3.fromRGB(112, 50, 48)
+Court.Honey = Color3.fromRGB(214, 156, 108) -- the stone of the steps, so that the red of the board stays its own
 Court.Lamp = Color3.fromRGB(255, 196, 104)
 
 local SANDSTONE, MARBLE, SHADE, LAMP = Court.Sandstone, Court.Marble, Court.Shade, Court.Lamp
+local HONEY = Court.Honey
 local LINE = Color3.fromRGB(92, 44, 44)
 local WATER = Color3.fromRGB(46, 74, 104)
 local DOME = Color3.fromRGB(246, 232, 210)
 local SKY = {
-	Color3.fromRGB(244, 146, 92),
-	Color3.fromRGB(196, 98, 112),
-	Color3.fromRGB(92, 70, 128),
-	Color3.fromRGB(36, 42, 92),
+	Color3.fromRGB(226, 184, 146),
+	Color3.fromRGB(190, 134, 138),
+	Color3.fromRGB(116, 96, 140),
+	Color3.fromRGB(44, 50, 98),
 }
 
 local MANY = 22 -- parts per frame while building
@@ -162,7 +164,7 @@ function Court.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, sid
 		local far = WET + (level - 0.5) * STEP_DEEP
 		local top = (level - 1) * STEP_HIGH - 0.6
 		-- Lighter from step to step: the light of the evening doesn't get all the way down.
-		local color = SHADE:Lerp(SANDSTONE, 0.35 + 0.65 * level / levels)
+		local color = SHADE:Lerp(HONEY, 0.3 + 0.7 * level / levels)
 		around(far, STEP_DEEP, STEP_HIGH + 1, top - STEP_HIGH / 2 + 0.5, color)
 		around(far - STEP_DEEP / 2 + 0.3, 0.6, 0.5, top + 0.2 + 0.75, color:Lerp(MARBLE, 0.32))
 	end
@@ -188,7 +190,7 @@ function Court.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, sid
 							turned
 								* CFrame.new(x + flight * 3.2, bottom + STEP_HIGH / 2, -far)
 								* Build.turn(0, -90 * flight, 0),
-							SHADE:Lerp(SANDSTONE, 0.2 + 0.5 * level / levels)
+							SHADE:Lerp(HONEY, 0.1 + 0.45 * level / levels)
 						)
 					end
 				end

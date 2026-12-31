@@ -133,9 +133,9 @@ local function elephant(): Model
 		add("Block", { 4, 6, 3.8 }, head * at(0, -4.8, -5) * turn(18, 0, 0), GREY)
 		add("Block", { 3.2, 5.4, 3 }, head * at(0, -6.6, -8.4) * turn(66, 0, 0), GREY)
 		add("Block", { 2.6, 6.6, 2.4 }, head * at(0, -4, -11.4) * turn(-14, 0, 0), GREY)
-		-- The brow piece, woven as well.
+		-- A cloth over the brow, plain, with a hem.
 		add("Block", { 5, 4.4, 0.6 }, head * at(0, 2.6, -4), BLUE)
-		add("Block", { 2.4, 2.4, 0.8 }, head * at(0, 2.6, -4.2) * turn(0, 0, 45), GOLD)
+		add("Block", { 5.2, 0.8, 0.7 }, head * at(0, 0.6, -4), GOLD)
 		-- An empty seat under a small roof.
 		add("Block", { 9, 2.6, 8 }, at(0, 26.2, 3), WOOD)
 		for x = -1, 1, 2 do
@@ -384,9 +384,13 @@ function Arms.stay(arms: Arms, turnOf: FourArms.Turn)
 	home(arms, arm, name, 0.1)
 end
 
--- For scenes: an arm lifted so many studs over where it stands, four at the most.
-function Arms.lift(arms: Arms, name: string, up: number)
+-- For scenes: an arm lifted so many studs over where it stands, four at the most. where: over this spot instead, as high as you like.
+function Arms.lift(arms: Arms, name: string, up: number, where: CFrame?)
 	for i, figure in arms.Of[name].Figures do
+		if where then
+			place(arms, figure, where + Vector3.new(0, up, 0))
+			continue
+		end
 		-- In a row they come down one after the other.
 		place(arms, figure, figure.Home + Vector3.new(0, math.clamp(up - (#arms.Of[name].Figures - i) * 2, 0, 4), 0))
 	end

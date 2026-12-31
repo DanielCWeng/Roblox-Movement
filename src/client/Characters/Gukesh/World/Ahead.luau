@@ -17,7 +17,7 @@ local RULES: any = (Characters.get("Gukesh").Domain :: any).Params
 local NEON = Enum.Material.Neon
 local WIDE = { 0.7, 0.42, 0.24 } -- studs: the further ahead, the thinner
 local CLEAR = { 0, 0.35, 0.6 }
-local TALL, OVER = 3.4, 5 -- of the numbers, and how high they stand over the floor
+local TALL, OVER = 2.4, 7.5 -- of the numbers, and how high they stand over the floor
 local INSET = 0.8
 
 local Ahead = {}

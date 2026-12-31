@@ -127,14 +127,14 @@ function Props.table(stage: Stage, light: boolean): Model
 	return model
 end
 
--- One of the four arms stands `up(t)` studs over its place. Only in his domain.
-function Props.arm(stage: Stage, name: string, up: (t: number) -> number)
+-- One of the four arms stands `up(t)` studs over its place, or over `where` on the board. Only in his domain.
+function Props.arm(stage: Stage, name: string, up: (t: number) -> number, where: CFrame?)
 	local arms = Arms.near(stage.Origin.Position)
 	if not arms then
 		return
 	end
 	stage:Each(function(t)
-		Arms.lift(arms, name, up(t))
+		Arms.lift(arms, name, up(t), where)
 	end)
 	stage.Maid:Add(function()
 		Arms.lift(arms, name, 0)

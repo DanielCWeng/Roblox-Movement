@@ -334,6 +334,9 @@ return function(T)
 				a.Held.Skill2 = true
 			end)
 			arena:cast(a, "ToTheEnd", b)
+			arena:run(function()
+				a.Aim.Target = nil
+			end)
 			arena:frames(40)
 			deal(b, a, { Damage = 3, Stun = 20 }, "M1_1")
 			assert(a.Cast, "one small hit has stopped him")

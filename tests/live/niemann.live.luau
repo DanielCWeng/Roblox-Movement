@@ -417,7 +417,7 @@ return function(T)
 			local fullB, fullC, fullD = b.State.hp, c.State.hp, d.State.hp
 			arena:cast(a, "Louder", b)
 			arena:frames(90)
-			T.near(b.State.hp, fullB - 21, 0.1)
+			T.near(b.State.hp, fullB - a.Character.Moves.Louder.Hit.Damage - 3, 0.1)
 			T.near(c.State.hp, fullC - 8, 0.1)
 			T.eq(d.State.hp, fullD)
 		end)
@@ -434,7 +434,7 @@ return function(T)
 			assert(highest > 12 and highest < 17, `{highest} studs high`)
 			local way = start.Z - a.Root.Position.Z
 			assert(way > 45 and way < 75, `{way} studs far`)
-			T.near(b.State.hp, full - 17, 0.1)
+			T.near(b.State.hp, full - a.Character.Moves.Rollercoaster.Hit.Damage, 0.1)
 		end)
 		T.it("nobody is safe under the hill", function()
 			for _, studs in { 5, 8, 11, 14, 17, 20, 28, 44 } do
@@ -443,7 +443,7 @@ return function(T)
 				local full = b.State.hp
 				arena:cast(a, "Rollercoaster", b)
 				arena:frames(120)
-				T.near(b.State.hp, full - 17, 0.1, `{studs} studs away`)
+				T.near(b.State.hp, full - a.Character.Moves.Rollercoaster.Hit.Damage, 0.1, `{studs} studs away`)
 			end
 		end)
 		T.it("Swagger makes the next two quicker, not the third", function()

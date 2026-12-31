@@ -48,8 +48,8 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | 3 | **King Walk** `KingWalk` | 10 / 100 / 18 | - | - | - | 18 s | armour 6 to 110 (4 hits) |
 | 4 | **Squeeze** `Squeeze` | 18 / 41 / 10 | 4 × 2 | stun 40 | block, guard 36 | 14 s | moves 10 |
 | R | **Matter of Principle** `MatterOfPrinciple` | 6 / 120 / 6 | - | - | - | 12 s | armour 1 to 126 (3 hits) |
-| awake 1 | **Every Table** `TableQuake` | 24 / 12 / 20 | 15 | down 58, 12 away, 9 up | block, guard 60, no parry | 15 s | finisher |
-| awake 2 | **Simplify** `Simplify` | 22 / 20 / 16 | 13 | down 50, 8 away, 5 up, Traded | block, guard 50, no parry | 14 s | - |
+| awake 1 | **Every Table** `TableQuake` | 24 / 12 / 20 | 14 | down 58, 12 away, 9 up | block, guard 60, no parry | 15 s | finisher |
+| awake 2 | **Simplify** `Simplify` | 22 / 20 / 16 | 12 | down 50, 8 away, 5 up, Traded | block, guard 50, no parry | 14 s | - |
 | awake 3 | **Queen Trade** `QueenTrade` | 20 / 20 / 20 | 14 | down 58, 10 away, 3 up | can't block | 18 s | moves 42; finisher |
 | awake 4 | **Zugzwang** `Zugzwang` | 26 / 4 / 16 | 4 | stun 10, Zugzwang | block, guard 20, no parry | 22 s | - |
 | follow-up | **Trade (from above)** `DivingTrade` | 14 / 8 / 26 | 11 | down 48, slammed down | can't block | - | - |
@@ -114,7 +114,7 @@ dome: from outside you see a bare board spread over the ground and the tower of 
 - **King Walk** bumps by itself when somebody in front is within 4.5 studs; the second press does it earlier. The sparring partner
   starts it from up to 24 studs.
 - **Squeeze** counts as six threats: one for each hit, two more on the last. Squeeze and four punches are exactly ten.
-- **Awakened skills** wear armour for one hit, which still does 85 % of its damage. Punches don't.
+- **Awakened skills** wear armour for one hit, which still hurts in full. Punches don't.
 - **Matter of Principle:** three beats of 40 frames. Each beat gives the next skill 2 damage and 15 % size, for five seconds, once.
 - **Own chair** (`Chair.luau`): the shared one is as high as a bar stool. **Clothes and face** grow with him (`Costume.sizeOf`),
   because he is 8 % larger than what the shared builder expects.

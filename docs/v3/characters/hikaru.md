@@ -45,10 +45,10 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12,
 | 3 | **Bullet Brawl** `BulletBrawl` | 14 / 78 / 16 | 52 × 0.25 + 3 | down 44, 14 away, 4 up | block, guard 83.2 | 18 s | - |
 | 4 | **Increment** `Increment` | 13 / 26 / 12 | 4 + 6 | stun 42 | block, guard 35 | 17 s | moves 9 |
 | R | **Premove** `Premove` | 8 / 4 / 6 | - | - | - | 9 s | i-frames 7 to 13 |
-| awake 1 | **Fifteen Arrows** `ArrowStorm` | 18 / 39 / 14 | 17 | down 48, 10 away, 6 up | block, guard 40, no parry | 11 s | - |
-| awake 2 | **King, Launched** `KingLaunch` | 22 / 1 / 18 | 19 | down 56, 14 away, 8 up | block, guard 55, no parry | 14 s | finisher |
-| awake 3 | **Hyperbullet** `Hyperbullet` | 16 / 72 / 18 | 18 × 1 + 6 | down 52, 18 away, 6 up | block, guard 72 | 14 s | i-frames 20 to 84; finisher |
-| awake 4 | **Mouse Slip** `MouseSlip` | 6 / 20 / 6 | 13 | stun 40 | block, guard 30, no parry | 10 s | i-frames 4 to 14 |
+| awake 1 | **Fifteen Arrows** `ArrowStorm` | 18 / 39 / 14 | 18 | down 48, 10 away, 6 up | block, guard 40, no parry | 11 s | - |
+| awake 2 | **King, Launched** `KingLaunch` | 22 / 1 / 18 | 22 | down 56, 14 away, 8 up | block, guard 55, no parry | 12 s | finisher |
+| awake 3 | **Hyperbullet** `Hyperbullet` | 16 / 72 / 18 | 18 × 1.4 + 6 | down 52, 18 away, 6 up | block, guard 72 | 12 s | i-frames 20 to 84; finisher |
+| awake 4 | **Mouse Slip** `MouseSlip` | 6 / 20 / 6 | 17 | stun 40 | block, guard 30, no parry | 8 s | i-frames 4 to 14 |
 | follow-up | **King Walk** `KingWalk` | 6 / 30 / 6 | - | - | - | - | i-frames 8 to 14 |
 | follow-up | **Premove (in the air)** `PremoveKick` | 6 / 4 / 14 | 7 | down 46, slammed down | block, guard 20 | - | - |
 | follow-up | **King Toss (spare king)** `SpareKing` | 6 / 1 / 18 | 8 | stun 30 | block, guard 15, no parry | - | - |
@@ -59,7 +59,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12,
 | Blitz | Increment > M1 > M1 > M1 > Bullet Brawl | 35 | 12 | And two seconds back on the clock. |
 | Into the crowd | M1 > M1 > M1 > King Toss | 22 | 10 | Aim the camera at their friends. |
 | Not coming down | M1 > M1 > M1 > Takes | 20 | 10 | They fly. Press R now: the Premove comes out above them, heel first, for 7 more. |
-| Awakened | M1 > M1 > M1 > Hyperbullet | 33 | 10 | The string holds them until he is gone. |
+| Awakened | M1 > M1 > M1 > Hyperbullet | 40.2 | 10 | The string holds them until he is gone. |
 <!-- /numbers -->
 
 ## The moves

@@ -431,7 +431,7 @@ return function(T)
 				arena:frames(20)
 				T.eq(b.State.hp, full, "the shadow warns")
 				arena:frames(40)
-				T.near(b.State.hp, full - 16, 0.1, `{distance} studs`)
+				T.near(b.State.hp, full - a.Character.Moves.BigStomp.Hit.Damage, 0.1, `{distance} studs`)
 				T.near(flat(king.At.Position, Vector3.new(0, 0, -distance)), 0, 1)
 			end
 		end)
@@ -448,7 +448,7 @@ return function(T)
 			local full = b.State.hp
 			arena:cast(a, "BigSweep", b)
 			arena:frames(60)
-			T.near(b.State.hp, full - 14, 0.1)
+			T.near(b.State.hp, full - a.Character.Moves.BigSweep.Hit.Damage, 0.1)
 			a, b = giant(16)
 			arena:cast(a, "BigSweep", b)
 			arena:frames(28)
@@ -472,7 +472,7 @@ return function(T)
 						break
 					end
 				end
-				T.near(b.State.hp, full - 15, 0.1, `{distance} studs`)
+				T.near(b.State.hp, full - a.Character.Moves.Catch.Hit.Damage, 0.1, `{distance} studs`)
 				local apart = a.Root.Position - b.Root.Position
 				assert(apart.Magnitude < 7, `{distance} studs: {apart} away when it hits`)
 			end

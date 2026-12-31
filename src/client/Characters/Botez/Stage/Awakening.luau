@@ -40,7 +40,9 @@ local function meFirst(stage: Stage)
 	Props.sparks(stage, Vector3.new(0, 4, 0), Vector3.new(0.6, 1, 0), PAPER)
 end
 
--- Nose to nose, one half of the picture each.
+-- Nose to nose, one half of the picture each; turned to the lens as far as a quarrel allows.
+local OPEN = math.rad(60)
+
 local function noMe(stage: Stage)
 	Props.join(stage)
 	stage:World("Halves")
@@ -52,9 +54,8 @@ local function noMe(stage: Stage)
 	Props.wind(stage, Vector3.new(0, 0, 6))
 	stage:Each(function()
 		if stage.Close then
-			local lean = 0
-			stage:Place(1, CFrame.new(-0.15 + lean, 0, 0) * CFrame.Angles(0, math.rad(-90), 0))
-			stage:Place(HERS, CFrame.new(2.75, 0, 0) * CFrame.Angles(0, math.rad(90), 0))
+			stage:Place(1, CFrame.new(-0.15, 0, 0) * CFrame.Angles(0, -OPEN, 0))
+			stage:Place(HERS, CFrame.new(2.75, 0, 0) * CFrame.Angles(0, OPEN, 0))
 		end
 	end)
 	stage:Draw(0, stage.Seconds, Marks.lines(Color3.fromRGB(26, 17, 40), { Inner = 1.2, Wide = 0.03, Count = 30 }))
@@ -77,8 +78,8 @@ local function bothOfUs(stage: Stage)
 	Props.sideBySide(stage, CFrame.new(0.4, 0, 0), 1.9)
 	Air.shock(stage, TOGETHER, Vector3.new(1.3, 0.3, 0), 22, PAPER, 0.4)
 	Air.dust(stage, TOGETHER, Vector3.new(1.3, 0, 0), 7, { Count = 18 })
-	Props.ring(stage, TOGETHER, Vector3.new(1.3, 0, 0), 2.4, 15, 5, 0.55)
-	Props.ring(stage, TOGETHER + 0.08, Vector3.new(1.3, 0, 0), 2, 8, 9, 0.6, Props.colorOf(stage, HERS))
+	Props.ring(stage, TOGETHER, Vector3.new(1.3, 0, 0), 2.4, 15, 1.6, 0.55)
+	Props.ring(stage, TOGETHER + 0.08, Vector3.new(1.3, 0, 0), 2, 6, 2.8, 0.6, Props.colorOf(stage, HERS))
 	Props.wind(stage, function(t)
 		return if t < TOGETHER then Vector3.new(0, 0, 4) else Vector3.new(4, 30 * math.exp(-(t - TOGETHER) * 3), 10)
 	end)

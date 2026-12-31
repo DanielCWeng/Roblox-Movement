@@ -3,6 +3,7 @@
 local roblox = require("@lune/roblox")
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local Arena = require("./Arena")
+local Roster = require("../Roster")
 
 return function(T)
 	local arena = Arena.new()
@@ -142,7 +143,7 @@ return function(T)
 			assert(new and new ~= dummy and not new.State.dead, "nobody came back")
 		end)
 
-		for _, id in { "Gotham", "Witty", "Magnus", "Hikaru", "Fischer", "Niemann", "Polgar" } do
+		for _, id in Roster.Ids do
 			T.it(`a partner plays {id}`, function()
 				sparring.setBayPartner(4, id, "Hard")
 				arena:frames(5)

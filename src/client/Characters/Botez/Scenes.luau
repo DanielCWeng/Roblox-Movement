@@ -323,4 +323,24 @@ return {
 		},
 		Short = {},
 	},
+	Defeat = {
+		Shots = {
+			{
+				Name = "Her idea",
+				Seconds = 3,
+				From = { Pos = { 1.3, 2.2, -9 }, Look = { 1.3, 2.4, 0 }, Fov = 46, Roll = -2 },
+				Keys = {
+					{ At = 1, Pos = { 1.3, 2.3, -8.2 }, Look = { 1.3, 2.4, 0 }, Fov = 44, Roll = -1, Ease = "InOut" },
+					{ At = 1.9, Pos = { 1.3, 2.5, -7 }, Look = { 1.3, 2.5, 0 }, Fov = 42, Ease = "InOut" },
+					{ At = 3, Pos = { 1.3, 2.6, -6.6 }, Look = { 1.3, 2.6, 0 }, Fov = 41, Roll = 1, Ease = "Linear" },
+				},
+				Stand = { { At = { 0, 0, 0 } } },
+				Out = "Cut",
+				Caption = "That was her idea.",
+				CaptionAt = 1.2,
+			},
+			HAND_BACK,
+		},
+		Short = {},
+	},
 }

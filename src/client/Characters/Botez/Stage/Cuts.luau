@@ -217,10 +217,38 @@ local function iDidThat(stage: Stage)
 	end
 end
 
+-- Two of them on the floor, side by side, and between them the only thing they agree on. Then the queen falls over.
+local POINTS, TIPS = 1.2, 2.2
+
+local function herIdea(stage: Stage)
+	Props.join(stage)
+	Props.sideBySide(stage)
+	Props.bothPose(stage, "Defeat", { Fade = 0 })
+	stage:Sound("SisterFalls", 0.16)
+	stage:Sound("Sad", 0.5)
+	stage:Sound("Cricket", TIPS - 0.5)
+	stage:Sound("Bicker", POINTS)
+	stage:Sound("QueenLands", TIPS + 0.42)
+	stage:Shake(TIPS + 0.42, Vector3.new(0, 0.3, 0), 0.3, 2)
+	light(stage)
+	stage:Grade({ Saturation = -0.3, Contrast = 0.16, Brightness = -0.03 })
+	Air.dust(stage, 0.16, Vector3.new(MIDDLE, 0, 0), 5, { Count = 10 })
+	Air.dust(stage, TIPS + 0.42, Vector3.new(MIDDLE + 4, 0, 4.6), 7, { Count = 14 })
+	if stage.Close then
+		local queen = Props.put(stage, Things.queen())
+		stage:Each(function(t)
+			local u = math.clamp((t - TIPS) / 0.42, 0, 1)
+			local leans = math.sin(math.clamp(t - 1.5, 0, 0.7) * 9) * 0.03
+			queen(CFrame.new(MIDDLE, 0, 4.6) * CFrame.Angles(0, 0, leans - u * u * math.rad(82)))
+		end)
+	end
+end
+
 return {
 	Strike = { ["Left and right"] = leftAndRight },
 	Answer = { ["Not there"] = notThere },
 	LastHit = { ["One each"] = oneEach },
 	Entrance = { ["Through one door"] = throughOneDoor },
 	Victory = { ["I did that"] = iDidThat },
+	Defeat = { ["Her idea"] = herIdea },
 }

@@ -1,17 +1,19 @@
 --!strict
 --[[
-	LastPage: the last page of the highest book turns, and somebody draws seven pieces holding hands on it.
+	LastPage: the last page of the highest book turns, and somebody draws pieces holding hands on it, one for each character.
 	For everyone who can see it; after a while it is closed again. docs/v3/MAP.md, section 6.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local MapVoice = require("./MapVoice")
 local RunService = game:GetService("RunService")
 
 local OPEN_SECONDS = 14
 local TURN = 0.7
-local SIZE, BASELINE = 1.12, 0.6
-local DRAWING = 0.5 -- seconds a figure takes
+local BIGGEST, BASELINE = 1.12, 0.6
+local FULL_WIDTH = 7 -- so many figures fit at that size; more of them are drawn smaller
+local DRAWING, LONGEST = 0.5, 4 -- seconds one figure takes, and all of them together at most
 local APART = 1.34
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.SmoothPlastic }
 
@@ -24,19 +26,19 @@ local HEADS: { [string]: { { number } } } = {
 	Queen = { { 0.6, 0.24, 0, 1.6 }, { 0.12, 0.26, -0.24, 1.84 }, { 0.12, 0.32, 0, 1.86 }, { 0.12, 0.26, 0.24, 1.84 } },
 	King = { { 0.52, 0.3, 0, 1.7 }, { 0.12, 0.46, 0, 2.06 }, { 0.34, 0.12, 0, 2.1 } },
 }
-local LINE = { "Pawn", "Rook", "Knight", "Bishop", "Queen", "King", "Pawn" }
+local LINE = { "Pawn", "Rook", "Knight", "Bishop", "Queen", "King" } -- and again from the start
 local BODY: { [string]: number } = { Pawn = 0.85, Rook = 1.15, Knight = 1.05, Bishop = 1.2, Queen = 1.5, King = 1.6 }
 
 local LastPage = {}
 
 local busy = false
 
-local function figure(bench: Bench.Bench, kind: string, x: number, first: boolean)
+local function figure(bench: Bench.Bench, kind: string, x: number, size: number, first: boolean)
 	local height = BODY[kind]
 	local function stroke(wide: number, long: number, across: number, up: number)
 		bench:block(
-			Vector3.new(wide, 0.05, long) * SIZE,
-			CFrame.new((x + across) * SIZE, 0.05, BASELINE - up * SIZE),
+			Vector3.new(wide * size, 0.05, long * size),
+			CFrame.new((x + across) * size, 0.05, BASELINE - up * size),
 			"Ink",
 			DRAWN
 		)
@@ -71,18 +73,21 @@ function LastPage.open(at: CFrame)
 	MapVoice.once("Page", at.Position)
 	local hinge = CFrame.new(-cover.Size.X / 2, 0, 0)
 	local began, drawn = os.clock(), 0
+	local count = #Characters.all()
+	local size = BIGGEST * math.min(1, FULL_WIDTH / count)
+	local each = math.min(DRAWING, LONGEST / count)
 	local connection: RBXScriptConnection
 	connection = RunService.PreSimulation:Connect(function()
 		local since = os.clock() - began
 		local opened = math.min(since / TURN, (OPEN_SECONDS - since) / TURN, 1)
 		local angle = math.max(0, opened * opened * (3 - 2 * opened)) * math.rad(172)
 		cover.CFrame = at * hinge * CFrame.Angles(0, 0, angle) * hinge:Inverse()
-		if drawn < #LINE and since > TURN + drawn * DRAWING then
+		if drawn < count and since > TURN + drawn * each then
 			drawn += 1
 			if drawn % 2 == 1 then
 				MapVoice.once("Scribble", at.Position, 0.9)
 			end
-			figure(bench, LINE[drawn], (drawn - (#LINE + 1) / 2) * APART, drawn == 1)
+			figure(bench, LINE[(drawn - 1) % #LINE + 1], (drawn - (count + 1) / 2) * APART, size, drawn == 1)
 		end
 		if since >= OPEN_SECONDS then
 			connection:Disconnect()

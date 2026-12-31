@@ -4,7 +4,7 @@ local Arena = require("./Arena")
 local Data = require("../../src/shared/Characters/Botez")
 
 local Vector3 = roblox.Vector3
-local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Hikaru", "Polgar", "Botez" }
+local ENEMIES = require("../Roster").Ids
 local BEAT = Data.Passive.Params.BeatSeconds
 
 return function(T)

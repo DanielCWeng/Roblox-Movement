@@ -24,6 +24,7 @@ local WINDS_UP = { Punch = "SisterPunch", Kick = "SisterKick", Card = "SisterCar
 local Company = {}
 
 local figures: { [Body]: Body } = {}
+local lent: { [Body]: { Where: (t: number) -> CFrame, From: number, Until: number } } = {}
 local busy: { [Body]: number } = {} -- emotes that have put a sister up themselves
 
 -- Her figure in the fight, if this screen has one.
@@ -158,7 +159,11 @@ local function put(cue: Cue, fights: boolean)
 		if flying then
 			at = Company.thrown and Company.thrown[body] or at
 		end
-		Sister.place(sister, at, if flying or isDown then nil else dt)
+		local away = lent[body]
+		if away and os.clock() < away.Until then
+			at = away.Where(os.clock() - away.From)
+		end
+		Sister.place(sister, at, if flying or isDown or away then nil else dt)
 		local off = Doubles.isCovered(body) or (busy[body] or 0) > 0 or body.Model:GetAttribute("Hidden") == true
 		if off ~= hidden then
 			hidden = off
@@ -173,6 +178,25 @@ local function put(cue: Cue, fights: boolean)
 			showPlates(not off)
 		end
 	end)
+end
+
+--[[
+	She is needed somewhere for a moment, whatever the fight says: where(seconds) until then. The returned function sends her back.
+]]
+function Company.lend(body: Body, pose: string, seconds: number, where: (t: number) -> CFrame): () -> ()
+	local sister = figures[body]
+	if not sister then
+		return function() end
+	end
+	local mine = { Where = where, From = os.clock(), Until = os.clock() + seconds }
+	lent[body] = mine
+	Animator.play(sister, pose, "Reaction", { FadeSeconds = 0 })
+	return function()
+		if lent[body] == mine then
+			lent[body] = nil
+			Animator.stop(sister, "Reaction", 0)
+		end
+	end
 end
 
 -- Where the thrown one is, while she is a shot: faster than the server's word about minions.

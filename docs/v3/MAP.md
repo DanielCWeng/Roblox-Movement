@@ -53,7 +53,7 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 
 ### The Trophy Rotunda · east, 56 × 56, 18 high · *the round one*
 - A round hall of 12 columns under an open ring roof (you can walk on the ring, 6 wide, at 18). Marble floor with a star. In the middle a cup of 14 studs, Brass, slightly dented: the only object on the map that reflects.
-- Around it 7 niches (the seventh closes the way to the east, which only led to the edge) with the busts (chess pieces with one typical thing each) of the seven characters; outside, the back of each niche shows the same bust half sunk in the marble, with the name on brass. Standing in front of one shows a card with your numbers and titles for them. That is also a place to change character without the menu.
+- Around it 7 niches (the seventh closes the way to the east, which only led to the edge) with the busts (chess pieces with one typical thing each) of the first seven characters; outside, the back of each niche shows the same bust half sunk in the marble, with the name on brass. Standing in front of one shows a card with your numbers and titles for them. That is also a place to change character without the menu.
 - *Breaks:* rope posts, small cups on plinths (24, they roll). *Joke:* the plate on the big cup: "2nd place".
 
 ### Opening Theory · west, 60 × 96, up to 26 · *terraces*
@@ -140,7 +140,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 | TowerWeights | Behind the pendulum, up inside the tower to the weights | Every Express sets one of the two weights going: stand on it when the tram passes. Down again through the opening |
 | WrongRook | The crooked rook at the Board | Straighten it: hit it four times from the south, then it stands straight for a minute and all others are crooked |
 | ColdLight | The Cold Room with all four lamps broken: something is written on the wall that can only be read in the dark: "Good. Now we can play." | |
-| LastPage | The highest book in Opening Theory: the last page can be opened. It's empty, except for a small drawing of seven pieces holding hands and drawn while you watch | Hold E for 3 s, during which someone will usually hit you |
+| LastPage | The highest book in Opening Theory: the last page can be opened. It's empty, except for a small drawing of pieces holding hands, one for each character, drawn while you watch | Hold E for 3 s, during which someone will usually hit you |
 | Promotion | The Board | Walk one file from the first rank to the last without leaving it, at the pace of a pawn (5 to 40 s: a sprint is too fast, stop now and then) |
 | MateInOne | A table at the north edge, behind Flagfall | "White to move": play the rook to the last rank, and the black king tips over |
 | Stalemate | A table in the north-east corner, behind Studio Row | Black has no move and isn't in check: shake hands |

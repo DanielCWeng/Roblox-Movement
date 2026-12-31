@@ -130,18 +130,10 @@ local function win(cue: Cue)
 	cue:Wait(ENDLESS)
 end
 
--- On the floor, back to back, and each arm knows exactly whose fault it was.
-local function defeat(cue: Cue)
-	bring(cue, "Defeat", AT_HER_SIDE, ENDLESS, { Mirror = true })
-	Look.sound("Sad", cue.Body.Root)
-	cue:Wait(ENDLESS)
-end
-
 return {
 	WhoseFault = { Pose = "Argues", Loop = true, Effect = whoseFault },
 	GlovesOn = { Pose = "GlovesOn", Effect = glovesOn },
 	HighFive = { Pose = "HighFive", Effect = highFive },
 	SearchParty = { Pose = "SearchParty", Loop = true, Effect = searchParty },
 	Win = { Pose = "Win", Effect = win },
-	Lose = { Pose = "Defeat", Effect = defeat },
 }

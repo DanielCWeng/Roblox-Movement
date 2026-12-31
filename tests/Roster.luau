@@ -19,6 +19,15 @@ Roster.All = {
 	Botez = require("../src/shared/Characters/Botez"),
 }
 
+-- Their ids in the order of the character select. A test that is meant for everybody goes through these.
+Roster.Ids = {} :: { string }
+for id in Roster.All do
+	table.insert(Roster.Ids, id)
+end
+table.sort(Roster.Ids, function(a, b)
+	return Roster.All[a].Order < Roster.All[b].Order
+end)
+
 Roster.Scenes = {
 	Gotham = require("../src/client/Characters/Gotham/Scenes"),
 	Witty = require("../src/client/Characters/Witty/Scenes"),

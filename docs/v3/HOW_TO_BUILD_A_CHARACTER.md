@@ -73,6 +73,15 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | tag `Grip` on a part | A cord catches here although the part isn't solid map (crowns in her hall) |
 | `Data.Stun` in `<Move>Hit` | How many frames the victim is held |
 
+**What Botez' sisters brought with them** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| `Styles.X.Name` in the data | What the move list calls this way of fighting. Its skills are listed under it |
+| `Idle:X`, `M1_1:X` in `Poses`, `Effects`, `Sounds` | The pose, effect or sound of that name in the style X only; without it the plain name counts |
+| `Beside = "X"` in the data | On the shelf of the character select a second figure stands next to the first, in the style X, and shows the skills only X has |
+| Cue `"Owner/Effect"` | An effect that belongs to another character: whoever throws the sisters' queen back plays theirs |
+
 ## 4. A move on the server
 
 A behaviour is a function that runs from top to bottom. When the fighter is hit, it simply never comes back from the wait it is in.

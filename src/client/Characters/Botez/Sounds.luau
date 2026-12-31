@@ -267,7 +267,7 @@ return {
 		120,
 		0
 	),
-	LegUp = fight({ { Ids = wood, Pitch = 1.6, Volume = 0.5 }, { Ids = whoosh, Pitch = 1.7, Volume = 0.45 } }, 90),
+	AirJump = fight({ { Ids = wood, Pitch = 1.6, Volume = 0.5 }, { Ids = whoosh, Pitch = 1.7, Volume = 0.45 } }, 90),
 
 	-- The set
 	OnAir = world({ { Ids = low, Pitch = 0.6, Volume = 0.8 }, { Ids = bell, Pitch = 1.2, Volume = 0.5, Delay = 0.1 } }),

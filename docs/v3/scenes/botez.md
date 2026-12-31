@@ -112,3 +112,12 @@ Colours in all of them: night plum, pink, teal, paper. There are always two of t
 |---|---|---|---|---|---|---|
 | 1 | 0 to 1.45 | I did that | A thumb at her own chest. The other one leans in with hers. | Paper squares in two colours. | Three notes, bickering. | "I did that. No, I did that." |
 | 2 | 1.45 to 1.6 | Hand back |  | Live map. |  |  |
+
+## Defeat: Her idea
+
+**3.15 s.** After a duel they lost, when the winner's picture is over.
+
+| # | Time | Shot | Figures | World | Sound | Words |
+|---|---|---|---|---|---|---|
+| 1 | 0 to 3 | Her idea | Both sit down hard. They look at the floor. Then two arms go out at the same time: it was her. | The giant queen stands behind them, wobbles, and falls over. | Two thumps, a sad little scale, bickering, a cricket, one very large thump. | "That was her idea." |
+| 2 | 3 to 3.15 | Hand back |  | Live map. |  |  |

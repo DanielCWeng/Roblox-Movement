@@ -9,6 +9,7 @@ for _, part in
 	{
 		require("@self/Younger"),
 		require("@self/Elder"),
+		require("@self/AirJump"),
 		require("@self/Boxing"),
 		require("@self/Kicks"),
 		require("@self/Decks"),

@@ -14,6 +14,10 @@ return Types.character({
 	Sprint = 27,
 	Colors = { Main = { 238, 84, 150 }, Accent = { 38, 186, 176 }, Ink = { 38, 24, 56 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Leg Up",
+		Hint = "Jump again in the air: the other one is already under her foot. Ask her how.",
+	},
 	Passive = {
 		Name = "On the Beat",
 		Hint = "A ring closes twice a second. What the little sister lands as it shuts is a quarter harder. A clap starts it anew.",
@@ -534,6 +538,7 @@ return Types.character({
 		LastHit = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 		Entrance = { Full = 1.6, Cut = true, Marks = {}, ShortMarks = {} },
 		Victory = { Full = 1.6, Cut = true, Marks = {}, ShortMarks = {} },
+		Defeat = { Full = 3.15, Cut = true, Skit = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
 		Awakening = "Fine. Both of us.",

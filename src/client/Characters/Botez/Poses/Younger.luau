@@ -92,32 +92,6 @@ local Fall = clip(36, {
 	{ 36, FALLS, "InOut" },
 }, { Looped = true, Face = "Calm" })
 
--- The second jump: she steps on nothing, once round, and a clap above her head sends her up. Both sisters do it like this.
-local STEPS = {
-	Root = { 4, 0, 0, 0, -0.25, 0 },
-	Waist = { -8, 0, 0 },
-	Look = { 14, 0, 0 },
-	LeftArm = { -30, 0, -70, 20 },
-	RightArm = { -30, 0, 70, 20 },
-	LeftLeg = { 96, 0, -6, -120, -10 },
-	RightLeg = { 88, 0, 6, -124, -10 },
-}
-local CLAPS_ABOVE = {
-	Root = { 8, 0, 0, 0, 0.3, 0 },
-	Waist = { 8, 0, 0 },
-	Look = { 24, 0, 0 },
-	LeftArm = { 174, 0, 10, 14 },
-	RightArm = { 174, 0, -10, 14 },
-	LeftLeg = { -12, 0, -4, -14, -46 },
-	RightLeg = { -20, 0, 4, -20, -46 },
-}
-local DoubleJump = clip(28, {
-	{ 0, STEPS },
-	{ 5, CLAPS_ABOVE, "In" },
-	{ 12, with(CLAPS_ABOVE, { Spin = { 180 } }), "Out" },
-	{ 28, with(FALLS, { Spin = { 180 } }), "InOut" },
-}, { Face = "Grin" })
-
 local DUCKS = {
 	Root = { -44, -20, 0, 0, -0.86, -0.4 },
 	Waist = { -10, 0, 0 },
@@ -231,7 +205,6 @@ return {
 	Sprint = Sprint,
 	Jump = Jump,
 	Fall = Fall,
-	DoubleJump = DoubleJump,
 	DashFront = DashFront,
 	DashStrike = DashStrike,
 	DashBack = DashBack,

@@ -14,6 +14,7 @@ for _, part in
 		require("@self/Gambit") :: any,
 		require("@self/LooseQueen") :: any,
 		require("@self/Together") :: any,
+		require("@self/AirJump") :: any,
 	}
 do
 	for name, effect in part do

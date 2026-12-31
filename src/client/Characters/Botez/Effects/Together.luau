@@ -1,5 +1,5 @@
 --!strict
--- Both of them at once: the one who fights along, the blow from two sides, the sister as a shot, and their second jump.
+-- Both of them at once: the one who fights along, the blow from two sides and the sister as a shot.
 
 local ClientTypes = require("../../../ClientTypes")
 local Company = require("../Company")
@@ -8,7 +8,6 @@ local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
 local Pool = require("../../../Fx/Pool")
 local Sister = require("../Sister")
-local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
 
@@ -69,39 +68,11 @@ local function thrownEnds(cue: Cue)
 	Look.sound("SheLands", cue.At.Position)
 end
 
---[[
-	Their second jump: the one who isn't out gives a leg up. For a moment there are her two hands under the foot, then only
-	the bars that fall away.
-]]
-local function hop(cue: Cue)
-	local body = cue.Body
-	local foot = Hands.feet(body)
-	local color = Look.Of[Sister.other(body.Model)]
-	local turn = body.Root.CFrame.Rotation
-	Look.sound("LegUp", body.Root)
-	for side = -1, 1, 2 do
-		local hand =
-			Pool.take("Block", Vector3.new(0.62, 0.3, 0.9), Pool.Away, { Color = color, Material = Enum.Material.Neon })
-		Timeline.add(0.34, function(t)
-			local u = Look.out(t * 1.5)
-			hand.Size = Vector3.new(0.62, 0.3, 0.9) * (1 - math.max(0, t - 0.6) * 2.4)
-			hand.CFrame = CFrame.new(foot)
-				* turn
-				* CFrame.new(side * (0.36 + u * 0.5), 0.3 - u * 1.8, 0)
-				* CFrame.Angles(0, 0, side * u * 0.9)
-		end, function()
-			Pool.give(hand)
-		end)
-	end
-	Look.ring(foot, 0.6, 2.8, 0.3, { High = 1.2, Count = 14 })
-end
-
 return {
 	BothSides = bothSides,
 	CatchHer = catchHer,
 	ThrownSister = thrown,
 	ThrownSisterEnd = thrownEnds,
-	DoubleJump = hop,
 	SisterRests = Company.rests,
 	SisterRestsEnd = nothing,
 	SisterFights = Company.fights,

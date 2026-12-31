@@ -37,7 +37,7 @@ teal,** is both, and always means that somebody is about to stand somewhere else
 
 - **Little Sis:** two bounces to a beat, fists at her chin, every eighth one she nods. Runs all elbows. Dashes low.
 - **Big Sis:** hardly moves, looks at her card, looks at you, as if somebody were still explaining the rules to her. Long steps.
-- **Double jump:** the other one is suddenly underneath and throws her up; then she is gone again.
+- **Second jump, Leg Up:** the other one is suddenly underneath, two hands under her foot, throws her up and falls away.
 - **M1:** the little one boxes: jab, cross, hook, uppercut. The big one kicks: low, side, heel, and one from above. A step farther out, and slower.
 - **Block:** both gloves up; or one arm with the cards fanned. Parry: slaps the fist away; or waves it off.
 - **The one who rests** walks behind whoever you are fighting, never in the way. Nobody can hit her and she blocks nobody.
@@ -152,7 +152,7 @@ Staging in [scenes/botez.md](../scenes/botez.md).
 ## Win, defeat, emotes, first words
 
 - **Win pose:** both, arms crossed, back to back; then each points at herself. "I did that." "No, I did."
-- **Defeat pose:** both sit on the floor and each points at the other.
+- **Defeat:** both sit on the floor and each points at the other. Behind them the queen thinks about it and falls over.
 - **Emotes:** Your Fault (they argue for as long as you let them); Gloves On (the little one laces up, the big one holds the pads);
   High Five (on the third try); Lost Queen (both look for her. She stands behind them).
 - **First words** with everybody, both ways, in the data.

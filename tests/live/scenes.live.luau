@@ -7,6 +7,7 @@ local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 local Cast = require("../../tools/viewer/lib/Cast")
+local Roster = require("../Roster")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
@@ -138,6 +139,10 @@ return function(T)
 				{ Owner = "Polgar", Name = "Twelve" },
 				{ Owner = "Polgar", Name = "Awakening", Alone = true },
 				{ Owner = "Polgar", Name = "Domain" },
+				{ Owner = "Botez", Name = "Finisher" },
+				{ Owner = "Botez", Name = "InTurns" },
+				{ Owner = "Botez", Name = "Awakening", Alone = true },
+				{ Owner = "Botez", Name = "Domain" },
 			} :: { any }
 		do
 			if ONLY and scene.Owner ~= ONLY then
@@ -196,7 +201,7 @@ return function(T)
 			end)
 		end
 
-		for _, character in { "Gotham", "Fischer", "Hikaru", "Magnus", "Niemann", "Polgar", "Witty" } do
+		for _, character in Roster.Ids do
 			if ONLY and character ~= ONLY then
 				continue
 			end

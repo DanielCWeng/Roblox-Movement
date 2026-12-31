@@ -234,6 +234,9 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		wing(add, side, sign, colors)
 		leg(add, side, sign, colors)
 	end
+	for _, name in { "Skull", "Breast", "Rump" } do
+		pieces[name]:SetAttribute("Outline", true) -- the shape of its afterimages: Fx/Ghosts
+	end
 	for i = 1, Tail.Feathers do
 		local function on(name: string): CFrame
 			return Tail.place(name, i, Tail.Rest[1], Tail.Rest[2])

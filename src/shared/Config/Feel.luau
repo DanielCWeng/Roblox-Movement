@@ -340,7 +340,7 @@ Feel.HitFlash = {
 	Seconds = 0.09,
 	Transparency = 0.1,
 	DimTransparency = 0.65, -- with bright flashes off
-	Grow = 1.06, -- a little larger than the limbs
+	Grow = 1.16, -- larger than the limbs: over a jacket too
 	PunchPitch = 0.07, -- each punch of a string sounds this much higher than the one before
 }
 

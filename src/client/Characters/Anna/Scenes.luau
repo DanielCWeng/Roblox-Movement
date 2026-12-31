@@ -74,8 +74,8 @@ return {
 			{
 				Name = "Her move",
 				Seconds = 1.35,
-				From = { Pos = { -3.6, 4.9, -9.2 }, Look = { 0.7, 3.7, 0 }, Fov = 44, Roll = 3 },
-				To = { Pos = { -2.6, 4.8, -8.2 }, Look = { 0.6, 3.9, 0 }, Fov = 42, Roll = 1 },
+				From = { Pos = { -4.4, 6.2, -8.6 }, Look = { 0.5, 3.9, 0 }, Fov = 40, Roll = 3 },
+				To = { Pos = { -3.6, 5.9, -7.8 }, Look = { 0.6, 4.2, 0 }, Fov = 37, Roll = 1 },
 				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "InOut",
 				Out = "Cut",

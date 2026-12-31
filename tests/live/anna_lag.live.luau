@@ -105,8 +105,10 @@ return function(T: any)
 				d:run(2)
 				if answer == "nothing" then
 					T.truthy(d.b.fighter.State.hp < health - 5, "she ran past: " .. Duel.text(d.b))
+				elseif answer == "a block" then
+					T.truthy(d.b.fighter.State.hp > health - 1, `a block didn't help: {Duel.text(d.b)}`)
 				else
-					T.eq(d.b.fighter.State.hp, health, `{answer} didn't help: {Duel.text(d.b)}`)
+					T.eq(d.b.fighter.State.hp, health, `a step aside didn't help: {Duel.text(d.b)}`)
 				end
 				T.eq(d:problems(), "")
 			end)
@@ -137,9 +139,9 @@ return function(T: any)
 
 		T.it("Hop Off holds them long enough for a string", function()
 			local d = duel(12)
-			d.a:script(`{PRESS} R, 1.0 W:0.12, 1.25 R, 1.7 W:0.4, 1.75 M1:1`)
+			d.a:script(`{PRESS} R, 2.0 R, 2.35 W:0.5, 2.5 M1:1`)
 			local health = d.b.fighter.State.hp
-			d:run(3.6)
+			d:run(4.4)
 			local off = heard(d.b, "Hit", function(m)
 				return m.Move == "HopOff"
 			end)

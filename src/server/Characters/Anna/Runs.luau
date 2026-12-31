@@ -11,6 +11,7 @@ local Blows = require("../../World/Blows")
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Grabs = require("../../Fight/Grabs")
+local Ground = require("../../Body/Ground")
 local Hitbox = require("../../Fight/Hitbox")
 local Hits = require("../../Fight/Hits")
 local Jumps = require("../Botez/Jumps")
@@ -58,12 +59,16 @@ type Run = {
 	Met: { [Fighter]: boolean },
 	Struck: { [any]: boolean }, -- buckets and minions
 	Carried: { Fighter },
+	Asked: { [Fighter]: number }, -- whoever may have jumped already, until when we wait to hear of it
+	Wall: RaycastResult?, -- it ends here
 	Power: number,
 }
 
 local DEPTH = 7 -- studs from the nose to the tail that somebody can be touched by
 local LONG_ENOUGH = 8 -- frames: a stun outlasts the ride by so many
 local LOST = 7 -- studs: whoever is farther off than this has got away on the way
+local WAKE = 120 -- studs per second: whoever is taken along late comes after at this speed
+local HEARD = 0.02 -- seconds on top of the ping until a jump has got here
 local BREAK_EVERY = 6 -- studs
 local BREAK_RADIUS = 3
 local EYES = 2.4 -- studs over the floor: what stands lower than this doesn't stop a cow
@@ -104,6 +109,8 @@ function Runs.start(owner: Fighter, cast: Cast?, plan: Plan): number
 		Met = plan.Met or {},
 		Struck = {},
 		Carried = {},
+		Asked = {},
+		Wall = stop,
 		Power = Blows.powerOf(owner, plan.Throw or plan.Contact),
 	}
 	local list = active[owner] or {}
@@ -144,8 +151,17 @@ local function poseAt(run: Run): CFrame
 	return run.Plan.From * CFrame.new(0, 0, -run.Gone)
 end
 
-local function framesLeft(run: Run): number
-	return math.max(1, math.ceil((run.Plan.Length - run.Gone) / run.Plan.Speed * 60))
+local function ping(victim: Fighter): number
+	return if victim.Player then victim.Player:GetNetworkPing() else 0
+end
+
+-- How far somebody still has to be taken, and how many frames that takes.
+local function rideOf(run: Run, victim: Fighter): (number, number)
+	local plan = run.Plan
+	local left = plan.Length - run.Gone
+	local ahead = poseAt(run):PointToObjectSpace(victim.Root.Position)
+	local studs = left + math.max(0, (plan.Ahead or 0) + ahead.Z)
+	return studs, math.max(1, math.ceil(left / plan.Speed * 60), math.ceil(studs / WAKE * 60))
 end
 
 local function deal(run: Run, victim: Fighter, hit: Types.Hit, from: Vector3): string
@@ -162,26 +178,19 @@ local function deal(run: Run, victim: Fighter, hit: Types.Hit, from: Vector3): s
 end
 
 local function takeAlong(run: Run, victim: Fighter)
-	local plan, pose = run.Plan, poseAt(run)
-	local ahead = pose:PointToObjectSpace(victim.Root.Position)
-	local frames = framesLeft(run)
-	local studs = plan.Length - run.Gone + math.max(0, (plan.Ahead or 0) + ahead.Z)
-	Push.slide(victim, pose.LookVector, studs, frames, studs / frames * 60)
+	local studs, frames = rideOf(run, victim)
+	Push.slide(victim, poseAt(run).LookVector, studs, frames, studs / frames * 60)
 	table.insert(run.Carried, victim)
 end
 
-local function meet(run: Run, victim: Fighter): boolean
+local function strike(run: Run, victim: Fighter): string
 	local plan, pose = run.Plan, poseAt(run)
-	run.Met[victim] = true
 	local carries = plan.Throw ~= nil or plan.Rest ~= nil
 	local hit = plan.Contact
 	if carries then
+		local _, frames = rideOf(run, victim)
 		hit = table.clone(hit)
-		hit.Stun = framesLeft(run) + (plan.Rest or LONG_ENOUGH)
-	end
-	if plan.Jump and run.Cast and not carries then
-		Jumps.ask(run.Cast, victim, hit, pose.Position)
-		return false
+		hit.Stun = frames + (plan.Rest or LONG_ENOUGH)
 	end
 	local outcome = deal(run, victim, hit, pose.Position - pose.LookVector * 4)
 	if carries and outcome == "Hit" and not victim.State.dead and not Grabs.isHeld(victim) then
@@ -190,7 +199,41 @@ local function meet(run: Run, victim: Fighter): boolean
 	if plan.Each then
 		plan.Each(victim, outcome)
 	end
-	return outcome == "Blocked" and plan.Stops == true
+	return outcome
+end
+
+-- True: they have stopped it.
+local function meet(run: Run, victim: Fighter): boolean
+	local plan = run.Plan
+	run.Met[victim] = true
+	if plan.Jump and run.Cast then
+		if plan.Throw or plan.Rest then
+			local most = run.Cast.Params.JumpGraceSeconds or 0
+			run.Asked[victim] = Fighters.time(run.Owner)
+				+ (if victim.Player then math.min(ping(victim) + HEARD, most) else 0)
+		else
+			Jumps.ask(run.Cast, victim, plan.Contact, poseAt(run).Position)
+		end
+		return false
+	end
+	return strike(run, victim) == "Blocked" and plan.Stops == true
+end
+
+-- They saw it pass half a ping after us, and their jump takes as long to get here.
+local function hear(run: Run, now: number)
+	for victim, due in table.clone(run.Asked) do
+		if Fighters.get(victim.Id) ~= victim or victim.State.dead then
+			run.Asked[victim] = nil
+		elseif Ground.isAirborne(victim) then
+			run.Asked[victim] = nil
+			if run.Cast then
+				run.Cast:Show("Jumped", { Victim = victim.Id })
+			end
+		elseif now >= due then
+			run.Asked[victim] = nil
+			strike(run, victim)
+		end
+	end
 end
 
 local function feetOver(run: Run, victim: Fighter): number
@@ -201,7 +244,7 @@ end
 local function touch(run: Run): boolean
 	local plan, pose = run.Plan, poseAt(run)
 	local shape: Types.Shape = { Kind = "Box", Size = { plan.Half * 2, 9, DEPTH }, Offset = { 0, 3, 0 } }
-	for _, victim in Hitbox.find(run.Owner, shape, pose, true) do
+	for _, victim in Hitbox.find(run.Owner, shape, pose, true, true) do
 		if run.Met[victim] or feetOver(run, victim) > (plan.Tall or 4) then
 			continue
 		elseif plan.Skips and plan.Skips(victim) then
@@ -226,6 +269,13 @@ local function letGo(run: Run, victim: Fighter, from: Vector3)
 	end
 end
 
+local function hitWall(run: Run, victim: Fighter, hit: RaycastResult)
+	Push.stop(victim)
+	letGo(run, victim, victim.Root.Position - poseAt(run).LookVector * 4)
+	say(run, "RunWall", { At = CFrame.lookAt(hit.Position, hit.Position + hit.Normal) })
+	Blows.breakAt(hit.Position, 4, run.Power, run.Owner)
+end
+
 -- Whoever it carries hits a wall before it does.
 local function meetWalls(run: Run)
 	local reach = run.Plan.WallReach
@@ -235,20 +285,28 @@ local function meetWalls(run: Run)
 		local hit = if reach then wall(victim.Root.Position, look * reach) else nil
 		if hit then
 			table.remove(run.Carried, i)
-			Push.stop(victim)
-			letGo(run, victim, victim.Root.Position - look * 4)
-			say(run, "RunWall", { At = CFrame.lookAt(hit.Position, hit.Position + hit.Normal) })
-			Blows.breakAt(hit.Position, 4, run.Power, run.Owner)
+			hitWall(run, victim, hit)
 		end
 	end
+end
+
+-- Is somebody it has taken along still with it? Their own machine moves them, so here they are a ping behind.
+local function isWith(run: Run, victim: Fighter): boolean
+	local plan = run.Plan
+	local p = (poseAt(run) * CFrame.new(0, 0, -(plan.Ahead or 0))):PointToObjectSpace(victim.Root.Position)
+	return math.abs(p.X) <= LOST + plan.Half and p.Z <= LOST + plan.Half + ping(victim) * plan.Speed
 end
 
 local function finish(run: Run, stopped: boolean)
 	local pose = poseAt(run)
 	for _, victim in run.Carried do
-		local away = victim.Root.Position - (pose * CFrame.new(0, 0, -(run.Plan.Ahead or 0))).Position
-		if Vector3.new(away.X, 0, away.Z).Magnitude <= LOST + run.Plan.Half then
-			letGo(run, victim, pose.Position - pose.LookVector * 4)
+		if isWith(run, victim) then
+			local wallAt = run.Wall
+			if wallAt and run.Plan.WallReach and not stopped then
+				hitWall(run, victim, wallAt)
+			else
+				letGo(run, victim, pose.Position - pose.LookVector * 4)
+			end
 		end
 	end
 	if stopped then
@@ -277,7 +335,8 @@ local function advance(run: Run, now: number): boolean
 		return true
 	end
 	meetWalls(run)
-	if run.Gone >= plan.Length then
+	hear(run, now)
+	if run.Gone >= plan.Length and not next(run.Asked) then
 		finish(run, false)
 		return true
 	end

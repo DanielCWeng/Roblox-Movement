@@ -4,6 +4,7 @@
 local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
+local Costume = require("../Costume")
 local Fx = require("../../../Fx/Fx")
 local HeroHand = require("../../../Model/HeroHand")
 local Look = require("../Look")
@@ -106,6 +107,10 @@ local function herMove(stage: Stage)
 	stage:World("Garden")
 	Props.alone(stage)
 	Props.mother(stage)
+	local own = stage.Cast[1]
+	if stage.Close and own then
+		Costume.bell(own, false)
+	end
 	stage:Pose(1, "Thinks", { Fade = 0, From = 0.2 })
 	stage:Pose(Props.MOTHER, "LooksOver", { Fade = 0, From = 0.1 })
 	stage:Sound("Meadow", 0)
@@ -200,6 +205,10 @@ local HERD = {
 }
 
 local function fullHerd(stage: Stage)
+	local own = stage.Cast[1]
+	if stage.Close and own then
+		Costume.bell(own, true)
+	end
 	Props.alone(stage)
 	Props.ride(stage, "Awaken", { At = REARS, Fade = 0 })
 	stage:Face(1, "Shout", MOO)
@@ -221,8 +230,8 @@ local function fullHerd(stage: Stage)
 		end)
 	end
 	-- As far as the lens and no further: from inside one sees nothing but the ring.
-	Props.moo(stage, MOO, Vector3.zero, 4, 10.5, 2.4, 0.5)
-	Props.moo(stage, MOO + 0.12, Vector3.zero, 3, 8, 1.8, 0.5)
+	Props.moo(stage, MOO, Vector3.zero, 4, 9, 1.1, 0.5)
+	Props.moo(stage, MOO + 0.12, Vector3.zero, 3, 7, 0.8, 0.5)
 	Air.shock(stage, MOO, Vector3.new(0, 0.3, 0), 26, PAPER, 0.4)
 	Air.dust(stage, 0.3, Vector3.new(0, 0, 4), 12, { Count = 24, Size = 1.2 })
 	stage:Draw(MOO, 0.16, Marks.lines(PAPER, { Inner = 0.95, Wide = 0.07, Count = 40 }))

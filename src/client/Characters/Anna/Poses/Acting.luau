@@ -25,9 +25,9 @@ end
 
 local SITS = stands({
 	Root = { -6, 0, 0, 0, -0.45, 0.35 },
-	Waist = { -12, 0, 0 },
-	Look = { -22, 0, 0 },
-	LeftHand = { -0.45, 3.9, -1.05, -0.8, -0.9, 0.2 },
+	Waist = { -10, 0, 0 },
+	Look = { -9, 0, 0 },
+	LeftHand = { -0.62, 3.72, -0.95, -1, -0.7, 0.2 },
 	LeftWrist = { 40, 0, 0 },
 	RightHand = { 0.85, 3.2, -1.3, 1, -0.3, 0.3 },
 	LeftFoot = { -0.5, -1.0, 0, 0, 8 },
@@ -37,13 +37,13 @@ local HOVERS = with(SITS, { RightHand = { 0.35, 3.75, -1.95, 1, -0.2, 0.3 }, Rig
 -- Chin in one hand; the other one goes out to a piece, and thinks better of it, twice.
 local Thinks = clip(90, {
 	{ 0, SITS },
-	{ 14, with(SITS, { Look = { -24, 6, 4 } }), "InOut" },
+	{ 14, with(SITS, { Look = { -12, 6, 4 } }), "InOut" },
 	{ 26, HOVERS, "InOut" },
 	{ 34, with(HOVERS, { RightHand = { 0.35, 3.6, -2.0, 1, -0.2, 0.3 } }), "InOut" },
-	{ 46, with(SITS, { Look = { -20, -4, -4 } }), "InOut" },
+	{ 46, with(SITS, { Look = { -9, -4, -4 } }), "InOut" },
 	{ 60, with(HOVERS, { RightHand = { 0.7, 3.7, -1.9, 1, -0.2, 0.3 } }), "InOut" },
-	{ 72, with(SITS, { Look = { -14, -30, 0 } }), "InOut" }, -- somebody is there
-	{ 90, with(SITS, { Look = { -10, -34, 4 } }), "InOut" },
+	{ 72, with(SITS, { Look = { -2, -30, 0 } }), "InOut" }, -- somebody is there
+	{ 90, with(SITS, { Look = { 4, -34, 4 } }), "InOut" },
 }, { Faces = { { 0, "Calm" }, { 44, "Shut" }, { 58, "Calm" }, { 70, "Grin" } } })
 
 -- Behind her on the right, somebody who only wanted to say that the buns are ready. Then she sees the board.

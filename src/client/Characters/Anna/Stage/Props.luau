@@ -84,7 +84,7 @@ function Props.mother(stage: Stage): Body?
 		model.Name = "Mother"
 		stage.SceneMaid:Add(model)
 		Costume.mother(model, stage.SceneMaid)
-		model.Parent = stage.Folder.Parent or stage.Folder
+		model.Parent = stage.Folder
 		local made: Body = Bodies.figure(model, "Anna", stage.SceneMaid)
 		stage.Cast[Props.MOTHER] = made
 		mother = made

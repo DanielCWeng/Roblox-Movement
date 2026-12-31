@@ -37,8 +37,18 @@ local function touches(shape: Types.Shape, at: CFrame, body: Vector3, scale: num
 	return Shapes.touches(shape, p.X, p.Y, p.Z, RADIUS * scale, HALF[2] * scale)
 end
 
--- Walls in between protect, unless the shape is a Sphere of an explosion marked ThroughWalls. Nearest first.
-function Hitbox.find(attacker: Fighter, shape: Types.Shape, at: CFrame, throughWalls: boolean?): { Fighter }
+--[[
+	Walls in between protect, unless the shape is a Sphere of an explosion marked ThroughWalls. Nearest first.
+	asTheyAre: something that everybody sees coming and that nobody is aiming any more. Only where they are counts then, not where
+	the attacker saw them: whoever has stepped aside in time has stepped aside.
+]]
+function Hitbox.find(
+	attacker: Fighter,
+	shape: Types.Shape,
+	at: CFrame,
+	throughWalls: boolean?,
+	asTheyAre: boolean?
+): { Fighter }
 	local found, distances = {}, {}
 	for _, victim in Fighters.all() do
 		if not Fighters.canHurt(attacker, victim) then
@@ -47,7 +57,7 @@ function Hitbox.find(attacker: Fighter, shape: Types.Shape, at: CFrame, throughW
 		local scale = Stature.girth(victim.Character, victim.Style)
 		local now, seen = victim.Root.Position, History.seenBy(attacker, victim).Position
 		if
-			(touches(shape, at, seen, scale) or touches(shape, at, now, scale))
+			(touches(shape, at, now, scale) or not asTheyAre and touches(shape, at, seen, scale))
 			and (throughWalls or Hitbox.clear(attacker.Root.Position, now))
 		then
 			table.insert(found, victim)

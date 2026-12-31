@@ -13,15 +13,15 @@ local RunService = game:GetService("RunService")
 
 type Strip = { X: number, Z: number, Side: number, Yaw: number }
 
-local ROWS = 4
-local WIDE, LONG, THICK = 0.88, 0.83, 0.07
-local WIDENS = 0.13 -- studs each row is wider than the one above
+local ROWS = 3
+local WIDE, LONG, THICK = 0.9, 1.1, 0.07
+local WIDENS = 0.17 -- studs each row is wider than the one above
 local TOP = 0.66 -- where it hangs from, on the upper body
 local WEIGHT = 17 -- studs per second of wind that lift it half-way
 local BACK = 0.1 -- how far from his back it keeps, as a share of its length
 local FAST = 18 -- studs per second: from here on it flutters less and less
 local BLINKS = 200 -- faster than this he has been put somewhere else
-local LAG = 0.05 -- seconds each plate is later than the one above
+local LAG = 0.066 -- seconds each plate is later than the one above
 local PULL = 15
 local INSIDE = CFrame.new(0, 0, -THICK / 2 - 0.005) -- where the lining lies on a plate
 local SEAM = CFrame.new(0, -LONG / 2 + 0.05, 0.01)

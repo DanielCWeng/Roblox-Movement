@@ -91,10 +91,10 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		end
 	end
 	paint(SUIT, "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm")
-	paint(WAISTCOAT, "UpperTorso")
-	paint(SUIT, "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg")
+	paint(SUIT, "UpperTorso", "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg")
 	paint(SHOE, "LeftFoot", "RightFoot")
 
+	add("UpperTorso", "Block", Vector3.new(1.3, 1.62, 0.05), at(0, 0, -0.49), WAISTCOAT)
 	-- Shirt with its top button open; the tie hangs from a knot that has slid down and to one side.
 	add("UpperTorso", "Block", Vector3.new(0.86, 0.9, 0.06), at(0, 0.36, -0.5), SHIRT)
 	disc("UpperTorso", 0.94, 0.18, at(0, 0.82, 0), SHIRT)
@@ -109,12 +109,10 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	end
 	add("UpperTorso", "Block", Vector3.new(0.24, 0.2, 0.14), at(0.06, 0.42, -0.58) * turn(0, 0, -8), ember, FABRIC)
 	add("UpperTorso", "Block", Vector3.new(0.27, 0.5, 0.07), at(0.1, 0.12, -0.56) * turn(0, 0, 7), ember, FABRIC)
-	add("UpperTorso", "Block", Vector3.new(0.27, 0.09, 0.08), at(0.1, 0.16, -0.565) * turn(0, 0, 32), cloth)
 
-	-- The jacket hangs open: two fronts with wide lapels, a check of thin lines on them.
+	-- The jacket hangs open: two fronts with wide lapels.
 	for side = -1, 1, 2 do
 		add("UpperTorso", "Block", Vector3.new(0.42, 1.62, 0.12), at(0.82 * side, 0, -0.53), SUIT, FABRIC)
-		add("UpperTorso", "Block", Vector3.new(0.12, 1.62, 1.06), at(1 * side, 0, 0), SUIT, FABRIC)
 		add(
 			"UpperTorso",
 			"Block",
@@ -131,17 +129,10 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			SUIT,
 			FABRIC
 		)
-		add("UpperTorso", "Block", Vector3.new(0.035, 1.6, 0.02), at(0.86 * side, 0, -0.595), CHECK)
-		for i = 0, 1 do
-			add("UpperTorso", "Block", Vector3.new(0.42, 0.035, 0.02), at(0.82 * side, -0.2 - 0.42 * i, -0.594), CHECK)
-		end
 	end
-	add("UpperTorso", "Block", Vector3.new(2.06, 1.62, 0.1), at(0, 0, 0.5), SUIT, FABRIC)
 	for _, name in { "Left", "Right" } do
 		local arm, foot = `{name}LowerArm`, `{name}Foot`
 		add(arm, "Block", Vector3.new(0.8, 0.12, 0.8), at(0, -0.46, 0), SHIRT)
-		add(arm, "Block", Vector3.new(0.86, 0.2, 0.86), at(0, -0.3, 0), SUIT, FABRIC)
-		add(`{name}LowerLeg`, "Block", Vector3.new(0.88, 0.2, 0.88), at(0, -0.4, 0), Build.darker(SUIT, 0.3), FABRIC)
 		add(foot, "Block", Vector3.new(0.8, 0.28, 1.26), at(0, 0.02, -0.14), SHOE)
 	end
 
@@ -153,14 +144,6 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Block",
 			Vector3.new(0.78, 0.16, 1.22),
 			at(0.78 * side, 0.8, 0.06) * turn(0, 0, -9 * side),
-			yoke,
-			FABRIC
-		)
-		add(
-			"UpperTorso",
-			"Block",
-			Vector3.new(0.34, 0.5, 0.1),
-			at(1.02 * side, 0.52, -0.6) * turn(0, 0, -6 * side),
 			yoke,
 			FABRIC
 		)

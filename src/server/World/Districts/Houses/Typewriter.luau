@@ -17,7 +17,7 @@ local PLAN: House.Plan = {
 	Material = Enum.Material.SmoothPlastic,
 	Doors = { { Side = "Front" }, { Side = "Left" }, { Side = "Right" } },
 }
-local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local BACK = -PLAN.Deep / 2 - 7
 local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 local ROWS = { "QWERTY", "ASDFGH", "ZXCVBN" }
 

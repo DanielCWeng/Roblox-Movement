@@ -457,6 +457,8 @@ T.describe("screen check", function()
 		add("TextButton", "Tiny", 400, 100, 30, 30)
 		add("Frame", "Edge", 780, 200, 100, 50)
 		add("Frame", "Over", 360, 140, 30, 60)
+		local long = add("TextLabel", "Two lines are too many here", 500, 200, 100, 16)
+		long.TextWrapped, long.TextTruncate = true, client.Enum.TextTruncate.AtEnd
 		add("TextLabel", "Pale", 500, 100, 80, 40).TextColor3 = Color3.new(0.9, 0.9, 0.9)
 		local found = table.concat(ScreenCheck.run(client), "; ")
 		for _, expected in
@@ -465,6 +467,7 @@ T.describe("screen check", function()
 				"cut off by the edge: Edge",
 				"panels overlap: Fine",
 				"hardly stands out",
+				"text doesn't fit its box: Two lines",
 			}
 		do
 			T.eq(string.find(found, expected, 1, true) ~= nil, true, `{expected} in: {found}`)

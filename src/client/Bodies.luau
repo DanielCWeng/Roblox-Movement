@@ -7,6 +7,7 @@ local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("./ClientTypes")
 local Clocks = require("./Control/Clocks")
 local Events = require("./Events")
+local OwnMail = require("./Control/OwnMail")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 type Body = ClientTypes.Body
@@ -39,6 +40,7 @@ local function add(model: Model)
 	Events.BodyAdded:Fire(body)
 	if body.IsLocal then
 		Events.LocalBodyChanged:Fire(body)
+		OwnMail.become(id)
 	end
 end
 
@@ -47,6 +49,7 @@ local function remove(model: Instance)
 		if body.Model == model then
 			byId[id] = nil
 			if body.IsLocal then
+				OwnMail.become(nil)
 				Events.LocalBodyChanged:Fire(nil)
 			end
 			Events.BodyRemoved:Fire(body)

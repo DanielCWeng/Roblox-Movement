@@ -45,6 +45,7 @@ function Duel.new(options: any?): any
 		jitter = o.jitter,
 		loss = o.loss,
 		echo = o.echo,
+		streaming = o.streaming,
 		set = o.set or { "Place.Empty=true" },
 	})
 	local self = setmetatable({ stage = stage, cast = Cast.find(stage), t0 = 0, errors = 0 }, Duel)
@@ -52,7 +53,7 @@ function Duel.new(options: any?): any
 	local gap = o.distance or 20
 	self.a = self:side("A", characters[1], CFrame.new(0, 0, 0))
 	self.b = self:side("B", characters[2], CFrame.new(0, 0, -gap) * CFrame.Angles(0, math.pi, 0))
-	stage:advance(0.6 + (o.ping or 0))
+	stage:advance(0.6 + (o.ping or 0) + (o.streaming or 0))
 	for _, side in { self.a, self.b } do
 		side.player:aim(if side == self.a then Vector3.new(0, 0, -100) else Vector3.new(0, 0, 100))
 		side.player:lock(o.lock == true)

@@ -87,7 +87,7 @@ export type Push =
 	| { Kind: "Slide", Direction: Vector3, Studs: number, Frames: number, Exit: number?, From: Vector3, At: number }
 	| { Kind: "Stop", At: number }
 
--- Channel "Body": to the player whose body it is.
+-- Channel "Body": to the player whose body it is. Tell adds Fighter, whose body it is about; so in "Vitals".
 export type Body =
 	{ Kind: "Push", Push: Push }
 	| { Kind: "Ragdoll", On: boolean, Frames: number, Escapable: boolean }
@@ -125,6 +125,7 @@ export type Scene =
 	{
 		Kind: "Play",
 		Scene: number,
+		Fighter: number?, -- whose body it needs: the one of whoever gets this
 		Owner: string, -- character id, or "Shared"
 		Name: string,
 		Cast: { number },

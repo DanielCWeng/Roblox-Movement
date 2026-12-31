@@ -23,6 +23,7 @@ function Visit.new(stage: any, player: any)
 			Bodies = find("Client.Bodies"),
 			Input = find("Control.Input"),
 			Pages = find("Kit.Pages"),
+			Look = find("Kit.Look"),
 			Now = find("Shared.Now"),
 			Notice = find("Shared.Notice"),
 			Practice = find("Shared.Practice"),

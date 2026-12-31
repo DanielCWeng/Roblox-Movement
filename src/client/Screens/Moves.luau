@@ -216,15 +216,10 @@ return {
 		local character = CharacterData.get(page.Keep.Who)
 		local isMoves = tab == "Moves"
 		if isMoves or tab == "Combos" then
-			-- Emblems and kit side by side where there is room for both.
-			local oneRow = page.Width > 500
-			-- A phone held sideways has room for one line only: there the second kit is a single tile.
+			-- The kit has a line of its own, so that the emblems are as large as on the other tab. A phone held sideways
+			-- has room for one line only: there the second kit is a single tile.
 			local short = page.Shape.Compact and not page.Shape.Portrait
-			local width = if not isMoves
-				then page.Width
-				elseif oneRow then page.Width * 0.6
-				elseif short then page.Width - AWAKENED - 10
-				else page.Width
+			local width = if isMoves and short then page.Width - AWAKENED - 10 else page.Width
 			local high = who(page, character.Id, top, width)
 			local function show(awakened: boolean)
 				page.Keep.Awakened = awakened
@@ -246,12 +241,12 @@ return {
 			elseif isMoves then
 				Choosers.choice({
 					Name = "Kit",
-					Position = if oneRow then UDim2.new(0.62, 0, 0, top) else UDim2.fromOffset(0, top + high + 10),
-					Size = UDim2.new(if oneRow then 0.38 else 1, -4, 0, Look.TileHeight),
+					Position = UDim2.fromOffset(0, top + high + 10),
+					Size = UDim2.new(1, -4, 0, Look.TileHeight),
 					Parent = page.Body,
 				}, { false, true }, page.Keep.Awakened == true, show, Words.Kits)
 			end
-			top += high + 10 + (if isMoves and not oneRow and not short then Look.TileHeight + 10 else 0)
+			top += high + 10 + (if isMoves and not short then Look.TileHeight + 10 else 0)
 		end
 		local scroll = Scroll({
 			Position = UDim2.fromOffset(0, top),

@@ -15,7 +15,7 @@ local RunService = game:GetService("RunService")
 local Stable = require("../Cow/Stable")
 local Timeline = require("../../../Fx/Timeline")
 
-local PLACES = { CFrame.new(-6.2, 0, 7.5), CFrame.new(6.4, 0, 8.5) }
+local PLACES = { CFrame.new(-9.5, 0, 0.5), CFrame.new(9.8, 0, 2) }
 local FLOWER_EVERY = 4.5 -- studs
 local PETALS = 4
 local RINGS_EVERY = 1.7 -- seconds

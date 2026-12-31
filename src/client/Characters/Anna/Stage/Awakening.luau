@@ -220,8 +220,9 @@ local function fullHerd(stage: Stage)
 			}
 		end)
 	end
-	Props.moo(stage, MOO, Vector3.zero, 4, 34, 3.4, 0.6)
-	Props.moo(stage, MOO + 0.12, Vector3.zero, 3, 24, 2.2, 0.6)
+	-- As far as the lens and no further: from inside one sees nothing but the ring.
+	Props.moo(stage, MOO, Vector3.zero, 4, 10.5, 2.4, 0.5)
+	Props.moo(stage, MOO + 0.12, Vector3.zero, 3, 8, 1.8, 0.5)
 	Air.shock(stage, MOO, Vector3.new(0, 0.3, 0), 26, PAPER, 0.4)
 	Air.dust(stage, 0.3, Vector3.new(0, 0, 4), 12, { Count = 24, Size = 1.2 })
 	stage:Draw(MOO, 0.16, Marks.lines(PAPER, { Inner = 0.95, Wide = 0.07, Count = 40 }))

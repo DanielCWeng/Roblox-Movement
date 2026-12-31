@@ -1,7 +1,7 @@
 # Characters: the rules all of them share
 
 One page per character, with its look, its moves shot by shot and its numbers:
-[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md) · [Polgar](characters/polgar.md) · [Gukesh](characters/gukesh.md) · [Botez](characters/botez.md) · [Pigeon](characters/pigeon.md)
+[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md) · [Polgar](characters/polgar.md) · [Gukesh](characters/gukesh.md) · [Botez](characters/botez.md) · [Pigeon](characters/pigeon.md) · [Anna](characters/anna.md)
 
 The numbers live in `src/shared/Characters/<Id>.luau`. The tables on the pages are written from them by
 `lune run scripts/kit_tables`; never edit a table by hand. Rules shared by everybody are in `Config/Fight.luau` and
@@ -13,6 +13,7 @@ public version, all of them within 12 % of the middle on paper.
 | Id in code | Public name | Real name (switched off) | Role | Archetype it follows | Difficulty |
 |---|---|---|---|---|---|
 | Gotham | **Rookie Coach** | GothamChess | Brawler | The straightforward fighter with timing rewards | 1 |
+| Anna | **Cow and Company** | Anna Cramling | Rider | The friendly one for new players, whose depth is getting on and off a cow | 1 |
 | Magnus | **Bored King** | Magnus Carlsen | Boss | The final boss: slow, heavy, takes things away | 2 |
 | Witty | **Knight Visitor** | Witty Alien | Summoner | Shadow summoner with one giant summon | 3 |
 | Niemann | **Wild Card** | Hans Niemann | Showman | The showman who can't be killed while the applause lasts | 3 |
@@ -119,6 +120,7 @@ Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
 | The First Board | Gukesh | 16 s | The old game and its four arms take turns, always foot, horse, elephant, chariot. The floor shows everybody where the next one strikes; he alone sees the next three | Read the floor and walk. Dash out from under the elephant. Parry him and the arm stays where it is |
 | We Are Live | Botez | 24 s | A stream. Every 6 s the chat votes between two rules, one for the sisters, one for the guests; the rule holds until the next vote is counted. Every hit is 30 votes | Hit them: the vote is yours. Read the wall: stand still when the music stops, stay out of the light |
 | The Park | Pigeon | 18 s | Everybody is as small as a pigeon. One bread for every two opponents, over their heads; the flock runs after whoever has it and pecks for 2. The floor gets smaller (46 to 34 studs) | Hit somebody and it is theirs, the owner too. Sprint: the flock is slower. Drop back in line behind them |
+| The Meadow | Anna | 18 s | Every 3.2 s a cow runs along a lane of the big board, always one a guest is standing in, shown for 1.25 s; from the third on two at once. A hit is 7 and a flight. She alone can jump on: faster, shorter cooldowns, a harder next blow | Leave the yellow lane: sideways, one square is enough. Hit her when she has just been picked up and is running straight |
 | (none) | Fischer | | He walks into other people's | |
 
 **Two Boards, the clash.** Two owners finish a cast within 1.25 s and 40 studs of each other. 15 s, fists only, no

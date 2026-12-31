@@ -88,6 +88,9 @@ Seconds, before (measured on 30-12, without the hand-back) and now, and what som
 | The Pigeon · The Park | new | 8.4 / 2.85, 5, 1.53 | It eats a crumb and looks up. A bigger one comes down. It is all as big as that: a park, and we are small. They all look at you. You have the bread |
 | The Pigeon · The Flock | new | 4.4 / 2.7, 3, 1.33 | It says coo. On a wire far away the heads turn. All of them are here |
 | The Pigeon · The Only Move It Knows | new | 4.8 / 2.9, 3, 1.47 | There is a crumb by the rook. It pecks, and that was mate. It looks at you. It has no idea |
+| Cow and Company · The Meadow | new | 8.3 / 2.85, 5, 1.52 | She calls. A field is mown into a board. A sun that doesn't go down, and she is small in front of it. The cow looks at you. The squares under your feet turn yellow |
+| Cow and Company · Full Herd | new | 4.8 / 2.7, 3, 1.47 | A hand from behind plays a better move. The two squares light up. Seven cows moo |
+| Cow and Company · Good Game | new | 5 / 2.7, 3, 1.53 | A handshake, and both mean it. Something comes in backwards. She sits down |
 | Two Boards | 4.22, 4, 0.84 | 5.55 / 2.6, 3, 1.7 | Both do it at once. Two worlds meet and neither gives way. Now fists |
 | One Board | 1.95, 2, 0.65 | 3.1 / 2.55, 2, 1.38 | One gives. The other's world folds over it |
 | Double King Walk | 5.55, 6, 0.79 | 6.85 / 2.9, 4, 1.61 | Two kings, very serious. Too serious. They dance. A draw |
@@ -144,6 +147,7 @@ Every slot: floor of radius 60, wall; server only. The rest is built by `World.l
 | The First Board | Sandstone and marble board of 8 × 8, water, double flights of steps, arcade, four pavilions, dusk; four carved arms | The floor shows the next blow in gold; one arm after the other is set down; the owner alone sees three outlines | The lamps go out row by row, squares fall from the edge | A pyramid of steps in sandstone with a lamp on every step |
 | We Are Live | Dance floor of light, a ring of lamps and a ring light, three walls of chat, decks as big as a house, three giant cards | The chat runs; every 6 s two rules and their bars go up on three walls; the light goes after the guests; the floor freezes with the music | Lamps out one by one, ON AIR goes dark, the last message says bye | A drum of dark screens that flicker, ON AIR over it |
 | The Park | A square of old paving seen from a pigeon's height: a bench like a house, a man on it with a bag of bread, a stone chess table with a game nobody finished, trees; some 180 others round the floor | A loaf over the head of whoever has the bread, a ring at their feet, the flock behind them; the crowd is the edge, and it comes closer | They all fly up at once | A pigeon as big as a house, sitting on everybody |
+| The Meadow | A meadow in Midsummer light, mown into a board of eight by eight; red cottages with white corners, birches, a lake with the sun on its edge, a pole with a wreath | A lane jumps and turns yellow for 1.25 s, then a cow runs along it; from the third time on two at once, crossing; she alone is picked up by them | It is rolled up from the edge like turf | A green hill mown in squares, a cottage with smoke, a cow on the very top |
 
 **Fischer inside:** a circle of 4 studs of plain wooden floor goes with him, in which nothing of the domain applies.
 

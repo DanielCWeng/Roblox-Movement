@@ -8,6 +8,7 @@ tells something the person is really known for.
 | Character | Role | Difficulty |
 |---|---|---|
 | [Rookie Coach](docs/v3/characters/gotham.md) | Brawler | 1 of 5 |
+| [Cow and Company](docs/v3/characters/anna.md) | Rider | 1 |
 | [Bored King](docs/v3/characters/magnus.md) | Boss | 2 |
 | [Knight Visitor](docs/v3/characters/witty.md) | Summoner | 3 |
 | [Wild Card](docs/v3/characters/niemann.md) | Showman | 3 |

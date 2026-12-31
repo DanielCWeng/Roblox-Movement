@@ -78,7 +78,7 @@ return function(T: any)
 
 		T.it("three punches and the cow", function()
 			local d = duel(5)
-			d.a:script("0.2 M1:1.05, 1.3 One")
+			d.a:script("0.2 M1:1.05, 1.45 One")
 			d:run(3.4)
 			T.truthy(
 				heard(d.b, "Hit", function(m)

@@ -221,11 +221,16 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	return pieces
 end
 
+-- A limb hangs on a joint, of the old kind or of the new one (Anim/Rig); what is worn is welded.
+local function isLimb(part: Instance): boolean
+	return part:FindFirstChildWhichIsA("Motor6D") ~= nil or part:FindFirstChildWhichIsA("AnimationConstraint") ~= nil
+end
+
 -- Her mother out of a mannequin of herself: off with everything that isn't body, and on with other things.
 function Costume.mother(model: Model, maid: ClientTypes.Maid)
 	model:SetAttribute("Alone", true)
 	for _, item in model:GetChildren() do
-		if item:IsA("BasePart") and item.Name ~= "HumanoidRootPart" and not item:FindFirstChildWhichIsA("Motor6D") then
+		if item:IsA("BasePart") and item.Name ~= "HumanoidRootPart" and not isLimb(item) then
 			item:Destroy()
 		end
 	end

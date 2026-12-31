@@ -96,6 +96,16 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | `Poses/Steady` (Pigeon) | A head that stays where it is in the air while the body moves under it, worked out from the pose itself |
 | `Flock` (Pigeon) | Many small animals from few parts, one call for each picture. Lent from the pool, so a domain full of them costs nothing on the server |
 
+**What Anna's cow brought with it** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| `Styles.X.Stature = { Girth, TurnDegrees, NoBlock, EyeStuds }` | What a style does to the body itself: how wide it is to be hit, how fast it turns, that it can't block (the button says why), how high the camera sits. Server and client read the same table (`shared/Core/Stature`) |
+| `Motion.SteerDegrees`, `Motion.Exit` on a slide | It can be steered a little while it lasts; the speed that is left over at its end |
+| `Own.expectStyle(style, slots, special)` | The buttons of a new style count on the own screen with the move that brings it; taken back if the server says nothing about it |
+| `Double(double)` in `Costume.luau` | Called for each double of theirs in a scene, for whatever comes along with them |
+| `Animator.playing(body, layer)` | The name of the clip on a layer, for something that moves with its owner |
+
 ## 4. A move on the server
 
 A behaviour is a function that runs from top to bottom. When the fighter is hit, it simply never comes back from the wait it is in.

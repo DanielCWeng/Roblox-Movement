@@ -42,14 +42,14 @@ local WHITE, ROOF = Color3.fromRGB(250, 246, 238), Color3.fromRGB(74, 62, 70)
 local BARK, LEAF, LEAF_LIGHT =
 	Color3.fromRGB(240, 236, 228), Color3.fromRGB(120, 172, 84), Color3.fromRGB(160, 200, 104)
 local WOOD, LAKE = Color3.fromRGB(172, 144, 116), Color3.fromRGB(148, 176, 214)
-local SUN, WAY = Color3.fromRGB(255, 236, 168), Color3.fromRGB(255, 220, 150)
+local SUN, WAY = Color3.fromRGB(255, 218, 104), Color3.fromRGB(255, 206, 120)
 -- From the horizon up.
 local SKY = {
-	Color3.fromRGB(255, 212, 142),
-	Color3.fromRGB(252, 190, 152),
-	Color3.fromRGB(222, 176, 190),
-	Color3.fromRGB(160, 168, 214),
-	Color3.fromRGB(116, 150, 208),
+	Color3.fromRGB(242, 158, 92),
+	Color3.fromRGB(230, 134, 112),
+	Color3.fromRGB(190, 126, 148),
+	Color3.fromRGB(122, 122, 178),
+	Color3.fromRGB(82, 108, 172),
 }
 local FAR, SKY_SIDES, SKY_ROW = 210, 18, 38
 local WOODS, PIECES = 176, 34 -- the line of trees: how far, how many
@@ -256,8 +256,8 @@ function Meadow.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, si
 			-- The way of light on the water.
 			add("Block", v(26 - i * 2.2, 0.14, 2.6), at(18 + random:NextNumber(-3, 3), 0.14, -84 - i * 9), WAY, NEON)
 		end
-		add("Cylinder", v(1, 46, 46), at(18, 19, -(FAR - 4)) * turn(0, 90, 0), SUN, NEON)
-		add("Cylinder", v(1, 64, 64), at(18, 19, -(FAR - 2)) * turn(0, 90, 0), SKY[1]:Lerp(SUN, 0.5), NEON)
+		add("Cylinder", v(1, 60, 60), at(18, 24, -(FAR - 4)) * turn(0, 90, 0), SUN, NEON)
+		add("Cylinder", v(1, 84, 84), at(18, 24, -(FAR - 2)) * turn(0, 90, 0), SKY[1]:Lerp(SUN, 0.5), NEON)
 	end
 
 	-- The sky: rings of boards, warm below and blue above.
@@ -280,8 +280,8 @@ function Meadow.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, si
 		local where = a * at(0, 44 + i % 4 * 15, -(FAR - 28))
 		if mine(where.Position.Z) then
 			local long = 30 + i % 3 * 22
-			add("Block", v(long, 3, 1), where, Color3.fromRGB(255, 224, 204), NEON)
-			add("Block", v(long * 0.6, 3, 1), where * at(long * 0.14, 2.6, -0.2), Color3.fromRGB(255, 236, 220), NEON)
+			add("Block", v(long, 3, 1), where, Color3.fromRGB(248, 186, 150), NEON)
+			add("Block", v(long * 0.6, 3, 1), where * at(long * 0.14, 2.6, -0.2), Color3.fromRGB(255, 212, 172), NEON)
 		end
 	end
 

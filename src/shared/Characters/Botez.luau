@@ -575,6 +575,7 @@ return Types.character({
 		Polgar = "She never lost hers on purpose.",
 		Gukesh = "He hasn't blinked. Clap again.",
 		Botez = "There can't be four of us.",
+		Tal = "He gives his queen away on purpose? Show-off.",
 		Pigeon = "At least it doesn't blame its sister.",
 	},
 	Emotes = {

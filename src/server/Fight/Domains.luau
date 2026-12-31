@@ -43,6 +43,7 @@ export type Open = {
 
 local RULES = Config.Fight.Domain
 local CLASH = Config.Fight.Clash
+local BESIDE = 5 -- studs from a cover to whoever has got out of it before its time
 local SHELL_REACH = 2.5 -- how close somebody has to be to walk in
 
 local Domains = {}
@@ -132,6 +133,28 @@ local function sendHome(state: Open, fighter: Fighter)
 	end
 end
 
+-- Out of a room that goes on without them. The cover still stands where they came from, so they come out beside it.
+local function letOut(state: Open, domain: Domain, fighter: Fighter)
+	local index = table.find(domain.Inside, fighter)
+	local home = state.Homes[fighter]
+	if state.State ~= "Live" or not (index and home) then
+		return
+	end
+	table.remove(domain.Inside, index)
+	local shell = state.Shell.Position
+	local away = Vector3.new(home.At.X - shell.X, 0, home.At.Z - shell.Z)
+	local out = if away.Magnitude > 0.1 then away.Unit else Vector3.zAxis
+	if away.Magnitude < RULES.ShellRadius + BESIDE then
+		local spot = shell + out * (RULES.ShellRadius + BESIDE)
+		home.At = CFrame.lookAt(Vector3.new(spot.X, home.At.Y, spot.Z), Vector3.new(shell.X, home.At.Y, shell.Z))
+	end
+	if fighter.Player then
+		Net.tell("Scene", { fighter.Player }, { Kind = "DomainLeft", Slot = domain.Slot })
+	end
+	sendHome(state, fighter)
+	announce(state, Tell.now() + secondsLeft(domain))
+end
+
 local function close(state: Open, reason: string)
 	if state.State == "Closing" then
 		return
@@ -189,6 +212,9 @@ function Domains.create(owner: Fighter, victims: { Fighter }, room: Interiors.Ro
 		end,
 		Show = function(self, cue, data)
 			Net.tell("Scene", nil, { Kind = "DomainShow", Slot = self.Slot, Cue = cue, Data = data })
+		end,
+		LetOut = function(self, fighter)
+			letOut(state, self, fighter)
 		end,
 		SetFloor = function(self, radius)
 			Interiors.resize(room, radius)

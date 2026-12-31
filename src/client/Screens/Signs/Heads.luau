@@ -109,6 +109,19 @@ oo.oo...ooo.
 .oooooooooo.
 ...oooooo...
 ...ooo......]],
+	Tal = [[
+...ooooooo..
+.ooo.oo.ooo.
+.o.o......oo
+o..........o
+o..xx.xxx..o
+o.x..xx..x.o
+..xx.xx.xx..
+..xxxxxx.x..
++.xx....xx.+
+++.xxxxxx.++
+++++.oo.++++
++++.+oo+.+++]],
 	Botez = [[
 .oooo..xxxx.
 oooooooxxxxx

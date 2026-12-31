@@ -14,6 +14,7 @@ local Doubles = require("../Scenes/Doubles")
 local EdgePlace = require("./Shared/EdgePlace")
 local Events = require("../Events")
 local HealthBar = require("./Kit/HealthBar")
+local Numbers = require("./Kit/Numbers")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
@@ -192,7 +193,7 @@ local function damageNumbers(folder: Instance, maid: ClientTypes.Maid, factor: n
 		end
 		sum.Damage += hit.Damage
 		sum.At = os.clock()
-		sum.Label.Text = tostring(math.floor(sum.Damage + 0.5))
+		sum.Label.Text = Numbers.write(math.floor(sum.Damage + 0.5))
 		sum.Label.TextSize = math.min(24 + sum.Damage * 0.4, 46) * factor
 		sum.Label.TextColor3 = Theme.color(if sum.Damage >= 30 then "Brass" else "Ivory")
 		Motion.pop(sum.Scale, 1.45, 0.12)

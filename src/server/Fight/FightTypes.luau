@@ -171,6 +171,7 @@ export type Domain = {
 	Maid: Maid,
 	Close: (Domain, reason: string) -> (),
 	Show: (Domain, cue: string, data: { [string]: any }?) -> (), -- to the character's World module, everyone inside
+	LetOut: (Domain, Fighter) -> (), -- one of those inside is back on the map, beside the cover; the others stay
 	SetFloor: (Domain, radius: number) -> (), -- the walls follow; whoever is outside is pushed in
 	Affects: (Domain, Fighter) -> number, -- 1 full effect, 0 immune (Fischer), 0.5 afterwards
 }

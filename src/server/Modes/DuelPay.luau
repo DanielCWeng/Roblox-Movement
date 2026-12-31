@@ -18,7 +18,7 @@ local Game = Config.Game
 local RULES = Game.Duel
 
 -- The title for winning from far behind, for those who have one.
-local COMEBACKS: { [string]: string } = { Polgar = "OutOfReach", Gukesh = "StillThere" }
+local COMEBACKS: { [string]: string } = { Polgar = "OutOfReach", Gukesh = "StillThere", Tal = "AllAccordingToPlan" }
 
 local DuelPay = {}
 

@@ -11,6 +11,13 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - His domain is a courtyard board of sandstone and marble with the four arms of the oldest chess: foot, horse, elephant, chariot, always in this order. Only he sees where the next three will go.
 - A fist on the table is nothing new to him: his parry also takes a Table Slam.
 
+**Night Magician, a new character**
+- A black cape with a chessboard for a lining, wild hair, and four small pieces on a watch chain. He gives them away one after the other; each one that is gone makes him hit harder, and whoever steps on one may keep it for a while.
+- A Small Present (1) leaves a piece behind you. Out of the Marsh (2) is a hippopotamus. Vanishing Trick (3) puts him where one of his pieces lies. They All Come Back (R) brings them home, through you.
+- The Stare (4) holds whoever looks at him. Look away and nothing happens.
+- Awakened he burns brighter than anybody, and shorter.
+- His domain is a forest at night in which two and two are five: everybody hits harder, no number is true (a "?" says so), and one lit path leads out, wide enough for one.
+
 **Queen Sisters**
 - Two sisters, one player. R is a clap: they change places in the middle of a combo. Hold it and you change places with your opponent.
 - The little one boxes and plays her decks; a ring at her feet shuts on the beat, and what lands then is harder. The big one kicks, throws cards that go off later, and bluffs.

@@ -386,6 +386,7 @@ return Types.character({
 		Witty = "Please don't sacrifice that. It's a horse!",
 		Gotham = "You there! Nice jacket.",
 		Polgar = "Tell me that rook is safe. It isn't, is it?",
+		Tal = "Sunglasses: on. I've read about those eyes.",
 		Gukesh = "Eyes closed? That's either genius or a nap.",
 		Botez = "Two of you? That's not in my course!",
 		Pigeon = "There's a pigeon on the board. THERE'S A PIGEON ON THE BOARD!",

@@ -545,6 +545,7 @@ return Types.character({
 		Polgar = "You only attack. I only wait. Let's see.",
 		Gukesh = "Then this will take a while.",
 		Botez = "One at a time, please. I can wait for both.",
+		Tal = "Two and two is four. I checked it five times.",
 		Pigeon = "It hasn't thought about it at all. I envy that.",
 	},
 	Emotes = {

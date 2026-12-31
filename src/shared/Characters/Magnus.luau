@@ -340,6 +340,7 @@ return Types.character({
 		Gotham = "Do you want the lesson or the short version?",
 		Magnus = "One of us is overdressed.",
 		Polgar = "You'll attack. I'll sit here.",
+		Tal = "It doesn't work. Why am I losing?",
 		Gukesh = "Sorry in advance. About the table.",
 		Botez = "Take your time. Both of you.",
 		Pigeon = "Not one legal move so far. It looks very sure of itself.",

@@ -1,7 +1,7 @@
 # Characters: the rules all of them share
 
 One page per character, with its look, its moves shot by shot and its numbers:
-[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md) · [Polgar](characters/polgar.md) · [Gukesh](characters/gukesh.md) · [Botez](characters/botez.md) · [Pigeon](characters/pigeon.md)
+[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md) · [Polgar](characters/polgar.md) · [Tal](characters/tal.md) · [Gukesh](characters/gukesh.md) · [Botez](characters/botez.md) · [Pigeon](characters/pigeon.md)
 
 The numbers live in `src/shared/Characters/<Id>.luau`. The tables on the pages are written from them by
 `lune run scripts/kit_tables`; never edit a table by hand. Rules shared by everybody are in `Config/Fight.luau` and
@@ -18,6 +18,7 @@ public version, all of them within 12 % of the middle on paper.
 | Niemann | **Wild Card** | Hans Niemann | Showman | The showman who can't be killed while the applause lasts | 3 |
 | Fischer | **Cold Warrior** | Bobby Fischer | Assassin | The man without a power who walks into domains | 4 |
 | Polgar | **Crown Taker** | Judit Polgár | Attacker | The one on cables: never on the ground, never waiting | 4 |
+| Tal | **Night Magician** | Mikhail Tal | Trickster | The gambler: gives his things away, gets stronger for it, and calls them back through you | 4 |
 | Gukesh | **Quiet Prodigy** | Gukesh Dommaraju | Calculator | The one who sits still, has seen your next blow, and is still there when it was lost | 4 |
 | Botez | **Queen Sisters** | Alexandra and Andrea Botez | Tag team | Two sisters, one player: who is out, and when do you clap | 4 |
 | Pigeon | **The Pigeon** | the one from the old saying about arguing | Nuisance | It knocks over the pieces, makes a mess of the board and struts around as if it had won | 2 |
@@ -116,6 +117,7 @@ Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
 | One Plus Zero | Hikaru | 12 s | Everybody has a one-minute clock running six times too fast. Acting stops yours and starts theirs. At zero you freeze for 1.5 s and lose 12, once | Act, always. Standing still for 1.5 s freezes you for half a second |
 | All the Stars Aligned | Niemann | 40 s | Four rounds of 10 s. Two different skills win him one, and with it the show: a longer, stronger awakening. Two stops win you one. Four lost still pay him a little | Stop his show moves: block, parry, hit him out of them |
 | The Hall of Kings | Polgar | 14 s at most | Seven giant kings with threads from crown to crown: she swings, the others stay on the floor. Each hit of hers fells a king and makes the floor smaller (48 to 22 studs); the last one falls into the middle for 9 and ends it | Parry: one king stands up again. Block the last one. Fight on the ground: she has to come down to hit |
+| The Deep Dark Forest | Tal | 18 s | Two and two are five: every blow does a quarter more, and no number is true (a **?** says so; the bars are honest). A lit path leads out, wide enough for one: 1.1 s alone in the light and you are outside with 10 health. If he is the one, it costs the rest 14 | Fight for the light. Keep the others out of it, him most of all |
 | The First Board | Gukesh | 16 s | The old game and its four arms take turns, always foot, horse, elephant, chariot. The floor shows everybody where the next one strikes; he alone sees the next three | Read the floor and walk. Dash out from under the elephant. Parry him and the arm stays where it is |
 | We Are Live | Botez | 24 s | A stream. Every 6 s the chat votes between two rules, one for the sisters, one for the guests; the rule holds until the next vote is counted. Every hit is 30 votes | Hit them: the vote is yours. Read the wall: stand still when the music stops, stay out of the light |
 | The Park | Pigeon | 18 s | Everybody is as small as a pigeon. One bread for every two opponents, over their heads; the flock runs after whoever has it and pecks for 2. The floor gets smaller (46 to 34 studs) | Hit somebody and it is theirs, the owner too. Sprint: the flock is slower. Drop back in line behind them |

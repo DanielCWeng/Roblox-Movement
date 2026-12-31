@@ -103,6 +103,7 @@ your speed goes where it points (`Feel.Jump.Air.TurnShare`); without it you fly 
 | Fischer | One step from a white square with dark neighbours. Then the lamp is switched off |
 | Niemann | A somersault over a spotlight and a flashbulb, arms open, paper; lands like a gymnast |
 | Crown Taker | A short cord straight up, one pull, one turn, and she lets it go |
+| Night Magician | One step on a pawn that wasn't there a moment ago; the cape opens to its lining, the pawn looks up after him and is gone |
 | Quiet Prodigy | His shape in light already stands up there; he rises into it with folded hands, like a piece somebody lifts |
 | Queen Sisters | The other one is suddenly underneath, two hands under her foot, and falls away again |
 

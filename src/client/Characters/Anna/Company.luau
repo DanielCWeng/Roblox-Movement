@@ -39,7 +39,7 @@ export type Company = Trotter & {
 }
 
 local BESIDE = CFrame.new(-5.4, 0, 0.6) -- where she likes to be: not behind her, where the camera is
-local STAGE_LEFT = CFrame.new(-2.6, 0, 3.1) * CFrame.Angles(0, math.rad(-38), 0) -- on the shelf of the character select
+local STAGE_LEFT = CFrame.new(-3.5, 0, 2.2) * CFrame.Angles(0, math.rad(-16), 0) -- on the shelf of the character select: her nose beside a shoulder, never before a face
 local NEAR = 1.6 -- studs from there at which she stops
 local LOST = 70 -- farther away than this she is simply there again
 local CATCHES_UP = 3.2 -- per second

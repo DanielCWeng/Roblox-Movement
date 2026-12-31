@@ -86,8 +86,25 @@ local function entry(character: any, id: string, button: string): Entry
 	}
 end
 
+-- Whether the skills she starts with are a way of fighting without a name (on foot), beside the ones that have one.
+local function startsUnnamed(character: any): boolean
+	for _, id in character.Slots do
+		local named = false
+		for _, plan in character.Styles or {} do
+			named = named or table.find(plan.Slots, id) ~= nil
+		end
+		if not named then
+			return true
+		end
+	end
+	return false
+end
+
 -- The name of the only way of fighting that has this skill; nil: all of them have it, or there is just one.
 local function styleOf(character: any, id: string): string?
+	if table.find(character.Slots, id) and startsUnnamed(character) then
+		return nil
+	end
 	local only: string?
 	for style, plan in character.Styles or {} do
 		if table.find(plan.Slots, id) then

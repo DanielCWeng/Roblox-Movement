@@ -55,9 +55,9 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 | 3 | **Hook** `Hook` | 9 / 4 / 16 | - | - | - | 13 s | - |
 | 4 | **Mind Game** `MindGame` | 24 / 10 / 26 | 14 | down 48, 12 away, 5 up | block, guard 30 | 16 s | moves 9; finisher |
 | R | **Off with the Crown** `CrownOff` | 14 / 16 / 18 | 3 + 6 | down 46, 10 away, 7 up | block, guard 30 | 10 s | moves 9; finisher |
-| awake 1 | **Thirteen Rounds** `ThirteenRounds` | 15 / 54 / 16 | 6 × 2.5 + 8 | down 52, 18 away, 7 up | block, guard 60 | 12 s | i-frames 16 to 60; moves 32; finisher |
+| awake 1 | **Thirteen Rounds** `ThirteenRounds` | 15 / 54 / 16 | 6 × 2 + 8 | down 52, 18 away, 7 up | block, guard 60 | 13 s | i-frames 16 to 60; moves 32; finisher |
 | awake 2 | **No Wall Holds** `EveryWall` | 24 / 38 / 20 | 15 | down 56, 26 away, 8 up | breaks block | 16 s | moves 72; finisher |
-| awake 3 | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 11 s | - |
+| awake 3 | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 12 s | - |
 | awake 4 | **Everything Is a Threat** `WebOfThreats` | 20 / 46 / 16 | 17 | stun 50 | can't block | 17 s | - |
 | awake R | **All the Crowns** `CrownsOff` | 14 / 28 / 18 | 4 + 4 + 8 | down 52, 16 away, 9 up | block, guard 49 | 10 s | moves 14; finisher |
 | follow-up | **Off with the Crown (from above)** `CrownFall` | 8 / 40 / 16 | 9 | down 46, 10 away, 5 up | block, guard 28 | - | finisher |
@@ -70,7 +70,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 |---|---|---|---|---|
 | No quiet moves | No Quiet Moves > M1 > M1 > M1 > Off with the Crown | 28 | 12 | Get round them on the third punch: from behind the R takes seven more. |
 | From far away | Hook (to them) > M1 > M1 > M1 > M1 | 21 | 12 | Hook, tapped. Hold jump on the last punch and swing after them. |
-| Awakened | M1 > M1 > M1 > Thirteen Rounds | 32 | 12 | Ten hits for the sheet in one go. |
+| Awakened | M1 > M1 > M1 > Thirteen Rounds | 29 | 12 | Ten hits for the sheet in one go. |
 <!-- /numbers -->
 
 ## The moves

@@ -39,7 +39,7 @@ return Types.character({
 			AdaptPerRepeat = 0.25,
 			AdaptMax = 0.6,
 			HurtsSummonerWithin = 6,
-			SummonerDamage = 4,
+			SummonerDamage = 3,
 		},
 	},
 	Domain = {
@@ -264,7 +264,7 @@ return Types.character({
 			Startup = 26,
 			Active = 6,
 			Recovery = 6,
-			Cooldown = 9,
+			Cooldown = 8,
 			Family = "Summon",
 			Hit = {
 				Damage = 16,
@@ -298,7 +298,7 @@ return Types.character({
 			Cooldown = 10,
 			Family = "Summon",
 			Hit = {
-				Damage = 14,
+				Damage = 15,
 				Down = 50,
 				Stop = 10,
 				Guard = 50,
@@ -327,7 +327,7 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 10,
 			Hit = {
-				Damage = 15,
+				Damage = 17,
 				Down = 50,
 				Stop = 11,
 				Guard = 45,

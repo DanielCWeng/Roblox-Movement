@@ -47,7 +47,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Whoever has lost is there for the result, too, and shows what they think of it.
 
 **Balance**
-- Awakened, the Bored King and the Wild Card were far too strong: less damage and longer rests. The Knight Visitor's big king lasts longer, and the Crown Taker's two best moves come back sooner.
+- Awakened, the Bored King and the Wild Card were far too strong: less damage, thinner armour, longer rests. The Knight Visitor's big king lasts longer, and the Quick Draw's awakened moves hit harder and come back sooner.
 
 **Repaired**
 - Four stairs of the subway had a gap where the last step before a landing or corridor should have been.

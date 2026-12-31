@@ -16,6 +16,8 @@ local EDGE = Place.Table.HalfSize - 12
 local SPOTS = {
 	{ EDGE, EDGE },
 	{ -EDGE, -EDGE },
+	{ EDGE, -EDGE },
+	{ -EDGE, EDGE },
 	Place.Spawns[8],
 	Place.Spawns[10],
 	{ 0, 0 },

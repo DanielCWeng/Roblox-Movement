@@ -1,5 +1,5 @@
 --[[
-	The colours of the map (Config.Place.Paints): calm and of a middle brightness, so that fighters are the strongest thing in
+	The colours of the map (Config.Place.Paints): calm, and light on the ground, so that fighters are the strongest thing in
 	the picture. docs/v3/ART.md, section 2. How it comes out with light and shadow: `viewer contrast`.
 ]]
 
@@ -10,7 +10,7 @@ local PAINTS = Place.Paints
 local GROUNDS = { "Street", "Lawn", "Light", "Dark", "Plaster" }
 local LAMPS = { Lamp = true, ColdLamp = true }
 local MOST_COLOUR = 32 -- of any large face
-local MOST_ON_THE_GROUND = 14
+local MOST_ON_THE_GROUND = 24
 
 local function linear(value: number): number
 	local share = value / 255
@@ -47,7 +47,7 @@ return function(T)
 				end
 			end
 		end)
-		T.it("keep the ground calm: neither dark nor glaring, hardly any colour", function()
+		T.it("keep the ground calm: light but not glaring, a little colour", function()
 			for _, name in GROUNDS do
 				local light, strength = look(PAINTS[name])
 				T.truthy(light >= 55 and light <= 88, `{name}: brightness {light}`)

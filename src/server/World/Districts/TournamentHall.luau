@@ -26,25 +26,16 @@ local function walls(hall: Bench)
 	local bench = hall:brittle(WOOD)
 	local boards = { Vary = true }
 	for i = -2, 2 do
-		bench:stand(X * 2 / 5 - 0.1, CEILING, WALL, i * X * 2 / 5, 0, -Z + WALL / 2, "Walnut++", boards)
+		bench:stand(X * 2 / 5 - 0.1, CEILING, WALL, i * X * 2 / 5, 0, -Z + WALL / 2, "Maple", boards)
 	end
 	local rear, fore = -Z + WALL, Z - 6
 	for side = -1, 1, 2 do
 		local wall = side * (X - WALL / 2)
 		for _, piece in { { rear, DOOR.From }, { DOOR.To, (DOOR.To + fore) / 2 }, { (DOOR.To + fore) / 2, fore } } do
-			bench:stand(
-				WALL,
-				CEILING,
-				piece[2] - piece[1] - 0.1,
-				wall,
-				0,
-				(piece[1] + piece[2]) / 2,
-				"Walnut++",
-				boards
-			)
+			bench:stand(WALL, CEILING, piece[2] - piece[1] - 0.1, wall, 0, (piece[1] + piece[2]) / 2, "Maple", boards)
 		end
 		local wide, middle = DOOR.To - DOOR.From, (DOOR.From + DOOR.To) / 2
-		bench:stand(WALL, CEILING - DOOR.High, wide, wall, DOOR.High, middle, "Walnut++", boards)
+		bench:stand(WALL, CEILING - DOOR.High, wide, wall, DOOR.High, middle, "Maple", boards)
 		Carpentry.frame(bench:at(side * X, 0, middle, 90), wide, DOOR.High, 0.8, "Maple")
 		-- The paper band every cigar box has.
 		bench:stand(0.2, 2.4, fore - rear, side * (X + 0.05), CEILING - 9, (fore + rear) / 2, "Ivory", DRAWN)

@@ -19,7 +19,7 @@ The map is a place to fight in that happens to be a town, in this order.
 3. **People still find each other:** the Board is in the middle, no spawn is farther than 106 studs from it (4 s at a sprint), partners, dummies, goals and boards stand around it. What draws people out to the rim is the Rook Express, the House of Cards, the riddles, the pawns to throw and the way over the roofs.
 4. **Never lose your way:** the Tower with its king is higher than everything; every house has one shape and one colour; the rim carries the letters and numbers of a board.
 5. **Give people something to hit each other into:** a big plain wall within one launch (40 studs) of nearly every open place, and it breaks.
-6. **The fighters are the strongest thing in the picture:** calm colours of a middle brightness, no pattern under the feet ([ART.md](ART.md), section 2).
+6. **The fighters are the strongest thing in the picture:** calm colours, a light ground that is never grey, no pattern under the feet ([ART.md](ART.md), section 2).
 7. Runs on a phone: ≤ 6000 parts, ≤ 2500 in view, 24 lights.
 
 **The plan: 680 × 680, three streets one around the other, and all of them go right through from rim to rim** (`Place.Streets`). They cut the table into blocks.
@@ -223,7 +223,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 | `server/World/Breaks.luau`, `Throwables.luau`, `FreeSpot.luau`, `DuelBoards.luau`, `Prompts.luau` | What there is and what may be done with it; `Place.luau` is the door for everybody else |
 | `server/World/*System.luau` | One thing each: Break, Throw, Express, Pendulum, Secret, Rescue |
 | `client/World/*System.luau` | Backdrop (the study), Clockwork (hands, gears, pendulum), Props (`Props/*`: pigeons, arbiter, chair, festoon, crown square), Break (flying pieces), Express (tram), Boards (lists, screens), Prompt (cards), Crowd (spectators), Cue (what one hears and sees when something answers), Ambience (sound beds, dust, `Events.RegionEntered`) |
-| `client/World/FarDetailSystem.luau`, `Hidden.luau` | From far away small parts aren't drawn: a cube up to 112 studs for each stud of its side, on phones up to 45 (`Config.Place.FarDetail`). `Hidden` keeps the reasons why a part isn't seen, so that "far" and "broken" don't undo each other |
+| `client/World/FarDetailSystem.luau`, `Hidden.luau` | From far away small parts aren't drawn: a cube up to 90 studs for each stud of its side, on phones up to 36 (`Config.Place.FarDetail`). `Hidden` keeps the reasons why a part isn't seen, so that "far" and "broken" don't undo each other |
 | `server/World/Districts/Subway/*`, `shared/Core/{WaysDown,Underground}.luau`, `server/World/{SubwaySystem,RunOver}.luau`, `client/World/{SubwaySystem,SubwayCar,Lamplight,Gloom}.luau` | The subway: section 10 |
 | `client/World/MapSounds.luau` | Every sound of the map by id, and how loud it is in which district |
 

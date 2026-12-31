@@ -9,8 +9,8 @@ local Place = {}
 Place.Empty = false -- for tests of the fight: true builds nothing but the table and the Board
 Place.Seed = 64 -- everything that looks thrown together is thrown the same way on every server
 
--- The colours of the map: those of Config.Art in a softer tone, all of a middle brightness, so that a fighter is always the
--- strongest thing in the picture (docs/v3/ART.md, section 2; measured by `viewer contrast`). Shades: shared/MapKit/Paint.
+-- The colours of the map: those of Config.Art in a softer tone, so that a fighter is always the strongest thing in the picture
+-- (docs/v3/ART.md, section 2; measured by `viewer contrast`). Shades: shared/MapKit/Paint.
 Place.Paints = {
 	Ivory = { 224, 217, 202 },
 	Ebony = { 66, 63, 70 },
@@ -22,9 +22,10 @@ Place.Paints = {
 	Ink = { 104, 111, 130 },
 	Mint = { 124, 170, 146 },
 	Sky = { 146, 171, 187 },
-	-- What one fights on: one ground for streets, one for blocks, and the squares of the Board.
-	Street = { 186, 175, 158 },
-	Lawn = { 154, 162, 142 },
+	-- What one fights on: one ground for streets, one for blocks, and the squares of the Board. Light, and never grey: most
+	-- clothes are dark or grey, and in the shade a grey of middle brightness is what they vanish on.
+	Street = { 224, 207, 178 },
+	Lawn = { 176, 200, 164 },
 	Light = { 216, 208, 191 },
 	Dark = { 154, 133, 117 },
 	Plaster = { 214, 219, 223 }, -- the Cold Room
@@ -418,9 +419,9 @@ Place.Budget = { Parts = 6000, InView = 2500, Lights = 24, ShadowLights = 2, Emi
 -- What is too small to be missed isn't drawn from afar: at Effects "High" a cube is drawn up to StudsPerSide studs away
 -- for each stud of its side, on "Low" (phones) four tenths of that (Art.Limits, Detail).
 Place.FarDetail = {
-	StudsPerSide = 112,
-	Steps = { 40, 55, 75, 100, 135, 180, 240, 320 },
-	Always = 480, -- what may be seen from farther than this is never switched
+	StudsPerSide = 90,
+	Steps = { 40, 55, 75, 100, 135, 180, 240, 320, 440, 600, 800 },
+	Always = 960, -- what may be seen from farther than this is never switched
 	Cell = 32, -- studs: the cubes whose parts come and go together
 	Slack = 10,
 	Below = 50, -- from how far one looks down the stairs of the subway, or up them

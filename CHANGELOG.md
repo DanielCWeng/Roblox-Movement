@@ -12,7 +12,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Rooms are single great halls with doorways a fight goes through without noticing. Walls, roofs and floors break and grow back, as before.
 - Every roof can be reached by a ramp or a row of boxes behind the house, and fought on. Rulers lead from roof to roof over the streets.
 - The Rook Express runs in a circle: south in the east, back north in the west. On its roof one sees the whole town.
-- Everything is calmer: one quiet ground for the streets, one for the blocks, softer colours for houses and study, no grain under the fighters. They stand out now.
+- Everything is calmer: one light ground for the streets, a green one for the blocks, softer colours for houses and study, less deep shade, no grain under the fighters.
 - A blow into the ground leaves a crater of a few large slabs in the colour of the floor.
 
 **What the first evening in Roblox Studio showed**

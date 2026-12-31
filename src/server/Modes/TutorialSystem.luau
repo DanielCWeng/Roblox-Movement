@@ -44,6 +44,7 @@ return {
 	init = function()
 		Events.HitLanded:Connect(Lesson.blow)
 		Events.Awakened:Connect(Lesson.awakened)
+		Events.AirJumped:Connect(Lesson.airJumped)
 		Sessions.Leaving:Connect(function(session)
 			Lesson.stop(session.Player)
 		end)

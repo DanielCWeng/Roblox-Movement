@@ -13,6 +13,10 @@ return Types.character({
 	Health = 100,
 	Colors = { Main = { 255, 206, 84 }, Accent = { 190, 70, 120 }, Ink = { 24, 16, 52 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Somersault",
+		Hint = "Jump again in the air: over his own spotlight, arms open at the end.",
+	},
 	Passive = {
 		Name = "Wild Card",
 		Hint = "Draws a card when he appears and after every K.O. Five different cards, and each comes up once before any comes back.",

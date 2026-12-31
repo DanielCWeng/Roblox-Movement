@@ -122,6 +122,7 @@ export type Character = {
 	Colors: { Main: Vec, Accent: Vec, Ink: Vec }, -- 0 to 255
 	Meter: "Eval" | "Score",
 	Passive: { Name: string, Hint: string, Params: { [string]: any } },
+	SecondJump: { Name: string, Hint: string }?, -- what their jump in the air is called; the rules are the same for all
 	M1: { Hits: { [number]: { [string]: any } }?, Shape: Shape?, Hint: string }?, -- changes to Config.Feel.M1
 	Styles: { [string]: { Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
 	Slots: { string }, -- skills 1 to 4

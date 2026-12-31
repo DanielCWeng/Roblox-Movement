@@ -69,7 +69,7 @@ return function(T: any)
 			for _, line in LINES do
 				local duel = new(line[2])
 				duel.stage.server.scheduler:spawn(function()
-					duel.stage:module("server", "Fight.Fighters").place(duel.a.fighter, roblox.CFrame.new(0, 40, 0))
+					duel.stage:module("server", "Fight.Fighters").place(duel.a.fighter, roblox.CFrame.new(0, 95, 0))
 				end)
 				duel:run(line[2].ping + 0.2)
 				local falls = duel:now()

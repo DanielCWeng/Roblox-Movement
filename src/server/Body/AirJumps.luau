@@ -11,6 +11,7 @@
 local AirJump = require("@game/ReplicatedStorage/Shared/Core/AirJump")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Dashes = require("./Dashes")
+local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
@@ -42,7 +43,8 @@ local function isFree(fighter: Fighter): boolean
 	return not cast or (cast.Move.AirJump == true and MovePhase.at(cast.Move, cast:Frame()) == "Recovery")
 end
 
-local function show(fighter: Fighter, direction: Vector3)
+local function tell(fighter: Fighter, direction: Vector3)
+	Events.AirJumped:Fire(fighter)
 	Tell.near(fighter, { Kind = "AirJump", Fighter = fighter.Id, Direction = direction })
 end
 
@@ -50,7 +52,7 @@ end
 local function settle(fighter: Fighter, claim: Claim): boolean
 	claim.Counted = claim.Counted or MoveBudget.jumpAgain(fighter)
 	if claim.Counted and isFree(fighter) then
-		show(fighter, claim.Direction)
+		tell(fighter, claim.Direction)
 		return true
 	end
 	return os.clock() > claim.Until
@@ -71,7 +73,7 @@ function AirJumps.leap(fighter: Fighter, wish: Vector3): boolean
 	Puppets.jump(fighter, Rules.Power, function(x, z)
 		return AirJump.turned(x, z, wish.X, wish.Z, fighter.Character.Walk or Config.Feel.Walk.Speed)
 	end)
-	show(fighter, wish)
+	tell(fighter, wish)
 	return true
 end
 

@@ -36,6 +36,8 @@ local HOLE = 26 -- in lids and upper floors
 local LANDING = 10
 local PULL = 8 -- studs: what one climbs in one go (Feel.Vault)
 
+local PLAIN: Bench.Options = { Material = Enum.Material.SmoothPlastic } -- no grain under the feet of a fight
+
 local House = { Wall = WALL }
 
 -- One wall that looks to +z, from -long / 2 to long / 2, open where its doors are. Doors don't lie one above the other.
@@ -118,7 +120,7 @@ function House.shell(bench: Bench, plan: Plan): (Bench, Bench)
 	lid(top, plan)
 	local floors: { number } = plan.Floors or {}
 	for _, y in floors do
-		deck(top, plan.Wide - WALL * 2, plan.Deep - WALL * 2, y, plan.Floor or "Maple-", true, {})
+		deck(top, plan.Wide - WALL * 2, plan.Deep - WALL * 2, y, plan.Floor or "Street-", true, PLAIN)
 	end
 	Cut.even(-plan.Wide / 2, plan.Wide / 2, 40, function(x, wide)
 		bench:slab(wide, plan.Deep, x, 0, 0.02, plan.Floor or "Street", {
@@ -146,10 +148,8 @@ end
 -- A slope up to a roof, along x from the left to the right, with a flat piece at its upper end. The bench stands in its middle.
 function House.ramp(bench: Bench, long: number, high: number, deep: number, paint: string, top: string)
 	local run = long - LANDING
-	bench
-		:at(-LANDING / 2, high / 2, 0, 90)
-		:wedge(Vector3.new(deep, high, run), CFrame.new(0, 0, 0), paint, { Shadow = true })
-	bench:stand(LANDING, high, deep, (long - LANDING) / 2, 0, 0, paint)
+	bench:at(-LANDING / 2, high / 2, 0, 90):wedge(Vector3.new(deep, high, run), CFrame.new(0, 0, 0), paint, PLAIN)
+	bench:stand(LANDING, high, deep, (long - LANDING) / 2, 0, 0, paint, PLAIN)
 	local slope = math.atan2(high, run)
 	for side = -1, 1, 2 do -- so that one sees from afar that it is a way
 		bench:block(
@@ -182,8 +182,8 @@ function House.step(
 	paint: string,
 	top: string
 )
-	bench:stand(wide, high - 0.8, deep, x, 0, z, paint)
-	bench:stand(wide, 0.8, deep, x, high - 0.8, z, top, { Shadow = false })
+	bench:stand(wide, high - 0.8, deep, x, 0, z, paint, PLAIN)
+	bench:stand(wide, 0.8, deep, x, high - 0.8, z, top, { Shadow = false, Material = PLAIN.Material })
 end
 
 export type Label = { Paper: string?, Text: Signs.Text? }

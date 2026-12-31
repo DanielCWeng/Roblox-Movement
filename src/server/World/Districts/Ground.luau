@@ -133,7 +133,7 @@ local function top(bench: Bench)
 				bench:block(
 					Vector3.new(piece[3] - piece[1], deep, piece[4] - piece[2]),
 					CFrame.new((piece[1] + piece[3]) / 2, -0.15 - deep / 2, (piece[2] + piece[4]) / 2),
-					"Walnut--",
+					"Walnut",
 					{ Shadow = false, Name = "Table" }
 				)
 			end

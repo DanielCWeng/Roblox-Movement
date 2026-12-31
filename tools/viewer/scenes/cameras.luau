@@ -100,22 +100,34 @@ local cameras: { any } = {
 	{ name = "stop", from = { 200, 7, 190 }, to = { 212, 14, 140 }, fov = 75 },
 }
 
--- Every house of the outer ring, from the street before it.
+-- Every house of the outer ring: from the street before it, from behind (`-back`), from within (`-inside`) and on its roof
+-- (`-roof`). As seen by somebody who looks at its front: right, up, towards them.
+local VIEWS: { { any } } = {
+	{ "", { 40, 12, 84 }, { 0, 11, 0 } },
+	{ "-back", { 58, 14, -66 }, { 0, 20, -10 } },
+	{ "-inside", { 30, 7, 32 }, { -16, 9, -10 } },
+	{ "-roof", { 32, 9, -14 }, { -24, 0, 30 }, true },
+}
 for name, district in Place.Districts :: { [string]: any } do
 	local x, z = district.At[1], district.At[2]
 	if math.max(math.abs(x), math.abs(z)) > 200 then
 		local turn = math.rad(district.Turn or 0)
-		local out, side = 84, 40
-		table.insert(cameras, {
-			name = string.lower(name),
-			from = {
-				x + math.sin(turn) * out + math.cos(turn) * side,
-				12,
-				z + math.cos(turn) * out - math.sin(turn) * side,
-			},
-			to = { x, 11, z },
-			fov = 70,
-		})
+		local function at(own: { number }, up: number): { number }
+			return {
+				x + math.sin(turn) * own[3] + math.cos(turn) * own[1],
+				own[2] + up,
+				z + math.cos(turn) * own[3] - math.sin(turn) * own[1],
+			}
+		end
+		for _, view in VIEWS do
+			local up = if view[4] then district.Top else 0
+			table.insert(cameras, {
+				name = string.lower(name) .. view[1],
+				from = at(view[2], up),
+				to = at(view[3], up),
+				fov = 75,
+			})
+		end
 	end
 end
 

@@ -27,7 +27,10 @@ return function(folder: Instance, at: CFrame)
 		own:stand(wide + 0.4, 2, 0.3, 0, 30, 0.1, "Ivory-", DRAWN)
 	end
 	House.label(walls, 20, 7, 0, 18, OUT, "PENS: 0", nil)
-	bench:disc(OUT * 2 - 1.4, FLOOR, CFrame.new(0, FLOOR / 2, 0), "Walnut-", { Shadow = false })
+	bench:disc(OUT * 2 - 1.4, FLOOR, CFrame.new(0, FLOOR / 2, 0), "Street-", {
+		Shadow = false,
+		Material = Enum.Material.SmoothPlastic,
+	})
 	for _, plan in PENCILS do
 		local turn = CFrame.Angles(0, math.rad(plan[1]), 0)
 		Stationery.pencil(bench, 6, turn * Vector3.new(0, FLOOR - 1, -21), turn * Vector3.new(0, plan[2], -29), plan[3])

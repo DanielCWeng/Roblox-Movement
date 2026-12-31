@@ -227,7 +227,15 @@ return function(folder: Instance, at: CFrame)
 	-- The corners outside the circle.
 	for x = -1, 1, 2 do
 		for z = -1, 1, 2 do
-			bench:slab(OUTER - 0.4, OUTER - 0.4, x * OUTER / 2, z * OUTER / 2, -0.05, "Felt", { Shadow = false })
+			bench:slab(
+				OUTER - 0.4,
+				OUTER - 0.4,
+				x * OUTER / 2,
+				z * OUTER / 2,
+				-0.05,
+				"Lawn",
+				{ Shadow = false, Material = Enum.Material.SmoothPlastic }
+			)
 		end
 	end
 end

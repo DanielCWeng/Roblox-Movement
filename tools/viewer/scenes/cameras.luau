@@ -125,6 +125,7 @@ for name, district in Place.Districts :: { [string]: any } do
 				name = string.lower(name) .. view[1],
 				from = at(view[2], up),
 				to = at(view[3], up),
+				stand = if view[1] == "-inside" then at({ 24, 0, 24 }, 0) else nil, -- the lamps in there depend on it
 				fov = 75,
 			})
 		end

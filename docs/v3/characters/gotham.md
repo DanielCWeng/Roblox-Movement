@@ -28,8 +28,10 @@ that people like him: awakened, his whole chat fights along.
 - **Idle:** bounces on the balls of his feet, hands up like a trainer holding pads; every 6 s he looks at his sheet and shakes his head.
 - **Walk and sprint:** chest first, elbows wide. Sprinting, the whistle flies behind him.
 - **Dashes:** forward a shoulder barge; sideways a boxer's slip; back he skids with both palms up ("wait, wait").
-- **M1:** 1 left jab, 2 right cross, 3 left hook with the rolled sheet, 4 a two-handed push off the chest. Uppercut: rises with the whistle
-  in his mouth. Downslam: both fists, like slamming a board shut.
+- **M1:** all six are his own. A teacher who acts everything, and the hand that doesn't hit gestures. 1 a left jab like a finger at the
+  board; 2 a right cross that takes him off his back foot, left arm flung out behind; 3 the rolled sheet in his right hand comes down
+  like on a fly, from his toes; 4 a two-handed push off the chest that he sinks into like a spring and ends on one leg. Uppercut: from
+  the floor to the ceiling, the free hand pressed down. Downslam: both fists, like slamming a board shut.
 - **Block:** the lesson sheet held up in both hands. Parry: he snaps it flat, crisp paper crack.
 
 ## Numbers

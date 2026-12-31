@@ -1,5 +1,5 @@
 --!nonstrict
--- Gotham standing, running, dashing, blocking, and his string. docs/v3/characters/gotham.md, "Body language"
+-- Gotham standing, running, dashing, blocking. docs/v3/characters/gotham.md, "Body language"
 
 local Clip = require("../../../Anim/Clip")
 local Gait = require("../../../Anim/Gait")
@@ -186,54 +186,6 @@ local Parry = clip(26, {
 	{ 26, PADS, "InOut" },
 }, { Faces = { { 0, "Grin" }, { 20, "Calm" } } })
 
--- The string: jab, cross, a hook with the rolled sheet, and both hands off the chest (the shared push is that already).
-local JAB = with(PADS, {
-	Root = { -10, -48, 0, 0, -0.4, -0.42 },
-	Waist = { -4, -20, 2 },
-	LeftHand = { -0.05, 3.95, -2.65, -0.9, -0.5, 0.1 },
-	RightHand = { 0.8, 3.7, -0.4 },
-	LeftWrist = { 0, 0, 0 },
-	LeftFoot = { -0.62, -1.35, 0, 0, 4 },
-	RightFoot = { 0.72, 0.65, 0, -34, -26 },
-})
-local M1_1 = clip(24, {
-	{ 0, PADS },
-	{ 7, with(PADS, { Root = { -1, 6, 0, 0, -0.34, 0.22 }, LeftHand = { -1.05, 3.6, -0.3, -0.7, -0.4, 1 } }), "Out" },
-	{ 11, JAB, "In" },
-	{ 14, with(JAB, { LeftHand = { -0.04, 3.9, -2.72, -0.9, -0.5, 0.1 } }), "Out" },
-	{ 24, with(PADS, { Root = { -7, -40, 0, 0, -0.36, -0.2 }, Waist = { -4, -10, 0 } }), "InOut" },
-}, { Contact = 11 })
-
-local SWAT = {
-	Root = { -10, 56, -4, 0.05, -0.52, -0.4 },
-	Waist = { -6, 36, -6 },
-	Look = { -3, 0, 0 },
-	RightHand = { -0.75, 4.0, -2.15, 1, 0.2, -0.2 },
-	LeftHand = { -0.85, 3.5, -0.4 },
-	LeftFoot = { -0.72, 0.6, 0, 0, 24 },
-	RightFoot = { 0.7, -0.95, 0, -30, 34 },
-}
-local M1_3 = clip(27, {
-	{ 0, with(PADS, { Root = { -8, 24, 0, 0, -0.4, -0.2 }, Waist = { -4, 10, 0 } }) },
-	{
-		8,
-		with(PADS, {
-			Root = { -2, -44, 4, 0.1, -0.5, 0.1 },
-			Waist = { 4, -34, 6 },
-			RightHand = { 1.9, 4.6, 0.35, 0.7, -0.5, 0.8 },
-			LeftHand = { -0.55, 3.8, -1.2 },
-		}),
-		"Out",
-	},
-	{ 12, SWAT, "In" },
-	{
-		15,
-		with(SWAT, { Root = { -10, 66, -5, 0.05, -0.52, -0.4 }, RightHand = { -1.05, 3.8, -1.75, 1, 0.2, -0.4 } }),
-		"Out",
-	},
-	{ 27, PADS, "InOut" },
-}, { Contact = 12, Faces = { { 8, "Shout" }, { 20, "Calm" } } })
-
 local LEANS = {
 	Root = { 4, -10, 0, 0, -0.05, 0 },
 	Waist = { 10, -6, 0 },
@@ -294,8 +246,6 @@ return {
 	Block = Block,
 	BlockHit = BlockHit,
 	Parry = Parry,
-	M1_1 = M1_1,
-	M1_3 = M1_3,
 	Win = Win,
 	Portrait = Portrait,
 	FaceInHands = clip(120, {

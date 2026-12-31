@@ -220,7 +220,11 @@ Jab = Clip.new(24, { { 0, GUARD }, { 7, WINDUP, "Out" }, { 11, HIT, "In" }, { 14
 - Take parts from `Pool` and give them back. A model from `Pieces` or `Build.model` has an anchored root: move it with `PivotTo`, hang it on a body with `Build.attach`, destroy it when done.
 - Multiply counts by `cue.Detail`. It is 1 close by on a computer, less for people far away, on phones, and when the picture is full. A big skill may use about 250 parts at once; Gotham's are between 104 and 433 [measured].
 - `cue.Mine`: full shake and sound only for the two people involved.
-- **One idea per move.** His Knight Fork draws the L on the floor, and that is what people remember. Decide what the picture is and make it big; then add at most two small things.
+- **One idea per move.** His Knight Fork draws the L on the floor, and that is what people remember. Decide what the picture is and give it a clear shape; then add at most two small things.
+- **Nothing between the two of them.** The straight way from the one to the other, and from each to their camera behind them, belongs to the fighters (FEEL.md, section 8b).
+  A big picture goes beside, behind, over or under them: tables at the four corners, not in front; a cut that goes round somebody at 6 studs, thin, not over them at 4.
+  Light that has to stand there is see-through with a solid edge (`Clear` in `Pieces.piece`). Whatever is in the way all the same is thinned out by the shared layer and then
+  looks weaker than you drew it. `lune run tests/live/run cover "<Id> keeps"` tells you who doesn't see whom, when and for how long.
 - **Colours carry meaning:** brass is the hit of everybody, mint a parry, red danger and mate. Your own two colours are for the rest. Dark things need a light edge against the green floor.
 
 ## 7. Sounds

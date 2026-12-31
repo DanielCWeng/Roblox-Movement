@@ -4,6 +4,17 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 
 ## Next draft
 
+**You see the fight, not the fireworks**
+
+- Whatever comes between you and a fighter turns to glass for that moment and comes back: towers, boards, tables, dust, domes, rubble. That holds for every
+  move of everybody, also for characters that don't exist yet.
+- Lights are a little calmer, stars and rings thinner, the picture shakes less wildly when several blows come together.
+- Other people's fights are drawn paler than your own, and what they do never flashes or colours your whole screen.
+- A thin light line round the one you are fighting, once blows were traded.
+- With shift lock the camera stands a little further right and higher, so that you look past your own back.
+- Some moves keep out of the way by themselves now: Bored King's tables stand at his corners, his chair is lower; Crown Taker's six cuts go round her
+  opponent; Quiet Prodigy's king is made of light one can see through; Wild Card's press stands on both sides.
+
 **Characters you recognise by the hand**
 
 Whoever has played a game of this kind should know after a few seconds what the buttons of a character are for. So the kits went back to one idea per

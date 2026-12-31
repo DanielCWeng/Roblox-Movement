@@ -16,6 +16,7 @@ local Timeline = require("./Timeline")
 local IVORY = Build.rgb(Config.Art.Colors.Ivory)
 
 local STRUCK = Config.Feel.HitFlash
+local RIBBON = Config.Art.ClearView.Ribbon
 local SIMPLE_UNDER = 0.5 -- detail: from here on without the small limbs
 local SMALL = { "LowerTorso", "UpperArm", "Hand", "Foot" }
 local LIMBS = { Head = true, UpperTorso = true, LowerTorso = true } :: { [string]: boolean }
@@ -101,8 +102,8 @@ local function ribbon(a: Attachment, b: Attachment, color: Color3, seconds: numb
 	trail.FaceCamera = false
 	trail.WidthScale = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0) })
 	trail.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.05),
-		NumberSequenceKeypoint.new(0.6, 0.25),
+		NumberSequenceKeypoint.new(0, 1 - RIBBON),
+		NumberSequenceKeypoint.new(0.6, 1 - 0.75 * RIBBON),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	return trail

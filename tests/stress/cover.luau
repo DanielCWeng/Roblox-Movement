@@ -22,6 +22,26 @@ local ids, kinds = list(2, Roster.Ids), list(3, { "normal", "awake" })
 local wanted = list(4, {})
 local project = process.args[5]
 
+-- Which parts hide somebody at this moment, the worst first.
+local function culprits(moments: { Onlookers.Moment }, of: string, at: number): string
+	local names = {}
+	for _, moment in moments do
+		if moment.T == at then
+			for name, share in moment.By[of] or {} do
+				table.insert(names, { Name = name, Share = share })
+			end
+		end
+	end
+	table.sort(names, function(a, b)
+		return a.Share > b.Share
+	end)
+	local text = {}
+	for i = 1, math.min(#names, 4) do
+		text[i] = string.format("%s %.2f", names[i].Name, names[i].Share)
+	end
+	return table.concat(text, ", ")
+end
+
 local lines: { string } = {}
 if fs.isFile(out) then
 	table.insert(lines, fs.readFile(out))
@@ -54,6 +74,14 @@ for _, id in ids do
 						other.Longest
 					)
 				)
+				for of, sum in { Self = own, Other = other } do
+					if sum.Longest > 0.1 then
+						table.insert(
+							text,
+							`\n    {view} {of} at {string.format("%.2f", sum.At)}: {culprits(moments[view], of, sum.At)}`
+						)
+					end
+				end
 				for _, moment in moments[view] do
 					moment.By = nil
 				end

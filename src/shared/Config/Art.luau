@@ -105,6 +105,7 @@ Art.ClearView = {
 	LensStuds = 6, -- nearer to the lens than this everything large thins out, whoever is behind it
 	LensLeast = 1.2, -- studs: large, for that
 	NeonInk = 0.12, -- so much ink is mixed into every light an effect draws: a shape, not a lamp in one's eyes
+	Ribbon = 0.62, -- opacity of a ribbon behind a hand or a shot: the one thing that ClearView can't thin out
 	SpeedLines = 0.55, -- opacity of the lines at the edges of the picture, at their strongest
 	OthersOpacity = 0.6, -- of what belongs to a fight between other people
 	OthersDetail = 0.6, -- and how much there is of it

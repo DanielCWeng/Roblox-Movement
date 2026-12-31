@@ -51,6 +51,18 @@ what are 1, 2, 3, 4 and R for?"** Write down the answer word by word. Then the n
 - **Knight Visitor.** Press 2, then R at once: he rides it.
 - **Wild Card.** Nothing was changed about him: he is the measure for the others.
 
+## Can you see everything? (3 minutes)
+
+The partner stands close. Watch **the two people**, not the effects.
+
+- **Rookie Coach**, press 2; then awakened 2 and 3. **Wild Card**, press 2, awakened 2 and 4. **Bored King**, awakened 1 and 4.
+  - *You should see:* yourself and the partner the whole time. A tower or a board that comes between you and them turns to glass and back.
+  - *Tell us if:* you lose the partner for a moment (which button?), the glass looks like a fault, or a move looks weaker than it feels.
+- **The line round your opponent.** After the first blow there is a thin light line round them, also where your own back is in front of them.
+  - *Tell us if:* it looks cheap, it is too strong, or you would like it round nobody at all.
+- **Watch two others fight.** Theirs is paler than yours. *Tell us if* it is too pale to be worth watching.
+- On a phone: does it run as smoothly as before?
+
 ## B. Moving and hitting (3 minutes)
 
 This is what you called janky, and it was changed the most. Take your time here.

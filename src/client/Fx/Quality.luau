@@ -12,6 +12,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Paper = require("./Paper")
 local Pool = require("./Pool")
 local Settings = require("../Modes/Settings")
+local Whose = require("./Whose")
 
 local LIMITS = Config.Art.Limits
 local CLOSE = 45 -- studs: everything
@@ -38,7 +39,8 @@ local function crowd(): number
 	return crowdShare
 end
 
-local function level(): string
+-- Low, Medium or High.
+function Quality.level(): string
 	local chosen = Settings.get("Effects")
 	if chosen ~= "Auto" then
 		return chosen
@@ -56,7 +58,7 @@ end
 type Limits = { Emitters: number, LooseSquares: number, Parts: number, Detail: number, Rubble: number, Scars: number }
 
 function Quality.limits(): Limits
-	return (LIMITS :: any)[level()]
+	return (LIMITS :: any)[Quality.level()]
 end
 
 -- small: is it one of those that nobody misses from afar?
@@ -70,7 +72,8 @@ function Quality.at(at: Vector3, small: boolean?): number
 	local far = 1 - 0.6 * math.clamp((distance - CLOSE) / (reach - CLOSE), 0, 1)
 	local full = math.max(Paper.count() / limits.LooseSquares, Pool.used() / limits.Parts)
 	local room = math.clamp(1.3 - full, 0.08, 1)
-	return limits.Detail * far * math.min(room, crowd())
+	local share = if Whose.isQuiet() then Config.Art.ClearView.OthersDetail else 1
+	return limits.Detail * far * share * math.min(room, crowd())
 end
 
 return Quality

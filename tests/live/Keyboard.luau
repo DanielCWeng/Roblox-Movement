@@ -54,6 +54,8 @@ function Keyboard.new(options: { [string]: any }?): any
 		loss = o.loss,
 		set = set,
 		title = o.title,
+		project = o.project,
+		idle = o.idle,
 	})
 	local self = setmetatable({
 		stage = stage,

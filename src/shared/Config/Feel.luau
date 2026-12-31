@@ -320,7 +320,7 @@ Feel.Camera = {
 	Distance = 12.5,
 	MinDistance = 0.5,
 	MaxDistance = 26,
-	ShoulderOffset = { 1.75, 0.3 }, -- right, up, with the lock on
+	ShoulderOffset = { 2.4, 1.1 }, -- right, up, with the lock on: far enough to see past oneself whom one is punching
 	ShoulderSharpness = 14, -- how fast the shoulder moves in and out
 	HeadFollow = 0.5, -- 0 = off, 1 = glued to the head. A setting.
 	HeadFollowSharpness = 10,

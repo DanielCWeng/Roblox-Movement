@@ -266,7 +266,7 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
 
 - Roblox's camera does orbit, zoom (0.5 to 26 studs, start 12.5), touch and right stick. We add to it afterwards and never replace it, so
   nothing breaks when Roblox changes its scripts. `EnableMouseLockOption` is off; the lock is ours and works on every device.
-- **Lock on:** 1.75 studs right and 0.3 up, eased, with a sphere test so it never enters a wall. Reticle: a small open square; it closes when
+- **Lock on:** 2.4 studs right and 1.1 up, eased, with a sphere test so it never enters a wall. Reticle: a small open square; it closes when
   somebody is in M1 range. Mouse in the middle. Left Shift by default; Left Ctrl can be added in the settings, R3 on gamepad, a button on touch.
   The state is remembered. When a menu opens or the window loses focus, the mouse is free; the lock comes back by itself.
 - **Follow:** 50 % of the head's movement (setting 0 to 1), so that leaps and falls are felt without making anyone sick.

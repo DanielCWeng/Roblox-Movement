@@ -43,7 +43,11 @@ local function reward(victim: Fighter, winner: Fighter?, assists: { Fighter })
 	end
 	local winning = by and Sessions.of(by)
 	if winner and winning and by ~= loser then
-		Progress.knockout(winning, winner.Character.Id, loser)
+		if loser then
+			Progress.knockout(winning, winner.Character.Id, loser)
+		else
+			Progress.partner(winning, winner.Character.Id)
+		end
 	end
 	for _, helper in assists do
 		if helper.Player and helper.Player ~= loser and Sessions.of(helper.Player) then
@@ -106,6 +110,7 @@ local function card(session: Session, victim: Fighter, winner: Fighter?): { [str
 		By = if winner and winner.Player then winner.Player.UserId else nil,
 		Fighter = if winner then winner.Id else nil,
 		ByName = if winner then winner.Name else "",
+		Left = if winner and not winner.State.dead then math.ceil(winner.State.hp) else nil,
 		Move = Blows.last(victim),
 		Damage = damage,
 		Moves = lines,

@@ -1,7 +1,8 @@
 --!strict
 --[[
-	KnockoutCard: you have been taken. By whom, what you say to that, what hurt most, one useful sentence, and three ways
-	on. "Again" comes by itself after three seconds; Change and Watch stop that clock. Behind it the camera goes slowly round the place.
+	KnockoutCard: you have been knocked out. By whom, what you say to that, how close it was, what hurt most, one useful
+	sentence, and three ways on. The big one, "Get even" if somebody did it, comes by itself after three seconds; Change and
+	Watch stop that clock. Behind it the camera goes slowly round the place.
 ]]
 
 local Box = require("./Kit/Box")
@@ -30,6 +31,7 @@ local Write = require("./Kit/Write")
 
 local SPAWN = Config.Game.Spawn
 local CAMERA = "Knockout"
+local CLOSE = 35 -- health the winner had left: up to here it was close
 local ORBIT = { Distance = 15, Height = 6, DegreesPerSecond = 7, EaseSeconds = 0.8 }
 
 local OWN_WORDS = 0.3 -- how often it is the character's own line
@@ -175,25 +177,31 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 			TextXAlignment = Enum.TextXAlignment.Center,
 			Size = UDim2.fromScale(1, 1),
 		})
-		local by = if knockout.By then People.called(knockout.By, knockout.ByName) else nil
+		-- Partners have a name but no player's id.
+		local by = if knockout.By then People.called(knockout.By, knockout.ByName) else knockout.ByName
+		local onward = if by then Words.GetEven else Words.Again
 		Write.fit(face, if by then Words.takenBy(by) else Words.Alone, 17, {
 			Font = "Display",
 			TextSize = if narrow then 24 else Look.Title,
 			Position = UDim2.fromOffset(16, if narrow then 8 else 14),
 			Size = UDim2.new(1, -140, 0, 38),
 		})
-		Write.line(face, Words.WhatHurt, {
-			TextSize = Look.Small,
-			TextColor3 = "Quiet",
-			Position = UDim2.fromOffset(16, head - 26),
-			Size = UDim2.new(1, -140, 0, 20),
-			Visible = #lines > 0 and not narrow, -- no room there for both
+		local left = if by then knockout.Left else nil
+		local isClose = left ~= nil and left <= CLOSE
+		Write.line(face, if left then Words.leftWith(left, isClose) else Words.WhatHurt, {
+			Name = "Left",
+			TextSize = if isClose then Look.Body else Look.Small,
+			TextColor3 = if isClose then "Flag" else "Quiet",
+			Position = UDim2.fromOffset(16, head - 28),
+			Size = UDim2.new(1, -140, 0, 22),
+			Visible = (left ~= nil or #lines > 0) and (isClose or not narrow),
 		})
 		Write.fit(face, lastWords, 12, {
 			Font = "Display",
 			TextSize = if narrow then 17 else 21,
 			Position = UDim2.fromOffset(16, if narrow then 38 else 62),
 			Size = UDim2.new(1, if narrow then -110 else -32, 0, if narrow then 22 else 28),
+			Visible = not (narrow and isClose), -- a phone has room for one of the two
 		})
 		hurt(face, lines, head)
 		if knockout.Tip then
@@ -237,7 +245,7 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 		})
 		local main = Tile.new({
 			Parent = face,
-			Text = Words.Again,
+			Text = onward,
 			Main = true,
 			TextSize = Look.Title,
 			AnchorPoint = Vector2.new(0, 1),
@@ -257,7 +265,7 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 			Parent = main.Face,
 		})
 		Motion.enter(whole, 0, Look.SlideFrom)
-		Focus.claim(root, Words.Again)
+		Focus.claim(root, onward)
 	end
 
 	maid:Add(clear)

@@ -43,13 +43,14 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 
 - **Up to 20 players**, everybody against everybody. Friends can hurt each other. Safe only: right after spawning, in menus that cover the picture (max. 30 s, not within 5 s after a hit), in scenes.
 - **K.O.:** goes to whoever did the most damage in the last 15 s; 20 damage or more is an assist. Leaving or resetting within 10 s of a hit is a K.O. for them.
-- **What the winner gets:** `#` badge, sound, +1, Pawns and XP small at the edge, 25 health. No forced pause. A finisher scene only if the K.O. move is one.
-- **What the loser gets:** 3 s. The K.O. card: by whom, with which move, how much damage each move did (three lines), one useful sentence (section 5). *Again* (big), *Change*, *Watch*. After 3 s it's *Again* by itself; the setting isn't needed because "Change" and "Watch" stop the clock.
+- **What the winner gets:** the word "K.O." slammed onto the picture with the name below ("Even" if they had taken you last), a push of the camera, three rising notes (`Screens/KnockoutStamp`, `Config.Feel.KnockoutMoment`), the `#` badge, +1, Pawns and XP small at the edge, 25 health. No forced pause. A finisher scene only if the K.O. move is one.
+- **What the loser gets:** 3 s. The K.O. card: by whom, how much health they had left (35 or less: "So close"), how much damage each move did (three lines), one useful sentence (section 5). *Get even* (big; *Again* if nobody did it), *Change*, *Watch*. Back in town the strip at the top and a sign on the edge of the screen lead to whoever it was, for 90 s (`Screens/Shared/Avenge`). After 3 s it's *Again* by itself; the setting isn't needed because "Change" and "Watch" stop the clock.
 - **Spawn:** the point farthest from other fighters of twelve, at least 45 studs from the nearest.
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
-- **Running away:** the chase dash. Healing starts only after 8 s without a fight.
-- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating. They only go for people they may hurt: nobody in the lesson, and nobody new while the lesson is on offer (12 s, or until they answer or hit somebody). One that somebody is hitting stays until they have left it alone for 4 s.
+- **Running away:** the chase dash. Healing starts after 6 s without a fight, 5 health a second: from 30 to 100 in 20 s.
+- **Alone on the server?** After 3 s with fewer than 3 players two sparring partners come out (names "Clockwork Bishop" and "Clockwork Rook") and look for you: they see 90 studs far, one of them at a time has a go at you, and after one of you has gone down the other waits 4 s. Hit the second and it joins in. They leave when the fourth player arrives.
+  How strong they are depends on you alone (`server/Modes/Ladder`, `Config.Practice.Sparring.Ladder`): everybody starts at First, a K.O. on one makes them a step stronger for you, a K.O. by one a step weaker. K.O.s on them count for tasks and pay 3 Pawns and 25 XP, less after five in ten minutes like everybody else; not for ranks, streaks or rating. They only go for people they may hurt: nobody in the lesson, and nobody new while the lesson is on offer (12 s, or until they answer or hit somebody). One that somebody is hitting stays until they have left it alone for 4 s.
 
 ## 5. After a K.O.: one useful sentence
 
@@ -100,28 +101,27 @@ The place is described in MAP.md. Rules here:
 
 ## 8. The tutorial
 
-Offered once, playable again from the menu any time. **60 s**, at the lone king, in the running world, with real buttons in the language of your device. Every step waits for you, offers help after 10 s, ends by itself after 40 s and can be skipped. One line of text at a time.
+Offered once, playable again from the menu any time. **60 s**, at the lone king, in the running world, with real buttons in the language of your device. Every step waits for you, offers help after 6 s, ends by itself after 25 s and can be skipped. One short line of text at a time, in words that need no chess. Only what a first fight needs: the lock and the parry are in the move list and in the advice of the loading screen.
 
 | Step | Line | Done when |
 |---|---|---|
-| Hit | "Hit him. Hold it." | 4 hits in a string |
-| Lock | "Press Shift. Now you look where you hit." (touch: the lock button; gamepad: R3) | Lock switched on |
-| AirJump | "Jump. And again, in the air." | A second jump |
-| Launch | "Again, and hold jump on the last one." | An uppercut |
-| Skill | "Your best trick is on 2." | THE ROOOOK! hits |
-| Block | "He hits back now. Hold F." | One hit blocked |
-| Parry | "Press F just before it lands." | One parry, or 4 tries ("That comes with time.") |
-| Escape | "When you're down: Q. It costs you clock." | One escape |
-| Awaken | "Your meter is full. G." | Awakened, then 10 s of fun with it |
+| Hit | "Punch the king 4 times" | 4 hits in a string |
+| AirJump | "Jump, and jump again in the air" | A second jump |
+| Skill | "Throw him with a skill" | THE ROOOOK! hits |
+| Launch | "Punch, and hold jump on punch 4" | An uppercut |
+| Block | "He hits back. Hold block" | One hit blocked |
+| Escape | "Knocked down? Dash to get up" | One escape |
+| Awaken | "Your bar is full. Awaken" | Awakened, then 7 s of fun with it |
 
-Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
+Then: "That's all you need. Go and find somebody to fight." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
 Every learner gets a king of their own on one of six spots of the Board. You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
 
 ## 9. What stays
 
+- **First steps** (`Config.Game.FirstSteps`, `server/Modes/FirstStepsSystem`): knock somebody out 50 Pawns, awaken 50, open your inside or play your ultimate 100, win as somebody else 50, beat a partner on the last step of the ladder 150. Each once, in any order; not in the lesson, a bay or a private server with changed rules. The strip at the top (`Screens/NextStep`) shows the first one that is open and points to the nearest partner. Today's tasks stay out of sight until four are done.
 - **Rank** from K.O.s: Pawn 0, Knight 50, Bishop 200, Rook 500, Queen 1000, King 2500, Grandmaster 10 000. Shown as a piece next to the name.
 - **Level** from XP; each one 100 Pawns. Level n → n + 1 costs 200 + 40 n: level 10 after about an evening. XP per K.O. 50, assist 20, duel 120 / 40, task 150. The same victim counts fully 5 times in 10 minutes, then a tenth.
-- **Three tasks a day**, the same for all, new at 00:00 UTC. 50 Pawns and 150 XP each, counted by the server, paid at once. K.O.s on sparring partners count, those in the Bays don't. No streak for coming back daily, no punishment for being away.
+- **Three tasks a day**, the same for all, new at 00:00 UTC. 50 Pawns and 150 XP each, counted by the server, paid at once. K.O.s on the partners in town count, those in the Bays don't. No streak for coming back daily, no punishment for being away.
 - **Titles:** four per character in their data files, plus the ranks and the four of `Config.Game.Titles`. One is worn over the name, in its colour.
   A character's plug-in reports with `Events.Deed`; those with `Duel = true` are counted by `server/Modes/Titles`.
 - **Boards in the Playing Hall and in the menu:** K.O.s, longest streak, duel rating, top 50 of all time, refreshed every 90 s; plus "this server".
@@ -157,8 +157,10 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | WorldTags | always | Name plates, health, badges, damage numbers, edge arrow to the crown |
 | Nearby | somebody one could ask or join | The key E over them: tap joins the emote, hold asks for a duel. On touch two tiles. With a gamepad one asks in the list of players |
 | Subtitles | always | Lines, scene titles, letterbox bars |
+| NextStep | Playing, until the first steps are done | One line: get even, or the next of the first steps; a sign on the edge of the screen shows the way |
+| KnockoutStamp | you knock somebody out in town | "K.O." or "Even", for 1.5 s; other big words wait |
 | Announce | events | Streaks, district names (first time only), Express warning, ends of domains |
-| Toasts | events | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
+| Toasts | events, not over the title | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
 | Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
@@ -194,15 +196,15 @@ Nothing may need a mouse: with a gamepad alone every screen can be opened, used 
 
 | We say | not |
 |---|---|
-| K.O., "takes" | kill, killed, dead |
-| Eval, meter; full = M1 | ultimate, energy |
+| K.O., "got you" | kill, killed, dead |
+| Eval, the tall bar; full = MAX (M1 is a punch to everybody but a chess player) | ultimate, energy |
 | Awaken | transform |
 | "Set the board." | any call from an anime |
 | Domain only in code and docs; in the game "the inside", or its name | domain expansion |
 | Chess clock, escape | evasive |
 | Pawns | cash, coins |
 | Lesson | tutorial |
-| Again | respawn |
+| Again, Get even | respawn |
 | Shake hands | accept |
 
 Buttons are verbs in sentence case. Numbers as digits. No exclamation mark except where a character speaks or a badge does. Errors say what you can do. All text in English for now, collected in data files and `Screens/Words.luau` so that it can be translated.
@@ -217,7 +219,8 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Profile, ProfileSafe | What this player may see of `Config.Game.NewProfile`; false = nothing is saved |
 | Players | One row per player; sent on change, at most once a second |
 | Character | The one played now or next |
-| Knockout | Last K.O. against me: By (user id, nil if it wasn't a player), Fighter (id), ByName, Move, Damage, ReadyAt, `Moves` (three lines), `Tip` |
+| Knockout | Last K.O. against me: By (user id, nil if it wasn't a player), Fighter (id), ByName, Left (their health), Move, Damage, ReadyAt, `Moves` (three lines), `Tip` |
+| Rung | How strong the partners in town are for me: a step of `Config.Practice.Sparring.Ladder` |
 | FreeAt | Server time from which one isn't in a fight any more: changing, watching, menus that protect |
 | Duel, Requests | Section 6; Duel also has OpponentName, Board, Round, Rated, SuddenDeath, Partner. Requests: incoming, oldest first, with Character and Rating |
 | Muted | User ids whose requests I don't want to hear, for this visit |
@@ -231,7 +234,7 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Passes | Those that exist, bought or not |
 | Closing | Server time at which this server stops |
 
-Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?, Id, Name}, `Secret` {Id, Found, Of}, `Badge` {Id, Name}, `Streak` {Name, Count}, `Crown` {Name, On}, `Offer` {} (tutorial), `Error` {Text}. Reasons of `Rewards`: Knockout, Assist, Bounty, DuelWin, DuelLoss, Task, LevelUp, Secret, Tutorial, FirstDay, Bought. `Streak` and `Crown` also carry UserId.
+Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?, Id, Name}, `Secret` {Id, Found, Of}, `Badge` {Id, Name}, `Streak` {Name, Count}, `Crown` {Name, On}, `Offer` {} (tutorial), `Error` {Text}. Reasons of `Rewards`: Knockout, Partner, FirstStep, Assist, Bounty, DuelWin, DuelLoss, Task, LevelUp, Secret, Tutorial, FirstDay, Bought. `Streak` and `Crown` also carry UserId.
 
 **Requests with `ClientState.ask(name, value)`.** The server answers with changed fields or an `Error` toast. Unknown names and impossible wishes are ignored.
 

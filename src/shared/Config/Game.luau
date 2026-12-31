@@ -119,6 +119,7 @@ Game.Duel = {
 Game.Xp = {
 	Knockout = 50,
 	Assist = 20,
+	Partner = 25, -- a partner made of clockwork; counts fully as often as the same player does
 	DuelWin = 120,
 	DuelLoss = 40,
 	Task = 150,
@@ -132,6 +133,7 @@ Game.Xp = {
 Game.Pawns = {
 	Knockout = 5,
 	Assist = 2,
+	Partner = 3,
 	DuelWin = 15,
 	DuelLoss = 5,
 	Task = 50,
@@ -155,6 +157,18 @@ Game.Tasks = {
 	{ Id = "Streak", Text = "Reach a streak of 4", Goal = 4 },
 }
 Game.TasksPerDay = 3
+
+--[[
+	The first evening: something to go for from the first minute on, one after the other in the strip at the top. Each is
+	done once and paid once, in any order. Today's tasks only show up when these are over. The words: Screens/Words.
+]]
+Game.FirstSteps = {
+	{ Id = "Knockout", Pawns = 50 },
+	{ Id = "Awaken", Pawns = 50 },
+	{ Id = "Inside", Pawns = 100 },
+	{ Id = "Another", Pawns = 50 }, -- a K.O. with a second character
+	{ Id = "Strongest", Pawns = 150 }, -- a K.O. against a partner on the last step of the ladder
+}
 
 --[[
 	The Pawn Shop sells the things in Config.Goods for Pawns, the currency you earn by playing. What costs Robux has no
@@ -214,42 +228,42 @@ Game.MenuSafe = { AfterCombatSeconds = 5, MaxSeconds = 30, AgainAfterSeconds = 2
 -- Hardly anybody here: partners walk round the Board until enough people have come.
 Game.LonelyServer = {
 	FewerThan = 3,
-	AfterSeconds = 20,
+	AfterSeconds = 3, -- nobody should stand on an empty board and wonder what this is
 	LeaveAt = 4,
+	-- How strong they are depends on whom they fight: Modes/Ladder.
 	Partners = {
-		{ Name = "Clockwork Bishop", Character = "Gotham", Difficulty = "Easy", At = { -30, 0 } },
-		{ Name = "Clockwork Rook", Character = "Magnus", Difficulty = "Normal", At = { 30, 0 } },
+		{ Name = "Clockwork Bishop", Character = "Gotham", At = { -30, 0 } },
+		{ Name = "Clockwork Rook", Character = "Magnus", At = { 30, 0 } },
 	},
 }
 
 -- The lesson (GAME.md, section 8). Every learner has a king of their own on one of the Spots, and nobody else can interfere.
 Game.Tutorial = {
 	OfferSeconds = 12,
-	HelpAfterSeconds = 10,
-	MaxSecondsPerStep = 40,
+	HelpAfterSeconds = 6,
+	MaxSecondsPerStep = 25,
 	PauseSeconds = 1, -- between two steps
 	FarewellSeconds = 3,
 	KingStuds = 9, -- in front of the learner
 	LeaveStuds = 70, -- from the spot: whoever walks off has had enough
 	HealBelow = 0.5, -- share of health at which the learner is patched up
 	Character = "Gotham",
-	Spots = { { 0, -14 }, { -36, -14 }, { 36, -14 }, { -36, 22 }, { 36, 22 }, { 0, 30 } },
-	-- Goal: how often. The king does what Dummy says; Tries: so many failures are enough.
+	-- Straight behind the last one stands the town's own king: two of them in one line look like a mistake.
+	Spots = { { -36, 22 }, { 36, 22 }, { -36, -14 }, { 36, -14 }, { 0, 30 }, { 0, -14 } },
+	-- Goal: how often. The king does what Dummy says. Only what a first fight needs: the lock and the parry are for later.
 	Steps = {
 		{ Id = "Hit", Goal = 4, Dummy = "Stand" },
-		{ Id = "Lock", Goal = 1, Dummy = "Stand" },
 		{ Id = "AirJump", Goal = 1, Dummy = "Stand" },
-		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
 		{ Id = "Skill", Goal = 1, Dummy = "Stand" },
+		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
 		{ Id = "Block", Goal = 1, Dummy = "Hit back" },
-		{ Id = "Parry", Goal = 1, Dummy = "Hit back", Tries = 4 },
 		{ Id = "Escape", Goal = 1, Dummy = "Stand" },
 		{ Id = "Awaken", Goal = 1, Dummy = "Stand" },
-	} :: { { Id: string, Goal: number, Dummy: string, Tries: number? } },
+	} :: { { Id: string, Goal: number, Dummy: string } },
 	SkillMove = "TheRook",
 	KnockDownEverySeconds = 3.5, -- in "Escape"
 	KnockDown = { Damage = 2, Down = 90, Launch = { Distance = 10, Height = 4 } },
-	FunSeconds = 10, -- awakened, at the end
+	FunSeconds = 7, -- awakened, at the end
 }
 
 Game.Roster = { EverySeconds = 1 }
@@ -293,6 +307,8 @@ Game.NewProfile = {
 	Wheel = { "Wave", "Bow", "Clap", "Handshake" },
 	Tasks = { Day = 0, Progress = {} :: { [string]: number }, Paid = {} :: { string } },
 	Badges = {} :: { string },
+	FirstSteps = {} :: { string }, -- of Game.FirstSteps, by id
+	FirstWith = "", -- the character of the first K.O.
 	Secrets = {} :: { string },
 	Receipts = {} :: { string }, -- purchases that have been paid out; never sent to the client
 	Settings = {} :: { [string]: any },

@@ -283,6 +283,7 @@ local function expand(windUp: WindUp)
 		return
 	end
 	EvalBar.domainOpened(owner.Eval)
+	Awakenings.tell(owner) -- the key for it goes from their screen
 	local state = Domains.create(owner, victims, windUp.Room, scene.Origin, owner.Arena)
 	state.Scene = scene
 	scene.Ended = function(reason)

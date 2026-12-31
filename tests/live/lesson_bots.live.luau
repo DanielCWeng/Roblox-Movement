@@ -10,7 +10,7 @@ return function(T)
 	local function town(guests: number, set: { string }?): (any, { any })
 		local settings = table.clone(set or {})
 		table.insert(settings, "Game.LonelyServer.AfterSeconds=0")
-		local crowd = Crowd.new({ guests = guests, lonely = true, set = settings })
+		local crowd = Crowd.new({ guests = guests, lonely = true, map = true, set = settings })
 		for _, guest in crowd.guests do
 			guest:ask("Begin")
 		end

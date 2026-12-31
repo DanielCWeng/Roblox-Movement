@@ -30,15 +30,24 @@ type Skill = SparringBrain.Skill
 export type Partner = {
 	Fighter: Fighter,
 	Brain: SparringBrain.Brain,
-	Rival: Fighter?, -- the only one it fights; nil: whoever comes near
 	Target: Fighter?,
 	Home: CFrame,
 	Swings: number,
 	Seen: Vector3, -- where it thinks its opponent is
 	AgainFor: number, -- the cast whose second press has been made
+	Manner: Manner,
+	ProvokedBy: Fighter?, -- hit while it was waiting for its turn
+	ProvokedAt: number,
+}
+
+export type Manner = {
+	Rival: Fighter?, -- the only one it fights; nil: whoever comes near
+	DifficultyFor: ((opponent: Fighter) -> string)?,
+	Roams: boolean?, -- comes to people instead of waiting for them, and lets another partner finish first
 }
 
 local RULES = Config.Practice.Sparring
+local ROAMING = RULES.Roaming
 local FPS = 60
 local AWAKEN_FROM = 60 -- studs: an awakening needs nobody near
 local ESCAPE = Config.Feel.Clock
@@ -47,25 +56,47 @@ local Partner = {}
 
 local attacks: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any -- how many moves everybody has started
 
+-- Those who roam: whom each has taken on, and until when somebody who has just won is left alone.
+local taken: { [Fighter]: Fighter? } = {}
+local breathUntil: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any
+
 Events.MoveStarted:Connect(function(cast)
 	attacks[cast.Fighter] = (attacks[cast.Fighter] or 0) + 1
 end)
+Events.KnockedOut:Connect(function(victim, winner)
+	if winner and winner.Player and not victim.Player then
+		breathUntil[winner] = os.clock() + ROAMING.BreathSeconds
+	end
+end)
 
-function Partner.new(fighter: Fighter, difficulty: string, home: CFrame, rival: Fighter?): Partner
+function Partner.new(fighter: Fighter, difficulty: string, home: CFrame, manner: Manner?): Partner
 	local partner: Partner = {
 		Fighter = fighter,
 		Brain = SparringBrain.new(RULES, difficulty),
-		Rival = rival,
+		Manner = manner or {},
+		ProvokedBy = nil,
+		ProvokedAt = -math.huge,
 		Target = nil,
 		Home = home,
 		Swings = 0,
 		Seen = home.Position,
 		AgainFor = 0,
 	}
+	if partner.Manner.Roams then
+		fighter.Model:SetAttribute("Roams", true) -- the signs that lead to partners know them from those in the bays by it
+	end
 	fighter.Maid:Connect(Events.MoveStarted, function(cast)
 		if cast.Fighter == fighter and MoveClass.of(cast.MoveId) == "M1" then
 			partner.Swings += 1
 		end
+	end)
+	fighter.Maid:Connect(Events.HitLanded, function(blow)
+		if blow.Victim == fighter then
+			partner.ProvokedBy, partner.ProvokedAt = blow.Attacker, os.clock()
+		end
+	end)
+	fighter.Maid:Add(function()
+		taken[fighter] = nil
 	end)
 	return partner
 end
@@ -85,18 +116,38 @@ local function mayTarget(partner: Partner, other: Fighter): boolean
 		and (Rules.MayFight == nil or Rules.MayFight(own, other)) -- the lesson: nobody to swing at
 end
 
+-- May a partner that roams take this one on now? Two at once would be no fun for anybody new, and neither is no pause at all.
+local function isMyTurn(partner: Partner, other: Fighter): boolean
+	if (other.Root.Position - partner.Home.Position).Magnitude > ROAMING.LeashStuds then
+		return false
+	elseif partner.ProvokedBy == other and os.clock() - partner.ProvokedAt < ROAMING.ProvokedSeconds then
+		return true
+	elseif os.clock() < (breathUntil[other] or 0) then
+		return false
+	end
+	for own, target in taken do
+		if target == other and own ~= partner.Fighter then
+			return false
+		end
+	end
+	return true
+end
+
 local function choose(partner: Partner): Fighter?
-	local own, rival, old = partner.Fighter, partner.Rival, partner.Target
+	local own, rival, old = partner.Fighter, partner.Manner.Rival, partner.Target
+	local roams = partner.Manner.Roams == true
 	if rival then
 		return if mayTarget(partner, rival) then rival else nil
-	elseif old and mayTarget(partner, old) then
-		if (old.Root.Position - own.Root.Position).Magnitude < RULES.StopDistanceStuds then
+	elseif old and mayTarget(partner, old) and (not roams or isMyTurn(partner, old)) then
+		local most = if roams then ROAMING.SightStuds else RULES.StopDistanceStuds
+		if (old.Root.Position - own.Root.Position).Magnitude < most then
 			return old
 		end
 	end
 	-- Only people. Two partners would fight each other until the server closes.
-	for _, near in Fighters.near(own.Arena, own.Root.Position, RULES.SightStuds) do
-		if near.Player and mayTarget(partner, near) then
+	local sight = if roams then ROAMING.SightStuds else RULES.SightStuds
+	for _, near in Fighters.near(own.Arena, own.Root.Position, sight) do
+		if near.Player and mayTarget(partner, near) and (not roams or isMyTurn(partner, near)) then
 			return near
 		end
 	end
@@ -302,7 +353,12 @@ function Partner.step(partner: Partner, dt: number)
 	if target ~= partner.Target then
 		Partner.rest(partner)
 		partner.Target = target
+		taken[own] = if partner.Manner.Roams then target else nil
 		if target then
+			local difficultyFor = partner.Manner.DifficultyFor
+			if difficultyFor then
+				partner.Brain.diff = RULES.Difficulties[difficultyFor(target)]
+			end
 			partner.Seen = target.Root.Position
 			partner.Brain.lastAttackSerial = attacks[target] or 0
 			partner.Brain.punishedSerial = attacks[target] or 0
@@ -310,7 +366,7 @@ function Partner.step(partner: Partner, dt: number)
 		end
 	end
 	if not target then
-		if not partner.Rival then
+		if not partner.Manner.Rival then
 			Driver.home(own, partner.Home, RULES.HomeToleranceStuds)
 		end
 		return

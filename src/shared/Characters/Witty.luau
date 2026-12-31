@@ -39,7 +39,7 @@ return Types.character({
 			AdaptPerRepeat = 0.25,
 			AdaptMax = 0.6,
 			HurtsSummonerWithin = 6,
-			SummonerDamage = 3,
+			SummonerDamage = 1.5,
 		},
 	},
 	Domain = {

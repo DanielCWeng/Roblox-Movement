@@ -47,7 +47,7 @@ function Stairs.sloped(
 	)
 end
 
--- The steps and the boards under them. onFloor: the last step is the floor they lead to; a landing only begins behind it.
+-- The steps and the boards under them. onFloor: the last step is the floor they lead to; a landing or a corridor only begins behind it.
 function Stairs.steps(bench: Bench, count: number, onFloor: boolean)
 	for i = 1, if onFloor then count - 1 else count do
 		bench:block(

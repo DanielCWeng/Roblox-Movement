@@ -1,5 +1,6 @@
 --!nonstrict
--- Hikaru's second jump: he is a crouch, and in the next picture he is a line further up. What stays below is the crouch.
+-- Hikaru's second jump: he is a crouch, and in the next picture he is a line further up. What stays below is
+-- how he was before.
 
 local Clip = require("../../../Anim/Clip")
 local Posture = require("../../../Anim/Posture")

@@ -5,8 +5,8 @@ local ClientTypes = require("../../../ClientTypes")
 local Hands = require("../../../Moves/Hands")
 local Marble = require("../Marble")
 
-local SIDE, STAYS = 2.3, 0.42 -- studs, seconds
-local SECOND_AFTER = 14 -- frames: when the left foot comes down in his pose
+local SIDE, STAYS = 2.7, 0.4 -- studs, seconds
+local SECOND_AFTER = 8 -- frames: when the left foot comes down in his pose
 local UNDER = Vector3.new(0, -0.3, 0) -- a tile is as thick as this
 
 local function step(cue: ClientTypes.Cue, at: Vector3, beside: number, color: Color3)

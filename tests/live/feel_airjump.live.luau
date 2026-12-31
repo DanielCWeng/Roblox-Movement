@@ -183,12 +183,28 @@ return function(T: any)
 			T.eq(count(other.a, "AirJump", other.b.fighter), 0, "out of a stun")
 			clean(other)
 		end)
-		T.it("in the recovery of a slam, but out of a light punch", function()
+	end)
+
+	T.describe("with the punches", function()
+		T.it("the recovery of a light one may be left with it", function()
 			local light = new(SLOW)
 			light.a:script("0.1 Space, 0.12 M1, 0.45 Space")
 			light:run(1.4)
-			T.eq(jumps(light), 1, "after a light punch")
+			T.eq(jumps(light), 1)
 			clean(light)
+		end)
+		T.it("the slam reaches the floor from as high as both jumps go, and has to be waited out", function()
+			for _, line in LINES do
+				local o = table.clone(line[2])
+				o.distance = 4.5
+				local duel = new(o)
+				local a, b = duel.a, duel.b
+				a:script("0.1 M1:1.0, 1.16 Space, 1.38 Space, 1.66 M1, 1.95 Space")
+				duel:run(2.6)
+				T.truthy(b.fighter.State.hp <= 100 - 3 - 3 - 4 - 4, `the slam missed: {b.fighter.State.hp} left`)
+				T.eq(jumps(duel), 1)
+				T.eq(count(a, "Correct"), 0, "A was put back")
+			end
 		end)
 	end)
 

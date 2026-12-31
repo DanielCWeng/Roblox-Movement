@@ -1,5 +1,5 @@
 --!strict
--- He leaves his own crouch behind, the square under it stays lit, and an arrow says where he went: it was a premove.
+-- He leaves himself behind, the square under that one stays lit, and an arrow says where he went: it was a premove.
 
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
@@ -10,6 +10,7 @@ local Timeline = require("../../../Fx/Timeline")
 
 local STAYS = 0.36 -- seconds
 local SQUARE = 3.4
+local HEAD = Vector3.new(0, 3.6, 0)
 local LINES = { -0.7, 0, 0.7 } -- beside the middle of the body
 
 local function square(at: Vector3)
@@ -24,13 +25,13 @@ end
 local function airJump(cue: ClientTypes.Cue)
 	local feet = cue.At.Position
 	square(feet)
-	cue:Wait(1) -- until he has crouched
-	Fx.afterimage(cue.Body, Look.Mint, STAYS)
-	cue:Wait(3)
+	Fx.afterimage(cue.Body, Look.Mint, STAYS) -- still as he was: arms and legs apart make the better outline
+	cue:Wait(4)
 	local now = Hands.feet(cue.Body)
 	for i, side in LINES do
 		local lift = (cue.At * CFrame.new(side, 0, 0)).Position - feet
-		Look.line(feet + lift, now + lift + Vector3.new(0, 1.5, 0), if i == 2 then 0.22 else 0.1, 0.24, Look.Mint)
+		-- From the shoulders of the one below to the feet of the one above.
+		Look.line(feet + lift + HEAD, now + lift + HEAD, if i == 2 then 0.2 else 0.1, 0.2, Look.Mint)
 	end
 	local way: Vector3 = cue.Data.Direction
 	if way.Magnitude > 0.1 then

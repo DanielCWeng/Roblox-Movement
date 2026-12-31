@@ -19,7 +19,7 @@ local function airJump(cue: ClientTypes.Cue)
 		local shut = math.clamp((frame - HOLDS) / SHUTS, 0, 1)
 		local open = math.clamp((frame + 1) / 3, 0, 1)
 		-- Thin over his own camera, so that he sees where he is going.
-		beam.Place(Hands.feet(cue.Body), WIDE * open * (1 - 0.9 * shut), if cue.Mine then 0.35 else 0.15)
+		beam.Place(Hands.feet(cue.Body), WIDE * open * (1 - 0.9 * shut), if cue.Mine then 0.6 else 0.35)
 		local at = CFrame.new(from) * CFrame.Angles(0, frame * 0.14, 0)
 		wide.Place(at, 1.2 + 1.6 * (1 - (1 - t) ^ 3), 0.28 * (1 - t) + 0.02, 0.1 + 0.8 * t * t)
 		narrow.Place(at, 1.8 * (1 - t) + 0.1, 0.16, 0.2 + 0.7 * t * t)

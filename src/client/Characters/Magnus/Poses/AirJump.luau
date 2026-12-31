@@ -41,10 +41,10 @@ local COMES_DOWN = climbs({ 6, 12, -2, 0, 0.1, 0 }, {
 return {
 	AirJump = clip(36, {
 		{ 0, FIRST },
-		{ 5, ON_IT, "Out" },
-		{ 9, ON_IT, "Linear" },
-		{ 16, SECOND, "InOut" },
-		{ 21, SECOND, "Linear" },
+		{ 4, ON_IT, "Out" },
+		{ 6, ON_IT, "Linear" },
+		{ 11, SECOND, "InOut" },
+		{ 18, SECOND, "Linear" },
 		{ 36, COMES_DOWN, "InOut" },
 	}, { Faces = { { 0, "Calm" }, { 6, "Smug" }, { 36, "Calm" } } }),
 }

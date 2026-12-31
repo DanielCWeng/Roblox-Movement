@@ -4,6 +4,7 @@ local fs = require("@lune/fs")
 
 local AirJump = require("../../src/shared/Core/AirJump")
 local Feel = require("../../src/shared/Config/Feel")
+local Punches = require("../../src/shared/Core/Punches")
 local RiseAllowance = require("../../src/shared/Core/RiseAllowance")
 local Roster = require("../Roster")
 
@@ -135,6 +136,31 @@ return function(T)
 			RiseAllowance.lift(state, 0, 14)
 			T.eq((rise(state, 0, 0.5, 14)), "Fine")
 		end)
+	end)
+
+	T.it("light punches may be left with it, what ends in the air has to be waited out", function()
+		for id, character in Roster.All do
+			for _, name in { "M1_1", "M1_2", "M1_3" } do
+				T.eq(Punches.get(character, name).AirJump, true, `{id} {name}`)
+			end
+			for _, name in { "M1_4", "M1_Uppercut", "M1_Downslam", "DashStrike" } do
+				T.falsy(Punches.get(character, name).AirJump, `{id} {name}`)
+			end
+			for name, move in character.Moves do
+				T.falsy(move.AirJump, `{id} {name}: say so in the docs if a skill may`)
+			end
+		end
+	end)
+	T.it("the slam reaches the floor from as high as both jumps go", function()
+		for id, character in Roster.All do
+			local slam = Punches.get(character, "M1_Downslam")
+			local dive
+			for _, motion in slam.Motion do
+				dive = if motion.Kind == "Dive" then motion else dive
+			end
+			local studs = dive.Speed * (slam.Active + slam.Startup + 1 - dive.At) / 60
+			T.truthy(studs >= RULES.First + RULES.Second, `{id}: {studs} studs`)
+		end
 	end)
 
 	T.it("every character has a second jump of their own: a pose, something under the feet, a sound", function()

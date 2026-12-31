@@ -99,26 +99,33 @@ The place is described in MAP.md. Rules here:
 - **Whom you can hurt there:** the dummy and the partner. Another player only when both have asked to practise together. Running in from a fight protects nobody: it counts once others have left you alone for 5 s.
 - The three options belong to the player, not to the Bay, and end at its edge.
 
-## 8. The tutorial
+## 8. Learning to fight
 
-Offered once, playable again from the menu any time. **60 s**, at the lone king, in the running world, with real buttons in the language of your device. Every step waits for you, offers help after 6 s, ends by itself after 25 s and can be skipped. One short line of text at a time, in words that need no chess. Only what a first fight needs: the lock and the parry are in the move list and in the advice of the loading screen.
+**The first combo.** Each character has one combo that somebody new learns first: three punches, a skill that holds, three punches, a skill that ends it. `Core/FirstCombo` finds it in the character's numbers: the skill in the middle must leave time for the next punch, the last one knocks down hardest, and neither may need a second press, a target, a guess or patience. Without a skill that holds it is the short one: three punches and the skill that ends it. Change a kit and the combo follows; a field `FirstCombo = { "P1", ... }` in the character's data says it by hand. It stands first on the page of moves too.
+
+**Coach** (`Screens/Coach`, `Shared/ComboCoach`, `Core/ComboCue`; numbers: `Config.Game.Coach`). Over the health bar lie the pieces of that combo with their keys. What has landed is green, what comes next has a brass frame, and **at the moment its press would land, the button itself lights up**: the tile on the skill bar turns white and jumps, on a phone the round button does. It lights 12 frames early, since a press is held that long, and never when the blow would come too late or reach nobody.
+It is there with each character until the combo has landed three times or ten fights are over, not in duels, not while awakened. The server counts (`Modes/Combos`, profile field `Combos`). "Show me my first combo" in the settings switches it off.
+
+**The lesson.** Offered once, playable again from the menu any time. **Half a minute, a minute at most**, at the lone king, in the running world, as whoever you are, with real buttons in the language of your device. Every step offers help after 6 s and ends by itself after 14 s. **One press on Skip ends all of it.** Whoever says "I know how this goes" gets the coach all the same: it is where the combo is really learned.
 
 | Step | Line | Done when |
 |---|---|---|
-| Hit | "Punch the king 4 times" | 4 hits in a string |
-| AirJump | "Jump, and jump again in the air" | A second jump |
-| Skill | "Throw him with a skill" | THE ROOOOK! hits |
-| Launch | "Punch, and hold jump on punch 4" | An uppercut |
+| Hit | "Punch the king 3 times" | 3 hits in a string |
+| Chain | "3 punches, then this skill" | The skill follows them (left out where the combo is a short one) |
+| Combo | "All of it: press what lights up" | The whole combo |
 | Block | "He hits back. Hold block" | One hit blocked |
-| Escape | "Knocked down? Dash to get up" | One escape |
-| Awaken | "Your bar is full. Awaken" | Awakened, then 7 s of fun with it |
 
-Then: "That's all you need. Go and find somebody to fight." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
-Every learner gets a king of their own on one of six spots of the Board; a brass arrow hangs over that one (`Screens/Shared/OverHead`), and once he is out of sight a sign on the edge of the screen says where he is (`Shared/Pointer`). You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
+What somebody has already shown isn't asked again: whoever goes straight on after the third punch has done three steps at once. The second jump, the escape, the uppercut and the awakening are not in it any more: the strip of first steps, the advice of the loading screen and the K.O. card tell those when they matter.
+Then: "That's all you need. Now do it to somebody who hits back." 150 Pawns and a badge for whoever stays to the end. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. No cooldowns while it lasts. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
+Every learner gets a king of their own on one of six spots of the Board; a brass arrow hangs over that one (`Screens/Shared/OverHead`), and once he is out of sight a sign on the edge of the screen says where he is (`Shared/Pointer`). A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
+
+**The first partner** (difficulty First, `Core/SparringBrain`). After its string it is out of breath: it stands bent over for 1.6 s where it is, and "Your turn" hangs over it. Somebody who throws one string after the other without a skill that lands gets blocked more and more often (8 %, up to 68 % from the eighth punch on), and the answer is a short string of two punches. A skill that lands makes it forget that. Easy does the same, less of it.
+
+**What isn't on the screen yet** (`Screens/Shared/Newcomer`). Until the first K.O. of one's life these stay away: the chess clock, the dash tile, the Eval bar, the special and the passive, the lock button on touch, the tiles Players and Emotes, good news, the purse. Each comes the moment it first matters: the clock when one lies on the floor, the bar when it is a third full, the special once a combo has landed.
 
 ## 9. What stays
 
-- **First steps** (`Config.Game.FirstSteps`, `server/Modes/FirstStepsSystem`): knock somebody out 50 Pawns, awaken 50, open your inside or play your ultimate 100, win as somebody else 50, beat a partner on the last step of the ladder 150. Each once, in any order; not in the lesson, a bay or a private server with changed rules. The strip at the top (`Screens/NextStep`) shows the first one that is open and points to the nearest partner. Today's tasks stay out of sight until four are done.
+- **First steps** (`Config.Game.FirstSteps`, `server/Modes/FirstStepsSystem`): land one combo on somebody who fights back 50 Pawns, knock somebody out 50 Pawns, awaken 50, open your inside or play your ultimate 100, win as somebody else 50, beat a partner on the last step of the ladder 150. Each once, in any order; not in the lesson, a bay or a private server with changed rules. The strip at the top (`Screens/NextStep`) shows the first one that is open and points to the nearest partner. Today's tasks stay out of sight until four are done.
 - **Rank** from K.O.s: Pawn 0, Knight 50, Bishop 200, Rook 500, Queen 1000, King 2500, Grandmaster 10 000. Shown as a piece next to the name.
 - **Level** from XP; each one 100 Pawns. Level n → n + 1 costs 200 + 40 n: level 10 after about an evening. XP per K.O. 50, assist 20, duel 120 / 40, task 150. The same victim counts fully 5 times in 10 minutes, then a tenth.
 - **Three tasks a day**, the same for all, new at 00:00 UTC. 50 Pawns and 150 XP each, counted by the server, paid at once. K.O.s on the partners in town count, those in the Bays don't. No streak for coming back daily, no punishment for being away.
@@ -173,6 +180,8 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Watch | Watching | Name, vitals small, next/previous, Back in |
 | Training | board in the bay, menu | Section 7. FrameBar: the last two moves as strips of wind-up, hits and recovery, and who is free first |
 | Lesson | tutorial | One line, key picture, progress in squares, skip |
+| Coach | the first fights with a character | Section 8: its first combo, and what to press now |
+| Combo | two hits and more | Hits and damage on the right; the big word for a combo that landed |
 | Tasks, Titles, Boards | menu | Lists |
 | Shop | menu | The shelf with your own figure. Everything can be tried on before buying; one brass button does whatever can be done with the thing now. Prices in Robux appear only for products that have an id |
 | EmoteWheel | B | Nine squares with you as the king in the middle. Hold B, point, let go; or tap and choose in peace |
@@ -260,7 +269,7 @@ Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?
 | SparringCharacter | character id | same |
 | TrainingOption | "NoCooldowns", "FullMeter", "EndlessAwakening" (switches) | In a bay |
 | PracticeTogether | | In a bay with another player |
-| Lesson | "Start", "Skip", "Stop" | Not in a duel |
+| Lesson | "Start", "Stop" (also: no, thank you) | Not in a duel |
 | Emote | id | Alive, owned, not in a fight move |
 | JoinEmote | fighter id | Within 8 studs |
 | WheelSet | "slot:id", e.g. "3:Think" | Owned |

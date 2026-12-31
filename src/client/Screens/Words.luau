@@ -200,7 +200,7 @@ end
 function Words.coachWaits(seconds: number): string
 	return `Combo back in {seconds}`
 end
-Words.ComboStamp = "Combo!"
+Words.ComboStamp = "Combo"
 function Words.comboDamage(damage: string): string
 	return `{damage} damage`
 end
@@ -467,7 +467,7 @@ Words.LessonOffer = "New here? Learn to fight"
 Words.ShowMe = "Show me"
 Words.KnowHow = "I know how this goes"
 Words.Skip = "Skip"
-Words.YourTurn = "Your turn!" -- over a partner who is out of breath
+Words.YourTurn = "Your turn" -- over a partner who is out of breath
 Words.StepDone = "That's it."
 Words.StepGaveUp = "That comes with time."
 Words.EndLesson = "End lesson"

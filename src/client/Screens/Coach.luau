@@ -1,8 +1,8 @@
 --!strict
 --[[
 	Coach: the first combo of a character over the health bar, in the first fights only: punches, a skill, punches, a skill,
-	each with its key. What has landed is green, what comes next has a brass frame, and at the moment its press would land it
-	turns to brass and jumps. Shared/ComboCoach knows how far it is.
+	each with its key. What has landed is green, what comes next has a brass frame, and at the moment its press would land
+	the frame turns white and thick, its key brass, and it jumps, together with the button itself. Shared/ComboCoach knows how far it is.
 ]]
 
 local Box = require("./Kit/Box")
@@ -26,7 +26,7 @@ local Write = require("./Kit/Write")
 
 -- One square: several punches in a row share one, with a pip for each.
 type Group = { Step: string, From: number, To: number }
-type Square = { Group: Group, Face: Frame, Edge: Frame, Scale: UIScale, Pips: { Frame }, Ink: Theme.Tint }
+type Square = { Group: Group, Face: Frame, Edge: Frame, Key: Frame?, Scale: UIScale, Pips: { Frame }, Ink: Theme.Tint }
 
 local TIMES = Config.Game.Coach.Times
 local SQUARE, GAP = 50, 14
@@ -35,6 +35,7 @@ local PIP = 9
 local TEXT = 104 -- to the left of the squares
 local WAITING = 0.3 -- how see-through the line gets while a skill of it is cooling down
 local POP = 1.3
+local LIT_LINE = 5 -- the frame of a square that lights up
 
 local Coach = { Order = Look.Layers.Hud }
 
@@ -104,7 +105,7 @@ local function square(parent: Frame, character: any, group: Group, x: number, si
 		Size = if isPunch then 24 else 36,
 		Parent = face,
 	}, { Paper = "Ivory", Main = if isPunch then "Ivory" else colors.Main, Accent = colors.Accent })
-	KeyCap.of(ComboWalk.button(character, group.Step) or "M1", {
+	local key = KeyCap.of(ComboWalk.button(character, group.Step) or "M1", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromOffset(4, 2),
 		TextSize = Look.Tiny,
@@ -116,6 +117,7 @@ local function square(parent: Frame, character: any, group: Group, x: number, si
 		Group = group,
 		Face = face,
 		Edge = whole:FindFirstChild("Edge") :: Frame,
+		Key = key,
 		Scale = Make("UIScale", { Parent = whole }),
 		Pips = pipsOf(face, group.To - group.From + 1),
 		Ink = colors.Ink,
@@ -127,14 +129,21 @@ local function paint(squares: { Square }, done: number, broke: number?, isLit: b
 	for _, one in squares do
 		local group = one.Group
 		local isNext = next >= group.From and next <= group.To
-		one.Face.BackgroundColor3 =
-			Theme.color(if done >= group.To then "Mint" elseif isNext and isLit then "Brass" else one.Ink)
-		one.Edge.BackgroundColor3 =
-			Theme.color(if isNext and broke == next then "Flag" elseif isNext then "Brass" else "Ebony")
+		local lit = isNext and isLit
+		local line = if lit then LIT_LINE else Look.Line
+		one.Face.Position = UDim2.fromOffset(line, line)
+		one.Face.Size = UDim2.new(1, -2 * line, 1, -2 * line)
+		one.Face.BackgroundColor3 = Theme.color(if done >= group.To then "Mint" else one.Ink)
+		one.Edge.BackgroundColor3 = Theme.color(
+			if lit then "Ivory" elseif isNext and broke == next then "Flag" elseif isNext then "Brass" else "Ebony"
+		)
+		if one.Key then
+			one.Key.BackgroundColor3 = Theme.color(if lit then "Brass" else "Ivory")
+		end
 		for i, pip in one.Pips do
 			pip.BackgroundColor3 = Theme.color(if group.From + i - 1 <= done then "Brass" else "Walnut")
 		end
-		if isNext and isLit then
+		if lit then
 			Motion.pop(one.Scale, POP)
 		end
 	end

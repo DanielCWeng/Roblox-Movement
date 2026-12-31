@@ -168,10 +168,13 @@ catch in `Core/HookChoice` and `shared/Cords`. Numbers: `Params.Rope` of her Hoo
 
 - **It is a real combo.** From contact to contact the attacker needs 24 to 30f; the stun is always at least 10f longer. That is 160 ms of
   spare for bad connections. A test checks it for every character.
-- **Chain window:** 36f after a swing's active frames: time enough to jump after hit 3 and come down with hit 4. Holding the button keeps going (setting). After hit 4, 60f until the next string.
+- **Chain window:** 36f after a swing's active frames: time enough to jump after hit 3 and come down with hit 4. Holding the button keeps going (setting). After hit 4, 120f until the next string: a full string is a decision, and whoever only hammers stands there for two seconds.
+- **A skill starts the string afresh.** Whatever comes out as a skill and can hit (`MoveClass.startsAfresh`), the next punch is punch 1. So every combo reads the same: three punches, a skill, three punches, a skill. The lock after hit 4 stays. A change of piece, a takeback or a walk leave the count alone.
 - **The step** (2.2 studs over 8f) is **added** to your speed. A punch never brakes a running attacker.
 - **The pull:** a landed hit draws the victim up to 1 stud towards 4 studs of distance, so strings don't drift apart.
 - **Blocked:** no damage, and your recovery doubles.
+- **A skill that gets through to nobody costs.** Blocked, dodged or thrown at the air, a blow of one's own body recovers twice as long, by 24f at most (`Config.Feel.Miss`, `MoveClass.missed`). What flies, burns or walks by itself may miss, and so may moves marked `Loose`. The client adds the same frames, so nothing jumps.
+- **A combo that lands** (`Screens/Combo`): the word "Combo" with its damage and, the first time, what four punches do; the picture closes in by 5 degrees for 0.35 s, a brass flash, three notes (`Config.Feel.ComboMoment`). For the first combo of a character always, for any other from 34 damage on (`Config.Game.Coach.StampDamage`). A K.O. has the bigger word and goes first.
 - **Sprinting M1** is not a separate move. Your speed carries into the step; that is enough.
 
 ## 5. Being hit

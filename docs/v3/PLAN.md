@@ -25,6 +25,7 @@ What belongs together, when something is finished, what can go wrong. How the co
 | `scripts/check.sh` | Rules, tables in these pages, types, format, build. Green before every push |
 | `lune run tests/live/run <spec> [words of a test's name]` | The real server and real clients in a pretend Roblox. A whole file takes minutes |
 | `lune run tests/stress/fights 4 1 all Hard 0.5` | Every character against every character, played by the sparring brain: who wins, how fast, with what |
+| `lune run tests/stress/mashing 2 3 Gotham,Hikaru 1` | Somebody who hammers against somebody who knows one combo: both against the first partner and against each other |
 | `lune run tests/stress/presses share=9` | Every button of everybody in 37 awkward moments on four connections: what the screen began against what the server did |
 | `lune run tests/stress/breaking 120` | Twenty fighters who break the town |
 | `lune run tools/viewer/cli help` | Pictures and clips of anything ([its page](../../tools/viewer/README.md)) |

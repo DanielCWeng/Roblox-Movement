@@ -40,15 +40,15 @@ function Push.launch(victim: Fighter, direction: Vector3, launch: Types.Launch, 
 	order(victim, { Kind = "Launch", Direction = direction, Launch = launch, DownFrames = downFrames })
 end
 
--- Along the ground, standing. Negative studs pull.
-function Push.slide(victim: Fighter, direction: Vector3, studs: number, frames: number)
+-- Along the ground, standing. Negative studs pull. exit: the speed at the end, for somebody who is carried along evenly.
+function Push.slide(victim: Fighter, direction: Vector3, studs: number, frames: number, exit: number?)
 	if studs < 0 then
 		direction, studs = -direction, -studs
 	end
-	local path = Paths.slide(studs, frames)
+	local path = Paths.slide(studs, frames, exit)
 	MoveBudget.allow(victim, path.Reach)
 	Puppets.play(victim, path, direction)
-	order(victim, { Kind = "Slide", Direction = direction, Studs = studs, Frames = frames })
+	order(victim, { Kind = "Slide", Direction = direction, Studs = studs, Frames = frames, Exit = exit })
 end
 
 -- A Move.Motion entry, for the fighter who does the move. The client already started it; this is the check's copy.

@@ -17,6 +17,7 @@ Roster.All = {
 	Niemann = require("../src/shared/Characters/Niemann"),
 	Polgar = require("../src/shared/Characters/Polgar"),
 	Botez = require("../src/shared/Characters/Botez"),
+	Anna = require("../src/shared/Characters/Anna"),
 }
 
 -- Their ids in the order of the character select. A test that is meant for everybody goes through these.

@@ -9,6 +9,7 @@ local FightTypes = require("./FightTypes")
 local Fighters = require("./Fighters")
 local History = require("../Body/History")
 local Shapes = require("@game/ReplicatedStorage/Shared/Core/Shapes")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Things = require("./Things")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
@@ -43,7 +44,7 @@ function Hitbox.find(attacker: Fighter, shape: Types.Shape, at: CFrame, throughW
 		if not Fighters.canHurt(attacker, victim) then
 			continue
 		end
-		local scale = victim.Character.Scale or 1
+		local scale = Stature.girth(victim.Character, victim.Style)
 		local now, seen = victim.Root.Position, History.seenBy(attacker, victim).Position
 		if
 			(touches(shape, at, seen, scale) or touches(shape, at, now, scale))

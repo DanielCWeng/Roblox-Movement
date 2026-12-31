@@ -12,6 +12,7 @@ local Facing = require("./Facing")
 local Overlay = require("./Overlay")
 local Own = require("./Own")
 local Shapes = require("@game/ReplicatedStorage/Shared/Core/Shapes")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 
 type Body = ClientTypes.Body
@@ -41,7 +42,7 @@ function ExpectedHit.touched(cast: Own.Cast): { Body: Body, At: Vector3 }?
 		end
 		local there = Overlay.position(body)
 		local p = at:PointToObjectSpace(there)
-		local scale = body.Character.Scale or 1
+		local scale = Stature.girth(body.Character, body.Model:GetAttribute("Style"))
 		local distance = (there - from).Magnitude
 		if
 			distance < best

@@ -19,6 +19,7 @@ local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local Rope = require("@game/ReplicatedStorage/Shared/Core/Rope")
 local SlowMotion = require("./SlowMotion")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Turner = require("@game/ReplicatedStorage/Shared/Turner")
 local Turning = require("@game/ReplicatedStorage/Shared/Core/Turning")
 
@@ -190,6 +191,7 @@ function Puppets.step(dt: number)
 			SprintAllowed = true,
 			Walk = fighter.Character.Walk or Feel.Walk.Speed,
 			Sprint = fighter.Character.Sprint or Feel.Walk.SprintSpeed,
+			SteerDegrees = Stature.of(fighter.Character, fighter.Style).TurnDegrees,
 		}, dt * rate)
 		local px, pz = RoomAhead.pushOut(Bodies.around(fighter), Feel.Walk.BodyRadius, Feel.Walk.MakeRoomSpeed)
 		local walking = Vector3.new(x + px, 0, z + pz)

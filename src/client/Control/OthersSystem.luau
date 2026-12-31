@@ -38,7 +38,7 @@ local function push(body: Body, order: any)
 	if order.Kind == "Stop" then
 		Overlay.land(body)
 	elseif order.Kind == "Slide" then
-		fly(body, Paths.slide(order.Studs, order.Frames), order.Direction)
+		fly(body, Paths.slide(order.Studs, order.Frames, order.Exit), order.Direction)
 	elseif order.Kind == "Launch" then
 		local launch: Types.Launch = order.Launch
 		fly(body, Paths.throw(launch, workspace.Gravity), order.Direction)

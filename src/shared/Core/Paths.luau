@@ -64,13 +64,14 @@ function Paths.dash(kind: string, dash: any, steer: number, steerUntil: number, 
 	}
 end
 
-function Paths.slide(studs: number, frames: number): Path
+-- exit: studs per second at the end, for whoever is carried by something that keeps its speed.
+function Paths.slide(studs: number, frames: number, exit: number?): Path
 	return {
 		Kind = "Slide",
 		Frames = frames,
 		Mode = "Ground",
-		At = straight(curve(studs, frames, 0, 1)),
-		Exit = 0,
+		At = straight(curve(studs, frames, exit or 0, 1)),
+		Exit = exit or 0,
 		Steer = 0,
 		SteerUntil = 0,
 		Reach = studs,

@@ -32,11 +32,12 @@ export type Wish = {
 	ForwardZ: number?, -- where the body looks, when the walk doesn't decide that itself (lock on)
 	Walk: number,
 	Sprint: number,
+	SteerDegrees: number?, -- a second: how fast its way may bend, for a body that turns wide
 }
 
 local REVERSE_COS = -0.5 -- the stick has turned by more than 120 degrees
 local CREEP = 1 -- studs per second; slower than this a body has no direction worth keeping
-local STEER_DEGREES = 1440 -- how fast the path of a walking body bends; the speed is kept
+local STEER_DEGREES = 1440 -- how fast the path of a walking body bends, unless the wish says otherwise; the speed is kept
 local BACKWARDS_COS = math.cos(math.rad(110))
 
 function Gait.new(): State
@@ -128,7 +129,8 @@ function Gait.step(state: State, wish: Wish, dt: number): (number, number)
 		else
 			local goal = top * push
 			if speed > CREEP then
-				state.X, state.Z = rotateTowards(state.X / speed, state.Z / speed, wx, wz, math.rad(STEER_DEGREES) * dt)
+				local steer = math.rad(wish.SteerDegrees or STEER_DEGREES) * dt
+				state.X, state.Z = rotateTowards(state.X / speed, state.Z / speed, wx, wz, steer)
 			else
 				state.X, state.Z = wx, wz
 			end

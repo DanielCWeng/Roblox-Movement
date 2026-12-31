@@ -32,5 +32,6 @@ return {
 	["TWO SIGNS"] = "Two answers. She shows one and may mean the other.",
 	["COMES BACK"] = "If it misses, anybody can pick it up and throw it.",
 	["HOLD FOR MORE"] = "Keep the button down and it becomes the big version.",
+	["TIRES BLOCKS"] = "A block that has been up for a while breaks. A fresh one holds.",
 	["SHUFFLES"] = "For a few seconds their skills lie on each other's buttons.",
 }

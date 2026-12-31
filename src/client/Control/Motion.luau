@@ -153,7 +153,7 @@ local function push(order: any)
 		if Own.Defence then
 			return -- the pull of a hit that will be taken back
 		end
-		Motion.carry(Paths.slide(order.Studs, order.Frames), order.Direction)
+		Motion.carry(Paths.slide(order.Studs, order.Frames, order.Exit), order.Direction)
 	elseif order.Kind == "Launch" then
 		-- We may stand a little elsewhere than the server thinks. The landing place is what everybody agrees on.
 		local launch: Types.Launch = order.Launch

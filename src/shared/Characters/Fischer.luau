@@ -469,6 +469,7 @@ return Types.character({
 		Fischer = "There's only one chair.",
 		Polgar = "Fine. No odds this time.",
 		Botez = "One chair. One player. Decide.",
+		Anna = "No animals. It's in the rules. It is now.",
 	},
 	Emotes = {
 		{ Id = "Blackboard", Name = "Under the Blackboard", Hint = "He sits down under it and has had enough." },

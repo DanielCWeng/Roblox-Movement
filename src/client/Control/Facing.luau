@@ -15,6 +15,7 @@ local Movement = require("./Movement")
 local Overlay = require("./Overlay")
 local Own = require("./Own")
 local ShiftLock = require("./ShiftLock")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Turner = require("@game/ReplicatedStorage/Shared/Turner")
 local Turning = require("@game/ReplicatedStorage/Shared/Core/Turning")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
@@ -199,7 +200,8 @@ function Facing.step(dt: number)
 		local wish = Movement.wish()
 		local goal = yawOf(wish)
 		if goal then
-			follow(goal, Feel.Walk.TurnDegreesPerSecond * (if Movement.isAirborne() then 0.5 else 1), dt)
+			local turn = Stature.of(own.Character, own.Model:GetAttribute("Style")).TurnDegrees or Feel.Walk.TurnDegreesPerSecond
+			follow(goal, turn * (if Movement.isAirborne() then 0.5 else 1), dt)
 		end
 	end
 	turner:point(state.Yaw)

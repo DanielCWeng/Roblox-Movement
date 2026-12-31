@@ -24,6 +24,7 @@ local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Moves = require("../Fight/Moves")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Ragdoll = require("./Ragdoll")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Statuses = require("../Fight/Statuses")
 local Tell = require("../Fight/Tell")
 local WallHits = require("./WallHits")
@@ -151,6 +152,9 @@ end
 ------------------------------------------------------------------------------------------------
 
 local function maySwingShield(fighter: Fighter): boolean
+	if Stature.of(fighter.Character, fighter.Style).NoBlock then
+		return false
+	end
 	local state, now = fighter.State, Fighters.time(fighter)
 	local ok, reason = FighterState.canAct(state, now)
 	return (ok or reason == "Blockstun") and fighter.Cast == nil and not Dashes.isDashing(fighter)

@@ -1,13 +1,14 @@
 --!strict
 --[[
 	Shoulder: how far the view stands beside the body. With the lock on it looks over the right shoulder,
-	and in every mode it follows a part of the head's movement, so that leaps and falls are felt. Never into a wall.
+	and in every mode it follows a part of the head's movement, so that leaps and falls are felt. From a saddle it looks from higher up. Never into a wall.
 	Numbers: Config.Feel.Camera.
 ]]
 
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Settings = require("../Modes/Settings")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 
 local Rules = Config.Feel.Camera
 local MOST_FOLLOW = 2 -- studs
@@ -19,6 +20,7 @@ local beside = 0 -- 0 behind the body, 1 at the shoulder
 local follow = Vector3.zero
 local behind = 0 -- studs the view hangs back below a body that has jumped in the air
 local leaping = false
+local eye = 0 -- studs the view is higher than on foot
 local lastHeight = 0
 
 local rays = RaycastParams.new()
@@ -39,7 +41,7 @@ local function headMoved(body: ClientTypes.Body): Vector3
 	if not head then
 		return Vector3.zero
 	end
-	local rest = body.Root.Position + Vector3.new(0, body.Root.Size.Y * HEAD_HEIGHT, 0)
+	local rest = body.Root.Position + Vector3.new(0, body.Root.Size.Y * HEAD_HEIGHT + eye, 0)
 	local moved = head.Position - rest
 	return if moved.Magnitude > MOST_FOLLOW then moved.Unit * MOST_FOLLOW else moved
 end
@@ -80,6 +82,8 @@ function Shoulder.step(
 		return Vector3.zero
 	end
 	rays.FilterDescendantsInstances = { body.Model.Parent :: Instance }
+	local high = Stature.of(body.Character, body.Model:GetAttribute("Style")).EyeStuds
+	eye += (high - eye) * (1 - math.exp(-Rules.HeadFollowSharpness * dt))
 	local wanted = headMoved(body) * Settings.get("HeadFollow")
 	follow += (wanted - follow) * (1 - math.exp(-Rules.HeadFollowSharpness * dt))
 
@@ -88,7 +92,7 @@ function Shoulder.step(
 	local side = (right * Rules.ShoulderOffset[1] + Vector3.new(0, Rules.ShoulderOffset[2], 0)) * beside
 	-- Both the point it circles around and the camera itself have to stay on this side of a wall.
 	local share = math.min(free(focus, side), free(focus - look * distance, side))
-	return side * share + follow + comeAfter(body, dt)
+	return side * share + follow + comeAfter(body, dt) + Vector3.new(0, eye, 0)
 end
 
 return Shoulder

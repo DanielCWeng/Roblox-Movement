@@ -340,6 +340,7 @@ return Types.character({
 		Magnus = "One of us is overdressed.",
 		Polgar = "You'll attack. I'll sit here.",
 		Botez = "Take your time. Both of you.",
+		Anna = "Nice cow. I mean it.",
 	},
 	Emotes = {
 		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },

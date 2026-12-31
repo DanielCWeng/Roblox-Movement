@@ -18,6 +18,7 @@ local Own = require("./Own")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Refusals = require("./Refusals")
 local SoftTarget = require("@game/ReplicatedStorage/Shared/Core/SoftTarget")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
 local Vitals = require("../Vitals")
 
@@ -129,6 +130,10 @@ function DashTries.dash(stick: Vector3): (Choice?, Refusals.No?)
 end
 
 function DashTries.mayBlock(): boolean
+	local body = Own.Body
+	if body and Stature.of(body.Character, body.Model:GetAttribute("Style")).NoBlock then
+		return false
+	end
 	local can, why = Own.canAct()
 	return (can or why == "Blockstun") and Own.Cast == nil and Own.Dash == nil
 end

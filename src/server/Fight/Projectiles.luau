@@ -10,6 +10,7 @@ local FightTypes = require("./FightTypes")
 local Fighters = require("./Fighters")
 local History = require("../Body/History")
 local Hits = require("./Hits")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Tell = require("./Tell")
 local Things = require("./Things")
 
@@ -175,7 +176,7 @@ local function touchBodies(flight: Flight, to: Vector3)
 	local near = {}
 	for _, victim in Fighters.all() do
 		if not flight.Touched[victim] and Fighters.canHurt(flight.Owner, victim) then
-			local scale = victim.Character.Scale or 1
+			local scale = Stature.girth(victim.Character, victim.Style)
 			if
 				passes(flight.At, to, victim.Root.Position, radius * scale)
 				or passes(flight.At, to, History.seenBy(flight.Owner, victim).Position, radius * scale)

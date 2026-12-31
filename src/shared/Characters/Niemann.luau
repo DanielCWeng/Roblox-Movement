@@ -388,6 +388,7 @@ return Types.character({
 		Niemann = "There can be only one wild card.",
 		Polgar = "Someone who likes an entrance.",
 		Botez = "Nice crowd. They came for me.",
+		Anna = "She got more applause than I did. The cow.",
 	},
 	Emotes = {
 		{ Id = "MicTap", Name = "Is This On", Hint = "Tap, tap. Then he says nothing." },

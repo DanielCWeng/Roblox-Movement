@@ -19,6 +19,7 @@ local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local Settings = require("../Modes/Settings")
 local ShiftLock = require("./ShiftLock")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Surroundings = require("./Surroundings")
 local Vault = require("./Vault")
 
@@ -171,6 +172,7 @@ local function walk(body: Body, wish: Vector3, dt: number)
 		ForwardZ = if locked then ahead.Z else nil,
 		Walk = character.Walk or Feel.Walk.Speed,
 		Sprint = character.Sprint or Feel.Walk.SprintSpeed,
+		SteerDegrees = Stature.of(character, body.Model:GetAttribute("Style")).TurnDegrees,
 	}, dt)
 	local px, pz = 0, 0
 	if not Own.isDown() then

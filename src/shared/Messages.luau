@@ -84,7 +84,7 @@ export type Fx = { Kind: "Minions", Ids: { number }, At: { CFrame } }
 
 export type Push =
 	{ Kind: "Launch", Direction: Vector3, Launch: Types.Launch, DownFrames: number, From: Vector3, At: number }
-	| { Kind: "Slide", Direction: Vector3, Studs: number, Frames: number, From: Vector3, At: number }
+	| { Kind: "Slide", Direction: Vector3, Studs: number, Frames: number, Exit: number?, From: Vector3, At: number }
 	| { Kind: "Stop", At: number }
 
 -- Channel "Body": to the player whose body it is.

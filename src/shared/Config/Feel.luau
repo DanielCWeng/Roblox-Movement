@@ -265,7 +265,7 @@ Feel.Camera = {
 	SprintFovSeconds = 0.25,
 	FrontDashFov = 9,
 	SideDashFov = 3,
-	HeavyHitFov = -6, -- a quick push in
+	HitFov = { Light = -3, Medium = -6, Heavy = -7 }, -- a quick push in when your own blow or theirs lands; none for Tiny
 	HitFovSeconds = 0.18,
 	FovInFrames = 2,
 	MaxFovAdd = 12,
@@ -285,8 +285,8 @@ Feel.Camera = {
 }
 
 Feel.Shake = {
-	Tiny = { Amplitude = 0.08, Frequency = 30, Seconds = 0.1 }, -- M1 1 to 3
-	Light = { Amplitude = 0.22, Frequency = 26, Seconds = 0.16 }, -- M1 4, blocks, parries
+	Tiny = { Amplitude = 0.15, Frequency = 30, Seconds = 0.12 }, -- M1 1 to 3
+	Light = { Amplitude = 0.36, Frequency = 26, Seconds = 0.2 }, -- M1 4, blocks, parries
 	Medium = { Amplitude = 0.55, Frequency = 22, Seconds = 0.26 }, -- skills
 	Heavy = { Amplitude = 1.2, Frequency = 16, Seconds = 0.45 }, -- signature hits, domains
 	Roll = 0.4, -- degrees per 0.1 of amplitude; never pitch or yaw, they would turn your aim

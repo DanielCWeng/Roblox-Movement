@@ -47,8 +47,9 @@ local function hit(message: any)
 		kind = (SOFTER :: any)[kind] or "Tiny"
 	end
 	Camera.shake(kind, message.At, mine)
-	if mine and outcome == "Hit" and (kind == "Heavy" or kind == "Medium") then
-		Camera.kick(Rules.HeavyHitFov)
+	local push = Rules.HitFov[kind]
+	if mine and outcome == "Hit" and push then
+		Camera.kick(push)
 	end
 end
 

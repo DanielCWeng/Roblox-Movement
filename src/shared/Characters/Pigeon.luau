@@ -8,7 +8,7 @@ local PIECE = {
 	Stun = 26,
 	Stop = 3,
 	Guard = 10,
-	Push = 5,
+	Push = { Distance = 4, Frames = 8 },
 	Shake = "Light",
 }
 
@@ -67,6 +67,7 @@ return Types.character({
 			HoldSeconds = 0.8, -- a bread that has just changed hands stays there at least so long
 			FlockSpeed = 21, -- faster than walking, slower than sprinting
 			FlockHurry = 0.35, -- studs per second faster for every second in which nobody passed it on
+			FlockGap = 2, -- studs it stops short of them
 			FlockReach = 5, -- studs from its middle to somebody it pecks
 			FlockStart = 24, -- studs away from the first who gets the bread
 			PeckEvery = 0.5, -- seconds
@@ -90,7 +91,7 @@ return Types.character({
 				Stun = 34,
 				Stop = 2,
 				Guard = 8,
-				Push = 1.6,
+				Push = { Distance = 1.4, Frames = 5 },
 				Shape = { Kind = "Box", Size = { 6, 7, 8 }, Offset = { 0, 0, -4.4 } },
 				KeepsString = true,
 				Shake = "Tiny",
@@ -148,7 +149,7 @@ return Types.character({
 				Ahead = 7, -- studs in front of it
 				Seconds = 7,
 				ArmSeconds = 0.5, -- the crumbs are still rolling
-				FastShare = 0.75, -- of the way from walking to sprinting speed: from here on a foot slips
+				FastShare = 0.6, -- of the way from walking to sprinting speed: from here on a foot slips
 				AirStuds = 1.6, -- higher than this over the floor nobody touches it
 				Slip = { Damage = 1, Down = 46, Stop = 6, NonLethal = true, Blockable = false, Parryable = false },
 			},
@@ -162,7 +163,7 @@ return Types.character({
 			Recovery = 2,
 			Cooldown = 14,
 			Facing = { Startup = "Camera", Active = "Camera" },
-			Motion = { { Kind = "Leap", At = 9, Frames = 56, Distance = 7, Height = 14 } },
+			Motion = { { Kind = "Leap", At = 9, Frames = 56, Distance = 10, Height = 14 } },
 			Again = { Move = "Swoop", From = 20, To = 54 },
 			Labels = { "USE TWICE" },
 			Finisher = true,
@@ -204,7 +205,7 @@ return Types.character({
 			Chain = { From = 50, Into = { "M1", "Dash", "Skill" } },
 			Params = {
 				WitnessStuds = 20, -- somebody has to be there to see it
-				Meter = 8,
+				MeterDamage = 16, -- it fills the bar like this much damage would
 			},
 		},
 		EverybodyEats = {
@@ -294,7 +295,7 @@ return Types.character({
 			Recovery = 2,
 			Cooldown = 15,
 			Facing = { Startup = "Camera", Active = "Camera" },
-			Motion = { { Kind = "Leap", At = 10, Frames = 60, Distance = 9, Height = 17 } },
+			Motion = { { Kind = "Leap", At = 10, Frames = 60, Distance = 12, Height = 17 } },
 			Again = { Move = "TheSkyFalls", From = 22, To = 57 },
 			Labels = { "USE TWICE" },
 			Finisher = true,
@@ -336,14 +337,14 @@ return Types.character({
 				Stun = 34,
 				Stop = 5,
 				Guard = 18,
-				Push = 8,
+				Push = { Distance = 8, Frames = 10 },
 				Shape = { Kind = "Sphere", Radius = 6 },
 				Shake = "Light",
 			},
 			Facing = { Startup = "Camera", Active = "Camera" },
 			Motion = { { Kind = "Walk", At = 5, Frames = 60, Speed = 20 } },
 			Chain = { From = 65, Into = { "M1", "Dash", "Skill" } },
-			Params = { WitnessStuds = 26, Meter = 0 },
+			Params = { WitnessStuds = 26, MeterDamage = 0 },
 		},
 		Domain = {
 			Name = "The Park",
@@ -403,9 +404,21 @@ return Types.character({
 		Pigeon = "Coo. (There is one crumb, and there are two of us. This is how every great war began.)",
 	},
 	Emotes = {
-		{ Id = "SteadyHead", Name = "Steady", Hint = "The head stays exactly where it is. The rest of it goes for a walk." },
-		{ Id = "Brood", Name = "On the Egg", Hint = "Sits down on a king and keeps it warm. It will hatch any day now." },
-		{ Id = "PaperTrail", Name = "The Contract", Hint = "Takes the paper off its foot, reads every word of it, and eats it." },
+		{
+			Id = "SteadyHead",
+			Name = "Steady",
+			Hint = "The head stays exactly where it is. The rest of it goes for a walk.",
+		},
+		{
+			Id = "Brood",
+			Name = "On the Egg",
+			Hint = "Sits down on a king and keeps it warm. It will hatch any day now.",
+		},
+		{
+			Id = "PaperTrail",
+			Name = "The Contract",
+			Hint = "Takes the paper off its foot, reads every word of it, and eats it.",
+		},
 		{ Id = "BigCoo", Name = "Speech", Hint = "Turns round and round, chest out, and explains everything." },
 	},
 	Titles = {
@@ -416,8 +429,18 @@ return Types.character({
 			Task = "Finish 50 Struts next to somebody who didn't hit you",
 			Goal = 50,
 		},
-		{ Id = "TenNothing", Name = "Ten to Nothing", Task = "Bring the score over your head to 10–0 in one life", Goal = 1 },
-		{ Id = "ByAccident", Name = "Mate by Accident", Task = "Finish 10 people with the only move it knows", Goal = 10 },
+		{
+			Id = "TenNothing",
+			Name = "Ten to Nothing",
+			Task = "Bring the score over your head to 10–0 in one life",
+			Goal = 1,
+		},
+		{
+			Id = "ByAccident",
+			Name = "Mate by Accident",
+			Task = "Finish 10 people with the only move it knows",
+			Goal = 10,
+		},
 	},
 	Sparring = {
 		Range = 5,

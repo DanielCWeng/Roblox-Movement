@@ -28,7 +28,8 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 - **Four corner rooks** of 8.4 studs outside the frame at (±62, ±62) at angles, one of them (south-west) crooked. Climbable by a jump and a pull; breakable by awakened skills only.
 - **Eight pawns of 4 studs** stand around the frame as bollards: throwable (section 5).
 - The **lone king** at (0, -34): a dummy with crown; hits count but nothing is lost. Every newcomer hits him first.
-- **It stays free.** Nothing else on it, nothing hangs over it. Domains open and close here.
+- **It stays free.** Nothing else stands on it. Domains open and close here.
+- **Four lamps** hang over it at (±27, ±27), 35 up, on long cords from a ceiling nobody sees, as over the tables of a chess club. Nothing bumps into them; they are there so that the Crown Taker can swing here too (`Config.Place.Board.Lamps`).
 - *Lights:* when somebody wears the Paper Crown, the square under them glows Brass; people see from far where to go.
 
 ### Flagfall Tower · north, 26 × 26, 56 high · *the landmark*

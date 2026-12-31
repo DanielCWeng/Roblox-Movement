@@ -18,6 +18,7 @@ export type Look = {
 	BrowUp: number?, -- how much higher the brows sit, for glasses
 	Lid: Color3?, -- skin: half-closed eyes, for the bored
 	LidShare: number?, -- how far the lids hang down, 0 to 1
+	Mouth: Color3?, -- ink, if nothing is said
 	MouthWidth: number?,
 	Radius: number?, -- how far out the mouth sits, for beards
 }
@@ -183,7 +184,7 @@ function Face.build(model: Model, look: Look): { [string]: Instance }
 		FaceEye = IVORY,
 		FacePupil = look.Iris or EBONY,
 		FaceLid = look.Lid or head.Color,
-		FaceMouth = EBONY,
+		FaceMouth = look.Mouth or EBONY,
 		FaceTeeth = IVORY,
 	}
 	local parts: { [string]: Instance } = {}

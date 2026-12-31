@@ -102,6 +102,7 @@ smaller one a half.
   At least 9 studs over her, at most 62 away. To be pulled there (tap) it only has to be hip-high: never the floor. The marker shows the very point before the button is pressed: a small ring on people, a square
   on stone, nothing at all when there is nothing. The search is generous (`client/Control/Grip`): it looks along the camera first and then above
   it, so nobody has to aim at a cornice.
+- **Over the open Board** four lamps hang for it: they are caught by looking roughly at one.
 - **How it feels.** Long arcs with less gravity than usual, reeled in to 84 % of the length so that she never scrapes the ground, up to 66
   studs a second. The stick pushes. She turns with the travel, not with the camera.
 - **What carries over.** Letting go keeps the speed. A jump on the cord adds height. A dash keeps up to nine tenths of it. R comes down along

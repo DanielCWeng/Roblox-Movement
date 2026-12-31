@@ -22,6 +22,7 @@ local METAL, HIDE, FABRIC = Enum.Material.Metal, Enum.Material.Leather, Enum.Mat
 local SLIM = { UpperArm = 0.8, LowerArm = 0.72, Hand = 0.68, UpperLeg = 0.8, LowerLeg = 0.74, Foot = 0.72 }
 local PLATES = { ScarfLeft = 6, ScarfRight = 5, Hair = 4 }
 local LONGER = 1.5 -- the scarf, awakened
+local MOUTH = Color3.fromRGB(150, 74, 70)
 local EYE_Y, OPEN = 0.06, 0.1 -- on the head; the height from which on an eye is open, as in Model/Face
 
 local at, turn = CFrame.new, Build.turn
@@ -159,6 +160,8 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			BrowHeight = 0.72,
 			Iris = IRIS,
 			EyeWidth = 1.08,
+			Mouth = MOUTH,
+			MouthWidth = 0.78,
 		})
 	do
 		pieces[name] = part
@@ -170,9 +173,9 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		lines[side] = add("Head", Vector3.new(0.27, 0.05, 0.06), CFrame.identity, colors.Ink)
 		corners[side] = add(
 			"Head",
-			Vector3.new(0.09, 0.045, 0.05),
-			CFrame.Angles(0, -0.24 * side, 0) * at(0, -0.248, -0.63) * turn(0, 0, 34 * side),
-			colors.Ink
+			Vector3.new(0.07, 0.035, 0.05),
+			CFrame.Angles(0, -0.19 * side, 0) * at(0, -0.258, -0.63) * turn(0, 0, 30 * side),
+			MOUTH
 		)
 	end
 	local function draw()
@@ -191,13 +194,13 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	draw()
 	maid:Connect(head:GetAttributeChangedSignal("Face"), draw)
 
-	-- The scarf: twice round, one fold hanging over the shirt, a knot behind, two ends.
-	disc("UpperTorso", 1.66, 0.36, at(0, 0.66, -0.04) * turn(5, 0, -5), scarf, "ScarfRing")
-	disc("UpperTorso", 1.36, 0.2, at(0, 0.82, -0.02) * turn(-3, 0, 6), Build.darker(scarf, 0.14))
+	-- The scarf: twice round, one fold hanging over the shirt, a knot behind, two ends. Low enough to leave the mouth free.
+	disc("UpperTorso", 1.66, 0.3, at(0, 0.54, -0.04) * turn(5, 0, -5), scarf, "ScarfRing")
+	disc("UpperTorso", 1.36, 0.18, at(0, 0.68, -0.02) * turn(-3, 0, 6), Build.darker(scarf, 0.14))
 	add(
 		"UpperTorso",
 		Vector3.new(0.62, 0.52, 0.16),
-		at(-0.16, 0.42, -0.68) * turn(6, 0, 45),
+		at(-0.16, 0.32, -0.68) * turn(6, 0, 45),
 		scarf,
 		FABRIC,
 		"ScarfFold"
@@ -205,7 +208,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add(
 		"UpperTorso",
 		Vector3.new(0.4, 0.34, 0.24),
-		at(-0.06, 0.78, 0.76) * turn(0, 0, 14),
+		at(-0.06, 0.64, 0.76) * turn(0, 0, 14),
 		Build.darker(scarf, 0.14),
 		FABRIC
 	)

@@ -276,8 +276,16 @@ function Walker:explore(from: Spot)
 	flood(from, "Into", "Back")
 end
 
--- The grid is coarse. Can one get from here to a spot with a way back, in steps of one stud?
+-- The grid is coarse. Can one get from here to a spot with a way back, in steps of one stud? What is found out holds for
+-- everything that leads here, so that a roof full of such spots is only searched once.
 function Walker:escapes(from: Spot): boolean
+	if not from.Back and self:creeps(from) then
+		flood(from, "Into", "Back")
+	end
+	return from.Back == true
+end
+
+function Walker:creeps(from: Spot): boolean
 	local seen, queue, head = {}, { Vector3.new(from.X, from.Y, from.Z) }, 1
 	while queue[head] and head < 1500 do
 		local at = queue[head]

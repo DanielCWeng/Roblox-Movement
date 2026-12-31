@@ -45,7 +45,7 @@ local function say(body: Body)
 	Events.Said:Fire(body, words)
 end
 
--- Returns the function that looks how near the eye is. Softly in, softly out.
+-- Returns the function that looks how near the eye is. Softly in, softly out. In the booth he is there to be looked at.
 local function losesColor(body: Body, maid: ClientTypes.Maid): () -> ()
 	local reason, shown = `Blackboard{body.Id}`, 0
 	maid:Add(function()
@@ -53,7 +53,7 @@ local function losesColor(body: Body, maid: ClientTypes.Maid): () -> ()
 	end)
 	return function()
 		local away = (workspace.CurrentCamera.CFrame.Position - body.Root.Position).Magnitude
-		local share = 1 - Look.smooth(Look.share(away, GREY_WITHIN, COLOR_FROM))
+		local share = if body.Id < 0 then 1 else 1 - Look.smooth(Look.share(away, GREY_WITHIN, COLOR_FROM))
 		if math.abs(share - shown) > GREY_STEP or (share == 0 and shown ~= 0) then
 			local first = shown == 0
 			shown = share

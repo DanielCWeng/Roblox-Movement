@@ -21,10 +21,11 @@ local function rules(fighter: Fighter): { [string]: any }
 	return fighter.Character.Passive.Params :: any
 end
 
-local function show(fighter: Fighter, strokes: number, cue: string?)
+-- strokes: on the slate from now on. cue: what the others see, with as many strokes as `seen`.
+local function show(fighter: Fighter, strokes: number, cue: string?, seen: number)
 	Tell.vitals(fighter, { Kind = "Passive", Data = { Run = strokes } })
 	if cue then
-		Tell.near(fighter, { Kind = "Show", Fighter = fighter.Id, Cast = 0, Cue = cue, Data = { Strokes = strokes } })
+		Tell.near(fighter, { Kind = "Show", Fighter = fighter.Id, Cast = 0, Cue = cue, Data = { Strokes = seen } })
 	end
 end
 
@@ -47,7 +48,7 @@ function Run.count(fighter: Fighter, blow: Blow)
 	end
 	slate.Cast = blow.Cast
 	slate.Strokes += 1
-	show(fighter, slate.Strokes, if slate.Strokes % GATE == 0 then "RunCounts" else nil)
+	show(fighter, slate.Strokes, if slate.Strokes % GATE == 0 then "RunCounts" else nil, slate.Strokes)
 	if slate.Strokes == rules(fighter).RunMost then
 		Events.Deed:Fire(fighter, "TwentyInARow", 1)
 	end
@@ -57,7 +58,7 @@ function Run.wipe(fighter: Fighter)
 	local strokes = Run.strokes(fighter)
 	fighter.Memory.Slate = nil
 	if strokes > 0 then
-		show(fighter, 0, if strokes >= GATE then "RunWiped" else nil)
+		show(fighter, 0, if strokes >= GATE then "RunWiped" else nil, strokes)
 	end
 end
 

@@ -1,6 +1,8 @@
 --!strict
 --[[
 	Ghosts: what a fast body leaves behind: copies of its pose and ribbons.
+	A copy is the fifteen limbs and nothing else: with the clothes it would be a hundred parts, for every dodge and every hit. A body
+	whose limbs don't show its shape (the Pigeon) marks the few parts of its costume that do with the attribute Outline.
 ]]
 
 local Build = require("../Model/Build")
@@ -16,6 +18,12 @@ local IVORY = Build.rgb(Config.Art.Colors.Ivory)
 local STRUCK = Config.Feel.HitFlash
 local SIMPLE_UNDER = 0.5 -- detail: from here on without the small limbs
 local SMALL = { "LowerTorso", "UpperArm", "Hand", "Foot" }
+local LIMBS = { Head = true, UpperTorso = true, LowerTorso = true } :: { [string]: boolean }
+for _, side in { "Left", "Right" } do
+	for _, limb in { "UpperArm", "LowerArm", "Hand", "UpperLeg", "LowerLeg", "Foot" } do
+		LIMBS[side .. limb] = true
+	end
+end
 
 local Ghosts = {}
 
@@ -28,7 +36,7 @@ local function isSmall(limb: BasePart): boolean
 	return false
 end
 
--- The pose of right now as blocks in one colour. grow: their size, as a share of the limbs.
+-- The pose of right now in one colour. grow: its size, as a share of the limbs.
 local function copy(body: ClientTypes.Body, color: Color3, transparency: number, grow: number): { BasePart }
 	local parts: { BasePart } = {}
 	local detail = Quality.at(body.Root.Position)
@@ -36,16 +44,19 @@ local function copy(body: ClientTypes.Body, color: Color3, transparency: number,
 		return parts
 	end
 	for _, limb in body.Model:GetChildren() do
+		local outline = limb:GetAttribute("Outline") == true
 		if
 			limb:IsA("BasePart")
-			and limb ~= body.Root
+			and (outline or LIMBS[limb.Name])
 			and limb.Transparency < 1
 			and limb.LocalTransparencyModifier < 1 -- first person: nothing right in front of the eye
 			and not (detail < SIMPLE_UNDER and isSmall(limb))
 		then
+			-- A ball from the pool is always round: as wide as this one is on average.
+			local size = if outline then Vector3.one * (limb.Size.Magnitude / math.sqrt(3)) else limb.Size
 			table.insert(
 				parts,
-				Pool.take("Block", limb.Size * grow, limb.CFrame, {
+				Pool.take(if outline then "Ball" else "Block", size * grow, limb.CFrame, {
 					Color = color,
 					Material = Enum.Material.Neon,
 					Transparency = transparency,

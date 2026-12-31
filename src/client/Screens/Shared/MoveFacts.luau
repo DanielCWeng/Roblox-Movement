@@ -17,6 +17,8 @@ export type Entry = {
 	Damage: number?, -- all hits together
 	Cooldown: number?, -- seconds
 	Variants: { Variant },
+	Style: string?, -- the way of fighting it belongs to, for whoever has several
+	Later: boolean?, -- not one of the skills they start with
 }
 export type Variant = { How: "Air" | "Again" | "With", Button: string?, Move: string, Name: string, Hint: string }
 
@@ -25,7 +27,9 @@ local MoveFacts = {}
 -- Everything a move does if all of it hits one person once.
 function MoveFacts.damage(move: any): number?
 	local sum = 0
-	if move.Hits then
+	if move.Whole then
+		return move.Whole
+	elseif move.Hits then
 		for _, hit in move.Hits do
 			sum += hit.Damage or 0
 		end
@@ -82,13 +86,46 @@ local function entry(character: any, id: string, button: string): Entry
 	}
 end
 
--- The skills in the order of their keys, then R.
+-- The name of the only way of fighting that has this skill; nil: all of them have it, or there is just one.
+local function styleOf(character: any, id: string): string?
+	local only: string?
+	for style, plan in character.Styles or {} do
+		if table.find(plan.Slots, id) then
+			if only then
+				return nil
+			end
+			only = plan.Name or style
+		end
+	end
+	return only
+end
+
+-- The skills in the order of their keys, those of the other ways of fighting after them, then R.
 function MoveFacts.skills(character: any, awakened: boolean): { Entry }
 	local slots = if awakened then character.Awakening.Slots else character.Slots
 	local special = (awakened and character.Awakening.Special) or character.Special
 	local list = {}
+	local function add(id: string, button: string, later: boolean)
+		local new = entry(character, id, button)
+		new.Style, new.Later = styleOf(character, id), later
+		table.insert(list, new)
+	end
 	for i, id in slots do
-		table.insert(list, entry(character, id, `Skill{i}`))
+		add(id, `Skill{i}`, false)
+	end
+	if not awakened then
+		local styles = {}
+		for style in character.Styles or {} do
+			table.insert(styles, style)
+		end
+		table.sort(styles)
+		for _, style in styles do
+			for i, id in character.Styles[style].Slots do
+				if not table.find(slots, id) then
+					add(id, `Skill{i}`, true)
+				end
+			end
+		end
 	end
 	table.insert(list, entry(character, special, "Special"))
 	return list

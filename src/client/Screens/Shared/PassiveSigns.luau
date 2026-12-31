@@ -17,6 +17,11 @@ export type PassiveSign = {
 }
 
 local READ: { [string]: (model: Instance, passive: { [string]: any }) -> PassiveSign? } = {
+	Botez = function(model)
+		local style = model:GetAttribute("Style") :: string?
+		local who = (Characters.get("Botez").Styles :: any)[style or "Younger"]
+		return { Drawing = Signs.find("Botez", who.Slots[1]) :: string, Count = 1, Text = who.Name }
+	end,
 	Fischer = function(model)
 		local style = model:GetAttribute("Style") :: string?
 		return if style then { Drawing = Signs.button(style), Count = 1, Text = style } else nil
@@ -31,6 +36,21 @@ local READ: { [string]: (model: Instance, passive: { [string]: any }) -> Passive
 			return { Drawing = Signs.button("Crown"), Count = 1, Text = passive.Name }
 		end
 		return if bulbs then { Drawing = Signs.button("Awaken"), Count = bulbs } else nil
+	end,
+	Gukesh = function(model)
+		local lamps = model:GetAttribute("Lamps") :: number?
+		return if lamps and lamps > 0 then { Drawing = Signs.button("Lamp"), Count = lamps } else nil
+	end,
+	Pigeon = function(model)
+		local score = (model:GetAttribute("PigeonScore") :: number?) or 0
+		local celebrates = model:GetAttribute("Celebrates") == true
+		return if score > 0
+			then {
+				Drawing = Signs.button("Crown"),
+				Count = 1,
+				Text = if celebrates then `{score}–0  WINNING` else `{score}–0`,
+			}
+			else nil
 	end,
 	Polgar = function(model)
 		local score = model:GetAttribute("Rounds") :: number?

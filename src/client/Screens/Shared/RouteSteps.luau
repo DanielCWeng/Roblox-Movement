@@ -29,7 +29,11 @@ local function buttonOf(character: any, step: string): string?
 	elseif step == character.Special or step == character.Awakening.Special then
 		return "Special"
 	end
-	for _, slots in { character.Slots, character.Awakening.Slots } do
+	local all = { character.Slots, character.Awakening.Slots }
+	for _, style in character.Styles or {} do
+		table.insert(all, style.Slots)
+	end
+	for _, slots in all do
 		local at = table.find(slots, step)
 		if at then
 			return `Skill{at}`

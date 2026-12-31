@@ -206,6 +206,7 @@ end
 
 return {
 	SilentScream = { Pose = "SilentScream", Effect = silentScream },
+	Lose = { Pose = "SilentScream", Effect = silentScream }, -- after a duel he has lost
 	FeedTheKnight = { Pose = "FeedTheKnight", Effect = feedTheKnight },
 	Hover = { Pose = "Hover", Loop = true, Effect = hover },
 	GiftBox = { Pose = "GiftBox", Effect = giftBox },

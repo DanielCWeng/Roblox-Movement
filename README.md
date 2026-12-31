@@ -1,6 +1,6 @@
 # Chess Shenanigans (working title)
 
-A Roblox battlegrounds game: anime fighting with chess personalities, on a table where a chess set has come to life. Seven characters, free roam, duels, shift lock, domains with full cutscenes.
+A Roblox battlegrounds game: anime fighting with chess personalities, on a table where a chess set has come to life. A cast of chess personalities to pick from, free roam, duels, shift lock, domains with full cutscenes.
 
 **Core rule: copy the control feel, change the flavour.** Each character follows a type that anime players already know (brawler, summoner, untouchable speedster, final boss, assassin without powers, gambler). Buttons sit where they expect them. Names, pictures and jokes come from chess. Every move
 tells something the person is really known for.
@@ -13,6 +13,9 @@ tells something the person is really known for.
 | [Wild Card](docs/v3/characters/niemann.md) | Showman | 3 |
 | [Cold Warrior](docs/v3/characters/fischer.md) | Assassin | 4 |
 | [Crown Taker](docs/v3/characters/polgar.md) | Attacker | 4 |
+| [Quiet Prodigy](docs/v3/characters/gukesh.md) | Calculator | 4 |
+| [Queen Sisters](docs/v3/characters/botez.md) | Tag team | 4 |
+| [The Pigeon](docs/v3/characters/pigeon.md) | Nuisance | 2 |
 | [Quick Draw](docs/v3/characters/hikaru.md) | Speed | 5 |
 
 ## Playing it in Roblox Studio

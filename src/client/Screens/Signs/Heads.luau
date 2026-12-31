@@ -18,6 +18,19 @@ return {
 .oooooooooo.
 ..oooooooo..
 ....oooo....]],
+	Gukesh = [[
+...ooooooo..
+..ooooooooo.
+..oooxxxxoo.
+..oxxxxxxxo.
+..xxxxxxxxx.
+..x...x...x.
+..xxxxxxxxx.
+..xxxxxxxxx.
+..ooooooooo.
+..ooxxxxxoo.
+...ooooooo..
+....+++++...]],
 	Hikaru = [[
 ...oooooo...
 ..o......o..
@@ -109,4 +122,30 @@ oooooooooooo
 ++++.xx.++++
 +++++..+++++
 +++.+..+.+++]],
+	Botez = [[
+.oooo..xxxx.
+oooooooxxxxx
+ooo..oo..xxx
+oo.oo..oo.xx
+oo.oo..oo.xx
+oo.oo..oo.xx
+ooo..oo..xxx
+oo.oo..xx.xx
+oo.......xxx
+.o.......xx.
+.oo......x..
+............]],
+	Pigeon = [[
+...x.x.x....
+...xxxxx....
+...ooooo....
+..ooooooo...
+.oooxxxoo...
+.ooox.xooxx.
+.oooxxxooxxx
+.ooooooooo..
+..oooooooo..
+.xxxxxxxxx..
+ooooooooooo.
+oooooooooooo]],
 }

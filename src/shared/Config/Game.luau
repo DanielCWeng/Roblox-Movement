@@ -111,7 +111,7 @@ Game.Duel = {
 	WarnSeconds = 15, -- the last seconds of a round have their own music
 	WaitGuessSeconds = 90, -- how long a duel is thought to go on for "Board free in about"
 	AheadHealth = 60, -- "Totally Winning": lost after having been this far ahead
-	GiantHealth = 40, -- "The Bigger They Are", "Part of the Trick": won after the other one had been this far ahead
+	GiantHealth = 40, -- "The Bigger They Are", "It Was Lost", "Part of the Trick": won after the other one had been this far ahead
 	LastHealth = 10, -- "A Full Piece Down": won a round with less than this
 	Rating = { Start = 1000, Floor = 100, K = 32, KAfter = 16, KAfterGames = 30, SamePlayerPerDay = 3 },
 }

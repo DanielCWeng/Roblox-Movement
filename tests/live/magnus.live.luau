@@ -2,6 +2,7 @@
 local roblox = require("@lune/roblox")
 
 local Arena = require("./Arena")
+local Roster = require("../Roster")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
@@ -369,7 +370,7 @@ return function(T)
 		end)
 
 		T.it("his skills work on every other fighter", function()
-			for _, other in { "Gotham", "Hikaru", "Witty", "Niemann", "Fischer", "Polgar", "Tal", "Magnus" } do
+			for _, other in Roster.Ids do
 				for _, id in
 					{ "TableSlam", "Trade", "KingWalk", "Squeeze", "TableQuake", "Simplify", "QueenTrade", "Zugzwang" }
 				do

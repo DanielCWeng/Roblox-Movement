@@ -39,7 +39,7 @@ local function damageText(move): string
 		local last = if params.Last then ` + {number(params.Last.Damage)}` else ""
 		return `{times} × {number(move.Hit.Damage)}{last}`
 	end
-	return number(move.Hit.Damage)
+	return number(move.Hit.Damage) .. (if move.Whole then ` ({number(move.Whole)} in all)` else "")
 end
 
 -- What happens to somebody who is hit, from the last hit of the move.
@@ -161,6 +161,19 @@ local function tables(character): string
 	end
 	for i, id in character.Slots do
 		row(tostring(i), id)
+	end
+	local styles = {}
+	for style in character.Styles or {} do
+		table.insert(styles, style)
+	end
+	table.sort(styles)
+	for _, style in styles do
+		local plan = character.Styles[style]
+		for i, id in plan.Slots do
+			if not listed[id] then
+				row(`{plan.Name or style} {i}`, id)
+			end
+		end
 	end
 	row("R", character.Special)
 	for i, id in character.Awakening.Slots do

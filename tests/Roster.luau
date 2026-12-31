@@ -17,7 +17,19 @@ Roster.All = {
 	Niemann = require("../src/shared/Characters/Niemann"),
 	Polgar = require("../src/shared/Characters/Polgar"),
 	Tal = require("../src/shared/Characters/Tal"),
+	Gukesh = require("../src/shared/Characters/Gukesh"),
+	Botez = require("../src/shared/Characters/Botez"),
+	Pigeon = require("../src/shared/Characters/Pigeon"),
 }
+
+-- Their ids in the order of the character select. A test that is meant for everybody goes through these.
+Roster.Ids = {} :: { string }
+for id in Roster.All do
+	table.insert(Roster.Ids, id)
+end
+table.sort(Roster.Ids, function(a, b)
+	return Roster.All[a].Order < Roster.All[b].Order
+end)
 
 Roster.Scenes = {
 	Gotham = require("../src/client/Characters/Gotham/Scenes"),
@@ -28,6 +40,9 @@ Roster.Scenes = {
 	Niemann = require("../src/client/Characters/Niemann/Scenes"),
 	Polgar = require("../src/client/Characters/Polgar/Scenes"),
 	Tal = require("../src/client/Characters/Tal/Scenes"),
+	Gukesh = require("../src/client/Characters/Gukesh/Scenes"),
+	Botez = require("../src/client/Characters/Botez/Scenes"),
+	Pigeon = require("../src/client/Characters/Pigeon/Scenes"),
 }
 
 -- Everything a character says, in the words of the public version: lines, greetings and captions.

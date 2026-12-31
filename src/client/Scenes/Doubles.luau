@@ -25,6 +25,7 @@ local Doubles = {}
 
 local hidden: { [Body]: { any } } = {} -- parts and decals
 local quiet: { [Body]: { any } } = {} -- emitters and writing that were on
+local reasons: { [Body]: { [string]: true } } = {}
 local rigs: { [Model]: Rig.Rig } = setmetatable({}, { __mode = "k" }) :: any
 
 -- Is this body part of a scene that is on this screen? Then nothing of the fight is drawn for it.
@@ -32,7 +33,11 @@ function Doubles.isCovered(body: Body): boolean
 	return hidden[body] ~= nil
 end
 
-function Doubles.hide(body: Body)
+-- why: whoever hides somebody shows them again themselves. Two may want it at once: they are back when nobody does any more.
+function Doubles.hide(body: Body, why: string)
+	local all = reasons[body] or {}
+	reasons[body] = all
+	all[why] = true
 	if hidden[body] then
 		return
 	end
@@ -57,19 +62,31 @@ function Doubles.hide(body: Body)
 	hidden[body], quiet[body] = parts, silenced
 end
 
-function Doubles.unhide(body: Body)
+function Doubles.unhide(body: Body, why: string)
+	local all = reasons[body]
+	if not all then
+		return
+	end
+	all[why] = nil
+	if next(all) then
+		return
+	end
 	for _, part in (hidden[body] or {}) :: { any } do
 		part.LocalTransparencyModifier = 0
 	end
 	for _, item in (quiet[body] or {}) :: { any } do
 		item.Enabled = true
 	end
-	hidden[body], quiet[body] = nil, nil
+	hidden[body], quiet[body], reasons[body] = nil, nil, nil
 end
 
 -- Every frame: Roblox sets the local character's transparency itself, so it has to be said again each time.
 function Doubles.step()
-	for _, parts in hidden do
+	for body, parts in hidden do
+		if not body.Model.Parent then -- left the game, or a figure whose time was up
+			hidden[body], quiet[body], reasons[body] = nil, nil, nil
+			continue
+		end
 		for _, part in parts do
 			part.LocalTransparencyModifier = 1
 		end
@@ -96,8 +113,9 @@ function Doubles.place(double: Body, feet: CFrame?)
 	double.Root.CFrame = if feet then feet * CFrame.new(0, Doubles.feet(double), 0) else AWAY
 end
 
-local function sample(character: string, beat: Beat, t: number): (Pose, string?)
-	local anim = Animator.find(character, beat.Pose) or Animator.find(character, "Idle")
+local function sample(double: Body, beat: Beat, t: number): (Pose, string?)
+	local character, model = double.Character.Id, double.Model
+	local anim = Animator.find(character, beat.Pose, model) or Animator.find(character, "Idle", model)
 	assert(anim)
 	local shown = if beat.Mirror then Animator.mirrored(anim) else anim
 	return Animator.sample(shown, math.max(0, t - beat.At) * beat.Speed + beat.From)
@@ -121,9 +139,9 @@ function Doubles.pose(double: Body, beats: { Beat }, t: number, face: string?)
 		end
 	end
 	local beat = beats[index]
-	local pose, wanted = sample(double.Character.Id, beat, t)
+	local pose, wanted = sample(double, beat, t)
 	if index > 1 and t < beat.At + beat.Fade then
-		local before = sample(double.Character.Id, beats[index - 1], t)
+		local before = sample(double, beats[index - 1], t)
 		local u = (t - beat.At) / beat.Fade
 		u = u * u * (3 - 2 * u)
 		pose = PoseLayers.cover(before, pose, u, u)

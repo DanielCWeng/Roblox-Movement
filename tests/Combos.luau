@@ -29,12 +29,13 @@ local function describe(character, step: string, next: string?)
 		return punch(character, tonumber(string.sub(step, 2)) :: number)
 	end
 	local move = character.Moves[step]
-	if step == "SwapPiece" then
-		return { Startup = nil, Frames = move.Params.QuickStartup, Damage = 0 }
+	local change = move.Params and (move.Params.QuickStartup or move.Params.ChangeFrames)
+	if change then
+		return { Startup = nil, Frames = change, Damage = 0, CutsIn = move.Params.CutsInto ~= nil }
 	end
 	local free = move.Startup + move.Active + move.Recovery
 	if move.Chain and next then
-		local into = if string.match(next, "^P") then "M1" else "Skill"
+		local into = if string.match(next, "^P%d$") then "M1" else "Skill"
 		if table.find(move.Chain.Into, into) then
 			free = math.min(free, move.Chain.From)
 		end
@@ -60,7 +61,11 @@ function Combos.walk(id: string, route: Route): (number, number)
 		local now = describe(character, step, route.Steps[i + 1])
 		damage += now.Damage
 		if not now.Startup then
-			extra += now.Frames -- a swap between two hits
+			-- Another piece, another sister: between two hits, or into the one that has just landed.
+			extra += now.Frames
+			if now.CutsIn and before then
+				before.Free = math.min(before.Free, before.LastHit + 1)
+			end
 			continue
 		end
 		if before then
@@ -76,7 +81,7 @@ end
 function Combos.names(id: string, route: Route): string
 	local list = {}
 	for _, step in route.Steps do
-		local text: any = if string.match(step, "^P") then "M1" else Roster.All[id].Moves[step].Name
+		local text: any = if string.match(step, "^P%d$") then "M1" else Roster.All[id].Moves[step].Name
 		table.insert(list, if type(text) == "string" then text else text.Parody)
 	end
 	return table.concat(list, " > ")

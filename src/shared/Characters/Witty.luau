@@ -404,6 +404,9 @@ return Types.character({
 		Witty = "We are not alone.",
 		Polgar = "She sacrifices. I love her.",
 		Tal = "He gives away MORE than me. Impossible!",
+		Gukesh = "Is he asleep? Shh. Everybody shh.",
+		Botez = "You lose the queen by accident? Artists.",
+		Pigeon = "It threw away every single piece. This bird is a genius.",
 	},
 	Emotes = {
 		{ Id = "SilentScream", Name = "Silent Scream", Hint = "All of the scream, none of the sound." },

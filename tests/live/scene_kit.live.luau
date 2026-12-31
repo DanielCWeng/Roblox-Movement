@@ -9,6 +9,7 @@ local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 local Cast = require("../../tools/viewer/lib/Cast")
+local Roster = require("../Roster")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
@@ -122,7 +123,7 @@ return function(T)
 
 	T.it("every shot has its staging: without it one sees somebody stand there", function()
 		local parts = arena.stage:module(watcher, "Client.Characters")
-		for _, owner in { "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann" } do
+		for _, owner in Roster.Ids do
 			local shotsOf, stages = parts.part(owner, "Scenes"), parts.part(owner, "Stage")
 			for name, scene in shotsOf do
 				for _, shot in scene.Shots do
@@ -134,7 +135,7 @@ return function(T)
 	end)
 
 	T.describe("the way back", function()
-		for _, owner in { "Shared", "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann", "Polgar", "Tal" } do
+		for _, owner in { "Shared", table.unpack(Roster.Ids) } do
 			if ONLY and ONLY ~= owner then
 				continue
 			end

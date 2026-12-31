@@ -53,7 +53,9 @@ function ComeBack.ring(cast: Cast)
 	cast:Startup()
 	local volley = Homing.volley(cast, cast.Move.Hit)
 	for i = 1, params.Pieces do
-		local spot = middle * CFrame.Angles(0, 2 * math.pi * (i - 1) / params.Pieces, 0) * CFrame.new(0, 0, -params.Ring)
+		local spot = middle
+			* CFrame.Angles(0, 2 * math.pi * (i - 1) / params.Pieces, 0)
+			* CFrame.new(0, 0, -params.Ring)
 		Homing.send(fighter, volley, nil, spot.Position, RING[(i - 1) % #RING + 1], (i - 1) * params.EveryFrames)
 	end
 	callAll(cast, volley)

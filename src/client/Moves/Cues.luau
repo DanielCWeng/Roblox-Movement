@@ -38,11 +38,15 @@ local waiting: { Run } = {}
 local warned: { [string]: boolean } = {}
 
 -- "M1_2:RookHit" is looked up as it is, then without the style as "M1_2Hit",
--- then in SharedEffects.
+-- then in SharedEffects. "Botez/GambitShot" is that character's, whoever does it: something of theirs in other hands.
 local function find(character: string, name: string): ClientTypes.Effect?
+	local owner, own = string.match(name, "^(%a+)/(.+)$")
+	if owner and own then
+		character, name = owner, own
+	end
 	local plain = string.gsub(name, ":%u%l+", "")
-	local own = Characters.part(character, "Effects")
-	return (own and (own[name] or own[plain])) or (SharedEffects :: any)[plain]
+	local effects = Characters.part(character, "Effects")
+	return (effects and (effects[name] or effects[plain])) or (SharedEffects :: any)[plain]
 end
 
 function Cues.has(character: string, name: string): boolean

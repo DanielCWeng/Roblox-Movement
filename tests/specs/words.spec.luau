@@ -37,6 +37,10 @@ local REAL_NAMES = {
 	"mikhail",
 	"misha",
 	"riga",
+	"botez",
+	"botezlive",
+	"alexandra",
+	"andrea",
 }
 local NEVER = {
 	-- accusations, gambling, drugs, sex, politics, lawsuits
@@ -51,6 +55,8 @@ local NEVER = {
 	"casino",
 	"bet",
 	"gamble",
+	"wager",
+	"poker",
 	"slot",
 	"jackpot",
 	"lottery",

@@ -106,7 +106,7 @@ function ShotTools.equip(stage: Stage, seconds: number): Tools
 	end
 	stage.Strike = function(self, index, pose, at, options)
 		local body = stage.Cast[index]
-		local anim = body and Animator.find(body.Character.Id, pose)
+		local anim = body and Animator.find(body.Character.Id, pose, body.Model)
 		if not anim then
 			return
 		end

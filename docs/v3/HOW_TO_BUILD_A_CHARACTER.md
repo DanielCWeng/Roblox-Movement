@@ -21,7 +21,7 @@ read the log.
 | `.../Scenes.luau` | Cameras of the cutscenes (exists already) | data |
 | `.../Stage/` | What happens in front of those cameras | one file per scene |
 | `.../World/` | The inside of the domain, its shell, its half for the clash, private sets for scenes | 4 files |
-| `.../Emotes.luau` | Four emotes or five; `Win`; if you like `Lose` (after a lost duel; without it they resign like everybody) and `Portrait` (a second portrait with things around it) | 1 file |
+| `.../Emotes.luau` | Four emotes or five; `Win`; `Lose` (after a lost duel), or instead of it the scene `Defeat`, never both and `Portrait` (a second portrait with things around it) | 1 file |
 | `client/Screens/Signs/<Id>.luau`, and a head in `Signs/Heads` | The drawings on the buttons, and what they are known by in every list | 1 file, 12 lines |
 
 A folder with an `init.luau` works like a file; inside an `init.luau` its neighbours are `require("@self/Name")`. Files over 300 lines get split.
@@ -72,6 +72,29 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | `blow.Scene = "Name"` (server) | This blow plays that scene of the character instead of the finisher |
 | tag `Grip` on a part | A cord catches here although the part isn't solid map (crowns in her hall) |
 | `Data.Stun` in `<Move>Hit` | How many frames the victim is held |
+
+**What Gukesh brought with him** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| Nothing counts the characters | Texts, the last page in town and the shelf work with any number. Write "all characters", never a number |
+
+**What Botez' sisters brought with them** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| `Styles.X.Name` in the data | What the move list calls this way of fighting. Its skills are listed under it |
+| `Idle:X`, `M1_1:X` in `Poses`, `Effects`, `Sounds` | The pose, effect or sound of that name in the style X only; without it the plain name counts |
+| `Beside = "X"` in the data | On the shelf of the character select a second figure stands next to the first, in the style X, and shows the skills only X has |
+| Cue `"Owner/Effect"` | An effect that belongs to another character: whoever throws the sisters' queen back plays theirs |
+
+**What the Pigeon brought with it** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| `Face.Own` | A head that isn't a head: put a function in there under your id and set the attribute `FaceOf` on the head; every expression of the eight goes to it instead of to brows, eyes and mouth |
+| `Poses/Steady` (Pigeon) | A head that stays where it is in the air while the body moves under it, worked out from the pose itself |
+| `Flock` (Pigeon) | Many small animals from few parts, one call for each picture. Lent from the pool, so a domain full of them costs nothing on the server |
 
 ## 4. A move on the server
 
@@ -183,6 +206,7 @@ See `Costume.luau`. `Dress(model, maid, colors)` welds parts to a standard body 
 - `Piece` is what is left of him after a K.O.
 - `Awaken(body)` and `Calm(body)` change it and change it back.
 - Hands need room: check the block, the walk and the face palm with the costume on. Sleeves and shoulders are where things cut into each other.
+- Put the parts into a `Folder` in the model, not straight beside the limbs (`Gukesh/Costume.luau`): an afterimage copies every part that lies directly in the body, and with the clothes that was 90 instead of 15. Twenty of him went over the limit for effects that way.
 
 ## 9. Scenes
 

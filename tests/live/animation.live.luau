@@ -5,6 +5,7 @@
 local roblox = require("@lune/roblox")
 
 local Duel = require("./Duel")
+local Roster = require("../Roster")
 
 local FRAME = 1 / 60
 local RISE = 10
@@ -56,6 +57,40 @@ return function(T: any)
 	end
 
 	T.describe("live animation", function()
+		T.it("no head rolls over on its way from one pose to the next", function()
+			local duel = Duel.new({ ping = 0 })
+			local characters = duel.stage:module(duel.a.player, "Client.Characters")
+			local found = {}
+			for _, id in Roster.Ids do
+				for name, anim in characters.part(id, "Poses") or {} do
+					for i = 2, #anim.Keyframes do
+						local before, after = anim.Keyframes[i - 1].Pose.Neck, anim.Keyframes[i].Pose.Neck
+						if before and after then
+							-- The same turn written the other way round (Anim/Clip) must not be the nearer one.
+							local way, other = 0, 0
+							for axis, angle in { after[1] + 180, 180 - after[2], after[3] + 180 } do
+								way += math.abs(after[axis] - before[axis])
+								other += math.abs((angle - before[axis] + 180) % 360 - 180)
+							end
+							if other < way - 1 then
+								table.insert(found, `{id} {name}, key {i}`)
+							end
+						end
+					end
+				end
+			end
+			T.eq(table.concat(found, "\n"), "")
+		end)
+
+		T.it("everybody has one way to have lost: the scene Defeat or the emote Lose", function()
+			local duel = Duel.new({ ping = 0 })
+			local characters = duel.stage:module(duel.a.player, "Client.Characters")
+			for _, id in Roster.Ids do
+				local scene, emote = Roster.All[id].Scenes.Defeat ~= nil, characters.part(id, "Emotes").Lose ~= nil
+				T.truthy(scene ~= emote, `{id}: {if scene then "both" else "neither"}`)
+			end
+		end)
+
 		T.it("somebody who sprints up a ramp runs and doesn't fall", function()
 			for _, slope in { 20, 35 } do
 				local seen = jumpingPose("0.05 W:1.1", 1.1, slope)

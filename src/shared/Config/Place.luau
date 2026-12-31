@@ -24,8 +24,8 @@ Place.Paints = {
 	Sky = { 146, 171, 187 },
 	-- What one fights on: one ground for streets, one for blocks, and the squares of the Board. Light, and never grey: most
 	-- clothes are dark or grey, and in the shade a grey of middle brightness is what they vanish on.
-	Street = { 224, 207, 178 },
-	Lawn = { 176, 200, 164 },
+	Street = { 218, 204, 180 },
+	Lawn = { 172, 193, 162 },
 	Light = { 216, 208, 191 },
 	Dark = { 154, 133, 117 },
 	Plaster = { 214, 219, 223 }, -- the Cold Room

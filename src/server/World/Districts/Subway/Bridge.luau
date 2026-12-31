@@ -16,6 +16,7 @@ local HALF = BRIDGE.Width / 2
 local STEPS = math.round(BRIDGE.Height / STAIRS.Rise)
 local DECK = 1.2
 local RAIL = 3
+local HEADROOM = 6.5 -- under the stairs; where it is lower they are solid, so that nobody crawls in there
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local PLAIN: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 local FALL = math.atan(STAIRS.Rise / STAIRS.Tread)
@@ -33,12 +34,16 @@ end
 -- Down to a platform; the bench stands under the edge of the deck and looks away from the track.
 local function steps(bench: Bench)
 	for i = 1, STEPS - 1 do
+		local top, thick = BRIDGE.Height - STAIRS.Rise * i, STAIRS.Rise * 1.5
+		if top - thick < HEADROOM then
+			thick = top
+		end
 		bench:stand(
 			BRIDGE.Width,
-			STAIRS.Rise * 1.5,
+			thick,
 			STAIRS.Tread + 0.1,
 			0,
-			BRIDGE.Height - STAIRS.Rise * (i + 1.5),
+			top - thick,
 			-(i - 0.5) * STAIRS.Tread,
 			"Maple",
 			{ Vary = true, Shadow = false }

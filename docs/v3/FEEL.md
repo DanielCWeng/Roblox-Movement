@@ -285,7 +285,7 @@ behind them, one bright accent, their timing and the hitstop. Not because they a
 
 | Limit | Value |
 |---|---|
-| A fighter behind effects | never more than a third for longer than 0.1 s. Copies of the body itself (the white of a hit) don't count |
+| A fighter behind effects | never more than a third for longer than 0.1 s. Copies of the body itself (the white of a hit) don't count, nor what another body hides already |
 | The first moment of a blow | 0.04 s: the star of a hit is seen whole. Won back slowly, so a barrage doesn't get it again and again |
 | Near the lens | whatever is large and closer than 6 studs to the camera thins out |
 | Other people's fights | 60 % as opaque, 60 % as much paper and chips |
@@ -301,7 +301,7 @@ behind them, one bright accent, their timing and the hitstop. Not because they a
 - **Whose fight it is** follows from the blows of the last 6 s (`Moves/Rivals`). What an effect draws belongs to whoever's cue it runs in (`Fx/Whose`); nobody has to say so.
 - **The opponent has a rim:** a thin ivory line round the one I traded blows with last. It is drawn over effects and over my own back, never through the map, and never round somebody who has made themselves unseen. One Highlight at most, none on Low.
 - **Past one's own shoulder.** What hides an opponent most at arm's length is one's own back. With the lock on the camera stands far enough right and up to look past it.
-- **Test:** `lune run tests/live/run cover` watches moves through the eyes of three people. All of them: `tests/stress/cover`, and the table of the worst from `tests/stress/cover_table`.
+- **Test:** `lune run tests/live/run cover` watches moves through the eyes of three people. All of them: `tests/stress/cover`, with pictures if one names the seconds, and the table of the worst from `tests/stress/cover_table`.
 
 Numbers: `Config.Art.ClearView`.
 

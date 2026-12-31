@@ -9,7 +9,8 @@
 	    acted on after a reaction delay (the difficulty's ReactionSeconds +/- jitter, never under a floor). It
 	    never reacts on the first frame.
 	  - Defence by chance: one roll per player attack string: block, side-dash, parry, or take the hit.
-	    When selfCanBlock is false, block and parry rolls become "take the hit".
+	    When selfCanBlock is false, block and parry rolls become "take the hit"; when selfHasGuard is false (in a saddle nobody
+	    can block at all), they become a dash.
 	  - Ragdoll escape: one roll per knockdown (the difficulty's EscapeChance); if it wins, a
 	    reaction later it side-dashes out, but only when the knockdown is escapable and its Clock allows it.
 	  - Skills, by the roles in the character's Sparring data: an opener on the way in, a finisher instead of the last
@@ -62,6 +63,7 @@ export type View = {
 	selfRagdolled: boolean?, -- knocked down
 	selfCanEscape: boolean?, -- a ragdoll escape would be accepted right now (escapable knockdown + Clock time)
 	selfCanBlock: boolean?, -- false when it had better not (nil = true)
+	selfHasGuard: boolean?, -- false for a body that has no block at all (nil = true)
 	skills: { Skill }?,
 	selfMayChain: boolean?, -- the punch that is still running may already be left for a skill
 	targetOpenSeconds: number?, -- the player's attack is over and they can't act again for this long
@@ -351,8 +353,12 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		b.lastTargetAttackAt = now
 		if newString then
 			local choice: Defence = SparringBrain.chooseDefence(b.diff, b.rng())
-			if view.selfCanBlock == false and (choice == "Block" or choice == "Parry") then
-				choice = "None" -- Zugzwang: no guard to put up
+			if choice == "Block" or choice == "Parry" then
+				if view.selfCanBlock == false then
+					choice = "None" -- Zugzwang: no guard to put up
+				elseif view.selfHasGuard == false then
+					choice = "Dash"
+				end
 			end
 			if choice ~= "None" then
 				local at: number = now + delay(b)

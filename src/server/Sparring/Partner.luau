@@ -23,6 +23,7 @@ local MoveReach = require("@game/ReplicatedStorage/Shared/Core/MoveReach")
 local Moves = require("../Fight/Moves")
 local Rules = require("../Fight/Rules")
 local SparringBrain = require("@game/ReplicatedStorage/Shared/Core/SparringBrain")
+local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 
 type Fighter = FightTypes.Fighter
 type Skill = SparringBrain.Skill
@@ -181,7 +182,8 @@ local function skillsOf(fighter: Fighter): { Skill }
 	local now = Fighters.time(fighter)
 	local skills: { Skill } = {}
 	local function add(button: string, id: string, roles: { string })
-		local reach = MoveReach.of(Characters.move(fighter.Character.Id, id))
+		local told = fighter.Character.Sparring.Reach -- of what runs by itself, the numbers of a move don't show it
+		local reach = (told and told[id]) or MoveReach.of(Characters.move(fighter.Character.Id, id))
 		if reach > 0 and Cooldowns.isReady(fighter.Cooldowns, MoveClass.cooldownKey(fighter.Character, id), now) then
 			for _, role in roles do
 				table.insert(skills, { Button = button, Role = role :: any, Reach = reach })
@@ -248,6 +250,7 @@ local function view(partner: Partner, target: Fighter): SparringBrain.View
 		selfStunned = isRagdolled or FighterState.isGettingUp(own.State, now) or FighterState.isStunned(own.State, now),
 		selfBusy = own.Cast ~= nil,
 		selfBlocking = own.Guard.blocking,
+		selfHasGuard = not Stature.of(own.Character, own.Style).NoBlock,
 		selfSwingSerial = partner.Swings,
 		targetDown = FighterState.isRagdolled(target.State, theirs)
 			or FighterState.isGettingUp(target.State, theirs)

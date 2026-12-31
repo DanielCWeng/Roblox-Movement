@@ -4,6 +4,7 @@
 local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local GoodGame = require("@self/GoodGame")
+local Habits = require("@self/Habits")
 local Herd = require("@self/Herd")
 local Meadow = require("@self/Meadow")
 local Milk = require("@self/Milk")
@@ -39,6 +40,7 @@ local Kit: FightTypes.Kit = {
 		Runs.step(fighter)
 		Milk.step(fighter)
 		GoodGame.step(fighter, dt)
+		Habits.step(fighter, dt)
 	end,
 	BeforeHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Victim then

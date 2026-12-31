@@ -118,7 +118,7 @@ end
 -- The two of them look into the camera. One is delighted.
 local function weAreUp(stage: Stage)
 	local at = CFrame.new(0, 0, 8)
-	stage:Pose(1, "Hello:Riding", { Fade = 0, From = 0.1, Speed = 0.42 })
+	stage:Pose(1, "Hello:Riding", { Fade = 0, From = 0.1, Speed = 0.26 })
 	stage:Face(1, "Grin")
 	Props.cow(stage, Props.hers(), function(t)
 		stage:Place(1, at)

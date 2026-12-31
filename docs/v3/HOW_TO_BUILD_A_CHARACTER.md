@@ -58,7 +58,7 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 - Labels: a skill that can't be blocked must say so on its button. A test checks.
 - `Params` is yours. Every number of a behaviour of your own goes there, none into the code.
 - After changing data run `lune run scripts/kit_tables`: it writes the tables in `docs/v3/characters`.
-- `Sparring` tells the partner how to play you: `Range` (studs it likes to keep), `Openers` (thrown out to start something), `Punishes` (when the other one has missed), `Finishers` (when somebody is stunned or nearly down), `Avoids` (never, e.g. a move that needs a second human). It presses the same buttons a player has, so if it can't use a move, look at the data first.
+- `Sparring` tells the partner how to play you: `Range` (studs it likes to keep), `Openers` (thrown out to start something), `Punishes` (when the other one has missed), `Finishers` (when somebody is stunned or nearly down), `Avoids` (never, e.g. a move that needs a second human), `Reach` (studs, for moves whose way is not in `Motion` or a `Shape`: otherwise it thinks they reach 5). It presses the same buttons a player has, so if it can't use a move, look at the data first.
 
 **What Polgar's cords brought with them** (free for everybody):
 

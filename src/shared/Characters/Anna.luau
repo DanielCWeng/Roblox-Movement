@@ -9,7 +9,7 @@ return Types.character({
 	Role = "Rider",
 	Tagline = "Good game! Mind the cow.",
 	Difficulty = 1,
-	Health = 104,
+	Health = 106,
 	Walk = 16,
 	Sprint = 26,
 	Colors = { Main = { 116, 186, 244 }, Accent = { 255, 178, 190 }, Ink = { 34, 30, 44 } },
@@ -100,14 +100,14 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		TheCow = {
 			Name = "The Cow",
-			Hint = "She whistles. The cow comes from behind her, straight ahead, and takes everybody along. Step aside or block.",
+			Hint = "She whistles, and one hit doesn't stop her. The cow comes from behind and takes everybody along. Step aside or block.",
 			Kind = "TheCow",
-			Startup = 24,
+			Startup = 20,
 			Active = 4,
 			Recovery = 12,
-			Cooldown = 12,
+			Cooldown = 11,
 			Hits = {
-				{ Damage = 3, Stun = 40, Stop = 4, Guard = 30, Parryable = false, Shake = "Light" },
+				{ Damage = 4, Stun = 40, Stop = 4, Guard = 30, Parryable = false, Shake = "Light" },
 				{
 					Damage = 9,
 					Down = 50,
@@ -119,13 +119,15 @@ return Types.character({
 				},
 			},
 			Family = "Summon",
+			Armour = { From = 3, To = 20, Hits = 1, Damage = 0.6 }, -- one blow doesn't take the fingers out of her mouth
 			Speed = { Startup = 0.5, Active = 0.4, Recovery = 0.7 },
+			Labels = { "ARMOUR" },
 			Finisher = true,
 			Params = {
 				Behind = 11, -- studs behind her that it comes from
-				Length = 60,
-				Speed = 62,
-				Half = 3.1, -- to either side of its middle
+				Length = 44,
+				Speed = 74,
+				Half = 3.4, -- to either side of its middle
 				Ahead = 5.5, -- whom it carries is this far in front of its middle
 				WallReach = 5,
 			},
@@ -142,7 +144,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 10,
 			Hit = {
-				Damage = 13,
+				Damage = 14,
 				Down = 52,
 				Stop = 11,
 				Guard = 45,
@@ -169,7 +171,7 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 11,
 			Hit = {
-				Damage = 5,
+				Damage = 6,
 				Stun = 32,
 				Stop = 5,
 				Guard = 30,
@@ -188,14 +190,14 @@ return Types.character({
 		},
 		TwoKnights = {
 			Name = "Two Knights",
-			Hint = "They leap out to both sides and gallop back to her. Between them is a bad place. Jump, or stay in front.",
+			Hint = "They leap out to both sides and gallop back to her. Between them is a bad place. Jump, or stand a few steps in front of her.",
 			Kind = "TwoKnights",
 			Startup = 14,
 			Active = 38,
 			Recovery = 8,
 			Cooldown = 14,
 			Hit = {
-				Damage = 11,
+				Damage = 12,
 				Stun = 54,
 				Stop = 9,
 				Guard = 35,
@@ -212,7 +214,7 @@ return Types.character({
 				OutFrames = 14,
 				StandFrames = 10, -- they turn round, and paw the ground
 				BackFrames = 13,
-				Half = 3, -- the lane of a knight, before and behind its middle
+				Half = 4.2, -- the lane of a knight, before and behind its middle
 				Beside = 3.6, -- where they stop, and with them whoever they bring
 				JumpGraceSeconds = 0.2,
 			},
@@ -243,7 +245,7 @@ return Types.character({
 		},
 		HopOn = {
 			Name = "Hop On",
-			Hint = "The cow comes by and you are up: faster, heavier, hard to trip. Also large, no block, and wide in the turns.",
+			Hint = "The cow comes by and you are up: faster, hard to trip, and blows do less. Also large, no block, and wide in the turns.",
 			Kind = "HopOn",
 			Startup = 16,
 			Active = 2,
@@ -253,6 +255,7 @@ return Types.character({
 			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
 			Params = {
 				Pace = 1.18,
+				Weight = 0.85, -- of every blow she takes up there; half a ton of cow takes the rest
 				SmallBlow = 10, -- a blow under this doesn't trip her
 				SmallStun = 26, -- it only holds her up
 				Patience = 26, -- damage in the saddle until even small ones throw her
@@ -299,7 +302,7 @@ return Types.character({
 			Hits = {
 				{ Damage = 4, Stun = 44, Stop = 5, Guard = 60, Parryable = false, Shake = "Medium" },
 				{
-					Damage = 14,
+					Damage = 16,
 					Down = 58,
 					Stop = 12,
 					Guard = 30,
@@ -335,7 +338,7 @@ return Types.character({
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, KeepsString = true, Shake = "Light" },
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, KeepsString = true, Shake = "Light" },
 				{
-					Damage = 8,
+					Damage = 9,
 					Down = 48,
 					Stop = 9,
 					Guard = 45,
@@ -361,7 +364,7 @@ return Types.character({
 			Hits = {
 				{ Damage = 4, Stun = 40, Stop = 4, Guard = 40, Parryable = false, Shake = "Light" },
 				{
-					Damage = 12,
+					Damage = 14,
 					Down = 60,
 					Stop = 11,
 					Guard = 20,
@@ -394,7 +397,7 @@ return Types.character({
 			Recovery = 16,
 			Cooldown = 17,
 			Hit = {
-				Damage = 10,
+				Damage = 12,
 				Down = 54,
 				Stop = 7,
 				Launch = { Distance = 12, Height = 5 },
@@ -425,7 +428,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 13,
 			Hit = {
-				Damage = 16,
+				Damage = 18,
 				Down = 58,
 				Stop = 13,
 				Guard = 60,
@@ -523,8 +526,19 @@ return Types.character({
 	},
 	Sparring = {
 		Range = 5,
-		Openers = { "TheCow", "Headbutt", "TwoKnights" },
-		Punishes = { "Headbutt", "TheCow", "Moo" },
+		Openers = { "TheCow", "Moo", "Headbutt", "OverTheMoon" },
+		Punishes = { "Headbutt", "Moo", "TheCow", "OverTheMoon" },
 		Finishers = { "TheCow", "Headbutt" },
+		-- How far away it is worth a try. What runs by itself has its way in Params, where nobody looks for a reach.
+		Reach = {
+			TheCow = 16,
+			-- When it is time for these two: server/Characters/Anna/Habits.
+			TwoKnights = 0,
+			MilkBreak = 0,
+			HerdMoo = 12,
+			FourKnights = 12,
+			MilkRound = 26,
+			Stampede = 34,
+		},
 	},
 })

@@ -108,6 +108,7 @@ function Saddle.bear(fighter: Fighter, blow: Blow)
 	fighter.Memory.Hurt = hurt
 	local hit = blow.Hit
 	local big = blow.Damage >= rule.SmallBlow or blow.Family == "Grab" or blow.Scene ~= nil
+	blow.Damage *= rule.Weight -- after both have been judged by what the blow was
 	if Awakenings.isAwake(fighter) then
 		-- The herd is behind her: she and her cow fall together and get up together.
 		if big then

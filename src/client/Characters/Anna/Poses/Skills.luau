@@ -25,15 +25,15 @@ local WAVES_BY = {
 	LeftFoot = { 1.55, -0.2, 0, 0, -10 },
 	RightFoot = { 2.6, 0.4, 0, -10, -40 },
 }
-local TheCow = clip(40, {
+local TheCow = clip(36, {
 	{ 0, READY },
-	{ 7, WHISTLES, "InOut" },
-	{ 14, with(WHISTLES, { Root = { 6, -10, 0, 0, -0.04, 0.05 }, Look = { 16, 0, 0 } }), "Out" },
-	{ 18, with(WHISTLES, { Root = { -6, -18, 0, 0.3, -0.34, 0 }, Look = { 0, 30, 0 } }), "InOut" },
-	{ 24, WAVES_BY, "In" },
-	{ 34, with(WAVES_BY, { LeftHand = { 1.2, 4.9, -1.5, -1, -0.2, 0 }, Look = { 0, 10, 0 } }), "InOut" },
+	{ 6, WHISTLES, "InOut" },
+	{ 12, with(WHISTLES, { Root = { 6, -10, 0, 0, -0.04, 0.05 }, Look = { 16, 0, 0 } }), "Out" },
+	{ 15, with(WHISTLES, { Root = { -6, -18, 0, 0.3, -0.34, 0 }, Look = { 0, 30, 0 } }), "InOut" },
+	{ 20, WAVES_BY, "In" },
+	{ 30, with(WAVES_BY, { LeftHand = { 1.2, 4.9, -1.5, -1, -0.2, 0 }, Look = { 0, 10, 0 } }), "InOut" },
 	{
-		40,
+		36,
 		with(READY, {
 			Root = { -4, -26, 0, 0.6, -0.2, 0 },
 			LeftFoot = { 0.1, -0.6, 0.1, 0, 0 },
@@ -41,7 +41,7 @@ local TheCow = clip(40, {
 		}),
 		"InOut",
 	},
-}, { Contact = 24, Faces = { { 0, "Calm" }, { 5, "Shut" }, { 18, "Grin" }, { 24, "Shout" }, { 34, "Grin" } } })
+}, { Contact = 20, Faces = { { 0, "Calm" }, { 5, "Shut" }, { 15, "Grin" }, { 20, "Shout" }, { 30, "Grin" } } })
 
 -- Both ears shut. She knows what comes.
 local EARS = {

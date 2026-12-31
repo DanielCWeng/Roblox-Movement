@@ -165,7 +165,14 @@ export type Character = {
 	Emotes: { { Id: string, Name: string, Hint: string } },
 	-- Goal counts what Events.Deed reports. The character's plug-in reports it; those marked Duel are counted by server/Modes.
 	Titles: { { Id: string, Name: string, Task: string, Goal: number, Duel: boolean? } },
-	Sparring: { Range: number, Openers: { string }, Punishes: { string }, Finishers: { string }, Avoids: { string }? },
+	Sparring: {
+		Range: number,
+		Openers: { string },
+		Punishes: { string },
+		Finishers: { string },
+		Avoids: { string }?,
+		Reach: { [string]: number }?,
+	},
 }
 
 ------------------------------------------------------------------------------------------------

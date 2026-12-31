@@ -562,5 +562,30 @@ return function(T)
 				end
 			end
 		end)
+		T.it("in a saddle, where nobody can block, it gets out of the way instead", function()
+			local dodges = 0
+			for seed = 1, 40 do
+				local b = SparringBrain.new(S, "Hard", lcg(seed))
+				SparringBrain.activate(b, 0)
+				for i = 0, 240 do
+					local cmds = SparringBrain.update(
+						b,
+						view(i * DT, { distance = 3, targetAttackSerial = math.floor(i / 60), selfHasGuard = false })
+					)
+					T.falsy(
+						has(cmds, function(c)
+							return c.Type == "Block" and c.Down == true
+						end),
+						"blocked without a guard"
+					)
+					dodges += if has(cmds, function(c)
+							return c.Type == "Dash" and c.Kind == "Side"
+						end)
+						then 1
+						else 0
+				end
+			end
+			T.truthy(dodges > 40, `{dodges} dodges in 40 fights`)
+		end)
 	end)
 end

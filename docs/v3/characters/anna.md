@@ -54,30 +54,30 @@ Effects follow one rule: **black and white pieces** are the cow's voice, **turf 
 ## Numbers
 
 <!-- numbers -->
-**104 health, walks 16, sprints 26, difficulty 1 of 5.** Frames at 60 per second.
+**106 health, walks 16, sprints 26, difficulty 1 of 5.** Frames at 60 per second.
 
 M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 4 · 15/4/24, 4
 
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
-| 1 | **The Cow** `TheCow` | 24 / 4 / 12 | 3 + 9 | down 50, 15 away, 8 up | block, guard 50, no parry | 12 s | finisher |
-| 2 | **Moo** `Moo` | 15 / 10 / 14 | 5 | stun 32, pushed 11 | block, guard 30, no parry | 11 s | - |
-| 3 | **Two Knights** `TwoKnights` | 14 / 38 / 8 | 11 | stun 54 | block, guard 35, no parry | 14 s | finisher |
+| 1 | **The Cow** `TheCow` | 20 / 4 / 12 | 4 + 9 | down 50, 15 away, 8 up | block, guard 50, no parry | 11 s | armour 3 to 20 (1 hits); finisher |
+| 2 | **Moo** `Moo` | 15 / 10 / 14 | 6 | stun 32, pushed 11 | block, guard 30, no parry | 11 s | - |
+| 3 | **Two Knights** `TwoKnights` | 14 / 38 / 8 | 12 | stun 54 | block, guard 35, no parry | 14 s | finisher |
 | 4 | **Milk Break** `MilkBreak` | 20 / 6 / 10 | - | - | - | 20 s | - |
-| In the Saddle 1 | **Headbutt** `Headbutt` | 20 / 12 / 20 | 13 | down 52, 20 away, 7 up | block, guard 45 | 10 s | armour 8 to 32 (1 hits); moves 22; finisher |
+| In the Saddle 1 | **Headbutt** `Headbutt` | 20 / 12 / 20 | 14 | down 52, 20 away, 7 up | block, guard 45 | 10 s | armour 8 to 32 (1 hits); moves 22; finisher |
 | R | **Hop On** `HopOn` | 16 / 2 / 4 | - | - | - | 3 s | - |
-| awake 1 | **Stampede** `Stampede` | 32 / 44 / 14 | 4 + 14 | down 58, 24 away, 11 up | block, guard 90, no parry | 15 s | moves 40; finisher |
-| awake 2 | **All Together Now** `HerdMoo` | 20 / 46 / 14 | 4 + 4 + 8 | down 48, 22 away, 8 up | block, guard 105, no parry | 14 s | finisher |
-| awake 3 | **Four Knights** `FourKnights` | 16 / 36 / 10 | 4 + 12 | down 60, 3 away, 14 up | block, guard 60, no parry | 14 s | finisher |
-| awake 4 | **A Round for Everybody** `MilkRound` | 26 / 8 / 16 | 10 | down 54, 12 away, 5 up | can't block | 17 s | - |
-| awake R | **Over the Moon** `OverTheMoon` | 18 / 52 / 20 | 16 | down 58, 12 away, 9 up | block, guard 60, no parry | 13 s | i-frames 22 to 52; moves 34; finisher |
+| awake 1 | **Stampede** `Stampede` | 32 / 44 / 14 | 4 + 16 | down 58, 24 away, 11 up | block, guard 90, no parry | 15 s | moves 40; finisher |
+| awake 2 | **All Together Now** `HerdMoo` | 20 / 46 / 14 | 4 + 4 + 9 | down 48, 22 away, 8 up | block, guard 105, no parry | 14 s | finisher |
+| awake 3 | **Four Knights** `FourKnights` | 16 / 36 / 10 | 4 + 14 | down 60, 3 away, 14 up | block, guard 60, no parry | 14 s | finisher |
+| awake 4 | **A Round for Everybody** `MilkRound` | 26 / 8 / 16 | 12 | down 54, 12 away, 5 up | can't block | 17 s | - |
+| awake R | **Over the Moon** `OverTheMoon` | 18 / 52 / 20 | 18 | down 58, 12 away, 9 up | block, guard 60, no parry | 13 s | i-frames 22 to 52; moves 34; finisher |
 | follow-up | **Hop Off** `HopOff` | 9 / 6 / 6 | 5 | stun 46, pushed 4 | block, guard 20, no parry | 3 s | - |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > The Cow | 22 | 3 | She comes from behind you, so whistle the moment the third punch lands. A wall makes it better. |
+| First one to learn | M1 > M1 > M1 > The Cow | 23 | 7 | She comes from behind you, so whistle the moment the third punch lands. A wall makes it better. |
 | You go ahead | Hop Off > M1 > M1 > M1 > M1 | 19 | 12 | Get off right in front of them. The cow holds them for you. |
-| Awakened | M1 > M1 > M1 > All Together Now | 26 | 7 | They all moo three times, and the last one is the one they'll remember. |
+| Awakened | M1 > M1 > M1 > All Together Now | 27 | 7 | They all moo three times, and the last one is the one they'll remember. |
 <!-- /numbers -->
 
 ## The saddle
@@ -89,6 +89,7 @@ R, tapped. The cow swings in under her in 16 frames; a hit in that time and noth
 | Speed | 16 / 26 | 18 % more |
 | Turning while running | as everybody | 230 degrees a second: she needs a bow |
 | How wide she is to hit | as everybody | 1.3 times |
+| What a blow does | all of it | 15 % less: half a ton of cow takes the rest |
 | Block | yes | **none** |
 | Skill 1 | The Cow | Headbutt |
 | M1 | bell | hooves and horns: 2 frames slower, a step farther, half a point harder |
@@ -109,10 +110,10 @@ stands still, and nothing in the rules says that she has to.
 
 | Move | Wind-up | Contact | Effects, sound, camera | The answer |
 |---|---|---|---|---|
-| **The Cow** | Two fingers in her mouth, a whistle; a strip on the floor shows the line; the cow turns round behind her | It comes through and takes everybody along on its head, up to 60 studs; a wall ends it, and that is worse | Hooves that get louder, turf, a bell | A step to the side; a block stops her |
+| **The Cow** | Two fingers in her mouth, a whistle; a strip on the floor shows the line; the cow turns round behind her | It comes through and takes everybody along on its head, up to 44 studs; a wall ends it, and that is worse | Hooves that get louder, turf, a bell | A step to the side; a block stops her. One small hit doesn't stop the whistle, two do |
 | **Headbutt** | She lowers her head, thinks about it, paws the ground twice: 20 frames | 22 studs, straight | Snorts; a white star | Sidestep. One small blow doesn't stop her, two do |
 | **Moo** | She breathes in: a ring closes to her feet | A ring of black and white goes out, 11 studs | Heard across the map | Be farther away. **A block older than 0.8 s breaks**, a fresh one holds |
-| **Two Knights** | Arms out to both sides; two arrows on the floor; two knights with spots leap 18 studs left and right and turn round | They come back to her; whoever is in their lane is brought along to her fists | Paws, a bell each | Jump, or stand in front of her: the lane is six studs wide |
+| **Two Knights** | Arms out to both sides; two arrows on the floor; two knights with spots leap 18 studs left and right and turn round | They come back to her; whoever is in their lane is brought along to her fists | Paws, a bell each | Jump, or stand a few steps in front of her: the lane is eight studs wide |
 | **Milk Break** | Puts down a bucket: 20 frames | Heals 2, then 1.6 a second for 8 s while she is near | A drop flies to her at each sip | One hit and it is over. Then it is **slippery** for 6 s: whoever runs over it falls, whoever walks doesn't |
 
 **Awakened, Full Herd.** She is in the saddle all the time and nothing throws her off.
@@ -163,6 +164,11 @@ Good Game! (25 hands shaken), Coming Through (100 people taken along), Spilt Mil
 - **The name.** "Cow and Company": warm, says who is in charge, and stays away from "cowgirl".
 - **The saddle is a style** (`Styles.Riding`), like Fischer's openings and the two sisters. What it does to the body is `Stature` in the data
   (`shared/Core/Stature`): girth, turning, no block, eye height. Anybody could have one; today only she does.
+- **Fifteen per cent less in the saddle** came late, from the fights bench: without a block and a third wider, she lost nearly every fight in which she was awake.
+- **One hit doesn't stop the whistle.** From close by the cow needs half a second to arrive, and whoever stood in front of her always hit first. A move for
+  beginners can't be one that never comes.
+- **Her sparring partner has habits** (`server/Characters/Anna/Habits`): it gets on when it is far away, gets off right in front of somebody, moos at
+  whoever hides behind a block, and drinks when there is time. In the saddle, where it can't block, it dodges.
 - **The cow is drawn, not simulated.** Moves tell the client where something runs and how fast (`server/Characters/Anna/Runs`). There is no NPC, no pathfinding
   and nothing on the map.
 - **Knocked down awake**, she gets off for as long as she lies and is back in the saddle when she stands: a cow over somebody on the floor looked like an accident.

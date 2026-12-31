@@ -86,13 +86,13 @@ return function(T)
 			local full = b.State.hp
 			arena:cast(a, "KnockThemOver", b)
 			arena:finish(a, 120)
-			T.near(full - b.State.hp, 10, 0.01, "the wing alone")
+			T.near(full - b.State.hp, Pigeon.Moves.KnockThemOver.Hit.Damage, 0.01, "the wing alone")
 			a, b = pair(20)
 			full = b.State.hp
 			arena:cast(a, "KnockThemOver", b)
 			arena:finish(a, 120)
 			arena:frames(30)
-			T.near(full - b.State.hp, 4, 0.7, "one piece")
+			T.near(full - b.State.hp, Pigeon.Moves.KnockThemOver.Params.Piece.Damage, 0.7, "one piece")
 		end)
 
 		T.it("a board beside it gives five pieces", function()

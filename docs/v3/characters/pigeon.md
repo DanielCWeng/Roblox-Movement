@@ -43,7 +43,7 @@ The faces are its own (`Bird.show`, by `Face.Own`): lids, pupils and beak do wha
 ## Numbers
 
 <!-- numbers -->
-**100 health, walks 17, sprints 27.5, difficulty 2 of 5.** Frames at 60 per second.
+**108 health, walks 17, sprints 27.5, difficulty 2 of 5.** Frames at 60 per second.
 
 M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 10/3/12, 3 · 16/4/24, 5
 
@@ -77,7 +77,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 10/3/12
 | **Knock Them Over** | One wing goes far back, it turns away from you for 19 frames | All the way round; whoever is close is thrown | Everything on boards within 60 studs falls over; three pieces fly on as shots, five beside a board | 20 frames open. Block it, or jump: the pieces fly low |
 | **A Mess on the Board** | It shakes itself, three times, and more bread comes out each time | A patch 18 studs wide for 7 s, with a rim of toast. The first half second the crumbs still roll: nobody slips yet | Slices, crumbs, three feathers | Only whoever **sprints or dashes** over it sits down, once for each mess. Walk, or jump |
 | **Take Off** | It ducks, both wings up: 9 frames | No hit on the way up | Feathers fall from where it was; a square on the floor where it would land | Comes down by itself after 45 frames at most. It can't stay up |
-| **down again** | Turns over in the air, 7 frames, a line of light from beak to floor | Beak first along the line you look | A ring, crumbs, a star | Lands badly, 20 frames open. Step aside or block |
+| **down again** | Turns over in the air, 7 frames, a line of light from beak to floor | Beak first along the line you look | A ring, crumbs, a star | Lands badly, 20 frames open. Step aside, or block towards where it lands: from near it comes down behind you |
 | **Strut** (R) | Chest out, 5 frames | None. From frame 8 to 22 nothing touches it | Three-toed prints, slow steps, the head like a clockwork | If it gets past you and nobody has hit it by the end, it has won the argument: 16 damage's worth of meter. **Hit it after the blink** |
 
 **Awakened, The Flock.** Four new skills with friends in them.
@@ -152,7 +152,7 @@ name in Roblox's public catalogue; the licence line for that library is in THIRD
 
 ## Playing it, playing against it
 
-- **With it:** 100 health, no hurry, one good knockdown. String, pecks, string, wing. While the paper is orange, go on. Lay the mess behind
+- **With it:** 108 health, no hurry, one good knockdown. String, pecks, string, wing. While the paper is orange, go on. Lay the mess behind
   somebody who likes to run, not in front of them. Strut when they have just missed: that is when nobody can hit you.
 - **Against it:** touch it once and the bonus is gone. Walk over crumbs. Look up when it takes off and step to the side: it can't turn on the
   last stretch. When it struts, count to three frames after the light on its chest goes, and hit it.

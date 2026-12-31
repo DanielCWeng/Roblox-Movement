@@ -19,7 +19,7 @@ return Types.character({
 	Role = "Nuisance",
 	Tagline = "It has already won.",
 	Difficulty = 2,
-	Health = 100,
+	Health = 108, -- there is more of it than of the others
 	Walk = 17,
 	Sprint = 27.5,
 	Colors = { Main = { 112, 128, 160 }, Accent = { 255, 138, 48 }, Ink = { 42, 46, 60 } },

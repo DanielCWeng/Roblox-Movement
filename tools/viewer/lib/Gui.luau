@@ -694,6 +694,17 @@ for _, class in { "TextLabel", "TextButton", "TextBox" } do
 		self[PROPS].FontFace = nil
 		Instances.store(self, "Font", font)
 	end)
+	-- As in the engine: scaled text always wraps, and whoever turns wrapping off turns scaling off with it.
+	ClassDb.onChange(class, "TextScaled", function(self, scaled)
+		if scaled then
+			self.TextWrapped = true
+		end
+	end)
+	ClassDb.onChange(class, "TextWrapped", function(self, wrapped)
+		if not wrapped then
+			self.TextScaled = false
+		end
+	end)
 	ClassDb.onChange(class, "FontFace", function(self)
 		self[PROPS].Font = nil
 	end)

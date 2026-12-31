@@ -18,11 +18,12 @@ local SEES = 34 -- studs
 local EVERY = 21 -- frames from one ghost to the next
 local BESIDE = 3.4 -- studs: where a ghost stops
 local SIDE = 5.4
+local OVER = 6.2 -- studs over the floor
 
 local function closest(body: Body): Body?
 	local best, least = nil, SEES
 	for _, other in Bodies.all() do
-		if other ~= body and other.Humanoid.Health > 0 then
+		if other ~= body and ((other.Model:GetAttribute("Health") :: number?) or 0) > 0 then
 			local far = (other.Root.Position - body.Root.Position).Magnitude
 			if far < least then
 				best, least = other, far
@@ -52,16 +53,20 @@ local function eyesClosed(cue: Cue)
 	Look.sound("Quiet", body.Root)
 	local square = Ink.frame({ Color = Look.Gold, Material = Enum.Material.Neon })
 	local inner = Ink.frame({ Color = Look.Ghost, Material = Enum.Material.Neon })
+	local over = Ink.frame({ Color = Look.Gold, Material = Enum.Material.Neon })
 	cue.Maid:Add(Hands.draw(body, active, function(_, t)
-		-- The outer one stays, the inner one closes in: when they are gone from each other as far as they can, it is over.
+		-- The outer one stays, the inner one closes in; the one over his head, which can be seen from far away, closes as well. When
+		-- they are shut it is over.
 		local flat = CFrame.new(Look.onFloor(Hands.feet(body)))
 			* body.Root.CFrame.Rotation
 			* CFrame.Angles(math.pi / 2, 0, 0)
-		square.Place(flat, SIDE * (1 + 0.5 * math.max(0, 0.12 - t)), 0.24)
-		inner.Place(flat * CFrame.new(0, 0, -0.03), SIDE * (1 - t), 0.12)
+		square.Place(flat * CFrame.new(0, 0, -0.06), SIDE * (1 + 0.5 * math.max(0, 0.12 - t)), 0.34)
+		inner.Place(flat * CFrame.new(0, 0, -0.12), SIDE * (1 - t), 0.16)
+		over.Place(flat * CFrame.new(0, 0, -OVER), SIDE * (1 - t), 0.16)
 	end, function()
 		Ink.release(square)
 		Ink.release(inner)
+		Ink.release(over)
 	end))
 	if cue.Mine then
 		Fx.tint("GukeshEyes", { Saturation = -0.55, Contrast = 0.12 }, 0.12)

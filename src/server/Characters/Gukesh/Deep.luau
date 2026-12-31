@@ -60,18 +60,25 @@ function Deep.play(cast: Cast)
 	local fighter, params = cast.Fighter, cast.Params
 	local count: number = fighter.Memory.Counted or 1
 	fighter.Memory.Counted = nil
-	cast:Show("DeepBlows", { Count = count, Every = cast.Move.Every })
+	local move, full = cast.Move, count == params.Hits + 1
+	local small = table.clone(move :: any)
+	small.Cut = nil -- the signature cut belongs to the last blow of a full count
+	cast.Move = small
+	cast:Show("DeepBlows", { Count = count, Every = move.Every })
 	cast:Startup()
 	for _ = 1, count - 1 do
 		cast:Strike()
-		cast:Wait(cast.Move.Every :: number)
+		cast:Wait(move.Every :: number)
+	end
+	if full then
+		cast.Move = move
 	end
 	cast:Show("DeepLast", { Count = count })
 	local struck = cast:Strike(lastBlow(cast, count))
-	if #struck > 0 and count == params.Hits + 1 then
+	if #struck > 0 and full then
 		Events.Deed:Fire(fighter, "ToTheFifth", 1)
 	end
-	cast:Wait(cast.Move.Recovery) -- a short count is over sooner than the data says
+	cast:Wait(move.Recovery) -- a short count is over sooner than the data says
 end
 
 return Deep

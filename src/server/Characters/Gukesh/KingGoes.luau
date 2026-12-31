@@ -14,6 +14,7 @@ type Fighter = FightTypes.Fighter
 
 -- The latest king of a fighter. Stopped: where he stands, and until when.
 type King = {
+	Shot: FightTypes.Shot,
 	From: Vector3,
 	Look: Vector3,
 	Speed: number,
@@ -41,9 +42,8 @@ function KingGoes.run(cast: Cast)
 	cast:Startup()
 	local here = cast:Here()
 	local from = Fighters.feet(fighter).Position + Vector3.new(0, CHEST, 0) + here.LookVector * STARTS_AHEAD
-	local king: King = { From = from, Look = here.LookVector, Speed = params.Speed, Since = Fighters.time(fighter) }
-	fighter.Memory.King = king
-	cast:Shoot({
+	local king: King
+	local shot: FightTypes.Shot = {
 		From = CFrame.lookAt(from, from + here.LookVector),
 		Speed = params.Speed,
 		Range = params.Range,
@@ -57,7 +57,10 @@ function KingGoes.run(cast: Cast)
 			end
 			king.Stopped, king.Until = at.Position, Fighters.time(fighter) + params.StandsSeconds
 		end,
-	})
+	}
+	king = { Shot = shot, From = from, Look = here.LookVector, Speed = params.Speed, Since = Fighters.time(fighter) }
+	fighter.Memory.King = king
+	cast:Shoot(shot)
 	while stands(fighter, king) and cast:Frame() < again.To do
 		cast:Wait(1)
 		if cast:Again() then
@@ -87,6 +90,7 @@ function KingGoes.go(cast: Cast)
 	if target and away.Magnitude < cast.Params.Beside and away.Magnitude > 0.1 then
 		floor -= away.Unit * (cast.Params.Beside - away.Magnitude) -- not inside them
 	end
+	king.Shot.Range = 0 -- he is his king now: nobody walks on without him
 	if Blinks.to(fighter, floor, toward, spot) then
 		cast:Show("KingBecomes", { At = floor })
 	end

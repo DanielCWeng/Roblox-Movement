@@ -80,12 +80,17 @@ end
 
 -- Where his way ends he stands, as long as Gukesh can still come to him.
 local standing: { [number]: () -> () } = {}
+local became: { [number]: number } = {} -- when Gukesh last stepped out of a king, by fighter
+local SAME_KING = 0.4 -- seconds in which the end of that king's way may still arrive
 local function stops(tall: number, moveId: string): ClientTypes.Effect
 	return function(cue)
 		local id = cue.Body.Id
 		local before = standing[id]
 		if before then
 			before()
+		end
+		if os.clock() - (became[id] or 0) < SAME_KING then
+			return
 		end
 		local at = CFrame.lookAlong(cue.At.Position - Vector3.new(0, CHEST, 0), Look.flat(cue.At.LookVector))
 		local king = make(tall)
@@ -117,6 +122,7 @@ local function calls(cue: Cue)
 end
 
 local function becomes(cue: Cue)
+	became[cue.Body.Id] = os.clock()
 	local gone = standing[cue.Body.Id]
 	if gone then
 		gone()

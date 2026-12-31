@@ -24,7 +24,7 @@ local GAP = 1.2
 
 type Tile = { Edge: BasePart, Fill: BasePart, Since: number? }
 type Row = { Tiles: { Tile }, Frame: number }
-local rows: { [number]: Row } = {} -- by cast
+local rows: { [ClientTypes.Body]: Row } = {} -- his own cast has another number on his screen than on the server, his body hasn't
 
 local function count(cue: Cue)
 	local body = cue.Body
@@ -40,7 +40,7 @@ local function count(cue: Cue)
 		}
 	end
 	local row: Row = { Tiles = tiles, Frame = 0 }
-	rows[cue.CastId] = row
+	rows[cue.Body] = row
 	cue.Maid:Add(Hands.draw(body, FULL, function(frame)
 		row.Frame = frame
 		local floor = CFrame.lookAlong(Hands.feet(body), Look.flat(body.Root.CFrame.LookVector))
@@ -59,7 +59,7 @@ local function count(cue: Cue)
 			end
 		end
 	end, function()
-		rows[cue.CastId] = nil
+		rows[cue.Body] = nil
 		for _, tile in tiles do
 			Pool.give(tile.Edge)
 			Pool.give(tile.Fill)
@@ -70,7 +70,7 @@ end
 
 local function deeper(cue: Cue)
 	local n, most = cue.Data.Count :: number, cue.Data.Of :: number
-	local row = rows[cue.CastId]
+	local row = rows[cue.Body]
 	if row and row.Tiles[n] then
 		row.Tiles[n].Since = row.Frame
 	end

@@ -5,7 +5,7 @@
 	A body is a list of places; each place has a list of how opaque the things in front of it are, 0 to 1.
 ]]
 
-local HALVINGS = 5
+local HALVINGS = 7
 
 local SeeThrough = {}
 

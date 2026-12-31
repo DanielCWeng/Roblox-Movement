@@ -94,7 +94,7 @@ Art.Limits = {
 ]]
 Art.ClearView = {
 	MostHidden = 0.18, -- of a fighter, aimed at; the promise (and the test) is a third
-	LeastOpacity = 0.06, -- of one part. A tower has five behind each other and can still be made out
+	LeastOpacity = 0.015, -- but nothing gets thinner than this. A tower is five parts one behind the other, a herd of cows twenty-five
 	FreeSeconds = 0.04, -- so long anything may hide somebody: a blow lands with its whole picture
 	FreeAgain = 0.12, -- seconds of that won back in a second of clear view
 	InSeconds = 0.008, -- how fast it thins out after that (at once, all but), and comes back

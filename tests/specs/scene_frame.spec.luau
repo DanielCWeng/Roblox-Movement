@@ -37,7 +37,7 @@ return function(T)
 
 		T.it("is never wider than a lens can be: then the camera steps back", function()
 			local lens, back = SceneFrame.lens(44, 4, 5)
-			T.truthy(lens <= 80.001)
+			T.truthy(lens <= 100.001)
 			T.truthy(back > 0)
 		end)
 	end)

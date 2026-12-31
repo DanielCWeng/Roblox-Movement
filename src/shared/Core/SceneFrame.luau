@@ -7,7 +7,8 @@
 export type Seen = { X: number, Depth: number, Half: number } -- studs to the side of the lens and in front of it; half of their width
 
 local DESIGNED = 16 / 9
-local WIDEST_FOV = 80 -- degrees from top to bottom; from here on the camera steps back instead
+local WIDEST_FOV = 100 -- degrees from top to bottom, on an upright phone still only 57 from side to side; from here on the
+-- camera steps back instead, and that takes it into whatever stands behind it
 
 local SceneFrame = {}
 

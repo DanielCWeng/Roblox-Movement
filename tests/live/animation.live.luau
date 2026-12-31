@@ -9,7 +9,7 @@ local Roster = require("../Roster")
 
 local FRAME = 1 / 60
 local RISE = 10
-local MOST_DEGREES = 30 -- in one frame, for any joint
+local MOST_DEGREES = 30 -- in a sixtieth of a second, for any joint
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 return function(T: any)
@@ -112,7 +112,8 @@ return function(T: any)
 						for joint, now in result do
 							local was = before and before[joint]
 							for axis = 1, if was then 3 else 0 do
-								local turned = math.abs((now[axis] - was[axis] + 180) % 360 - 180)
+								-- People further away are only posed every second frame.
+								local turned = math.abs((now[axis] - was[axis] + 180) % 360 - 180) * FRAME / dt
 								if turned > worst then
 									worst, where =
 										turned,

@@ -125,7 +125,7 @@ local function theSet(stage: Stage)
 		local z = 8 + WALKS * (1 - math.min(1, t / STOPS))
 		if stage.Close then
 			stage:Place(1, CFrame.new(-1.3, 0, z))
-			stage:Place(HERS, CFrame.new(1.3, 0, z + 0.4))
+			stage:Place(HERS, CFrame.new(1.7, 0, z + 2)) -- one step behind: the camera sees them past each other
 		end
 	end)
 	Air.motes(stage, Vector3.new(0, 12, -8), Vector3.new(70, 26, 60), {

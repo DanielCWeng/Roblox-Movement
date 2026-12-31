@@ -168,9 +168,9 @@ local function put(cue: Cue, fights: boolean)
 		if off ~= hidden then
 			hidden = off
 			if off then
-				Doubles.hide(sister)
+				Doubles.hide(sister, "Company")
 			else
-				Doubles.unhide(sister)
+				Doubles.unhide(sister, "Company")
 			end
 		end
 		ring.Step()

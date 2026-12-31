@@ -25,6 +25,7 @@ local Doubles = {}
 
 local hidden: { [Body]: { any } } = {} -- parts and decals
 local quiet: { [Body]: { any } } = {} -- emitters and writing that were on
+local reasons: { [Body]: { [string]: true } } = {}
 local rigs: { [Model]: Rig.Rig } = setmetatable({}, { __mode = "k" }) :: any
 
 -- Is this body part of a scene that is on this screen? Then nothing of the fight is drawn for it.
@@ -32,7 +33,11 @@ function Doubles.isCovered(body: Body): boolean
 	return hidden[body] ~= nil
 end
 
-function Doubles.hide(body: Body)
+-- why: whoever hides somebody shows them again themselves. Two may want it at once: they are back when nobody does any more.
+function Doubles.hide(body: Body, why: string)
+	local all = reasons[body] or {}
+	reasons[body] = all
+	all[why] = true
 	if hidden[body] then
 		return
 	end
@@ -57,19 +62,31 @@ function Doubles.hide(body: Body)
 	hidden[body], quiet[body] = parts, silenced
 end
 
-function Doubles.unhide(body: Body)
+function Doubles.unhide(body: Body, why: string)
+	local all = reasons[body]
+	if not all then
+		return
+	end
+	all[why] = nil
+	if next(all) then
+		return
+	end
 	for _, part in (hidden[body] or {}) :: { any } do
 		part.LocalTransparencyModifier = 0
 	end
 	for _, item in (quiet[body] or {}) :: { any } do
 		item.Enabled = true
 	end
-	hidden[body], quiet[body] = nil, nil
+	hidden[body], quiet[body], reasons[body] = nil, nil, nil
 end
 
 -- Every frame: Roblox sets the local character's transparency itself, so it has to be said again each time.
 function Doubles.step()
-	for _, parts in hidden do
+	for body, parts in hidden do
+		if not body.Model.Parent then -- left the game, or a figure whose time was up
+			hidden[body], quiet[body], reasons[body] = nil, nil, nil
+			continue
+		end
 		for _, part in parts do
 			part.LocalTransparencyModifier = 1
 		end

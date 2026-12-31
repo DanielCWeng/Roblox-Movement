@@ -11,7 +11,7 @@ Colours in all of them: night plum, pink, teal, paper. There are always two of t
 - **Our version:** No oath, no gesture of the hands with a meaning. They clap once, and the lamps go on: somebody has been filming all the time.
 - **Everybody else sees:** A drum of dark screens that flicker, a sign over it that says ON AIR.
 - **In a clash:** their half has the decks, the wall of chat and one lamp ring; the seam is a row of bars that jump.
-- **Marks the server keeps (full / short):** the world changes 1.75 / 1.45, the first wave 6.3 / 2.4, everybody can move 7.85 / 2.45
+- **Marks the server keeps (full / short):** the world changes 1.25 / 1.25, the first wave 6.3 / 2.4, everybody can move 7.85 / 2.45
 - **Short version:** shot 1 (1.25 s), shot 2 (0.4 s), shot 3 (0.8 s), shot 6 (0.4 s)
 
 | # | Time | Shot | Figures | World | Sound | Words |

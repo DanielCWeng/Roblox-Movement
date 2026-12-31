@@ -113,7 +113,10 @@ return function(T)
 			T.eq(a.Slots[4], "Gambit")
 			local way = a.Root.Position - at
 			assert(Vector3.new(way.X, 0, way.Z).Magnitude < 1.5, `she came out {way.Magnitude} studs away`)
-			assert(a.Root.CFrame.LookVector.Z > 0.9, "she looks at them")
+			assert(
+				a.Root.CFrame.LookVector.Z > 0.9,
+				`she looks to {a.Root.CFrame.LookVector}, from {a.Root.Position}, at {b.Root.Position}`
+			)
 		end)
 
 		T.it("the clap goes into a punch that has landed, and the count goes on", function()

@@ -10,6 +10,7 @@ local parts: { any } = {
 	require("@self/Rooms"),
 	require("@self/Awake"),
 	require("@self/Visit"),
+	require("@self/AirJump"),
 }
 for _, part in parts do
 	for name, effect in part do

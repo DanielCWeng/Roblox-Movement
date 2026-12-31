@@ -105,6 +105,7 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 | Step | Line | Done when |
 |---|---|---|
 | Hit | "Punch the king 4 times" | 4 hits in a string |
+| AirJump | "Jump, and jump again in the air" | A second jump |
 | Skill | "Throw him with a skill" | THE ROOOOK! hits |
 | Launch | "Punch, and hold jump on punch 4" | An uppercut |
 | Block | "He hits back. Hold block" | One hit blocked |

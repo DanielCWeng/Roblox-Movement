@@ -17,7 +17,7 @@ Practice.Dummy = {
 	HitBack = { IntervalSeconds = 1.6 },
 	Throw = { IntervalSeconds = 2, Range = 60 }, -- the pawn itself: shared/Characters/Dummy
 	Dash = { IntervalSeconds = 1.4, Room = 9 },
-	Jump = { IntervalSeconds = 1.1 },
+	Jump = { IntervalSeconds = 1.4, AgainAfterSeconds = 0.26 }, -- every other time a second one in the air
 	HitBackRange = 7,
 	GuardAfterHitSeconds = 1.6, -- "Block after first hit" lets go when nothing has come for this long
 }
@@ -102,6 +102,10 @@ Practice.Sparring = {
 	ApproachGiveUpSeconds = 3,
 	FrontDashMinStuds = 16,
 	FrontDashChance = 0.35,
+	JumpInFromStuds = 14, -- on its way in it may come over your head instead
+	JumpInChance = 0.22, -- per approach, times Aggression
+	JumpAgainChance = 0.6, -- of a jump that has a second one
+	JumpAgainSeconds = { 0.16, 0.34 },
 	ComboHits = 4,
 	PostComboPauseSeconds = 0.6, -- your turn
 	AwakenSeconds = { 0.8, 2.5 }, -- how long it waits with a full meter

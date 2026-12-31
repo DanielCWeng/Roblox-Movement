@@ -56,6 +56,10 @@ local Library: { [string]: Sound } = {
 	Swing = { Group = "Fight", Layers = { { Ids = swing, Volume = 0.45 } } },
 	SwingHeavy = { Group = "Fight", Layers = { { Ids = swing, Volume = 0.7, Pitch = 0.8 } } },
 	Dash = { Group = "Fight", Layers = { { Ids = whoosh, Volume = 0.55 } } },
+	AirJump = {
+		Group = "Fight",
+		Layers = { { Ids = whoosh, Volume = 0.4, Pitch = 1.4 }, { Ids = wood, Volume = 0.35, Pitch = 1.5 } },
+	},
 	PerfectDodge = { Group = "Fight", Layers = { { Ids = whoosh, Pitch = 0.6 }, { Ids = click, Volume = 0.8 } } },
 	BodyFall = { Group = "Fight", Layers = { { Ids = { 9113480915 }, Volume = 0.7 } } },
 	Wall = { Group = "Fight", Layers = { { Ids = { 9113502506 } }, { Ids = crack, Volume = 0.5 } } },

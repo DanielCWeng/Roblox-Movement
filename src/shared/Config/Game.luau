@@ -250,6 +250,7 @@ Game.Tutorial = {
 	-- Goal: how often. The king does what Dummy says. Only what a first fight needs: the lock and the parry are for later.
 	Steps = {
 		{ Id = "Hit", Goal = 4, Dummy = "Stand" },
+		{ Id = "AirJump", Goal = 1, Dummy = "Stand" },
 		{ Id = "Skill", Goal = 1, Dummy = "Stand" },
 		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
 		{ Id = "Block", Goal = 1, Dummy = "Hit back" },

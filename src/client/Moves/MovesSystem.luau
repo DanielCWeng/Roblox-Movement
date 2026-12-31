@@ -5,6 +5,7 @@
 
 local RunService = game:GetService("RunService")
 
+local AirJumps = require("./AirJumps")
 local Bearing = require("./Bearing")
 local Blows = require("./Blows")
 local Bodies = require("../Bodies")
@@ -83,6 +84,11 @@ local onFight: { [string]: (Body, any) -> () } = {
 			Bearing.dash(body, message.Dash, message.Direction)
 		end
 	end,
+	AirJump = function(body, message)
+		if not body.IsLocal then
+			AirJumps.begin(body, message.Direction)
+		end
+	end,
 	Ragdoll = function(body, message)
 		Bearing.fall(body, message.On, message.Frames)
 	end,
@@ -128,6 +134,7 @@ end
 local function forget(body: Body)
 	Casts.forget(body)
 	Bearing.forget(body)
+	AirJumps.forget(body)
 	Flights.forget(body)
 end
 
@@ -145,6 +152,12 @@ local function predict()
 		local own = Bodies.mine()
 		if own then
 			Bearing.dash(own, kind, direction)
+		end
+	end
+	Predict.AirJump = function(direction)
+		local own = Bodies.mine()
+		if own then
+			AirJumps.begin(own, direction)
 		end
 	end
 	Predict.Expected = Blows.expected
@@ -172,6 +185,7 @@ return {
 			Cues.step()
 			Casts.step()
 			Bearing.step(dt)
+			AirJumps.step()
 			Flights.step(dt)
 			HitboxView.step()
 		end)

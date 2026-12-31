@@ -30,6 +30,7 @@ Words.LoadingTips = {
 	"Down on the floor? A dash spends clock and gets you up.",
 	"Hold jump on the last punch and they fly.",
 	"A dash goes through one hit. Pick which.",
+	"There is a second jump in the air. It can go another way than the first.",
 	"When the tall bar is full, awaken. You hit harder and get new moves.",
 	"Skills marked CAN'T BLOCK can still be jumped, dodged or interrupted.",
 	"Healing starts when nobody has hit you for a while.",
@@ -256,6 +257,10 @@ Words.Kits = { "Normal", "Awakened" }
 Words.Passive = "Always on"
 Words.PunchesName = "Punches"
 Words.PunchesHint = "Four in a row. Hold jump on the last one to launch, or land it from the air to slam."
+Words.SecondJump = {
+	Name = "Second jump",
+	Hint = "Jump again in the air, once each time you leave the floor. It ends a fall, and you can turn with it.",
+}
 Words.Look = "Look"
 Words.OwnColors = "Own colours"
 Words.PointAtMove = "Pick a move to see it."
@@ -358,6 +363,7 @@ Words.LessonFirst = "End the lesson first"
 Words.LessonDone = "That's all you need. Go and find somebody to fight."
 Words.LessonSteps = {
 	Hit = { Line = "Punch the king 4 times", Button = "M1" },
+	AirJump = { Line = "Jump, and jump again in the air", Button = "Jump" },
 	Skill = { Line = "Throw him with a skill", Button = "Skill2" },
 	Launch = { Line = "Punch, and hold jump on punch 4", Button = "Jump" },
 	Block = { Line = "He hits back. Hold block", Button = "Block" },
@@ -366,13 +372,14 @@ Words.LessonSteps = {
 } :: { [string]: { Line: string, Button: string } }
 Words.LessonHelp = {
 	Hit = "Walk right up to the king first.",
+	AirJump = "Let go of jump in between.",
 	Launch = "Keep jump held while the fourth punch lands.",
 	Skill = "Stand close. It grabs.",
 	Block = "Look at him. Block doesn't cover your back.",
 	Escape = "Wait until you lie on the floor.",
 	Awaken = "It is the tall bar beside your health.",
 } :: { [string]: string }
-Words.LessonOrder = { "Hit", "Skill", "Launch", "Block", "Escape", "Awaken" }
+Words.LessonOrder = { "Hit", "AirJump", "Skill", "Launch", "Block", "Escape", "Awaken" }
 
 -- Tasks, titles, shop, boards
 Words.TasksNote = "New ones every day, the same for everybody."

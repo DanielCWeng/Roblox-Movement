@@ -32,6 +32,7 @@ You then stand in a town on a chess table. A lone king on the Board lets you hit
 | | Keyboard and mouse | Gamepad | Touch |
 |---|---|---|---|
 | Walk; run by keeping on | W A S D | Left stick | Left thumb |
+| Jump; once more in the air | Space | A | Button |
 | Punch (hold) | Left click | RT | Big button |
 | Block; just before a hit: parry | F | LT | Button |
 | Dash; when knocked down: escape | Q | B | Button |

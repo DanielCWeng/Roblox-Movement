@@ -14,6 +14,10 @@ return Types.character({
 	Sprint = 28,
 	Colors = { Main = { 178, 190, 202 }, Accent = { 122, 82, 52 }, Ink = { 34, 38, 46 } },
 	Meter = "Score",
+	SecondJump = {
+		Name = "Reserved Square",
+		Hint = "Jump again in the air: one square, lit for as long as he needs it.",
+	},
 	Passive = {
 		Name = "One Against All",
 		Hint = "No bar, just a score: a knockdown is one point, a K.O. two, six points awaken him. Domains can't see him for 12 seconds. He hits harder when outnumbered.",

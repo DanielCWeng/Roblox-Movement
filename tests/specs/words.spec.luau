@@ -98,7 +98,7 @@ return function(T)
 				text("Name", character.Name)
 				look("Role", character.Role)
 				look("Tagline", character.Tagline)
-				for _, part in { character.Passive, character.Awakening, character.Domain or {} } do
+				for _, part in { character.Passive, character.SecondJump, character.Awakening, character.Domain or {} } do
 					look("Name", (part :: any).Name or "")
 					look("Hint", (part :: any).Hint or "")
 				end

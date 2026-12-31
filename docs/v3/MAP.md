@@ -17,7 +17,7 @@ Look: [ART.md](ART.md). x is east, z is south, y = 0 is the floor.
 4. **Give people something to hit each other into.** At any place where one fights there is something breakable or dangerous within 30 studs.
 5. Runs on a phone: ≤ 6000 parts, ≤ 2500 in view, 24 lights.
 
-**Sizes:** a fighter is 5 high and 4 wide. Streets 16 to 18 between the districts, 14 at least. Doors 8 × 10. Rooms for fighting at least 40 × 30 with 14 of height. Vault up to 4.5, climb up to 8.5 (ledges are 4, 8 or a clear 12+, never in between). A jump from a sprint carries 12 studs on the level (27 studs/s for 0.45 s): gaps meant to be jumped are at most 10, all others at least 16.
+**Sizes:** a fighter is 5 high and 4 wide. Streets 16 to 18 between the districts, 14 at least. Doors 8 × 10. Rooms for fighting at least 40 × 30 with 14 of height. Vault up to 4.5, climb up to 8.5 (ledges are 4, 8 or a clear 12+, never in between). A jump from a sprint carries 12 studs on the level (27 studs/s for 0.45 s): gaps meant to be jumped are at most 10, all others at least 16. With the second jump it is 23 studs, and 9.1 up: whoever knows it takes the roofs across a street. That is meant; the Walker of the live tests does the same, so nothing it finds may be a trap.
 
 ## 2. The districts
 

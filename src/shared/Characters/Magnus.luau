@@ -15,6 +15,10 @@ return Types.character({
 	Scale = 1.08,
 	Colors = { Main = { 226, 218, 200 }, Accent = { 190, 160, 84 }, Ink = { 24, 26, 32 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Stairs",
+		Hint = "Jump again in the air: two steps up on squares nobody else can find. The hands stay in the pockets.",
+	},
 	Passive = {
 		Name = "Ten Threats",
 		Hint = "Ten hits on the same person and they blunder: their next skill slips. A parry or a perfect dodge clears it.",

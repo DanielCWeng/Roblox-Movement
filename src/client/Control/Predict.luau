@@ -44,6 +44,7 @@ local Predict = {}
 Predict.Start = nil :: ((moveId: string, castId: number) -> ())?
 Predict.Undo = nil :: ((castId: number) -> ())?
 Predict.Dash = nil :: ((kind: string, direction: Vector3, castId: number) -> ())?
+Predict.AirJump = nil :: ((direction: Vector3) -> ())?
 Predict.Expected = nil :: ((castId: number, moveId: string, victim: any, at: Vector3) -> ())?
 
 local waiting: Press?
@@ -296,8 +297,18 @@ local function refused(message: any)
 	end
 end
 
+-- The feet have just jumped in the air. The server counts it and tells the others.
+local function jumpedAgain(direction: Vector3)
+	lastSeq += 1
+	Report.button("AirJump", true, lastSeq)
+	if Predict.AirJump then
+		Predict.AirJump(direction)
+	end
+end
+
 -- Called once, by ControlSystem.
 function Predict.listen()
+	Movement.JumpedAgain:Connect(jumpedAgain)
 	Net.listen("Fight", function(message: any)
 		if message.Kind == "Hit" then
 			onHit(message)
@@ -340,9 +351,6 @@ function Predict.step()
 	end
 	OwnCast.step()
 	OwnDash.step(strike)
-	if not Own.Dash and not Movement.isAirborne() then
-		Own.AirDashes = 0
-	end
 	try()
 	Own.Blocking = held.Block == true and DashTries.mayBlock()
 	if held.M1 and not held.Block and not waiting and Settings.get("HoldM1") and Tries.move("M1") then

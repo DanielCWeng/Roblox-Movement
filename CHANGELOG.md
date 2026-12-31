@@ -2,6 +2,15 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 7, not built yet
+
+**The second jump**
+- Everybody can jump once more in the air, at any height. It ends a fall, and with the stick held it turns the flight.
+- Each of the six does it in their own way: a rook, an afterimage, two marble steps, the light of the ship, a lit square, a somersault.
+- One second jump and one dash each time you are in the air, in any order. Standing gives them back, a hit doesn't.
+- The slam (last punch while falling) reaches the floor from twice the height, and takes a little longer to recover from.
+- Dummies set to "Jump" and sparring partners use it. The lesson and the move list explain it.
+
 ## Draft 6, 30 December 2026
 
 **Scenes**

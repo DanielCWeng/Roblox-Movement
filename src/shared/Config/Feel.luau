@@ -86,7 +86,7 @@ Feel.SpeedDuring = { M1 = 0.55, Skill = 0.35, Recovery = 0.55, Block = 0.45, Hit
 Feel.M1 = {
 	SpareFrames = 10,
 	ChainWindowFrames = 36, -- press the next one this long after a swing ends, or the string starts over
-	StringEndLockFrames = 60, -- after hit 4
+	StringEndLockFrames = 120, -- after hit 4: whoever only hammers on the button stands there for two seconds
 	BlockedRecoveryMultiplier = 2, -- a blocked swing recovers this much slower: the blocker gets a turn
 	StepStuds = 2.2, -- the step forward, added to the speed you already have
 	StepFrames = 8,
@@ -123,6 +123,10 @@ Feel.M1 = {
 	RisingMinSpeed = 1,
 	GroundProbeStuds = 1,
 }
+
+-- A skill struck with one's own body that got through to nobody leaves its owner open for longer: so many times its recovery.
+-- Without this a skill thrown out blindly costs nothing but its cooldown.
+Feel.Miss = { RecoveryMultiplier = 2, MostFrames = 24 }
 
 --[[
 	Dash speed over time: speed(u) = (Distance / T - Exit) * (Sharpness + 1) * (1 - u) ^ Sharpness + Exit
@@ -359,6 +363,9 @@ Feel.KnockoutMoment = {
 	Flash = 0.4,
 	FlashSeconds = 0.14,
 }
+
+-- A whole combo has landed: a smaller push than for a K.O.
+Feel.ComboMoment = { Fov = -5, FovSeconds = 0.35, Flash = 0.22, FlashSeconds = 0.1 }
 
 -- Who your attack turns to when the lock is off, and how much help touch and gamepad get.
 Feel.Aim = {

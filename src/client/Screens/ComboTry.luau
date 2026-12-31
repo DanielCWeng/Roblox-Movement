@@ -58,7 +58,7 @@ function ComboTry.start()
 		local trying = mine(hit.Attacker)
 		if trying then
 			local before = trying.Route.Done
-			Route.blow(trying.Route, hit.MoveId or "", hit.Outcome == "Hit" or hit.Outcome == "GuardBreak", os.clock())
+			Route.blow(trying.Route, hit.Move, Route.through(hit.Outcome), os.clock(), hit.Damage, hit.Victim)
 			if trying.Route.Finished and before ~= trying.Route.Done then
 				Sounds.play("Ready")
 			end

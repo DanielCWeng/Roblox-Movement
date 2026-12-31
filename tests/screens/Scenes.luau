@@ -436,7 +436,7 @@ return {
 						Attacker = own.Id,
 						Victim = 0,
 						Damage = 3,
-						MoveId = move,
+						Move = move,
 						Outcome = "Hit",
 						At = own.Root.Position,
 					})

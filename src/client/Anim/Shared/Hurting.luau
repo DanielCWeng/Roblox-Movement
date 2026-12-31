@@ -113,6 +113,25 @@ local GuardBreak = clip(60, {
 	{ 60, GUARD, "InOut" },
 }, { Faces = { { 0, "Shock" }, { 24, "Shut" }, { 54, "Calm" } } })
 
+-- Out of breath: hands on the knees, the back goes up and down. Whoever sees it knows whose turn it is.
+local WINDED = {
+	Root = { -22, 0, 0, 0, -0.5, 0.35 },
+	Waist = { -34, 0, 0 },
+	Look = { -6, 0, 0 },
+	LeftHand = { -0.62, 1.55, -0.62, -1, 0, 0.3 },
+	RightHand = { 0.62, 1.55, -0.62, 1, 0, 0.3 },
+	LeftFoot = { -0.72, -0.25, 0, 0, 12 },
+	RightFoot = { 0.72, -0.15, 0, 0, -12 },
+}
+local Winded = clip(36, {
+	{ 0, WINDED, "Spline" },
+	{
+		18,
+		with(WINDED, { Root = { -18, 0, 0, 0, -0.42, 0.3 }, Waist = { -24, 0, 0 }, Look = { 6, 0, 0 } }),
+		"Spline",
+	},
+}, { Looped = true, Face = "Hurt" })
+
 -- Held by the collar, feet off the floor.
 local HELD = {
 	Root = { 8, 0, 0, 0, 0.35, 0 },
@@ -192,6 +211,7 @@ return {
 	HitGut = HitGut,
 	Stagger = Stagger,
 	GuardBreak = GuardBreak,
+	Winded = Winded,
 	Held = Held,
 	Frozen = Frozen,
 	GetUp = GetUp,

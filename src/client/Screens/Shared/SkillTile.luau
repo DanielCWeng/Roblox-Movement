@@ -21,6 +21,7 @@ local Words = require("../Words")
 export type SkillTile = {
 	Whole: Frame,
 	show: (SkillTile, character: any, slot: Vitals.Slot?, withLabels: boolean) -> (),
+	cue: (SkillTile, on: boolean) -> (), -- press it now: Shared/ComboCoach
 	mark: (SkillTile, on: boolean) -> (), -- not the skill that usually lies here
 	slideFrom: (SkillTile, way: Vector2, delay: number) -> (), -- its sign comes from another button, that many pixels away
 }
@@ -28,6 +29,7 @@ export type SkillTile = {
 local NAME_HEIGHT = 18
 local SHINE_SECONDS = 0.28
 local SLIDE_SECONDS, HOP = 0.4, 26 -- a sign that changes buttons, and how high it goes over the others
+local CUE_POP, CUE_GLOW = 1.22, 0.45 -- how far it jumps when it lights up, and how see-through the brass is then
 local QUIET_UNDER = 0.4 -- a cooldown shorter than this comes and goes without a shine
 
 local SkillTile = {}
@@ -99,6 +101,14 @@ function SkillTile.new(
 		Make("Frame", { Position = UDim2.new(1, -4, 0, 0), Size = UDim2.new(0, 4, 1, 0), BackgroundColor3 = "Brass" }),
 		Make("Frame", { Position = UDim2.new(0, 0, 1, -4), Size = UDim2.new(1, 0, 0, 4), BackgroundColor3 = "Brass" }),
 	})
+	local glow = Make("Frame", {
+		Name = "Glow",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = "Brass",
+		BackgroundTransparency = CUE_GLOW,
+		Visible = false,
+		Parent = inlay,
+	})
 	local name = if options.Named
 		then Make("TextLabel", {
 			Name = "MoveName",
@@ -136,6 +146,8 @@ function SkillTile.new(
 		Seconds = seconds,
 		Shine = shine,
 		LitFrame = lit,
+		Glow = glow,
+		Scale = Make("UIScale", { Parent = whole }),
 		NameLabel = name,
 		LabelsFrame = labels,
 		SignSize = math.floor((size - 14) * 0.86 / 12) * 12,
@@ -192,6 +204,16 @@ local function shineOnce(self: any)
 	end)
 end
 
+function SkillTile.cue(self: any, on: boolean)
+	if self.Glow.Visible ~= on then
+		self.Glow.Visible = on
+		self.Whole.ZIndex = if on then 5 else 1
+		if on then
+			Motion.pop(self.Scale, CUE_POP)
+		end
+	end
+end
+
 function SkillTile.mark(self: any, on: boolean)
 	self.Face.BackgroundColor3 = Theme.color(if on then "Sky" else "Maple")
 end
@@ -237,8 +259,9 @@ function SkillTile.show(self: any, character: any, slot: Vitals.Slot?, withLabel
 		self.Longest = 0
 	end
 	self.LastReadyIn = left
-	if self.LitFrame.Visible ~= slot.Lit then
-		self.LitFrame.Visible = slot.Lit
+	local lit = slot.Lit or self.Glow.Visible
+	if self.LitFrame.Visible ~= lit then
+		self.LitFrame.Visible = lit
 	end
 	if self.LockedBy ~= slot.Locked then
 		self.LockedBy = slot.Locked

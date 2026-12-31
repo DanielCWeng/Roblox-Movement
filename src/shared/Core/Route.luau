@@ -1,8 +1,8 @@
 --!strict
 --[[
 	Route: walking through a combo step by step (shared/Combos, Core/FirstCombo). Pure module.
-	A step is a punch ("P1" to "P4") or a move id. A blow that is the next step goes on. A different move, a blow that didn't
-	get through, or too long a pause breaks it, and Broke says at which step.
+	A step is a punch ("P1" to "P4") or a move id. A blow that is the next step goes on. A different move, a different victim,
+	a blow that didn't get through, or too long a pause breaks it, and Broke says at which step.
 ]]
 
 local MoveClass = require("./MoveClass")
@@ -15,6 +15,7 @@ export type Route = {
 	Done: number, -- steps that have landed
 	Broke: number?, -- the step at which it broke last
 	LastAt: number,
+	Victim: any?, -- whoever it is being done to
 	Finished: boolean,
 	Damage: number, -- of the steps that have landed
 }
@@ -30,6 +31,7 @@ function Route.new(character: Types.Character, steps: { string }): Route
 		Done = 0,
 		Broke = nil,
 		LastAt = 0,
+		Victim = nil,
 		Finished = false,
 		Damage = 0,
 	}
@@ -59,6 +61,11 @@ function Route.is(character: Types.Character, step: string?, moveId: string): bo
 	return move.Again ~= nil and move.Again.Move == moveId
 end
 
+-- Did it hurt? Blocked, parried and dodged blows end a combo.
+function Route.through(outcome: string): boolean
+	return outcome == "Hit" or outcome == "GuardBreak"
+end
+
 local function fail(route: Route)
 	if route.Done > 0 then
 		route.Broke = route.Done + 1
@@ -66,12 +73,19 @@ local function fail(route: Route)
 	end
 end
 
--- through: it hurt, and wasn't blocked or parried.
-function Route.blow(route: Route, moveId: string, through: boolean, now: number, damage: number?)
+local function forget(route: Route)
+	route.Finished = false
+	route.Done, route.Damage = 0, 0
+end
+
+function Route.blow(route: Route, moveId: string, through: boolean, now: number, damage: number?, victim: any?)
 	local character = route.Character
+	if victim ~= route.Victim then
+		route.Victim = victim
+		forget(route)
+	end
 	if route.Finished and not Route.is(character, route.Steps[route.Done], moveId) then
-		route.Finished = false
-		route.Done, route.Damage = 0, 0
+		forget(route)
 	end
 	if not through then
 		fail(route)
@@ -89,7 +103,11 @@ function Route.blow(route: Route, moveId: string, through: boolean, now: number,
 end
 
 function Route.wait(route: Route, now: number)
-	if route.Done > 0 and not route.Finished and now - route.LastAt > PAUSE_SECONDS then
+	if now - route.LastAt <= PAUSE_SECONDS then
+		return
+	elseif route.Finished then
+		forget(route) -- once more
+	else
 		fail(route)
 	end
 end

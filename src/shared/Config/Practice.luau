@@ -28,7 +28,9 @@ Practice.KingName = "The Lone King"
 Practice.Sparring = {
 	DefaultDifficulty = "Normal",
 	-- ReactionSeconds: delay before it answers anything, with jitter. The three chances: what it does when you attack;
-	-- the rest of the time it takes the hit. Aggression 2 waits half as long between attacks.
+	-- the rest of the time it takes the hit. Aggression 2 waits half as long between attacks. WindedSeconds: so long it stands
+	-- there open after its string. MashBlockChance: on top of BlockChance, for whoever only hammers on the punch button; the
+	-- answer has SoftHits punches.
 	Difficulties = {
 		-- For somebody's first fight: it comes at them and hits, but is easy to read and hardly defends itself.
 		First = {
@@ -39,6 +41,9 @@ Practice.Sparring = {
 			Aggression = 0.55,
 			EscapeChance = 0,
 			SkillChance = 0.12,
+			WindedSeconds = 1.6,
+			MashBlockChance = 0.6,
+			SoftHits = 2,
 		},
 		Easy = {
 			ReactionSeconds = 0.38,
@@ -48,6 +53,9 @@ Practice.Sparring = {
 			Aggression = 0.6,
 			EscapeChance = 0.25,
 			SkillChance = 0.25,
+			WindedSeconds = 1.1,
+			MashBlockChance = 0.6,
+			SoftHits = 3,
 		},
 		Normal = {
 			ReactionSeconds = 0.25,
@@ -107,6 +115,7 @@ Practice.Sparring = {
 	JumpAgainChance = 0.6, -- of a jump that has a second one
 	JumpAgainSeconds = { 0.16, 0.34 },
 	ComboHits = 4,
+	ForgetMashingSeconds = 4, -- after the last punch
 	PostComboPauseSeconds = 0.6, -- your turn
 	AwakenSeconds = { 0.8, 2.5 }, -- how long it waits with a full meter
 	AimLagSeconds = 0.12, -- its aim follows you this much late

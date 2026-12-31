@@ -80,7 +80,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > Three Moves Ahead | 39 | 13 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 31 | 13 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | All in one line | The Long Line > M1 > M1 > M1 > M1 | 22 | 13 | Walk in while the squares go off. |
 | One more move | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 31 | 13 | Hold jump on the last punch: it goes up instead of away. |
 | The king first | The King Goes First (go to him) > M1 > M1 > M1 > The Long Line | 22 | 13 | Press 3 again the moment he meets somebody. |

@@ -163,6 +163,7 @@ Game.TasksPerDay = 3
 	done once and paid once, in any order. Today's tasks only show up when these are over. The words: Screens/Words.
 ]]
 Game.FirstSteps = {
+	{ Id = "Combo", Pawns = 50 }, -- the first combo of any character, on somebody who fights
 	{ Id = "Knockout", Pawns = 50 },
 	{ Id = "Awaken", Pawns = 50 },
 	{ Id = "Inside", Pawns = 100 },
@@ -267,6 +268,18 @@ Game.Tutorial = {
 	FunSeconds = 7, -- awakened, at the end
 }
 
+--[[
+	The first combo (Core/FirstCombo) is taught in the fights themselves: the next button lights up when it would land.
+	With each character until it has been landed Times times, or for the first Fights that ended with a K.O., one way or the
+	other. The setting "ComboHelp" switches it off.
+]]
+Game.Coach = {
+	Times = 3,
+	Fights = 10,
+	EarlyFrames = 12, -- before a press comes out it may already be made: Feel.Buffer holds it
+	StampDamage = 34, -- any combo that has done this much gets the big word
+}
+
 Game.Roster = { EverySeconds = 1 }
 Game.Practice = {
 	LookEverySeconds = 0.2, -- who stands in which bay
@@ -310,6 +323,7 @@ Game.NewProfile = {
 	Badges = {} :: { string },
 	FirstSteps = {} :: { string }, -- of Game.FirstSteps, by id
 	FirstWith = "", -- the character of the first K.O.
+	Combos = {} :: { [string]: number }, -- how often the first combo of a character has landed, up to Coach.Times
 	Secrets = {} :: { string },
 	Receipts = {} :: { string }, -- purchases that have been paid out; never sent to the client
 	Settings = {} :: { [string]: any },

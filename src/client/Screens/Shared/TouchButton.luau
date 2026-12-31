@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 local ClientTypes = require("../../ClientTypes")
 local Look = require("../Kit/Look")
 local Make = require("../Kit/Make")
+local Motion = require("../Kit/Motion")
 local Sign = require("../Kit/Sign")
 local Signs = require("../Signs")
 local Theme = require("../Kit/Theme")
@@ -18,12 +19,15 @@ export type TouchButton = {
 	Button: TextButton,
 	Block: Frame,
 	light: (TouchButton, on: boolean) -> (),
+	cue: (TouchButton, on: boolean) -> (), -- press it now: Shared/ComboCoach
 	say: (TouchButton, word: string?) -> (), -- for as long as it does something else; nil: its own word
 }
 
 local COLORS: { [string]: string } = { M1 = "Brass", Dash = "Sky", Jump = "Ivory", Lock = "Felt", Awaken = "Brass" }
 local SIGNS: { [string]: string } =
 	{ M1 = "Punch", Dash = "Dash", Jump = "Jump", Block = "Block", Lock = "Unlocked", Awaken = "Awaken" }
+
+local CUE_POP = 1.22
 
 local TouchButton = {}
 TouchButton.__index = TouchButton
@@ -125,6 +129,19 @@ function TouchButton.light(self: any, on: boolean)
 		self.Color = if on then "Brass" else COLORS[self.Name]
 		self.Face.BackgroundColor3 = Theme.color(self.Color)
 		self:_sign(if on then "Lock" else SIGNS[self.Name])
+	end
+end
+
+function TouchButton.cue(self: any, on: boolean)
+	if self.Cued ~= on then
+		self.Cued = on
+		self.Color = if on then "Ivory" else COLORS[self.Name]
+		self.Face.BackgroundColor3 = Theme.color(self.Color)
+		self:_sign(SIGNS[self.Name])
+		if on then
+			self.Scale = self.Scale or Make("UIScale", { Parent = self.Block })
+			Motion.pop(self.Scale, CUE_POP)
+		end
 	end
 end
 

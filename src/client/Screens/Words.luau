@@ -171,6 +171,7 @@ Words.Reasons = {
 
 -- The strip that says what to do now. {Button}: its key, or its name on touch. Now: once the bar is there.
 Words.FirstSteps = {
+	Combo = "Land one combo: press what lights up",
 	Knockout = "Knock somebody out",
 	Awaken = "Hit and get hit: fill the tall bar",
 	Inside = "Awaken again and press {Awaken} twice",
@@ -191,6 +192,22 @@ end
 function Words.getEven(name: string): string
 	return `Get even with {name}`
 end
+
+-- The first combo: Screens/Coach over the health bar, and the word when one has landed
+function Words.coachLine(nth: number, of: number): string
+	return if nth <= 1 then "Your first combo" elseif nth >= of then "Once more" else `Again, {nth} of {of}`
+end
+function Words.coachWaits(seconds: number): string
+	return `Combo back in {seconds}`
+end
+Words.ComboStamp = "Combo!"
+function Words.comboDamage(damage: string): string
+	return `{damage} damage`
+end
+function Words.comboBeats(string: number): string
+	return `Four punches do {string}`
+end
+Words.ComboLearnt = "You know it now"
 
 -- When you knock somebody out
 Words.KnockoutStamp = "K.O.!"

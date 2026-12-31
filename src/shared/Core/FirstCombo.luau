@@ -15,8 +15,11 @@ export type Combo = { string }
 
 local SPARE = 2 -- frames the stun must last longer than the next blow needs: hands are never exact
 local PUNCHES = { "P1", "P2", "P3" }
--- What nobody should have to think about while they learn: a second press, an answer to a blow, a gaze.
-local NOT_YET = { "TIMED", "COUNTER", "LOOK AWAY", "HOLD", "USE TWICE", "USE 3 TIMES" }
+-- What nobody should have to think about while they learn: a second press, an answer to a blow, a gaze, a string that goes
+-- on somewhere else.
+local NOT_YET = { "TIMED", "COUNTER", "LOOK AWAY", "HOLD", "USE TWICE", "USE 3 TIMES", "SETS M1 TO 3" }
+-- Params of moves that don't hit when they strike: something flies, burns or walks first.
+local LATE = { "FlightFrames", "FuseFrames", "DelayFrames", "WarnFrames" }
 
 local FirstCombo = {}
 
@@ -26,13 +29,23 @@ local function lastHit(move: any): any
 	return if move.Hits then move.Hits[#move.Hits] else move.Hit
 end
 
+local function hasLabel(move: any, label: string): boolean
+	return move.Labels ~= nil and table.find(move.Labels, label) ~= nil
+end
+
 local function isPlain(move: any): boolean
-	for _, label in move.Labels or {} do
-		if table.find(NOT_YET, label) then
+	for _, label in NOT_YET do
+		if hasLabel(move, label) then
 			return false
 		end
 	end
-	return move.Counter == nil and lastHit(move) ~= nil
+	local params = move.Params or {}
+	for _, late in LATE do
+		if params[late] then
+			return false
+		end
+	end
+	return move.Counter == nil and params.Close == nil and lastHit(move) ~= nil -- Close: another blow from near by
 end
 
 local function follows(character: any, id: string): boolean
@@ -54,14 +67,20 @@ local function holding(character: any): string?
 	return best
 end
 
--- The skill at the end: whatever knocks them down hardest.
+-- The skill at the end: whatever knocks them down hardest. What needs a target may wait for what that one does.
 local function ending(character: any, besides: string?): string?
 	local best, most = nil, 0
 	local buttons = table.clone(character.Slots)
 	table.insert(buttons, character.Special)
 	for _, id in buttons do
 		local move = character.Moves[id]
-		if id ~= besides and isPlain(move) and lastHit(move).Down and follows(character, id) then
+		if
+			id ~= besides
+			and isPlain(move)
+			and not hasLabel(move, "TARGET")
+			and lastHit(move).Down
+			and follows(character, id)
+		then
 			local damage = 0
 			for _, hit in move.Hits or { move.Hit } do
 				damage += hit.Damage

@@ -293,7 +293,7 @@ local function onHit(message: any)
 		if landed then
 			cast.HasHit = true
 			cast.Extra = 0
-		elseif message.Outcome == "Blocked" then
+		elseif message.Outcome == "Blocked" and not cast.HasHit then
 			cast.Extra = Tries.blockedExtra(cast)
 		end
 	end

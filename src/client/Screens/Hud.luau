@@ -8,6 +8,7 @@ local Bodies = require("../Bodies")
 local Box = require("./Kit/Box")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../ClientTypes")
+local ComboCoach = require("./Shared/ComboCoach")
 local ClockBox = require("./Shared/ClockBox")
 local EvalBar = require("./Shared/EvalBar")
 local Events = require("../Events")
@@ -17,6 +18,7 @@ local Lay = require("./Kit/Lay")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
+local Newcomer = require("./Shared/Newcomer")
 local Now = require("./Shared/Now")
 local PassiveSigns = require("./Shared/PassiveSigns")
 local Shape = require("./Kit/Shape")
@@ -346,10 +348,12 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 
 	local tiles: { [string]: SkillTile.SkillTile } = {}
 	local dash: ((Vitals.Vitals) -> ())? = nil
+	local dashWhole: Frame? = nil
 	local shaken: { [string]: GuiObject? } = { Awaken = eval.Whole }
 	if not shape.Touch then
 		tiles = skills(cluster)
-		dash, shaken.Dash = dashTile(cluster)
+		dash, dashWhole = dashTile(cluster)
+		shaken.Dash = dashWhole
 		for button, tile in tiles do
 			shaken[button] = tile.Whole
 		end
@@ -427,7 +431,12 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		clock:show(vitals)
 		guard(vitals.Guard)
 		statuses(vitals.Statuses)
-		passive(body, vitals)
+		Newcomer.step()
+		clock.Whole.Visible = Newcomer.shows("Clock")
+		eval.Whole.Visible = Newcomer.shows("Eval")
+		if not Newcomer.isNew() then
+			passive(body, vitals)
+		end
 		slate:show(vitals.Passive.Run or 0)
 		refused()
 		if dash then
@@ -436,7 +445,15 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 				tiles[button]:show(character, vitals.Slots[i], labelled(button, vitals.Slots[i]))
 			end
 			shuffle(vitals)
-			tiles.Special:show(character, vitals.Special, labelled("Special", vitals.Special))
+			tiles.Special:show(
+				character,
+				if Newcomer.shows("Special") then vitals.Special else nil,
+				labelled("Special", vitals.Special)
+			);
+			(dashWhole :: Frame).Visible = Newcomer.shows("Dash")
+			for button, tile in tiles do
+				tile:cue(ComboCoach.Lit == button)
+			end
 		end
 	end
 end

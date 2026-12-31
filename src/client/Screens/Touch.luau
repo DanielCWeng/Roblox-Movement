@@ -8,10 +8,12 @@ local Bodies = require("../Bodies")
 local Carried = require("../World/Carried")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../ClientTypes")
+local ComboCoach = require("./Shared/ComboCoach")
 local Events = require("../Events")
 local Input = require("../Control/Input")
 local Look = require("./Kit/Look")
 local Motion = require("./Kit/Motion")
+local Newcomer = require("./Shared/Newcomer")
 local Now = require("./Shared/Now")
 local Settings = require("../Modes/Settings")
 local Shape = require("./Kit/Shape")
@@ -100,7 +102,13 @@ function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 		end
 		shuffle(vitals)
 		tiles.Special:show(character, vitals.Special, false)
+		for name, tile in tiles do
+			tile:cue(ComboCoach.Lit == name)
+		end
+		buttons.M1:cue(ComboCoach.Lit == "M1")
 		buttons.Awaken.Button.Visible = vitals.Awaken.Ready or vitals.Awaken.DomainReady
+		buttons.Lock.Button.Visible = not Newcomer.isNew()
+		buttons.Special.Button.Visible = Newcomer.shows("Special")
 		buttons.Lock:light(ShiftLock.isOn())
 		local own = Bodies.mine()
 		buttons.M1:say(if own and Carried.isBy(own) then Words.ThrowIt else nil)

@@ -84,6 +84,15 @@ local Library: { [string]: Sound } = {
 			{ Ids = { 9113804436 }, Volume = 0.5, Pitch = 1.5, Delay = 0.3 },
 		},
 	},
+	-- A whole combo has landed: two of them, quicker.
+	ComboDone = {
+		Group = "Interface",
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9113804436 }, Volume = 0.4, Pitch = 1.26 },
+			{ Ids = { 9113804436 }, Volume = 0.5, Pitch = 1.68, Delay = 0.09 },
+		},
+	},
 	Awaken = {
 		Group = "Fight",
 		Range = 250,

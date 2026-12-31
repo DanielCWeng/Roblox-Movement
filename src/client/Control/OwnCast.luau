@@ -133,6 +133,8 @@ local function strike(cast: Own.Cast)
 		OwnCast.Touched(cast.Id, cast.MoveId, victim.Body, victim.At)
 	elseif cast.Move.Kind == "FrontDash" then
 		cast.Extra = Feel.Dash.Front.Strike.WhiffRecovery - cast.Move.Recovery
+	else
+		cast.Extra = MoveClass.missed(cast.MoveId, cast.Move)
 	end
 end
 

@@ -3,6 +3,7 @@
 
 local Bays = require("./Bays")
 local Blows = require("./Blows")
+local Combos = require("./Combos")
 local Daily = require("./Daily")
 local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
@@ -60,6 +61,7 @@ return {
 		Titles.watch()
 		Progress.watch()
 		Events.HitLanded:Connect(landed)
+		Events.HitLanded:Connect(Combos.blow)
 		Events.Hurt:Connect(hurt)
 		Events.Awakened:Connect(function(fighter)
 			if fighter.Player and next(fighter.Training) == nil then

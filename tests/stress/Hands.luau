@@ -96,7 +96,7 @@ function Hands.combo(game: any, own: any, rival: () -> any?, guards: boolean?): 
 	end
 
 	function hands.Landed(moveId: string, outcome: string)
-		local through = outcome == "Hit" or outcome == "GuardBreak"
+		local through = Route.through(outcome)
 		if through and Route.is(own.Character, steps[at], moveId) then
 			at += 1
 			lastLanded = game.Now()

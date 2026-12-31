@@ -68,7 +68,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > No Quiet Moves > M1 > M1 > M1 > Mind Game | 42 | 3 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > No Quiet Moves > M1 > M1 > M1 > Off with the Crown | 37 | 12 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | No quiet moves | No Quiet Moves > M1 > M1 > M1 > Off with the Crown | 28 | 12 | Get round them on the third punch: from behind the R takes seven more. |
 | From far away | Hook (to them) > M1 > M1 > M1 > M1 | 21 | 12 | Hook, tapped. Hold jump on the last punch and swing after them. |
 | Awakened | M1 > M1 > M1 > Thirteen Rounds | 29 | 12 | Ten hits for the sheet in one go. |

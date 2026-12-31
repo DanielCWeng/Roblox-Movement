@@ -2,6 +2,15 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## After draft 7, not built yet
+
+**Quiet Prodigy, a new character**
+- A dark navy suit with a woven border of marigold, folded hands, and nothing in a hurry. For players who read, hold and pay back.
+- Eyes Closed (4) answers the blow he has already seen. Five Moves Deep (2) counts as long as you hold it. The King Goes First (3): his king walks ahead, and he steps out where the king stands. Three Moves Ahead (R) lights a lamp for each thing they do; the third one closes the square.
+- The further he is behind, the faster he counts and the more forgiving his parry gets: up to three lamps at his feet.
+- His domain is a courtyard board of sandstone and marble with the four arms of the oldest chess: foot, horse, elephant, chariot, always in this order. Only he sees where the next three will go.
+- A fist on the table is nothing new to him: his parry also takes a Table Slam.
+
 ## Draft 7, 31 December 2026
 
 **Crown Taker, the seventh character**

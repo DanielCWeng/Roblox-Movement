@@ -42,7 +42,8 @@ only one who is folded together, and the only one with a pattern.
   eyes are the sign of the counter, and it must never lie.
 - **Walk:** hands behind his back, as between the tables when it isn't his move. **Sprint:** short, upright, exact.
 - **Dashes:** a step that is over before it looks like one; he comes to rest with his feet together.
-- **Second jump** (One Square Higher): his shape in light already stands up there. He rises into it with his eyes closed and his hands folded, like a piece somebody lifts, and the square below him closes. Everybody else climbs, springs or somersaults; he does nothing at all.
+- **Second jump** (One Square Higher): his shape in light already stands up there. He rises into it with folded hands, like a piece
+  somebody lifts, and the square below him closes. Everybody else climbs, springs or somersaults; he does nothing at all.
 - **M1:** 1 an open hand, like setting down a piece; 2 the other; 3 one taken off the board with the back of the hand; 4 both hands laid
   forward. Uppercut: lifts a king from below. Downslam: puts one down.
 - **Block:** one forearm, one hand behind the back. **Parry:** two fingers.

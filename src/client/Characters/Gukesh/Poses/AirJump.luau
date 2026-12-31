@@ -36,7 +36,8 @@ local Fall = clip(60, {
 	{ 30, with(FALLS, { LeftArm = { 18, 0, -54, 22 }, RightArm = { 18, 0, 54, 22 } }), "InOut" },
 	{ 60, FALLS, "InOut" },
 }, { Looped = true, Face = "Calm" })
--- The second jump is no jump: he stands still, eyes closed, like a piece somebody lifts, and is one square higher.
+-- The second jump is no jump: he stands still, like a piece somebody lifts, and is one square higher.
+-- His eyes stay open: closed, they are the counter.
 local LIFTED = {
 	Root = { -3, -8, 0, 0, 0, 0 },
 	Waist = READY.Waist,
@@ -52,6 +53,6 @@ local AirJump = clip(30, {
 	{ 0, LIFTED },
 	{ 14, with(LIFTED, { Root = { -5, -8, 0, 0, 0.08, 0 }, Look = { 10, 0, 0 } }), "Out" },
 	{ 30, FALLS, "InOut" },
-}, { Faces = { { 0, "Shut" }, { 15, "Calm" } } })
+}, { Face = "Calm" })
 
 return { Jump = Jump, Fall = Fall, AirJump = AirJump }

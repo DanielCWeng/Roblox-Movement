@@ -211,22 +211,23 @@ Game.MenuSafe = { AfterCombatSeconds = 5, MaxSeconds = 30, AgainAfterSeconds = 2
 -- Hardly anybody here: partners walk round the Board until enough people have come.
 Game.LonelyServer = {
 	FewerThan = 3,
-	AfterSeconds = 20,
+	AfterSeconds = 3, -- nobody should stand on an empty board and wonder what this is
 	LeaveAt = 4,
 	Partners = {
-		{ Name = "Clockwork Bishop", Character = "Gotham", Difficulty = "Easy", At = { -30, 0 } },
-		{ Name = "Clockwork Rook", Character = "Magnus", Difficulty = "Normal", At = { 30, 0 } },
+		{ Name = "Clockwork Bishop", Character = "Gotham", At = { -30, 0 } },
+		{ Name = "Clockwork Rook", Character = "Magnus", At = { 30, 0 } },
 	},
 }
 
 -- The lesson (GAME.md, section 8). Every learner has a king of their own on one of the Spots, and nobody else can interfere.
 Game.Tutorial = {
 	OfferSeconds = 12,
-	HelpAfterSeconds = 10,
-	MaxSecondsPerStep = 40,
+	HelpAfterSeconds = 6,
+	MaxSecondsPerStep = 25,
 	PauseSeconds = 1, -- between two steps
 	FarewellSeconds = 3,
 	KingStuds = 9, -- in front of the learner
+	-- How strong they are depends on whom they fight: Modes/Ladder.
 	LeaveStuds = 70, -- from the spot: whoever walks off has had enough
 	HealBelow = 0.5, -- share of health at which the learner is patched up
 	Character = "Gotham",

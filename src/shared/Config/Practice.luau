@@ -30,6 +30,16 @@ Practice.Sparring = {
 	-- ReactionSeconds: delay before it answers anything, with jitter. The three chances: what it does when you attack;
 	-- the rest of the time it takes the hit. Aggression 2 waits half as long between attacks.
 	Difficulties = {
+		-- For somebody's first fight: it comes at them and hits, but is easy to read and hardly defends itself.
+		First = {
+			ReactionSeconds = 0.5,
+			BlockChance = 0.08,
+			DashChance = 0,
+			ParryChance = 0,
+			Aggression = 0.55,
+			EscapeChance = 0,
+			SkillChance = 0.12,
+		},
 		Easy = {
 			ReactionSeconds = 0.38,
 			BlockChance = 0.15,
@@ -58,7 +68,19 @@ Practice.Sparring = {
 			SkillChance = 0.75,
 		},
 	},
-	DifficultyOrder = { "Easy", "Normal", "Hard" },
+	DifficultyOrder = { "Easy", "Normal", "Hard" }, -- what one can choose in a bay
+
+	--[[
+		The partners who walk about the town grow with whoever they fight: a K.O. against them is one step up, one by them
+		a step down (server/Modes/Ladder). They come to people by themselves, one at a time.
+	]]
+	Ladder = { "First", "Easy", "Normal", "Hard" },
+	Roaming = {
+		SightStuds = 90, -- the first spawn is 69 studs from where they stand
+		LeashStuds = 105, -- from their own place: whoever goes exploring is left in peace
+		BreathSeconds = 4, -- after a K.O. before the next one comes
+		ProvokedSeconds = 10, -- hit one that is waiting for its turn and it won't wait
+	},
 
 	ReactionJitter = 0.3,
 	MinReactionSeconds = 0.1,

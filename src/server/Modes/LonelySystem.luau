@@ -7,6 +7,7 @@
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
+local Ladder = require("./Ladder")
 local Place = require("../World/Place")
 local Private = require("./Private")
 local Sessions = require("./Sessions")
@@ -27,7 +28,9 @@ local function bring(index: number)
 	local at = Vector3.new(plan.At[1], 0, plan.At[2] + turn * 14)
 	local fighter = Sparring.addPartner({
 		Character = plan.Character,
-		Difficulty = plan.Difficulty,
+		Difficulty = Ladder.first(),
+		DifficultyFor = Ladder.difficultyFor,
+		Roams = true,
 		At = Place.freeSpot(CFrame.lookAt(at, Vector3.zero)),
 		Name = plan.Name,
 	})
@@ -48,6 +51,15 @@ end
 
 return {
 	Needs = { "JoinSystem", "SparringSystem" },
+	init = function()
+		Events.KnockedOut:Connect(function(victim, winner)
+			for _, partner in partners do
+				if winner and (partner.Fighter == winner or partner.Fighter == victim) then
+					Ladder.settle(winner, victim)
+				end
+			end
+		end)
+	end,
 	start = function()
 		if Config.Place.Empty then
 			return -- an empty table is for trying out the fight, and nobody should walk into that

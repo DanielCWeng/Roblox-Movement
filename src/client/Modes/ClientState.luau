@@ -49,12 +49,14 @@ export type State = {
 	ProfileSafe: boolean, -- false: could not be loaded, nothing will be saved; say so
 	Players: { PlayerRow },
 	Character: string,
+	Rung: number?, -- how strong the partners in town are for me, 1 to #Config.Practice.Sparring.Ladder
 	FreeAt: number, -- server time from which one isn't in a fight any more
 	-- The last K.O. against me. Moves: the three that hurt most. Tip: one useful sentence, GAME.md, section 5
 	Knockout: {
 		By: number?, -- user id, if it was a player
 		Fighter: number?,
 		ByName: string, -- "" if nobody did it
+		Left: number?, -- the health they had left
 		Move: string,
 		Damage: number,
 		ReadyAt: number,

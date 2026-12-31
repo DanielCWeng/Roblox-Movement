@@ -48,8 +48,9 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - **Spawn:** the point farthest from other fighters of twelve, at least 45 studs from the nearest.
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
-- **Running away:** the chase dash. Healing starts only after 8 s without a fight.
-- **Alone on the server?** After 20 s with fewer than 3 players two sparring partners come out of the Bays and walk around the Board (names "Clockwork Bishop" and "Clockwork Rook"). They leave when the fourth player arrives. K.O.s on them count for tasks, not for ranks or rating. They only go for people they may hurt: nobody in the lesson, and nobody new while the lesson is on offer (12 s, or until they answer or hit somebody). One that somebody is hitting stays until they have left it alone for 4 s.
+- **Running away:** the chase dash. Healing starts after 6 s without a fight, 5 health a second: from 30 to 100 in 20 s.
+- **Alone on the server?** After 3 s with fewer than 3 players two sparring partners come out (names "Clockwork Bishop" and "Clockwork Rook") and look for you: they see 90 studs far, one of them at a time has a go at you, and after one of you has gone down the other waits 4 s. Hit the second and it joins in. They leave when the fourth player arrives.
+  How strong they are depends on you alone (`server/Modes/Ladder`, `Config.Practice.Sparring.Ladder`): everybody starts at First, a K.O. on one makes them a step stronger for you, a K.O. by one a step weaker. K.O.s on them count for tasks and pay 3 Pawns and 25 XP, less after five in ten minutes like everybody else; not for ranks, streaks or rating. They only go for people they may hurt: nobody in the lesson, and nobody new while the lesson is on offer (12 s, or until they answer or hit somebody). One that somebody is hitting stays until they have left it alone for 4 s.
 
 ## 5. After a K.O.: one useful sentence
 
@@ -213,7 +214,8 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Profile, ProfileSafe | What this player may see of `Config.Game.NewProfile`; false = nothing is saved |
 | Players | One row per player; sent on change, at most once a second |
 | Character | The one played now or next |
-| Knockout | Last K.O. against me: By (user id, nil if it wasn't a player), Fighter (id), ByName, Move, Damage, ReadyAt, `Moves` (three lines), `Tip` |
+| Knockout | Last K.O. against me: By (user id, nil if it wasn't a player), Fighter (id), ByName, Left (their health), Move, Damage, ReadyAt, `Moves` (three lines), `Tip` |
+| Rung | How strong the partners in town are for me: a step of `Config.Practice.Sparring.Ladder` |
 | FreeAt | Server time from which one isn't in a fight any more: changing, watching, menus that protect |
 | Duel, Requests | Section 6; Duel also has OpponentName, Board, Round, Rated, SuddenDeath, Partner. Requests: incoming, oldest first, with Character and Rating |
 | Muted | User ids whose requests I don't want to hear, for this visit |

@@ -113,10 +113,11 @@ Feel.M1 = {
 			Grounded = true,
 			Stop = 9,
 			Hop = { Frames = 15, Distance = 2, Height = 2 },
-			-- Then straight down with the fists ahead, from as high as two jumps go.
+			-- Then straight down with the fists ahead, from as high as two jumps go. The blow stays open longer than the
+			-- way down takes: the server sees a player's body land a few frames after the button that sent it there.
 			Dive = { Speed = 90, Forward = 6 },
-			Active = 8,
-			Recovery = 20,
+			Active = 12,
+			Recovery = 16,
 		},
 	},
 	RisingMinSpeed = 1,

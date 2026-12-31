@@ -193,7 +193,7 @@ return function(T: any)
 			T.eq(jumps(light), 1)
 			clean(light)
 		end)
-		T.it("the slam reaches the floor from as high as both jumps go, and has to be waited out", function()
+		T.it("the slam reaches the floor from as high as both jumps go", function()
 			for _, line in LINES do
 				local o = table.clone(line[2])
 				o.distance = 4.5

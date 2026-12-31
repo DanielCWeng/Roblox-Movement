@@ -144,7 +144,7 @@ already walking or sprinting speed, and the distance is exact at any frame rate 
 | 3 | 12 / 3 / 12 | 4 | 42 | 4 | |
 | 4 ground | 15 / 4 / 24 | 4 | down 50 | 7 | 14 studs away |
 | 4 holding jump | same | 4 | down 62 | 7 | 12 up, you rise with them |
-| 4 falling | same | 4 | down 56 | 9 | you hang in the air for the wind-up, then slam; breaks block, reaches the floor from 9 studs up (active 8f, recovery 20f) |
+| 4 falling | same | 4 | down 56 | 9 | you hang in the air for the wind-up, then slam; breaks block, reaches the floor from 9 studs up (active 12f: longer than the way down, so that it also lands on a bad line; recovery 16f) |
 
 - **It is a real combo.** From contact to contact the attacker needs 24 to 30f; the stun is always at least 10f longer. That is 160 ms of
   spare for bad connections. A test checks it for every character.

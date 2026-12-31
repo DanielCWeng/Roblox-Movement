@@ -344,11 +344,10 @@ local function land(blow: Blow, from: Vector3)
 	end
 end
 
--- The scene comes first, then the blow with all its force.
+-- The scene comes first, then the blow with all its force, in the moment in which they are let go.
 local function landAfter(scene: Scenes.Scene, blow: Blow, from: Vector3)
-	blow.Cast = nil -- it is over; the scene has ended it
-	scene.Ended = function(reason)
-		if reason == "Done" and not (blow.Attacker.State.dead or blow.Victim.State.dead) then
+	scene.Returned = function()
+		if not (blow.Attacker.State.dead or blow.Victim.State.dead) then
 			land(blow, from)
 		end
 	end
@@ -370,6 +369,7 @@ local function finishWithScene(blow: Blow, from: Vector3): boolean
 	if not scene then
 		return false
 	elseif not kills then
+		blow.Cast = nil -- it is over; the scene has ended it
 		landAfter(scene, blow, from)
 		return true
 	end
@@ -410,13 +410,9 @@ local function cutFirst(blow: Blow, from: Vector3): boolean
 		return false
 	end
 	if attacker ~= hero then
-		blow.Cast = nil -- it is over; the scene has ended it
+		blow.Cast = nil -- here too
 	end
-	scene.Returned = function()
-		if not (attacker.State.dead or victim.State.dead) then
-			land(blow, from)
-		end
-	end
+	landAfter(scene, blow, from)
 	return true
 end
 

@@ -134,10 +134,12 @@ function Cast:play(
 	local origin = self:feet(caster)
 	local screen = self.stage:module(player, "ScenePlayer")
 	local began = self.stage:now()
-	-- Nobody can draw a body into anything that has just appeared, or whose player still stands before the title.
-	for _, fighter in scene.Fighters do
+	local town = self.stage:module("server", "Modes.Town")
+	if town then
+		town.Forbids.Offer = nil -- nobody here answers whether they want the lesson, and until then nobody may touch them
+	end
+	for _, fighter in scene.Fighters do -- a body that has just appeared can't be drawn into anything
 		self:onServer(self.fighters.protect, fighter, 0)
-		self:onServer(self.fighters.setSafe, fighter, false)
 	end
 	self.stage:advance(1 / 60)
 	if not scene.direct then

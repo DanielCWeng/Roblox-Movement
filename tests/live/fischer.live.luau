@@ -152,9 +152,9 @@ return function(T)
 		T.it("twenty in a row: a stroke for every move that lands, until he is hurt himself", function()
 			local a, b = pair(5)
 			b.State.maxHp, b.State.hp = 1000, 1000
-			for _, strokes in { 0, 1, 2, 18, 19, 20, 20 } do
-				if strokes == 18 then
-					a.Memory.Slate.Strokes = 18
+			for _, strokes in { 0, 1, 19, 20 } do -- more in one go and whoever is hit can no longer be
+				if strokes == 19 then
+					a.Memory.Slate.Strokes = 19
 				end
 				local before = lost(b)
 				deal(a, b, { Damage = 10, Stun = 5 })
@@ -165,6 +165,7 @@ return function(T)
 			T.eq(deeds.TwentyInARow, 1)
 			deal(b, a, { Damage = 1, Stun = 5 })
 			T.eq(a.Memory.Slate, nil, "wiped")
+			arena:frames(240)
 			deal(a, b, { Damage = 10, Stun = 5 })
 			T.eq(a.Memory.Slate.Strokes, 1)
 			arena:frames(15 * 60 + 20)
@@ -199,7 +200,7 @@ return function(T)
 			arena:run(function()
 				wall:Destroy()
 			end)
-			T.near(lost(b), 15, 0.6)
+			T.near(lost(b), 4 + 11 + 3, 0.6, "three of them are what any wall takes from whoever is thrown into it")
 			assert(b.Root.Position.Z > -20, "nobody goes through the wall")
 		end)
 

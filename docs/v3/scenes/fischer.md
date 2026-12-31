@@ -13,7 +13,7 @@ Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Fi
 - **Marks the server keeps (full / short):** the damage lands 5.1 / 1.85, everybody can move 7.7 / 2.7
 - **Short version:** shot 1 (1.25 s), shot 3 (0.6 s), shot 4 (0.85 s), shot 6 (0.3 s)
 - **Everything after the wind-up** plays in a black room of its own (`World.Black`), lit by one lamp on a cable.
-- **He himself:** white shirt and rolled sleeves, as he is when awakened, and empty hands except in "The hit".
+- **He himself:** the open white shirt, no tie, as he is when awakened, and empty hands except in "The hit".
 - **Extras stand:** the chair is at (0, -4), facing back towards the victim when it stops.
 
 | # | Time | Shot | Figures | World | Sound | Words |

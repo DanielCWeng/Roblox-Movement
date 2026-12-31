@@ -176,6 +176,8 @@ local function next(stage: Stage)
 end
 
 -- He has won. It doesn't show.
+local ROOM_WIDE = 36 -- studs: it goes on beyond the picture
+
 local function underTheBlackboard(stage: Stage)
 	local own = stage.Cast[1]
 	Props.dress(stage, 1, false)
@@ -189,7 +191,7 @@ local function underTheBlackboard(stage: Stage)
 		return
 	end
 	Spot.fill(stage, Vector3.new(-3, 7, -9), 1.4)
-	local room = Blackboard.new(stage.Folder)
+	local room = Blackboard.new(stage.Folder, ROOM_WIDE)
 	stage.Maid:Add(room.Remove)
 	local hand = own and own.Model:FindFirstChild("RightHand") :: BasePart?
 	stage:Each(function()

@@ -15,7 +15,7 @@ local Sounds = require("../../../Sound/Sounds")
 type Cue = ClientTypes.Cue
 
 local CHEST = Vector3.new(0, 0.7, 0)
-local BAIT, BAIT_AT = 1.7, 25 -- how tall it is, and how many studs away: just inside his reach
+local BAIT, BAIT_AT = 2.1, 25 -- how tall it is, and how many studs away: just inside his reach
 local TAKEN_WITHIN = 4
 local EBONY, EBONY_EDGE = Color3.fromRGB(52, 46, 50), Color3.fromRGB(121, 129, 138)
 

@@ -61,7 +61,7 @@ local function losesColor(body: Body, maid: ClientTypes.Maid): () -> ()
 			for name, value in GREY do
 				tint[name] = value * share
 			end
-			Screen.tint(reason, tint, if first then 0.9 else 0.2)
+			Screen.tint(reason, tint, if first then 1.6 else 0.2)
 		end
 	end
 end

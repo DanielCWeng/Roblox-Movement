@@ -59,7 +59,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Big Sis 2 | **The Bluff** `TheBluff` | 40 / 8 / 20 | 13 | down 52, 16 away, 6 up | block, guard 30, no parry | 15 s | moves 10; finisher |
 | Big Sis 3 | **Every Card** `EveryCard` | 24 / 8 / 26 | 9 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
 | R | **Clap** `Clap` | 4 / 9 / 3 | - | - | - | 5 s | - |
-| awake 1 | **From Both Sides** `BothSides` | 22 / 26 / 16 | 4 + 4 + 9 | down 52, 8 away, 12 up | block, guard 60 | 13 s | moves 24; finisher |
+| awake 1 | **From Both Sides** `BothSides` | 22 / 26 / 16 | 4 + 4 + 8 | down 52, 8 away, 12 up | block, guard 60 | 13 s | moves 24; finisher |
 | awake 2 | **Catch Her!** `CatchHer` | 22 / 10 / 14 | 11 | stun 50 | block, guard 35, no parry | 12 s | finisher |
 | awake 3 | **Remix** `Remix` | 26 / 30 / 14 | 4 | stun 20 | can't block | 17 s | - |
 | awake 4 | **Double Gambit** `DoubleGambit` | 34 / 26 / 22 | 15 + 15 | down 60, 24 away, 9 up | block, guard 100, no parry | 19 s | finisher |
@@ -71,7 +71,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 |---|---|---|---|---|
 | In time | Sound Check > M1 > M1 > M1 > Round One | 33 | 7 | The waves come a beat apart, and so can your punches: watch the ring at her feet. |
 | Change places | M1 > M1 > M1 > Clap > Every Card | 19 | 7 | Clap the moment the third punch lands. She comes in from the other side. |
-| Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 38 | 5 | Every hit by the other one of the two lights a lamp. |
+| Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 37 | 5 | Every hit by the other one of the two lights a lamp. |
 <!-- /numbers -->
 
 M1s of Little Sis: one frame less wind-up, reach 7.5, guard 9. Of Big Sis: reach 9.1, guard 12.

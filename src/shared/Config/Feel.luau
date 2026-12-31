@@ -294,6 +294,24 @@ Feel.Shake = {
 	BystanderRadius = 60,
 }
 
+-- Whoever is hit by you, or hits you, is white for a moment: the eye finds the blow before it reads the number.
+Feel.HitFlash = {
+	Seconds = 0.09,
+	Transparency = 0.1,
+	DimTransparency = 0.65, -- with bright flashes off
+	Grow = 1.06, -- a little larger than the limbs
+	PunchPitch = 0.07, -- each punch of a string sounds this much higher than the one before
+}
+
+-- The moment you knock somebody out: Screens/KnockoutStamp.
+Feel.KnockoutMoment = {
+	Shake = "Heavy",
+	Fov = -10, -- a hard push in, and slowly back
+	FovSeconds = 0.45,
+	Flash = 0.4,
+	FlashSeconds = 0.14,
+}
+
 -- Who your attack turns to when the lock is off, and how much help touch and gamepad get.
 Feel.Aim = {
 	M1Range = 10,

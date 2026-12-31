@@ -34,7 +34,7 @@ local waiting: { Toast } = {}
 local reward: Reward? = nil
 
 function Toasts.Shows(now: Now.Now): boolean
-	return now.Phase ~= "Loading" and not now.InScene
+	return now.Phase ~= "Loading" and now.Phase ~= "Title" and not now.InScene
 end
 
 local READ: { [string]: (data: any) -> Toast } = {

@@ -61,6 +61,8 @@ function Fake.profile()
 		Wheel = { "Wave", "Bow", "Clap", "Handshake", "Think" },
 		Settings = {},
 		TutorialDone = true,
+		FirstSteps = { "Knockout", "Awaken", "Inside", "Another", "Strongest" },
+		FirstWith = "Gotham",
 	}
 end
 
@@ -102,6 +104,7 @@ function Fake.knockout(now: number)
 		ByName = Fake.LongName,
 		Move = "TheRook",
 		Damage = 74,
+		Left = 18,
 		ReadyAt = now + 3,
 		Moves = {
 			{ Name = "THE ROOOOK! (thrown)", Damage = 28 },

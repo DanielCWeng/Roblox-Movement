@@ -43,8 +43,8 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 
 - **Up to 20 players**, everybody against everybody. Friends can hurt each other. Safe only: right after spawning, in menus that cover the picture (max. 30 s, not within 5 s after a hit), in scenes.
 - **K.O.:** goes to whoever did the most damage in the last 15 s; 20 damage or more is an assist. Leaving or resetting within 10 s of a hit is a K.O. for them.
-- **What the winner gets:** `#` badge, sound, +1, Pawns and XP small at the edge, 25 health. No forced pause. A finisher scene only if the K.O. move is one.
-- **What the loser gets:** 3 s. The K.O. card: by whom, with which move, how much damage each move did (three lines), one useful sentence (section 5). *Again* (big), *Change*, *Watch*. After 3 s it's *Again* by itself; the setting isn't needed because "Change" and "Watch" stop the clock.
+- **What the winner gets:** the word "K.O." slammed onto the picture with the name below ("Even" if they had taken you last), a push of the camera, three rising notes (`Screens/KnockoutStamp`, `Config.Feel.KnockoutMoment`), the `#` badge, +1, Pawns and XP small at the edge, 25 health. No forced pause. A finisher scene only if the K.O. move is one.
+- **What the loser gets:** 3 s. The K.O. card: by whom, how much health they had left (35 or less: "So close"), how much damage each move did (three lines), one useful sentence (section 5). *Get even* (big; *Again* if nobody did it), *Change*, *Watch*. Back in town the strip at the top and a sign on the edge of the screen lead to whoever it was, for 90 s (`Screens/Shared/Avenge`). After 3 s it's *Again* by itself; the setting isn't needed because "Change" and "Watch" stop the clock.
 - **Spawn:** the point farthest from other fighters of twelve, at least 45 studs from the nearest.
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
@@ -158,7 +158,7 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Nearby | somebody one could ask or join | The key E over them: tap joins the emote, hold asks for a duel. On touch two tiles. With a gamepad one asks in the list of players |
 | Subtitles | always | Lines, scene titles, letterbox bars |
 | Announce | events | Streaks, district names (first time only), Express warning, ends of domains |
-| Toasts | events | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
+| Toasts | events, not over the title | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
 | Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
@@ -194,8 +194,8 @@ Nothing may need a mouse: with a gamepad alone every screen can be opened, used 
 
 | We say | not |
 |---|---|
-| K.O., "takes" | kill, killed, dead |
-| Eval, meter; full = M1 | ultimate, energy |
+| K.O., "got you" | kill, killed, dead |
+| Eval, the tall bar; full = MAX (M1 is a punch to everybody but a chess player) | ultimate, energy |
 | Awaken | transform |
 | "Set the board." | any call from an anime |
 | Domain only in code and docs; in the game "the inside", or its name | domain expansion |

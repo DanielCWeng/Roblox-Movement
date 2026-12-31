@@ -34,7 +34,7 @@ return {
 			visit:vitals({
 				Health = 22,
 				Eval = 100,
-				EvalText = "M1",
+				EvalText = "MAX",
 				Awaken = { Ready = true, Awake = false, SecondsLeft = 0, DomainReady = false },
 				CanEscape = true,
 				Statuses = {
@@ -110,6 +110,75 @@ return {
 			visit:set("Phase", "KnockedOut")
 		end,
 		Wait = 1.6,
+	},
+	{
+		-- Taken by one of the partners, who have no player's id.
+		Name = "KnockoutByPartner",
+		Do = function(visit)
+			local knockout = Fake.knockout(visit:now()) :: any
+			knockout.By, knockout.ByName, knockout.Left, knockout.Tip = nil, "Clockwork Bishop", 61, nil
+			visit:set("Knockout", knockout)
+			visit:set("Phase", "KnockedOut")
+		end,
+		Wait = 1.6,
+	},
+	{
+		Name = "KnockoutStamp",
+		Noisy = true,
+		Do = function(visit)
+			visit:vitals()
+			visit:run(function(game)
+				local own = game.Bodies.mine()
+				for id, body in game.Bodies.all() do
+					if body ~= own and id > 0 then
+						game.Events.KnockoutSeen:Fire({
+							Victim = id,
+							By = own.Id,
+							Assists = {},
+							MoveId = "TheRook",
+							Mine = true,
+						})
+						break
+					end
+				end
+			end)
+		end,
+		Wait = 0.5,
+	},
+	{
+		Name = "NextStep",
+		Do = function(visit)
+			visit:vitals()
+			local profile = Fake.profile() :: any
+			profile.FirstSteps = {}
+			visit:set("Profile", profile)
+		end,
+	},
+	{
+		Name = "NextStepAwaken",
+		Do = function(visit)
+			visit:vitals({
+				Eval = 100,
+				EvalText = "MAX",
+				Awaken = { Ready = true, Awake = false, SecondsLeft = 0, DomainReady = false },
+			})
+			local profile = Fake.profile() :: any
+			profile.FirstSteps = { "Knockout" }
+			visit:set("Profile", profile)
+		end,
+	},
+	{
+		Name = "NextStepDone",
+		Do = function(visit)
+			visit:vitals()
+			local profile = Fake.profile() :: any
+			profile.FirstSteps = {}
+			visit:set("Profile", profile)
+			visit.Stage:advance(0.2)
+			profile = table.clone(profile)
+			profile.FirstSteps = { "Knockout" }
+			visit:set("Profile", profile)
+		end,
 	},
 	{
 		Name = "Loading",

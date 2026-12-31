@@ -192,13 +192,17 @@ Words.KnockoutStamp = "K.O.!"
 Words.EvenStamp = "Even!"
 
 -- K.O. card
-Words.KnockedOut = "0-1"
+Words.KnockedOut = "K.O."
 function Words.takenBy(name: string): string
-	return `{name} takes`
+	return `{name} got you`
+end
+function Words.leftWith(health: number, isClose: boolean): string
+	return if isClose then `So close. They had {health} health left.` else `They had {health} health left.`
 end
 Words.Alone = "The board wins"
 Words.WhatHurt = "What hurt"
 Words.Again = "Again"
+Words.GetEven = "Get even"
 Words.Change = "Change"
 Words.Watch = "Watch"
 

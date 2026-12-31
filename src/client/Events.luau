@@ -12,7 +12,7 @@ return {
 	LocalBodyChanged = Signal.new() :: Signal.Signal<Body?>,
 	CastSeen = Signal.new() :: Signal.Signal<Body, string, number>, -- move id, cast id; for the frame bar
 	CastOver = Signal.new() :: Signal.Signal<Body, number, string>, -- cast id, reason
-	-- A blow as the server decided it: { Attacker, Victim, MoveId, Outcome, Damage, Badge, At, Killed }
+	-- A blow as the server decided it: "Hit" in shared/Messages
 	HitSeen = Signal.new() :: Signal.Signal<{ [string]: any }>,
 	Refused = Signal.new() :: Signal.Signal<string, string>, -- button, reason code: the interface shakes the tile
 	Said = Signal.new() :: Signal.Signal<Body?, string, number?>, -- a subtitle, already in the right version of the names; seconds

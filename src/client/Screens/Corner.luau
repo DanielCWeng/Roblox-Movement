@@ -12,9 +12,11 @@ local Input = require("../Control/Input")
 local KeyCap = require("./Kit/KeyCap")
 local LeftEdge = require("./Shared/LeftEdge")
 local Look = require("./Kit/Look")
+local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
 local NextStep = require("./NextStep")
 local Motion = require("./Kit/Motion")
+local Newcomer = require("./Shared/Newcomer")
 local Now = require("./Shared/Now")
 local Numbers = require("./Shared/Numbers")
 local Pages = require("./Kit/Pages")
@@ -28,13 +30,15 @@ local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
-local BUTTONS: { { Button: string, Page: string, Sign: string, Text: string? } } = {
+-- Later: not before the first K.O. of somebody new.
+local BUTTONS: { { Button: string, Page: string, Sign: string, Text: string?, Later: boolean? } } = {
 	{ Button = "Characters", Page = "Characters", Sign = "Characters", Text = Words.ChangeCharacter },
-	{ Button = "Players", Page = "Players", Sign = "Players" },
+	{ Button = "Players", Page = "Players", Sign = "Players", Later = true },
 	{ Button = "Menu", Page = "Menu", Sign = "Menu" },
-	{ Button = "Emotes", Page = "EmoteWheel", Sign = "Emotes" },
+	{ Button = "Emotes", Page = "EmoteWheel", Sign = "Emotes", Later = true },
 }
 local TEXT_WIDTH = 176 -- of the button that says what it is for
+local WORDS_FROM = 1200 -- on a narrower screen (a tablet) its words would lie under the strip at the top
 local TODAY_SECONDS = 6
 local PAWNS_SECONDS = 3
 local AWAY = 340 -- where folded things wait, outside the screen
@@ -82,16 +86,19 @@ function Corner.start()
 	end)
 end
 
-local function buttons(root: Frame, shape: Shape.Shape): number
+local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean): number
 	local size = if shape.Touch then 50 else 46
+	local wordless = shape.Compact or shape.Portrait or shape.Width < WORDS_FROM
 	local x = 0
 	for i = #BUTTONS, 1, -1 do
 		local one = BUTTONS[i]
 		local key = KeyCap.text(one.Button)
 		if key == "" and not shape.Touch then
 			continue -- no button for it on this device; it is in the menu
+		elseif one.Later and isNew then
+			continue
 		end
-		local text = if shape.Compact or shape.Portrait then nil else one.Text
+		local text = if wordless then nil else one.Text
 		local width = if text then TEXT_WIDTH else size
 		local tile = Tile.new({
 			Parent = root,
@@ -148,7 +155,9 @@ local function today(root: Frame, side: number, at: UDim2, shape: Shape.Shape): 
 end
 
 function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
-	local wide = buttons(root, shape)
+	local isNew = Newcomer.isNew()
+	local row = Make("Frame", { Name = "Buttons", Size = UDim2.fromScale(1, 1), Parent = root })
+	local wide = buttons(row, shape, isNew)
 	-- On a phone held sideways the right side belongs to the thumb: the tasks come in from the left.
 	local fromLeft = shape.Compact and not shape.Portrait
 	local top = if fromLeft then shape.Top + 4 elseif shape.Portrait then 72 else 92
@@ -184,13 +193,18 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 
 	return function()
 		local now = os.clock()
+		if isNew ~= Newcomer.isNew() then
+			isNew = not isNew
+			row:ClearAllChildren()
+			wide = buttons(row, shape, isNew)
+		end
 		local wants = now < todayUntil and TopPlace.Taken == 0
 		if wants ~= isOpen then
 			isOpen = wants
 			Motion.to(sheet, { Position = if wants then home else away })
 			LeftEdge.Taken = if wants and fromLeft then sheet.Size.Y.Offset + 8 else 0
 		end
-		purseWhole.Visible = now < pawnsUntil and not shape.Compact -- there a slip at the top says it
+		purseWhole.Visible = now < pawnsUntil and not shape.Compact and not isNew -- there a slip at the top says it
 		if purseWhole.Visible then
 			-- Beside our buttons, or below them while the strip at the top is in use: it reaches as far as here.
 			purseWhole.Position = if TopPlace.Taken > 0

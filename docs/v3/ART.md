@@ -188,6 +188,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 | 9 | K.O. list | Four lines (two on phones), 6 s each: who, with what, whom. Bottom left with a keyboard or gamepad, top left on touch, where the thumb is below |
 | 10 | Announcements | One at a time, 1.6 s, never while you are being hit |
 | 11 | Name plate, badge, damage | Health of others only in fights within 60 studs. Damage numbers on your hits only, added up per combo |
+| 2b | Coach | Over the health bar, in the first fights with a character: the first combo as squares. Landed: Mint. Next: a brass frame. Press now: the frame Ivory and thick, its key Brass, and the button itself Ivory; both jump once. White means "now" and is used for nothing else down there. Nothing lies on it: statuses stand to its right, a refusal and what somebody says above it |
 | 12 | Reticle | Small open square, only with the lock on or on gamepad; closes when a punch would reach |
 
 The top left corner belongs to Roblox (menu button, chat): nothing of ours goes there.

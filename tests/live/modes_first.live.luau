@@ -16,7 +16,7 @@ return function(T)
 			guest = crowd.guests[1]
 			guest:ask("Begin")
 			crowd:wait(0.3)
-			guest:ask("Lesson", "Skip")
+			guest:ask("Lesson", "Stop")
 		end
 	end
 
@@ -115,7 +115,7 @@ return function(T)
 			local one = town.guests[1]
 			one:ask("Begin")
 			town:wait(0.3)
-			one:ask("Lesson", "Skip")
+			one:ask("Lesson", "Stop")
 			local fighter = one:fighter()
 			fighter.Eval.value = Config.Fight.Eval.Max
 			one:press("M1")

@@ -187,7 +187,7 @@ function Guest:stand(x: number, z: number, toward: any?)
 	local to = toward or at - Vector3.zAxis
 	local crowd = self.crowd
 	crowd:run(function()
-		crowd:get("Body.MoveBudget").forgive(fighter, 0.5) -- or it is walking much too fast, and is put back
+		crowd:get("Body.MoveBudget").forgive(fighter, 1) -- else the server puts them back where they came from
 	end)
 	self.seat:stand(at, Vector3.new(to.X, at.Y, to.Z))
 end

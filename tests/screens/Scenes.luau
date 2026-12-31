@@ -50,6 +50,45 @@ return {
 		end,
 		Wait = 0.3,
 	},
+	-- The first minute of somebody new, with three punches landed.
+	{
+		Name = "FirstFight",
+		Do = function(visit)
+			visit:set("Profile", Fake.newcomer())
+			visit:run(function(game)
+				local own = game.Bodies.mine()
+				for _, move in { "M1_1", "M1_2", "M1_3" } do
+					game.Events.HitSeen:Fire({
+						Attacker = own.Id,
+						Victim = 0,
+						Damage = 3,
+						Move = move,
+						Outcome = "Hit",
+						At = own.Root.Position,
+						Stun = 60,
+					})
+				end
+			end)
+		end,
+	},
+	-- The same combo help for somebody who knows the game, with a character they have never played.
+	{
+		Name = "SecondCharacter",
+		Do = function(visit)
+			local profile = Fake.profile()
+			profile.Combos = {}
+			profile.Characters = {}
+			visit:set("Profile", profile)
+			visit:vitals()
+			visit:run(function(game)
+				game.Events.Said:Fire(game.Bodies.mine(), "THE ROOOOK!", 4)
+			end)
+			visit.Stage:advance(0.2)
+			visit:run(function(game)
+				game.Events.Refused:Fire("M1", "Stunned")
+			end)
+		end,
+	},
 	{
 		Name = "Fight",
 		Noisy = true,
@@ -336,20 +375,20 @@ return {
 	{
 		Name = "LessonStep",
 		Do = function(visit)
-			visit:set("Tutorial", { Step = "Hit", Progress = 2, Goal = 4 })
+			visit:set("Tutorial", { Step = "Hit", Progress = 2, Goal = 3, Index = 1, Of = 4 })
 		end,
 	},
 	{
 		Name = "LessonHelp",
 		Do = function(visit)
-			visit:set("Tutorial", { Step = "Skill", Progress = 0, Goal = 1 })
+			visit:set("Tutorial", { Step = "Chain", Progress = 0, Goal = 1, Index = 2, Of = 4 })
 		end,
 		Wait = 10.5,
 	},
 	{
 		Name = "LessonDone",
 		Do = function(visit)
-			visit:set("Tutorial", { Step = "Skill", Progress = 1, Goal = 1, Done = true })
+			visit:set("Tutorial", { Step = "Chain", Progress = 1, Goal = 1, Index = 2, Of = 4, Done = true })
 		end,
 	},
 	{
@@ -458,13 +497,13 @@ return {
 			visit:set("Training", Fake.training())
 			visit:run(function(game)
 				local own = game.Bodies.mine()
-				game.Practice.try(own.Character, game.Combos[own.Character.Id][1])
+				game.Practice.try(own.Character, game.Routes.of(own.Character)[1])
 				for _, move in { "M1_1", "M1_2", "M1_3" } do
 					game.Events.HitSeen:Fire({
 						Attacker = own.Id,
 						Victim = 0,
 						Damage = 3,
-						MoveId = move,
+						Move = move,
 						Outcome = "Hit",
 						At = own.Root.Position,
 					})

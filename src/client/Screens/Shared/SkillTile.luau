@@ -21,6 +21,7 @@ local Words = require("../Words")
 export type SkillTile = {
 	Whole: Frame,
 	show: (SkillTile, character: any, slot: Vitals.Slot?, withLabels: boolean) -> (),
+	cue: (SkillTile, on: boolean) -> (), -- press it now: Shared/ComboCoach
 	mark: (SkillTile, on: boolean) -> (), -- not the skill that usually lies here
 	slideFrom: (SkillTile, way: Vector2, delay: number) -> (), -- its sign comes from another button, that many pixels away
 }
@@ -28,6 +29,7 @@ export type SkillTile = {
 local NAME_HEIGHT = 18
 local SHINE_SECONDS = 0.28
 local SLIDE_SECONDS, HOP = 0.4, 26 -- a sign that changes buttons, and how high it goes over the others
+local CUE_POP = 1.22 -- how far it jumps when it lights up
 local QUIET_UNDER = 0.4 -- a cooldown shorter than this comes and goes without a shine
 
 local SkillTile = {}
@@ -137,6 +139,9 @@ function SkillTile.new(
 		Seconds = seconds,
 		Shine = shine,
 		LitFrame = lit,
+		Cued = false,
+		Marked = false,
+		Scale = Make("UIScale", { Parent = whole }),
 		NameLabel = name,
 		LabelsFrame = labels,
 		SignSize = math.floor((size - 14) * 0.86 / 12) * 12,
@@ -193,8 +198,25 @@ local function shineOnce(self: any)
 	end)
 end
 
+local function paint(self: any)
+	self.Face.BackgroundColor3 = Theme.color(if self.Cued then "Ivory" elseif self.Marked then "Sky" else "Maple")
+end
+
+-- The wood turns white and it jumps.
+function SkillTile.cue(self: any, on: boolean)
+	if self.Cued ~= on then
+		self.Cued = on
+		paint(self)
+		self.Whole.ZIndex = if on then 5 else 1
+		if on then
+			Motion.pop(self.Scale, CUE_POP)
+		end
+	end
+end
+
 function SkillTile.mark(self: any, on: boolean)
-	self.Face.BackgroundColor3 = Theme.color(if on then "Sky" else "Maple")
+	self.Marked = on
+	paint(self)
 end
 
 function SkillTile.slideFrom(self: any, way: Vector2, delay: number)
@@ -238,8 +260,9 @@ function SkillTile.show(self: any, character: any, slot: Vitals.Slot?, withLabel
 		self.Longest = 0
 	end
 	self.LastReadyIn = left
-	if self.LitFrame.Visible ~= slot.Lit then
-		self.LitFrame.Visible = slot.Lit
+	local lit = slot.Lit or self.Cued
+	if self.LitFrame.Visible ~= lit then
+		self.LitFrame.Visible = lit
 	end
 	if self.LockedBy ~= slot.Locked then
 		self.LockedBy = slot.Locked

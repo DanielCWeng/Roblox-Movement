@@ -61,8 +61,22 @@ local attacks: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any
 local taken: { [Fighter]: Fighter? } = {}
 local breathUntil: { [Fighter]: number } = setmetatable({}, { __mode = "k" }) :: any
 
+-- Punches since the last skill that landed, and when the last one was.
+local mashed: { [Fighter]: { Punches: number, At: number } } = setmetatable({}, { __mode = "k" }) :: any
+
 Events.MoveStarted:Connect(function(cast)
-	attacks[cast.Fighter] = (attacks[cast.Fighter] or 0) + 1
+	local fighter, now = cast.Fighter, os.clock()
+	attacks[fighter] = (attacks[fighter] or 0) + 1
+	if MoveClass.of(cast.MoveId) == "M1" then
+		local before = mashed[fighter]
+		local since = if before and now - before.At < RULES.ForgetMashingSeconds then before.Punches else 0
+		mashed[fighter] = { Punches = since + 1, At = now }
+	end
+end)
+Events.HitLanded:Connect(function(blow)
+	if blow.Outcome == "Hit" and MoveClass.of(blow.MoveId) == "Skill" then
+		mashed[blow.Attacker] = nil
+	end
 end)
 Events.KnockedOut:Connect(function(victim, winner)
 	if winner and winner.Player and not victim.Player then
@@ -238,7 +252,7 @@ local function view(partner: Partner, target: Fighter): SparringBrain.View
 		activeAt = os.clock() + (move.Startup + 1 - frame) / FPS
 		local ends = move.Startup + move.Active
 		if frame > ends and next(cast.Landed) == nil then
-			openFor = (ends + move.Recovery - frame) / FPS
+			openFor = (ends + move.Recovery + MoveClass.missed(cast.MoveId, move) - frame) / FPS
 		end
 	end
 	local isRagdolled = FighterState.isRagdolled(own.State, now)
@@ -263,6 +277,7 @@ local function view(partner: Partner, target: Fighter): SparringBrain.View
 		selfCanEscape = canEscape(own),
 		skills = skillsOf(own),
 		selfMayChain = Moves.mayCancel(own, "Skill"),
+		targetMashed = if mashed[target] then mashed[target].Punches else 0,
 		targetOpenSeconds = openFor,
 		selfAirborne = Ground.isAirborne(own),
 		awakenWithin = awakenWithin(own),
@@ -305,6 +320,8 @@ local function carryOut(partner: Partner, target: Fighter, command: SparringBrai
 		else
 			Driver.jump(own)
 		end
+	elseif kind == "Winded" then
+		own.Model:SetAttribute("Winded", command.On or nil)
 	elseif kind == "Awaken" then
 		Driver.press(own, "Awaken")
 	elseif kind == "Block" then
@@ -339,9 +356,7 @@ end
 -- Lets go of everything: its opponent is gone, or it is about to be.
 function Partner.rest(partner: Partner)
 	for _, command in SparringBrain.deactivate(partner.Brain) do
-		if command.Type == "Block" then
-			Driver.hold(partner.Fighter, "Block", false)
-		end
+		carryOut(partner, partner.Fighter, command)
 	end
 	partner.Target = nil
 	Driver.walk(partner.Fighter, Vector3.zero)

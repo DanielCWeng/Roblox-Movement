@@ -43,8 +43,6 @@ return {
 	Needs = { "JoinSystem", "SparringSystem", "KnockoutSystem" },
 	init = function()
 		Events.HitLanded:Connect(Lesson.blow)
-		Events.Awakened:Connect(Lesson.awakened)
-		Events.AirJumped:Connect(Lesson.airJumped)
 		Sessions.Leaving:Connect(function(session)
 			Lesson.stop(session.Player)
 		end)
@@ -52,14 +50,10 @@ return {
 			local lesson = Lesson.of(session.Player)
 			if wish == "Start" and not lesson then
 				start(session)
-			elseif wish == "Skip" and lesson then
-				if Lesson.next(lesson) then
-					finish(session.Player)
-				end
-			elseif wish == "Skip" then
-				session.OfferedUntil = 0 -- "I know how this goes"
 			elseif wish == "Stop" and lesson then
 				Lesson.stop(session.Player)
+			elseif wish == "Stop" then
+				session.OfferedUntil = 0 -- "I know how this goes"
 			end
 		end)
 	end,

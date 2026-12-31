@@ -8,6 +8,7 @@ local Bodies = require("../Bodies")
 local Box = require("./Kit/Box")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../ClientTypes")
+local ComboCoach = require("./Shared/ComboCoach")
 local ClockBox = require("./Shared/ClockBox")
 local EvalBar = require("./Shared/EvalBar")
 local Events = require("../Events")
@@ -17,6 +18,7 @@ local Lay = require("./Kit/Lay")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
+local Newcomer = require("./Shared/Newcomer")
 local Now = require("./Shared/Now")
 local PassiveSigns = require("./Shared/PassiveSigns")
 local Shape = require("./Kit/Shape")
@@ -36,7 +38,7 @@ type Plan = {
 	Health: { X: number, Y: number, Width: number, Height: number }, -- middle of its lower edge
 	Eval: { X: number, Y: number, Width: number, Height: number, Lying: boolean }, -- lower left corner
 	Clock: { X: number, Y: number, Small: boolean }, -- lower right corner
-	Signs: { X: number, Y: number }, -- lower left corner of the row of statuses
+	Signs: { X: number, Y: number, CoachX: number? }, -- lower left corner of the row of statuses; CoachX: right of the Coach
 	Passive: { X: number, Y: number }, -- lower right corner
 }
 
@@ -87,7 +89,7 @@ local function plan(shape: Shape.Shape): Plan
 		Health = { X = 0, Y = -skills - 14, Width = ROW, Height = 28 },
 		Eval = { X = -ROW / 2 - 50, Y = -16, Width = 38, Height = skills + 26, Lying = false },
 		Clock = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -16, Small = false },
-		Signs = { X = -ROW / 2, Y = -skills - 52 },
+		Signs = { X = -ROW / 2, Y = -skills - 52, CoachX = 136 },
 		Passive = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -skills - 14 },
 	}
 end
@@ -182,12 +184,13 @@ local function statusRow(cluster: Frame, at: Plan): (list: { { Id: string, Secon
 	local row = Make("Frame", {
 		Name = "Statuses",
 		AnchorPoint = Vector2.new(0, 1),
-		Position = UDim2.new(0.5, at.Signs.X, 1, at.Signs.Y),
 		Size = UDim2.fromOffset(200, 34),
 		Parent = cluster,
 	}, { Lay.row(6) })
 	local signs: { [string]: StatusSign.StatusSign } = {}
 	return function(list)
+		local x = if at.Signs.CoachX and ComboCoach.teaches() then at.Signs.CoachX else at.Signs.X
+		row.Position = UDim2.new(0.5, x, 1, at.Signs.Y)
 		local seen: { [string]: boolean } = {}
 		for i, status in list do
 			if i > STATUSES then
@@ -285,10 +288,10 @@ local function refusals(cluster: Frame, at: Plan, maid: ClientTypes.Maid, shaken
 		Name = "Refused",
 		TextSize = Look.Body,
 		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.new(0.5, at.Health.X, 1, at.Signs.Y - 38),
 		Size = UDim2.fromOffset(320, 24),
+		Visible = false,
 	})
-	local homes = { [line] = line.Position } :: { [GuiObject]: UDim2 }
+	local homes = {} :: { [GuiObject]: UDim2 }
 	for _, object in shaken :: { [string]: GuiObject } do
 		homes[object] = object.Position
 	end
@@ -298,6 +301,9 @@ local function refusals(cluster: Frame, at: Plan, maid: ClientTypes.Maid, shaken
 		if hammered or not Hud.Shows(Now.State) then
 			return
 		end
+		local up = math.max(38 - at.Signs.Y, ComboCoach.reach() + 4) -- over the statuses, and over the Coach
+		homes[line] = UDim2.new(0.5, at.Health.X, 1, -up)
+		line.Position = homes[line]
 		local object = shaken[button] or line
 		Motion.shake(object, homes[object])
 		local now = os.clock()
@@ -340,10 +346,12 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 
 	local tiles: { [string]: SkillTile.SkillTile } = {}
 	local dash: ((Vitals.Vitals) -> ())? = nil
+	local dashWhole: Frame? = nil
 	local shaken: { [string]: GuiObject? } = { Awaken = eval.Whole }
 	if not shape.Touch then
 		tiles = skills(cluster)
-		dash, shaken.Dash = dashTile(cluster)
+		dash, dashWhole = dashTile(cluster)
+		shaken.Dash = dashWhole
 		for button, tile in tiles do
 			shaken[button] = tile.Whole
 		end
@@ -416,7 +424,12 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		clock:show(vitals)
 		guard(vitals.Guard)
 		statuses(vitals.Statuses)
-		passive(body, vitals)
+		Newcomer.step()
+		clock.Whole.Visible = Newcomer.shows("Clock")
+		eval.Whole.Visible = Newcomer.shows("Eval")
+		if not Newcomer.isNew() then
+			passive(body, vitals)
+		end
 		refused()
 		if dash then
 			dash(vitals)
@@ -424,7 +437,15 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 				tiles[button]:show(character, vitals.Slots[i], labelled(button, vitals.Slots[i]))
 			end
 			shuffle(vitals)
-			tiles.Special:show(character, vitals.Special, labelled("Special", vitals.Special))
+			tiles.Special:show(
+				character,
+				if Newcomer.shows("Special") then vitals.Special else nil,
+				labelled("Special", vitals.Special)
+			);
+			(dashWhole :: Frame).Visible = Newcomer.shows("Dash")
+			for button, tile in tiles do
+				tile:cue(ComboCoach.Lit == button)
+			end
 		end
 	end
 end

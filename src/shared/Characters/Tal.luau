@@ -44,7 +44,7 @@ return Types.character({
 		Seconds = 27,
 		Params = {
 			BackAfterSeconds = 1.1, -- from the floor to the way home
-			BackHit = { Damage = 4, Stun = 30, Stop = 4, Guard = 14, KeepsString = true, Shake = "Light" },
+			BackHit = { Damage = 4, Stun = 30, Stop = 4, Guard = 14, Shake = "Light" },
 		},
 	},
 	Domain = {
@@ -80,7 +80,7 @@ return Types.character({
 			Recovery = 15,
 			Cooldown = 9,
 			Family = "Projectile",
-			Hit = { Damage = 6, Stun = 42, Stop = 6, Guard = 16, KeepsString = true, Shake = "Light" },
+			Hit = { Damage = 6, Stun = 42, Stop = 6, Guard = 16, Shake = "Light" },
 			Facing = { Active = "Camera" },
 			Chain = { From = 22, Into = { "M1", "Skill", "Dash" } },
 			Labels = { "KEEPS M1" },
@@ -144,7 +144,6 @@ return Types.character({
 				Stop = 5,
 				Guard = 16,
 				Shape = { Kind = "Sphere", Radius = 6.5 },
-				KeepsString = true,
 				Shake = "Light",
 			},
 			Speed = { Startup = 0.4, Active = 0 },
@@ -195,7 +194,7 @@ return Types.character({
 			Recovery = 12,
 			Cooldown = 8,
 			Family = "Projectile",
-			Hit = { Damage = 4, Stun = 36, Stop = 4, Guard = 14, KeepsString = true, Shake = "Light" },
+			Hit = { Damage = 4, Stun = 36, Stop = 4, Guard = 14, Shake = "Light" },
 			Facing = { Active = "Camera" },
 			Speed = { Startup = 0.4, Active = 0.5 },
 			Chain = { From = 24, Into = { "M1", "Skill", "Dash" } },
@@ -299,7 +298,6 @@ return Types.character({
 				Stop = 7,
 				Guard = 24,
 				Shape = { Kind = "Sphere", Radius = 7.5 },
-				KeepsString = true,
 				Shake = "Medium",
 			},
 			Speed = { Startup = 0.4, Active = 0 },

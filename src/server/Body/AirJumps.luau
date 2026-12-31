@@ -11,7 +11,6 @@
 local AirJump = require("@game/ReplicatedStorage/Shared/Core/AirJump")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Dashes = require("./Dashes")
-local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
@@ -44,7 +43,6 @@ local function isFree(fighter: Fighter): boolean
 end
 
 local function tell(fighter: Fighter, direction: Vector3)
-	Events.AirJumped:Fire(fighter)
 	Tell.near(fighter, { Kind = "AirJump", Fighter = fighter.Id, Direction = direction })
 end
 

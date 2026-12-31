@@ -68,9 +68,10 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
+| First one to learn | M1 > M1 > M1 > A Small Present > M1 > M1 > M1 > M1 | 30 | 12 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | There and back | M1 > M1 > M1 > A Small Present > They All Come Back | 22 | 12 | The present lands behind them. Home is through them. |
-| Nobody here | M1 > M1 > M1 > Vanishing Trick > M1 | 20 | 12 | Look at a piece behind them. They still guard the side you were on. |
-| Look me in the eye | The Stare > M1 > M1 > M1 > A Small Present > M1 | 24 | 12 | Only if they looked. Walk in while they are held. |
+| Nobody here | M1 > M1 > M1 > Vanishing Trick > M1 > M1 > M1 > M1 | 30 | 12 | Look at a piece behind them. They still guard the side you were on. |
+| Look me in the eye | The Stare > M1 > M1 > M1 > A Small Present > M1 > M1 > M1 > M1 | 34 | 12 | Only if they looked. Walk in while they are held. |
 <!-- /numbers -->
 
 ## The row

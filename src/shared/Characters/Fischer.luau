@@ -99,7 +99,6 @@ return Types.character({
 				Guard = 28,
 				Push = { Distance = 6, Frames = 10 },
 				Shape = { Kind = "Box", Size = { 6, 7, 9 }, Offset = { 0, 0, -4 } },
-				KeepsString = true,
 				Shake = "Medium",
 			},
 			Motion = { { Kind = "Rush", At = 13, Frames = 9, Distance = 26, Exit = 0, StopAtTarget = true } },

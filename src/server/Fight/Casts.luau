@@ -290,6 +290,12 @@ function Tools.Recover(cast: Cast)
 	waitUntil(run, math.max(run.Due, run.StartedAt + (cast.Move.Startup + cast.Move.Active) * FRAME))
 	run.Recovering = true
 	Tools.Wait(cast, cast.Move.Recovery)
+	for _, outcome in cast.Landed do
+		if outcome == "Hit" or outcome == "GuardBreak" then
+			return
+		end
+	end
+	Tools.Wait(cast, MoveClass.missed(cast.MoveId, cast.Move))
 end
 
 function Tools.Frame(cast: Cast): number

@@ -13,7 +13,7 @@ return {
 	["LOOK AWAY"] = "Only holds whoever is looking. Turn your view away in time.",
 	["TIMED"] = "Press again on the flash.",
 	["TARGET"] = "Needs somebody in your sights.",
-	["KEEPS M1"] = "Your punch count goes on where it was.",
+	["KEEPS M1"] = "Holds them until your next punch: three more, then another skill.",
 	["SETS M1 TO 3"] = "Your next punch is the third.",
 	["JUMP IT"] = "Runs along the floor.",
 	["USE TWICE"] = "Press again for the second half.",

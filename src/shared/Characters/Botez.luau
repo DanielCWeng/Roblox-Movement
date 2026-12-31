@@ -72,7 +72,7 @@ return Types.character({
 				WindUpFrames = 28,
 				Sees = 34,
 				ThrowsFrom = 14, -- the elder; closer than that she kicks
-				Hit = { Damage = 3, Stun = 24, Stop = 3, Guard = 10, KeepsString = true, Shake = "Light" }, -- 4 won too much
+				Hit = { Damage = 3, Stun = 24, Stop = 3, Guard = 10, Shake = "Light" }, -- 4 won too much
 				Reach = 7.5,
 				CardSpeed = 95,
 			},
@@ -120,8 +120,8 @@ return Types.character({
 			Recovery = 12,
 			Cooldown = 11,
 			Hits = {
-				{ Damage = 3, Stun = 30, Stop = 3, Guard = 10, KeepsString = true, Shake = "Light" },
-				{ Damage = 3, At = 15, Stun = 30, Stop = 3, Guard = 10, KeepsString = true, Shake = "Light" },
+				{ Damage = 3, Stun = 30, Stop = 3, Guard = 10, Shake = "Light" },
+				{ Damage = 3, At = 15, Stun = 30, Stop = 3, Guard = 10, Shake = "Light" },
 				{
 					Damage = 5,
 					At = 30,
@@ -129,7 +129,6 @@ return Types.character({
 					Stop = 6,
 					Guard = 15,
 					Push = { Distance = 6, Frames = 10 },
-					KeepsString = true,
 					Shake = "Medium",
 				},
 			},
@@ -212,7 +211,7 @@ return Types.character({
 			Active = 6,
 			Recovery = 13,
 			Cooldown = 11,
-			Hit = { Damage = 1, Stun = 14, Stop = 1, Guard = 3, KeepsString = true, Shake = "Tiny" },
+			Hit = { Damage = 1, Stun = 14, Stop = 1, Guard = 3, Shake = "Tiny" },
 			Whole = 12, -- three that stick, and all three going off
 			Family = "Projectile",
 			Speed = { Startup = 0.8, Active = 0.7 },
@@ -227,7 +226,7 @@ return Types.character({
 				MostStuck = 6,
 				-- For each card that sits on somebody, all of them in one blow.
 				PerCard = 3,
-				Burst = { Damage = 3, Stun = 36, Stop = 7, Guard = 18, KeepsString = true, Shake = "Medium" },
+				Burst = { Damage = 3, Stun = 36, Stop = 7, Guard = 18, Shake = "Medium" },
 				FloorRadius = 5.5, -- a card in the floor or a wall: whoever is this near
 			},
 		},
@@ -417,7 +416,7 @@ return Types.character({
 			Active = 10,
 			Recovery = 14,
 			Cooldown = 12,
-			Hit = { Damage = 11, Stun = 50, Stop = 9, Guard = 35, KeepsString = true, Shake = "Medium" },
+			Hit = { Damage = 11, Stun = 50, Stop = 9, Guard = 35, Shake = "Medium" },
 			Family = "Projectile",
 			Speed = { Startup = 0.3, Active = 0.3 },
 			Labels = { "KEEPS M1" },
@@ -439,7 +438,6 @@ return Types.character({
 				Stop = 4,
 				Blockable = false,
 				Parryable = false,
-				KeepsString = true,
 				Shake = "Medium",
 			},
 			Family = "Area",

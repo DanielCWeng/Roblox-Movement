@@ -203,14 +203,14 @@ function Tries.aheadOf(cast: Own.Cast): number?
 	return nil
 end
 
--- How much longer a blocked punch or strike leaves us open.
+-- How much longer a blocked move leaves us open.
 function Tries.blockedExtra(cast: Own.Cast): number
 	if cast.Move.Kind == "FrontDash" then
 		return Feel.Dash.Front.Strike.BlockedStun - cast.Move.Recovery
 	elseif cast.Move.Kind == "M1" then
 		return cast.Move.Recovery * (Feel.M1.BlockedRecoveryMultiplier - 1)
 	end
-	return 0
+	return MoveClass.missed(cast.MoveId, cast.Move)
 end
 
 return Tries

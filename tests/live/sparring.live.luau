@@ -173,8 +173,9 @@ return function(T)
 						skills += count
 					end
 				end
-				assert(punches >= 6, `{punches} punches in 20 seconds`)
-				assert(skills >= 2, `{skills} skills in 20 seconds`)
+				-- How many of which is luck: somebody with seven skills may punch only once in a while.
+				assert(punches >= 3 and skills >= 2, `{punches} punches and {skills} skills in 20 seconds`)
+				assert(punches + skills >= 8, `attacked {punches + skills} times in 20 seconds`)
 				assert(lowest < own.State.maxHp, "never touched anybody")
 			end)
 		end

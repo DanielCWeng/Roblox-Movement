@@ -4,6 +4,7 @@
 	Pure module.
 ]]
 
+local Feel = require("../Config/Feel")
 local Punches = require("./Punches")
 local Types = require("../Types")
 
@@ -13,6 +14,21 @@ local MoveClass = {}
 function MoveClass.of(moveId: string): string
 	local plain = Punches.plain(moveId)
 	return if string.sub(plain, 1, 3) == "M1_" or plain == "DashStrike" then "M1" else "Skill"
+end
+
+-- Does the string of punches begin again after it? After every skill that hits; a change of piece between two punches or a
+-- takeback leaves it where it was.
+function MoveClass.startsAfresh(moveId: string, move: Types.Move): boolean
+	return MoveClass.of(moveId) == "Skill" and (move.Hit ~= nil or move.Hits ~= nil)
+end
+
+-- How many frames longer it leaves its owner open when it has got through to nobody. What flies or walks by itself may miss.
+function MoveClass.missed(moveId: string, move: Types.Move): number
+	local own = move.Family == nil or move.Family == "Melee" or move.Family == "Grab"
+	if not own or move.Loose or not MoveClass.startsAfresh(moveId, move) then
+		return 0
+	end
+	return math.min(Feel.Miss.MostFrames, move.Recovery * (Feel.Miss.RecoveryMultiplier - 1))
 end
 
 -- Awakening cuts into a running punch, not into a skill: whoever hammers on the punch button gets it with the first press.

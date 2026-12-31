@@ -202,7 +202,6 @@ return Types.character({
 				Stop = 3,
 				Guard = 9,
 				Shape = { Kind = "Box", Size = { 7, 7, 8 }, Offset = { 0, 0, -4.5 } },
-				KeepsString = true,
 			},
 			Facing = { Active = "Target" },
 			Motion = { { Kind = "Rush", At = 6, Frames = 12, Distance = 10, Exit = 0, StopAtTarget = true } },

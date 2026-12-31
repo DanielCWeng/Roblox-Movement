@@ -55,6 +55,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12,
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
+| First one to learn | M1 > M1 > M1 > Increment > M1 > M1 > M1 > King Toss | 41 | 8 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | Blitz | Increment > M1 > M1 > M1 > Bullet Brawl | 35 | 12 | Kick, kick, and the count is still yours. |
 | Into the crowd | M1 > M1 > M1 > King Toss | 22 | 8 | Aim the camera at their friends: it goes off over all of them. |
 | Not coming down | M1 > M1 > M1 > Takes | 20 | 10 | They fly. Press R now: the Premove comes out above them, heel first, for 7 more. |

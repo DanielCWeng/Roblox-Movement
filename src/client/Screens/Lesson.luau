@@ -1,12 +1,15 @@
 --!strict
 --[[
-	Lesson: one minute at the lone king. First the offer, which goes away by itself; then one line at a time, the key it is
-	about, and how often still. Whoever hasn't done it after a while gets a second line. Everything can be skipped.
+	Lesson: half a minute at the lone king. First the offer, which goes away by itself; then one line at a time, the key it is
+	about, and how often still; Screens/Coach shows the combo itself. Whoever hasn't done it after a while gets a second
+	line. One press ends all of it.
 ]]
 
 local Answer = require("./Shared/Answer")
 local Bodies = require("../Bodies")
 local Box = require("./Kit/Box")
+local ComboCoach = require("./Shared/ComboCoach")
+local ComboWalk = require("@game/ReplicatedStorage/Shared/Core/ComboWalk")
 local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -37,11 +40,17 @@ local NEAR_STUDS = 5
 -- What stands on the picture where the device has no keys: the sign of the button to touch.
 local TOUCH_SIGNS: { [string]: string } = {
 	M1 = "Punch",
-	Lock = "Unlocked",
-	Jump = "Jump",
+	Special = "Special",
 	Block = "Block",
-	Dash = "Dash",
-	Awaken = "Awaken",
+}
+-- The steps about a skill of the combo: which blow of it.
+local BLOWS: { [string]: (combo: { string }) -> number } = {
+	Chain = function()
+		return 4
+	end,
+	Combo = function(combo)
+		return #combo
+	end,
 }
 
 local Lesson = { Order = Look.Layers.Strips, Top = OFFER_HIGH + 6 }
@@ -51,6 +60,8 @@ type Step = {
 	Step: string,
 	Progress: number,
 	Goal: number,
+	Index: number,
+	Of: number,
 	King: number,
 	Done: boolean?,
 	GaveUp: boolean?,
@@ -101,6 +112,13 @@ function Lesson.start()
 			offeredUntil = 0
 		end
 	end)
+end
+
+local function buttonOf(step: string): string
+	local route, blow = ComboCoach.Route, BLOWS[step]
+	return if route and blow
+		then ComboWalk.button(route.Character, route.Steps[blow(route.Steps)]) or "M1"
+		else Words.LessonSteps[step].Button or "M1"
 end
 
 -- The key itself, big, in the language of the device in hand.
@@ -212,7 +230,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		local function no()
 			Sounds.play("Press")
 			offeredUntil = 0
-			ClientState.ask("Lesson", "Skip")
+			ClientState.ask("Lesson", "Stop")
 		end
 		local yesKey, noKey = Answer.keys()
 		key(
@@ -273,7 +291,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		end
 		local face, width = sheet(STEP_WIDTH, STEP_HIGH)
 		local side = PICTURE
-		picture(face, text.Button, side)
+		picture(face, buttonOf(step.Step), side)
 		local tileWidth = if width < 420 then 64 else 88
 		local room = width - side - 26 - tileWidth - 18
 		Write.fit(face, text.Line, 12, {
@@ -287,8 +305,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		if step.Goal > 1 then
 			squares(face, step, { Position = UDim2.fromOffset(side + 26, 50) })
 		else
-			local index = table.find(Words.LessonOrder, step.Step) or 1
-			Write.line(face, `{index}/{#Words.LessonOrder}`, {
+			Write.line(face, `{step.Index}/{step.Of}`, {
 				Font = "Clock",
 				TextSize = Look.Small,
 				TextColor3 = "Quiet",
@@ -306,7 +323,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		})
 		local function skip()
 			Sounds.play("Press")
-			ClientState.ask("Lesson", "Skip")
+			ClientState.ask("Lesson", "Stop")
 		end
 		local _, noKey = Answer.keys()
 		key(

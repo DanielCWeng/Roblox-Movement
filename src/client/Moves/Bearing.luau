@@ -81,6 +81,18 @@ local function stance(body: Body)
 	end
 end
 
+-- A partner out of breath after its string: Core/SparringBrain. The word over its head: Screens/WorldTags.
+local function winded(body: Body)
+	local isWinded = body.Model:GetAttribute("Winded") == true
+	if isWinded ~= (Animator.poseOf(body, "Stance") == "Winded") then
+		if isWinded and not blocking[body] then
+			Animator.play(body, "Winded", "Stance", { Hold = true, FadeSeconds = 0.18 })
+		elseif not isWinded then
+			Animator.stop(body, "Stance", 0.12)
+		end
+	end
+end
+
 ------------------------------------------------------------------------------------------------
 -- Falling, being held
 ------------------------------------------------------------------------------------------------
@@ -181,6 +193,7 @@ function Bearing.step(dt: number)
 	for _, body in Bodies.all() do
 		if body.Id > 0 then
 			stance(body)
+			winded(body)
 		end
 	end
 	for body, trail in ghosts do

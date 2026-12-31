@@ -11,6 +11,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local ExpectedHit = require("./ExpectedHit")
 local Facing = require("./Facing")
+local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Motion = require("./Motion")
 local Overlay = require("./Overlay")
@@ -95,6 +96,8 @@ function OwnCast.begin(plan: Tries.Plan, seq: number, castId: number, point: Vec
 	if move.Kind == "M1" then
 		local seconds = MovePhase.length(move) / FPS
 		ComboChain.onSwingStart(Own.Chain, (move.Params :: any).Index, now, seconds, Feel.M1 :: any, FPS)
+	elseif MoveClass.startsAfresh(plan.MoveId, move) then
+		ComboChain.startOver(Own.Chain)
 	end
 end
 
@@ -130,6 +133,8 @@ local function strike(cast: Own.Cast)
 		OwnCast.Touched(cast.Id, cast.MoveId, victim.Body, victim.At)
 	elseif cast.Move.Kind == "FrontDash" then
 		cast.Extra = Feel.Dash.Front.Strike.WhiffRecovery - cast.Move.Recovery
+	else
+		cast.Extra = MoveClass.missed(cast.MoveId, cast.Move)
 	end
 end
 

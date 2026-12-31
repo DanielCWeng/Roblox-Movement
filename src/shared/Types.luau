@@ -41,7 +41,6 @@ export type Hit = {
 	BreaksGuard: boolean?,
 	Unescapable: boolean?, -- the chess clock can't get you out of this knockdown
 	Grounded: boolean?, -- also hits fighters on the floor
-	KeepsString: boolean?, -- your M1 count is not reset
 	NonLethal: boolean?,
 	Status: { Id: string, Seconds: number? }?,
 	Shake: string?, -- Tiny, Light, Medium, Heavy

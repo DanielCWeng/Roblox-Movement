@@ -81,9 +81,9 @@ return function(T)
 			end
 		end)
 		T.it("every step of the lesson has its line, its key and its help", function()
-			for _, step in Words.LessonOrder do
-				T.truthy(Words.LessonSteps[step], step)
-				T.truthy(Words.LessonHelp[step], step)
+			for _, step in Config.Game.Tutorial.Steps do
+				T.truthy(Words.LessonSteps[step.Id], step.Id)
+				T.truthy(Words.LessonHelp[step.Id], step.Id)
 			end
 		end)
 		T.it("every kind of goods has a shelf", function()

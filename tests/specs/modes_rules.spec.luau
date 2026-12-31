@@ -232,7 +232,6 @@ return function(T)
 			for _, step in Game.Tutorial.Steps do
 				T.truthy(table.find(Config.Practice.Dummy.Modes, step.Dummy), step.Id)
 			end
-			T.truthy(Roster.All[Game.Tutorial.Character].Moves[Game.Tutorial.SkillMove])
 			for _, partner in Game.LonelyServer.Partners do
 				T.truthy(Roster.All[partner.Character], partner.Character)
 			end

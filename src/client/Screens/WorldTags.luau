@@ -1,7 +1,7 @@
 --!strict
 --[[
 	WorldTags: everything that hangs over somebody's head: name and title, health while there is a fight near, the sign of a
-	full bar, the frame of those who can't be hit yet, the damage you have done, how much more a giant takes. And on the edge of the screen where the
+	full bar, whether a partner is out of breath, the frame of those who can't be hit yet, the damage you have done, how much more a giant takes. And on the edge of the screen where the
 	crown is.
 ]]
 
@@ -29,6 +29,7 @@ local Signs = require("./Signs")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Theme = require("./Kit/Theme")
 local Titles = require("./Shared/Titles")
+local Words = require("./Words")
 local Write = require("./Kit/Write")
 
 type Body = ClientTypes.Body
@@ -40,6 +41,8 @@ type Tag = {
 	Title: TextLabel,
 	Health: HealthBar.HealthBar,
 	Full: Frame,
+	Turn: TextLabel, -- "your turn"
+	TurnScale: UIScale,
 	Frame: BillboardGui,
 	Known: string,
 	Maid: ClientTypes.Maid,
@@ -93,6 +96,15 @@ local function make(body: Body, folder: Instance, factor: number): Tag
 		Visible = false,
 		Parent = root,
 	}, { Paper = "Brass", Main = "Ivory" })
+	local turn = Write.over(root, Words.YourTurn, {
+		Name = "Turn",
+		Font = "Display",
+		TextSize = Look.Title,
+		TextColor3 = "Brass",
+		Position = UDim2.fromOffset(0, -12),
+		Size = UDim2.new(1, 0, 0, 28),
+		Visible = false,
+	})
 	local frame = Make("BillboardGui", {
 		Name = "Safe",
 		Size = UDim2.fromScale(5, 7),
@@ -115,6 +127,8 @@ local function make(body: Body, folder: Instance, factor: number): Tag
 		Title = title,
 		Health = health,
 		Full = full,
+		Turn = turn,
+		TurnScale = Make("UIScale", { Parent = turn }),
 		Frame = frame,
 		Known = "",
 		Maid = maid,
@@ -149,6 +163,13 @@ local function update(tag: Tag, eye: Vector3, dt: number)
 	tag.Health.Whole.Visible = shows
 	tag.Full.Visible = shows
 		and (((model:GetAttribute("Eval") :: number?) or 0) >= FULL_EVAL or model:GetAttribute("Awake") == true)
+	local isWinded = shows and model:GetAttribute("Winded") == true
+	if isWinded ~= tag.Turn.Visible then
+		tag.Turn.Visible = isWinded
+		if isWinded then
+			Motion.pop(tag.TurnScale, 1.6)
+		end
+	end
 	if shows then
 		tag.Health:show(health, (model:GetAttribute("MaxHealth") :: number?) or 100, dt)
 	end

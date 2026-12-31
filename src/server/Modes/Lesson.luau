@@ -1,26 +1,27 @@
 --!strict
 --[[
-	Lesson: one learner, one king of their own, seven steps. docs/v3/GAME.md, section 8; the steps are listed in
-	Config.Game.Tutorial. It happens in the middle of the running town: nobody can hit the learner, and they can hit nobody else.
+	Lesson: one learner as whoever they are, one king of their own, and the first combo of that character (Core/FirstCombo) in
+	pieces. docs/v3/GAME.md, section 8; the steps are listed in Config.Game.Tutorial. It happens in the middle of the running
+	town: nobody can hit the learner, and they can hit nobody else.
 ]]
 
-local Awakenings = require("../Fight/Awakenings")
-local ChessClock = require("@game/ReplicatedStorage/Shared/Core/ChessClock")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Dummies = require("../Sparring/Dummies")
 local FightTypes = require("../Fight/FightTypes")
 local Fighters = require("../Fight/Fighters")
 local Figures = require("./Figures")
+local FirstCombo = require("@game/ReplicatedStorage/Shared/Core/FirstCombo")
 local Health = require("../Fight/Health")
-local Hits = require("../Fight/Hits")
 local Place = require("../World/Place")
 local Publish = require("./Publish")
+local Route = require("@game/ReplicatedStorage/Shared/Core/Route")
 local Sessions = require("./Sessions")
-local Tell = require("../Fight/Tell")
 local Town = require("./Town")
 
 type Fighter = FightTypes.Fighter
 type Session = Sessions.Session
+
+type Step = { Id: string, Goal: number, Dummy: string }
 
 export type Lesson = {
 	Session: Session,
@@ -29,18 +30,18 @@ export type Lesson = {
 	Dummy: Dummies.Dummy,
 	Spot: number,
 	At: Vector3,
-	Before: string, -- the character they came as
+	Route: Route.Route, -- the combo it is about
+	Most: number, -- blows of it in a row, the best so far
+	Steps: { Step },
 	Step: number,
 	Progress: number,
 	Since: number, -- os.clock
 	Helped: boolean,
 	DoneAt: number?, -- this step is finished; the next one comes after a breath
-	NextKnock: number,
 }
 
 local RULES = Config.Game.Tutorial
-local PUNCH = "^M1_(%d)"
-local KNOCK = "M1_4"
+local PUNCHES = 3 -- the combo begins with so many
 
 local Lesson = {}
 
@@ -80,13 +81,13 @@ end
 ------------------------------------------------------------------------------------------------
 
 local function show(lesson: Lesson)
-	local step = RULES.Steps[lesson.Step]
+	local step = lesson.Steps[lesson.Step]
 	Publish.set(lesson.Session.Player, "Tutorial", {
 		Step = step.Id,
 		Progress = lesson.Progress,
 		Goal = step.Goal,
 		Index = lesson.Step,
-		Of = #RULES.Steps,
+		Of = #lesson.Steps,
 		King = lesson.King.Id,
 		Help = lesson.Helped, -- they have been at it for a while: say more
 		Done = lesson.DoneAt ~= nil,
@@ -94,40 +95,28 @@ local function show(lesson: Lesson)
 	})
 end
 
-local function refillClock(fighter: Fighter)
-	local now = Fighters.time(fighter)
-	ChessClock.reset(fighter.Clock, Config.Feel.Clock, now)
-	Tell.vitals(fighter, {
-		Kind = "Clock",
-		Seconds = Config.Feel.Clock.MaxSeconds,
-		At = Tell.now(),
-		PerSecond = Config.Feel.Clock.RefillPerSecond,
-	})
-end
-
-local function fillMeter(fighter: Fighter)
-	fighter.Eval.value = Config.Fight.Eval.Max
-	fighter.Model:SetAttribute("Eval", fighter.Eval.value)
-	Tell.vitals(fighter, { Kind = "Meter", Eval = fighter.Eval.value, Score = fighter.Score })
+-- How much of a step the blows of the combo so far are worth.
+local function reached(lesson: Lesson, step: Step): number
+	if step.Id == "Hit" then
+		return lesson.Most
+	elseif step.Id == "Chain" then
+		return if lesson.Most > PUNCHES then 1 else 0
+	elseif step.Id == "Combo" then
+		return if lesson.Most == #lesson.Route.Steps then 1 else 0
+	end
+	return 0
 end
 
 local function enter(lesson: Lesson, index: number)
 	lesson.Step, lesson.Progress = index, 0
 	lesson.Since, lesson.Helped, lesson.DoneAt = os.clock(), false, nil
-	lesson.NextKnock = os.clock() + RULES.PauseSeconds
-	local step = RULES.Steps[index]
-	Dummies.setMode(lesson.Dummy, step.Dummy)
-	if step.Id == "Awaken" then
-		fillMeter(lesson.Learner)
-	end
+	Dummies.setMode(lesson.Dummy, lesson.Steps[index].Dummy)
 	show(lesson)
 end
 
--- Enough of this step. The awakening may be enjoyed for a while.
 local function done(lesson: Lesson)
 	if not lesson.DoneAt then
-		local isAwakening = RULES.Steps[lesson.Step].Id == "Awaken" and Awakenings.isAwake(lesson.Learner)
-		lesson.DoneAt = os.clock() + (if isAwakening then RULES.FunSeconds else RULES.PauseSeconds)
+		lesson.DoneAt = os.clock() + RULES.PauseSeconds
 		show(lesson)
 	end
 end
@@ -136,32 +125,25 @@ local function progress(lesson: Lesson, to: number)
 	if lesson.DoneAt or to <= lesson.Progress then
 		return
 	end
-	lesson.Progress = math.min(to, RULES.Steps[lesson.Step].Goal)
-	if lesson.Progress >= RULES.Steps[lesson.Step].Goal then
+	local goal = lesson.Steps[lesson.Step].Goal
+	lesson.Progress = math.min(to, goal)
+	if lesson.Progress >= goal then
 		done(lesson)
 	else
 		show(lesson)
 	end
 end
 
-local function idOf(lesson: Lesson): string
-	return RULES.Steps[lesson.Step].Id
-end
-
 local function taught(lesson: Lesson, blow: FightTypes.Blow)
-	local step = idOf(lesson)
-	local punch = string.match(blow.MoveId, PUNCH)
-	if step == "Hit" and blow.Outcome == "Hit" then
-		progress(lesson, tonumber(punch) or if string.find(blow.MoveId, "^M1_") then 4 else 0)
-	elseif step == "Launch" and blow.Outcome == "Hit" and blow.MoveId == "M1_Uppercut" then
-		progress(lesson, 1)
-	elseif step == "Skill" and blow.Outcome == "Hit" and blow.MoveId == RULES.SkillMove then
-		progress(lesson, 1)
-	end
+	local route, now = lesson.Route, os.clock()
+	Route.wait(route, now)
+	Route.blow(route, blow.MoveId, Route.through(blow.Outcome), now)
+	lesson.Most = math.max(lesson.Most, route.Done)
+	progress(lesson, reached(lesson, lesson.Steps[lesson.Step]))
 end
 
 local function defended(lesson: Lesson, blow: FightTypes.Blow)
-	if idOf(lesson) == "Block" and (blow.Outcome == "Blocked" or blow.Outcome == "Parried") then
+	if lesson.Steps[lesson.Step].Id == "Block" and (blow.Outcome == "Blocked" or blow.Outcome == "Parried") then
 		progress(lesson, 1)
 	end
 end
@@ -182,29 +164,6 @@ function Lesson.blow(blow: FightTypes.Blow)
 	end
 end
 
-function Lesson.awakened(fighter: Fighter)
-	local lesson = byFighter(fighter)
-	if lesson and idOf(lesson) == "Awaken" then
-		progress(lesson, 1)
-	end
-end
-
-function Lesson.airJumped(fighter: Fighter)
-	local lesson = byFighter(fighter)
-	if lesson and lesson.Learner == fighter and idOf(lesson) == "AirJump" then
-		progress(lesson, 1)
-	end
-end
-
-local function hasEscaped(fighter: Fighter): boolean
-	for _, window in fighter.State.iframes do
-		if window.Source == "Escape" then
-			return true
-		end
-	end
-	return false
-end
-
 ------------------------------------------------------------------------------------------------
 -- Beginning and ending
 ------------------------------------------------------------------------------------------------
@@ -222,14 +181,23 @@ local function freeSpot(): number?
 	return nil
 end
 
+-- The one with a skill in the middle is only for combos that have one.
+local function stepsFor(combo: { string }): { Step }
+	local steps = {}
+	for _, step in RULES.Steps do
+		if step.Id ~= "Chain" or #combo > PUNCHES + 1 then
+			table.insert(steps, step)
+		end
+	end
+	return steps
+end
+
 function Lesson.start(session: Session): boolean
 	local index = freeSpot()
 	if not index then
 		return false
 	end
 	local spot = RULES.Spots[index]
-	local before = session.Character
-	Sessions.setCharacter(session, RULES.Character)
 	local learner = Figures.give(session, { At = Place.freeSpot(CFrame.new(spot[1], 0, spot[2])) })
 	if not learner then
 		return false
@@ -237,6 +205,7 @@ function Lesson.start(session: Session): boolean
 	local home = Fighters.feet(learner) * CFrame.new(0, 0, -RULES.KingStuds) * CFrame.Angles(0, math.pi, 0)
 	local king = Fighters.spawn({ Character = "Dummy", Name = Config.Practice.KingName, At = home })
 	learner.Training.NoCooldowns = true
+	local combo = FirstCombo.of(learner.Character)
 	local lesson: Lesson = {
 		Session = session,
 		Learner = learner,
@@ -244,13 +213,14 @@ function Lesson.start(session: Session): boolean
 		Dummy = Dummies.new(king, "Stand", home),
 		Spot = index,
 		At = home.Position,
-		Before = before,
+		Route = Route.new(learner.Character, combo),
+		Most = 0,
+		Steps = stepsFor(combo),
 		Step = 1,
 		Progress = 0,
 		Since = 0,
 		Helped = false,
 		DoneAt = nil,
-		NextKnock = 0,
 	}
 	lessons[session.Player] = lesson
 	session.OfferedUntil = 0
@@ -258,7 +228,7 @@ function Lesson.start(session: Session): boolean
 	return true
 end
 
--- Back to who they were, on the spot where they stand.
+-- They stay where they stand, whole and safe for a moment.
 function Lesson.stop(player: Player)
 	local lesson = lessons[player]
 	if not lesson then
@@ -268,12 +238,10 @@ function Lesson.stop(player: Player)
 	Fighters.remove(lesson.King)
 	Publish.set(player, "Tutorial", nil)
 	local session, learner = lesson.Session, lesson.Learner
-	Sessions.setCharacter(session, lesson.Before)
 	if Sessions.of(player) == session and Fighters.get(learner.Id) == learner and not learner.State.dead then
-		local at = Fighters.feet(learner)
-		Figures.take(session)
-		session.Meter = nil -- the bar was a present
-		Town.enter(session, Place.freeSpot(at))
+		table.clear(learner.Training)
+		Health.heal(learner, learner.State.maxHp)
+		Fighters.protect(learner, Config.Game.Spawn.SafeSeconds)
 	elseif Sessions.of(player) == session and learner.State.dead then
 		-- Nobody else brings them back: while the lesson ran they were none of KnockoutSystem's business.
 		task.delay(Config.Game.Spawn.RespawnSeconds, function()
@@ -284,26 +252,17 @@ function Lesson.stop(player: Player)
 	end
 end
 
--- True once the last step is over.
+-- True once the last step is over. What somebody has already shown isn't asked again.
 function Lesson.next(lesson: Lesson): boolean
-	if lesson.Step >= #RULES.Steps then
+	local index = lesson.Step + 1
+	while lesson.Steps[index] and reached(lesson, lesson.Steps[index]) >= lesson.Steps[index].Goal do
+		index += 1
+	end
+	if index > #lesson.Steps then
 		return true
 	end
-	enter(lesson, lesson.Step + 1)
+	enter(lesson, index)
 	return false
-end
-
--- The king's blow that needs Q. It comes from in front of the learner, wherever they are.
-local function knock(lesson: Lesson, now: number)
-	local learner, king = lesson.Learner, lesson.King
-	if now < lesson.NextKnock or lesson.DoneAt then
-		return
-	end
-	lesson.NextKnock = now + RULES.KnockDownEverySeconds
-	refillClock(learner)
-	local feet = Fighters.feet(learner)
-	Fighters.place(king, feet * CFrame.new(0, 0, -4) * CFrame.Angles(0, math.pi, 0))
-	Hits.deal(king, learner, RULES.KnockDown, { MoveId = KNOCK })
 end
 
 -- About 60 times a second. Returns "Running", "Finished" or "Lost" (they walked away, or fell under the tram).
@@ -319,6 +278,10 @@ function Lesson.step(lesson: Lesson, dt: number): string
 	if learner.State.hp < learner.State.maxHp * RULES.HealBelow then
 		Health.heal(learner, learner.State.maxHp)
 	end
+	local king = lesson.King
+	if king.State.hp < king.State.maxHp * RULES.HealBelow and not king.State.dead then
+		Health.heal(king, king.State.maxHp)
+	end
 	if lesson.DoneAt then
 		if now >= lesson.DoneAt and Lesson.next(lesson) then
 			return "Finished"
@@ -326,14 +289,7 @@ function Lesson.step(lesson: Lesson, dt: number): string
 		return "Running"
 	end
 
-	local step, passed = idOf(lesson), now - lesson.Since
-	if step == "Escape" then
-		if hasEscaped(learner) then
-			progress(lesson, 1)
-		else
-			knock(lesson, now)
-		end
-	end
+	local passed = now - lesson.Since
 	if passed >= RULES.MaxSecondsPerStep then
 		done(lesson)
 	elseif passed >= RULES.HelpAfterSeconds and not lesson.Helped then

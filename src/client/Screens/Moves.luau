@@ -7,7 +7,6 @@
 local CharacterData = require("@game/ReplicatedStorage/Shared/Characters")
 local Choosers = require("./Kit/Choosers")
 local ClientState = require("../Modes/ClientState")
-local Combos = require("@game/ReplicatedStorage/Shared/Combos")
 local Emblem = require("./Shared/Emblem")
 local KeyCap = require("./Kit/KeyCap")
 local Labels = require("@game/ReplicatedStorage/Shared/Core/Labels")
@@ -20,6 +19,7 @@ local Now = require("./Shared/Now")
 local Pages = require("./Kit/Pages")
 local Practice = require("./Shared/Practice")
 local RouteSteps = require("./Shared/RouteSteps")
+local Routes = require("@game/ReplicatedStorage/Shared/Core/Routes")
 local Row = require("./Kit/Row")
 local Scroll = require("./Kit/Scroll")
 local Sign = require("./Kit/Sign")
@@ -86,7 +86,7 @@ local function who(page: Pages.Page, chosen: string, top: number, width: number)
 end
 
 local function combos(page: Pages.Page, scroll: Instance, character: any)
-	for i, route in (Combos :: any)[character.Id] or {} do
+	for i, route in Routes.of(character) do
 		local canTry = Now.State.InBay and ClientState.State.Character == character.Id
 		local row = Make("Frame", {
 			Name = `Combo{i}`,

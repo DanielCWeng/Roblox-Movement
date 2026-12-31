@@ -5,6 +5,7 @@
 ]]
 
 local Bays = require("./Bays")
+local Combos = require("./Combos")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
@@ -54,6 +55,11 @@ return {
 	Needs = { "ProgressSystem" },
 	init = function()
 		Events.KnockedOut:Connect(knockedOut)
+		Combos.Landed:Connect(function(fighter, victim)
+			if not Bays.isPractice(victim) then
+				done(fighter, "Combo")
+			end
+		end)
 		Ladder.Beaten:Connect(function(winner, step)
 			if step == Ladder.last() then
 				done(winner, "Strongest")

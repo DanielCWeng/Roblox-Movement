@@ -95,7 +95,6 @@ return Types.character({
 				Guard = 8,
 				Push = { Distance = 1.4, Frames = 5 },
 				Shape = { Kind = "Box", Size = { 6, 7, 8 }, Offset = { 0, 0, -4.4 } },
-				KeepsString = true,
 				Shake = "Tiny",
 			},
 			Facing = { Startup = "Target", Active = "Camera" },

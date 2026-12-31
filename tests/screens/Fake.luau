@@ -61,9 +61,17 @@ function Fake.profile()
 		Wheel = { "Wave", "Bow", "Clap", "Handshake", "Think" },
 		Settings = {},
 		TutorialDone = true,
-		FirstSteps = { "Knockout", "Awaken", "Inside", "Another", "Strongest" },
+		Combos = { Gotham = 3 },
+		FirstSteps = { "Combo", "Knockout", "Awaken", "Inside", "Another", "Strongest" },
 		FirstWith = "Gotham",
 	}
+end
+
+function Fake.newcomer()
+	local profile = Fake.profile()
+	profile.Knockouts, profile.Falls, profile.Characters = 0, 0, {}
+	profile.Combos, profile.FirstSteps, profile.TutorialDone = {}, {}, false
+	return profile
 end
 
 Fake.Tasks = {

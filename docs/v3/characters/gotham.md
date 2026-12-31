@@ -57,7 +57,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > Knight Fork > M1 | 24 | 12 | The fork keeps your count, so the fourth punch is still there. Hold jump for the uppercut. |
+| First one to learn | M1 > M1 > M1 > Knight Fork > M1 > M1 > M1 > THE ROOOOK! | 44 | 9 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | The donation | Knight Fork > M1 > M1 > M1 > THE ROOOOK! | 34 | 9 | The rook can't be blocked and can't be escaped. |
 | Awakened | The Pin > M1 > M1 > M1 > Discovered Attack | 36 | 9 | Pinned, they can't dash out between the punches. |
 <!-- /numbers -->

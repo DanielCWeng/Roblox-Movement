@@ -100,7 +100,6 @@ return Types.character({
 				Guard = 30,
 				Shape = { Kind = "Sphere", Radius = 5 },
 				Parryable = false,
-				KeepsString = true,
 				Shake = "Medium",
 			},
 			Labels = { "SHOW MOVE", "SETS M1 TO 3" },

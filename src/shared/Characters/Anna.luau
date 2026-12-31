@@ -207,7 +207,6 @@ return Types.character({
 				Stop = 9,
 				Guard = 35,
 				Parryable = false,
-				KeepsString = true,
 				Shake = "Medium",
 			},
 			Family = "Summon",
@@ -286,7 +285,6 @@ return Types.character({
 				Guard = 20,
 				Push = { Distance = 4, Frames = 8 },
 				Parryable = false,
-				KeepsString = true,
 				Shake = "Light",
 			},
 			Family = "Summon",
@@ -344,8 +342,8 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 14,
 			Hits = {
-				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, KeepsString = true, Shake = "Light" },
-				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, KeepsString = true, Shake = "Light" },
+				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, Shake = "Light" },
+				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, Shake = "Light" },
 				{
 					Damage = 8,
 					Down = 48,

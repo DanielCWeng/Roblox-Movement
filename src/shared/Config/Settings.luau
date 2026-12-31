@@ -35,6 +35,7 @@ local Settings: { Setting } = {
 		Default = "Normal",
 		Choices = { "Off", "Light", "Normal" },
 	},
+	{ Id = "ComboHelp", Page = "Controls", Name = "Show me my first combo", Default = true },
 	{ Id = "Shuffles", Page = "Controls", Name = "Skills may change buttons (off: they rest)", Default = true },
 	{ Id = "Vibration", Page = "Controls", Name = "Vibration", Default = true },
 	{

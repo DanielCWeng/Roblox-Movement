@@ -93,6 +93,8 @@ one wants a second press, which one swaps. That comes before any order that woul
 - **The fifty-point rule.** A combo that has done 50 damage ends itself: the victim drops and can't be hurt until they
   stand. The combo counter turns into a small flag when it happens, so it reads as a rule and not as a bug.
 - A blocked M1 does nothing and makes the attacker recover twice as slowly: the blocker gets a turn.
+- A skill that gets through to nobody recovers up to twice as long: 24 frames more at most.
+- Three punches set somebody up: a skill that lands on them right after is back after 60 % of its cooldown.
 - Blocked skills do a quarter of their damage and fill the guard meter. At 100 it breaks: 60 frames open.
 - Someone on the floor can only be hit by moves with HITS FLOOR, once per fall.
 
@@ -123,7 +125,7 @@ is gained while it runs. **Domain** (G again): once per awakening; the awakening
 | Shuffled | 3.5 s: the four skills lie on each other's buttons and all work. With the setting off they rest for 1.4 s instead | Four small squares that hop over each other |
 
 **Labels on buttons.** Only exceptions are labelled (`shared/Core/Labels.luau`). A move without a label can be blocked, does
-not reach the floor and ends your string. If a skill can't be blocked its button must say so; a test checks.
+not reach the floor and starts your string afresh. If a skill can't be blocked its button must say so; a test checks.
 
 **Outnumbered, assists, regeneration.** A K.O. belongs to whoever did the most damage in the last 15 s; 20 damage is an
 assist. After 6 s without a fight you regain 5 health a second; a K.O. heals 25.

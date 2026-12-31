@@ -183,7 +183,7 @@ return Types.character({
 					Guard = 15,
 					Shape = { Kind = "Box", Size = { 7, 8, 8 }, Offset = { 0, 1, -4.5 } },
 				},
-				{ Damage = 6, At = 20, Stun = 42, Stop = 8, Guard = 20, KeepsString = true, Shake = "Medium" },
+				{ Damage = 6, At = 20, Stun = 42, Stop = 8, Guard = 20, Shake = "Medium" },
 			},
 			Motion = { { Kind = "Rush", At = 4, Frames = 9, Distance = 9, Exit = 0, StopAtTarget = true } },
 			Chain = { From = 42, Into = { "M1", "Skill" } },

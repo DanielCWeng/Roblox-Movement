@@ -19,6 +19,10 @@
 	  - Jumps: one roll per approach, over the last studs, and instead of a side dash that isn't ready; often a second one in
 	    the air after it.
 	  - Spacing: circles at SpacingStuds, walks in, swings the 4-hit string, then backs off.
+	  - The easy ones show when it is your turn: after their string they stand there winded instead of backing off at once, for
+	    WindedSeconds from when you are on your feet.
+	  - Whoever only hammers on the punch button (targetMashed) gets blocked more and more often (MashBlockChance), and the
+	    answer is a short, soft string (SoftHits). A skill that lands makes them forget it.
 	  - Fair offence: never presses an attack while it can't act (stun, hitstop, ragdoll), never attacks a downed
 	    player (ragdoll, get-up, wake-up i-frames), and pauses after each combo so the player gets a turn.
 	  - Turns itself off (stopReason) if its player leaves, resets, dies or walks too far away.
@@ -36,6 +40,9 @@ export type Difficulty = {
 	Aggression: number,
 	EscapeChance: number?,
 	SkillChance: number?,
+	WindedSeconds: number?, -- stands open after each string of its own
+	MashBlockChance: number?, -- on top of BlockChance, once somebody only hammers
+	SoftHits: number?, -- punches of its answer to that
 }
 
 -- A skill that is ready now. Reach in studs.
@@ -66,6 +73,7 @@ export type View = {
 	selfHasGuard: boolean?, -- false for a body that has no block at all (nil = true)
 	skills: { Skill }?,
 	selfMayChain: boolean?, -- the punch that is still running may already be left for a skill
+	targetMashed: number?, -- punches the player has thrown since the last skill of theirs that landed
 	targetOpenSeconds: number?, -- the player's attack is over and they can't act again for this long
 	selfAirborne: boolean?,
 	awakenWithin: number?, -- G would do something now, and is worth it when the player is this near
@@ -78,6 +86,7 @@ export type View = {
 --   { Type = "M1" }
 --   { Type = "Skill", Button = "Skill1" to "Skill4" or "Special" }
 --   { Type = "Awaken" }
+--   { Type = "Winded", On = boolean }   out of breath, for everybody to see
 --   { Type = "Block", Down = boolean }
 --   { Type = "Jump" }   from the floor, or a second time in the air: whatever it is now
 --   { Type = "Dash", Kind = "Side" | "Front", Side = +-1, Escape = true? }   (Escape: a ragdoll escape)
@@ -111,6 +120,9 @@ export type Brain = {
 	escapeAt: number?,
 	opener: boolean, -- rolled for this approach
 	finisher: boolean, -- rolled for this string
+	hits: number, -- punches of this string
+	soft: boolean, -- its next string is the answer to somebody who hammers
+	winded: boolean,
 	skillReactAt: number?, -- when it has noticed that the player is in reach of its opener
 	punishedSerial: number, -- the attack it last thought about punishing
 	punishAt: number?,
@@ -152,6 +164,9 @@ function SparringBrain.new(cfg: any, difficulty: string?, rng: (() -> number)?):
 		escapeAt = nil,
 		opener = false,
 		finisher = false,
+		hits = cfg.ComboHits,
+		soft = false,
+		winded = false,
 		skillReactAt = nil,
 		punishedSerial = 0,
 		punishAt = nil,
@@ -212,6 +227,12 @@ local function delay(b: Brain): number
 	return d
 end
 
+-- 0: somebody who fights. 1: somebody who does nothing but punch.
+local function mashing(b: Brain, view: View): number
+	local string = b.cfg.ComboHits
+	return math.clamp(((view.targetMashed or 0) - string) / string, 0, 1)
+end
+
 local function neutralWait(b: Brain): number
 	local range = b.cfg.NeutralSeconds
 	return lerp(range[1], range[2], b.rng()) / math.max(b.diff.Aggression, 0.05)
@@ -235,6 +256,25 @@ end
 
 local function rollSkill(b: Brain): boolean
 	return b.rng() < (b.diff.SkillChance or 0)
+end
+
+-- Its string begins: the whole one, or the short answer to somebody who hammers.
+local function attack(b: Brain, view: View)
+	setPhase(b, "Attack", view.now)
+	b.hits = if b.soft then b.diff.SoftHits or b.cfg.ComboHits else b.cfg.ComboHits
+	b.finisher = not b.soft and rollSkill(b)
+	b.swingsAtStart = view.selfSwingSerial
+	b.soft = false
+end
+
+-- After its string: your turn.
+local function pause(b: Brain, view: View, out: { Command })
+	setPhase(b, "Pause", view.now)
+	b.pauseUntil = view.now + (b.diff.WindedSeconds or b.cfg.PostComboPauseSeconds)
+	if b.diff.WindedSeconds then
+		b.winded = true
+		table.insert(out, { Type = "Winded", On = true })
+	end
 end
 
 -- Leaves the floor, and decides at once whether that will be all.
@@ -288,7 +328,8 @@ function SparringBrain.deactivate(b: Brain): { Command }
 	b.pending = nil
 	b.parryReleaseAt = nil
 	b.blocking = false
-	return { { Type = "Block", Down = false } }
+	b.winded, b.soft = false, false
+	return { { Type = "Block", Down = false }, { Type = "Winded", On = false } }
 end
 
 function SparringBrain.isActive(b: Brain): boolean
@@ -352,7 +393,11 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		local newString = now - b.lastTargetAttackAt > cfg.NewExchangeAfterSeconds
 		b.lastTargetAttackAt = now
 		if newString then
-			local choice: Defence = SparringBrain.chooseDefence(b.diff, b.rng())
+			local roll = b.rng()
+			local choice: Defence = SparringBrain.chooseDefence(b.diff, roll)
+			if choice == "None" and roll > 1 - (b.diff.MashBlockChance or 0) * mashing(b, view) then
+				choice, b.soft = "Block", true
+			end
 			if choice == "Block" or choice == "Parry" then
 				if view.selfCanBlock == false then
 					choice = "None" -- Zugzwang: no guard to put up
@@ -416,7 +461,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 	if b.blocking and now >= b.blockUntil then
 		table.insert(out, { Type = "Block", Down = false })
 		b.blocking = false
-		toNeutral(b, now, delay(b))
+		toNeutral(b, now, if b.soft then 0 else delay(b))
 	end
 	if b.parryReleaseAt and now >= b.parryReleaseAt then
 		table.insert(out, { Type = "Block", Down = false })
@@ -472,8 +517,8 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		local skill = skillFor(b, view, "Punish")
 		if skill then
 			table.insert(out, { Type = "Skill", Button = skill.Button })
-			setPhase(b, "Attack", now)
-			b.swingsAtStart, b.finisher = view.selfSwingSerial, false
+			attack(b, view)
+			b.finisher = false
 			return out
 		elseif b.phase == "Neutral" then
 			b.engageAt = now
@@ -486,7 +531,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		if now >= b.engageAt and targetOpen and not guarding then
 			setPhase(b, "Approach", now)
 			b.approachDashRolled, b.jumpRolled = false, false
-			b.opener, b.skillReactAt = rollSkill(b), nil
+			b.opener, b.skillReactAt = not b.soft and rollSkill(b), nil
 		end
 	elseif b.phase == "Approach" then
 		table.insert(out, { Type = "Walk", Mode = "Range", Range = near * 0.8 })
@@ -517,13 +562,9 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 			if opener and now >= (b.skillReactAt :: number) then
 				b.opener = false
 				table.insert(out, { Type = "Skill", Button = opener.Button })
-				setPhase(b, "Attack", now)
-				b.finisher = rollSkill(b)
-				b.swingsAtStart = view.selfSwingSerial
+				attack(b, view)
 			elseif b.inRangeSince and now >= b.rangeReactAt then
-				setPhase(b, "Attack", now)
-				b.finisher = rollSkill(b)
-				b.swingsAtStart = view.selfSwingSerial
+				attack(b, view)
 			end
 		end
 	elseif b.phase == "Attack" then
@@ -534,7 +575,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 			table.insert(out, { Type = "Walk", Mode = "Hold" })
 		end
 		local finisher = if b.finisher
-				and swings >= cfg.ComboHits - 1
+				and swings >= b.hits - 1
 				and (not view.selfBusy or view.selfMayChain)
 			then skillFor(b, view, "Finisher")
 			else nil
@@ -542,23 +583,32 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 			toNeutral(b, now) -- got hit out of it: back off and reset
 		elseif finisher and targetOpen and not guarding then
 			b.finisher = false
-			b.swingsAtStart -= cfg.ComboHits -- nothing comes after it
+			b.swingsAtStart -= b.hits -- nothing comes after it
 			table.insert(out, { Type = "Skill", Button = finisher.Button })
-		elseif not view.selfBusy and swings >= cfg.ComboHits then
-			setPhase(b, "Pause", now)
-			b.pauseUntil = now + cfg.PostComboPauseSeconds
+		elseif not view.selfBusy and swings >= b.hits then
+			pause(b, view, out)
 		elseif not view.selfBusy and (not targetOpen or view.distance > near + cfg.ChaseSlackStuds) then
 			-- Knocked them down, or they got away: stop the string and give them a moment.
-			setPhase(b, "Pause", now)
-			b.pauseUntil = now + cfg.PostComboPauseSeconds
+			pause(b, view, out)
 		elseif view.selfCanAct and not view.selfBusy and not guarding and targetOpen then
 			table.insert(out, { Type = "M1" })
 		end
 	elseif b.phase == "Pause" then
-		table.insert(out, { Type = "Walk", Mode = "Range", Range = cfg.SpacingStuds })
-		if now >= b.pauseUntil then
+		table.insert(
+			out,
+			if b.winded
+				then { Type = "Walk", Mode = "Hold" }
+				else { Type = "Walk", Mode = "Range", Range = cfg.SpacingStuds }
+		)
+		if b.winded and view.targetDown then
+			b.pauseUntil = now + (b.diff.WindedSeconds or 0) -- on the floor nobody can use it
+		elseif now >= b.pauseUntil then
 			toNeutral(b, now)
 		end
+	end
+	if b.winded and (b.phase ~= "Pause" or view.selfStunned) then
+		b.winded = false
+		table.insert(out, { Type = "Winded", On = false })
 	end
 	b.lastSwingSerial = view.selfSwingSerial
 	return out

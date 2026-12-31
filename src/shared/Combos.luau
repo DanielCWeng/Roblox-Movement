@@ -1,7 +1,8 @@
 --!nonstrict
 --[[
-	Combos: routes that always work, for the move list and the training lessons. "P1" to "P4" are punches of the M1
-	string, everything else a move id. A test walks through each one frame by frame (tests/Combos).
+	Combos: routes that always work, for the move list and the training lessons; the first one to learn comes on top of them
+	(Core/Routes). "P1" to "P4" are punches of the M1 string, everything else a move id. After a skill that hits, the string
+	begins at P1. A test walks through each one frame by frame (tests/Combos).
 	Travel: frames a move needs to arrive, when it covers ground before it hits.
 ]]
 
@@ -9,11 +10,6 @@ export type Route = { Name: string, Steps: { string }, Travel: { [string]: numbe
 
 local Combos: { [string]: { Route } } = {
 	Gotham = {
-		{
-			Name = "First one to learn",
-			Steps = { "P1", "P2", "P3", "KnightFork", "P4" },
-			Note = "The fork keeps your count, so the fourth punch is still there. Hold jump for the uppercut.",
-		},
 		{
 			Name = "The donation",
 			Steps = { "KnightFork", "P1", "P2", "P3", "TheRook" },
@@ -34,7 +30,7 @@ local Combos: { [string]: { Route } } = {
 		{
 			Name = "Come back",
 			Steps = { "P1", "P2", "P3", "TractorBeam", "P1", "P2", "P3", "P4" },
-			Note = "The beam starts your count again. Close to the fifty-point rule when you are nearly down yourself.",
+			Note = "Close to the fifty-point rule when you are nearly down yourself.",
 		},
 	},
 	Magnus = {
@@ -124,12 +120,12 @@ local Combos: { [string]: { Route } } = {
 		},
 		{
 			Name = "Nobody here",
-			Steps = { "P1", "P2", "P3", "Vanish", "P4" },
+			Steps = { "P1", "P2", "P3", "Vanish", "P1", "P2", "P3", "P4" },
 			Note = "Look at a piece behind them. They still guard the side you were on.",
 		},
 		{
 			Name = "Look me in the eye",
-			Steps = { "Stare", "P1", "P2", "P3", "SmallPresent", "P4" },
+			Steps = { "Stare", "P1", "P2", "P3", "SmallPresent", "P1", "P2", "P3", "P4" },
 			Note = "Only if they looked. Walk in while they are held.",
 		},
 	},
@@ -137,11 +133,11 @@ local Combos: { [string]: { Route } } = {
 		{
 			Name = "All in one line",
 			Steps = { "LongLine", "P1", "P2", "P3", "P4" },
-			Note = "The line keeps your count. Walk in while the squares go off.",
+			Note = "Walk in while the squares go off.",
 		},
 		{
 			Name = "One more move",
-			Steps = { "P1", "P2", "P3", "LongLine", "P4" },
+			Steps = { "P1", "P2", "P3", "LongLine", "P1", "P2", "P3", "P4" },
 			Note = "Hold jump on the last punch: it goes up instead of away.",
 		},
 		{
@@ -169,11 +165,6 @@ local Combos: { [string]: { Route } } = {
 	},
 	Anna = {
 		{
-			Name = "First one to learn",
-			Steps = { "P1", "P2", "P3", "TheCow" },
-			Note = "She comes from behind you, so whistle the moment the third punch lands. A wall makes it better.",
-		},
-		{
 			Name = "You go ahead",
 			Steps = { "HopOff", "P1", "P2", "P3", "P4" },
 			Note = "Get off right in front of them. The cow holds them for you.",
@@ -185,11 +176,6 @@ local Combos: { [string]: { Route } } = {
 		},
 	},
 	Pigeon = {
-		{
-			Name = "First one to learn",
-			Steps = { "P1", "P2", "P3", "Peck", "P4" },
-			Note = "The pecks keep your count. Hold jump on the last one and it goes up with them.",
-		},
 		{
 			Name = "Off the board",
 			Steps = { "Peck", "P1", "P2", "P3", "KnockThemOver" },

@@ -11,6 +11,7 @@ local KnockoutStamp = require("./KnockoutStamp")
 local Lesson = require("./Lesson")
 local Look = require("./Kit/Look")
 local Motion = require("./Kit/Motion")
+local Newcomer = require("./Shared/Newcomer")
 local Notice = require("./Shared/Notice")
 local Now = require("./Shared/Now")
 local Shape = require("./Kit/Shape")
@@ -227,8 +228,9 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 			end
 		end
 		-- On a phone it would lie on top of a card, a menu or the king one is learning to hit: there good news waits, what
-		-- went wrong doesn't.
-		local quiet = shape.Compact and (Now.State.Card or Now.State.Page ~= nil or Lesson.Shows(Now.State))
+		-- went wrong doesn't. For somebody new it all waits until the first K.O.
+		local quiet = Newcomer.isNew()
+			or (shape.Compact and (Now.State.Card or Now.State.Page ~= nil or Lesson.Shows(Now.State)))
 		for i, toast in waiting do
 			if #shown < most and (toast.Wraps or not quiet) then
 				draw(table.remove(waiting, i) :: Toast)

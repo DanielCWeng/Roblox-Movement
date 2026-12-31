@@ -240,7 +240,7 @@ return Types.character({
 			Active = 8,
 			Recovery = 20,
 			Cooldown = 15,
-			Again = { Move = "BluffOther", From = 6, To = 24 },
+			Again = { Move = "BluffOther", From = 6, To = 18 },
 			Hit = {
 				Damage = 13,
 				Down = 52,
@@ -258,7 +258,7 @@ return Types.character({
 			Params = {
 				Range = 20,
 				AimDegrees = 40,
-				DecideAt = 24, -- the last frame on which the sign can still turn: 16 are left to answer it
+				DecideAt = 18, -- the last frame on which the sign can still turn: 22 are left to answer it
 				-- The horse: takes hold of whoever only stands or blocks.
 				Horse = {
 					Damage = 13,

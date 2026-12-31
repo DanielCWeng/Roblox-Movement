@@ -127,8 +127,8 @@ weighs* (last hit), *Somebody was standing there* (entrance), *Let the record sh
 ## Win, defeat, emotes, first words
 
 - **Win:** wings out, up on its toes, once to every side of the park.
-- **Lose:** exactly the same. There is no difference that it knows of. After a lost duel a board next to it says YOU LOST. It looks at the board,
-  looks at you, turns the board round, and it says I WON.
+- **Lose:** exactly the same. There is no difference that it knows of. After a lost duel a board next to it says PIGEON LOST. It looks at the board,
+  looks at you, turns the board round, and it says PIGEON WON.
 - **Emotes:** Steady (the head stays in one place, the rest goes for a walk round it); On the Egg (sits on a king until it hatches); The
   Contract (takes the paper off its foot, reads all of it, eats it); Speech (turns round and round and explains everything).
 - **First words** with everybody, both ways, in `Meets`. It has something kind to say to each of them about bread.

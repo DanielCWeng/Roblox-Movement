@@ -111,7 +111,7 @@ end
 ------------------------------------------------------------------------------------------------
 
 local ARRIVES = 0.34
-local COMES = 34
+local COMES = 26
 
 local function theFlock(stage: Stage)
 	stage:Pose(1, "Summons", { Fade = 0 })
@@ -129,7 +129,7 @@ local function theFlock(stage: Stage)
 		Fx.crack(stage.Origin.Position, 6)
 	end)
 	-- From behind the lens, round it, and up behind it like a pair of wings.
-	Props.friends(stage, COMES, 1.8, "Plain", function(i, t)
+	Props.friends(stage, COMES, 1.8, "Fine", function(i, t)
 		local side = if i % 2 == 0 then 1 else -1
 		local row = math.floor((i - 1) / 2)
 		local u = Props.out((t + 0.12 - row * 0.012) / 0.62)

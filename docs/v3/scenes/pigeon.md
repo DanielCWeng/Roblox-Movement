@@ -105,5 +105,5 @@ Colours in all of them: a bright morning, feather grey, bread, one orange. One r
 
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
-| 1 | 0 to 3.45 | A historic victory | Next to it stands a board: YOU LOST. It looks at the board. It looks at you. One wing goes behind the board, and the board turns round: I WON. And now it celebrates, exactly as it does when it has won. | Straight on, no cut. Crumbs as confetti. | A jerk of the head; a blink; wood that turns; a few people clap. | "Coo. (A clear victory, and frankly a historic one.)" |
+| 1 | 0 to 3.45 | A historic victory | Next to it stands a board: PIGEON LOST. It looks at the board. It looks at you. One wing goes behind the board, and the board turns round: PIGEON WON. And now it celebrates, exactly as it does when it has won. | Straight on, no cut. Crumbs as confetti. | A jerk of the head; a blink; wood that turns; a few people clap. | "Coo. (A clear victory, and frankly a historic one.)" |
 | 2 | 3.45 to 3.6 | Hand back |  | Live map. |  |  |

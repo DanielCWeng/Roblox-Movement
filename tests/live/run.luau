@@ -1,6 +1,7 @@
 --[[
 	Live tests: the real game code in the viewer's stand-in for Roblox. Slower than tests/run, so not part of check.sh.
 	From the repo root:  lune run tests/live/run [part of a spec's name] [parts of the names of its tests ...]
+	A name that matches nothing is a failure: a run of no tests would look like a good one.
 ]]
 
 local fs = require("@lune/fs")
@@ -18,13 +19,19 @@ table.sort(names)
 
 -- These take minutes: say how each one went as soon as it is known.
 local it = T.it
+local unmatched: { [string]: true } = {}
+for i = 2, #process.args do
+	unmatched[process.args[i]] = true
+end
 local function wanted(name: string): boolean
+	local isWanted = #process.args < 2
 	for i = 2, #process.args do
 		if string.find(name, process.args[i], 1, true) then
-			return true
+			unmatched[process.args[i]] = nil
+			isWanted = true
 		end
 	end
-	return #process.args < 2
+	return isWanted
 end
 function T.it(name: string, fn: () -> ())
 	if not wanted(name) then
@@ -44,6 +51,18 @@ for _, name in names do
 	local spec = require("./" .. name) :: any
 	spec(T)
 	print(`{name}: {if #T.failures == before then "ok" else "FAILED"}`)
+end
+
+for part in unmatched do
+	T.failed += 1
+	table.insert(T.failures, `no test has "{part}" in its name`)
+end
+if T.passed + T.failed == 0 then
+	T.failed += 1
+	table.insert(
+		T.failures,
+		`nothing was run: {if #names == 0 then `no spec has "{process.args[1]}" in its name` else "no test"}`
+	)
 end
 
 print(`\n{T.passed} passed, {T.failed} failed`)

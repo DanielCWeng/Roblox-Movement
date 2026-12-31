@@ -18,6 +18,7 @@ local PLAN: House.Plan = {
 	Doors = { { Side = "Front" }, { Side = "Left" }, { Side = "Right" } },
 }
 local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 local ROWS = { "QWERTY", "ASDFGH", "ZXCVBN" }
 
 return function(folder: Instance, at: CFrame)
@@ -46,6 +47,17 @@ return function(folder: Instance, at: CFrame)
 			Enum.NormalId.Back,
 			"Dear Arbiter,\nit was my elbow.",
 			{ Lines = 2, Font = "Clock", Fill = 0.8 }
+		)
+	end
+	-- Under the ceiling its type hammers, all pointing at the one place where the letter was hit.
+	for i = -4, 4 do
+		local a = math.rad(i * 17)
+		lid:rod(
+			1.2,
+			Vector3.new(math.sin(a) * 34, PLAN.High - 2, INNER + 2 + math.cos(a) * 40),
+			Vector3.new(math.sin(a) * 7, PLAN.High - 5, INNER + 2 + math.cos(a) * 7),
+			"Ivory--",
+			DRAWN
 		)
 	end
 	House.ramp(bench:at(0, 0, BACK), 78, PLAN.High, 14, "Ink", "Ivory--")

@@ -20,6 +20,8 @@ you make**: the commands only fail when a script fails, never because something 
 | `lineup` | Every character beside the others: from the front, from behind, black and far away, with the number of parts drawn | `viewer lineup --only Gotham,Magnus` |
 | `move` | A move or cutscene, frame by frame, from the player's camera and from the side | `viewer move KnightFork` |
 | `map` | The arena from named cameras | `viewer map spawn above` |
+| `plan` | The town from above as a fight sees it: how wide every way is, what is in the way, and the numbers for it | `viewer plan --out plan.png` |
+| `contrast` | All characters before every floor and wall, from the player's camera, and how well they stand out | `viewer contrast Board Avenue` |
 | `screen` | The whole screen on a device | `viewer screen --device phone --core` |
 | `fight` | Two clients fighting over a network, with a trace | `viewer fight trade --ping 120` |
 | `scene` | Every shot of a cutscene, first, middle and last picture, or all of it as a film strip | `viewer scene Gotham.Finisher` |
@@ -95,6 +97,27 @@ buttons).
 viewer map                                          every camera of scenes/cameras.luau on one sheet
 viewer map --from "0,10,40" --to "0,3,0" --clock 18  from anywhere, at six in the evening
 ```
+
+### plan
+
+```
+viewer plan --out plan.png                          red to green: how wide the way is; dark: walls; magenta: small things
+viewer plan --tries 6000 --project ../other         more places; another checkout, to compare
+```
+
+Reads the ground of the built map stud by stud (`lib/Ground`) and tries dashes, strings, launches and dives from random
+places in random directions: how much is open, how wide the ways are, how often something is hit and what, how far one
+sees somebody else. `scenes/places.luau` names twenty places that `tests/stress/places.luau` lets partners fight at.
+
+### contrast
+
+```
+viewer contrast --out out/contrast                  every surface of scenes/surfaces.luau, 15, 40 and 80 studs away
+viewer contrast Board "in the Hall"                 only these; older pictures in the folder count for the rest
+```
+
+Every picture is drawn with and without the characters; `lib/contrast.py` compares each body with what is behind it (CIE
+Lab) and prints the share of it that is clearly apart, and for the ground its brightness, colour and pattern. Needs numpy.
 
 ### screen
 

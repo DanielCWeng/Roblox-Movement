@@ -18,6 +18,7 @@ local PLAN: House.Plan = {
 	Hatch = true,
 }
 local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed):at(0, 0, 7)
@@ -42,5 +43,10 @@ return function(folder: Instance, at: CFrame)
 	)
 	House.label(walls, 14, 7, 31.4, 14, FACE, "Not a Bye", { Paper = "Ivory-" })
 	House.label(walls, 22, 9, 0, 22, FACE, "FRAGILE\n(ego)", { Paper = "Flag-", Text = { Lines = 2, Color = "Ivory" } })
+	-- Packed for eleven rounds.
+	for i, paint in { "Sky-", "Ivory-", "Felt+", "Flag" } do
+		walls:stand(15, 5, 5, i * 17 - 42.5, 22, INNER + 2.6, paint, DRAWN)
+	end
+	walls:stand(72, 1, 6, 0, 21, INNER + 3, "Walnut-", DRAWN)
 	House.ramp(bench:at(0, 0, BACK), 78, PLAN.High, 14, "Walnut-", "Maple-")
 end

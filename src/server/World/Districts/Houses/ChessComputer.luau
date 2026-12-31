@@ -18,6 +18,7 @@ local PLAN: House.Plan = {
 	Doors = { { Side = "Front" }, { Side = "Left" }, { Side = "Right" } },
 }
 local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 local BOARD = 54
 
 return function(folder: Instance, at: CFrame)
@@ -32,5 +33,21 @@ return function(folder: Instance, at: CFrame)
 	for i = 0, 3 do
 		lid:slab(12, 10, 28, i * 13 - 20, PLAN.High + 0.05, if i == 3 then "Flag-" else "Ivory--", DRAWN)
 	end
+	-- What it thinks with.
+	local card = walls:stand(70, 14, 0.3, 0, 14, INNER + 0.1, "Felt", DRAWN)
+	for i = -3, 3 do
+		walls:stand(5, 5, 0.8, i * 9.4, 16 + i % 2 * 5, INNER + 0.5, "Ebony", DRAWN)
+	end
+	card.Name = "Card"
+	House.label(
+		walls,
+		24,
+		5,
+		0,
+		7.6,
+		INNER,
+		"LEVEL 1",
+		{ Paper = "Ebony", Text = { Font = "Clock", Color = "Flag+", Glow = true } }
+	)
 	House.ramp(bench:at(0, 0, BACK), 78, PLAN.High, 14, "Ebony+", "Ivory--")
 end

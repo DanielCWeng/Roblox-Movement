@@ -18,6 +18,7 @@ local PLAN: House.Plan = {
 	Hatch = true,
 }
 local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed):at(0, 0, 7)
@@ -31,6 +32,11 @@ return function(folder: Instance, at: CFrame)
 	end
 	walls:disc(5, 0.4, CFrame.new(7, 25, FACE + 2.2) * face, "Sky+", DRAWN)
 	House.label(walls, 18, 5, -24, 37, FACE + 0.2, "FAIR PLAY", { Paper = "Flag-", Text = { Color = "Ivory" } })
+	-- The film, along the wall. Every picture is of somebody who looks at the ceiling.
+	walls:stand(74, 13, 0.3, 0, 19, INNER + 0.1, "Ebony", DRAWN)
+	for i = -2, 2 do
+		walls:stand(11.6, 8.6, 0.2, i * 14.4, 21.2, INNER + 0.4, if i == 1 then "Lamp" else "Ivory--", DRAWN)
+	end
 	-- The finder on top, and the button.
 	bench:stand(24, 8, 12, 0, PLAN.High, -22, "Ebony+")
 	lid:disc(8, 0.4, CFrame.new(-28, PLAN.High + 0.1, 18), "Flag-", DRAWN)

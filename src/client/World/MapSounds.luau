@@ -16,9 +16,29 @@ export type Bed = {
 	High: number?, -- volume this many studs up and higher (HighAt), whatever is below
 }
 
+-- The houses of the outer ring one can walk into: whatever is outside is quiet in there.
+local ROOMS = {
+	"CardIndex",
+	"Radio",
+	"Typewriter",
+	"ChessComputer",
+	"Suitcase",
+	"BiscuitTin",
+	"Printer",
+	"Camera",
+	"DigitalClock",
+	"Encyclopedia",
+}
+local function indoors(volume: number, others: { [string]: number }): { [string]: number }
+	for _, room in ROOMS do
+		others[room] = volume
+	end
+	return others
+end
+
 local MapSounds = {
-	HighAt = 34, -- studs over the table at which one hears the height
-	LowAt = 14, -- and from which on it begins
+	HighAt = 48, -- studs over the table at which one hears the height
+	LowAt = 20, -- and from which on it begins
 
 	Echo = "Hangar", -- under the table everything sounds like this (Enum.ReverbType)
 
@@ -27,13 +47,13 @@ local MapSounds = {
 		Birds = { -- outside the study's window
 			Id = 9112749254,
 			Usual = 0.09,
-			In = { Park = 0.2, TournamentHall = 0.03, ColdHall = 0, StudioRow = 0.05, Subway = 0 },
+			In = indoors(0.03, { Park = 0.2, TournamentHall = 0.03, ColdHall = 0, StudioRow = 0.05, Subway = 0 }),
 			High = 0.12,
 		},
 		Wind = {
 			Id = 9112777807,
 			Usual = 0.04,
-			In = { TournamentHall = 0.02, ColdHall = 0, Subway = 0.1 },
+			In = indoors(0.01, { TournamentHall = 0.02, ColdHall = 0, Subway = 0.1 }),
 			High = 0.32,
 		},
 		Coughs = { Id = 9114011338, Usual = 0, In = { TournamentHall = 0.22, TrophyHall = 0.05 } }, -- a hall that thinks

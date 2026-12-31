@@ -17,6 +17,7 @@ local PLAN: House.Plan = {
 	Doors = { { Side = "Front" }, { Side = "Left" }, { Side = "Right" } },
 }
 local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed):at(0, 0, 7)
@@ -38,5 +39,14 @@ return function(folder: Instance, at: CFrame)
 	end
 	lid:rod(1, Vector3.new(34, 40, -22), Vector3.new(-10, 82, -22), "Ivory--", DRAWN)
 	lid:ball(2.4, CFrame.new(-10, 82, -22), "Brass-", DRAWN)
+	-- Its valves, warm since 1974.
+	for i = -2, 2 do
+		walls:disc(5, 9, CFrame.new(i * 13, 27, INNER + 3), "Lamp", {
+			Drawn = true,
+			Shadow = false,
+			Material = Enum.Material.Neon,
+		})
+		walls:disc(6, 3, CFrame.new(i * 13, 21, INNER + 3), "Ebony+", DRAWN)
+	end
 	House.ramp(bench:at(0, 0, BACK), 78, PLAN.High, 14, "Walnut-", "Maple-")
 end

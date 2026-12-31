@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Stone Table Park: one lawn of felt, open to the Board. What stands on it stands at its edges: a low hill of coasters with a
+	Stone Table Park: one lawn, open to the Board. What stands on it stands at its edges: a low hill of coasters with a
 	bandstand, two bottle-brush trees behind it, two pairs of dominoes like walls towards the avenue.
 	The large stone table has been pushed away to the southern rim. Under it is a hatch (SecretSystem).
 ]]
@@ -18,6 +18,7 @@ local PLAN = Config.Place.Park
 local DISTRICT = Config.Place.Districts.Park
 local WIDE, DEEP = DISTRICT.Size[1], DISTRICT.Size[2]
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
+local SMOOTH: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 local FELT = Enum.Material.Fabric
 local STEP_RUN = 1.9 -- of the hill, for each stud up
 local ROOF = 13 -- studs of air under the roof of the bandstand
@@ -34,15 +35,7 @@ local DOMINO = 24
 local function lawn(bench: Bench)
 	Cut.even(-WIDE / 2, WIDE / 2, 32, function(x, width)
 		Cut.even(-DEEP / 2, DEEP / 2, 32, function(z, depth)
-			bench:slab(
-				width - 0.1,
-				depth - 0.1,
-				x,
-				z,
-				0,
-				"Lawn",
-				{ Shadow = false, Material = Enum.Material.SmoothPlastic }
-			)
+			bench:slab(width - 0.1, depth - 0.1, x, z, 0, "Lawn", SMOOTH)
 		end)
 	end)
 end
@@ -54,18 +47,12 @@ local function bandstand(own: Bench)
 			wide + (y - i) * STEP_RUN * 2,
 			1,
 			CFrame.new(0, i - 0.5, 0),
-			if i % 2 == 0 then "Felt-" else "Felt",
-			{ Material = FELT, Shadow = false }
+			if i % 2 == 0 then "Lawn-" else "Lawn",
+			SMOOTH
 		)
 	end
 	own:disc(wide - 0.6, 0.3, CFrame.new(0, y - 0.09, 0), "Walnut", { Shadow = false })
-	own:disc(
-		wide - 2,
-		0.3,
-		CFrame.new(0, y - 0.03, 0),
-		"Maple",
-		{ Shadow = false, Material = Enum.Material.WoodPlanks }
-	)
+	own:disc(wide - 2, 0.3, CFrame.new(0, y - 0.03, 0), "Street", SMOOTH)
 	local posts = own:brittle({ Look = "Wood", Section = "Bandstand", Role = "Support" })
 	local top = own:brittle({ Look = "Wood", Section = "Bandstand", Role = "Load" })
 	for i = 1, POSTS do

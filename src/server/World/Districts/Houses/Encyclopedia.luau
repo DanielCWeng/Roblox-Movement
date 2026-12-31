@@ -24,6 +24,7 @@ local PLAN: House.Plan = {
 	Hatch = true,
 }
 local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 local VOLUMES = { "A - Bb5", "Bc4 - Draw", "Elo - Excuse", "", "Time - Zug" }
 local EACH = PLAN.Wide / 5
 
@@ -53,5 +54,6 @@ return function(folder: Instance, at: CFrame)
 			)
 		end
 	end
+	House.label(walls, 60, 15, 0, 4, INNER, "ENDGAME: see REGRET.\nREGRET: see OPENING.", { Text = { Lines = 2 } })
 	House.stairs(bench:at(0, 0, BACK), 78, PLAN.High, 14, { "Ink+", "Felt-" }, "Ivory--") -- what nobody has put back
 end

@@ -37,6 +37,12 @@ trees, rarity colours, 3D bevelled logos, gold coins raining down, "epic" partic
 | Sky | `#7EB2CE` | Distance, water, blocked hits | |
 
 - **Shares of any picture of the world:** 60 % Maple, Walnut and Ivory, 25 % Felt and Ink, 10 % the colour of the district, 5 % Brass and Flag.
+- **The map has the same colours in softer tones** (`Config.Place.Paints`; `MapKit/Paint` knows no others). Daniel, 31-12: "slightly more muted as well so the characters are visible". The table above holds in full strength for fighters, effects, panels and danger. On the map:
+  - *The ground* is one calm range: `Street` for all streets and the floors of all rooms, `Lawn` for all blocks, both of a middle brightness (L 60 to 72 of 100) and nearly without colour, smooth, with nothing on them but thin joints. Only the Board has a pattern: `Light` and `Dark`, softer than Ivory and Walnut and 25 to 30 apart, so that it stays a chessboard. Most fighters wear dark clothes, a few white ones: a middle tone is the one on which all of them stand out.
+  - *Houses* keep one colour each, by which one knows them, but no large face is as strong as a character (chroma 32 at most). No large face in full red, gold or white; Flag at full strength only warns (rails, lamps).
+  - *No grain and no weave under the feet:* what one fights on is `SmoothPlastic`.
+  - *The study* behind it all stands in a haze that takes its colours back.
+  - Whoever changes a tone or adds a large face measures it: `tools/viewer/viewer contrast` puts all twelve characters before every floor and front, 15, 40 and 80 studs from the player, and says how much of each body is clearly apart from what is behind it. `tests/specs/paint.spec.luau` keeps the limits.
 - **Light and dark versions:** mix towards Ivory for light (15 or 30 %) and towards Ink for dark (20 or 40 %). Never towards grey.
 - **Character colours** are in each data file: Main (effects, name), Accent (second effect colour), Ink (dark part of effects). An effect uses these three and
   Ivory, nothing else. That is how you know whose it is.
@@ -54,8 +60,8 @@ Only these. Roblox names in brackets.
 | Material | Use | Colour variation |
 |---|---|---|
 | Painted wood (`SmoothPlastic`) | Pieces, fighters' things, small props. The default | None: clean toy paint |
-| Grained wood (`Wood`, `WoodPlanks` for floors) | Table, board, furniture, building fronts | Neighbouring boards ±4 % brightness |
-| Felt (`Fabric`) | Undersides of pieces, park, club carpets, curtains | |
+| Grained wood (`Wood`, `WoodPlanks` for small floors) | Rim, furniture, trim, the older houses. Never what a fight stands on | Neighbouring boards ±4 % brightness |
+| Felt (`Fabric`) | Undersides of pieces, curtains, the study | |
 | Brass (`Metal`, reflectance 0.12) | Trim, bells, clock faces, handles | |
 | Paper (`SmoothPlastic`, 0.2 thick, edge slightly darker) | Signs, books, posters, notes | |
 | Plaster (`Plaster` or `SmoothPlastic`) | The Cold Room only | Cold white |

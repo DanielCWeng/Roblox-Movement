@@ -23,6 +23,7 @@ local PLAN: House.Plan = {
 	Floors = { 24, 56 },
 }
 local FACE, BACK = PLAN.Deep / 2, -PLAN.Deep / 2 - 7
+local INNER = -PLAN.Deep / 2 + House.Wall -- the face of the back wall, in the room
 
 local LETTERS = { "A - B", "C - D", "E4", "F - G", "H4 ??", "I - K", "L", "M - Q", "R - Z" }
 local EACH = 12.4 -- studs of one open drawer
@@ -42,6 +43,7 @@ return function(folder: Instance, at: CFrame)
 			end
 		end
 	end
+	House.label(walls, 44, 13, 0, 6, INNER, "1. e4 e5\n2. see other card", { Text = { Lines = 2 } })
 	-- Open ones: along the back to the corner, then along the side.
 	for i = 1, 8 do
 		local high = i * 8

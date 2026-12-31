@@ -151,11 +151,15 @@ local function wasOnFloor(fighter: Fighter, watch: Watch, now: number, up: numbe
 	return height - unseen <= Rules.Rise.FloorStuds
 end
 
+-- From a little under the feet up: whoever comes over the edge has the wall below them, and only asked of somebody so high
+-- over the last floor that it can't be the floor.
 local function hasWall(fighter: Fighter): boolean
 	around.FilterDescendantsInstances = { workspace:FindFirstChild("Fighters") :: Instance }
-	local reach = 2 * Rules.Rise.WallStuds
-	-- From the knees up: the floor itself is no wall.
-	return #workspace:GetPartBoundsInBox(fighter.Root.CFrame, Vector3.new(reach, 4, reach), around) > 0
+	local reach, root = 2 * Rules.Rise.WallStuds, fighter.Root
+	local top = root.Size.Y
+	local bottom = -(fighter.Humanoid.HipHeight + root.Size.Y / 2 + Rules.Rise.EdgeStuds)
+	local box = Vector3.new(reach, top - bottom, reach)
+	return #workspace:GetPartBoundsInBox(root.CFrame * CFrame.new(0, (top + bottom) / 2, 0), box, around) > 0
 end
 
 -- Is there something to stand on that a look straight down has missed, such as the edge of a step?

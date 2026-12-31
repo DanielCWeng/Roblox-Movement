@@ -16,6 +16,7 @@ local BLADE: Swings.Style = {
 	Radius = 5,
 	Width = 1.15,
 	Seconds = 0.17,
+	Keep = Look.Kept,
 }
 
 local Punches = {}

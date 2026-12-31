@@ -17,7 +17,9 @@ local Events = require("../Events")
 local Fx = require("../Fx/Fx")
 local Grades = require("./Grades")
 local Punches = require("@game/ReplicatedStorage/Shared/Core/Punches")
+local Rivals = require("./Rivals")
 local Sounds = require("../Sound/Sounds")
+local Whose = require("../Fx/Whose")
 
 type Body = ClientTypes.Body
 
@@ -203,6 +205,7 @@ end
 
 function Blows.seen(message: any)
 	local attacker, victim = Bodies.get(message.Attacker), Bodies.get(message.Victim)
+	Rivals.traded(message.Attacker, message.Victim)
 	if not victim then
 		return
 	elseif Doubles.isCovered(victim) then
@@ -214,7 +217,7 @@ function Blows.seen(message: any)
 	local isMine = mine(message)
 	local handler = onOutcome[message.Outcome]
 	if handler then
-		handler(message, attacker, victim, at, isMine)
+		Whose.run(Rivals.isElsewhere(attacker or victim, victim), handler, message, attacker, victim, at, isMine)
 	end
 	Grades.blow(message, attacker, victim)
 	if attacker then

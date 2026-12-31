@@ -158,7 +158,7 @@ function Look.stamp(at: CFrame, side: number, seconds: number, color: Color3?)
 	Timeline.add(seconds, function(t)
 		local out = 1 - (1 - t) ^ 3
 		local thin = 1 - t ^ 2
-		frame.Place(at * CFrame.new(0, 0, -1.2 * out), side * (0.45 + 0.75 * out), math.max(0.02, side * 0.12 * thin))
+		frame.Place(at * CFrame.new(0, 0, -1.2 * out), side * (0.45 + 0.75 * out), math.max(0.02, side * 0.085 * thin))
 		if ahead then
 			ahead.Place(
 				at * CFrame.new(0, 0, -side * 0.9 * out),
@@ -166,7 +166,7 @@ function Look.stamp(at: CFrame, side: number, seconds: number, color: Color3?)
 				math.max(0.02, side * 0.05 * thin)
 			)
 		end
-		local diamond = side * 0.5 * (1 - t) ^ 1.4
+		local diamond = side * 0.36 * (1 - t) ^ 1.4
 		core.Size = Vector3.new(diamond, diamond, 0.08)
 		core.CFrame = at * CFrame.new(0, 0, -0.6 * out) * CFrame.Angles(0, 0, math.pi / 4)
 	end, function()

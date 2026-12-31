@@ -324,7 +324,7 @@ Feel.Camera = {
 	Distance = 12.5,
 	MinDistance = 0.5,
 	MaxDistance = 26,
-	ShoulderOffset = { 1.75, 0.3 }, -- right, up, with the lock on
+	ShoulderOffset = { 2.4, 1.1 }, -- right, up, with the lock on: far enough to see past oneself whom one is punching
 	ShoulderSharpness = 14, -- how fast the shoulder moves in and out
 	HeadFollow = 0.5, -- 0 = off, 1 = glued to the head. A setting.
 	HeadFollowSharpness = 10,
@@ -341,6 +341,7 @@ Feel.Shake = {
 	Light = { Amplitude = 0.36, Frequency = 26, Seconds = 0.2 }, -- M1 4, blocks, parries
 	Medium = { Amplitude = 0.55, Frequency = 22, Seconds = 0.26 }, -- skills
 	Heavy = { Amplitude = 1.2, Frequency = 16, Seconds = 0.45 }, -- signature hits, domains
+	Most = 1.1, -- studs, whatever comes together: more, and one loses sight of whom one aims at
 	Roll = 0.4, -- degrees per 0.1 of amplitude; never pitch or yaw, they would turn your aim
 	BystanderScale = 0.3,
 	BystanderRadius = 60,
@@ -349,7 +350,7 @@ Feel.Shake = {
 -- Whoever is hit by you, or hits you, is white for a moment: the eye finds the blow before it reads the number.
 Feel.HitFlash = {
 	Seconds = 0.09,
-	Transparency = 0.1,
+	Transparency = 0.3, -- white enough to be seen, and one still sees who it is
 	DimTransparency = 0.65, -- with bright flashes off
 	Grow = 1.16, -- larger than the limbs: over a jacket too
 	PunchPitch = 0.07, -- each punch of a string sounds this much higher than the one before

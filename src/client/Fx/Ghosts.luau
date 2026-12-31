@@ -16,6 +16,7 @@ local Timeline = require("./Timeline")
 local IVORY = Build.rgb(Config.Art.Colors.Ivory)
 
 local STRUCK = Config.Feel.HitFlash
+local RIBBON = Config.Art.ClearView.Ribbon
 local SIMPLE_UNDER = 0.5 -- detail: from here on without the small limbs
 local SMALL = { "LowerTorso", "UpperArm", "Hand", "Foot" }
 local LIMBS = { Head = true, UpperTorso = true, LowerTorso = true } :: { [string]: boolean }
@@ -37,7 +38,13 @@ local function isSmall(limb: BasePart): boolean
 end
 
 -- The pose of right now in one colour. grow: its size, as a share of the limbs.
-local function copy(body: ClientTypes.Body, color: Color3, transparency: number, grow: number): { BasePart }
+local function copy(
+	body: ClientTypes.Body,
+	color: Color3,
+	transparency: number,
+	grow: number,
+	isSkin: boolean?
+): { BasePart }
 	local parts: { BasePart } = {}
 	local detail = Quality.at(body.Root.Position)
 	if detail == 0 then
@@ -60,6 +67,7 @@ local function copy(body: ClientTypes.Body, color: Color3, transparency: number,
 					Color = color,
 					Material = Enum.Material.Neon,
 					Transparency = transparency,
+					Skin = isSkin,
 				})
 			)
 		end
@@ -87,7 +95,7 @@ end
 -- A blow has landed: the body is white for a moment. The hitstop holds it still under the blocks.
 function Ghosts.struck(body: ClientTypes.Body)
 	local transparency = if Settings.get("Flashes") then STRUCK.Transparency else STRUCK.DimTransparency
-	fade(copy(body, IVORY, transparency, STRUCK.Grow), transparency, STRUCK.Seconds)
+	fade(copy(body, IVORY, transparency, STRUCK.Grow, true), transparency, STRUCK.Seconds)
 end
 
 local function ribbon(a: Attachment, b: Attachment, color: Color3, seconds: number): Trail
@@ -101,8 +109,8 @@ local function ribbon(a: Attachment, b: Attachment, color: Color3, seconds: numb
 	trail.FaceCamera = false
 	trail.WidthScale = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(1, 0) })
 	trail.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.05),
-		NumberSequenceKeypoint.new(0.6, 0.25),
+		NumberSequenceKeypoint.new(0, 1 - RIBBON),
+		NumberSequenceKeypoint.new(0.6, 1 - 0.75 * RIBBON),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	return trail

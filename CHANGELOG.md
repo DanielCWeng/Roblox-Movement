@@ -28,6 +28,16 @@ button, and to the button where one looks for it.
 - **Night Magician.** An empty row costs him nothing any more.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.
 
+**You see the fight, not the fireworks**
+
+- Whatever comes between you and a fighter turns to glass for that moment and comes back: towers, boards, tables, dust, domes, rubble. That holds for every
+  move of everybody, also for characters that don't exist yet.
+- Lights are a little calmer, stars and rings thinner, the picture shakes less wildly when several blows come together.
+- Other people's fights are drawn paler than your own, and what they do never flashes or colours your whole screen.
+- A thin light line round the one you are fighting, once blows were traded.
+- With shift lock the camera stands a little further right and higher, so that you look past your own back.
+- Some moves keep out of the way by themselves now: Bored King's tables stand at his corners, his chair is lower; Quiet Prodigy's king is made of light one can see through; Wild Card's press stands on both sides.
+
 **What the first evening in Roblox Studio showed**
 - A full bar outlives a K.O. again: come back, press G. The same goes for your points, the card Night Magician has drawn and skills that are locked.
 - Opening your domain in a practice bay no longer ends your awakening. The bay's help still ends when you walk out.

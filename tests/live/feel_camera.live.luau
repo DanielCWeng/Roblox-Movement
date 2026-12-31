@@ -35,6 +35,7 @@ return function(T: any)
 	T.describe("the shoulder", function()
 		T.it("moves over within a fifth of a second, without a jump, and back", function()
 			local duel = Duel.new({ distance = 40 })
+			local most = Feel.Camera.ShoulderOffset[1] / 4 -- studs in one frame
 			duel:run(0.1)
 			T.near(beside(duel), 0, 0.05)
 			for _, on in { true, false } do
@@ -42,7 +43,7 @@ return function(T: any)
 				duel.a:script(`0 lock:{if on then "on" else "off"}`)
 				for _ = 1, 14 do
 					duel:run(FRAME)
-					T.truthy(math.abs(beside(duel) - last) < 0.45, `{math.abs(beside(duel) - last)} studs in one frame`)
+					T.truthy(math.abs(beside(duel) - last) < most, `{math.abs(beside(duel) - last)} studs in one frame`)
 					last = beside(duel)
 				end
 				T.near(last, if on then Feel.Camera.ShoulderOffset[1] else 0, 0.2, `from {start}`)

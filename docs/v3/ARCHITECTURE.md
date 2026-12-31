@@ -33,7 +33,7 @@ src/server/      -> ServerScriptService.Server
 src/client/      -> StarterPlayerScripts.Client
   Main.client, Events, Bodies, Vitals
   Control/             input, movement, motion, facing, shift lock, prediction
-  View/                camera
+  View/                camera; the clear view: what hides a fighter is thinned out, the opponent's rim
   Anim/ Fx/ Sound/ Model/     shared tools for looks
   Moves/ Scenes/       plays moves and cutscenes for every body
   Characters/<Id>/     the character's looks
@@ -160,7 +160,7 @@ Every loss of health, also from a wall, the Express, a clause or a flag that fel
 
 **Step by step:** [HOW_TO_BUILD_A_CHARACTER.md](HOW_TO_BUILD_A_CHARACTER.md).
 
-**Rules for effects.** They get a `Cue` and never yield except through `cue:Wait(frames)`, which follows the fighter's time. Everything goes into `cue.Maid`, which is cleaned with the cast (a cue without a cast: 2 s after its function is done); what should lie about longer goes on a `Fx/Timeline`. A model from `Build.model` has an anchored root and is moved with `PivotTo`; `Build.attach` hangs it on a body. Draw as much as `cue.Detail` allows. Own shapes with `Fx` and `Pieces` as building blocks. An effect never moves a real body, never touches the camera except through `View/Camera`, never decides anything.
+**Rules for effects.** They get a `Cue` and never yield except through `cue:Wait(frames)`, which follows the fighter's time. Everything goes into `cue.Maid`, which is cleaned with the cast (a cue without a cast: 2 s after its function is done); what should lie about longer goes on a `Fx/Timeline`. A model from `Build.model` has an anchored root and is moved with `PivotTo`; `Build.attach` hangs it on a body. Draw as much as `cue.Detail` allows. Own shapes with `Fx` and `Pieces` as building blocks. `LocalTransparencyModifier` of effects belongs to `View/ClearView`: an effect that wants to fade changes `Transparency`. An effect never moves a real body, never touches the camera except through `View/Camera`, never decides anything.
 
 **What `Animator` promises.** Writes only `Transform`, on Motor6D and AnimationConstraint alike, never C0 or C1. Layers: Walk < Habit (standing around, `Anim/Patience`) < Stance < Action < Reaction < Scene. Action takes only the upper body as long as the fighter walks, unless the move has a `Motion` that isn't a Step or has speed 0. Fades from the current pose, never from rest.
 

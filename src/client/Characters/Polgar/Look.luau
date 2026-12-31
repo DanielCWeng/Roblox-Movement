@@ -24,6 +24,9 @@ Look.Brass = Color3.fromRGB(226, 168, 104)
 Look.Paper = Color3.fromRGB(246, 238, 224)
 Look.Night = Color3.fromRGB(44, 24, 30)
 
+-- Her cuts are thin, and they are the whole of what she does: View/ClearView dims them by a quarter at most.
+Look.Kept = 0.75
+
 function Look.flat(v: Vector3): Vector3
 	local f = Vector3.new(v.X, 0, v.Z)
 	return if f.Magnitude > 0.01 then f.Unit else -Vector3.zAxis
@@ -42,8 +45,11 @@ function Look.thread(
 	if way.Magnitude < 0.1 then
 		return function() end
 	end
-	local main = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = color or Look.Red, Material = NEON })
-	local edge = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = Look.Paper, Material = NEON })
+	local main: BasePart, edge: BasePart
+	Pool.keeping(Look.Kept, function()
+		main = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = color or Look.Red, Material = NEON })
+		edge = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = Look.Paper, Material = NEON })
+	end)
 	local at = CFrame.lookAlong((from + to) / 2, way.Unit)
 	return Timeline.add(seconds, function(t)
 		local wide = math.max(0.02, width * math.clamp((1 - t) * 2, 0, 1))
@@ -67,7 +73,11 @@ function Look.crescent(
 	color: Color3?,
 	delay: number?
 ): () -> ()
-	return Fx.crescent(at, radius, from, to, width, seconds, color or Look.Red, Look.Paper, delay)
+	local stop
+	Pool.keeping(Look.Kept, function()
+		stop = Fx.crescent(at, radius, from, to, width, seconds, color or Look.Red, Look.Paper, delay)
+	end)
+	return stop
 end
 
 -- A ribbon on her blades until the cast is over.

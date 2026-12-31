@@ -22,6 +22,7 @@ local HALF_B = CFrame.Angles(0, 0, math.pi)
 function Ink.spike(look: Pool.Look): Shape
 	local a = Pool.take("Wedge", Vector3.new(THIN, 0.1, 0.1), CFrame.identity, look)
 	local b = Pool.take("Wedge", Vector3.new(THIN, 0.1, 0.1), CFrame.identity, look)
+	Pool.join({ a, b })
 	return {
 		Parts = { a, b },
 		Place = function(frame, length, width)
@@ -54,6 +55,7 @@ function Ink.star(look: Pool.Look): Shape
 		spikes[i] = Ink.spike(look)
 		table.move(spikes[i].Parts, 1, 2, #parts + 1, parts)
 	end
+	Pool.join(parts)
 	return {
 		Parts = parts,
 		Place = function(frame, radius, thick)
@@ -76,6 +78,7 @@ function Ink.frame(look: Pool.Look): Shape
 	for i = 1, 4 do
 		bars[i] = Pool.take("Block", Vector3.one * 0.1, CFrame.identity, look)
 	end
+	Pool.join(bars)
 	return {
 		Parts = bars,
 		Place = function(frame, side, wide)
@@ -90,6 +93,15 @@ function Ink.frame(look: Pool.Look): Shape
 			end
 		end,
 	}
+end
+
+-- A shape and its dark edge: what thins one out thins both.
+function Ink.join(shape: Shape, edge: Shape?)
+	if edge then
+		local parts = table.clone(shape.Parts)
+		table.move(edge.Parts, 1, #edge.Parts, #parts + 1, parts)
+		Pool.join(parts)
+	end
 end
 
 function Ink.release(shape: Shape)

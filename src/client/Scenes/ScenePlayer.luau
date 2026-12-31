@@ -32,6 +32,7 @@ local ShotList = require("@game/ReplicatedStorage/Shared/Core/ShotList")
 local Sounds = require("../Sound/Sounds")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
+local Whose = require("../Fx/Whose")
 
 type Body = ClientTypes.Body
 type Playing = SceneStage.Scene & {
@@ -61,6 +62,10 @@ local BODY_WIDE = 1.8 -- studs from the middle of somebody to their hands
 local WIDEST = 2.2 -- a phone on its side
 local LEAST_SAID = 1.2 -- seconds a line stays, also over the next shot
 local ELBOW_ROOM = 5 -- studs in front of the lens that are always kept free
+
+local home = Instance.new("Folder") -- what every scene builds, a folder for each
+home.Name = "Scenes"
+home.Parent = workspace
 
 local ScenePlayer = {}
 
@@ -232,7 +237,7 @@ local function open(message: any): Playing?
 	local maid = Trove.new() :: any
 	local folder = Instance.new("Folder")
 	folder.Name = `{message.Owner}{message.Name}`
-	folder.Parent = workspace:FindFirstChild("Scenes") or workspace
+	folder.Parent = home
 	maid:Add(folder)
 	local scene: Playing
 	scene = {
@@ -552,7 +557,9 @@ end
 function ScenePlayer.step()
 	Doubles.step()
 	for _, scene in table.clone(playing) do
+		local before = Whose.set(scene.Viewer == "Watcher")
 		local ok, problem: any = pcall(step, scene)
+		Whose.set(before)
 		if not ok then
 			warnOnce(`{scene.Owner}.{scene.Name}`, tostring(problem))
 			finish(scene)

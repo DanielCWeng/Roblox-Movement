@@ -46,6 +46,8 @@ line, silence, the world folds away, the reveal, the guaranteed hit. The rhythm 
 | What it did | 0.5 to 1 | Things hang in the air and come down, the camera settles |
 
 **Style of the camera:** one move per shot, slow in and slow out, or none. Hard cuts. Wide FOV 60 to 80 for scale, 25 to 45 for faces and hands. Never both a strong turn and a strong zoom. Text sits calm. No lens flares. Speed lines only where something is fast.
+**For everybody else it is somebody else's scene.** Whoever isn't in it keeps their camera and goes on fighting. For them (`Stage.Close` is false) draw as little as tells them what happens, high up or on the floor;
+the picture that fills the screen belongs to the people in the scene. What stands between an outsider and a fighter is thinned out like any other effect (`View/ClearView` watches what a scene builds, and the domes of domains), it is drawn paler, and tints, flashes and speed lines don't reach them.
 **Watch it as a moving picture.** `tools/viewer/scene <Id> <Scene> --fps 10` lays ten pictures a second next to each other. If you can't tell from the strip where to look, nobody can.
 
 ## 2. All scenes

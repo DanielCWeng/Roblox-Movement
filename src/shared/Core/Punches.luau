@@ -64,7 +64,6 @@ local function build(character: any, style: string?): { [string]: Types.Move }
 				Down = finish.Down,
 				BreaksGuard = finish.BreaksGuard,
 				Grounded = finish.Grounded,
-				KeepsString = true,
 				Shape = if isLastOnTheGround then change.LastShape or shape else shape,
 				Shake = if finisher then "Light" else "Tiny",
 			},

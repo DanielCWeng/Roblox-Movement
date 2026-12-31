@@ -88,6 +88,33 @@ Art.Limits = {
 	Sounds = 24,
 }
 
+--[[
+	ClearView: at every moment one sees oneself, the opponent and what is coming at one. Whatever stands between the camera
+	and a fighter is thinned out until no more than MostHidden of them is behind it; docs/v3/FEEL.md, section 8b.
+]]
+Art.ClearView = {
+	MostHidden = 0.18, -- of a fighter, aimed at; the promise (and the test) is a third
+	LeastOpacity = 0.015, -- but nothing gets thinner than this. A tower is five parts one behind the other, a herd of cows twenty-five
+	FreeSeconds = 0.04, -- so long anything may hide somebody: a blow lands with its whole picture
+	FreeAgain = 0.12, -- seconds of that won back in a second of clear view
+	InSeconds = 0.008, -- how fast it thins out after that (at once, all but), and comes back
+	OutSeconds = 0.16,
+	Watched = { High = 4, Medium = 3, Low = 2 }, -- fighters, by the Effects setting: oneself, the opponent, then the nearest
+	WatchStuds = 60,
+	LeastStuds = 0.2, -- narrower than this in its second longest side it hides nobody
+	LensStuds = 6, -- nearer to the lens than this everything large thins out, whoever is behind it
+	LensLeast = 1.2, -- studs: large, for that
+	NeonInk = 0.12, -- so much ink is mixed into every light an effect draws: a shape, not a lamp in one's eyes
+	Ribbon = 0.62, -- opacity of a ribbon behind a hand or a shot: the one thing that ClearView can't thin out
+	SpeedLines = 0.55, -- opacity of the lines at the edges of the picture, at their strongest
+	OthersOpacity = 0.6, -- of what belongs to a fight between other people
+	OthersDetail = 0.6, -- and how much there is of it
+	RivalSeconds = 6, -- so long after the last blow between two people they count as fighting
+	RivalStuds = 60,
+	ElsewhereStuds = 50, -- farther away nobody is fighting me
+	Rim = { Opacity = 0.55, FadeSeconds = 0.25 }, -- the line round one's own opponent
+}
+
 -- The town's music gets more instruments with every fighter nearby: at Hat a hi-hat comes in, at Drum the drums.
 Art.Music = { NearStuds = 70, Hat = 3, Drum = 6, LookEverySeconds = 1 }
 

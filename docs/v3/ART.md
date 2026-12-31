@@ -96,7 +96,7 @@ colour, then paper squares that fall down.
 
 | At | What | Weight Tiny / Light / Medium / Heavy |
 |---|---|---|
-| 0 | **Core:** a four-pointed ink star in Ivory with an Ebony edge, 2 frames, then gone | 2 / 3 / 5 / 9 studs |
+| 0 | **Core:** a four-pointed ink star in Ivory with an Ebony edge, 2 frames, then gone | 2 / 3 / 4.5 / 7 studs |
 | 0 | **Lines:** thin wedges along the direction of the hit, not a sphere of them; 5 frames | 3 / 5 / 8 / 14 |
 | 0 | Hitstop, victim shake, camera | see FEEL |
 | 2f | **Frame:** a square ring, flat across the direction, grows and thins in 8 frames | none / 4 / 7 / 14 studs |
@@ -131,7 +131,7 @@ colour, then paper squares that fall down.
 | Cow and Company | Patches and rings in black and white, turf, dust from hooves, milk that lies round and flat, a thin moon | Heavy and in no hurry: rises late, comes down once, and everything near it jumps | Sky blue and a little pink; black and white for the cow | Awakened: two more of the herd walk behind her with their bells, and daisies come up where they have been | Anything elegant, sparks, jokes about the cow's body; the flag or colours of any country as a sign |
 
 **Limits** (`Config.Art.Limits`). At most 24 emitters and 400 loose squares in view on a computer, 10 and 120 on a phone. Effects aim for 1000 parts at once on a computer and 300 on a phone: the closer it gets, the smaller every new effect is drawn (`Fx/Quality`); first the paper goes, then dark edges, then small limbs of afterimages, never the afterimage itself. With more than 8 fighters within 60 studs (`CrowdFrom`) every new effect shrinks further. Twenty people who all use a skill in the same moment reach about 1800 for an instant [measured]; `tests/live/scenes.live.luau` fails above 2000. Small effects are dropped beyond 150 studs, all Tiny ones beyond 60. Pieces of the map (`Rubble`) and cracks, torn edges and craters (`Scars`) have limits of their own, by the same setting: 150 and 240 on High, 40 and 60 on Low; see [MAP.md](MAP.md), section 5.
-Two full-screen flashes per second at most, never over 70 % strength; with "Bright flashes" off: 20 %. Everything pooled. No effect hides a fighter for more than 6 frames
+Two full-screen flashes per second at most, never over 70 % strength; with "Bright flashes" off: 20 %. Everything pooled. No effect hides more than a third of a fighter for longer than 6 frames
 outside a cutscene. Every effect must work without its texture: the shapes are parts; textures only improve them.
 
 **Textures we may use** (inside every Roblox client, nothing to upload): `rbxasset://textures/particles/` + `SquareParticle.png` (paper squares, the main one),

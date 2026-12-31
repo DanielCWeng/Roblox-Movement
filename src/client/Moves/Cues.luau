@@ -9,9 +9,11 @@ local Bodies = require("../Bodies")
 local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
 local Quality = require("../Fx/Quality")
+local Rivals = require("./Rivals")
 local SharedEffects = require("./SharedEffects")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
+local Whose = require("../Fx/Whose")
 
 type Body = ClientTypes.Body
 type Cue = ClientTypes.Cue
@@ -28,7 +30,7 @@ export type Plan = {
 	Data: { [string]: any }?,
 }
 
-type Run = { Thread: thread, Body: Body, Until: number }
+type Run = { Thread: thread, Body: Body, Until: number, Quiet: boolean }
 
 local AFTER = 2 -- seconds that things in a cue's own maid outlive its function
 
@@ -55,7 +57,12 @@ end
 
 local function wait(cue: Cue, frames: number)
 	local thread = coroutine.running()
-	table.insert(waiting, { Thread = thread, Body = cue.Body, Until = Bodies.time(cue.Body) + frames / 60 })
+	table.insert(waiting, {
+		Thread = thread,
+		Body = cue.Body,
+		Until = Bodies.time(cue.Body) + frames / 60,
+		Quiet = Whose.isQuiet(),
+	})
 	coroutine.yield()
 end
 
@@ -84,7 +91,8 @@ function Cues.start(plan: Plan, effect: ClientTypes.Effect)
 		Maid = maid,
 		Wait = wait,
 	}
-	local thread = task.spawn(function()
+	local quiet = Rivals.isElsewhere(plan.Body, plan.Victim)
+	local thread = coroutine.create(function()
 		local ok, problem: any = pcall(effect :: any, cue)
 		if not ok and not warned[plan.Name] then
 			warned[plan.Name] = true
@@ -96,6 +104,7 @@ function Cues.start(plan: Plan, effect: ClientTypes.Effect)
 			end)
 		end
 	end)
+	Whose.run(quiet, thread)
 	if plan.Maid and coroutine.status(thread) ~= "dead" then
 		maid:Add(function()
 			if coroutine.status(thread) == "suspended" then
@@ -113,7 +122,7 @@ function Cues.step()
 			table.remove(waiting, i)
 		elseif Bodies.time(run.Body) >= run.Until or not run.Body.Model.Parent then
 			table.remove(waiting, i)
-			task.spawn(run.Thread)
+			Whose.run(run.Quiet, run.Thread)
 		end
 	end
 end

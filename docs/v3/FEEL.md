@@ -270,17 +270,46 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
 
 - Roblox's camera does orbit, zoom (0.5 to 26 studs, start 12.5), touch and right stick. We add to it afterwards and never replace it, so
   nothing breaks when Roblox changes its scripts. `EnableMouseLockOption` is off; the lock is ours and works on every device.
-- **Lock on:** 1.75 studs right and 0.3 up, eased, with a sphere test so it never enters a wall. Reticle: a small open square; it closes when
+- **Lock on:** 2.4 studs right and 1.1 up, eased, with a sphere test so it never enters a wall. Reticle: a small open square; it closes when
   somebody is in M1 range. Mouse in the middle. Left Shift by default; Left Ctrl can be added in the settings, R3 on gamepad, a button on touch.
   The state is remembered. When a menu opens or the window loses focus, the mouse is free; the lock comes back by itself.
 - **Follow:** 50 % of the head's movement (setting 0 to 1), so that leaps and falls are felt without making anyone sick.
 - **FOV:** the player's own value plus: sprint 6 (0.25 s), front dash 9, side dash 3, a hit of yours or on you -3 (last punch), -6 (skill), -7 (signature) for 0.18 s, a K.O. of yours -10 for 0.45 s. In within 2f, out eased. The largest
   counts; never more than 12 in all.
 - **Shake** is place and roll only, never pitch or yaw: those would turn your aim. Tiny for punches, Light for enders, blocks and parries, Medium for skills,
-  Heavy for signature moves. 30 % for bystanders, nothing beyond 60 studs. Scaled by the setting; off with reduced motion.
+  Heavy for signature moves. 30 % for bystanders, nothing beyond 60 studs. Never more than 1.1 studs together. Scaled by the setting; off with reduced motion.
 - **White flash.** Whoever you hit, and you when you are hit, is white for 0.09 s (`Fx.struck`, `Config.Feel.HitFlash`), dimmer with bright
   flashes off. Nobody else's fights flash. Each punch of a string sounds 7 % higher than the one before.
 - After a cutscene or a teleport the camera looks the way the body looks.
+
+## 8b. A clear view
+
+**At every moment of a fight you see yourself, your opponent and what is coming at you.** Effects are strong because of their shape, the pose
+behind them, one bright accent, their timing and the hitstop. Not because they are large.
+
+| Limit | Value |
+|---|---|
+| A fighter behind effects | never more than a third for longer than 0.1 s. Copies of the body itself (the white of a hit) don't count, nor what another body hides already |
+| The first moment of a blow | 0.04 s: the star of a hit is seen whole. Won back slowly, so a barrage doesn't get it again and again |
+| Near the lens | whatever is large and closer than 6 studs to the camera thins out |
+| Other people's fights | 60 % as opaque, 60 % as much paper and chips |
+| The whole picture | flashes, speed lines and tints only for one's own fight; a flash is never brighter than half and gone after 0.2 s |
+| Lights | an eighth of ink is mixed into every glowing colour (`NeonInk`) |
+| Cutscenes | may fill the screen of the people in them, nobody else's |
+
+- **How:** `View/ClearView` looks from the camera at ten places on each of the fighters that matter (oneself, the opponent, then the nearest; two on phones,
+  four on a good computer). It finds the effects in between and thins them all by the same share until 82 % of the body can be seen, and no more than that takes, down to 1.5 % of one part at the least (a tower is five of them one behind the other, a herd of cows twenty-five). That happens after an effect has been drawn and without its
+  knowledge, so it holds for every move of every character, also for those nobody has written yet, and for rubble and craters.
+- **What it can't do** is make a bad picture good: a move that is thinned out all the time looks weak. So **build moves that need no thinning.** Big pictures
+  stand behind or beside the fighters, over their heads or on the floor; or they are outlines, arcs and thin shapes. What someone holds in front of themselves is small or see-through in the middle.
+- **Thin and the whole picture:** Crown Taker's cuts keep three quarters of their opacity whatever stands behind them (`Pool.keeping`, `Keep` in a style of
+  `Moves/Swings`). They are lines one sees past anyway, and thinned like a tower they were gone. Only for effects that narrow.
+- **Whose fight it is** follows from the blows of the last 6 s (`Moves/Rivals`). What an effect draws belongs to whoever's cue it runs in (`Fx/Whose`); nobody has to say so.
+- **The opponent has a rim:** a thin ivory line round the one I traded blows with last. It is drawn over effects and over my own back, never through the map, and never round somebody who has made themselves unseen. One Highlight at most, none on Low.
+- **Past one's own shoulder.** What hides an opponent most at arm's length is one's own back. With the lock on the camera stands far enough right and up to look past it.
+- **Test:** `lune run tests/live/run cover` watches moves through the eyes of three people. All of them: `tests/stress/cover`, with pictures if one names the seconds, and the table of the worst from `tests/stress/cover_table`.
+
+Numbers: `Config.Art.ClearView`.
 
 ## 9. Input
 

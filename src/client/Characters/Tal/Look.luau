@@ -118,7 +118,7 @@ function Look.puff(at: Vector3, size: number, seconds: number?, color: Color3?)
 		local big = math.min(1, t * 7) * (1 - t) ^ 0.8
 		for i, part in parts do
 			local way = ways[i]
-			local side = size * 0.4 * way.Far * big
+			local side = size * 0.3 * way.Far * big -- many small ones: a big one is a curtain
 			part.Size = Vector3.new(math.max(0.05, side), math.max(0.05, side), 0.08)
 			part.CFrame = CFrame.new(at + way.Out * size * 0.75 * way.Far * out)
 				* CFrame.Angles(way.Turns * t, way.Turns * t * 1.4 + i, 0)

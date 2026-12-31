@@ -24,7 +24,7 @@ local OWN = { Character = "Magnus" }
 -- Every Table
 ------------------------------------------------------------------------------------------------
 
--- One on each side of him, all of them at the same moment.
+-- One at each corner of him, all of them at the same moment. Straight ahead stands his opponent, straight behind him his camera.
 local function tableQuake(cue: Cue)
 	local body, move = cue.Body, cue.Move
 	if not (move and move.Hit) then
@@ -45,7 +45,7 @@ local function tableQuake(cue: Cue)
 		end
 	end
 	local function place(i: number): CFrame
-		return at * CFrame.Angles(0, math.rad(90 * i), 0) * CFrame.new(0, 0, -4.6)
+		return at * CFrame.Angles(0, math.rad(90 * i + 45), 0) * CFrame.new(0, 0, -5.2)
 	end
 	cue.Maid:Add(function()
 		if not broken then

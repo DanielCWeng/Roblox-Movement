@@ -6,6 +6,7 @@
 
 local ClientTypes = require("../ClientTypes")
 local Fx = require("../Fx/Fx")
+local Pool = require("../Fx/Pool")
 
 type Cue = ClientTypes.Cue
 
@@ -16,6 +17,7 @@ export type Style = {
 	Radius: number, -- studs
 	Width: number,
 	Seconds: number,
+	Keep: number?, -- share of its opacity that View/ClearView leaves it; for thin ones that are the whole picture of a character
 }
 -- Up, Side: studs from the middle of the body. Roll: degrees the plane is turned round the way they look; 90 = upright.
 -- From, To: Fx.crescent. The rest: instead of the style's, for this one.
@@ -46,8 +48,7 @@ function Swings.plane(root: CFrame, cut: Cut): CFrame
 		* CFrame.Angles(0, 0, math.rad(cut.Roll))
 end
 
--- In front of the body, now.
-function Swings.cut(cue: Cue, style: Style, cuts: { Cut })
+local function draw(cue: Cue, style: Style, cuts: { Cut })
 	local root = cue.Body.Root.CFrame
 	local awake = if cue.Body.Model:GetAttribute("Awake") then style.Awake else nil
 	for _, c in cuts do
@@ -69,6 +70,13 @@ function Swings.cut(cue: Cue, style: Style, cuts: { Cut })
 			)
 		end
 	end
+end
+
+-- In front of the body, now.
+function Swings.cut(cue: Cue, style: Style, cuts: { Cut })
+	Pool.keeping(style.Keep or 0, function()
+		draw(cue, style, cuts)
+	end)
 end
 
 -- The same as an effect of a move: just before its contact.

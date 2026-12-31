@@ -12,7 +12,6 @@ local Settings = require("../Modes/Settings")
 type Tremor = { Amplitude: number, Frequency: number, Seconds: number, At: number, Seed: number }
 
 local Rules: any = Config.Feel.Shake
-local MOST = 1.6 -- studs, whatever comes together
 local OWN_IN_FIRST_PERSON = 0.5
 
 local Shake = {}
@@ -62,7 +61,8 @@ function Shake.now(firstPerson: boolean): CFrame
 		roll += size * math.noise(t, tremor.Seed) * 2
 	end
 	local size = math.sqrt(x * x + y * y)
-	local scale = (if size > MOST then MOST / size else 1) * (if firstPerson then OWN_IN_FIRST_PERSON else 1)
+	local scale = (if size > Rules.Most then Rules.Most / size else 1)
+		* (if firstPerson then OWN_IN_FIRST_PERSON else 1)
 	return CFrame.new(x * scale, y * scale, 0) * CFrame.Angles(0, 0, math.rad(roll * scale * 10 * Rules.Roll))
 end
 

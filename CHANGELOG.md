@@ -32,6 +32,13 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - After each knockdown it celebrates and hits harder, until somebody hits it.
 - Its domain is a park in which everybody is as small as a pigeon. Whoever has the bread is followed by the flock: hit somebody, and it is theirs.
 
+**Night Magician**
+- An aubergine suit, a loose orange tie, wild hair, and a dark green cape with a chessboard inside. For players who like to give everything away and still win.
+- Each skill leaves one of his pieces on the floor, and every missing piece makes him hit harder. He can step to where a piece stands (3) or call them all back through people (R). Step on one and it is yours: a little health for you, and he misses it for a while.
+- Out of the Marsh (2) is a hippopotamus. The Stare (4) holds whoever looks at him; look away and nothing happens.
+- Awakened for one bright year, which is 27 seconds. What he gives away comes back by itself.
+- His domain is a deep dark forest in which two and two are five: every blow does more and no number is true. A lit path opens now and then, and it is wide enough for one.
+
 **For everybody**
 - Whoever meets somebody for the first time has a line for them now, both ways, old characters and new ones. (One pair stays silent on purpose.)
 - There is one way to have lost, and it is shown once: either the picture of it or an emote, never one after the other.

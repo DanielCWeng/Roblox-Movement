@@ -86,6 +86,23 @@ function Puppets.stop(fighter: Fighter)
 	end
 end
 
+-- turned: what becomes of its speed along the floor; without it that stays.
+function Puppets.jump(fighter: Fighter, power: number, turned: ((x: number, z: number) -> (number, number))?)
+	local puppet = puppets[fighter]
+	if not puppet then
+		return
+	end
+	fighter.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+	if turned then
+		local gait = puppet.Gait
+		local x, z = turned(gait.X, gait.Z)
+		Gait.take(gait, x, z, gait.Sprinting)
+		puppet.Mover:jump(power, Vector3.new(x, 0, z))
+	else
+		puppet.Mover:jump(power)
+	end
+end
+
 function Puppets.setHeld(fighter: Fighter, held: boolean)
 	local puppet = puppets[fighter]
 	if puppet and puppet.Held ~= held then

@@ -89,9 +89,10 @@ function Motion.isGrounded(): boolean
 	return mover ~= nil and mover.Grounded
 end
 
-function Motion.jump(power: number)
+-- flat: the speed along the floor from now on, for a jump that turns the flight.
+function Motion.jump(power: number, flat: Vector3?)
 	if mover then
-		mover:jump(power)
+		mover:jump(power, flat)
 	end
 end
 

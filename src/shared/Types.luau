@@ -81,6 +81,7 @@ export type Move = {
 	IFrames: Window?,
 	Evasive: boolean?, -- its i-frames can earn a perfect dodge
 	Air: string?, -- the move used instead when you are off the ground
+	AirJump: boolean?, -- its recovery may be left for the second jump; otherwise that waits until the move is over
 	Again: { Move: string, From: number, To: number }?, -- the same button pressed again inside this window
 	With: { [string]: string }?, -- another button pressed during startup turns it into this move
 	Chain: { From: number, Into: { string } }?, -- on hit, may be cancelled into "M1", "Dash", "Skill" from here

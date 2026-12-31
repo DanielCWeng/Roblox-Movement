@@ -33,7 +33,7 @@ export type Mover = {
 	step: (Mover, dt: number, rate: number, walking: Vector3) -> (),
 	play: (Mover, path: Paths.Path, direction: Vector3, options: Options?) -> (),
 	stop: (Mover, reason: string?) -> (),
-	jump: (Mover, power: number) -> (),
+	jump: (Mover, power: number, flat: Vector3?) -> (),
 	speed: (Mover) -> Vector3,
 	destroy: (Mover) -> (),
 }
@@ -142,11 +142,12 @@ function Mover.stop(self: any, reason: string?)
 	end
 end
 
-function Mover.jump(self: any, power: number)
+-- flat: the speed along the floor from now on; without it that stays as it is.
+function Mover.jump(self: any, power: number, flat: Vector3?)
 	local root = self.root
-	local speed = root.AssemblyLinearVelocity
+	local speed = if flat then flat + self.ride else root.AssemblyLinearVelocity
 	root.AssemblyLinearVelocity = Vector3.new(speed.X, power, speed.Z)
-	self.Grounded, self.pulled = false, false
+	self.Grounded, self.pulled, self.fall = false, false, nil
 end
 
 -- The body's speed; right after a path, the speed that is left of it.

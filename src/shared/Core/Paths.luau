@@ -21,6 +21,7 @@ export type Path = {
 	SteerUntil: number, -- share of the frames during which it does
 	StopShort: number?, -- stops this far from whoever is ahead
 	Reach: number, -- studs it can cover, for the movement check
+	Lift: number?, -- and how high it goes
 }
 
 local Paths = {
@@ -87,6 +88,7 @@ function Paths.throw(launch: Types.Launch, gravity: number): Path
 		Steer = 0,
 		SteerUntil = 0,
 		Reach = launch.Distance + 2 * math.max(launch.Height, 0),
+		Lift = math.max(launch.Height, 0),
 	}
 end
 
@@ -170,6 +172,7 @@ function Paths.of(motion: Types.Motion): Path?
 			Steer = 0,
 			SteerUntil = 0,
 			Reach = m.Distance + math.abs(side) + 2 * m.Height,
+			Lift = m.Height,
 		}
 	elseif m.Kind == "Dive" then
 		return {

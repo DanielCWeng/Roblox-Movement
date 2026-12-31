@@ -56,6 +56,13 @@ local function downslam(cue: Cue)
 	end
 end
 
+-- The second jump of whoever has none of their own: a square of the board that is there for one step.
+local function airJump(cue: Cue)
+	local feet = cue.At.Position
+	Fx.ring(Fx.down(feet), 5, 0.22, main(cue))
+	Fx.squares(CFrame.lookAlong(feet, -Vector3.yAxis), 5, 9, main(cue))
+end
+
 -- A pawn that flies end over end: for shots without a Look of their own. Data.Each is called with the place in every frame.
 local function shot(cue: Cue)
 	local pawn = Pieces.piece("Pawn", 1.6, { Color = main(cue) })
@@ -127,6 +134,8 @@ return {
 	M1_Downslam = swing({ "RightHand", "LeftHand" }, 1.3),
 	M1_DownslamHit = downslam,
 	DashStrike = swing({ "RightHand" }, 1.3),
+
+	AirJump = airJump,
 
 	Shot = shot,
 	ShotEnd = shotEnd,

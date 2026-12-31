@@ -4,6 +4,7 @@
 	and which button to press; from there on everything is as with a player (Body/InputIntake, Body/Puppets).
 ]]
 
+local AirJumps = require("../Body/AirJumps")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FightTypes = require("../Fight/FightTypes")
@@ -94,13 +95,15 @@ function Driver.dash(fighter: Fighter, direction: Vector3)
 end
 
 function Driver.jump(fighter: Fighter)
-	local humanoid = fighter.Humanoid
-	if humanoid.FloorMaterial == Enum.Material.Air or not Driver.isFree(fighter) then
+	if fighter.Humanoid.FloorMaterial == Enum.Material.Air or not Driver.isFree(fighter) then
 		return
 	end
-	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-	local speed = fighter.Root.AssemblyLinearVelocity
-	fighter.Root.AssemblyLinearVelocity = Vector3.new(speed.X, Config.Feel.Jump.Power, speed.Z)
+	Puppets.jump(fighter, Config.Feel.Jump.Power)
+end
+
+-- The second jump, once it is in the air. False: it can't now.
+function Driver.jumpAgain(fighter: Fighter): boolean
+	return AirJumps.leap(fighter, fighter.Aim.Move)
 end
 
 -- Goes back to its place on foot. True once it is there.

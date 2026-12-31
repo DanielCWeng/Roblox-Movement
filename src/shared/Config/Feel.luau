@@ -39,6 +39,16 @@ Feel.Jump = {
 	HardLandingStuds = 14, -- falls higher than this land in a crouch, or a roll if you are moving
 	HardLandingFrames = 10,
 	RollKeepsSpeed = true,
+	-- The second jump, in the air. It ends a fall, and the stick turns the flight.
+	Air = {
+		PerJump = 1, -- between two floors, like the dash
+		Power = 40.5, -- 4.2 studs: 85 % of the first
+		TurnShare = 0.7, -- this much of the speed goes where the stick points; the rest keeps its way
+		LandingFrames = 5, -- a press this short before the floor waits for it and is a jump from the ground
+		Fov = 3, -- degrees the view opens for a moment
+		CameraLag = 0.35, -- share of the leap that the view stays behind at first, and comes after softly
+		CameraLagSharpness = 9,
+	},
 }
 
 -- Sprinting into something low goes over it without a key press. Off during fights in a duel arena or a domain.
@@ -103,6 +113,10 @@ Feel.M1 = {
 			Grounded = true,
 			Stop = 9,
 			Hop = { Frames = 15, Distance = 2, Height = 2 },
+			-- Then straight down with the fists ahead, from as high as two jumps go.
+			Dive = { Speed = 90, Forward = 6 },
+			Active = 8,
+			Recovery = 20,
 		},
 	},
 	RisingMinSpeed = 1,
@@ -257,6 +271,15 @@ Feel.MoveBudget = {
 	DebtStuds = 25, -- this far beyond everything allowed is no accident
 	FreeRise = 60, -- studs per second upwards that never count: jumps, steps, ragdolls
 	AfterCorrectionSeconds = 0.6,
+	-- Upwards: one jump, one more in the air, a climb beside a wall, and whatever the server lifts them.
+	Rise = {
+		Slack = 2,
+		GraceSeconds = 0.6, -- so long the button may arrive after the body that has already jumped
+		MemorySeconds = 0.35,
+		LiftSeconds = 1.5,
+		FloorStuds = 2.6, -- the lowest point of a jump on the spot is seldom seen: this near was on the floor
+		WallStuds = 3,
+	},
 }
 
 Feel.Camera = {

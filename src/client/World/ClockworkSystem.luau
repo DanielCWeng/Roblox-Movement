@@ -134,12 +134,9 @@ local function step()
 	for _, one in gears do
 		one.Model:PivotTo(one.At * CFrame.Angles(0, 0, now % 3600 * one.Speed))
 	end
-	local plan = PLAN.TowerWeights
-	local share = Clockwork.weight(now)
 	for _, one in weights do
-		local up = if one.Side > 0 then share else 1 - share
 		local pivot = one.At.Position
-		one.Model:PivotTo(CFrame.new(pivot.X, plan.Low + (plan.High - plan.Low) * up, pivot.Z))
+		one.Model:PivotTo(CFrame.new(pivot.X, Clockwork.weightHeight(now, one.Side), pivot.Z))
 	end
 end
 

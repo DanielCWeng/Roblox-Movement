@@ -56,6 +56,8 @@ local function titles(duel: Duel, index: number, player: Player)
 			Titles.deed(player, "Denim", 1)
 		elseif side.Character == "Fischer" and duel.Score.Won[3 - index] == 0 then
 			Titles.deed(player, "Ovation", 1)
+		elseif side.Character == "Polgar" and duel.Sides[3 - index].Lead >= RULES.GiantHealth then
+			Titles.deed(player, "OutOfReach", 1)
 		end
 	elseif duel.Winner and side.LeadAs == "Gotham" and side.Lead >= RULES.AheadHealth then
 		Titles.deed(player, "TotallyWinning", 1)

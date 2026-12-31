@@ -15,6 +15,8 @@
 	  - Skills, by the roles in the character's Sparring data: an opener on the way in, a finisher instead of the last
 	    punch, a punish into somebody's recovery. Each is one roll of SkillChance, and only what would reach is pressed.
 	  - The meter: a moment after it is full it awakens, and opens its domain when somebody is near enough.
+	  - Jumps: one roll per approach, over the last studs, and instead of a side dash that isn't ready; often a second one in
+	    the air after it.
 	  - Spacing: circles at SpacingStuds, walks in, swings the 4-hit string, then backs off.
 	  - Fair offence: never presses an attack while it can't act (stun, hitstop, ragdoll), never attacks a downed
 	    player (ragdoll, get-up, wake-up i-frames), and pauses after each combo so the player gets a turn.
@@ -63,6 +65,7 @@ export type View = {
 	skills: { Skill }?,
 	selfMayChain: boolean?, -- the punch that is still running may already be left for a skill
 	targetOpenSeconds: number?, -- the player's attack is over and they can't act again for this long
+	selfAirborne: boolean?,
 	awakenWithin: number?, -- G would do something now, and is worth it when the player is this near
 }
 
@@ -74,6 +77,7 @@ export type View = {
 --   { Type = "Skill", Button = "Skill1" to "Skill4" or "Special" }
 --   { Type = "Awaken" }
 --   { Type = "Block", Down = boolean }
+--   { Type = "Jump" }   from the floor, or a second time in the air: whatever it is now
 --   { Type = "Dash", Kind = "Side" | "Front", Side = +-1, Escape = true? }   (Escape: a ragdoll escape)
 export type Command = { [string]: any }
 
@@ -109,6 +113,8 @@ export type Brain = {
 	punishedSerial: number, -- the attack it last thought about punishing
 	punishAt: number?,
 	awakenAt: number?,
+	jumpRolled: boolean,
+	jumpAgainAt: number?, -- when it means to jump a second time
 }
 
 local function lerp(a: number, b: number, t: number): number
@@ -148,6 +154,8 @@ function SparringBrain.new(cfg: any, difficulty: string?, rng: (() -> number)?):
 		punishedSerial = 0,
 		punishAt = nil,
 		awakenAt = nil,
+		jumpRolled = false,
+		jumpAgainAt = nil,
 	}
 end
 
@@ -227,6 +235,23 @@ local function rollSkill(b: Brain): boolean
 	return b.rng() < (b.diff.SkillChance or 0)
 end
 
+-- Leaves the floor, and decides at once whether that will be all.
+local function jump(b: Brain, out: { Command }, now: number)
+	table.insert(out, { Type = "Jump" })
+	local after = b.cfg.JumpAgainSeconds
+	b.jumpAgainAt = if b.rng() < b.cfg.JumpAgainChance then now + lerp(after[1], after[2], b.rng()) else nil
+end
+
+local function jumpAgain(b: Brain, view: View, out: { Command })
+	local at = b.jumpAgainAt
+	if not at or view.now < at then
+		return
+	elseif view.selfAirborne and view.selfCanAct and not view.selfBusy and not view.selfBlocking then
+		table.insert(out, { Type = "Jump" })
+	end
+	b.jumpAgainAt = nil
+end
+
 local function toNeutral(b: Brain, now: number, wait: number?)
 	setPhase(b, "Neutral", now)
 	b.engageAt = now + (wait or neutralWait(b))
@@ -249,6 +274,7 @@ function SparringBrain.activate(b: Brain, now: number)
 	b.escapeAt = nil
 	b.punishAt = nil
 	b.awakenAt = nil
+	b.jumpAgainAt = nil
 	b.strafeSwitchAt = now
 	-- It notices it's been switched on like anything else: after a reaction delay, then a short look at you.
 	toNeutral(b, now, delay(b) + neutralWait(b) * 0.5)
@@ -279,6 +305,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 	local cfg = b.cfg
 	local now = view.now
 	local near: number = view.punchRange or cfg.AttackRangeStuds
+	jumpAgain(b, view, out)
 
 	-- Knocked down: maybe ragdoll-escape (one roll per knockdown, acted on a reaction later, Clock permitting).
 	if view.selfRagdolled then
@@ -355,6 +382,10 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		elseif p.choice == "Dash" then
 			if view.selfCanAct and not view.selfBusy and view.sideDashReady then
 				table.insert(out, { Type = "Dash", Kind = "Side", Side = if b.rng() < 0.5 then -1 else 1 })
+				b.pending = nil
+				toNeutral(b, now)
+			elseif view.selfCanAct and not view.selfBusy and not view.selfAirborne then
+				jump(b, out, now)
 				b.pending = nil
 				toNeutral(b, now)
 			end
@@ -448,7 +479,7 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 		keepSpacing()
 		if now >= b.engageAt and targetOpen and not guarding then
 			setPhase(b, "Approach", now)
-			b.approachDashRolled = false
+			b.approachDashRolled, b.jumpRolled = false, false
 			b.opener, b.skillReactAt = rollSkill(b), nil
 		end
 	elseif b.phase == "Approach" then
@@ -461,6 +492,12 @@ function SparringBrain.update(b: Brain, view: View): { Command }
 				local chance = math.min(1, cfg.FrontDashChance * b.diff.Aggression)
 				if b.rng() < chance and view.selfCanAct and not view.selfBusy and view.frontDashReady then
 					table.insert(out, { Type = "Dash", Kind = "Front", Side = 0 })
+				end
+			end
+			if not b.jumpRolled and view.distance < cfg.JumpInFromStuds and view.distance > near then
+				b.jumpRolled = true
+				if b.rng() < cfg.JumpInChance * b.diff.Aggression and view.selfCanAct and not view.selfBusy then
+					jump(b, out, now)
 				end
 			end
 			local opener = if b.opener

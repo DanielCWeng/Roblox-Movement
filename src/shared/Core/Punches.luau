@@ -15,6 +15,18 @@ local Punches = {}
 
 local cache: { [string]: { [string]: Types.Move } } = {}
 
+-- A step forward; for the downslam a hop, and then down with the blow.
+local function motions(finish: any, startup: number): { Types.Motion }
+	local hop, dive = finish.Hop, finish.Dive
+	if not hop then
+		return { { Kind = "Step", At = 1, Frames = Feel.M1.StepFrames, Distance = Feel.M1.StepStuds } }
+	end
+	return {
+		{ Kind = "Leap", At = 1, Frames = hop.Frames, Distance = hop.Distance, Height = hop.Height },
+		{ Kind = "Dive", At = startup + 1, Speed = dive.Speed, Forward = dive.Forward },
+	}
+end
+
 local function build(character: any, style: string?): { [string]: Types.Move }
 	local base, own = Feel.M1, character.M1 or {}
 	local change = if style then character.Styles[style].M1 else {}
@@ -33,24 +45,15 @@ local function build(character: any, style: string?): { [string]: Types.Move }
 			Hint = own.Hint or "",
 			Kind = "M1",
 			Startup = numbers.Startup + (change.StartupAdd or 0),
-			Active = numbers.Active,
-			Recovery = numbers.Recovery,
+			Active = finish.Active or numbers.Active,
+			Recovery = finish.Recovery or numbers.Recovery,
 			Speed = {
 				Startup = Feel.SpeedDuring.M1,
 				Active = Feel.SpeedDuring.M1,
 				Recovery = Feel.SpeedDuring.Recovery,
 			},
-			Motion = {
-				if finish.Hop
-					then {
-						Kind = "Leap",
-						At = 1,
-						Frames = finish.Hop.Frames,
-						Distance = finish.Hop.Distance,
-						Height = finish.Hop.Height,
-					}
-					else { Kind = "Step", At = 1, Frames = base.StepFrames, Distance = base.StepStuds },
-			},
+			Motion = motions(finish, numbers.Startup + (change.StartupAdd or 0)),
+			AirJump = finisher == nil,
 			Hit = {
 				Damage = numbers.Damage + (change.DamageAdd or 0),
 				Stun = if finisher then nil else numbers.Stun,

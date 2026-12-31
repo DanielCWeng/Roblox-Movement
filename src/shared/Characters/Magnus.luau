@@ -15,6 +15,10 @@ return Types.character({
 	Scale = 1.08,
 	Colors = { Main = { 226, 218, 200 }, Accent = { 190, 160, 84 }, Ink = { 24, 26, 32 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Stairs",
+		Hint = "Jump again in the air: two steps up on squares nobody else can find. The hands stay in the pockets.",
+	},
 	Passive = {
 		Name = "Ten Threats",
 		Hint = "Ten hits on the same person and they blunder: their next skill slips. A parry or a perfect dodge clears it.",
@@ -334,6 +338,7 @@ return Types.character({
 		Witty = "What is that. No. Don't tell me.",
 		Gotham = "Do you want the lesson or the short version?",
 		Magnus = "One of us is overdressed.",
+		Polgar = "You'll attack. I'll sit here.",
 	},
 	Emotes = {
 		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },

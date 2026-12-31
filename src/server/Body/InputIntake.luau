@@ -7,6 +7,7 @@
 	the last press is kept. The buffer runs on the fighter's own time, so a hitstop never eats a press.
 ]]
 
+local AirJumps = require("./AirJumps")
 local Awakenings = require("../Fight/Awakenings")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Dashes = require("./Dashes")
@@ -183,6 +184,10 @@ end
 local function take(fighter: Fighter, button: string, down: boolean, seq: number?, meant: string?)
 	local own = handsOf(fighter)
 	local now = Fighters.time(fighter)
+	if button == "AirJump" then
+		AirJumps.claim(fighter, fighter.Aim.Move)
+		return
+	end
 	fighter.Held[button] = down
 	if button == "Jump" then
 		fighter.Memory.JumpHeld = down
@@ -250,6 +255,7 @@ function InputIntake.step(_dt: number)
 		LateDefence.note(fighter)
 	end
 	Dashes.step()
+	AirJumps.step()
 	Ragdoll.step()
 	WallHits.step()
 end

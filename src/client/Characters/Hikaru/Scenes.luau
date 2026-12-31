@@ -388,9 +388,9 @@ return {
 				Seconds = 1.35,
 				From = { Pos = { 1.9, 1.5, -6.8 }, Look = { 0.4, 6.2, 0 }, Fov = 56, Roll = -5 },
 				Keys = {
-					{ At = 0.5, Pos = { 1.7, 1.7, -6.2 }, Look = { 0.4, 5.4, 0 }, Fov = 51, Roll = -5, Ease = "InOut" },
-					{ At = 0.66, Pos = { 1.3, 3.2, -5.4 }, Look = { 0.2, 4.4, 0 }, Fov = 45, Roll = 2, Ease = "Out" },
-					{ At = 1.35, Pos = { 1, 3.6, -4.8 }, Look = { 0.2, 4.4, 0 }, Fov = 41, Roll = 3, Ease = "Linear" },
+					{ At = 0.5, Pos = { 0.6, 1.7, -6.2 }, Look = { 0.4, 5.4, 0 }, Fov = 51, Roll = -5, Ease = "InOut" },
+					{ At = 0.66, Pos = { -0.5, 3.4, -5.6 }, Look = { 0.3, 4.4, 0 }, Fov = 45, Roll = 2, Ease = "Out" },
+					{ At = 1.35, Pos = { -1.2, 3.9, -5 }, Look = { 0.3, 4.4, 0 }, Fov = 41, Roll = 3, Ease = "Linear" },
 				},
 				Stand = { { At = { 0, 0, 0 } } },
 				Out = "Cut",

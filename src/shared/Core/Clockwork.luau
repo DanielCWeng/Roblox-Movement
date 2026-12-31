@@ -7,6 +7,8 @@
 
 local Place = require("../Config/Place")
 
+local EDGE = 1 -- studs: half a body may stand over the edge of a weight
+
 local Clockwork = {}
 
 export type Ride = {
@@ -31,6 +33,7 @@ local EXPRESS = Place.Express
 local SUBWAY = Place.Subway
 local PENDULUM = Place.Pendulum
 local WEIGHTS = Place.TowerWeights
+local TOWER = Place.Districts.ClockTower.At
 
 -- Something that goes along a line from -reach to reach and next time back: which run it is, seconds until it starts (negative
 -- once it has), is it on its way, where, and in which direction.
@@ -109,6 +112,23 @@ function Clockwork.weight(now: number): number
 	local up = ease(since / WEIGHTS.UpSeconds)
 	local down = ease((since - WEIGHTS.UpSeconds - WEIGHTS.StaySeconds) / WEIGHTS.DownSeconds)
 	return up - down
+end
+
+-- How high the top of a weight is. side: 1 for the one that goes up with the Express, -1 for the other one.
+function Clockwork.weightHeight(now: number, side: number): number
+	local share = Clockwork.weight(now)
+	return WEIGHTS.Low + (WEIGHTS.High - WEIGHTS.Low) * (if side > 0 then share else 1 - share)
+end
+
+-- The top of the weight at this place; nil beside them.
+function Clockwork.weightAt(now: number, x: number, z: number): number?
+	for side = -1, 1, 2 do
+		local aside, along = x - TOWER[1] - WEIGHTS.At[1], z - TOWER[2] - side * WEIGHTS.At[2]
+		if math.abs(aside) <= WEIGHTS.Size[1] / 2 + EDGE and math.abs(along) <= WEIGHTS.Size[3] / 2 + EDGE then
+			return Clockwork.weightHeight(now, side)
+		end
+	end
+	return nil
 end
 
 return Clockwork

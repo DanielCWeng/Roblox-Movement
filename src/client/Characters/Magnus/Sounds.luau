@@ -55,6 +55,10 @@ return {
 	},
 
 	Piece = fight({ { Ids = wood, Pitch = 0.8, Volume = 0.6 } }, 80, 0.02),
+	AirJump = fight({
+		{ Ids = wood, Pitch = 0.7, Volume = 0.65 },
+		{ Ids = wood, Pitch = 0.79, Volume = 0.5, Delay = 0.23 },
+	}, 80, 0.02),
 	Click = fight({ { Ids = click, Pitch = 0.8, Volume = 0.8 } }, 80, 0),
 	Tick = fight({ { Ids = click, Pitch = 1.3, Volume = 0.5 } }, 90, 0),
 	Threat = fight({ { Ids = click, Pitch = 1.6, Volume = 0.25 } }, 50, 0),

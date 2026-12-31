@@ -12,6 +12,10 @@ return Types.character({
 	Health = 100,
 	Colors = { Main = { 217, 164, 65 }, Accent = { 118, 86, 190 }, Ink = { 43, 30, 74 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "A Whole Rook",
+		Hint = "Jump again in the air: he steps on a rook to get up there. He regrets it at once.",
+	},
 	Passive = {
 		Name = "Seen It Before",
 		Hint = "Use the same skill on him three times in a row and he is ready: it does 40% less and he can parry it for longer.",
@@ -379,6 +383,7 @@ return Types.character({
 		Hikaru = "Chat, is he even looking at me?",
 		Witty = "Please don't sacrifice that. It's a horse!",
 		Gotham = "You there! Nice jacket.",
+		Polgar = "Tell me that rook is safe. It isn't, is it?",
 	},
 	-- The coach in the black jacket says the opposite. By the words he would say otherwise.
 	Outfits = {

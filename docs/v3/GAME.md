@@ -6,7 +6,7 @@ How screens look: [ART.md](ART.md), section 7.
 ## 1. In one paragraph
 
 You land on a table full of people who are fighting, as a character that is easy, next to a dummy. No menu stands in front of it. Beat somebody, get a streak, get a paper crown, get hunted. If you like somebody,
-shake hands and settle it on a board of your own. All six characters are free, from the first second. What you earn is for show: titles, emotes, colours. Nothing makes you stronger, nothing is random.
+shake hands and settle it on a board of your own. All seven characters are free, from the first second. What you earn is for show: titles, emotes, colours. Nothing makes you stronger, nothing is random.
 
 **The three loops:** 20 to 40 s: one fight. 10 min: a streak, three tasks, a duel. Weeks: ranks, titles for each character, duel rating, secrets.
 
@@ -33,7 +33,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 4. Safe for 4 s after each spawn, a thin paper frame around the body; ends at your first attack.
 
 **Character select** (from the menu, the K.O. card, a bust in the Rotunda, or before a duel). Not during a fight: 5 s without a hit; in between the button counts down.
-- All six stand side by side on a shelf in the light of the lamp, drawn as their figures. The chosen one steps forward, does its pose, says one line as subtitle.
+- All seven stand side by side on a shelf in the light of the lamp, drawn as their figures. The chosen one steps forward, does its pose, says one line as subtitle.
 - Right: name, role, one sentence, difficulty in one to five pawns, the four skills + special + passive with sign, name, hint, labels. Pointing at a skill plays it on the figure (`MovePlayer.preview`). Tab "Awakened" shows the second kit.
 - Below: your K.O.s and titles with them, their other costumes if owned.
 - **Fight** changes at once: in town you reappear at the nearest free spot; in a duel it counts for the next round.
@@ -106,6 +106,7 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 |---|---|---|
 | Hit | "Hit him. Hold it." | 4 hits in a string |
 | Lock | "Press Shift. Now you look where you hit." (touch: the lock button; gamepad: R3) | Lock switched on |
+| AirJump | "Jump. And again, in the air." | A second jump |
 | Launch | "Again, and hold jump on the last one." | An uppercut |
 | Skill | "Your best trick is on 2." | THE ROOOOK! hits |
 | Block | "He hits back now. Hold F." | One hit blocked |
@@ -161,7 +162,7 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
 | Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
-| Moves | menu, Bays | Every move of all six with its numbers, straight from the character files; combos as rows of signs; labels explained; statuses |
+| Moves | menu, Bays | Every move of everybody with its numbers, straight from the character files; combos as rows of signs; labels explained; statuses |
 | ComboTry | "Try it" beside a combo, in a bay | The combo as a strip: what comes next has a brass frame, what landed is green, and it says at which step it broke |
 | Players | Tab, menu | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
 | DuelCard | request | Shake hands / Not now |

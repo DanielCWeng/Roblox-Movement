@@ -1,19 +1,19 @@
 --!strict
 --[[
-	Blinks: he is somewhere else, without having gone there. Never through a wall and never into the floor: the spot is
+	Blinks: somebody is somewhere else, without having gone there. Never through a wall and never into the floor: the spot is
 	looked for on the ground that is really there.
 ]]
 
-local FightTypes = require("../../Fight/FightTypes")
-local Fighters = require("../../Fight/Fighters")
-local Ground = require("../../Body/Ground")
-local Hitbox = require("../../Fight/Hitbox")
+local FightTypes = require("../Fight/FightTypes")
+local Fighters = require("../Fight/Fighters")
+local Ground = require("./Ground")
+local Hitbox = require("../Fight/Hitbox")
 
 type Fighter = FightTypes.Fighter
 
 local STEP_UP = 3.5 -- studs higher or lower that still count as the same floor
 local PROBE = 1 -- studs between two spots that are tried
-local SHOULDER = 1.2 -- room he keeps to a wall
+local SHOULDER = 1.2 -- room kept to a wall
 
 local Blinks = {}
 
@@ -31,7 +31,7 @@ local function free(fighter: Fighter, from: Vector3, spot: Vector3): boolean
 	return Hitbox.clear(from, chest + beyond)
 end
 
--- Puts him there, looking at `toward`. from: a point that is certainly on this side of every wall.
+-- Puts them there, looking at `toward`. from: a point that is certainly on this side of every wall.
 function Blinks.to(fighter: Fighter, spot: Vector3, toward: Vector3, from: Vector3): boolean
 	local settled = Blinks.settle(spot)
 	if not free(fighter, from, settled) then
@@ -43,7 +43,7 @@ function Blinks.to(fighter: Fighter, spot: Vector3, toward: Vector3, from: Vecto
 	return true
 end
 
--- As far as possible in this direction, up to so many studs. Returns how far it went.
+-- As far as possible in this direction, up to so many studs. Returns how far that is.
 function Blinks.along(fighter: Fighter, direction: Vector3, studs: number): number
 	local feet, from = Fighters.feet(fighter).Position, fighter.Root.Position
 	for distance = studs, PROBE, -PROBE do

@@ -46,6 +46,10 @@ return {
 		},
 	},
 
+	AirJump = fight({
+		{ Ids = wood, Pitch = 0.85, Volume = 0.7 },
+		{ Ids = whoosh, Pitch = 1.4, Volume = 0.4 },
+	}, 90),
 	KnightFork = fight({
 		{ Ids = wood, Pitch = 1.3, Volume = 0.6, Delay = 0.03 },
 		{ Ids = wood, Pitch = 1.15, Volume = 0.7, Delay = 0.12 },

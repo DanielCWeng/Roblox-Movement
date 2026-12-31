@@ -3,6 +3,7 @@
 
 local PARTS = {
 	require("@self/Stance"),
+	require("@self/AirJump"),
 	require("@self/Strikes"),
 	require("@self/Skills"),
 	require("@self/Awake"),

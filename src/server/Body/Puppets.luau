@@ -17,6 +17,7 @@ local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
 local Pace = require("./Pace")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
+local Rope = require("@game/ReplicatedStorage/Shared/Core/Rope")
 local SlowMotion = require("./SlowMotion")
 local Turner = require("@game/ReplicatedStorage/Shared/Turner")
 local Turning = require("@game/ReplicatedStorage/Shared/Core/Turning")
@@ -79,10 +80,40 @@ function Puppets.play(fighter: Fighter, path: Paths.Path, direction: Vector3, op
 	end
 end
 
-function Puppets.stop(fighter: Fighter)
+-- On a cord from that place, until it is stopped. The stick pushes.
+function Puppets.swing(fighter: Fighter, at: Vector3, rules: Rope.Rules, direction: Vector3)
 	local puppet = puppets[fighter]
 	if puppet then
-		puppet.Mover:stop()
+		puppet.Mover:swing(at, rules, direction, {
+			Drift = function()
+				return fighter.Aim.Move
+			end,
+		})
+	end
+end
+
+-- jumps: off a cord with a push.
+function Puppets.stop(fighter: Fighter, jumps: boolean?)
+	local puppet = puppets[fighter]
+	if puppet then
+		puppet.Mover:stop("Stopped", jumps)
+	end
+end
+
+-- turned: what becomes of its speed along the floor; without it that stays.
+function Puppets.jump(fighter: Fighter, power: number, turned: ((x: number, z: number) -> (number, number))?)
+	local puppet = puppets[fighter]
+	if not puppet then
+		return
+	end
+	fighter.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+	if turned then
+		local gait = puppet.Gait
+		local x, z = turned(gait.X, gait.Z)
+		Gait.take(gait, x, z, gait.Sprinting)
+		puppet.Mover:jump(power, Vector3.new(x, 0, z))
+	else
+		puppet.Mover:jump(power)
 	end
 end
 

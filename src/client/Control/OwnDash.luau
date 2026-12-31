@@ -20,7 +20,9 @@ local OwnDash = {}
 function OwnDash.start(kind: string, direction: Vector3, seq: number)
 	OwnCast.drop()
 	Own.Blocking = false
+	local kept = 0
 	if Movement.isAirborne() then
+		kept = Motion.speed():Dot(direction) -- off a cord: the swing goes on in the dash
 		Own.AirDashes += 1
 	end
 	if Feel.Dash[kind].IFrames then
@@ -29,7 +31,7 @@ function OwnDash.start(kind: string, direction: Vector3, seq: number)
 	local own: Own.Dash = { Kind = kind, Seq = seq, StartedAt = Own.time(), Arrived = false }
 	Own.Dash = own
 	local numbers = Feel.Dash[kind]
-	local path = DashTries.dashPath(kind)
+	local path = DashTries.dashPath(kind, kept)
 	Motion.carry(path, direction, {
 		Ended = function(reason)
 			own.Arrived = true

@@ -213,7 +213,7 @@ function Blows.seen(message: any)
 				Victim = victim,
 				CastId = message.Cast,
 				Move = if playing then playing.Move else nil,
-				Data = { Damage = message.Damage, Killed = message.Killed },
+				Data = { Damage = message.Damage, Killed = message.Killed, Stun = message.Stun },
 			})
 		end
 	end

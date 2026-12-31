@@ -56,15 +56,30 @@ export type FacingRule = "Camera" | "Locked" | "Target" | "Travel" | "Free"
 export type Motion =
 	{ Kind: "Step", At: number, Frames: number, Distance: number }
 	| { Kind: "Rush", At: number, Frames: number, Distance: number, Exit: number?, Steer: number?, StopAtTarget: boolean? }
-	| { Kind: "Leap", At: number, Frames: number, Distance: number, Height: number, Side: number?, Beside: boolean? }
+	| {
+		Kind: "Leap",
+		At: number,
+		Frames: number,
+		Distance: number,
+		Height: number,
+		Side: number?,
+		Beside: boolean?,
+		StopAtTarget: boolean?,
+	}
 	| { Kind: "Blink", At: number, Distance: number?, Behind: boolean? }
 	| { Kind: "Dive", At: number, Speed: number, Forward: number }
 	| { Kind: "Walk", At: number, Frames: number, Speed: number }
+	-- Straight through the air to the target, or to the point in the sights: at most Distance studs, ending Short of it.
+	-- Level: without a target it goes straight ahead instead.
+	| { Kind: "Zip", At: number, Speed: number, Distance: number, Short: number, Exit: number?, Level: boolean? }
+	-- On a cord from the point in the sights (Core/Rope, numbers in Params.Rope), until something ends the move.
+	| { Kind: "Swing", At: number }
 
 export type Phases<T> = { Startup: T?, Active: T?, Recovery: T? }
 
 export type Move = {
 	Name: Text, -- on the button and in the move list
+	Tag: string?, -- instead of the name on the button, where that would be too long to read
 	Hint: string, -- one line for the move list, written to the player
 	Kind: string, -- which behaviour runs it: a shared one (Strike, Projectile, ...) or the character's own
 	Startup: number,
@@ -81,7 +96,10 @@ export type Move = {
 	IFrames: Window?,
 	Evasive: boolean?, -- its i-frames can earn a perfect dodge
 	Air: string?, -- the move used instead when you are off the ground
+	AirJump: boolean?, -- its recovery may be left for the second jump; otherwise that waits until the move is over
 	Again: { Move: string, From: number, To: number }?, -- the same button pressed again inside this window
+	Hold: string?, -- its button still down when the wind-up ends: the move it may turn into (Core/HookChoice)
+	Loose: boolean?, -- any other button, jump and dash included, ends it at once
 	With: { [string]: string }?, -- another button pressed during startup turns it into this move
 	Chain: { From: number, Into: { string } }?, -- on hit, may be cancelled into "M1", "Dash", "Skill" from here
 	Cost: { Eval: number?, HealthShare: number?, Clock: number? }?,
@@ -122,6 +140,7 @@ export type Character = {
 	Colors: { Main: Vec, Accent: Vec, Ink: Vec }, -- 0 to 255
 	Meter: "Eval" | "Score",
 	Passive: { Name: string, Hint: string, Params: { [string]: any } },
+	SecondJump: { Name: string, Hint: string }?, -- what their jump in the air is called; the rules are the same for all
 	M1: { Hits: { [number]: { [string]: any } }?, Shape: Shape?, Hint: string }?, -- changes to Config.Feel.M1
 	Styles: { [string]: { Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
 	Slots: { string }, -- skills 1 to 4

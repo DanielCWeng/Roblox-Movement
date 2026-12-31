@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Signs: the six heads, one per character: what one is known by on the shelf, in lists and on name plates. Hair, headset or
+	Signs: the heads, one per character: what one is known by on the shelf, in lists and on name plates. Hair, headset or
 	alien in the character's colour, the face in ivory; glasses, eyes and moustaches are holes. How to read a drawing: Signs/init.
 ]]
 
@@ -83,4 +83,17 @@ ooooo.oooooo
 ..xx.xx.xx..
 ...xxxxxx...
 ............]],
+	Polgar = [[
+...oooooo...
+..oooooooo..
+.ooooo..ooo.
+.ooo.xxx.oo.
+.oo.xxxxx.o.
+.oo.x.x.x.o.
+.oo.xxxxx.oo
+.ooo.xxx.ooo
+oo.oo...ooo.
+.oooooooooo.
+...oooooo...
+...ooo......]],
 }

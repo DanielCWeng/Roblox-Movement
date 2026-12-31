@@ -7,6 +7,7 @@
 ]]
 
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Cords = require("@game/ReplicatedStorage/Shared/Cords")
 local FightTypes = require("../Fight/FightTypes")
 local MoveBudget = require("./MoveBudget")
 local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
@@ -30,7 +31,7 @@ end
 -- somebody rises along with the fighter they have punched into the air.
 function Push.launch(victim: Fighter, direction: Vector3, launch: Types.Launch, downFrames: number)
 	local path = Paths.throw(launch, workspace.Gravity)
-	MoveBudget.allow(victim, path.Reach + Config.Feel.Ragdoll.LandingSteerStuds)
+	MoveBudget.allow(victim, path.Reach + Config.Feel.Ragdoll.LandingSteerStuds, path.Lift)
 	Puppets.play(victim, path, direction)
 	WallHits.expect(victim, path, direction)
 	if launch.Height < 0 then
@@ -55,9 +56,17 @@ end
 function Push.motion(fighter: Fighter, motion: Types.Motion, direction: Vector3)
 	local path = Paths.of(motion)
 	if path then
-		MoveBudget.allow(fighter, path.Reach)
+		MoveBudget.allow(fighter, path.Reach, path.Lift)
 		Puppets.play(fighter, path, direction)
 	end
+end
+
+-- Along a cord to that place.
+function Push.zip(fighter: Fighter, motion: Types.Motion, to: Vector3, look: Vector3)
+	local from = fighter.Root.Position
+	local path, direction = Cords.zip(motion, from, to, look)
+	MoveBudget.allow(fighter, path.Reach, math.max(0, to.Y - from.Y))
+	Puppets.play(fighter, path, direction)
 end
 
 -- Drops everything that is moving this fighter.

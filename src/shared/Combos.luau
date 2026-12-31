@@ -98,6 +98,23 @@ local Combos: { [string]: { Route } } = {
 			Note = "Then walk away. The bonus is for not attacking.",
 		},
 	},
+	Polgar = {
+		{
+			Name = "No quiet moves",
+			Steps = { "NoQuietMoves", "P1", "P2", "P3", "CrownOff" },
+			Note = "Get round them on the third punch: from behind the R takes seven more.",
+		},
+		{
+			Name = "From far away",
+			Steps = { "HookZip", "P1", "P2", "P3", "P4" },
+			Note = "Hook, tapped. Hold jump on the last punch and swing after them.",
+		},
+		{
+			Name = "Awakened",
+			Steps = { "P1", "P2", "P3", "ThirteenRounds" },
+			Note = "Ten hits for the sheet in one go.",
+		},
+	},
 }
 
 return Combos

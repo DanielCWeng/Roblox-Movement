@@ -59,6 +59,11 @@ return {
 	},
 
 	Click = fight({ { Ids = click, Pitch = 1.6, Volume = 0.6 } }, 40, 0.1),
+	AirJump = fight({
+		{ Ids = click, Pitch = 1.5, Volume = 0.6 },
+		{ Ids = click, Pitch = 2, Volume = 0.45, Delay = 0.05 },
+		{ Ids = swing, Pitch = 2.3, Volume = 0.45, Delay = 0.03 },
+	}, 80, 0.05),
 	M1_1 = fight({ { Ids = swing, Pitch = 1.7, Volume = 0.35, Delay = 0.09 } }),
 	M1_2 = fight({ { Ids = swing, Pitch = 1.85, Volume = 0.35, Delay = 0.09 } }),
 	M1_3 = fight({ { Ids = swing, Pitch = 1.5, Volume = 0.4, Delay = 0.1 } }),

@@ -23,7 +23,11 @@ return function(T)
 					count += if good.Earned then 0 else 1
 				end
 			end
-			T.eq(count, 6)
+			local people = 0
+			for _ in Roster.All do
+				people += 1
+			end
+			T.eq(count, people)
 		end)
 		T.it("gives what is earned for a title of that character, and free", function()
 			for _, good in Config.Goods do

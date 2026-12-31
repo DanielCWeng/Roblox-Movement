@@ -139,9 +139,9 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 - The body is Roblox's blocky R15 with the standard proportions: 5 studs high. The picture shows clothes and outlines, not exact proportions.
 - A costume is built from parts by `client/Characters/<Id>/Costume.luau` and welded on: 25 to 45 parts for clothes and hair as an aim, never more than 120 drawn parts for the whole body with limbs, face and what is in the hands (measured 30-12: 92 to 118, Witty the most), no collision, massless, no shadow for anything under 0.4 studs.
   Beyond 80 studs only its 8 largest parts stay.
-- **The silhouette test:** at 60 studs, all black, everyone must recognise all six. So the headset stands out over the shoulders, the antennae are really
+- **The silhouette test:** at 60 studs, all black, everyone must recognise all seven. So the headset stands out over the shoulders, the antennae are really
   long, Magnus's hand really carries a king.
-- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. All six share the
+- **Faces** are three painted parts: brows, eyes, mouth, moved by the Animator (`Animator.face`: Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut). A brow whose inner end is lower is angry, higher is worried. All seven share the
   eight expressions; `Face.build` gives each their own brows (width, height, tilt), lids and mouth width. The face is never a portrait: who it is, one sees by hair, glasses, beard and clothes.
 - **Hair is the first thing one recognises:** curls are balls (Gotham's tuft, Niemann's mop), waves and strands are turned blocks (Magnus, Hikaru, Fischer, Witty). Give it height or width that shows in black.
 - **Glasses** come from `Model/Glasses`: the eyes are painted on the lenses, so every expression stays readable. A face behind them takes `Glasses.EyeOut` and `Glasses.BrowUp`.
@@ -192,7 +192,7 @@ The top left corner belongs to Roblox (menu button, chat): nothing of ours goes 
 - *A card in the middle* (K.O., result of a duel, trouble) has the picture to itself: HUD, touch buttons and tiles go, the mouse is free.
 - Cards that come by themselves during a fight never take the mouse: they have keys (Y and N, left and right on the D-pad) printed on their tiles.
 
-**The shelf** (`Shared/Booth`). Character select and shop show the figures themselves: all six on a shelf of squares under a lamp, the chosen one a step in front. It stands 2,600 studs over the table, exists only while it is looked at, and takes the light and the camera.
+**The shelf** (`Shared/Booth`). Character select and shop show the figures themselves: all seven on a shelf of squares under a lamp, the chosen one a step in front. It stands 2,600 studs over the table, exists only while it is looked at, and takes the light and the camera.
 
 Status signs sit directly over the health bar, at most four, with a ring of remaining time. Victims of a trade see the tile lie in a box.
 During cutscenes everything goes except subtitles and, for the person who may skip, "hold to skip".

@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Face: brows, eyes and a mouth painted on the round toy head. A costume builds one with its own colours;
-	the Animator changes the expression. Simple marks and never a portrait: six people, one toymaker. Who it is, one sees by
+	the Animator changes the expression. Simple marks and never a portrait: seven people, one toymaker. Who it is, one sees by
 	the hair, the glasses, the beard, and by how the brows usually sit.
 ]]
 
@@ -18,6 +18,7 @@ export type Look = {
 	BrowUp: number?, -- how much higher the brows sit, for glasses
 	Lid: Color3?, -- skin: half-closed eyes, for the bored
 	LidShare: number?, -- how far the lids hang down, 0 to 1
+	Mouth: Color3?, -- ink, if nothing is said
 	MouthWidth: number?,
 	Calm: string?, -- the expression that is worn instead of Calm
 	Radius: number?, -- how far out the mouth sits, for beards
@@ -190,7 +191,7 @@ function Face.build(model: Model, look: Look): { [string]: Instance }
 		FaceEye = IVORY,
 		FacePupil = look.Iris or EBONY,
 		FaceLid = look.Lid or head.Color,
-		FaceMouth = EBONY,
+		FaceMouth = look.Mouth or EBONY,
 		FaceTeeth = IVORY,
 	}
 	local parts: { [string]: Instance } = {}

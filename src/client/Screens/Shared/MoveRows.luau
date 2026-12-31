@@ -1,7 +1,7 @@
 --!strict
 --[[
-	MoveRows: a character's moves as lines one can open: sign, name, key, damage, how long until it is there again; opened,
-	what it does, what its labels mean and what else is on the same key. Used by the character select and the move page.
+	MoveRows: a character's moves as lines one can open: sign, name, what it is for, key, damage, how long until it is there
+	again; opened, how it works, what its labels mean and what else is on the same key. Used by the character select and the move page.
 ]]
 
 local KeyCap = require("../Kit/KeyCap")
@@ -73,7 +73,7 @@ local function lines(character: any, awakened: boolean): { Line }
 			Drawing = Signs.move(character, entry.Id),
 			Button = entry.Button,
 			Name = entry.Name,
-			Small = entry.Style,
+			Small = if entry.Style and entry.Does then `{entry.Style}: {entry.Does}` else entry.Does or entry.Style,
 			Hint = entry.Hint,
 			Damage = entry.Damage,
 			Cooldown = entry.Cooldown,
@@ -220,7 +220,8 @@ function MoveRows.fill(scroll: Instance, options: Options, from: number?)
 			Size = UDim2.new(1, -left - 50 - NUMBERS, 0, 26),
 		})
 		if line.Small then
-			Write.line(row, line.Small, {
+			Write.fit(row, line.Small, 10, {
+				Name = "Does",
 				TextSize = Look.Tiny,
 				TextColor3 = "Quiet",
 				Position = UDim2.new(0, left + 50, 0.5, 4),

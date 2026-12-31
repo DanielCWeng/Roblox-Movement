@@ -8,6 +8,7 @@ return Types.character({
 	Name = { Parody = "Queen Sisters", Real = "Botez Sisters" },
 	Role = "Tag team",
 	Tagline = "Oh no. My queen.",
+	Plays = "Two sisters. A clap swaps places.",
 	Difficulty = 4,
 	Health = 100,
 	Walk = 17,
@@ -19,15 +20,9 @@ return Types.character({
 		Hint = "Jump again in the air: the other one is already under her foot. Ask her how.",
 	},
 	Passive = {
-		Name = "On the Beat",
-		Hint = "A ring closes twice a second. What the little sister lands as it shuts is a quarter harder. A clap starts it anew.",
+		Name = "Tag Team",
+		Hint = "Each sister has her own skills. The clap brings the other one in, and the punches go on where they were.",
 		Params = {
-			BeatSeconds = 0.5,
-			WindowFrames = 5, -- before and after the beat
-			Share = 0.25, -- more damage on it
-			MostExtra = 3,
-			StunFrames = 6, -- and so much longer
-			Moves = { "SoundCheck", "RoundOne" }, -- besides her punches
 			-- Where the one who rests waits: shared/Core/Across.
 			Sister = {
 				Across = 7, -- studs behind whoever they are fighting: a punch reaches that far
@@ -43,21 +38,21 @@ return Types.character({
 	Styles = { -- who is out; the clap changes it
 		Younger = {
 			Name = "Little Sis",
-			Slots = { "SoundCheck", "TheDrop", "RoundOne", "Gambit" },
+			Slots = { "RoundOne", "TheDrop", "SoundCheck", "Gambit" },
 			M1 = { Shape = { Kind = "Box", Size = { 7, 7, 7 }, Offset = { 0, 0, -4 } }, StartupAdd = -1, Guard = 9 },
 		},
 		Elder = {
 			Name = "Big Sis",
-			Slots = { "CardTrick", "TheBluff", "EveryCard", "Gambit" },
+			Slots = { "EveryCard", "TheBluff", "CardTrick", "Gambit" },
 			M1 = { Shape = { Kind = "Box", Size = { 7, 7, 8.6 }, Offset = { 0, 0, -4.8 } }, Guard = 12 },
 		},
 	},
 	Beside = "Elder",
-	Slots = { "SoundCheck", "TheDrop", "RoundOne", "Gambit" },
+	Slots = { "RoundOne", "TheDrop", "SoundCheck", "Gambit" },
 	Special = "Clap",
 	Awakening = {
 		Name = "Both of Us",
-		Hint = "Both are out: you steer one, the other fights along. R changes which. Take turns hitting and all lamps light up.",
+		Hint = "Both are out: you steer one, the other fights along. Take turns hitting: the eighth lamp is a finish of its own.",
 		Slots = { "BothSides", "CatchHer", "Remix", "DoubleGambit" },
 		Special = "YourTurn",
 		Opens = "Awakening",
@@ -117,7 +112,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		SoundCheck = {
 			Name = "Sound Check",
-			Hint = "Three waves out of the decks, in rhythm. The last one pushes.",
+			Does = "Three waves of sound",
+			Hint = "Three waves out of the decks, one after the other. The last one pushes.",
 			Kind = "SoundCheck",
 			Startup = 16,
 			Active = 34,
@@ -143,6 +139,7 @@ return Types.character({
 		},
 		TheDrop = {
 			Name = "The Drop",
+			Does = "Big slow blast around her",
 			Hint = "Everything goes quiet. Then the bass lifts everybody near her off the floor. Be in the air already.",
 			Kind = "TheDrop",
 			Startup = 36,
@@ -167,6 +164,7 @@ return Types.character({
 		},
 		RoundOne = {
 			Name = "Round One",
+			Does = "Three quick punches",
 			Hint = "Slips under a punch, then left, right, hook. She has really been in that ring.",
 			Kind = "Strike",
 			Startup = 14,
@@ -207,7 +205,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		CardTrick = {
 			Name = "Card Trick",
-			Hint = "Three cards that stick to whatever they hit, and go off together on the beat after next. Block then.",
+			Does = "Cards that go off later",
+			Hint = "Three cards that stick to whatever they hit, and go off together a second later. Block then.",
 			Kind = "CardTrick",
 			Startup = 13,
 			Active = 6,
@@ -224,7 +223,7 @@ return Types.character({
 				Speed = 125,
 				Range = 60,
 				Radius = 1.1,
-				Beats = 2, -- until they go off
+				FuseSeconds = 1,
 				MostStuck = 6,
 				-- For each card that sits on somebody, all of them in one blow.
 				PerCard = 3,
@@ -234,13 +233,14 @@ return Types.character({
 		},
 		TheBluff = {
 			Name = "The Bluff",
-			Hint = "A sign goes up. Tower: block it. Horse (pull back for it): step in. Press again and she plays the other one.",
+			Does = "Blow. Press again: a grab",
+			Hint = "A tower on her sign: block it. Press again and the sign turns into a horse, which takes hold of whoever blocks.",
 			Kind = "TheBluff",
 			Startup = 40,
 			Active = 8,
 			Recovery = 20,
 			Cooldown = 15,
-			Again = { Move = "BluffOther", From = 6, To = 32 },
+			Again = { Move = "BluffOther", From = 6, To = 24 },
 			Hit = {
 				Damage = 13,
 				Down = 52,
@@ -253,13 +253,12 @@ return Types.character({
 			},
 			Speed = { Startup = 0.55, Active = 0.2, Recovery = 0.2 },
 			Motion = { { Kind = "Rush", At = 34, Frames = 7, Distance = 10, Exit = 0, StopAtTarget = true } },
-			Labels = { "TWO SIGNS" },
+			Labels = { "WATCH THE SIGN" },
 			Finisher = true,
 			Params = {
 				Range = 20,
 				AimDegrees = 40,
-				DecideAt = 32, -- the frame after which it is what it is
-				TellFrames = 12, -- bluffing, the corner of her mouth gives it away for so long
+				DecideAt = 24, -- the last frame on which the sign can still turn: 16 are left to answer it
 				-- The horse: takes hold of whoever only stands or blocks.
 				Horse = {
 					Damage = 13,
@@ -273,12 +272,11 @@ return Types.character({
 				},
 				SteppedIn = 1.6, -- studs nearer after that frame, of their own will
 				CaughtFrames = 54, -- she has been called: a free hit
-				PullsBack = 0.4, -- of the stick, away from where she looks: the horse
 			},
 		},
 		BluffOther = {
-			Name = "The Bluff (the other one)",
-			Hint = "What she plays isn't what the sign says. Look at her face, not at the sign.",
+			Name = "The Bluff, turned",
+			Hint = "The sign turns into a horse. Whoever still blocks is taken hold of; step in and she stands open.",
 			Kind = "TheBluff",
 			Startup = 40,
 			Active = 8,
@@ -286,14 +284,15 @@ return Types.character({
 		},
 		EveryCard = {
 			Name = "Everything",
-			Hint = "Both hands full, thrown at once. The less health she has, the harder it is, but that only once until you fall.",
-			Kind = "EveryCard",
+			Does = "All cards at once, close",
+			Hint = "Both hands full of cards, all thrown at once, right in their face.",
+			Kind = "Strike",
 			Startup = 24,
 			Active = 8,
 			Recovery = 26,
 			Cooldown = 16,
 			Hit = {
-				Damage = 9,
+				Damage = 14,
 				Down = 54,
 				Stop = 11,
 				Guard = 35,
@@ -307,8 +306,6 @@ return Types.character({
 			Params = {
 				Range = 18,
 				AimDegrees = 40,
-				Most = 13, -- more damage, at FullAt of her health or less
-				FullAt = 0.25,
 			},
 		},
 		----------------------------------------------------------------------------------------
@@ -316,6 +313,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Gambit = {
 			Name = "The Gambit",
+			Does = "Thrown queen, very hard",
 			Hint = "They throw the queen, bigger than they are. Nothing hits harder. Miss, and anybody can throw her back.",
 			Kind = "Gambit",
 			Startup = 34,
@@ -357,41 +355,33 @@ return Types.character({
 		},
 		Clap = {
 			Name = "Clap",
-			Hint = "One clap and the sisters change places. Keep it held and you change places with them instead.",
+			Does = "Swap places with them",
+			Hint = "One clap: you and they change places, and the other sister goes on. Nobody in sight: only the sisters change.",
 			Kind = "Clap",
 			Startup = 4,
-			Active = 9,
+			Active = 6,
 			Recovery = 3,
-			Cooldown = 5,
+			Cooldown = 6,
 			Speed = { Startup = 1, Active = 1, Recovery = 1 },
 			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
-			Labels = { "HOLD" },
 			Params = {
 				CutsInto = { "Hit" },
-				Held = "ClapOther",
-				HoldFrames = 9, -- let go before this and it is only the sisters
-				ChangeFrames = 10, -- what a quick tap takes in all; the routes in shared/Combos count with it
-				InTimeCooldown = 2.5, -- clapped as the ring shut
+				ChangeFrames = 11, -- what it takes in all, close by; the routes in shared/Combos count with it
 				Range = 40,
 				AimDegrees = 22,
+				-- From the clap until they change places: the farther, the longer they have to dodge out of the ring.
+				Near = 12,
+				NearFrames = 4,
+				FarFrames = 34,
+				AloneCooldown = 3, -- nobody in sight: only the sisters change
 			},
-		},
-		ClapOther = {
-			Name = "Clap (with them)",
-			Hint = "A ring under both of you first, then you stand where they stood. A dodge at the right moment stays put.",
-			Kind = "ClapOther",
-			Startup = 34,
-			Active = 2,
-			Recovery = 9,
-			Speed = { Startup = 0.5, Active = 0.5 },
-			Facing = { Startup = "Target", Active = "Target", Recovery = "Target" },
-			Params = { Range = 46, AimDegrees = 40, Cooldown = 12 },
 		},
 		----------------------------------------------------------------------------------------
 		-- Awakened: both are out
 		----------------------------------------------------------------------------------------
 		BothSides = {
 			Name = "From Both Sides",
+			Does = "Both sisters at once",
 			Tag = "Both Sides",
 			Hint = "One from the front, one from behind, and both arrive at once. A block only helps on one side: get out.",
 			Kind = "BothSides",
@@ -420,6 +410,7 @@ return Types.character({
 		},
 		CatchHer = {
 			Name = "Catch Her!",
+			Does = "Throws her sister",
 			Hint = "Throws her sister at them. She lands on her feet, and right beside them. Block it, or step aside.",
 			Kind = "CatchHer",
 			Startup = 22,
@@ -435,6 +426,7 @@ return Types.character({
 		},
 		Remix = {
 			Name = "Remix",
+			Does = "Four rings, jump them",
 			Hint = "Four beats, four rings of sound over the floor, with cards riding on them. Jump every one.",
 			Kind = "Remix",
 			Startup = 26,
@@ -458,12 +450,14 @@ return Types.character({
 				From = 3,
 				To = 26, -- studs
 				Frames = 26, -- a ring takes from there to there
+				EverySeconds = 0.5,
 				Thick = 2.4,
 				JumpGraceSeconds = 0.25,
 			},
 		},
 		DoubleGambit = {
 			Name = "Double Gambit",
+			Does = "Two thrown queens",
 			Hint = "A queen each, one after the other and from two places. If both miss, both can come back.",
 			Kind = "DoubleGambit",
 			Startup = 34,
@@ -499,23 +493,25 @@ return Types.character({
 		},
 		YourTurn = {
 			Name = "Your Turn",
-			Hint = "Now you are the other one. Held, you change places with them.",
+			Does = "Swap places with them",
+			Hint = "The same clap: you are the other one now, and you stand where they stood.",
 			Kind = "Clap",
 			Startup = 4,
-			Active = 9,
+			Active = 6,
 			Recovery = 3,
-			Cooldown = 2.4,
+			Cooldown = 4,
 			Speed = { Startup = 1, Active = 1, Recovery = 1 },
 			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
-			Labels = { "HOLD" },
 			Params = {
 				CutsInto = { "Hit" },
-				Held = "ClapOther",
-				HoldFrames = 9,
-				ChangeFrames = 10,
-				InTimeCooldown = 1.2,
+				ChangeFrames = 11, -- what it takes in all, close by; the routes in shared/Combos count with it
 				Range = 40,
 				AimDegrees = 22,
+				-- From the clap until they change places: the farther, the longer they have to dodge out of the ring.
+				Near = 12,
+				NearFrames = 4,
+				FarFrames = 34,
+				AloneCooldown = 2, -- nobody in sight: only the sisters change
 			},
 		},
 		Domain = {
@@ -554,7 +550,6 @@ return Types.character({
 		TheDrop = "Wait for it...",
 		BluffCalled = "Okay, that was obvious.",
 		BluffLied = "You believed the sign?",
-		EveryCard = "Everything I have!",
 		CatchHer = "Catch!",
 		BothSides = "Left. No, my left!",
 		SisterDown = "Get up, get up!",
@@ -587,7 +582,12 @@ return Types.character({
 	},
 	Titles = {
 		{ Id = "OhNoMyQueen", Name = "Oh No. My Queen.", Task = "Miss with The Gambit 50 times", Goal = 50 },
-		{ Id = "InTime", Name = "In Time", Task = "Clap on the beat 100 times", Goal = 100 },
+		{
+			Id = "TradingPlaces",
+			Name = "Trading Places",
+			Task = "Change places with an opponent 100 times",
+			Goal = 100,
+		},
 		{
 			Id = "NobodySaw",
 			Name = "Nobody Saw It Coming",

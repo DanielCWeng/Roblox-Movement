@@ -34,7 +34,7 @@ the way of somebody who isn't listening, and he never does anything that isn't c
 - **Dashes:** he is seen through a gap, as if a door had closed in between, with one frame of plain white edge. The faint copy that every
   dash leaves (the sign for "can't be hit") stays: without it nobody could read his dash.
 - **M1 with the Bishop** (a long thin brass-edged blade shaped like a bishop's slit): 1 a straight cut, 2 back, 3 a diagonal, 4 a lunge through them.
-  **With the Rook** (a short square hammer): 1 a short hook, 2 elbow, 3 the block on the shoulder, 4 a two-handed swing.
+  **With the Rook** (a rook of iron on a chain): 1 and 2 swing it out in front of him, 3 brings it over the shoulder, 4 lets it go all the way round him.
 - **Block:** the briefcase. Parry: he opens it, the blow goes in, he shuts it.
 
 ## Numbers
@@ -47,11 +47,11 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Best by Test** `BestByTest` | 13 / 9 / 16 | 11 | stun 44, pushed 6 | block, guard 28 | 12 s | moves 26; finisher |
-| 2 | **Long Diagonal** `LongDiagonal` | 20 / 14 / 18 | 6 + 7 | down 46, 12 away, 4 up | block, guard 38 | 14 s | finisher |
+| 2 | **Long Diagonal** `LongDiagonal` | 20 / 14 / 18 | 6 + 8 | down 46, 12 away, 4 up | block, guard 38 | 14 s | finisher |
 | 3 | **The Queen** `TheQueen` | 18 / 1 / 18 | 11 | stun 50, pushed 8 | block, guard 35, no parry | 16 s | finisher |
 | 4 | **The Back Room** `BackRoom` | 10 / 34 / 10 | - | - | - | 18 s | i-frames 11 to 40 |
-| Rook 1 | **Back Rank** `BackRank` | 16 / 26 / 18 | 4 + 5 | down 44, 8 away, 3 up | block, guard 35 | 14 s | armour 12 to 42 (1 hits); moves 32 |
-| Rook 2 | **Crush the Mind** `CrushTheMind` | 24 / 5 / 20 | 12 | down 46, slammed down, Tilted | breaks block | 15 s | finisher |
+| Rook 1 | **Back Rank** `BackRank` | 20 / 22 / 16 | 4 + 8 | down 52, 24 away, 6 up | can't block | 14 s | finisher |
+| Rook 2 | **Crush the Mind** `CrushTheMind` | 26 / 5 / 20 | 12 | down 46, slammed down | breaks block | 15 s | finisher |
 | R | **Swap Piece** `SwapPiece` | 14 / 1 / 4 | - | - | - | 4 s | - |
 | awake 1 | **Best, Best, Best** `BestAndBest` | 10 / 11 / 13 | 6 | stun 44 | block, guard 22 | 12 s | moves 22; finisher |
 | awake 2 | **Fortress Breaker** `FortressBreaker` | 24 / 8 / 20 | 16 | down 56, 22 away, 5 up | breaks block | 14 s | armour 10 to 32 (2 hits); moves 16; finisher |
@@ -61,16 +61,14 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | follow-up | **The Queen (again)** `AfterTheQueen` | 8 / 5 / 16 | 6 | down 44, 10 away, 5 up | block, guard 20 | - | i-frames 4 to 8; finisher |
 | follow-up | **Best, Best, Best (second)** `BestAgain` | 9 / 11 / 13 | 6 | stun 44 | block, guard 22 | - | moves 22; finisher |
 | follow-up | **Best, Best, Best (third)** `BestLast` | 10 / 11 / 15 | 6 | down 50, 14 away, 4 up | block, guard 22 | - | moves 22; finisher |
-| follow-up | **The Poisoned Pawn (locked in)** `LockedIn` | 0 / 52 / 10 | - | - | - | - | - |
-| follow-up | **The Poisoned Pawn** `PoisonedPawn` | 22 / 10 / 18 | 19 | down 58, 16 away, 6 up | block, guard 45 | - | moves 28; finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 34 | 7 | Bishop all the way. |
-| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 33 | 12 | The swap takes two frames right after a hit. The hammer needs every one that is left. |
+| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 35 | 7 | Bishop all the way. |
+| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 33 | 12 | The swap takes two frames right after a hit. The slam needs every one that is left. |
 <!-- /numbers -->
 
-M1s with the Rook: +1 damage, +2 frames wind-up, guard 18 instead of 8, reach 6.5 instead of 9.
+M1s with the Rook: +2 frames wind-up, reach 11 instead of 9, guard 12 instead of 8, and the last one hits everybody within 9.5 studs around him.
 
 ## The moves
 
@@ -78,10 +76,9 @@ M1s with the Rook: +1 damage, +2 frames wind-up, guard 18 instead of 8, reach 6.
 |---|---|---|---|---|
 | **Swap Piece** | The case clicks open and shut | One piece in, the other out | Two latch clicks. Right after a hit: one click, a white edge round him, the cooldowns tick down | The HUD tile turns over like a card |
 | **Best by Test** (Bishop) | Blade back, body one straight diagonal | A lunge, 26 studs in nine frames | One thin white line, no sparks: the picture is cut and closes again | He stands with his back to them, blade down |
-| **Long Diagonal** (Bishop) | Draws a slow diagonal in the air | Two cuts crossing 20 studs out | An X of white lines on the floor, with a gap of a few studs between the two cuts | The lines stay as scratches |
-| **The Poisoned Pawn** (Long Diagonal, held) | A small white pawn stands 25 studs away, for nothing. A thin line runs to it, he goes down low behind his blade | One lunge, 28 studs, 19 damage: the pawn flies, one long white cut with another across it | If he has met nobody: **locked in**. Three dark pawns come up, two around his blade and one behind him. He tugs three times and stumbles free after about a second |
-| **Back Rank** (Rook) | Hammer low, shoulder in | Whoever he meets comes along on the same curve: 4 damage at the first touch, 5 when he lets go. Only a wall stops it, and then it is 11 instead of the 5 | Floorboards rattle; at the wall a flat hard knock, `!!` | A square dent in the wall |
-| **Crush the Mind** (Rook) | Hammer over the head, both hands, long pause | Straight down on the guard | Guard bursts into wooden splinters; the crooked crown of Tilted appears | He breathes out |
+| **Long Diagonal** (Bishop) | Draws a slow diagonal in the air | Two cuts crossing 20 studs out; the second one knocks down | An X of white lines on the floor, with a gap of a few studs between the two cuts | The lines stay as scratches |
+| **Back Rank** (Rook) | The rook turns twice over his head, the chain hums | It flies 30 studs. Whoever it catches is pulled in and gets his shoe: 4, then 8 | The chain is a straight line for as long as it holds; one flat hard knock | They fly the way they came from. A miss: he has to haul it in |
+| **Crush the Mind** (Rook) | The rook goes up behind him, both hands, long pause | The whole chain comes down in front of him, 22 studs of it | Guard bursts into wooden splinters, a crack runs along under the chain | He breathes out |
 | **The Queen** | Looks at his queen, then lets her go | She flies like a spear and stays in whatever she hits | One bell note | She stands there, 1.5 s |
 | **again** (3 once more, while she stands) | Is behind whoever she hit, or where she landed | Turns once with her in his hand | Seven small checks as ticks | |
 | **The Back Room** | A door stands beside him. He opens it, goes in, closes it | A knock. Another door, behind them | No sound at all between the doors except a corridor hum. The knock comes 16 frames before he does: that is the tell. With nobody in sight the second door stands 20 studs ahead of him | The door falls flat like a stage set |
@@ -91,7 +88,7 @@ M1s with the Rook: +1 damage, +2 frames wind-up, guard 18 instead of 8, reach 6.
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
 | **Best, Best, Best** | As before, faster | Up to three lunges, each with its own press while the one before runs out; they go through people, so that he can turn and come back | Three white lines that form a triangle, a square, whatever you drew | They close one by one |
-| **Fortress Breaker** | Sets the hammer on the floor, drags it | Through guard, wall and all | The breakable behind them goes too. Heavy shake | A straight row of rubble |
+| **Fortress Breaker** | Sets the rook on the floor, drags it by its chain | Through guard, wall and all | The breakable behind them goes too. Heavy shake | A straight row of rubble |
 | **Windmill** | Throws the queen away over his shoulder | Bishop and Rook turn around him: check, check, check. The last one leaves them **Shuffled** | A `+` badge per hit, ticks like a clock being slapped by both sides | He catches the queen |
 | **No Cameras** | Puts a hand over the lens (the screen edge darkens for everyone near) | Gone for 2.5 s or until his next hit lands, which does 6 more. While he strikes he is a shadow, so that there is something to block. He himself sees himself half | Lamps within 30 studs click off. Steps go on, and dust shows where | The lamps come back when he hits |
 | **The Empty Chair** (G) | Looks at his watch, turns away, leaves | See the scene | Leaves them with 1 health, never kills | The chair turns until somebody touches it |
@@ -102,19 +99,6 @@ M1s with the Rook: +1 damage, +2 frames wind-up, guard 18 instead of 8, reach 6.
 - **No board of his own.** Domains can't find him for 12 s after he enters, then work at half strength. From outside he can open a door in
   the shell. Around his feet is always a circle of plain wooden floor, four studs, whatever world he stands in.
 - **Walking in** through the shell leaves a door in it that shuts behind him; from the twentieth on he has the title Back Room.
-- **Outnumbered** he gets better: 6 % more damage for each further enemy within 30 studs, at most 18 %.
-- **Twenty in a Row:** every move that lands is a stroke of chalk and makes the next one 1 % harder, twenty at most. One stroke for a move,
-  however often it hits. The first health he loses, to whomever, wipes the slate, and so do 15 seconds without a hit. A small
-  slate above his meter shows it, in gates of five; it isn't there while there is nothing on it. The others see the gates beside his
-  head for a moment with every fifth stroke, and see them go when they wipe them. It was paid for: being outnumbered gave 8 %
-  and 24 % before, the last blow of the Windmill 6 instead of 4.
-
-### The Poisoned Pawn
-
-Long Diagonal with the button still down in frame 13 of its wind-up. That is 7 frames before the first cut, so that everybody's screen has turned to
-the other move before there is anything to see of this one. In total 35 frames to the blow instead of 20, along a line one can
-see: sidestep it, or block it, it doesn't break a guard. A block, a parry and an armour count as somebody; only thin air (and a dodge)
-locks him in, 62 frames without any defence. Bots hold it about one time in three. Code: `server/Characters/Fischer/Diagonal`.
 
 ### Shuffled
 
@@ -153,7 +137,6 @@ inside; later ones are a door, a step and one second of nothing.
 
 - **With him:** hit, swap, hit. The swap is the whole character: after every hit it is free and it shortens everything else. Bishop to start, Rook to
   finish. Look for domains to walk into.
-- **Hold Long Diagonal** only when they have just spent their dash, or are busy with somebody else. It is the hardest hit he has before he awakens and the dearest miss.
-- **Against him:** listen. Shoes, latch, knock. He has no way out except the Back Room, so keep count of it. Don't gather around him. A white pawn on the floor means: step aside, and then hit him.
-  Any scratch wipes his slate.
+- **The Rook** is for somebody who keeps away or blocks: 1 fetches them, 2 opens them.
+- **Against him:** listen. Shoes, latch, knock. He has no way out except the Back Room, so keep count of it. Don't gather around him. When you hear the chain turn, step out of the line.
 - **Shift lock:** the Back Room takes whoever is nearest to the middle of the screen; the second half of The Queen always faces her.

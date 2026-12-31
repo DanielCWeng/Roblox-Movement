@@ -124,7 +124,6 @@ return {
 		local memory, rules = domain.Memory, domain.Params
 		memory.State, memory.Left = "Dark", rules.Path.FirstAfterSeconds - rules.Path.WarnSeconds
 		memory.Angle = random:NextNumber(0, 2 * math.pi)
-		domain.Owner.Memory.InForest = true
 		for _, fighter in table.clone(domain.Inside) do
 			Hits.hurt(fighter, rules.OpenDamage * domain:Affects(fighter), "Domain", false, domain.Owner)
 		end
@@ -152,7 +151,5 @@ return {
 		local share = if victim == domain.Owner then 1 else domain:Affects(victim)
 		blow.Damage *= 1 + (domain.Params.Wrong - 1) * share
 	end,
-	Closed = function(domain)
-		domain.Owner.Memory.InForest = nil
-	end,
+	Closed = function(domain) end,
 } :: FightTypes.DomainRules

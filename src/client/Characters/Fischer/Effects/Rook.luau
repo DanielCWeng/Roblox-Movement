@@ -1,155 +1,169 @@
 --!strict
--- Back Rank and Crush the Mind: floorboards, a square dent, and splinters.
+-- Everything with the Rook on its chain: the wide punches, Back Rank (out, and back with somebody) and Crush the Mind.
 
-local Body = require("./Body")
+local Chain = require("../Chain")
 local ClientTypes = require("../../../ClientTypes")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
-local Ink = require("../../../Fx/Ink")
 local Look = require("../Look")
 local Paper = require("../../../Fx/Paper")
-local Pool = require("../../../Fx/Pool")
 local Sounds = require("../../../Sound/Sounds")
-local Timeline = require("../../../Fx/Timeline")
+local Swings = require("../../../Moves/Swings")
 
 type Cue = ClientTypes.Cue
-
-local BOARD_EVERY = 2.2 -- studs of his way
-local BOARD_JUMP = 0.34 -- seconds
 
 local random = Random.new()
 
 local Rook = {}
 
--- A board under his feet jumps and falls back: laid across the way he runs.
-function Rook.rattle(at: Vector3, look: Vector3)
-	local height = Paper.floor(at, 8)
-	if not height then
-		return
+------------------------------------------------------------------------------------------------
+-- Punches
+------------------------------------------------------------------------------------------------
+
+-- A broad grey piece of air, as far out as the weight flies.
+local ARC: Swings.Style = { Color = Look.Grey, Core = Look.White, Radius = 9, Width = 1.7, Seconds = 0.22 }
+local OUT, SWEEPS, BACK = 4, 7, 5 -- frames: until the chain is long, for the way round, and home again
+
+-- The weight at the end of the chain goes round on the arc that the air shows.
+function Rook.swing(cut: Swings.Cut): ClientTypes.Effect
+	local arc = Swings.strike(ARC, cut)
+	return function(cue)
+		task.spawn(arc, cue)
+		local root = cue.Body.Root
+		cue:Wait(math.max(0, (if cue.Move then cue.Move.Startup else 14) - OUT))
+		Chain.out(cue, OUT + SWEEPS + BACK, function(frame)
+			local share = Look.share(frame, 0, OUT + SWEEPS)
+			local long = Look.smooth(Look.share(frame, 0, OUT))
+				- Look.smooth(Look.share(frame, OUT + SWEEPS, OUT + SWEEPS + BACK))
+			local angle = math.rad(cut.From + (cut.To - cut.From) * share)
+			local reach = 1.5 + ((cut.Radius or ARC.Radius) - 1.5) * long
+			return (Swings.plane(root.CFrame, cut) * CFrame.Angles(0, angle, 0) * CFrame.new(0, 0, -reach)).Position
+		end)
 	end
-	local boards = {}
-	for side = -1, 1, 2 do
-		table.insert(boards, {
-			Part = Pool.take("Block", Vector3.new(3, 0.22, BOARD_EVERY * 0.82), Pool.Away, {
-				Color = Look.Wood:Lerp(Look.Ink, random:NextNumber(0, 0.3)),
-				Material = Enum.Material.WoodPlanks,
-			}),
-			At = CFrame.lookAlong(Vector3.new(at.X, height + 0.06, at.Z), look) * CFrame.new(1.6 * side, 0, 0),
-			High = random:NextNumber(0.7, 1.3),
-			Tip = -side * random:NextNumber(0.25, 0.5),
-		})
-	end
-	Timeline.add(BOARD_JUMP * 1.7, function(t)
-		local now = t * 1.7
-		local up = if now < 1 then 4 * now * (1 - now) else 0
-		for _, board in boards do
-			board.Part.CFrame = board.At * CFrame.new(0, board.High * up, 0) * CFrame.Angles(0, 0, board.Tip * up)
-			board.Part.Transparency = math.clamp((now - 1.2) / 0.5, 0, 1)
-		end
-	end, function()
-		for _, board in boards do
-			Pool.give(board.Part)
-		end
-	end)
 end
+
+------------------------------------------------------------------------------------------------
+-- Back Rank
+------------------------------------------------------------------------------------------------
+
+local CIRCLES, HIGH, WIDE = 3, 3.4, 3.2 -- turns over his head; studs over the middle of his body, and to each side
+local THROWN = 5 -- frames before the contact at which it leaves
+local FAR = 30 -- studs: as far as the move reaches
+local HOLDS = 9 -- frames it stays out before it goes back alone
+local HOME = 14 -- frames back
+local LETS_GO = 18 -- frames after the catch: they come of themselves by now
+
+local caught: { [any]: { Root: BasePart, At: number } } = setmetatable({}, { __mode = "k" }) :: any
 
 local function backRank(cue: Cue)
-	local body, move = cue.Body, cue.Move
-	local startup = if move then move.Startup else 16
-	cue:Wait(5)
-	Fx.dust(Hands.feet(body), 2.5)
-	cue:Wait(startup - 6)
-	Body.ribbon(cue, "Right", 8)
-	local last = body.Root.Position
-	local active = if move then move.Active else 26
-	cue.Maid:Add(Hands.draw(body, active, function()
-		local now = body.Root.Position
-		local way = now - last
-		if way.Magnitude >= BOARD_EVERY then
-			last = now
-			local look = Look.flat(body.Root.CFrame.LookVector)
-			Rook.rattle(Hands.feet(body) - look, look)
-			Fx.streaks(CFrame.lookAlong(now - look * 1.5, -look), 1, 5, Look.Ivory)
-			Sounds.play("Boards", now, { Character = "Fischer" })
+	local body = cue.Body
+	local root = body.Root
+	local startup = if cue.Move then cue.Move.Startup else 20
+	caught[body] = nil
+	local ends = Vector3.zero
+	Chain.out(cue, startup + HOLDS + HOME, function(frame)
+		local thrown = startup - THROWN
+		if frame < thrown then
+			local angle = -2 * math.pi * CIRCLES * (frame / thrown) ^ 1.3
+			local wide = WIDE * Look.smooth(frame / 6)
+			ends = root.Position
+				+ Vector3.new(0, HIGH, 0)
+				+ root.CFrame:VectorToWorldSpace(Vector3.new(math.sin(angle) * wide, 0, math.cos(angle) * wide))
+			return ends
 		end
-	end))
+		local far = (root.CFrame * CFrame.new(0, 0.4, -FAR)).Position
+		if frame < startup then
+			return ends:Lerp(far, Look.share(frame, thrown, startup) ^ 1.6)
+		end
+		local one = caught[body]
+		local to = if one then one.Root.Position + Vector3.new(0, 0.6, 0) else far
+		local goesHome = if one then LETS_GO else HOLDS
+		local home = (root.CFrame * CFrame.new(1.3, 0, -0.5)).Position
+		return to:Lerp(home, Look.smooth(Look.share(frame, startup + goesHome, startup + HOLDS + HOME)))
+	end, 1.4)
+	for turn = 1, CIRCLES do
+		Sounds.play("ChainTurns", root, { Character = "Fischer", Pitch = 0.9 + 0.12 * turn })
+		cue:Wait((startup - THROWN) / CIRCLES)
+	end
+	Fx.dust(Hands.feet(body), 3)
+	cue:Wait(THROWN)
+	-- The line it flew along: whoever was missed by it sees where it went.
+	Fx.streaks(root.CFrame * CFrame.new(0, 0.4, -4), 5, 24, Look.White)
 end
 
-local DENT = 5.4 -- studs
-local DENT_STAYS = 3.5
-
--- At: on the wall, looking away from it. A square, and a square in it, as deep as he is stubborn.
-local function backRankWall(cue: Cue)
-	local at = cue.Data.At or cue.At
-	local shapes = {}
-	for i = 1, 3 do
-		shapes[i] = Ink.frame({ Color = Look.Ink:Lerp(Look.Grey, (i - 1) * 0.22) })
+-- The first touch is the catch, the second the shoe.
+local function backRankHit(cue: Cue)
+	local body, victim = cue.Body, cue.Victim
+	if not victim then
+		return
 	end
-	local slabs = {}
-	for i = 1, 8 do
-		local side = CFrame.Angles(0, 0, math.pi / 2 * (i % 4))
-		slabs[i] = {
-			Part = Pool.take("Block", Vector3.new(random:NextNumber(1.2, 2), 0.9, 0.3), Pool.Away, {
-				Color = Look.Grey:Lerp(Look.Ink, random:NextNumber(0.1, 0.5)),
-			}),
-			At = side
-				* CFrame.new((i % 2 - 0.5) * DENT * 0.5, DENT / 2, -0.12)
-				* CFrame.Angles(math.rad(random:NextNumber(24, 44)), 0, random:NextNumber(-0.2, 0.2)),
-		}
+	if not caught[body] then
+		caught[body] = { Root = victim.Root, At = 0 }
+		Fx.star(victim.Root.Position + Vector3.new(0, 0.6, 0), 3.4, Look.White)
+		Sounds.play("ChainCatches", victim.Root, { Character = "Fischer" })
+		cue:Wait(6)
+		-- What they leave on the floor while they come.
+		for _ = 1, 4 do
+			Fx.dust(Hands.feet(victim), 2.6)
+			cue:Wait(3)
+		end
+	else
+		caught[body] = nil
+		local look = Look.flat(cue.At.LookVector)
+		local at = victim.Root.Position
+		Fx.ring(CFrame.lookAlong(at, look), 11, 0.22, Look.White)
+		Fx.streaks(CFrame.lookAlong(at, look), 9, 16, Look.Ivory)
+		Fx.dust(Hands.feet(body) + look * 2, 5)
+		Sounds.play("Shoe", at, { Character = "Fischer" })
 	end
-	Timeline.add(DENT_STAYS, function(t)
-		local now = t * DENT_STAYS
-		local grown = math.min(1, now / 0.06)
-		local gone = math.clamp((now - DENT_STAYS + 0.5) / 0.5, 0, 1)
-		for i, shape in shapes do
-			shape.Place(at * CFrame.new(0, 0, -0.03 * i), DENT * grown * (1 - 0.3 * (i - 1)), 0.46 - 0.1 * i)
-			shape.Fade(gone)
-		end
-		for _, slab in slabs do
-			slab.Part.CFrame = at * CFrame.new(0, 0, gone * 0.6) * slab.At
-		end
-	end, function()
-		for _, shape in shapes do
-			Ink.release(shape)
-		end
-		for _, slab in slabs do
-			Pool.give(slab.Part)
-		end
-	end)
-	Fx.debris(at.Position, 16, 22)
-	Fx.squares(at, 8, 14, Look.Ivory)
-	Fx.ring(at, 13, 0.2, Look.White)
-	Fx.badge(cue.Body, "Brilliant")
-	Sounds.play("WallKnock", at.Position, { Character = "Fischer" })
 end
 
 ------------------------------------------------------------------------------------------------
 -- Crush the Mind
 ------------------------------------------------------------------------------------------------
 
-local function headOfTheHammer(cue: Cue): Vector3
-	return (Hands.limb(cue.Body, "RightHand").CFrame * CFrame.new(0, -0.6, -1.4)).Position
+local LONG, WIDTH = 22, 6 -- studs: the strip of floor that it comes down on
+local UP = 11 -- studs over the middle of his body
+local LIES = 10 -- frames
+local DENTS = 4
+
+local function strip(cue: Cue): CFrame
+	return CFrame.lookAlong(Hands.feet(cue.Body), Look.flat(cue.Body.Root.CFrame.LookVector))
 end
 
 local function crushTheMind(cue: Cue)
-	local body, move = cue.Body, cue.Move
-	local startup = if move then move.Startup else 24
-	-- All the way up, and there it waits: a square on the floor says where it comes down.
+	local body = cue.Body
+	local root = body.Root
+	local startup = if cue.Move then cue.Move.Startup else 26
+	Chain.out(cue, startup + LIES + HOME, function(frame)
+		-- Up behind his shoulder, over, and down: the angle from straight ahead.
+		local up = Look.smooth(Look.share(frame, 2, 14))
+		local down = Look.share(frame, startup - 5, startup) ^ 1.8
+		local angle = math.rad(100 - 104 * down)
+		local reach = 1.5 + (UP - 1.5) * up + (LONG - 2 - UP) * down
+		local home = 1 - Look.smooth(Look.share(frame, startup + LIES, startup + LIES + HOME))
+		return (root.CFrame * CFrame.Angles(angle, 0, 0) * CFrame.new(0, 0, -math.max(1.5, reach * home))).Position
+	end, 0.5)
 	cue:Wait(8)
-	local ahead = CFrame.lookAlong(Hands.feet(body), Look.flat(body.Root.CFrame.LookVector)) * CFrame.new(0, 0, -4)
-	cue.Maid:Add(Fx.square(ahead, 6, (startup - 8) / 60, Look.White, { Hold = 0.05 }))
-	cue:Wait(4)
-	Fx.star(headOfTheHammer(cue), 2.6, Look.White)
-	cue:Wait(startup - 12 - 5)
-	Body.ribbon(cue, "Right", 10)
+	-- A strip on the floor says where it comes down.
+	for i = 1, DENTS do
+		local at = strip(cue) * CFrame.new(0, 0, -LONG * (i - 0.5) / DENTS)
+		cue.Maid:Add(Fx.square(at, WIDTH - 0.6, (startup - 8) / 60, Look.White, { Hold = 0.05 }))
+	end
+	cue:Wait(startup - 13)
+	Fx.star((root.CFrame * CFrame.new(0, UP, 1)).Position, 3.4, Look.White)
 	cue:Wait(5)
-	local feet = CFrame.lookAlong(Hands.feet(body), Look.flat(body.Root.CFrame.LookVector)) * CFrame.new(0, 0, -4)
-	Fx.crack(feet.Position, 6)
-	Fx.dust(feet.Position, 6)
-	Fx.ring(Fx.down(feet.Position + Vector3.new(0, 0.3, 0)), 13, 0.24, Look.Ivory)
-	Fx.debris(feet.Position, 10, 18, Look.Wood)
-	cue:Wait(14)
-	Fx.dust(body.Root.Position + body.Root.CFrame.LookVector, 1.6) -- and out with the breath
+	local floor = strip(cue)
+	for i = 1, DENTS do
+		local at = floor * Vector3.new(0, 0, -LONG * (i - 0.5) / DENTS)
+		local isEnd = i == DENTS
+		Fx.crack(at, if isEnd then 9 else 5)
+		Fx.dust(at, if isEnd then 7 else 4)
+		Fx.debris(at, if isEnd then 12 else 4, if isEnd then 22 else 13, Look.Wood)
+	end
+	local far = floor * Vector3.new(0, 0.3, 2 - LONG)
+	Fx.ring(Fx.down(far), 15, 0.26, Look.Ivory)
+	Sounds.play("ChainLands", far, { Character = "Fischer" })
 end
 
 -- The guard was made of wood.
@@ -171,8 +185,12 @@ local function crushTheMindHit(cue: Cue)
 end
 
 Rook.Effects = {
+	["M1_1:Rook"] = Rook.swing({ Up = 0.6, Roll = 5, From = -120, To = 80 }),
+	["M1_2:Rook"] = Rook.swing({ Up = 0.8, Roll = -8, From = 110, To = -95 }),
+	["M1_3:Rook"] = Rook.swing({ Up = 0.6, Roll = 82, From = 120, To = -30 }),
+	["M1_4:Rook"] = Rook.swing({ Up = 0.5, Roll = 0, From = -170, To = 190 }),
 	BackRank = backRank,
-	BackRankWall = backRankWall,
+	BackRankHit = backRankHit,
 	CrushTheMind = crushTheMind,
 	CrushTheMindHit = crushTheMindHit,
 }

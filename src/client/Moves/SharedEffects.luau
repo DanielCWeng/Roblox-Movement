@@ -219,7 +219,6 @@ return {
 
 	StatusZugzwang = mark(COLORS.Ivory),
 	StatusPinned = mark(COLORS.Brass),
-	StatusTilted = mark(COLORS.Flag),
 	StatusSlowed = mark(COLORS.Sky),
 	StatusMisfire = mark(COLORS.Ink),
 	StatusTraded = mark(COLORS.Maple),

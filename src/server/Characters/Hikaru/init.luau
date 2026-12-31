@@ -6,9 +6,8 @@ local Awakenings = require("../Fight/Awakenings")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local FightTypes = require("../Fight/FightTypes")
 local Hyperbullet = require("@self/Hyperbullet")
-local KingLaunch = require("@self/KingLaunch")
-local KingToss = require("@self/KingToss")
 local KingWalk = require("@self/KingWalk")
+local Kings = require("@self/Kings")
 local MouseSlip = require("@self/MouseSlip")
 local OnePlusZero = require("@self/OnePlusZero")
 local Pace = require("../Body/Pace")
@@ -24,13 +23,12 @@ local AWAKE: any = Characters.get("Hikaru").Awakening.Params
 
 local Kit: FightTypes.Kit = {
 	Moves = {
-		Takes = Takes.run,
-		TakesBehind = Takes.behind,
-		KingToss = KingToss.run,
+		Takes = Takes,
+		TossBehind = Kings.behind,
 		Premove = Premove,
 		HikaruKingWalk = KingWalk,
 		ArrowStorm = ArrowStorm,
-		KingLaunch = KingLaunch,
+		KingLaunch = Kings.throw,
 		Hyperbullet = Hyperbullet,
 		MouseSlip = MouseSlip,
 	},
@@ -44,10 +42,7 @@ local Kit: FightTypes.Kit = {
 		OnePlusZero.hurry(fighter, move)
 	end,
 	Spawned = TimeEdge.ready,
-	Step = function(fighter: Fighter)
-		TimeEdge.step(fighter)
-		KingToss.step(fighter)
-	end,
+	Step = TimeEdge.step,
 	BeforeHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Victim then
 			TimeEdge.dodge(fighter, blow)

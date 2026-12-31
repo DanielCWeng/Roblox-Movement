@@ -14,7 +14,7 @@ type Fighter = FightTypes.Fighter
 type Beats = { Count: number, Until: number, Params: { [string]: any } }
 
 local ATTRIBUTE = "Principle"
-local SHRUGGED_OFF = { "Pinned", "Slowed", "Tilted" }
+local SHRUGGED_OFF = { "Pinned", "Slowed" }
 
 local Principle = {}
 
@@ -66,7 +66,7 @@ end
 function Principle.strengthen(fighter: Fighter, cast: Cast)
 	local beats: Beats? = fighter.Memory.Beats
 	local move = cast.Move
-	if not beats or MoveClass.of(cast.MoveId) ~= "Skill" or not (move.Hit or move.Again) then
+	if not beats or MoveClass.of(cast.MoveId) ~= "Skill" or not (move.Hit or move.Hits or move.Whole) then
 		return
 	elseif Fighters.time(fighter) >= beats.Until then
 		set(fighter, nil)
@@ -90,7 +90,7 @@ function Principle.bonus(fighter: Fighter, move: { [string]: any }): number
 	if not beats then
 		return 0
 	end
-	local hits = if move.Every then math.max(1, math.floor(move.Active / move.Every)) else 1
+	local hits = if move.Every then math.max(1, math.floor(move.Active / move.Every)) else #(move.Hits or { 1 })
 	return beats.Count * beats.Params.DamagePerBeat / hits
 end
 

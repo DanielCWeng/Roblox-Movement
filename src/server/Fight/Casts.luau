@@ -521,7 +521,6 @@ function Casts.start(fighter: Fighter, moveId: string, move: Types.Move, aim: Ai
 		Maid = Trove.new(),
 		Landed = {},
 		Target = aim.Target,
-		Paid = { Health = 0, Eval = 0 },
 	}
 	for name, tool in Tools :: { [string]: any } do
 		cast[name] = tool

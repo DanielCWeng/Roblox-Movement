@@ -1,13 +1,12 @@
 --!strict
 --[[
 	Cards: the big sister's fan. A card stays where it lands: on somebody, or as a small trap in the floor or a wall. All of
-	them go off on the beat after next, and those on one person as a single blow, which a block takes from wherever it looks.
+	them go off a second later, and those on one person as a single blow, which a block takes from wherever it looks.
 ]]
 
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Hits = require("../../Fight/Hits")
-local Rhythm = require("./Rhythm")
 local Tell = require("../../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
@@ -28,7 +27,7 @@ local function stick(cast: Cast, victim: Fighter)
 	fighter.Memory.Stuck = all
 	local on = all[victim]
 	if not on then
-		on = { Cast = cast, Count = 0, Due = Rhythm.after(fighter, params.Beats) }
+		on = { Cast = cast, Count = 0, Due = Tell.now() + params.FuseSeconds }
 		all[victim] = on
 	end
 	on.Count = math.min(on.Count + 1, params.MostStuck)
@@ -39,7 +38,7 @@ local function lie(cast: Cast, at: CFrame)
 	local fighter = cast.Fighter
 	local list: { Lying } = fighter.Memory.Lying or {}
 	fighter.Memory.Lying = list
-	local due = Rhythm.after(fighter, cast.Params.Beats)
+	local due = Tell.now() + cast.Params.FuseSeconds
 	table.insert(list, { Cast = cast, At = at.Position, Arena = fighter.Arena, Due = due })
 	cast:Show("CardLies", { At = at, Due = due })
 end

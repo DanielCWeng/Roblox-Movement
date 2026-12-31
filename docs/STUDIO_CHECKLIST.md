@@ -15,13 +15,13 @@ the first two blocks matter most.
 Press **C** to choose one. A sparring partner walks up to you on the Board within about 15 seconds. With each of them: **stand still, walk, four
 punches, then 1, 2, 3, 4 and R.** Then these:
 
-4. **Quiet Prodigy.** Stand near the partner and **hold 2**; let go after three or five squares. Then press **4** when he is about to hit you.
-   - *You should see:* he counts with closed eyes and lands as many blows; with 4 he answers a blow without looking.
+4. **Quiet Prodigy.** Stand near the partner and **hold 2**; let go after three or five squares. Then press **3** when he is about to hit you.
+   - *You should see:* he counts with closed eyes and lands as many blows; with 3 he answers a blow without looking.
    - *Tell us if:* the counting is dull instead of exciting, or you can't see where The Long Line (1) goes.
-5. **Queen Sisters.** Punch three times and press **R** in between, again and again. Then **hold R** at the partner: you two change places.
+5. **Queen Sisters.** Punch three times and press **R** right after the third: you and the partner change places, and the other sister goes on. Then **1**.
    Press **4** once so that it hits and once so that it misses, then pick their queen up with E.
-   - *You should see:* the sisters change places and the string goes on.
-   - *Tell us if:* you ever don't know which of the two you are.
+   - *You should see:* a ring round both of you, then you stand where the partner stood, and the string goes on.
+   - *Tell us if:* it makes you dizzy, or you ever don't know which of the two you are.
 6. **The Pigeon.** Walk a few steps and look at its head. Press **4**, look at a spot, press **4** again. Then press **3** and get the partner to run
    over the crumbs.
    - *You should see:* it lands where you looked; whoever runs over the crumbs sits down.
@@ -38,6 +38,18 @@ punches, then 1, 2, 3, 4 and R.** Then these:
    (Quicker: walk into a practice bay and switch on *Full bar* at the board.)
    - *You should see:* a scene of about five seconds, four new buttons, and then a big scene of about eight seconds and a world of their own.
    - *Tell us if:* you lost track of what was happening, it is too long, or you didn't understand the rule of that world without being told.
+
+## Do they know who is who? (5 minutes, best with a friend who plays this kind of game)
+
+Say nothing. Let them pick one, walk up to a partner in a practice bay and press everything once. **After thirty seconds ask: "Who does this one play like, and
+what are 1, 2, 3, 4 and R for?"** Write down the answer word by word. Then the next one. The six that matter most:
+
+- **Rookie Coach.** Press 3, and 3 again exactly when his fist flashes. *Tell us if* the flash is too short or goes unseen.
+- **Quick Draw.** Press 1 and then R while they fly. Press 2 and R at once.
+- **Bored King.** Press 3 from far away. *Tell us if* the charge feels unfair, or slow.
+- **Cold Warrior.** Punch three times, R, 2. Then R and 1 from thirty studs away. *Tell us if* the chain looks thin or the pull comes late.
+- **Knight Visitor.** Press 2, then R at once: he rides it.
+- **Wild Card.** Nothing was changed about him: he is the measure for the others.
 
 ## B. Moving and hitting (3 minutes)
 

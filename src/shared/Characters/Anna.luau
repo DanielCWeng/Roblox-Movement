@@ -8,6 +8,7 @@ return Types.character({
 	Name = { Parody = "Cow and Company", Real = "Anna Cramling" },
 	Role = "Rider",
 	Tagline = "Good game! Mind the cow.",
+	Plays = "Has a cow. Rides it.",
 	Difficulty = 1,
 	Health = 106,
 	Walk = 16,
@@ -100,6 +101,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		TheCow = {
 			Name = "The Cow",
+			Does = "The cow runs them over",
 			Hint = "She whistles, and one hit doesn't stop her. The cow comes from behind and takes everybody along. Step aside or block.",
 			Kind = "TheCow",
 			Startup = 20,
@@ -137,6 +139,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Headbutt = {
 			Name = "Headbutt",
+			Does = "Mounted: long charge",
 			Hint = "The cow lowers her head, thinks about it, and goes. Far, and hard to argue with. Sidestep it.",
 			Kind = "Headbutt",
 			Startup = 20,
@@ -164,6 +167,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Moo = {
 			Name = "Moo",
+			Does = "Pushes everybody away",
 			Hint = "A ring of sound that pushes everybody back. A block that has been up for a while doesn't survive it.",
 			Kind = "Moo",
 			Startup = 15,
@@ -190,6 +194,7 @@ return Types.character({
 		},
 		TwoKnights = {
 			Name = "Two Knights",
+			Does = "Knights jump at both sides",
 			Hint = "They leap out to both sides and gallop back to her. Between them is a bad place. Jump, or stand a few steps in front of her.",
 			Kind = "TwoKnights",
 			Startup = 14,
@@ -221,6 +226,7 @@ return Types.character({
 		},
 		MilkBreak = {
 			Name = "Milk Break",
+			Does = "Heals you while it stands",
 			Hint = "Puts down a bucket and heals while it stands. Anybody can knock it over, and spilt milk is slippery.",
 			Kind = "MilkBreak",
 			Startup = 20,
@@ -245,6 +251,7 @@ return Types.character({
 		},
 		HopOn = {
 			Name = "Hop On",
+			Does = "Ride the cow",
 			Hint = "The cow comes by and you are up: faster, hard to trip, and blows do less. Also large, no block, and wide in the turns.",
 			Kind = "HopOn",
 			Startup = 16,
@@ -292,6 +299,7 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Stampede = {
 			Name = "Stampede",
+			Does = "Seven cows in a row",
 			Hint = "Seven cows shoulder to shoulder, and you in the middle. A block holds one of them. Get above it or out of it.",
 			Kind = "Stampede",
 			Cut = true,
@@ -327,6 +335,7 @@ return Types.character({
 		},
 		HerdMoo = {
 			Name = "All Together Now",
+			Does = "Three rings, breaks blocks",
 			Tag = "All Moo",
 			Hint = "One after the other, then all at once. Three rings, and the last one carries you off. No block outlasts it.",
 			Kind = "HerdMoo",
@@ -355,6 +364,7 @@ return Types.character({
 		},
 		FourKnights = {
 			Name = "Four Knights",
+			Does = "Knights from four sides",
 			Hint = "Now they come from all four sides, straight at her. The diagonals are free, and so is the air.",
 			Kind = "FourKnights",
 			Startup = 16,
@@ -389,6 +399,7 @@ return Types.character({
 		},
 		MilkRound = {
 			Name = "A Round for Everybody",
+			Does = "Wave of milk, heals you",
 			Tag = "Milk Round",
 			Hint = "A churn as tall as you, tipped over. The wave runs along the floor and takes your feet away. She drinks first.",
 			Kind = "MilkRound",
@@ -421,6 +432,7 @@ return Types.character({
 		},
 		OverTheMoon = {
 			Name = "Over the Moon",
+			Does = "The cow falls on them",
 			Hint = "The cow jumps. You see her shadow for a second. Then you see the cow. Don't stand in the shadow.",
 			Kind = "OverTheMoon",
 			Startup = 18,

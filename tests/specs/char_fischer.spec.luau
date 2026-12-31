@@ -1,4 +1,6 @@
+local Punches = require("../../src/shared/Core/Punches")
 local Roster = require("../Roster")
+local Shapes = require("../../src/shared/Core/Shapes")
 
 local Fischer = Roster.All.Fischer
 local Moves = Fischer.Moves
@@ -23,43 +25,37 @@ return function(T)
 			end
 		end)
 
-		T.it("the hammer is slower, shorter and heavier than the blade", function()
-			local bishop, rook = Fischer.Styles.Bishop.M1, Fischer.Styles.Rook.M1
-			T.truthy(rook.StartupAdd > 0 and rook.DamageAdd > 0)
-			T.truthy(rook.Guard > bishop.Guard)
-			T.truthy(rook.Shape.Size[3] < bishop.Shape.Size[3])
-			for slot = 1, 2 do
-				local light, heavy = Moves[Fischer.Styles.Bishop.Slots[slot]], Moves[Fischer.Styles.Rook.Slots[slot]]
-				T.truthy(heavy.Startup > light.Startup, `slot {slot}`)
+		T.it(
+			"the Rook on its chain is slower, longer and heavier than the blade, and its last punch goes round",
+			function()
+				local bishop, rook = Fischer.Styles.Bishop.M1, Fischer.Styles.Rook.M1
+				T.truthy(rook.StartupAdd > 0)
+				T.truthy(rook.Guard > bishop.Guard)
+				T.truthy(Shapes.reach(rook.Shape) > Shapes.reach(bishop.Shape) + 1)
+				T.eq(Punches.get(Fischer, "M1_4:Rook").Hit.Shape.Kind, "Sphere")
+				T.eq(Punches.get(Fischer, "M1_4:Bishop").Hit.Shape.Kind, "Box")
+				for slot = 1, 2 do
+					local light, heavy =
+						Moves[Fischer.Styles.Bishop.Slots[slot]], Moves[Fischer.Styles.Rook.Slots[slot]]
+					T.truthy(heavy.Startup > light.Startup, `slot {slot}`)
+				end
 			end
+		)
+
+		T.it("Back Rank: they are there before the shoe is, and can't leave in between", function()
+			local move = Moves.BackRank
+			local catch, kick = move.Hits[1], move.Hits[2]
+			T.truthy(move.Params.PullFrames < kick.At)
+			T.truthy(catch.Stun > kick.At + 10)
+			T.truthy(Shapes.reach(catch.Shape) >= 25, "far")
+			T.truthy(kick.Launch.Distance >= 20, "and far away again")
+			T.eq(move.Params.MaxTargets, 1)
 		end)
 
 		T.it("the change after a hit is short enough to be part of a string", function()
 			local swap = Moves.SwapPiece
 			T.truthy(swap.Params.QuickStartup + swap.Active + swap.Recovery < Moves.BestByTest.Hit.Stun / 4)
 			T.truthy(swap.Params.QuickCooldown < swap.Cooldown)
-		end)
-
-		T.it("the poisoned pawn: deeper and harder than the diagonal, later, and dear if nobody is there", function()
-			local plain, deep, locked = Moves.LongDiagonal, Moves.PoisonedPawn, Moves.LockedIn
-			local plainDamage = 0
-			for _, hit in plain.Hits do
-				plainDamage += hit.Damage
-			end
-			T.truthy(plain.Params.HeldAt < plain.Startup, "it turns before the first cut")
-			T.truthy(deep.Hit.Damage >= plainDamage * 1.25, "much harder")
-			T.truthy(plain.Params.HeldAt + deep.Startup > plain.Startup + 10, "and there is more to see coming")
-			T.truthy(deep.Hit.Guard < 100, "a block holds it")
-			T.truthy(length(locked) >= 50 and length(locked) <= 80, "a moment, not a sentence")
-			T.truthy(not locked.Hit and not locked.Armour and not locked.IFrames, "he can only be hit")
-		end)
-
-		T.it("twenty in a row is worth what it takes from the others of his passive", function()
-			local params = Fischer.Passive.Params
-			local most = params.RunMost * params.PerStroke
-			T.truthy(most <= 0.2 + 1e-6, `at the very end +{most}`)
-			T.truthy(params.PerExtraEnemy <= 0.06 and params.MaxExtra <= 0.18)
-			T.truthy(params.RunSeconds >= 10, "time to find the next one")
 		end)
 
 		T.it("the back room: the knock comes before him, and nothing can hit him between the doors", function()
@@ -87,7 +83,7 @@ return function(T)
 		)
 
 		T.it("what carries him stops at whoever he meets, except the lunges that go through", function()
-			for id, through in { BestByTest = false, BackRank = false, FortressBreaker = false, BestAndBest = true } do
+			for id, through in { BestByTest = false, FortressBreaker = false, BestAndBest = true } do
 				local rush = Moves[id].Motion[1]
 				T.eq(rush.StopAtTarget ~= true, through, id)
 			end

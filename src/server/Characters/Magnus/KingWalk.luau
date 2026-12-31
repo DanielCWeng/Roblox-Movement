@@ -1,7 +1,7 @@
 --!strict
 --[[
-	KingWalk: hands in the pockets, straight at them. The runner walks and wears the armour, from the data; here are the
-	second press, the shoulder for whoever is still in the way, and the scene when two of these meet.
+	KingWalk: hands in the pockets, half the map in one go. The runner moves him and wears the armour, from the data; here are
+	the shoulder for whoever is in the way, and the scene when two of these meet.
 ]]
 
 local FightTypes = require("../../Fight/FightTypes")
@@ -10,7 +10,7 @@ local KingWalks = require("../../Fight/KingWalks")
 
 type Cast = FightTypes.Cast
 
-local IN_THE_WAY_DEGREES = 50
+local IN_THE_WAY_DEGREES = 60
 
 local function someoneInTheWay(cast: Cast): boolean
 	local here, reach = cast:Here(), cast.Params.BumpWithin
@@ -28,14 +28,12 @@ end
 
 return function(cast: Cast)
 	local move = cast.Move
-	local again = move.Again :: any
 	cast:Say("KingWalk")
-	cast:Startup()
 	while cast:Frame() <= move.Startup + move.Active do
 		if KingWalks.meet(cast) then
 			return
-		elseif cast:Again() or (cast:Frame() >= again.From and someoneInTheWay(cast)) then
-			cast:Become(again.Move)
+		elseif cast:Frame() > move.Startup and someoneInTheWay(cast) then
+			cast:Become(cast.Params.Into)
 			return
 		end
 		cast:Wait(1)

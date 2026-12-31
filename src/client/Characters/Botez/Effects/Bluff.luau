@@ -1,8 +1,7 @@
 --!strict
 --[[
-	The Bluff: a sign over her left hand says what is coming. A teal tower: block it. A pink horse: step in. If she lies, the
-	corner of her mouth gives her away for a moment before it is too late to choose; then the sign turns round and shows
-	what it really is.
+	The Bluff: a sign over her left hand says what is coming. A teal tower: block it. If it turns round into a pink horse, step
+	in. The sign never lies; it only changes its mind.
 ]]
 
 local Animator = require("../../../Anim/Animator")
@@ -20,6 +19,7 @@ type Sign = "Tower" | "Horse"
 
 local SIZE = 2.7 -- studs: readable from where a fight looks at her
 local TURNS = 6 -- frames
+local STRIKES = 6 -- frames of the two poses before their contact
 local COLORS = { Tower = Look.Teal, Horse = Look.Pink }
 local PIECES = { Tower = "Rook", Horse = "Knight" }
 
@@ -64,24 +64,19 @@ local function sign(cue: Cue)
 	)
 end
 
--- The corner of her mouth, and a glint: there for whoever looks at her and not at the sign.
-local function tell(cue: Cue)
-	Animator.face(cue.Body, "Smug", (cue.Data.Frames or 12) / 60)
-	local head = Hands.limb(cue.Body, "Head")
-	Fx.star((head.CFrame * CFrame.new(0.5, 0.2, -0.75)).Position, 1.5, Look.Brass)
-	Look.sound("BluffTell", cue.Body.Root)
+local function turns(cue: Cue)
+	show(cue, cue.Data.Sign, cue.Data.Frames or 34, true)
+	Animator.face(cue.Body, "Smug", 0.3)
+	Look.sound("SignTurns", cue.Body.Root)
 end
 
 local function plays(cue: Cue)
 	local body = cue.Body
-	local what: Sign = cue.Data.Plays
+	local what: Sign = cue.Data.Sign
 	local frames = cue.Data.Frames or 8
-	if what ~= cue.Data.Sign then
-		show(cue, what, frames + 10, true)
-		Look.sound("SignTurns", body.Root)
-	end
+	cue:Wait(math.max(0, frames - STRIKES))
 	Animator.play(body, if what == "Tower" then "PlaysTower" else "PlaysHorse", "Action", { FadeSeconds = 0.05 })
-	cue:Wait(math.max(0, frames - 3))
+	cue:Wait(STRIKES - 3)
 	-- What she plays, as big as it hits: a tower straight ahead, a horse from above.
 	local model = Look.put(
 		Pieces.piece(
@@ -124,4 +119,4 @@ local function called(cue: Cue)
 	Look.sound("BluffCalled", body.Root)
 end
 
-return { BluffSign = sign, BluffTell = tell, BluffPlays = plays, BluffCalled = called }
+return { BluffSign = sign, BluffTurns = turns, BluffPlays = plays, BluffCalled = called }

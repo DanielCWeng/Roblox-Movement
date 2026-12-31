@@ -2,7 +2,6 @@
 -- Hikaru's four skills, their follow-ups, Premove and King Walk. Frames are those of shared/Characters/Hikaru.
 
 local Clip = require("../../../Anim/Clip")
-local KeyframeSampler = require("@game/ReplicatedStorage/Shared/Core/KeyframeSampler")
 local Posture = require("../../../Anim/Posture")
 local READY = require("./Ready")
 
@@ -52,162 +51,55 @@ local Takes = clip(48, {
 	{ 48, READY, "InOut" },
 }, { Contact = 16, Faces = { { 4, "Fierce" }, { 18, "Smug" }, { 44, "Calm" } } })
 
--- He was never over there. A chop to the neck, from behind.
-local TakesBehind = clip(28, {
-	{ 0, POINTS },
-	{
-		6,
-		with(READY, {
-			Root = { 6, -58, 0, 0, -0.12, 0.1 },
-			Waist = { 8, -34, 0 },
-			RightHand = { 1.2, 5.7, 0.5, 1, -0.2, 0.4 },
-			LeftHand = { -0.4, 3.9, -1.7 },
-		}),
-		"Out",
-	},
-	{
-		10,
-		{
-			Root = { -22, 52, 0, 0, -0.46, -0.8 },
-			Waist = { -12, 26, 0 },
-			Look = { -4, 0, 0 },
-			RightHand = { -0.35, 3.75, -2.75, 1, 0.2, 0 },
-			LeftHand = { -1.05, 2.9, 0.1, -1, 0, 0.7 },
-			LeftFoot = { -0.5, 0.95, 0, -40, 20 },
-			RightFoot = { 0.5, -1.2, 0, 0, 6 },
-		},
-		"In",
-	},
-	{ 28, READY, "InOut" },
-}, { Contact = 10, Faces = { { 0, "Smug" }, { 8, "Fierce" }, { 22, "Calm" } } })
-
 ------------------------------------------------------------------------------------------------
--- King Toss: an open hand at 16; caught: up, once round, away. Not caught: the pocket
+-- King Toss: out of the pocket, behind the head, away at 18. Or he is behind them and opens his hand at 12
 ------------------------------------------------------------------------------------------------
 
-local REACHES = {
-	Root = { -20, 60, 0, 0, -0.42, -0.8 },
-	Waist = { -8, 22, 0 },
+local POCKET = with(READY, { Root = { -6, -46, 0, 0, -0.34, 0.1 }, RightHand = { 0.45, 2.7, -0.75, 1, 0, 0.6 } })
+local WINDS_UP = with(READY, {
+	Root = { 10, -62, 0, 0, -0.4, 0.35 },
+	Waist = { 10, -30, 0 },
+	RightHand = { 1.5, 5.3, 0.75, 1, -0.2, 0.6 },
+	RightWrist = { 40, 0, 0 },
+	LeftHand = { -0.35, 4.2, -1.9, -1, -0.3, 0 },
+	LeftFoot = { -0.5, -1.0, 0.7, 30, 10 },
+})
+local LETS_GO = {
+	Root = { -26, 46, 0, 0, -0.5, -0.85 },
+	Waist = { -14, 30, 0 },
 	Look = { 0, 0, 0 },
-	RightHand = { 0, 4.35, -3.0, 1, -0.2, 0.1 },
-	LeftHand = { -0.95, 3.0, 0, -1, 0, 0.7 },
+	RightHand = { -0.35, 4.2, -2.8, 1, 0, 0 },
+	LeftHand = { -1.3, 3.0, 0.3, -1, 0, 0.6 },
 	RightWrist = { 60, 0, 0 },
-	LeftFoot = { -0.5, 0.95, 0, -40, 20 },
-	RightFoot = { 0.45, -1.35, 0, 0, 4 },
+	LeftFoot = { -0.5, -1.3, 0, 0, 6 },
+	RightFoot = { 0.5, 1.15, 0.3, -56, 10 },
 }
-local KingToss = clip(40, {
+local KingToss = clip(37, {
 	{ 0, READY },
-	{
-		9,
-		with(READY, {
-			Root = { 4, -52, 0, 0, -0.42, 0.25 },
-			Waist = { 4, -24, 0 },
-			RightHand = { 1.5, 4.4, 0.3, 1, -0.2, 0.6 },
-			RightWrist = { 70, 0, 0 },
-			LeftHand = { -0.45, 3.9, -1.7 },
-		}),
-		"Out",
-	},
-	{ 16, REACHES, "In" },
-	{ 22, with(REACHES, { RightWrist = { 10, 0, 0 } }), "Out" },
-	{ 40, READY, "InOut" },
-}, { Contact = 16, Faces = { { 8, "Fierce" }, { 34, "Calm" } } })
+	{ 5, POCKET, "Out" },
+	{ 13, WINDS_UP, "InOut" },
+	{ 18, LETS_GO, "In" },
+	{ 24, with(LETS_GO, { Root = { -30, 54, 0, 0, -0.54, -0.95 } }), "Out" },
+	{ 37, READY, "InOut" },
+}, { Contact = 18, Faces = { { 4, "Smug" }, { 13, "Fierce" }, { 26, "Smug" }, { 34, "Calm" } } })
 
-local LIFTS = {
-	Root = { 12, 0, 0, 0, -0.3, 0.3 },
-	Waist = { 10, 0, 0 },
-	Look = { 10, 0, 0 },
-	RightHand = { 0.25, 4.75, -1.9, 1, -0.2, 0.1 },
-	LeftHand = { -0.25, 4.75, -1.9, -1, -0.2, 0.1 },
-	LeftFoot = { -0.75, -0.5, 0, 0, 14 },
-	RightFoot = { 0.8, 0.4, 0, 0, -20 },
+local OPENS_HAND = {
+	Root = { -14, 40, 0, 0, -0.42, -0.6 },
+	Waist = { -6, 24, 0 },
+	Look = { -2, 0, 0 },
+	RightHand = { -0.1, 4.1, -2.9, 1, -0.2, 0 },
+	RightWrist = { 74, 0, 0 }, -- the palm, and what is in it
+	LeftHand = { -1.05, 2.9, 0.1, -1, 0, 0.7 },
+	LeftFoot = { -0.5, 0.95, 0, -40, 20 },
+	RightFoot = { 0.5, -1.2, 0, 0, 6 },
 }
-local THROWN = {
-	Root = { -34, 30, 0, 0, -0.6, -0.9 },
-	Waist = { -20, 16, 0 },
-	Look = { 0, 0, 0 },
-	RightHand = { -0.1, 4.2, -2.75, 1, -0.1, 0 },
-	LeftHand = { -1.6, 3.2, 0.6, -1, 0, 0.5 },
-	RightWrist = { 60, 0, 0 },
-	LeftFoot = { -0.5, 1.4, 0.5, -60, 10 },
-	RightFoot = { 0.5, -1.25, 0, 0, 6 },
-}
--- From the catch on: 22 frames of holding, then the throw. Spin comes on top of the short way from the key before, so two
--- thirds of the turn have to be said and the last one doesn't.
-local TURNS = with(LIFTS, { Root = { 6, 0, -12, 0, -0.45, 0.1 }, LeftFoot = { -0.8, 0, 0, -20, 30 } })
-local KingTossHold = clip(42, {
-	{ 0, REACHES },
-	{ 6, LIFTS, "Out" },
-	{ 11, with(TURNS, { Spin = { -120 } }), "In" },
-	{ 16, with(TURNS, { Spin = { -240 } }), "Linear" },
-	{ 20, with(LIFTS, { Root = { 10, 10, 0, 0, -0.4, 0.3 } }), "Linear" },
-	{ 23, THROWN, "In" },
-	{ 29, with(THROWN, { Root = { -36, 34, 0, 0, -0.64, -1 } }), "Out" },
-	-- Dusts his hands off.
-	{
-		35,
-		with(READY, {
-			LeftHand = { -0.12, 3.5, -1.5, -1, -0.3, 0.2 },
-			RightHand = { 0.14, 3.7, -1.5, 1, -0.3, 0.2 },
-		}),
-		"InOut",
-	},
-	{
-		38,
-		with(READY, {
-			LeftHand = { -0.12, 3.75, -1.5, -1, -0.3, 0.2 },
-			RightHand = { 0.14, 3.45, -1.5, 1, -0.3, 0.2 },
-		}),
-		"InOut",
-	},
-	{ 42, READY, "InOut" },
-}, { Contact = 22, Faces = { { 0, "Fierce" }, { 26, "Smug" }, { 40, "Calm" } } })
--- The other end of it: hanging from his hands, once round him. Their root stays where he holds it, three studs in front,
--- and only the picture goes round; so this pose has to know where his hips have turned to.
-local HANGS = {
-	Waist = { -18, 0, 0 },
-	Look = { 14, 0, 0 },
-	LeftHand = { -0.3, 4.5, -1.1, -1, -0.4, 0 },
-	RightHand = { 0.3, 4.5, -1.1, 1, -0.4, 0 },
-	LeftLeg = { 38, 0, -8, -50, -20 },
-	RightLeg = { 4, 0, 8, -26, -30 },
-}
-local HOLD_FRAMES = 22
-local HELD_AT = CFrame.new(0, 0, -3) * CFrame.Angles(0, math.pi, 0) -- as in the move's HoldOffset
-local round = {}
-local turned = 0
-for frame = 0, HOLD_FRAMES do
-	local hips = KeyframeSampler.sample(KingTossHold, frame / 60).Root or { 0, 0, 0 }
-	local look = CFrame.Angles(math.rad(hips[1]), math.rad(hips[2]), math.rad(hips[3])).LookVector
-	local now = math.deg(math.atan2(-look.X, -look.Z))
-	turned += (now - turned + 180) % 360 - 180 -- goes on past half a turn
-	local way = HELD_AT:Inverse() * CFrame.Angles(0, math.rad(turned), 0) * HELD_AT
-	table.insert(round, { frame, with(HANGS, { Root = { 0, turned, 0, way.X, 0.25, way.Z } }), "Linear" })
-end
-local KingTossHeld = clip(HOLD_FRAMES, round, { Face = "Shock" })
-
--- Out of the pocket, and away like a coin.
-local SpareKing = clip(25, {
-	{
-		0,
-		with(READY, { Root = { -6, -46, 0, 0, -0.34, 0.1 }, RightHand = { 0.45, 2.7, -0.75, 1, 0, 0.6 } }),
-	},
-	{
-		6,
-		{
-			Root = { -16, 40, 0, 0, -0.4, -0.7 },
-			Waist = { -8, 26, 0 },
-			Look = { 0, 0, 0 },
-			RightHand = { -0.35, 4.2, -2.7, 1, 0, 0 },
-			LeftHand = { -1.1, 3.0, 0.1, -1, 0, 0.6 },
-			RightWrist = { 50, 0, 0 },
-			LeftFoot = { -0.5, 0.8, 0, -36, 20 },
-			RightFoot = { 0.5, -1.15, 0, 0, 6 },
-		},
-		"In",
-	},
-	{ 25, READY, "InOut" },
-}, { Contact = 6, Faces = { { 0, "Smug" }, { 20, "Calm" } } })
+local TossBehind = clip(31, {
+	{ 0, POCKET },
+	{ 6, with(WINDS_UP, { RightHand = { 1.1, 3.6, 0.4, 1, -0.2, 0.6 } }), "Out" },
+	{ 12, OPENS_HAND, "In" },
+	{ 18, with(OPENS_HAND, { Root = { 8, 34, 0, 0, -0.36, 0.1 } }), "Out" }, -- the push goes through him as well
+	{ 31, READY, "InOut" },
+}, { Contact = 12, Faces = { { 0, "Smug" }, { 8, "Fierce" }, { 22, "Calm" } } })
 
 ------------------------------------------------------------------------------------------------
 -- Bullet Brawl: neck, neck, then only the arms move; at 92 a full kick
@@ -391,11 +283,8 @@ local KingWalk = clip(42, {
 
 return {
 	Takes = Takes,
-	TakesBehind = TakesBehind,
 	KingToss = KingToss,
-	KingTossHold = KingTossHold,
-	KingTossHeld = KingTossHeld,
-	SpareKing = SpareKing,
+	TossBehind = TossBehind,
 	BulletBrawl = BulletBrawl,
 	Increment = Increment,
 	Premove = Premove,

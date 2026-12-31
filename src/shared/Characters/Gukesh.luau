@@ -8,6 +8,7 @@ return Types.character({
 	Name = { Parody = "Quiet Prodigy", Real = "Gukesh Dommaraju" },
 	Role = "Calculator",
 	Tagline = "One more move. Then one more.",
+	Plays = "Sees it coming. Hits where you'll be.",
 	Difficulty = 4,
 	Health = 102,
 	Walk = 16.5,
@@ -20,11 +21,10 @@ return Types.character({
 	},
 	Passive = {
 		Name = "Fights On",
-		Hint = "The further behind you are, the more of your three lamps burn. Each one: a longer parry, a quicker count.",
+		Hint = "The further behind you are, the more of your three lamps burn. Each one makes your parry easier.",
 		Params = {
 			LampsAt = { 15, 30, 45 }, -- health behind whoever you fight
 			ParryFrames = 1, -- longer for each lamp
-			CountFrames = 1, -- a move counted so much sooner for each lamp
 			ForgetSeconds = 12, -- after so long without a blow it isn't a fight any more
 		},
 	},
@@ -37,12 +37,12 @@ return Types.character({
 			[4] = { Startup = 15, Damage = 5 },
 		},
 	},
-	Slots = { "LongLine", "FiveDeep", "KingGoes", "EyesClosed" },
+	Slots = { "LongLine", "FiveDeep", "EyesClosed", "KingGoes" },
 	Special = "ThreeAhead",
 	Awakening = {
 		Name = "I'll Bring It Back",
 		Hint = "All three lamps burn, whatever the score is. The lines are longer, the count goes to seven.",
-		Slots = { "EveryLine", "ToTheEnd", "KingWalksOn", "AlreadySeen" },
+		Slots = { "EveryLine", "ToTheEnd", "AlreadySeen", "KingWalksOn" },
 		Special = "EverybodysThree",
 		Opens = "Awakening",
 	},
@@ -94,6 +94,7 @@ return Types.character({
 	Moves = {
 		LongLine = {
 			Name = "The Long Line",
+			Does = "Three blasts in a line",
 			Tag = "Long Line",
 			Hint = "A line of light, and three squares on it go off one after the other. Your count goes on.",
 			Kind = "LongLine",
@@ -122,6 +123,7 @@ return Types.character({
 		},
 		FiveDeep = {
 			Name = "Five Moves Deep",
+			Does = "Hold to count, then hit",
 			Tag = "Five Deep",
 			Hint = "Hold: he sits and counts, up to five. Let go: that many blows. One hit while he sits and it's gone.",
 			Kind = "Deep",
@@ -170,6 +172,7 @@ return Types.character({
 		},
 		KingGoes = {
 			Name = "The King Goes First",
+			Does = "King walks, you follow",
 			Tag = "King First",
 			Hint = "A king of light walks ahead and stops whoever he meets. Press again, and you stand where he stands.",
 			Kind = "KingGoes",
@@ -221,6 +224,7 @@ return Types.character({
 		},
 		EyesClosed = {
 			Name = "Eyes Closed",
+			Does = "Counter",
 			Hint = "He shuts his eyes and sees your next blow. Hit him and he has answered it. Grab him, or do nothing.",
 			Kind = "Counter",
 			Startup = 9,
@@ -259,6 +263,7 @@ return Types.character({
 		},
 		ThreeAhead = {
 			Name = "Three Moves Ahead",
+			Does = "Marks them: three moves left",
 			Tag = "Three Ahead",
 			Hint = "Three lights over them. Each thing they do puts one out, and the third one closes the square they stand on.",
 			Kind = "ThreeAhead",
@@ -292,6 +297,7 @@ return Types.character({
 		},
 		EveryLine = {
 			Name = "Every Line",
+			Does = "Blasts where they will be",
 			Hint = "Five squares, each one where they will be if they go on like this. Change your mind and it misses.",
 			Kind = "EveryLine",
 			Startup = 15,
@@ -321,6 +327,7 @@ return Types.character({
 		},
 		ToTheEnd = {
 			Name = "To the Very End",
+			Does = "Hold to count to seven",
 			Tag = "To the End",
 			Hint = "Hold: he counts to seven, and small hits don't stop him. The last blow of a full count breaks a block.",
 			Kind = "Deep",
@@ -372,6 +379,7 @@ return Types.character({
 		},
 		KingWalksOn = {
 			Name = "The King Walks On",
+			Does = "Huge king, you follow",
 			Tag = "King Walks",
 			Hint = "Twice as tall, and he doesn't stop for anybody. Press again, and you stand where he stands.",
 			Kind = "KingGoes",
@@ -424,6 +432,7 @@ return Types.character({
 		},
 		AlreadySeen = {
 			Name = "Already Seen",
+			Does = "Counter that hits everybody",
 			Hint = "Eyes closed for longer. Whoever hits him, everybody around him gets the answer. A grab still works.",
 			Kind = "Counter",
 			Startup = 7,
@@ -462,6 +471,7 @@ return Types.character({
 		},
 		EverybodysThree = {
 			Name = "Everybody's Next Three",
+			Does = "Marks everybody near",
 			Tag = "Next Three",
 			Hint = "The three lights over up to four at once. The square that closes is bigger, and it closes sooner.",
 			Kind = "ThreeAhead",

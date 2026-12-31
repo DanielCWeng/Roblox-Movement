@@ -126,6 +126,12 @@ local BOWS = with(CARRY, {
 	LeftFoot = { -0.4, -0.75, 0, 20, 4 },
 	RightFoot = { 0.45, 0.3, 0, 0, -10 },
 })
+local RideOff = clip(10, {
+	{ 0, KISSES },
+	{ 5, with(CARRY, { Root = { -12, 0, 0, 0, -0.7, 0 }, LeftFoot = { -0.5, 0.4, 0, -20, 0 } }), "Out" },
+	{ 8, with(IN_THE_SADDLE, { Root = { 0, -30, 0, 0, 0.6, 0 } }), "In" },
+	{ 10, with(IN_THE_SADDLE, { Root = { 0, -30, 0, 0, 0.6, 0 } }) },
+}, { Contact = 8, Face = "Grin" })
 local RideTheKnight = turned(
 	clip(38, {
 		{ 0, with(IN_THE_SADDLE, { Root = { 0, -30, 0, 0, 0.6, 0 } }) },
@@ -280,6 +286,7 @@ return {
 	StormSurf = StormSurf,
 	AlienGambit = AlienGambit,
 	RideTheKnight = RideTheKnight,
+	RideOff = RideOff,
 	TractorBeam = TractorBeam,
 	MartianGambit = MartianGambit,
 	LoyalKnight = LoyalKnight,

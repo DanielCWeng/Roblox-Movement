@@ -1,47 +1,41 @@
 --!strict
 --[[
-	SeenItBefore: Gotham's passive. Whoever uses the same skill on him three times in a row has taught it to him: from then
-	on it does less and he can parry it for longer, until twelve seconds pass without it.
+	SeenItBefore: Gotham's passive. A skill does less to him if it is the one that the same person hit him with last. Another
+	skill in between, and it is new again.
 ]]
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local FightTypes = require("../../Fight/FightTypes")
-local Fighters = require("../../Fight/Fighters")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Tell = require("../../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
-type Lesson = { Uses: number, At: number, Cast: FightTypes.Cast? }
+type Lesson = { Skill: string, Cast: FightTypes.Cast?, Knew: boolean }
 
 local RULE: any = Characters.get("Gotham").Passive.Params
 
 local SeenItBefore = {}
 
-local function lessons(fighter: Fighter): { [Fighter]: { [string]: Lesson } }
+local function lessons(fighter: Fighter): { [Fighter]: Lesson }
 	fighter.Memory.Lessons = fighter.Memory.Lessons or setmetatable({}, { __mode = "k" })
 	return fighter.Memory.Lessons
 end
 
-local function find(fighter: Fighter, attacker: Fighter, moveId: string): Lesson?
-	local known = lessons(fighter)[attacker]
-	local lesson = known and known[MoveClass.cooldownKey(attacker.Character, moveId)]
-	if lesson and Fighters.time(fighter) - lesson.At < RULE.ForgetSeconds then
-		return lesson
+local function skillOf(blow: FightTypes.Blow): string
+	return MoveClass.cooldownKey(blow.Attacker.Character, blow.MoveId)
+end
+
+-- All hits of one use count as one: either he knew it when it began, or he didn't.
+local function knows(fighter: Fighter, blow: FightTypes.Blow): boolean
+	local last = lessons(fighter)[blow.Attacker]
+	if not last or last.Skill ~= skillOf(blow) then
+		return false
 	end
-	return nil
-end
-
-local function knows(fighter: Fighter, attacker: Fighter, moveId: string): boolean
-	local lesson = find(fighter, attacker, moveId)
-	return lesson ~= nil and lesson.Uses >= RULE.Uses
-end
-
-function SeenItBefore.parryFrames(fighter: Fighter, attacker: Fighter, moveId: string): number?
-	return if knows(fighter, attacker, moveId) then RULE.ParryFrames else nil
+	return last.Knew or last.Cast ~= blow.Cast or blow.Cast == nil
 end
 
 function SeenItBefore.weaken(fighter: Fighter, blow: FightTypes.Blow)
-	if knows(fighter, blow.Attacker, blow.MoveId) and blow.Outcome == "Hit" then
+	if MoveClass.of(blow.MoveId) == "Skill" and blow.Outcome == "Hit" and knows(fighter, blow) then
 		blow.Damage *= RULE.DamageTaken
 		blow.Hit.Badge = "Inaccuracy" -- over the attacker: that is why it hurt less
 	end
@@ -52,29 +46,16 @@ function SeenItBefore.remember(fighter: Fighter, blow: FightTypes.Blow)
 	if MoveClass.of(blow.MoveId) ~= "Skill" or blow.Outcome == "Dodged" or attacker == fighter then
 		return
 	end
-	local known: { [string]: Lesson } = lessons(fighter)[attacker] or {} :: any
-	lessons(fighter)[attacker] = known
-	local key = MoveClass.cooldownKey(attacker.Character, blow.MoveId)
-	local lesson = find(fighter, attacker, blow.MoveId)
-	-- Three in a row: another skill in between, and what he hadn't quite understood is gone.
-	for other, half in table.clone(known) do
-		if other ~= key and half.Uses < RULE.Uses then
-			known[other] = nil
-		end
-	end
-	if lesson and lesson.Cast and lesson.Cast == blow.Cast then
-		lesson.At = Fighters.time(fighter) -- a later hit of the same use
-		return
-	end
-	local uses = if lesson then lesson.Uses + 1 else 1
-	known[key] = { Uses = uses, At = Fighters.time(fighter), Cast = blow.Cast }
-	if uses == RULE.Uses then
+	local last, knew = lessons(fighter)[attacker], knows(fighter, blow)
+	local isNewUse = not last or last.Cast ~= blow.Cast or blow.Cast == nil
+	lessons(fighter)[attacker] = { Skill = skillOf(blow), Cast = blow.Cast, Knew = knew }
+	if knew and isNewUse and blow.Outcome == "Hit" then
 		Tell.near(fighter, {
 			Kind = "Show",
 			Fighter = fighter.Id,
 			Cast = 0,
 			Cue = "SeenItBefore",
-			Data = { Move = key, By = attacker.Character.Id },
+			Data = { Move = skillOf(blow), By = attacker.Character.Id },
 		})
 	end
 end

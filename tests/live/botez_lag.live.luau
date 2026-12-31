@@ -55,7 +55,7 @@ return function(T: any)
 			local d = duel(16)
 			d.a:script(`{PRESS} R`)
 			d:run(PRESS + MOVES.Clap.Startup / 60 + 0.1)
-			T.eq(d.a.modules.Own.Slots[1], "CardTrick", "her buttons, on her own screen")
+			T.eq(d.a.modules.Own.Slots[1], "EveryCard", "her buttons, on her own screen")
 			d:run(1)
 			T.eq(d.a.fighter.Style, "Elder")
 			T.eq(d.a.modules.Own.Style, "Elder")
@@ -65,7 +65,7 @@ return function(T: any)
 
 		T.it("three punches, a clap into the third, and Every Card still connects", function()
 			local d = duel(5)
-			d.a:script("0.2 M1:1.05, 1.25 R, 1.45 Three")
+			d.a:script("0.2 M1:1.05, 1.25 R, 1.45 One")
 			d:run(3.4)
 			local moves = {}
 			for _, entry in d.b.messages do
@@ -79,10 +79,10 @@ return function(T: any)
 			T.eq(d:problems(), "")
 		end)
 
-		T.it("held, they change places: both screens and the server say the same", function()
+		T.it("they change places: both screens and the server say the same", function()
 			local d = duel(22)
 			local mine, theirs = d.a.fighter.Root.Position, d.b.fighter.Root.Position
-			d.a:script(`{PRESS} R:0.4`)
+			d.a:script(`{PRESS} R`)
 			d:run(2)
 			for _, list in { "server", "own" } do
 				T.truthy((d.a:at(list, 9).at - theirs).Magnitude < 4, `she isn't there ({list})`)
@@ -94,9 +94,9 @@ return function(T: any)
 		end)
 
 		T.it("whoever dodges when they see the rings stays where they are", function()
-			local d = duel(22)
+			local d = duel(39)
 			local theirs = d.b.fighter.Root.Position
-			d.a:script(`{PRESS} R:0.4`)
+			d.a:script(`{PRESS} R`)
 			-- The rings reach them half a ping after the server lays them. An ordinary hand, a quarter of a second later, dashes.
 			local rings
 			for _ = 1, 90 do

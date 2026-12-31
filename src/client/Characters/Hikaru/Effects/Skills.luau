@@ -1,7 +1,6 @@
 --!strict
 -- Takes, King Toss, Bullet Brawl, Increment, and what follows from them.
 
-local Animator = require("../../../Anim/Animator")
 local Casts = require("../../../Moves/Casts")
 local ClientTypes = require("../../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -12,7 +11,6 @@ local Look = require("../Look")
 local Overlay = require("../../../Control/Overlay")
 local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
-local Poses = require("../Poses")
 local Shout = require("../../../Fx/Shout")
 local Swings = require("../../../Moves/Swings")
 local Timeline = require("../../../Fx/Timeline")
@@ -137,92 +135,56 @@ local function takesHit(cue: Cue)
 	end
 end
 
--- He goes instead. The arrow is the way he has gone, and it points at them.
-local function takesBehind(cue: Cue)
-	local body = cue.Body
-	local from = body.Root.Position
-	local floor = Vector3.new(0, 0.16 - body.Humanoid.HipHeight - body.Root.Size.Y / 2, 0)
-	Look.ribbon(cue, { "RightLowerArm" }, 1.2, MINT)
-	cue:Wait(6)
-	local to = body.Root.Position
-	if (to - from).Magnitude > 3 then
-		Fx.arrow(from + floor, to + floor, 0.9, 0.6, MINT)
-		for i = -1, 1 do
-			Look.line(from + Vector3.new(0, i, 0), to + Vector3.new(0, i, 0), 0.2, 0.16, if i == 0 then PAPER else MINT)
-		end
-	end
-	cue:Wait(4)
-	local at = body.Root.CFrame
-	Fx.streaks(at * CFrame.new(0, 1, -2), 6, 8, MINT)
-end
-
 ------------------------------------------------------------------------------------------------
 -- King Toss
 ------------------------------------------------------------------------------------------------
 
+local KING = 3 -- studs
+
+-- In his hand from the pocket on, turning like a coin that somebody plays with.
+local function inHand(cue: Cue, frames: number)
+	local body = cue.Body
+	local king = Look.put(Pieces.piece("King", KING, { Color = BRASS, Trim = PAPER }), cue.Maid)
+	local full = king:GetScale()
+	cue.Maid:Add(Hands.draw(body, frames, function(frame, t)
+		king:ScaleTo(full * math.clamp(t * 2.4, 0.05, 1))
+		king:PivotTo(
+			CFrame.new(Hands.at(body, "Right"))
+				* body.Root.CFrame.Rotation
+				* CFrame.Angles(-frame * 0.5, 0, 0)
+				* CFrame.new(0, -KING / 2, 0)
+		)
+	end, function()
+		king:PivotTo(CFrame.new(0, 9999, 0))
+	end))
+end
+
 local function kingToss(cue: Cue)
-	cue:Wait((if cue.Move then cue.Move.Startup else 16) - 5)
-	Look.ribbon(cue, { "LeftHand", "RightHand" }, 1, MINT)
+	local startup = if cue.Move then cue.Move.Startup else 18
+	inHand(cue, startup)
+	Look.ribbon(cue, { "RightHand" }, 1.2, BRASS)
+	cue:Wait(startup)
+	local from = cue.Body.Root.CFrame * CFrame.new(1, 1.4, -2)
+	Fx.streaks(from, 6, 10, BRASS)
+	Fx.ring(from, 7, 0.18, PAPER)
 end
 
-local function kingTossHold(cue: Cue)
-	local body, victim = cue.Body, cue.Victim
-	Animator.play(body, "KingTossHold", "Action", { FadeSeconds = 0.04 })
-	if not victim then
-		return
-	end
-	-- Their own character doesn't know this pose. In it they fly round him, while their root hangs still in front of him.
-	Animator.playAnim(victim, Poses.KingTossHeld, "Reaction", { Hold = true, FadeSeconds = 0.05 })
-	local feet = Hands.feet(body)
-	Fx.dust(feet, 3)
-	cue:Wait(6)
-	for i = 0, 3 do
-		if i % 2 == 0 then
-			Fx.afterimage(victim, MINT, 0.12)
-		end
-		Fx.ring(Fx.down(feet + Vector3.new(0, 0.4 + i * 0.9, 0)), 9, 0.2, MINT)
-		cue:Wait(4)
-	end
-end
-
-local function kingTossThrow(cue: Cue)
-	local body, victim = cue.Body, cue.Victim
-	local from = body.Root.CFrame * CFrame.new(0, 0.6, -2)
-	Fx.streaks(from, 9, 12, MINT)
-	Fx.ring(from, 10, 0.2, PAPER)
-	Fx.dust(Hands.feet(body), 4)
-	if cue.Mine then
-		Fx.speedLines(0.5, 0.2)
-	end
-	if victim then
-		wake(victim, 0.6, 2.4)
-	end
-end
-
-local KING = 1.7 -- studs
-
--- Brass, spinning like a coin.
-local function spareKing(cue: Cue)
-	Fx.streaks(cue.Body.Root.CFrame * CFrame.new(0.8, 1, -1.5), 3, 5, BRASS)
-end
-
-local function spareKingShot(cue: Cue)
+local function kingTossShot(cue: Cue)
 	local king = Look.put(Pieces.piece("King", KING, { Color = BRASS, Trim = PAPER }), cue.Maid)
 	local spin, last = 0, cue.At.Position
 	cue.Data.Each(function(at: CFrame, dt: number)
 		spin += dt * 26
-		if (at.Position - last).Magnitude > 4 then
-			Look.line(last, at.Position, 0.16, 0.14, BRASS)
+		if (at.Position - last).Magnitude > 3 then
+			Look.line(last, at.Position, 0.5, 0.2, BRASS)
+			Look.line(last + at.UpVector * 0.7, at.Position + at.UpVector * 0.7, 0.14, 0.14, PAPER)
 			last = at.Position
 		end
 		king:PivotTo(at * CFrame.Angles(0, 0, 0.5) * CFrame.Angles(-spin, 0, 0) * CFrame.new(0, -KING / 2, 0))
 	end)
 end
 
--- It rolls half a circle on its rim, falls over, and that was that.
-local function spareKingLands(cue: Cue)
-	local at = cue.At
-	Fx.squares(at, 5, 12, BRASS)
+-- What is left of it rolls half a circle on its rim, falls over, and that was that.
+local function rollsAway(cue: Cue, at: CFrame)
 	local floor = Paper.floor(at.Position, 24)
 	if not floor then
 		return
@@ -250,6 +212,50 @@ local function spareKingLands(cue: Cue)
 			king:PivotTo(CFrame.new(0, 9999, 0))
 		end
 	end))
+end
+
+-- A ball of light as wide as it hits, and eight squares of a board thrown out of it.
+local function kingTossBurst(cue: Cue)
+	local at = cue.At
+	local reach = if cue.Move and cue.Move.Hit and cue.Move.Hit.Shape then (cue.Move.Hit.Shape :: any).Radius else 8
+	local up = CFrame.lookAlong(at.Position, Vector3.yAxis)
+	Fx.impact(up, "Medium", BRASS)
+	Fx.star(at.Position, reach * 1.1, PAPER)
+	for i = 1, 3 do
+		Fx.ring(
+			CFrame.new(at.Position) * CFrame.Angles(i * 1.05, i * 2.1, 0),
+			reach * 2,
+			0.26,
+			if i == 2 then PAPER else BRASS
+		)
+	end
+	Fx.squares(up, 20, 26, BRASS)
+	Look.sound("KingTossBursts", at.Position)
+	local floor = Paper.floor(at.Position, 12)
+	if floor then
+		local ground = Vector3.new(at.X, floor, at.Z)
+		Fx.ring(Fx.down(ground + Vector3.new(0, 0.3, 0)), reach * 2, 0.3, BRASS)
+		Fx.crack(ground, reach)
+		Fx.dust(ground, 8)
+	end
+	rollsAway(cue, at)
+end
+
+-- He goes with it. The arrow is the way he has gone, and it points at them.
+local function tossBehind(cue: Cue)
+	local body = cue.Body
+	local from = body.Root.Position
+	local floor = Vector3.new(0, 0.16 - body.Humanoid.HipHeight - body.Root.Size.Y / 2, 0)
+	Fx.afterimage(body, MINT, 0.35)
+	inHand(cue, 12)
+	cue:Wait(6)
+	local to = body.Root.Position
+	if (to - from).Magnitude > 3 then
+		Fx.arrow(from + floor, to + floor, 0.9, 0.6, MINT)
+		for i = -1, 1 do
+			Look.line(from + Vector3.new(0, i, 0), to + Vector3.new(0, i, 0), 0.2, 0.16, if i == 0 then PAPER else MINT)
+		end
+	end
 end
 
 ------------------------------------------------------------------------------------------------
@@ -354,36 +360,17 @@ local function increment(cue: Cue)
 	Look.line((at * CFrame.new(-3, 1.6, -3.4)).Position, (at * CFrame.new(3, 1.6, -3.4)).Position, 0.3, 0.12, AMBER)
 end
 
--- +2, in clock type: jumps out of the kick and into the clock over his shoulder.
-local function incrementGain(cue: Cue)
-	local head = Hands.limb(cue.Body, "Head")
-	local number = Look.number(head, 1.6, 1.5, AMBER, cue.Maid)
-	number.Text.Text = `+{cue.Data.Seconds}`
-	Look.sound("Increment", cue.Body.Root)
-	Hands.draw(cue.Body, 44, function(_, t)
-		local pop = math.min(1, t / 0.16)
-		local size = if t < 0.75 then 1.5 * (1.5 - 0.5 * pop) else 1.5 * (1 - (t - 0.75) * 4)
-		number.Board.Size = UDim2.fromScale(math.max(0.01, size * 4), math.max(0.01, size))
-		number.Board.StudsOffsetWorldSpace = Vector3.new(0, 1.6 + 1.3 * (1 - (1 - t) ^ 3), 0)
-	end, function()
-		number.Board.Enabled = false
-	end)
-end
-
 return {
 	Takes = takes,
 	TakesPull = takesPull,
 	TakesHit = takesHit,
-	TakesBehind = takesBehind,
 	KingToss = kingToss,
-	KingTossHold = kingTossHold,
-	KingTossThrow = kingTossThrow,
-	SpareKing = spareKing,
-	SpareKingShot = spareKingShot,
-	SpareKingShotEnd = spareKingLands,
+	KingTossShot = kingTossShot,
+	KingTossShotEnd = function() end, -- the burst is a cue of its own
+	KingTossBurst = kingTossBurst,
+	TossBehind = tossBehind,
 	BulletBrawl = bulletBrawl,
 	BulletBrawlHit = bulletBrawlHit,
 	BulletBrawlLast = bulletBrawlLast,
 	Increment = increment,
-	IncrementGain = incrementGain,
 }

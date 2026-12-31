@@ -9,12 +9,9 @@ export type Endgame = { TradeEvery: number, FirstTradeAt: number, FloorFrom: num
 
 local TradeOff = {}
 
--- The one that hurts most: what they are just using, else the ready one with the longest cooldown, else the one that would
--- be ready first. nil when nothing is left. using: the button of the skill that was interrupted.
-function TradeOff.choose(skills: { Skill }, taken: { number }, using: number?): number?
-	if using and skills[using] and not table.find(taken, using) then
-		return using
-	end
+-- The one that hurts most: the ready one with the longest cooldown, else the one that would be ready first. nil when nothing
+-- is left.
+function TradeOff.choose(skills: { Skill }, taken: { number }): number?
 	local best: number? = nil
 	for i, skill in skills do
 		if table.find(taken, i) then

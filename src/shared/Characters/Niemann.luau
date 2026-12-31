@@ -9,6 +9,7 @@ return Types.character({
 	Name = { Parody = "Wild Card", Real = "Hans Niemann" },
 	Role = "Showman",
 	Tagline = "Lost three in a row. Still first.",
+	Plays = "Bounces things, sends hits back.",
 	Difficulty = 3,
 	Health = 100,
 	Colors = { Main = { 255, 206, 84 }, Accent = { 190, 70, 120 }, Ink = { 24, 16, 52 } },
@@ -62,6 +63,7 @@ return Types.character({
 	Moves = {
 		FlickedPawn = {
 			Name = "Flicked Pawn",
+			Does = "Bouncing shot",
 			Hint = "A pawn off the thumb. Bounces off walls three times. Far away it stuns, up close it knocks down.",
 			Kind = "FlickedPawn",
 			Startup = 14,
@@ -83,6 +85,7 @@ return Types.character({
 		},
 		FoldingBoards = {
 			Name = "Folding Boards",
+			Does = "Boards shut on them from afar",
 			Hint = "Two boards clap shut on someone. Miss, and they stay standing: bounce a pawn off them, or yourself.",
 			Kind = "FoldingBoards",
 			Startup = 20,
@@ -113,6 +116,7 @@ return Types.character({
 		},
 		SpeaksForItself = {
 			Name = "Speaks for Itself",
+			Does = "A tap that hits later",
 			Hint = "One finger, one tap. He walks away. The hit arrives a moment later. Don't attack meanwhile and it is worse.",
 			Kind = "SpeaksForItself",
 			Startup = 22,
@@ -157,6 +161,7 @@ return Types.character({
 		},
 		GrandEntrance = {
 			Name = "Grand Entrance",
+			Does = "Flying kick",
 			Hint = "A flying kick. Through your own Folding Boards it is a much better one.",
 			Kind = "GrandEntrance",
 			Startup = 14,
@@ -181,6 +186,7 @@ return Types.character({
 		},
 		NoComment = {
 			Name = "No Comment",
+			Does = "Counter, sends shots back",
 			Hint = "Holds up a board for 0.6 seconds. Whatever hits it is sent back where it came from.",
 			Kind = "Counter",
 			Startup = 4,
@@ -214,6 +220,7 @@ return Types.character({
 		},
 		RapidPawns = {
 			Name = "Rapid Fire",
+			Does = "Five bouncing shots",
 			Hint = "Five pawns. They all bounce. Good luck to everyone.",
 			Kind = "FlickedPawn",
 			Startup = 12,
@@ -235,6 +242,7 @@ return Types.character({
 		},
 		CurtainCall = {
 			Name = "Curtain Call",
+			Does = "A box shuts around them",
 			Hint = "Four boards shut around them like a box, and the box takes a bow.",
 			Kind = "CurtainCall",
 			Startup = 20,
@@ -265,6 +273,7 @@ return Types.character({
 		},
 		Louder = {
 			Name = "Louder",
+			Does = "The tap, for everybody near",
 			Hint = "The same tap, with the speakers on. Everyone around them feels it.",
 			Kind = "SpeaksForItself",
 			Cut = true,
@@ -301,6 +310,7 @@ return Types.character({
 		},
 		Rollercoaster = {
 			Name = "Rollercoaster",
+			Does = "You ride, they are run over",
 			Hint = "The car from the show, on the street. Climbs, stops, and then it doesn't.",
 			Kind = "Rollercoaster",
 			Startup = 24,
@@ -331,6 +341,7 @@ return Types.character({
 		},
 		Swagger = {
 			Name = "Swagger",
+			Does = "Next two skills are faster",
 			Hint = "Three steps with nowhere to be. Your next two skills come out 25% faster.",
 			Kind = "Swagger",
 			Startup = 4,

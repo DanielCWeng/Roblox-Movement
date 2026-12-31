@@ -37,6 +37,14 @@ A folder with an `init.luau` works like a file; inside an `init.luau` its neighb
 7. Emotes, win pose, first words, titles.
 8. Play against the partner in the viewer, read the log, fix.
 
+**The measure for clean is Crown Taker** (`Polgar`), whom Daniel called neat, tidy and clean. Not a template: a loud character stays loud. What to
+hold a new kit against:
+
+- One idea runs through every button. Hers is the cord: it pulls her in, through, up, behind. If a move would fit any other character as well, it isn't yours yet.
+- Each button is clear from seeing it once: in, through, along, behind, round. Nobody has to know a rule to know what hit them.
+- Whatever a rule needs, it shows in the picture (the line on the floor, the sign, the lamp). A rule that only the move list tells is one to take out.
+- Effects are thin: lines and arcs in one colour, with one bright point. Between the player and the opponent there is air.
+
 ## 3. The data
 
 Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offsets are { right, up, back }, so in front is negative z.
@@ -46,7 +54,7 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 
 | Kind | Does | Reads |
 |---|---|---|
-| Strike | wind up, hit (or several `Hits` one after the other), recover | Hit, Hits |
+| Strike | wind up, hit (or several `Hits` one after the other), recover | Hit, Hits, Params.MissRecovery (longer if nobody was touched) |
 | Barrage | the same hit many times, then a last one | Every, Params.Hits, Params.Last |
 | Projectile | throws one thing where the camera looks | Params Speed, Range, Radius, Gravity, Bounces, SteerDegreesPerSecond, Pierces |
 | Grab | catches the nearest, holds, then does the damage | Params HoldFrames, HoldOffset, HoldPose |
@@ -56,6 +64,8 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 - Movement, armour, i-frames, facing and speed are carried out by the runner from the data. Don't write them again.
 - `Air`, `Again` (second press in a window), `With` (another button during the wind-up), `Chain` (what it may be cancelled into) change what a button means. Both sides read them, so the player's screen is right before the server has answered.
 - Labels: a skill that can't be blocked must say so on its button. A test checks.
+- `Plays` (10 to 40 letters) says how the character plays, `Does` (6 to 30) what a button is for. If you can't say it in thirty letters, the move has two ideas: take one out. Both stand in the character select and in the table in CHARACTERS.md, section 2.
+- Start from a way of fighting people know ("the archetype"), and keep its buttons where they are: the pull, the counter, the second press. What is new about your character is how it looks and what it says, and one rule of its own.
 - `Params` is yours. Every number of a behaviour of your own goes there, none into the code.
 - After changing data run `lune run scripts/kit_tables`: it writes the tables in `docs/v3/characters`.
 - `Sparring` tells the partner how to play you: `Range` (studs it likes to keep), `Openers` (thrown out to start something), `Punishes` (when the other one has missed), `Finishers` (when somebody is stunned or nearly down), `Avoids` (never, e.g. a move that needs a second human), `Reach` (studs, for moves whose way is not in `Motion` or a `Shape`: otherwise it thinks they reach 5). It presses the same buttons a player has, so if it can't use a move, look at the data first.
@@ -84,6 +94,7 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | Where | What it does |
 |---|---|
 | `Styles.X.Name` in the data | What the move list calls this way of fighting. Its skills are listed under it |
+| `Styles.X.M1.LastShape` in the data | Another shape for the last punch in that style, e.g. all the way round |
 | `Idle:X`, `M1_1:X` in `Poses`, `Effects`, `Sounds` | The pose, effect or sound of that name in the style X only; without it the plain name counts |
 | `Beside = "X"` in the data | On the shelf of the character select a second figure stands next to the first, in the style X, and shows the skills only X has |
 | Cue `"Owner/Effect"` | An effect that belongs to another character: whoever throws the sisters' queen back plays theirs |

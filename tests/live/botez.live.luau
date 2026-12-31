@@ -3,10 +3,9 @@ local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 local Data = require("../../src/shared/Characters/Botez")
 
-local Vector3 = roblox.Vector3
+local CFrame, Vector3 = roblox.CFrame, roblox.Vector3
 local ENEMIES = require("../Roster").Ids
 local STEERED = Data.Awakening.Params.SteeredPart -- what a blow on her costs them both
-local BEAT = Data.Passive.Params.BeatSeconds
 
 return function(T)
 	local arena = Arena.new()
@@ -63,6 +62,10 @@ return function(T)
 		end)
 	end
 
+	local function lookAway(fighter: any)
+		fighter.Root.CFrame = CFrame.lookAlong(fighter.Root.Position, Vector3.new(0, 0, 1))
+	end
+
 	-- Guard up since long ago, so that it is no parry.
 	local function block(fighter: any, on: boolean?)
 		arena:run(function()
@@ -76,17 +79,6 @@ return function(T)
 		arena:run(function()
 			fighter.Root.CFrame += Vector3.new(0, studs, 0)
 		end)
-	end
-
-	-- Waits until so many seconds after a beat.
-	local function toBeat(fighter: any, after: number)
-		for _ = 1, 60 do
-			local phase = (arena:run(tell.now) - fighter.Memory.BeatAt - after) % BEAT
-			if phase < 0.012 or phase > BEAT - 0.006 then
-				return
-			end
-			arena:frames(1)
-		end
 	end
 
 	T.describe("live Botez: two of them", function()
@@ -116,14 +108,15 @@ return function(T)
 			T.near(sisterOf(a).At.Position.Y, floor, 0.3)
 		end)
 
-		T.it("one clap and they have changed places, skills and punches", function()
+		T.it("nobody in her sights: one clap and the sisters have changed places, skills and punches", function()
 			local a, b = pair(6)
 			arena:frames(60)
+			lookAway(a)
 			local at = sisterOf(a).At.Position
-			T.eq((arena:cast(a, "Clap", b)), true)
+			T.eq((arena:cast(a, "Clap")), true)
 			arena:finish(a, 40)
 			T.eq(a.Style, "Elder")
-			T.eq(a.Slots[1], "CardTrick")
+			T.eq(a.Slots[1], "EveryCard")
 			T.eq(a.Slots[4], "Gambit")
 			local way = a.Root.Position - at
 			assert(Vector3.new(way.X, 0, way.Z).Magnitude < 1.5, `she came out {way.Magnitude} studs away`)
@@ -156,60 +149,46 @@ return function(T)
 			assert(b.State.hp < full - 8, `the elder didn't arrive in time: {full - b.State.hp}`)
 		end)
 
-		T.it("held, she changes with the opponent; a dodge stays where it is", function()
-			for _, dodges in { false, true } do
-				local a, b = pair(20)
+		T.it("she changes places with whoever she looks at, at once or from afar after a ring", function()
+			for _, distance in { 6, 20, 38 } do
+				local a, b = pair(distance)
 				local mine, theirs = a.Root.Position, b.Root.Position
-				arena:run(function()
-					a.Held.Special = true
-				end)
 				T.eq((arena:cast(a, "Clap", b)), true)
-				arena:frames(20)
-				T.eq(a.Cast and a.Cast.MoveId, "ClapOther")
-				if dodges then
-					arena:frames(12)
-					arena:run(function()
-						local now = arena.fighters.time(b)
-						arena:get("Shared.Core.FighterState").addIFrames(b.State, now, now + 0.3, "Dash", true)
-					end)
-				end
-				arena:finish(a, 60)
-				local moved = (a.Root.Position - theirs).Magnitude < 2 and (b.Root.Position - mine).Magnitude < 2
-				T.eq(moved, not dodges)
-				T.eq(a.Style, "Younger")
+				local frames = arena:finish(a, 60)
+				assert(if distance == 6 then frames < 14 else frames > distance * 0.7, `{frames} frames at {distance}`)
+				assert((a.Root.Position - theirs).Magnitude < 2 and (b.Root.Position - mine).Magnitude < 2, "changed")
+				T.eq(a.Style, "Elder", "and her sister goes on")
 			end
 		end)
 
-		T.it("a clap in time costs half", function()
-			local a, b = pair(12)
-			local cooldowns = arena:get("Shared.Core.Cooldowns")
-			local function left(): number
-				return cooldowns.remaining(a.Cooldowns, "Clap", arena.fighters.time(a))
-			end
-			toBeat(a, BEAT / 2 - 4 / 60)
+		T.it("a dodge out of the ring stays where it is, and the sisters have changed all the same", function()
+			local a, b = pair(38)
+			local mine, theirs = a.Root.Position, b.Root.Position
 			arena:cast(a, "Clap", b)
-			arena:finish(a, 40)
-			assert(left() > 4, `out of time: {left()}`)
+			arena:frames(30)
 			arena:run(function()
-				arena:get("Fight.Moves").cooldown(a, "Clap", 0)
+				local now = arena.fighters.time(b)
+				arena:get("Shared.Core.FighterState").addIFrames(b.State, now, now + 0.3, "Dash", true)
 			end)
-			toBeat(a, BEAT - 4 / 60)
-			arena:cast(a, "Clap", b)
-			arena:finish(a, 40)
-			assert(left() < 2.6, `in time: {left()}`)
-			T.eq(deeds.InTime, 1)
+			arena:finish(a, 60)
+			assert((a.Root.Position - mine).Magnitude < 2 and (b.Root.Position - theirs).Magnitude < 2)
+			T.eq(a.Style, "Elder")
 		end)
 
-		T.it("a blow on the beat is harder and holds longer", function()
-			local a, b = pair(5)
-			local hit = { Damage = 4, Stun = 20 }
-			toBeat(a, 0)
-			deal(a, b, hit, "M1_1")
-			T.near(b.State.maxHp - b.State.hp, 5, 0.01)
-			local a2, b2 = pair(5)
-			toBeat(a2, BEAT / 2)
-			deal(a2, b2, hit, "M1_1")
-			T.near(b2.State.maxHp - b2.State.hp, 4, 0.01)
+		T.it("the sisters alone may change sooner again than with somebody else", function()
+			local cooldowns = arena:get("Shared.Core.Cooldowns")
+			local left = {}
+			for i, target in { true, false } do
+				local a, b = pair(12)
+				if not target then
+					lookAway(a)
+				end
+				T.eq((arena:cast(a, "Clap", if target then b else nil)), true)
+				arena:finish(a, 40)
+				T.eq(deeds.TradingPlaces, if target then 1 else nil)
+				left[i] = cooldowns.remaining(a.Cooldowns, "Clap", arena.fighters.time(a))
+			end
+			assert(left[1] > 5 and left[2] < 3, table.concat(left, ", "))
 		end)
 	end)
 
@@ -281,40 +260,18 @@ return function(T)
 			assert(stuck - b.State.hp < 3, `{stuck - b.State.hp} through the block`)
 		end)
 
-		-- press: again, so she plays the other one. move: what they do about it.
-		local function bluff(
-			horse: boolean,
-			lies: boolean,
-			answer: ((any, any) -> ())?,
-			before: number?,
-			after: number?
-		): (any, any)
+		-- turned: pressed again at frame 12, so that it is the horse. answer: what they do about it, so many frames in.
+		local function bluff(turned: boolean, answer: ((any, any) -> ())?, before: number?, after: number?): (any, any)
 			local a, b = pair(9, nil, "Elder")
-			if horse then
-				arena:run(function()
-					a.Aim.Move = Vector3.new(0, 0, 1)
-				end)
-			end
-			local ok = arena:run(function()
-				local look = Vector3.new(0, 0, -1)
-				a.Aim = {
-					Look = look,
-					Point = b.Root.Position,
-					Move = if horse then -look else Vector3.zero,
-					Locked = false,
-					Target = b,
-				}
-				return arena.moves.start(a, "TheBluff", a.Aim)
-			end)
-			T.eq(ok, true)
-			if lies then
+			arena:cast(a, "TheBluff", b)
+			if turned then
 				arena:frames(12)
 				arena:run(function()
 					arena:get("Fight.Casts").pressAgain(a.Cast)
 				end)
 			end
 			if answer then
-				arena:frames((before or 20) - (if lies then 12 else 0))
+				arena:frames((before or 20) - (if turned then 12 else 0))
 				answer(a, b)
 			end
 			arena:frames(after or 50)
@@ -339,80 +296,25 @@ return function(T)
 			end
 		end
 
-		T.it("the tower: a block calls it, nothing else helps", function()
-			local _, b = bluff(false, false)
+		T.it("the tower: a block answers it, and she stands open", function()
+			local _, b = bluff(false)
 			assert(b.State.hp <= b.State.maxHp - 12, "unanswered")
-			local a, c = bluff(false, false, function(_, other)
+			local a, c = bluff(false, function(_, other)
 				block(other)
 			end)
 			assert(c.State.hp > c.State.maxHp - 6, "blocked")
 			assert(isOpen(a), "she stands open")
 		end)
 
-		T.it("the horse: takes a block, and misses whoever steps in", function()
-			local _, b = bluff(true, false, function(_, other)
+		T.it("pressed again it is the horse: takes a block, and misses whoever steps in", function()
+			local _, b = bluff(true, function(_, other)
 				block(other)
 			end)
 			assert(b.State.hp <= b.State.maxHp - 12, "through the block")
-			local a, c = bluff(true, false, walkIn, 28, 10)
+			T.eq(deeds.NobodySaw, 1)
+			local a, c = bluff(true, walkIn, 28, 10)
 			T.eq(c.State.hp, c.State.maxHp)
 			assert(isOpen(a), "she stands open")
-		end)
-
-		T.it("a lie turns the answers round", function()
-			local _, b = bluff(false, true, function(_, other)
-				block(other)
-			end)
-			assert(b.State.hp <= b.State.maxHp - 12, "the sign said tower, and it was the horse")
-			T.eq(deeds.NobodySaw, 1)
-			local a, c = bluff(true, true, function(_, other)
-				block(other)
-			end)
-			assert(c.State.hp > c.State.maxHp - 6, "the sign said horse, and the block was right")
-			assert(isOpen(a), "she stands open")
-		end)
-
-		T.it("Every Card is harder the less she has left, once", function()
-			local taken = {}
-			for i, share in { 1, 0.5, 0.2 } do
-				local a, b = pair(8, nil, "Elder")
-				arena:run(function()
-					a.State.hp = a.State.maxHp * share
-				end)
-				arena:cast(a, "EveryCard", b)
-				arena:finish(a, 100)
-				taken[i] = b.State.maxHp - b.State.hp
-				if i == 3 then
-					arena:frames(120)
-					arena:run(function()
-						arena:get("Fight.Moves").cooldown(a, "EveryCard", 0)
-						b.State.hp = b.State.maxHp
-					end)
-					arena:run(function()
-						arena.fighters.place(b, arena.fighters.feet(a) * roblox.CFrame.new(0, 0, -8))
-					end)
-					arena:frames(20)
-					arena:cast(a, "EveryCard", b)
-					arena:finish(a, 100)
-					taken[4] = b.State.maxHp - b.State.hp
-				end
-			end
-			assert(taken[1] < taken[2] and taken[2] < taken[3], table.concat(taken, ", "))
-			assert(taken[3] <= 23, `{taken[3]}`)
-			T.near(taken[4], taken[1], 0.6, "the second one")
-		end)
-	end)
-
-	T.describe("live Botez: the queen", function()
-		T.it("is the hardest blow, on everybody and through no block", function()
-			for _, enemy in ENEMIES do
-				local a, b = pair(18, enemy)
-				local full = b.State.hp
-				arena:cast(a, "Gambit", b)
-				arena:frames(80)
-				assert(full - b.State.hp >= 16, `{enemy}: {full - b.State.hp}`)
-				T.eq(#loose.all(), 0, "she has hit somebody")
-			end
 		end)
 
 		T.it("missed she lies there; anybody can take her and throw her, once", function()

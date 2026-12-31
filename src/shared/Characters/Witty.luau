@@ -8,6 +8,7 @@ return Types.character({
 	Name = { Parody = "Knight Visitor", Real = "Witty Alien" },
 	Role = "Summoner",
 	Tagline = "A full piece down. Perfect.",
+	Plays = "Summons fight for him.",
 	Difficulty = 3,
 	Health = 102,
 	Colors = { Main = { 126, 217, 87 }, Accent = { 72, 78, 160 }, Ink = { 16, 26, 46 } },
@@ -72,6 +73,7 @@ return Types.character({
 	Moves = {
 		PawnStorm = {
 			Name = "Pawn Storm",
+			Does = "Swarm runs at them",
 			Hint = "Six small pawns run at someone. They slow, they don't stun, and they don't give up.",
 			Kind = "PawnStorm",
 			Startup = 16,
@@ -114,7 +116,8 @@ return Types.character({
 		},
 		AlienGambit = {
 			Name = "Alien Gambit",
-			Hint = "A ghost knight jumps where you aim and blows up. From behind it hurts more. Press again to ride it.",
+			Does = "Knight jumps and blows up",
+			Hint = "A ghost knight jumps where you aim and blows up. Press R while you aim, or 2 again, and you ride it there.",
 			Kind = "AlienGambit",
 			Startup = 20,
 			Active = 1,
@@ -132,10 +135,21 @@ return Types.character({
 				Shake = "Medium",
 			},
 			Facing = { Startup = "Camera", Active = "Camera" },
-			Again = { Move = "RideTheKnight", From = 21, To = 35 },
+			Again = { Move = "RideTheKnight", From = 6, To = 35 },
+			With = { Special = "RideOff" },
 			Finisher = true,
 			Labels = { "FROM BEHIND +5" },
 			Params = { Range = 55, AimDegrees = 14, FlightFrames = 28, FuseFrames = 14, BackBonus = 5 },
+		},
+		RideOff = {
+			Name = "Alien Gambit (in the saddle)",
+			Hint = "R while he aims: he is on it before it jumps.",
+			Kind = "RideOff",
+			Startup = 8,
+			Active = 1,
+			Recovery = 1,
+			Facing = { Startup = "Camera", Active = "Camera" },
+			Params = { AimDegrees = 14, Range = 55 },
 		},
 		RideTheKnight = {
 			Name = "Ride the Knight",
@@ -152,6 +166,7 @@ return Types.character({
 		},
 		TractorBeam = {
 			Name = "Tractor Beam",
+			Does = "Pulls them to you",
 			Hint = "Marks the one you look at and pulls them in. Press 2 during it, or when they dodged it, for the Martian Gambit.",
 			Kind = "TractorBeam",
 			Startup = 18,
@@ -199,6 +214,7 @@ return Types.character({
 		},
 		LoyalKnight = {
 			Name = "Loyal Knight",
+			Does = "Knight fights beside you",
 			Hint = "A knight trots beside you. Press again to send it. The third time it doesn't come back.",
 			Kind = "LoyalKnight",
 			Startup = 14,
@@ -236,6 +252,7 @@ return Types.character({
 		},
 		Bonjour = {
 			Name = "Bonjour",
+			Does = "Sink away, come up behind",
 			Hint = "Sink into a pool of light and come up behind someone. Politely.",
 			Kind = "Bonjour",
 			Startup = 6,
@@ -259,6 +276,7 @@ return Types.character({
 		},
 		BigStomp = {
 			Name = "Stomp!",
+			Does = "Giant king stamps",
 			Hint = "The Big King jumps to where you point and puts his base down on it. Watch the shadow.",
 			Kind = "BigKingOrder",
 			Cut = true,
@@ -291,6 +309,7 @@ return Types.character({
 		},
 		BigSweep = {
 			Name = "Sweep!",
+			Does = "Giant king swings",
 			Hint = "One lazy swing of the cross. Jump it.",
 			Kind = "BigKingOrder",
 			Startup = 26,
@@ -321,6 +340,7 @@ return Types.character({
 		},
 		Catch = {
 			Name = "Throw Me!",
+			Does = "Giant king throws you",
 			Hint = "He picks you up and throws you at them. It was your idea.",
 			Kind = "ThrowMe",
 			Startup = 24,
@@ -349,6 +369,7 @@ return Types.character({
 		},
 		Castling = {
 			Name = "Castling",
+			Does = "Swap places with the king",
 			Hint = "You and the Big King swap places. Legal once per game. We don't count.",
 			Kind = "Castling",
 			Startup = 8,

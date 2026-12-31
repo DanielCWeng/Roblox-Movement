@@ -1,16 +1,18 @@
 --!strict
 --[[
 	Weapons: the two pieces he fights with. The Bishop is a long thin blade with a brass edge and the slit of a bishop's hat near
-	its end; the Rook a short square hammer with battlements on both faces. Their pivot is where the fist closes, and they
+	its end; the Rook a chess piece on a short handle, and between the two a chain, which is as long as it has to be (Chain). Their pivot is where the fist closes, and they
 	point along -y, as if the arm simply went on.
 ]]
 
 local Build = require("../../Model/Build")
+local Pieces = require("../../Model/Pieces")
 
 local BLADE = Color3.fromRGB(186, 194, 202)
 local BRASS = Color3.fromRGB(196, 150, 70)
 local STONE = Color3.fromRGB(222, 214, 198)
 local GRIP = Color3.fromRGB(46, 40, 42)
+local CHAIN = Color3.fromRGB(104, 112, 122)
 local WALNUT = Color3.fromRGB(96, 62, 44)
 local METAL = Enum.Material.Metal
 
@@ -22,7 +24,8 @@ local Weapons = {}
 Weapons.Grip = CFrame.new(0, -0.08, -0.05) * turn(62, 0, 0)
 
 Weapons.BladeLength = 3.7 -- from the fist to the tip, for the trails
-Weapons.HammerLength = 1.75
+Weapons.HandleLength = 2.2
+Weapons.Head = "Head" -- what every part of the piece on the handle is called
 
 function Weapons.bishop(): Model
 	local parts: { BasePart } = {}
@@ -45,26 +48,35 @@ function Weapons.bishop(): Model
 	return Build.model("Bishop", parts)
 end
 
+-- The piece itself: ivory with a brass ring. Its pivot is in the middle under its foot.
+function Weapons.head(height: number): Model
+	return Pieces.piece("Rook", height, { Color = STONE, Trim = BRASS })
+end
+
+local PIECE = 1.75 -- studs, on the handle
+
 function Weapons.rook(): Model
-	local parts: { BasePart } = {}
-	local function block(size: Vector3, where: CFrame, color: Color3, material: Enum.Material?)
-		local options = { Material = material, Reflectance = if material == METAL then 0.12 else 0 }
-		table.insert(parts, Build.part("Block", size, where, color, options))
-	end
-	table.insert(parts, Build.disc(0.24, 1.9, at(0, -0.4, 0), WALNUT))
-	table.insert(parts, Build.disc(0.34, 0.12, at(0, 0.56, 0), BRASS, { Material = METAL }))
-	local head = at(0, -1.62, 0)
-	block(Vector3.new(0.92, 0.92, 1.3), head, STONE)
-	block(Vector3.new(1, 1, 0.16), head, BRASS, METAL)
-	for face = -1, 1, 2 do
-		block(Vector3.new(1.08, 1.08, 0.2), head * at(0, 0, 0.72 * face), STONE)
-		for x = -1, 1, 2 do
-			for y = -1, 1, 2 do
-				block(Vector3.new(0.36, 0.36, 0.24), head * at(0.36 * x, 0.36 * y, 0.92 * face), STONE)
-			end
+	local iron = { Material = METAL, Reflectance = 0.12 }
+	local parts = {
+		Build.disc(0.26, 1.1, at(0, 0, 0), WALNUT),
+		Build.disc(0.36, 0.12, at(0, 0.56, 0), BRASS, iron),
+		Build.disc(0.36, 0.12, at(0, -0.54, 0), BRASS, iron),
+		-- Two links that are always there.
+		Build.part("Block", Vector3.new(0.3, 0.3, 0.1), at(0, -0.72, 0), CHAIN, iron),
+		Build.part("Block", Vector3.new(0.1, 0.3, 0.3), at(0, -0.92, 0), CHAIN, iron),
+	}
+	local model = Build.model("Rook", parts)
+	local piece = Weapons.head(PIECE)
+	piece:PivotTo(at(0, -1, 0) * turn(180, 0, 0))
+	for _, part in piece:GetChildren() do
+		if part:IsA("BasePart") and part ~= piece.PrimaryPart then
+			part.Name = Weapons.Head
+			Build.weld(model.PrimaryPart :: BasePart, part)
+			part.Parent = model
 		end
 	end
-	return Build.model("Rook", parts)
+	piece:Destroy()
+	return model
 end
 
 return Weapons

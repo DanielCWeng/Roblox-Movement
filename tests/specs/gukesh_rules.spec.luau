@@ -23,8 +23,6 @@ return function(T)
 		T.it("help a little and not more", function()
 			T.eq(Lamps.parry(PASSIVE, 9, 0), 9)
 			T.truthy(Lamps.parry(PASSIVE, 9, 3) <= 12, "a parry stays something one has to time")
-			T.truthy(Lamps.count(PASSIVE, 15, 3) >= 12, "the count stays something one can see")
-			T.eq(Lamps.count(PASSIVE, 2, 3), 1)
 		end)
 	end)
 

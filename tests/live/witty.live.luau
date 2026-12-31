@@ -170,13 +170,14 @@ return function(T)
 		end)
 
 		T.it("Ride the Knight: he is there before it goes off, and hops clear", function()
-			for _, frame in { 23, 33 } do
+			for _, by in { { 10, "Skill2" }, { 23, "Skill2" }, { 33, "Skill2" }, { 4, "Special" }, { 15, "Special" } } do
+				local frame, button = by[1], by[2]
 				local a, b = pair(30)
 				local full = b.State.hp
 				arena:cast(a, "AlienGambit", b)
 				arena:frames(frame)
-				press(a, "Skill2")
-				arena:frames(30)
+				press(a, button)
+				arena:frames(if frame < 20 then 28 + 20 - frame else 30)
 				assert(flat(a.Root.Position, b.Root.Position) < 8, "he has arrived")
 				T.eq(b.State.hp, full, "not yet")
 				arena:frames(40)

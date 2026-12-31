@@ -30,7 +30,7 @@ return {
 	["SHOW MOVE"] = "Counts for the rounds of the show.",
 	["BOUNCES"] = "Comes back off walls.",
 	["HOLD"] = "Hold the button.",
-	["TWO SIGNS"] = "Two answers. She shows one and may mean the other.",
+	["WATCH THE SIGN"] = "A tower: block it. If it turns into a horse, step in.",
 	["COMES BACK"] = "If it misses, anybody can pick it up and throw it.",
 	["HOLD FOR MORE"] = "Keep the button down and it becomes the big version.",
 	["TIRES BLOCKS"] = "A block that has been up for a while breaks. A fresh one holds.",

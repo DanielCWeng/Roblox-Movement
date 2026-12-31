@@ -27,13 +27,13 @@ local DOWN = 110 -- frames of the pose Blackboard
 local LOOP = 660 -- of UnderTheBoard
 local SLIDES, LANDS = 30, 66
 local SIP_FROM, SIP_TO = 62, 128 -- in the loop: the cup leaves the floor, and is on its way back
-local BOOTH_WIDE = 11 -- studs of wall where others stand beside him
+local BOOTH_WIDE = 8.6 -- studs of wall where others stand beside him
 
 local GREY_WITHIN, COLOR_FROM = 13, 30 -- studs from the eye to him: all grey, all colours
 local GREY: { [string]: number } = { Saturation = -1, Contrast = 0.14, Brightness = 0.02 }
 local GREY_STEP = 0.05
 
-type Way = { Seated: boolean?, SaysAt: number?, Wide: number? }
+type Way = { Seated: boolean?, SaysAt: number?, Wide: number?, Dim: boolean? }
 
 local function sound(name: string, at: Vector3)
 	Sounds.play(name, at, { Character = "Fischer" })
@@ -73,7 +73,7 @@ local function sitsDown(cue: Cue, way: Way)
 	maid:Add(function()
 		Costume.inShirt(body, false)
 	end)
-	local room = Blackboard.new(workspace:FindFirstChild("Effects") :: Instance, way.Wide)
+	local room = Blackboard.new(workspace:FindFirstChild("Effects") :: Instance, way.Wide, way.Dim)
 	local floor: CFrame, open: number
 	local function place(share: number)
 		local now = CFrame.lookAlong(Hands.feet(body), Look.flat(body.Root.CFrame.LookVector))
@@ -136,6 +136,7 @@ local function perform(way: Way): (cue: Cue) -> ()
 			Seated = way.Seated,
 			SaysAt = if isFigure then nil else way.SaysAt,
 			Wide = if isFigure then BOOTH_WIDE else nil,
+			Dim = isFigure,
 		})
 	end
 end

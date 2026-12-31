@@ -5,6 +5,7 @@
 local Config = require("../../src/shared/Config")
 local Crowd = require("./Crowd")
 local Goods = require("../../src/shared/Config/Goods")
+local Roster = require("../Roster")
 
 local Game = Config.Game
 local BAYS = Config.Place.Training.Bays
@@ -214,6 +215,57 @@ return function(T)
 			T.eq(a.state.Profile.Knockouts, 0)
 			clean(crowd)
 		end)
+
+		for _, id in Roster.Ids do
+			if not Roster.All[id].Domain then
+				continue
+			end
+			T.it(`{id}: a domain opened there is not the way out`, function()
+				local crowd, guests = town(1)
+				local a = guests[1]
+				a:ask("OpenChoosing")
+				crowd:wait(0.2)
+				a:ask("Play", id)
+				crowd:wait(0.5)
+				T.eq(a:fighter().Character.Id, id)
+				a:stand(BAYS[1].At[1] + 3, BAYS[1].At[2])
+				crowd:wait(Game.Spawn.SafeSeconds + 0.3)
+				T.eq(a.state.Training.InBay, 1)
+				a:ask("TrainingOption", "FullMeter")
+				crowd:wait(0.3)
+				local awakenings = crowd:get("Fight.Awakenings")
+				crowd:run(function()
+					awakenings.give(a:fighter())
+				end)
+				crowd:wait(0.2)
+				local _, refused = crowd:run(function()
+					return awakenings.press(a:fighter())
+				end)
+				T.eq(refused, nil)
+				local domains = crowd:get("Fight.Domains")
+				T.truthy(
+					crowd:waitFor(8, function()
+						return string.find(a:fighter().Arena, "Domain", 1, true) ~= nil
+					end),
+					"no domain"
+				)
+				crowd:wait(1)
+				T.eq(a:fighter().Model:GetAttribute("Awake"), true, "awake inside")
+				T.eq(a.state.Training.InBay, 1)
+				T.truthy(a:fighter().Training.FullMeter, "what was switched on at the board")
+				crowd:run(function()
+					domains.of(a:fighter()):Close("Test")
+				end)
+				crowd:wait(2)
+				T.eq(a:fighter().Arena, "Town")
+				T.eq(a:fighter().Model:GetAttribute("Awake"), true, "awake afterwards")
+				T.eq(a.state.Training.InBay, 1)
+				a:stand(0, 0)
+				crowd:wait(0.6)
+				T.eq(a:fighter().Model:GetAttribute("Awake"), false, "awake in the street")
+				clean(crowd)
+			end)
+		end
 
 		T.it("help for oneself ends at the door", function()
 			local crowd, guests = inBay(1)

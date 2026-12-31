@@ -18,7 +18,15 @@ local Settings = require("../Modes/Settings")
 local Songs = require("./Songs")
 local Speakers = require("./Speakers")
 
-export type Options = { Volume: number?, Pitch: number?, Group: string?, Delay: number?, Character: string? }
+-- Rank: how much it would be missed when too much sounds at once, see Speakers.
+export type Options = {
+	Volume: number?,
+	Pitch: number?,
+	Group: string?,
+	Delay: number?,
+	Character: string?,
+	Rank: string?,
+}
 
 type Music = { Name: string, Priority: number, Player: Sequencer.Player }
 type Voice = { Ids: { number }, Pitch: number, Spread: number }
@@ -35,7 +43,7 @@ local Sounds = {}
 
 local random = Random.new()
 local lastOf: { [any]: number } = {} -- layer -> index played last
-local lastAt: { [string]: number } = {}
+local lastAt: { [string]: { When: number, Rank: number } } = {}
 local music: { [string]: Music } = {}
 local OVER_AWAKENED = 10 -- priority
 
@@ -66,10 +74,14 @@ function Sounds.play(name: string, at: (BasePart | Vector3)?, options: Options?)
 	end
 	local delay = o.Delay or 0
 	local when = os.clock() + delay
-	if lastAt[name] and math.abs(when - lastAt[name]) < ECHO then
+	local rank = o.Rank or sound.Rank
+	local weight = Speakers.rank(rank, o.Group or sound.Group)
+	local last = lastAt[name]
+	-- The own hit is heard even if somebody else's has just made the same noise.
+	if last and math.abs(when - last.When) < ECHO and weight <= last.Rank then
 		return
 	end
-	lastAt[name] = when
+	lastAt[name] = { When = when, Rank = weight }
 	local spread = sound.PitchSpread or SPREAD
 	local pitch = (o.Pitch or 1) * (1 + random:NextNumber(-spread, spread))
 	for _, layer in sound.Layers do
@@ -80,6 +92,7 @@ function Sounds.play(name: string, at: (BasePart | Vector3)?, options: Options?)
 			Group = o.Group or sound.Group,
 			Range = sound.Range or RANGE,
 			At = at,
+			Rank = rank,
 		}
 		local wait = delay + (layer.Delay or 0)
 		if wait > 0 then

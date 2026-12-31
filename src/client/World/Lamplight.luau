@@ -63,11 +63,19 @@ local function lit(lamp: BasePart): boolean
 	return false
 end
 
+-- How high it hangs, as a share of the height the lamps are made for. The walls of a staircase are three times as near as
+-- those of the hall: the same light would burn them out to white.
+local function heightOf(lamp: BasePart, rule: Rule): number
+	local hit = workspace:Raycast(lamp.Position, Vector3.new(0, -rule.FullHeight, 0))
+	return if hit then math.max(rule.LeastShare, hit.Distance / rule.FullHeight) else 1
+end
+
 local function give(slot: Slot, rule: Rule)
 	for lamp in wanted do
 		if not lit(lamp) then
-			slot.Lamp, slot.Full = lamp, rule.Brightness
-			slot.Light.Range = rule.Range
+			local height = heightOf(lamp, rule)
+			slot.Lamp, slot.Full = lamp, rule.Brightness * height
+			slot.Light.Range = rule.Range * math.sqrt(height)
 			slot.Light.Parent = lamp
 			return
 		end

@@ -296,6 +296,36 @@ return function(T: any)
 			arena:frames(60)
 			T.near(b.State.hp, health - Place.Throwables.Damage, 0.6)
 		end)
+		T.it("no staircase is burnt out: its lamps hang low and shine less than those of the hall", function()
+			local folder = stage:player("Ann").client:service("Workspace")
+			local waysDown = arena:get("Core.WaysDown")
+			local ways = waysDown.all()
+			local checked = 0
+			for _, way in ways do
+				local floor = if way.Plan.Turn then way.Floors[1] else nil
+				if not floor then
+					continue
+				end
+				checked += 1
+				local box = floor.Box
+				local x, z = (box[1] + box[3]) / 2, (box[2] + box[4]) / 2
+				stand(ann, x, floor.Y + ROOT, z)
+				arena:frames(90)
+				-- On the wall beside the lamp, a little higher than somebody's head.
+				local wall = Vector3.new(box[1], floor.Y + 9, z)
+				local sum = 0
+				for _, item in folder:GetDescendants() do
+					if item:IsA("PointLight") and item.Parent:HasTag("SubwayLamp") then
+						local away = (item.Parent.Position - wall).Magnitude
+						sum += item.Brightness * math.max(0, 1 - away / item.Range) ^ 2
+					end
+				end
+				T.truthy(sum > 0.12, `dark: {sum}`)
+				T.truthy(sum < 0.9, `burnt out: {sum}`)
+			end
+			T.eq(checked, 2)
+		end)
+
 		T.it("the loose boards give way, and the other sock is behind them", function()
 			local boards = assert(breaks.named("LooseBoards"), "there are no loose boards")
 			before(40)

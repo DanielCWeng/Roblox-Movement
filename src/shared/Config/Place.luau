@@ -224,11 +224,30 @@ Place.Subway = {
 }
 
 -- Real light goes along with the eye: of the lamps with this tag (under the table, and in the houses) the nearest shine, the
--- others only glow. Low: how many on a phone. Near: studs.
+-- others only glow. Low: how many on a phone. Near: studs. One that hangs lower than FullHeight over the floor shines less, in
+-- proportion, but never less than LeastShare.
 Place.Lamplight = {
 	FadeSeconds = 0.35,
-	Under = { Tag = "SubwayLamp", Most = 7, MostLow = 4, Brightness = 1.5, Range = 60, Near = 1000 },
-	Above = { Tag = "RoomLamp", Most = 6, MostLow = 2, Brightness = 1.6, Range = 50, Near = 110 },
+	Under = {
+		Tag = "SubwayLamp",
+		Most = 7,
+		MostLow = 4,
+		Brightness = 1.5,
+		Range = 60,
+		Near = 1000,
+		FullHeight = 36,
+		LeastShare = 0.25,
+	},
+	Above = {
+		Tag = "RoomLamp",
+		Most = 6,
+		MostLow = 2,
+		Brightness = 1.6,
+		Range = 50,
+		Near = 110,
+		FullHeight = 20,
+		LeastShare = 0.25,
+	},
 }
 
 -- Feet of the spawn points, all looking at the middle.

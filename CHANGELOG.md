@@ -13,9 +13,9 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 
 **The first evening**
 - Sparring partners come after 3 seconds instead of 20, walk up to you wherever you start, and fight you one at a time. They start easy; each win makes them stronger for you, each defeat weaker.
-- One line at the top says what to do next, five goals in all, each paid in Pawns. An arrow at the edge of the screen shows the way.
+- One line at the top says what to do next, five goals in all, each paid in Pawns. A sign at the edge of the screen shows the way and how far it is.
 - Knocking somebody out slams "K.O.!" onto the picture. Beating a partner now pays XP and Pawns too.
-- After a defeat the card names who got you, partners too, and how much health they had left. The big button says "Get even", and the arrow leads you there.
+- After a defeat the card names who got you, partners too, and how much health they had left. The big button says "Get even", and the sign leads you there.
 - The lesson has seven short steps in plain words, in large letters.
 - Punches flash white, shake more and rise in pitch; the last one of a string pushes the camera.
 - Healing starts after 6 seconds instead of 8 and is two and a half times as fast.

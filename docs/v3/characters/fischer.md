@@ -47,11 +47,11 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Best by Test** `BestByTest` | 13 / 9 / 16 | 9 | stun 44, pushed 6 | block, guard 28 | 12 s | moves 26; finisher |
-| 2 | **Long Diagonal** `LongDiagonal` | 20 / 14 / 18 | 5 + 7 | down 46, 12 away, 4 up | block, guard 38 | 14 s | finisher |
+| 2 | **Long Diagonal** `LongDiagonal` | 20 / 14 / 18 | 5 + 6 | down 46, 12 away, 4 up | block, guard 38 | 14 s | finisher |
 | 3 | **The Queen** `TheQueen` | 18 / 1 / 18 | 9 | stun 50, pushed 8 | block, guard 35, no parry | 16 s | finisher |
 | 4 | **The Back Room** `BackRoom` | 10 / 34 / 10 | - | - | - | 18 s | i-frames 11 to 40 |
 | Rook 1 | **Back Rank** `BackRank` | 20 / 22 / 16 | 4 + 6 | down 52, 24 away, 6 up | can't block | 14 s | finisher |
-| Rook 2 | **Crush the Mind** `CrushTheMind` | 26 / 5 / 20 | 10 | down 46, slammed down | breaks block | 15 s | finisher |
+| Rook 2 | **Crush the Mind** `CrushTheMind` | 26 / 5 / 20 | 9 | down 46, slammed down | breaks block | 15 s | finisher |
 | R | **Swap Piece** `SwapPiece` | 14 / 1 / 4 | - | - | - | 4 s | - |
 | awake 1 | **Best, Best, Best** `BestAndBest` | 10 / 11 / 13 | 6 | stun 44 | block, guard 22 | 12 s | moves 22; finisher |
 | awake 2 | **Fortress Breaker** `FortressBreaker` | 24 / 8 / 20 | 16 | down 56, 22 away, 5 up | breaks block | 14 s | armour 10 to 32 (2 hits); moves 16; finisher |
@@ -64,9 +64,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > Best by Test > M1 > M1 > M1 > Long Diagonal | 41 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
-| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 31 | 7 | Bishop all the way. |
-| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 29 | 12 | The swap takes two frames right after a hit. The slam needs every one that is left. |
+| First one to learn | M1 > M1 > M1 > Best by Test > M1 > M1 > M1 > Long Diagonal | 40 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 30 | 7 | Bishop all the way. |
+| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 28 | 12 | The swap takes two frames right after a hit. The slam needs every one that is left. |
 <!-- /numbers -->
 
 M1s with the Rook: +2 frames wind-up, reach 10.5 instead of 9.5, guard 12 instead of 8, and the last one hits everybody within 8.5 studs around him.

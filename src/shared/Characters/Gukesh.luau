@@ -10,7 +10,7 @@ return Types.character({
 	Tagline = "One more move. Then one more.",
 	Plays = "Sees it coming. Hits where you'll be.",
 	Difficulty = 4,
-	Health = 106,
+	Health = 103,
 	Walk = 16.5,
 	Sprint = 26.5,
 	Colors = { Main = { 58, 92, 196 }, Accent = { 246, 168, 48 }, Ink = { 20, 25, 54 } },
@@ -104,7 +104,7 @@ return Types.character({
 			Cooldown = 12,
 			Family = "Area",
 			Hit = {
-				Damage = 10,
+				Damage = 9,
 				Stun = 46,
 				Stop = 6,
 				Guard = 18,
@@ -151,7 +151,7 @@ return Types.character({
 			Recovery = 18,
 			Every = 6,
 			Hit = {
-				Damage = 2.5,
+				Damage = 2,
 				Stun = 28,
 				Stop = 2,
 				Guard = 9,
@@ -181,7 +181,7 @@ return Types.character({
 			Cooldown = 14,
 			Family = "Projectile",
 			Hit = {
-				Damage = 8,
+				Damage = 7,
 				Stun = 48,
 				Stop = 7,
 				Guard = 20,

@@ -28,7 +28,7 @@ button, and to the button where one looks for it.
 - **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
 - **Night Magician.** An empty row costs him nothing any more.
 - Partners fought each other 198 times on the new kits. Knight Visitor won 88 % and Cold Warrior 70 %, Cow and Company 21 % and Quiet Prodigy 33 %. So: Knight
-  Visitor 94 health instead of 102 and softer knights, Cold Warrior's and Quick Draw's skills a little softer, Quiet Prodigy 106 health and harder skills, Cow and Company
+  Visitor 94 health instead of 102 and softer knights, Cold Warrior's and Quick Draw's skills a little softer, Quiet Prodigy a little harder, Cow and Company
   110 health, harder bell and a harder cow; as a partner she uses her knights and her saddle more.
 - Beside the pawns in the character select it now says how hard somebody is, not "Hard to play" for everybody.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.

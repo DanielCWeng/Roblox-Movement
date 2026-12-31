@@ -124,7 +124,7 @@ return Types.character({
 					Shape = { Kind = "Cone", Radius = 20, Degrees = 60, Height = 7 },
 				},
 				{
-					Damage = 7,
+					Damage = 6,
 					At = 10,
 					Down = 46,
 					Stop = 9,
@@ -182,7 +182,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 15,
 			Hit = {
-				Damage = 10,
+				Damage = 9,
 				Down = 46,
 				Stop = 12,
 				BreaksGuard = true,

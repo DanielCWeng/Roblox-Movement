@@ -299,10 +299,11 @@ return {
 		{ Ids = wood, Pitch = 0.6, Volume = 0.8, Delay = 0.44 },
 		{ Ids = crowd, Pitch = 1.1, Volume = 0.3, Delay = 0.3 },
 	}),
-	RecordStops = scene({
-		{ Ids = whoosh, Pitch = 2.2, Volume = 0.7 },
-		{ Ids = low, Pitch = 1.8, Volume = 0.5, Delay = 0.05 },
+	OnAirLamp = scene({
+		{ Ids = click, Pitch = 0.6, Volume = 0.8 },
+		{ Ids = wood, Pitch = 0.5, Volume = 0.6, Delay = 0.02 },
 	}),
+	Cheer = scene({ { Ids = cheer, Pitch = 1.05, Volume = 0.45 }, { Ids = crowd, Pitch = 1.1, Volume = 0.25 } }),
 	Shove = scene({ { Ids = punch, Pitch = 1.3, Volume = 0.4 }, { Ids = whoosh, Pitch = 1.5, Volume = 0.4 } }),
 	Rises = scene({ { Ids = riser, Pitch = 1.3, Volume = 0.6 } }),
 	QueenAway = scene({ { Ids = whoosh, Pitch = 0.5 }, { Ids = bell, Pitch = 2.2, Volume = 0.4, Delay = 0.5 } }),
@@ -329,6 +330,13 @@ return {
 		{ Ids = bell, Pitch = 1.8, Volume = 0.6, Delay = 0.24 },
 		{ Ids = cheer, Volume = 0.5, Delay = 0.3 },
 	}),
+	Bell = {
+		Group = "World",
+		Range = 90,
+		PitchSpread = 0,
+		Layers = { { Ids = bell, Pitch = 1 }, { Ids = bell, Pitch = 1, Volume = 0.8, Delay = 0.2 } },
+	},
+	Bicker = { Group = "World", Range = 60, PitchSpread = 0.1, Layers = run(wood, 5, 0.09, 1.7, 2.1, 0.3) },
 	Gloves = { Group = "World", Range = 90, PitchSpread = 0.05, Layers = { { Ids = wood, Pitch = 0.8, Volume = 0.6 } } },
 	Drawer = { Group = "World", Range = 90, PitchSpread = 0.1, Layers = { { Ids = click, Pitch = 1, Volume = 0.5 } } },
 }

@@ -15,8 +15,8 @@ local AT_DECKS = {
 	Root = { -16, 0, 0, 0, -0.3, 0.1 },
 	Waist = { -12, 0, 0 },
 	Look = { -16, 10, 0 },
-	LeftHand = { -0.72, 3.25, -1.62, -1, -0.1, 0.3 },
-	RightHand = { 0.72, 3.25, -1.62, 1, -0.1, 0.3 },
+	LeftHand = { -0.8, 2.66, -1.6, -1, -0.2, 0.3 },
+	RightHand = { 0.8, 2.66, -1.6, 1, -0.2, 0.3 },
 	LeftWrist = { 0, 0, 0 },
 	RightWrist = { 0, 0, 0 },
 	LeftFoot = { -0.62, -0.4, 0, 0, 12 },
@@ -25,29 +25,29 @@ local AT_DECKS = {
 local CUE_UP = with(AT_DECKS, {
 	Root = { -8, 10, 0, 0, -0.24, 0.2 },
 	Look = { -8, -16, 10 },
-	RightHand = { 0.78, 5.0, -0.05, 1, -0.3, 0.2 }, -- at the headset
+	RightHand = { 1.0, 4.35, -0.2, 1, -0.4, 0.2 }, -- at the headset
 })
 -- A push of the record: hip, chest and hand to one side.
 local PUSHES = with(AT_DECKS, {
 	Root = { -26, -14, 0, 0, -0.44, -0.34 },
 	Waist = { -14, -12, 0 },
 	Look = { 0, 0, 0 },
-	LeftHand = { -0.5, 3.5, -2.5, -1, -0.1, 0.3 },
-	RightHand = { 1.0, 3.3, -1.1, 1, -0.1, 0.4 },
+	LeftHand = { -0.7, 2.72, -2.2, -1, -0.1, 0.3 },
+	RightHand = { 1.0, 2.7, -1.2, 1, -0.1, 0.4 },
 })
 local PUSHES_RIGHT = with(AT_DECKS, {
 	Root = { -26, 14, 0, 0, -0.44, -0.34 },
 	Waist = { -14, 12, 0 },
 	Look = { 0, 0, 0 },
-	RightHand = { 0.5, 3.5, -2.5, 1, -0.1, 0.3 },
-	LeftHand = { -1.0, 3.3, -1.1, -1, -0.1, 0.4 },
+	RightHand = { 0.7, 2.72, -2.2, 1, -0.1, 0.3 },
+	LeftHand = { -1.0, 2.7, -1.2, -1, -0.1, 0.4 },
 })
 local BOTH = with(AT_DECKS, {
 	Root = { -32, 0, 0, 0, -0.56, -0.6 },
 	Waist = { -12, 0, 0 },
 	Look = { 0, 0, 0 },
-	LeftHand = { -0.45, 3.8, -2.7, -1, 0, 0.2 },
-	RightHand = { 0.45, 3.8, -2.7, 1, 0, 0.2 },
+	LeftHand = { -0.5, 3.2, -2.6, -1, 0, 0.2 },
+	RightHand = { 0.5, 3.2, -2.6, 1, 0, 0.2 },
 	LeftWrist = { 70, 0, 0 },
 	RightWrist = { 70, 0, 0 },
 	LeftFoot = { -0.6, -1.2, 0, 0, 8 },
@@ -64,8 +64,8 @@ local SoundCheck = clip(62, {
 		38,
 		with(AT_DECKS, {
 			Root = { -2, 0, 0, 0, -0.2, 0.3 },
-			LeftHand = { -0.7, 3.7, -1.1, -1, 0, 0.3 },
-			RightHand = { 0.7, 3.7, -1.1, 1, 0, 0.3 },
+			LeftHand = { -0.7, 3.4, -1.1, -1, 0, 0.3 },
+			RightHand = { 0.7, 3.4, -1.1, 1, 0, 0.3 },
 		}),
 		"Out",
 	},
@@ -81,7 +81,7 @@ local WAITS = {
 	Look = { -12, 0, 8 },
 	RightHand = { 0.95, 6.35, -0.2, 1, 0, 0.3 },
 	RightWrist = { -10, 0, 0 },
-	LeftHand = { -0.82, 5.0, -0.1, -1, -0.3, 0.2 },
+	LeftHand = { -1.0, 4.4, -0.2, -1, -0.4, 0.2 },
 	LeftFoot = { -0.5, -0.3, 0, 0, 12 },
 	RightFoot = { 0.55, 0.4, 0, -20, -20 },
 }
@@ -120,8 +120,8 @@ local SLIPS = with(READY, {
 	Root = { -34, 24, 22, -0.45, -0.9, -0.2 },
 	Waist = { -8, 14, 6 },
 	Look = { 0, 0, 4 },
-	LeftHand = { -0.8, 3.3, -1.2, -0.9, -0.7, 0.1 },
-	RightHand = { 0.2, 3.2, -1.1, 0.9, -0.7, 0.2 },
+	LeftHand = { -0.8, 3.3, -1.2, -0.25, -1, 0.2 },
+	RightHand = { 0.2, 3.2, -1.1, 0.25, -1, 0.2 },
 	LeftFoot = { -0.9, -0.8, 0, 0, 14 },
 	RightFoot = { 0.6, 0.9, 0, -50, -20 },
 })
@@ -138,7 +138,7 @@ local RIGHT = with(READY, {
 	Waist = { -4, 24, 0 },
 	RightHand = { 0, 4.3, -3.0, 1, -0.5, 0.1 },
 	RightWrist = { 80, 0, 0 },
-	LeftHand = { -0.6, 4.1, -0.6, -0.9, -0.7, 0.1 },
+	LeftHand = { -0.6, 3.5, -0.8, -0.4, -1, 0.1 },
 	LeftFoot = { -0.5, -1.3, 0, 0, 14 },
 	RightFoot = { 0.55, 1.0, 0, -58, -6 },
 })
@@ -146,7 +146,7 @@ local WINDS = with(READY, {
 	Root = { -18, 62, 14, -0.2, -0.7, 0 },
 	Waist = { 0, 34, 6 },
 	LeftHand = { -1.9, 3.7, 0.3, -1, 0, 0.6 },
-	RightHand = { 0.5, 4.2, -0.8, 0.9, -0.7, 0.2 },
+	RightHand = { 0.5, 3.4, -0.9, 0.4, -1, 0.2 },
 	LeftFoot = { -0.8, -1.1, 0, 0, 24 },
 	RightFoot = { 0.6, 0.8, 0, -44, -10 },
 })
@@ -155,7 +155,7 @@ local HOOKS = with(READY, {
 	Waist = { 2, -36, -6 },
 	LeftHand = { 0.8, 4.7, -2.2, -1, 0.3, -0.5 },
 	LeftWrist = { 60, 0, 0 },
-	RightHand = { 0.6, 4.2, -0.6, 0.9, -0.7, 0.2 },
+	RightHand = { 0.6, 3.6, -0.8, 0.4, -1, 0.2 },
 	LeftFoot = { -0.6, -0.9, 0.1, -60, -44 },
 	RightFoot = { 0.7, 0.7, 0, 0, -40 },
 })

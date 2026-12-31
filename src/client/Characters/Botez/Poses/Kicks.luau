@@ -16,7 +16,7 @@ local PUSH = {
 	Waist = { -12, 10, 0 },
 	Look = { 0, 0, 0 },
 	LeftHand = { -1.36, 2.8, 0.1, -1, 0, 0.5 },
-	RightHand = { 1.1, 4.0, -0.5, 0.7, -0.7, 0.2 },
+	RightHand = { 1.0, 3.5, -0.9, 0.5, -1, 0.2 },
 	RightLeg = { 98, 0, 4, -6, 14 },
 	LeftFoot = { -0.2, 0.1, 0, 0, 24 },
 }
@@ -39,25 +39,25 @@ local M1_1 = clip(24, {
 
 -- Side on, the hip turned over, the whole of her one line from heel to head.
 local SNAP = {
-	Root = { 0, -88, 38, 0.1, -0.12, -0.2 },
+	Root = { 0, -88, -32, 0.1, -0.12, -0.2 },
 	Waist = { 0, 24, 10 },
 	Look = { 0, 0, 0 },
-	LeftHand = { -0.6, 3.9, -0.8, -0.7, -0.7, 0 },
+	LeftHand = { -0.6, 3.5, -0.9, -0.5, -1, 0 },
 	RightHand = { 0.4, 3.0, 0.9, 1, 0, 0.5 },
-	LeftLeg = { 6, 0, -62, -4, 10 },
+	LeftLeg = { 6, 0, -60, -4, 10 },
 	RightFoot = { 0.1, 0.1, 0, 0, -70 },
 }
 local M1_2 = clip(25, {
 	{ 0, with(READY, { Root = { 0, 30, 0, 0, -0.1, 0 } }) },
-	{ 6, with(SNAP, { Root = { 0, -60, 14, 0, -0.16, 0.1 }, LeftLeg = { 62, 0, -34, -120, 0 } }), "Out" },
+	{ 6, with(SNAP, { Root = { 0, -60, -10, 0, -0.16, 0.1 }, LeftLeg = { 62, 0, -34, -120, 0 } }), "Out" },
 	{ 10, SNAP, "In" },
-	{ 13, with(SNAP, { Root = { 0, -92, 42, 0.1, -0.12, -0.4 } }), "Out" },
+	{ 13, with(SNAP, { Root = { 0, -92, -36, 0.1, -0.12, -0.4 } }), "Out" },
 	{ 25, READY, "InOut" },
 }, { Contact = 10, Face = "Calm" })
 
 -- Once round; the heel comes last.
 local HEEL = {
-	Root = { 4, -50, -30, 0, -0.1, -0.25 },
+	Root = { 4, -50, 24, 0, -0.1, -0.25 },
 	Waist = { 6, 30, -8 },
 	Look = { 0, 0, 0 },
 	LeftHand = { -1.3, 3.4, -0.9, -1, -0.2, 0.2 },
@@ -78,7 +78,7 @@ local M1_3 = clip(30, {
 		"Out",
 	},
 	{ 11, with(HEEL, { Spin = { 360 } }), "In" },
-	{ 15, with(HEEL, { Root = { 4, 20, -24, 0, -0.1, -0.25 }, RightLeg = { 30, 0, 58, -20, 20 } }), "Out" },
+	{ 15, with(HEEL, { Root = { 4, 20, 18, 0, -0.1, -0.25 }, RightLeg = { 30, 0, 58, -20, 20 } }), "Out" },
 	{ 30, READY, "InOut" },
 }, { Contact = 11, Face = "Fierce" })
 

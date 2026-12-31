@@ -1,21 +1,14 @@
 --!nonstrict
--- The sisters' emotes. The second one stands on the right and plays the pose with Hers at the end, if there is one. ../Emotes
+-- The sisters' emotes. Both play the pose of the same name, and where they differ each has a version of her own. ../Emotes
 
 local Clip = require("../../../Anim/Clip")
 local Posture = require("../../../Anim/Posture")
-local READY = require("./Ready").Younger
+local Ready = require("./Ready")
 
 local clip, with = Clip.new, Posture.with
+local READY = Ready.Younger
 
-local STANDS = {
-	Root = { 2, 0, 0, 0, -0.04, 0 },
-	Waist = { 3, 0, 0 },
-	Look = { 0, 0, 0 },
-	LeftHand = { -1.15, 2.6, -0.2, -1, 0, 0.5 },
-	RightHand = { 1.15, 2.6, -0.2, 1, 0, 0.5 },
-	LeftFoot = { -0.52, -0.1, 0, 0, 10 },
-	RightFoot = { 0.52, 0.15, 0, 0, -12 },
-}
+local STANDS = Ready.Stands
 local function stands(d)
 	return with(STANDS, d)
 end
@@ -24,10 +17,10 @@ end
 local TAP = with(READY, {
 	Root = { -6, 0, 0, 0, -0.2, 0 },
 	Waist = { -4, 0, 0 },
-	LeftHand = { -0.5, 4.0, -1.6, -1, -0.3, 0.2 },
-	RightHand = { 0.5, 4.0, -1.6, 1, -0.3, 0.2 },
+	LeftHand = { -0.5, 3.5, -1.5, -1, -0.5, 0.2 },
+	RightHand = { 0.5, 3.5, -1.5, 1, -0.5, 0.2 },
 })
-local OUT = with(TAP, { LeftHand = { -1.1, 4.2, -1.3, -1, -0.3, 0.2 }, RightHand = { 1.1, 4.2, -1.3, 1, -0.3, 0.2 } })
+local OUT = with(TAP, { LeftHand = { -1.1, 3.6, -1.3, -1, -0.5, 0.2 }, RightHand = { 1.1, 3.6, -1.3, 1, -0.5, 0.2 } })
 local JAB = with(READY, { Root = { -16, -40, 0, 0, -0.36, -0.4 }, LeftHand = { 0, 4.3, -2.9, -1, -0.5, 0.1 } })
 local CROSS = with(
 	READY,
@@ -176,8 +169,8 @@ local SearchParty = clip(240, {
 		150,
 		stands({
 			Look = { 0, 0, 0 },
-			LeftHand = { -1.7, 3.9, -0.9, -0.6, -1, 0.2 },
-			RightHand = { 1.7, 3.9, -0.9, 0.6, -1, 0.2 },
+			LeftHand = { -1.7, 3.3, -0.9, -0.25, -1, 0.2 },
+			RightHand = { 1.7, 3.3, -0.9, 0.25, -1, 0.2 },
 		}),
 		"InOut",
 	},
@@ -185,8 +178,8 @@ local SearchParty = clip(240, {
 		190,
 		stands({
 			Look = { 0, 0, 8 },
-			LeftHand = { -1.7, 3.8, -0.9, -0.6, -1, 0.2 },
-			RightHand = { 1.7, 3.8, -0.9, 0.6, -1, 0.2 },
+			LeftHand = { -1.7, 3.3, -0.9, -0.25, -1, 0.2 },
+			RightHand = { 1.7, 3.3, -0.9, 0.25, -1, 0.2 },
 		}),
 		"InOut",
 	},
@@ -211,8 +204,8 @@ local SearchPartyHers = clip(240, {
 		160,
 		stands({
 			Look = { 0, 40, 0 },
-			LeftHand = { -1.7, 3.9, -0.9, -0.6, -1, 0.2 },
-			RightHand = { 1.7, 3.9, -0.9, 0.6, -1, 0.2 },
+			LeftHand = { -1.7, 3.3, -0.9, -0.25, -1, 0.2 },
+			RightHand = { 1.7, 3.3, -0.9, 0.25, -1, 0.2 },
 		}),
 		"InOut",
 	},
@@ -222,8 +215,8 @@ local SearchPartyHers = clip(240, {
 
 return {
 	GlovesOn = GlovesOn,
-	GlovesOnHers = GlovesOnHers,
+	["GlovesOn:Elder"] = GlovesOnHers,
 	HighFive = HighFive,
 	SearchParty = SearchParty,
-	SearchPartyHers = SearchPartyHers,
+	["SearchParty:Elder"] = SearchPartyHers,
 }

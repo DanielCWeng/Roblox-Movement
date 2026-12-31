@@ -20,7 +20,7 @@ local Props = {}
 
 -- The queen is this much taller than they are.
 Props.QueenHeight = 9
-Props.DeckTop = 2.95
+Props.DeckTop = 2.4
 
 local function draw(
 	parts: { BasePart },

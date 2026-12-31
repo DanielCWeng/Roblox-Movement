@@ -4,9 +4,10 @@
 	the floor, one a beat; Remix sends rings of them, which one jumps like a rope. And Round One, which needs no decks.
 ]]
 
+local Animator = require("../../../Anim/Animator")
+local Build = require("../../../Model/Build")
 local ClientTypes = require("../../../ClientTypes")
 local Company = require("../Company")
-local Animator = require("../../../Anim/Animator")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
@@ -17,7 +18,7 @@ local Timeline = require("../../../Fx/Timeline")
 type Cue = ClientTypes.Cue
 
 local OPENS, CLOSES = 7, 8 -- frames
-local FRONT = 2.3 -- studs before her
+local FRONT = 2 -- studs before her
 
 --[[
 	Puts the decks up in front of her. frames: until they go. hits: the frames at which she plays, and their lights jump.
@@ -31,16 +32,17 @@ local function decks(cue: Cue, frames: number, hits: { number }, scale: number?)
 		levels[i] = model:FindFirstChild(`Level{i}`) :: BasePart
 	end
 	local size = levels[1].Size
-	local places: { [BasePart]: CFrame } = {}
-	for _, part in model:GetDescendants() do
-		if part:IsA("BasePart") then
-			places[part] = model:GetPivot():ToObjectSpace(part.CFrame)
-		end
+	local marks: { [BasePart]: CFrame } = {}
+	for _, name in { "MarkL", "MarkR" } do
+		local mark = model:FindFirstChild(name) :: BasePart
+		marks[mark] = model:GetPivot():ToObjectSpace(mark.CFrame)
 	end
-	local pivot = body.Root.CFrame
 	cue.Maid:Add(Hands.draw(body, frames, function(frame)
 		local open = Look.out(frame / OPENS) * (1 - Look.smooth((frame - frames + CLOSES) / CLOSES))
-		pivot = CFrame.new(Hands.feet(body)) * body.Root.CFrame.Rotation * CFrame.new(0, 0, -FRONT)
+		-- It comes up out of the floor, and goes back into it.
+		model:PivotTo(
+			CFrame.new(Hands.feet(body)) * body.Root.CFrame.Rotation * CFrame.new(0, (open - 1) * 3.6, -FRONT)
+		)
 		local last = -math.huge
 		for _, at in hits do
 			if frame >= at then
@@ -48,17 +50,9 @@ local function decks(cue: Cue, frames: number, hits: { number }, scale: number?)
 			end
 		end
 		local jump = math.clamp(1 - (frame - last) / 14, 0, 1)
-		for part, at in places do
-			local spin = string.sub(part.Name, 1, 4) == "Mark"
-			local own = if spin
-				then CFrame.new(at.X, 0, 0) * CFrame.Angles(0, -frame * 0.09 * (1 + jump * 2), 0) * CFrame.new(
-					-at.X,
-					0,
-					0
-				) * at
-				else at
-			-- It comes up out of the floor, and goes back into it.
-			part.CFrame = pivot * CFrame.new(0, (open - 1) * 3.6, 0) * own
+		for mark, at in marks do
+			local hub = CFrame.new(at.X, 0, 0)
+			Build.move(mark, hub * CFrame.Angles(0, -frame * 0.09 * (1 + jump * 2), 0) * hub:Inverse() * at)
 		end
 		for i, level in levels do
 			level.Size = Vector3.new(size.X, size.Y * (0.5 + 1.9 * jump * Look.level(i, frame / 60)), size.Z)

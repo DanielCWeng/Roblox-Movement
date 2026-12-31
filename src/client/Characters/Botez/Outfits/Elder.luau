@@ -58,16 +58,16 @@ function Elder.Dress(add: Younger.Add, colors: ClientTypes.CostumeColors): { [st
 
 	for _, sideName in { "Left", "Right" } do
 		local side = if sideName == "Left" then -1 else 1
-		add(`{sideName}UpperArm`, Vector3.new(1.08, 1.2, 1.08), at(0.05 * side, 0.02, 0), teal)
+		add(`{sideName}UpperArm`, Vector3.new(0.94, 1.2, 0.94), at(0.02 * side, 0.02, 0), teal)
 		add(
 			`{sideName}UpperArm`,
 			Vector3.new(0.05, 0.9, 0.26),
-			at(0.6 * side, 0, 0),
+			at(0.5 * side, 0, 0),
 			light,
 			{ Name = `GlowSleeve{side}` }
 		)
-		add(`{sideName}LowerArm`, Vector3.new(0.98, 0.56, 0.98), at(0, 0.18, 0), teal)
-		add(`{sideName}LowerArm`, Vector3.new(0.84, 0.2, 0.84), at(0, -0.2, 0), RIB)
+		add(`{sideName}LowerArm`, Vector3.new(0.88, 0.56, 0.88), at(0, 0.18, 0), teal)
+		add(`{sideName}LowerArm`, Vector3.new(0.76, 0.2, 0.76), at(0, -0.2, 0), RIB)
 		add(`{sideName}LowerLeg`, Vector3.new(0.88, 0.14, 0.88), at(0, -0.36, 0), Build.lighter(JEANS, 0.3))
 		add(`{sideName}UpperLeg`, Vector3.new(0.05, 1.08, 0.08), at(0.44 * side, 0, 0), Build.lighter(JEANS, 0.18))
 		add(`{sideName}Foot`, Vector3.new(0.86, 0.32, 1.28), at(0, 0.03, -0.13), SHOE)
@@ -78,18 +78,18 @@ function Elder.Dress(add: Younger.Add, colors: ClientTypes.CostumeColors): { [st
 	add(
 		"RightLowerArm",
 		Vector3.new(0.06, 0.52, 0.36),
-		at(0.47, -0.24, -0.1) * turn(14, 0, 0),
+		at(0.42, -0.24, -0.1) * turn(14, 0, 0),
 		TEE,
 		{ Name = "SleeveCard" }
 	)
-	add("RightLowerArm", Vector3.new(0.07, 0.16, 0.16), at(0.475, -0.34, -0.12) * turn(45, 0, 0), pink, {
+	add("RightLowerArm", Vector3.new(0.07, 0.16, 0.16), at(0.425, -0.34, -0.12) * turn(45, 0, 0), pink, {
 		Name = "SleeveCardMark",
 	})
 
 	-- Hair: high at the parting, all of it over to her right, one wave down the other cheek.
 	local shine = Build.lighter(HAIR, 0.12)
 	add("Head", Vector3.new(1.42, 1.06, 1.42), at(0.04, 0.27, 0.1), HAIR, { Shape = "Ball" })
-	add("Head", Vector3.new(1.24, 1.06, 0.7), at(0, 0.02, 0.47), HAIR)
+	add("Head", Vector3.new(1.42, 1.4, 1), at(0, -0.06, 0.34), HAIR, { Shape = "Ball" })
 	add("Head", Vector3.new(0.94, 0.3, 0.32), at(0.14, 0.56, -0.43) * turn(12, 0, -13), HAIR)
 	add("Head", Vector3.new(0.66, 0.14, 0.16), at(0.2, 0.61, -0.54) * turn(12, 0, -16), shine)
 	add("Head", Vector3.new(0.34, 0.24, 0.3), at(-0.42, 0.5, -0.4) * turn(10, 0, 40), HAIR)

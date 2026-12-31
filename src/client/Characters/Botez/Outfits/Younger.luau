@@ -64,9 +64,9 @@ function Younger.Dress(add: Add, colors: ClientTypes.CostumeColors): { [string]:
 
 	for _, sideName in { "Left", "Right" } do
 		local side = if sideName == "Left" then -1 else 1
-		add(`{sideName}UpperArm`, Vector3.new(1.02, 1.24, 1.02), at(0.03 * side, 0, 0), pink, { Material = FABRIC })
-		add(`{sideName}LowerArm`, Vector3.new(0.96, 0.62, 0.96), at(0, 0.16, 0), pink, { Material = FABRIC })
-		add(`{sideName}LowerArm`, Vector3.new(0.86, 0.22, 0.86), at(0, -0.24, 0), deep, { Material = FABRIC })
+		add(`{sideName}UpperArm`, Vector3.new(0.92, 1.24, 0.92), at(0.02 * side, 0, 0), pink, { Material = FABRIC })
+		add(`{sideName}LowerArm`, Vector3.new(0.88, 0.62, 0.88), at(0, 0.16, 0), pink, { Material = FABRIC })
+		add(`{sideName}LowerArm`, Vector3.new(0.78, 0.22, 0.78), at(0, -0.24, 0), deep, { Material = FABRIC })
 		-- Sweatpants, loose down to a tight cuff, with a stripe.
 		add(`{sideName}UpperLeg`, Vector3.new(1.0, 1.2, 1.02), at(0, 0, 0), SWEATS, { Material = FABRIC })
 		add(`{sideName}LowerLeg`, Vector3.new(0.98, 0.72, 1.0), at(0, 0.18, 0), SWEATS, { Material = FABRIC })
@@ -99,7 +99,7 @@ function Younger.Dress(add: Add, colors: ClientTypes.CostumeColors): { [string]:
 
 	-- Hair: parted in the middle, two light strands beside the face.
 	add("Head", Vector3.new(1.34, 0.96, 1.36), at(0, 0.27, 0.1), HAIR, { Shape = "Ball" })
-	add("Head", Vector3.new(1.2, 0.98, 0.66), at(0, 0.06, 0.47), HAIR)
+	add("Head", Vector3.new(1.34, 1.24, 0.92), at(0, 0, 0.36), HAIR, { Shape = "Ball" })
 	for side = -1, 1, 2 do
 		add("Head", Vector3.new(0.62, 0.24, 0.3), at(0.3 * side, 0.5, -0.45) * turn(12, 0, -28 * side), HAIR)
 		add("Head", Vector3.new(0.2, 0.92, 0.6), at(0.57 * side, 0, 0.14), HAIR)

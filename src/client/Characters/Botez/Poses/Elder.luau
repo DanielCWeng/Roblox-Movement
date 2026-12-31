@@ -11,9 +11,9 @@ local clip, with = Clip.new, Posture.with
 -- Shifts her weight; turns the card over once, looks at it, looks at you.
 local SETTLES = with(READY, {
 	Root = { 4, -36, 2, 0.06, -0.1, 0.16 },
-	RightHand = { 1.0, 3.92, -1.14, 0.6, -0.8, 0.2 },
+	RightHand = { 1, 3.32, -1.14, 0.25, -1, 0.2 },
 })
-local LOOKS_AT_IT = with(READY, { Look = { -10, -22, 0 }, RightHand = { 0.8, 4.2, -1.2, 0.6, -0.8, 0.2 } })
+local LOOKS_AT_IT = with(READY, { Look = { -10, -22, 0 }, RightHand = { 0.8, 3.6, -1.2, 0.25, -1, 0.2 } })
 local Idle = clip(264, {
 	{ 0, READY },
 	{ 54, SETTLES, "InOut" },
@@ -125,7 +125,7 @@ local LEANS_AWAY = {
 	Waist = { 6, -6, 0 },
 	Look = { -8, 0, 0 },
 	LeftHand = { -1.4, 3.1, -0.4, -1, 0, 0.4 },
-	RightHand = { 1.1, 4.1, -0.8, 0.8, -0.6, 0.2 },
+	RightHand = { 1.1, 3.5, -0.8, 0.25, -1, 0.2 },
 	LeftFoot = { -0.3, -1.6, 0.14, 20, 10 },
 	RightFoot = { 0.5, 0.5, 0, -10, -44 },
 }

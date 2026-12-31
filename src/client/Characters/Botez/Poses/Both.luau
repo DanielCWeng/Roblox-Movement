@@ -20,8 +20,8 @@ local OPEN = {
 	Root = { 2, 0, 0, 0, -0.2, 0.05 },
 	Waist = { 4, 0, 0 },
 	Look = { 0, 0, 0 },
-	LeftHand = { -1.75, 4.6, -1.3, -1, -0.4, 0.3 },
-	RightHand = { 1.75, 4.6, -1.3, 1, -0.4, 0.3 },
+	LeftHand = { -1.75, 3.85, -1.2, -1, -0.5, 0.3 },
+	RightHand = { 1.75, 3.85, -1.2, 1, -0.5, 0.3 },
 	LeftWrist = { 0, 0, 60 },
 	RightWrist = { 0, 0, -60 },
 	LeftFoot = { -0.6, -0.5, 0, 0, 12 },
@@ -30,8 +30,8 @@ local OPEN = {
 local SHUT = with(OPEN, {
 	Root = { -10, 0, 0, 0, -0.36, -0.15 },
 	Waist = { -6, 0, 0 },
-	LeftHand = { -0.17, 4.35, -2.0, -1, -0.4, 0.1 },
-	RightHand = { 0.17, 4.35, -2.0, 1, -0.4, 0.1 },
+	LeftHand = { -0.17, 3.5, -1.72, -1, -0.4, 0.1 },
+	RightHand = { 0.17, 3.5, -1.72, 1, -0.4, 0.1 },
 	LeftWrist = { 0, 0, 0 },
 	RightWrist = { 0, 0, 0 },
 })
@@ -39,7 +39,7 @@ local function clap(ready)
 	return clip(16, {
 		{
 			0,
-			with(OPEN, { LeftHand = { -1.3, 4.3, -1.4, -1, -0.4, 0.3 }, RightHand = { 1.3, 4.3, -1.4, 1, -0.4, 0.3 } }),
+			with(OPEN, { LeftHand = { -1.2, 3.6, -1.3, -1, -0.5, 0.3 }, RightHand = { 1.2, 3.6, -1.3, 1, -0.5, 0.3 } }),
 		},
 		{ 2, OPEN, "Out" },
 		{ 4, SHUT, "In" },
@@ -50,8 +50,8 @@ end
 -- Held: hands together, looking through them at whoever it is going to be.
 local HOLDS = with(SHUT, {
 	Root = { -6, 0, 0, 0, -0.44, 0 },
-	LeftHand = { -0.17, 4.7, -1.75, -1, -0.4, 0.1 },
-	RightHand = { 0.17, 4.7, -1.75, 1, -0.4, 0.1 },
+	LeftHand = { -0.17, 3.95, -1.6, -1, -0.4, 0.1 },
+	RightHand = { 0.17, 3.95, -1.6, 1, -0.4, 0.1 },
 	LeftWrist = { 30, 0, 0 },
 	RightWrist = { 30, 0, 0 },
 })

@@ -13,8 +13,6 @@ local Doubles = require("../../Scenes/Doubles")
 type Body = ClientTypes.Body
 type Maid = ClientTypes.Maid
 
-export type Beat = { Pose: string, At: number?, Speed: number?, From: number?, Fade: number?, Mirror: boolean? }
-
 local ID = "Botez"
 local OTHER = { Younger = "Elder", Elder = "Younger" }
 local FAST = 120 -- studs per second: quicker than this she has been put somewhere, and nobody walks there
@@ -56,24 +54,6 @@ end
 -- Up beside somebody else for a while: the shelf, an emote. where(): the feet, asked for in every picture.
 function Sister.beside(body: Body, offset: CFrame): CFrame
 	return body.Root.CFrame * CFrame.new(0, -Doubles.feet(body), 0) * offset
-end
-
--- In a scene: she does these poses one after the other, like Stage.Pose for the cast.
-function Sister.act(body: Body, beats: { Beat }): (t: number, face: string?) -> ()
-	local full: { Doubles.Beat } = {}
-	for i, beat in beats do
-		full[i] = {
-			Pose = beat.Pose,
-			At = beat.At or 0,
-			Speed = beat.Speed or 1,
-			From = beat.From or 0,
-			Fade = beat.Fade or 0.12,
-			Mirror = beat.Mirror == true,
-		}
-	end
-	return function(t, face)
-		Doubles.pose(body, full, t, face)
-	end
 end
 
 return Sister

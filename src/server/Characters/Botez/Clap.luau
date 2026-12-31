@@ -25,9 +25,17 @@ local TURN_SECONDS = 0.35
 
 local Clap = {}
 
+local function lookAt(fighter: Fighter, victim: Fighter)
+	local way = victim.Root.Position - fighter.Root.Position
+	if way.Magnitude > 0.5 then
+		fighter.Aim.Look, fighter.Aim.Point = way.Unit, victim.Root.Position
+	end
+end
+
 local function turnTo(fighter: Fighter, victim: Fighter?)
-	if fighter.Player and victim then
-		fighter.Memory.TurnedTo = victim
+	if victim then
+		lookAt(fighter, victim)
+		fighter.Memory.TurnedTo = if fighter.Player then victim else nil
 		fighter.Memory.TurnedUntil = Fighters.time(fighter) + TURN_SECONDS
 	end
 end
@@ -41,10 +49,7 @@ function Clap.look(fighter: Fighter): Fighter?
 		fighter.Memory.TurnedTo = nil
 		return nil
 	end
-	local way = victim.Root.Position - fighter.Root.Position
-	if way.Magnitude > 0.5 then
-		fighter.Aim.Look, fighter.Aim.Point = way.Unit, victim.Root.Position
-	end
+	lookAt(fighter, victim)
 	return victim
 end
 

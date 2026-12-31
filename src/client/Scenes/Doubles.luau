@@ -96,8 +96,9 @@ function Doubles.place(double: Body, feet: CFrame?)
 	double.Root.CFrame = if feet then feet * CFrame.new(0, Doubles.feet(double), 0) else AWAY
 end
 
-local function sample(character: string, beat: Beat, t: number): (Pose, string?)
-	local anim = Animator.find(character, beat.Pose) or Animator.find(character, "Idle")
+local function sample(double: Body, beat: Beat, t: number): (Pose, string?)
+	local character, model = double.Character.Id, double.Model
+	local anim = Animator.find(character, beat.Pose, model) or Animator.find(character, "Idle", model)
 	assert(anim)
 	local shown = if beat.Mirror then Animator.mirrored(anim) else anim
 	return Animator.sample(shown, math.max(0, t - beat.At) * beat.Speed + beat.From)
@@ -121,9 +122,9 @@ function Doubles.pose(double: Body, beats: { Beat }, t: number, face: string?)
 		end
 	end
 	local beat = beats[index]
-	local pose, wanted = sample(double.Character.Id, beat, t)
+	local pose, wanted = sample(double, beat, t)
 	if index > 1 and t < beat.At + beat.Fade then
-		local before = sample(double.Character.Id, beats[index - 1], t)
+		local before = sample(double, beats[index - 1], t)
 		local u = (t - beat.At) / beat.Fade
 		u = u * u * (3 - 2 * u)
 		pose = PoseLayers.cover(before, pose, u, u)

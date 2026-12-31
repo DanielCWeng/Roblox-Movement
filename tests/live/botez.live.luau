@@ -150,7 +150,7 @@ return function(T)
 				arena:frames(20)
 				T.eq(a.Cast and a.Cast.MoveId, "ClapOther")
 				if dodges then
-					arena:frames(8)
+					arena:frames(3)
 					arena:run(function()
 						local now = arena.fighters.time(b)
 						arena:get("Shared.Core.FighterState").addIFrames(b.State, now, now + 0.3, "Dash", true)
@@ -265,7 +265,13 @@ return function(T)
 		end)
 
 		-- press: again, so she plays the other one. move: what they do about it.
-		local function bluff(horse: boolean, lies: boolean, answer: ((any, any) -> ())?, before: number?): (any, any)
+		local function bluff(
+			horse: boolean,
+			lies: boolean,
+			answer: ((any, any) -> ())?,
+			before: number?,
+			after: number?
+		): (any, any)
 			local a, b = pair(9, nil, "Elder")
 			if horse then
 				arena:run(function()
@@ -294,7 +300,7 @@ return function(T)
 				arena:frames((before or 20) - (if lies then 12 else 0))
 				answer(a, b)
 			end
-			arena:frames(50)
+			arena:frames(after or 50)
 			return a, b
 		end
 
@@ -331,7 +337,7 @@ return function(T)
 				block(other)
 			end)
 			assert(b.State.hp <= b.State.maxHp - 12, "through the block")
-			local a, c = bluff(true, false, walkIn, 28)
+			local a, c = bluff(true, false, walkIn, 28, 10)
 			T.eq(c.State.hp, c.State.maxHp)
 			assert(isOpen(a), "she stands open")
 		end)

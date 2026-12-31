@@ -352,7 +352,7 @@ return Types.character({
 			Recovery = 3,
 			Cooldown = 5,
 			Speed = { Startup = 1, Active = 1, Recovery = 1 },
-			Facing = { Startup = "Camera", Active = "Camera" },
+			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
 			Labels = { "HOLD" },
 			Params = {
 				CutsInto = { "Hit" },
@@ -372,7 +372,7 @@ return Types.character({
 			Active = 2,
 			Recovery = 9,
 			Speed = { Startup = 0.5, Active = 0.5 },
-			Facing = { Startup = "Target" },
+			Facing = { Startup = "Target", Active = "Target", Recovery = "Target" },
 			Params = { Range = 46, AimDegrees = 40, Cooldown = 12 },
 		},
 		----------------------------------------------------------------------------------------
@@ -494,7 +494,7 @@ return Types.character({
 			Recovery = 3,
 			Cooldown = 2.4,
 			Speed = { Startup = 1, Active = 1, Recovery = 1 },
-			Facing = { Startup = "Camera", Active = "Camera" },
+			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
 			Labels = { "HOLD" },
 			Params = {
 				CutsInto = { "Hit" },

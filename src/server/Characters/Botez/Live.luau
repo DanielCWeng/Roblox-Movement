@@ -15,26 +15,25 @@ local Tell = require("../../Fight/Tell")
 
 type Domain = FightTypes.Domain
 type Fighter = FightTypes.Fighter
-type Stream =
-	{
-		Vote: ChatVote.Vote?,
-		Index: number, -- of the vote that is open, or of the last one
-		VoteEnds: number, -- the owner's time
-		Rule: string?,
-		Since: number,
-		Freezes: {
-			{
-				Warn: number,
-				From: number,
-				To: number,
-				Warned: boolean,
-				Stood: { [Fighter]: Vector3 }?,
-				Told: boolean,
-			}
-		},
-		Light: Vector3?,
-		LightTold: number,
-	}
+type Stream = {
+	Vote: ChatVote.Vote?,
+	Index: number, -- of the vote that is open, or of the last one
+	VoteEnds: number, -- the owner's time
+	Rule: string?,
+	Since: number,
+	Freezes: {
+		{
+			Warn: number,
+			From: number,
+			To: number,
+			Warned: boolean,
+			Stood: { [Fighter]: Vector3 }?,
+			Told: boolean,
+		}
+	},
+	Light: Vector3?,
+	LightTold: number,
+}
 
 local PACE = "Stream"
 local LIGHT_EVERY = 0.15 -- seconds between two words about where the light is

@@ -10,19 +10,27 @@ local READY = require("./Ready")
 
 local clip, with = Clip.new, Posture.with
 
--- One hand under the chin, the other holds its elbow. The head is as far back as a head goes.
+-- One hand in the side, the other follows the lines with a finger. Nothing in front of his face: the lips are the joke, and
+-- the head is only as far back as leaves them to be seen.
 local UP = {
 	Root = { 7, -10, 0, 0, -0.06, 0.05 },
 	Waist = { 14, -4, 0 },
-	Look = { 40, 4, 0 },
-	LeftHand = { 0.35, 3.05, -1.05, -1, -0.6, 0.1 },
-	RightHand = { 0.4, 4.15, -1.3, 0.8, -1, -0.2 },
+	Look = { 30, 4, 0 },
+	LeftHand = { -0.95, 2.6, -0.3, -1, -0.1, 0.6 },
+	RightHand = { 1.7, 4.1, -0.75, 0.7, -1, 0.1 },
 	LeftWrist = { 0, 0, 0 },
-	RightWrist = { 24, 0, 0 },
+	RightWrist = { 30, 0, 0 },
 	LeftFoot = { -0.55, -0.35, 0, 0, 10 },
 	RightFoot = { 0.6, 0.3, 0, 0, -16 },
 }
-local THERE = with(UP, { Root = { 1, -10, 0, 0, -0.1, 0 }, Waist = { 0, -4, 0 }, Look = { -2, 6, 0 } })
+local LEFT = with(UP, { Look = { 32, 16, -3 }, RightHand = { 1.35, 4.25, -0.95, 0.7, -1, 0.1 } })
+local RIGHT = with(UP, { Look = { 32, -16, 3 }, RightHand = { 2, 4.2, -0.6, 0.7, -1, 0.1 } })
+local THERE = with(UP, {
+	Root = { 1, -10, 0, 0, -0.1, 0 },
+	Waist = { 0, -4, 0 },
+	Look = { -2, 6, 0 },
+	RightHand = { 1.35, 3.1, -1, 1, -0.6, 0.3 },
+})
 
 -- Every seven frames another word nobody hears.
 local MUTTERS, WORD = { 26, 132 }, 7
@@ -38,12 +46,12 @@ table.insert(faces, { 146, "Smug" })
 local Ceiling = clip(204, {
 	{ 0, READY },
 	{ 18, UP, "InOut" },
-	{ 44, with(UP, { Look = { 42, -16, 3 } }), "InOut" },
-	{ 52, with(UP, { Look = { 42, -16, 3 } }), "Linear" },
-	{ 70, with(UP, { Look = { 38, 18, -3 } }), "InOut" },
-	{ 80, with(UP, { Look = { 38, 18, -3 } }), "Linear" },
-	{ 96, with(UP, { Look = { 44, 0, 0 } }), "InOut" },
-	{ 134, with(UP, { Look = { 42, 3, 0 } }), "Linear" },
+	{ 44, RIGHT, "InOut" },
+	{ 52, RIGHT, "Linear" },
+	{ 70, LEFT, "InOut" },
+	{ 80, LEFT, "Linear" },
+	{ 96, with(UP, { Look = { 34, 0, 0 } }), "InOut" },
+	{ 134, with(UP, { Look = { 32, 3, 0 } }), "Linear" },
 	{ 146, THERE, "InOut" },
 	{ 154, with(THERE, { Look = { -18, 6, 0 } }), "In" }, -- yes
 	{ 162, with(THERE, { Look = { 3, 6, 0 } }), "Out" },

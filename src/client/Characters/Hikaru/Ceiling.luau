@@ -27,7 +27,7 @@ local SAYS = 100 -- and from here on he says it out loud
 local TAKES: { { any } } = { { 102, -2, 0.4, -0.8, -0.7 }, { 111, -0.8, -0.7, 0.7, 0.5 }, { 120, 0.7, 0.5, 2.1, -0.4 } } -- frame, from, to
 local GONE = 142
 -- The board hangs over his head, tilted down to him, so that others can read it, too.
-local PLANE = CFrame.new(0, 5, -1.7) * CFrame.Angles(math.rad(24), 0, 0)
+local PLANE = CFrame.new(0, 4.7, -1.5) * CFrame.Angles(math.rad(24), 0, 0)
 
 local Ceiling = {}
 

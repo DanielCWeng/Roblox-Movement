@@ -8,10 +8,10 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local MapVoice = require("./MapVoice")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local PieceFall = require("@game/ReplicatedStorage/Shared/Core/PieceFall")
-local Pieces = require("../Model/Pieces")
+local TablePieces = require("../Model/TablePieces")
 
 type Fallen = { Path: PieceFall.Fall, From: number, Landed: boolean, BackAt: number }
-type Piece = { Model: Model, Kind: string, Tall: number, Home: CFrame, Fallen: Fallen? }
+type Piece = { Kind: string, White: boolean, Tall: number, Home: CFrame, Model: Model?, Fallen: Fallen? } -- Model: only while shown
 
 local RULES = Config.Place.Shaken
 local KINDS: { [string]: string } = { K = "King", Q = "Queen", R = "Rook", B = "Bishop", N = "Knight", P = "Pawn" }
@@ -29,14 +29,21 @@ local POSITIONS: { [string]: string } = {
 }
 local USUAL = { "Italian", "Attack", "Rooks", "Queens", "Knights" }
 
-local AWAY = CFrame.new(0, 5000, 0)
 local FLOOR_SPREAD = 3 -- studs around a broken table
 
 local BoardPieces = {}
 BoardPieces.__index = BoardPieces
 
 export type BoardPieces = typeof(setmetatable(
-	{} :: { Middle: CFrame, Pieces: { Piece }, Moving: boolean, Shown: boolean, Off: boolean, Height: number },
+	{} :: {
+		Middle: CFrame,
+		Folder: Instance,
+		Pieces: { Piece },
+		Moving: boolean,
+		Shown: boolean,
+		Off: boolean, -- the table is gone
+		Height: number,
+	},
 	BoardPieces
 ))
 
@@ -44,7 +51,9 @@ local random = Random.new()
 
 local function stand(piece: Piece)
 	piece.Fallen = nil
-	piece.Model:PivotTo(piece.Home)
+	if piece.Model then
+		piece.Model:PivotTo(piece.Home)
+	end
 end
 
 -- board: its top is where the pieces stand. A board without a position gets one by where it is, always the same.
@@ -59,38 +68,54 @@ function BoardPieces.new(board: BasePart, folder: Instance): BoardPieces
 	for side, half in string.split(plan, "|") do
 		for letter, file, rank in string.gmatch(half, "(%u)(%l)(%d)") do
 			local kind = KINDS[letter :: string]
-			local tall = TALL[kind] * square
-			local model = Pieces.piece(kind, tall, {
-				Color = Paint.color(if side == 1 then "Ivory" else "Ebony"),
-				Trim = Paint.color("Brass"),
-				Detail = 0.3,
-			})
 			local x = string.byte(file :: string) - string.byte("a") - 3.5
 			local z = 4.5 - (tonumber(rank) :: number)
 			local home = top
 				* CFrame.new(x * square, 0, z * square)
 				* CFrame.Angles(0, if side == 1 then 0 else math.pi, 0)
-			table.insert(pieces, { Model = model, Kind = kind, Tall = tall, Home = home })
-			model:PivotTo(AWAY)
-			model.Parent = folder
+			table.insert(pieces, { Kind = kind, White = side == 1, Tall = TALL[kind] * square, Home = home })
 		end
 	end
-	return setmetatable(
-		{ Middle = top, Pieces = pieces, Moving = false, Shown = false, Off = false, Height = top.Y },
-		BoardPieces
-	)
+	return setmetatable({
+		Middle = top,
+		Folder = folder,
+		Pieces = pieces,
+		Moving = false,
+		Shown = false,
+		Off = false,
+		Height = top.Y,
+	}, BoardPieces) :: any
 end
 
--- Are they there for the eye at all?
+local function clear(self: BoardPieces)
+	for _, piece in self.Pieces do
+		if piece.Model then
+			piece.Model:Destroy()
+			piece.Model = nil
+		end
+	end
+end
+
+local function set(self: BoardPieces)
+	clear(self)
+	for _, piece in self.Pieces do
+		local color = Paint.color(if piece.White then "Ivory" else "Ebony")
+		local model = TablePieces.new(piece.Kind, piece.Tall, color, Paint.color("Brass"))
+		piece.Model = model
+		stand(piece)
+		model.Parent = self.Folder
+	end
+end
+
+-- Are they there for the eye at all? Boards far away have no parts.
 function BoardPieces.Show(self: BoardPieces, on: boolean)
 	if on ~= self.Shown then
 		self.Shown = on
 		self.Moving = false
-		for _, piece in self.Pieces do
-			stand(piece)
-			if not on then
-				piece.Model:PivotTo(AWAY)
-			end
+		if on and not self.Off then
+			set(self)
+		else
+			clear(self)
 		end
 	end
 end
@@ -167,9 +192,7 @@ function BoardPieces.Return(self: BoardPieces)
 		self.Off = false
 		self.Moving = false
 		if self.Shown then
-			for _, piece in self.Pieces do
-				stand(piece)
-			end
+			set(self)
 		end
 	end
 end
@@ -202,6 +225,9 @@ function BoardPieces.Step(self: BoardPieces, now: number)
 				end
 			end
 		end
+		if not piece.Model then
+			continue
+		end
 		piece.Model:PivotTo(
 			CFrame.new(piece.Home.Position)
 				* CFrame.new(state.X, state.Y, state.Z)
@@ -215,9 +241,7 @@ function BoardPieces.Step(self: BoardPieces, now: number)
 end
 
 function BoardPieces.Destroy(self: BoardPieces)
-	for _, piece in self.Pieces do
-		piece.Model:Destroy()
-	end
+	clear(self)
 end
 
 return BoardPieces

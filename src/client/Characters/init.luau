@@ -5,6 +5,10 @@ local Characters = {}
 
 local loaded: { [string]: any } = {}
 
+function Characters.folder(): Instance
+	return script
+end
+
 -- part: Costume, Poses, Effects, Scenes, Stage, World, Emotes, Sounds. Returns nil if the character has no such module.
 function Characters.part(id: string, part: string): any?
 	local key = `{id}/{part}`

@@ -271,13 +271,14 @@ local Win = clip(150, {
 	{ 118, FACEPALM, "InOut" },
 	{ 150, with(FACEPALM, { Look = { -30, 0, 0 } }), "Out" },
 }, { Faces = { { 0, "Calm" }, { 40, "Grin" }, { 98, "Shock" }, { 116, "Shut" } } })
+-- Points at whoever is choosing, below his chin: the glasses and the grin are what one should see.
 local Portrait = clip(160, {
-	{ 0, with(LEANS, { RightHand = { 0.78, 4.35, -1.85, 1, -0.4, 0.2 } }), "Spline" },
+	{ 0, with(LEANS, { RightHand = { 1.0, 3.55, -1.95, 1, -0.4, 0.2 } }), "Spline" },
 	{
 		80,
 		with(
 			LEANS,
-			{ Root = { 4, -10, 0, 0, -0.09, 0 }, Waist = { 12, -4, 0 }, RightHand = { 0.8, 4.5, -1.8, 1, -0.4, 0.2 } }
+			{ Root = { 4, -10, 0, 0, -0.09, 0 }, Waist = { 12, -4, 0 }, RightHand = { 1.02, 3.7, -1.9, 1, -0.4, 0.2 } }
 		),
 		"Spline",
 	},

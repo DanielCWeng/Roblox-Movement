@@ -1,5 +1,8 @@
 --!strict
--- Posters: what hangs on the walls of the subway. Words, one large shape, two colours. Read docs/guardrails.md first.
+--[[
+	Posters: what hangs on the walls of the subway. Words, one large shape, two colours. Read docs/guardrails.md first.
+	The shapes also stand on the upper walls of the hall, as tall as a house.
+]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
@@ -9,7 +12,10 @@ type Bench = Bench.Bench
 type Poster = { Big: string, Small: string, Ground: string, Ink: string, Shape: string }
 
 local WIDE, HIGH = 6.4, 8.6
+local EDGE = 0.3 -- studs of brass around it
 local PIXELS = 24 -- per stud
+local MURAL_PIXELS = 8
+local MURAL_SEEN = 600 -- studs: farther than the hall is long
 
 local POSTERS: { [string]: Poster } = {
 	Gap = {
@@ -133,14 +139,40 @@ local function frame(parent: Instance, paint: string, x: number, y: number, wide
 	return one
 end
 
-local function picture(gui: Instance, poster: Poster)
+local function boxed(gui: Instance, at: UDim2, size: UDim2): Frame
 	local box = Instance.new("Frame")
 	box.Name = "Picture"
 	box.BackgroundTransparency = 1
 	box.AnchorPoint = Vector2.new(0.5, 0.5)
-	box.Position = UDim2.fromScale(0.5, 0.42)
-	box.Size = UDim2.fromScale(0.72, 0.46)
+	box.Position = at
+	box.Size = size
 	box.Parent = gui
+	return box
+end
+
+local function piece(box: Frame, shape: string, ink: string, ground: string)
+	local y = 1
+	for i, course in SHAPES[shape] do
+		local own = frame(box, ink, 0.5, y, course.Wide, course.High + 0.005)
+		if course.Round then
+			local corner = Instance.new("UICorner")
+			corner.CornerRadius = UDim.new(0.5, 0)
+			corner.Parent = own
+		elseif shape == "Rook" and i == #SHAPES.Rook then
+			for _, x in { 0.36, 0.64 } do
+				frame(own, ground, x, 0.72, 0.13, 0.76)
+			end
+		end
+		if shape == "Bishop" and i == 5 then
+			local slit = frame(own, ground, 0.62, 0.62, 0.12, 0.5)
+			slit.Rotation = 35
+		end
+		y -= course.High
+	end
+end
+
+local function picture(gui: Instance, poster: Poster)
+	local box = boxed(gui, UDim2.fromScale(0.5, 0.455), UDim2.fromScale(0.66, 0.41))
 	local ink, ground = poster.Ink, poster.Ground
 	if poster.Shape == "Gap" then
 		-- Two platforms and nothing between them.
@@ -159,39 +191,45 @@ local function picture(gui: Instance, poster: Poster)
 		end
 		return
 	end
-	local y = 1
-	for i, course in SHAPES[poster.Shape] do
-		local piece = frame(box, ink, 0.5, y, course.Wide, course.High + 0.005)
-		if course.Round then
-			local corner = Instance.new("UICorner")
-			corner.CornerRadius = UDim.new(0.5, 0)
-			corner.Parent = piece
-		elseif poster.Shape == "Rook" and i == #SHAPES.Rook then
-			for _, x in { 0.36, 0.64 } do
-				frame(piece, ground, x, 0.72, 0.13, 0.76)
-			end
-		end
-		if poster.Shape == "Bishop" and i == 5 then
-			local slit = frame(piece, ground, 0.62, 0.62, 0.12, 0.5)
-			slit.Rotation = 35
-		end
-		y -= course.High
-	end
+	piece(box, poster.Shape, ink, ground)
+end
+
+-- A piece painted on a wall, `high` studs of it, its foot `foot` studs over the lower edge of the wall.
+function Posters.mural(
+	wall: BasePart,
+	face: Enum.NormalId,
+	shape: string,
+	foot: number,
+	high: number,
+	ink: string,
+	ground: string
+)
+	local gui = Signs.canvas(wall, face, MURAL_PIXELS, "Mural")
+	gui.MaxDistance = MURAL_SEEN
+	local all = wall.Size.Y * MURAL_PIXELS
+	local box = boxed(
+		gui,
+		UDim2.new(0.5, 0, 0, all - (foot + high / 2) * MURAL_PIXELS),
+		UDim2.fromOffset(high * 0.72 * MURAL_PIXELS, high * MURAL_PIXELS)
+	)
+	piece(box, shape, ink, ground)
 end
 
 -- Hangs at the origin of the bench, `high` studs over its floor (the middle), and looks to -z.
 function Posters.hang(bench: Bench, name: string, high: number?)
 	local poster = POSTERS[name]
 	local at = CFrame.new(0, high or 8.2, 0)
-	bench:block(Vector3.new(WIDE + 0.6, HIGH + 0.6, 0.3), at, "Brass-", { Drawn = true, Shadow = false })
 	local sheet = bench:block(
-		Vector3.new(WIDE, HIGH, 0.3),
-		at * CFrame.new(0, 0, -0.12),
-		poster.Ground,
-		{ Drawn = true, Shadow = false, Material = Enum.Material.SmoothPlastic, Name = "Poster" }
+		Vector3.new(WIDE + EDGE * 2, HIGH + EDGE * 2, 0.3),
+		at,
+		"Brass-",
+		{ Drawn = true, Shadow = false, Name = "Poster" }
 	)
-	local gui = Signs.canvas(sheet, Enum.NormalId.Front, PIXELS, "Poster")
-	gui.MaxDistance = 130
+	local canvas = Signs.canvas(sheet, Enum.NormalId.Front, PIXELS, "Poster")
+	canvas.MaxDistance = 130
+	local gui = frame(canvas, poster.Ground, 0.5, 0.5, 1, 1)
+	gui.AnchorPoint = Vector2.new(0.5, 0.5)
+	gui.Size = UDim2.new(1, -EDGE * 2 * PIXELS, 1, -EDGE * 2 * PIXELS)
 	Signs.label(
 		gui,
 		poster.Big,

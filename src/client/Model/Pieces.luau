@@ -177,8 +177,8 @@ end
 
 function HEADS.King(m)
 	put(m, "Ball", { 0.2, 0.2, 0.2 }, CFrame.new(0, 0.84, 0))
-	put(m, "Block", { 0.05, 0.13, 0.05 }, CFrame.new(0, 0.945, 0), m.Trim)
-	put(m, "Block", { 0.13, 0.045, 0.05 }, CFrame.new(0, 0.95, 0), m.Trim)
+	put(m, "Block", { 0.055, 0.16, 0.055 }, CFrame.new(0, 0.945, 0), m.Trim)
+	put(m, "Block", { 0.18, 0.055, 0.055 }, CFrame.new(0, 0.955, 0), m.Trim)
 end
 
 -- Pieces as big as houses have been knocked about.

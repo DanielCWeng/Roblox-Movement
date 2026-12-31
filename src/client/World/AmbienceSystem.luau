@@ -111,6 +111,10 @@ local function tick(now: number)
 	end
 end
 
+local function echo(on: boolean)
+	SoundService.AmbientReverb = if on then (Enum.ReverbType :: any)[MapSounds.Echo] else Enum.ReverbType.NoReverb
+end
+
 local function look()
 	local camera = workspace.CurrentCamera
 	local eye = camera.CFrame.Position
@@ -128,10 +132,16 @@ local function look()
 			now = region
 		end
 		if now ~= region then
+			if (now == "Subway") ~= (region == "Subway") then
+				echo(now == "Subway")
+			end
 			region = now
 			Events.RegionEntered:Fire(now)
 		end
 	else
+		if region == "Subway" then
+			echo(false) -- into a domain or a duel, straight from down there
+		end
 		region = "" -- coming back counts as entering
 	end
 	Gloom.step(eye)

@@ -37,6 +37,8 @@ return {
 		local model = bench.Folder :: Model
 		model.WorldPivot = CFrame.identity
 		local angle = math.rad(-90)
+		-- At its table from the start: nothing moves it while nobody is near.
+		model:PivotTo(CFrame.new(AT) * CFrame.Angles(0, angle, 0))
 		return function(_, dt)
 			local own = Bodies.mine()
 			local wanted = math.rad(-90) -- towards the table

@@ -1,6 +1,8 @@
 local Clockwork = require("../../src/shared/Core/Clockwork")
+local Feel = require("../../src/shared/Config/Feel")
 local Place = require("../../src/shared/Config/Place")
 local Regions = require("../../src/shared/Core/Regions")
+local WaysDown = require("../../src/shared/Core/WaysDown")
 
 local STREET = 14
 
@@ -52,41 +54,67 @@ return function(T)
 
 	T.describe("The subway's plan", function()
 		local plan = Place.Subway
-		-- What it is dug out of the table and what it needs below, as { x, z, X, Z }.
-		local function pit(entrance): { number }
-			local stairs = plan.Stairs
-			local far = entrance.Street[1] + entrance.Way * (stairs.Apron + stairs.Run)
-			local half = stairs.Width / 2 + stairs.Wall
-			return {
-				math.min(entrance.Street[1], far),
-				entrance.Street[2] - half,
-				math.max(entrance.Street[1], far),
-				entrance.Street[2] + half,
-			}
-		end
+		local hall = plan.Hall
+		local high = plan.Ceiling - plan.Floor
 		local function apart(a: { number }, b: { number }): number
 			return math.max(a[1] - b[3], b[1] - a[3], a[2] - b[4], b[2] - a[4])
 		end
-		T.it("has three wide entrances far apart, clear of spawns, rails, the Board and the pawns", function()
-			T.truthy(#plan.Entrances >= 3 and plan.Stairs.Width >= 16)
+		-- Over the steps of a flight at this place: how high they are.
+		local function footOf(way): WaysDown.Flight
+			return way.Flights[#way.Flights]
+		end
+		T.it("is one hall from rim to rim, high and wide, with room to fight on both sides of the track", function()
+			T.truthy(hall[3] - hall[1] >= Place.Table.HalfSize * 2 - 10, "it doesn't reach from rim to rim")
+			T.truthy(plan.Vault.Crown >= 45 and plan.Vault.Aisle >= 45 and plan.Vault.Crown < high)
+			for _, wall in { -hall[2], hall[4] } do
+				local deep = wall - math.abs(plan.Line.Z) - plan.Line.HalfWidth
+				T.truthy(deep >= 60, `a platform is only {deep} deep`)
+			end
+		end)
+		T.it("has wide stairs all over the table, clear of spawns, rails, the Board and the pawns", function()
+			local ways = WaysDown.all()
+			T.truthy(#ways >= 5 and plan.Stairs.Width >= 16)
+			T.truthy(plan.Stairs.Rise <= Feel.Walk.StepUp, "a step is too high to be walked up")
 			local spawns = table.clone(Place.Spawns)
 			table.insert(spawns, Place.FirstSpawn)
-			local board = Place.Districts.Board
-			for i, entrance in plan.Entrances do
-				local own = pit(entrance)
+			local x, z, X, Z = edges(Place.Districts.Board)
+			for i, way in ways do
+				local own = way.Pit
 				for k, spawn in spawns do
 					local point = { spawn[1], spawn[2], spawn[1], spawn[2] }
 					T.truthy(apart(own, point) >= 12, `entrance {i} is {apart(own, point)} from spawn {k}`)
 				end
-				local x, z, X, Z = edges(board)
 				T.truthy(apart(own, { x, z, X, Z }) >= STREET, `entrance {i} is at the Board`)
 				T.truthy(own[1] > Place.Express.X + 10 or own[3] < Place.Express.X - 10, `entrance {i} is on the rails`)
+				for name, district in Place.Districts do
+					T.truthy(apart(own, { edges(district) }) >= 0, `entrance {i} is in {name}`)
+				end
 				for _, pawn in Place.Throwables.At do
 					local point = { pawn[1], pawn[2], pawn[1], pawn[2] }
 					T.truthy(pawn[3] or apart(own, point) >= 4, `a pawn stands in entrance {i}`)
 				end
-				for k, other in plan.Entrances do
-					T.truthy(i == k or apart(own, pit(other)) >= 80, `entrances {i} and {k} are neighbours`)
+				for k, other in ways do
+					T.truthy(i == k or apart(own, other.Pit) >= 60, `entrances {i} and {k} are neighbours`)
+				end
+			end
+			for k, spawn in spawns do
+				local nearest = math.huge
+				for _, way in ways do
+					local street = way.Plan.Street
+					nearest = math.min(nearest, math.sqrt((street[1] - spawn[1]) ^ 2 + (street[2] - spawn[2]) ^ 2))
+				end
+				T.truthy(nearest <= 155, `from spawn {k} it is {nearest} studs to the subway`)
+			end
+		end)
+		T.it("leads every flight of stairs down to the platforms, and never onto the track", function()
+			for i, way in WaysDown.all() do
+				local foot = footOf(way)
+				T.near(foot.Y - foot.Drop, plan.Floor, 1e-6, `entrance {i}`)
+				local x, z = foot.X + foot.Way[1] * foot.Run, foot.Z + foot.Way[2] * foot.Run
+				T.truthy(math.abs(x) < hall[3] - 5, `entrance {i} ends in the end wall`)
+				T.truthy(math.abs(z) - plan.Stairs.Width / 2 > plan.Line.HalfWidth, `entrance {i} ends on the track`)
+				for _, flight in way.Flights do
+					T.near(flight.Steps * plan.Stairs.Rise, flight.Drop, 1e-6, "steps of different heights")
 				end
 			end
 		end)
@@ -98,13 +126,16 @@ return function(T)
 				at[1] + size[1] / 2 + 1,
 				at[3] + size[3] / 2 + 1,
 			}
-			local line = plan.Line
-			local areas = { { line.From, line.Z - line.HalfWidth - 24, line.To, line.Z + line.HalfWidth + 7 } }
-			for _, station in plan.Stations do
-				table.insert(areas, station.Box)
-			end
-			for _, entrance in plan.Entrances do
-				table.insert(areas, entrance.Hall)
+			local lost = plan.LostProperty
+			local back = hall[4] + lost.Deep + lost.Size[2]
+			local areas = { hall, { lost.X - lost.Size[1] / 2, hall[4], lost.X + lost.Size[1] / 2, back } }
+			for _, way in WaysDown.all() do
+				for _, flight in way.Flights do
+					table.insert(areas, WaysDown.boxOf(flight))
+				end
+				for _, floor in way.Floors do
+					table.insert(areas, floor.Box)
+				end
 			end
 			for _, area in areas do
 				T.truthy(apart(area, drawer) > 0, "digs into the drawer")
@@ -113,47 +144,38 @@ return function(T)
 			T.truthy(Place.Rescue.RoomWithin > Place.Rescue.Slack, "whoever slips through a wall counts as fallen")
 			T.truthy(Place.DuelBoards.First[2] > 0 and Place.DomainSlots.First[2] > 0, "they have come down")
 		end)
-		T.it("is high enough for the camera, and the train fits its tunnel", function()
+		T.it("lets the train through its tunnels and under the bridges, and people onto its roof", function()
 			local train = plan.Train
-			T.truthy(plan.Ceiling - plan.Floor >= 18)
-			T.truthy(plan.Floor + train.Height < plan.Line.TunnelCeiling)
+			T.truthy(train.Height < plan.Tunnel.Height)
 			T.truthy(train.Width / 2 < plan.Line.HalfWidth)
-			for _, station in plan.Stations do
-				T.truthy(
-					station.X - train.Length / 2 > station.Box[1] and station.X + train.Length / 2 < station.Box[3]
-				)
-			end
+			T.truthy(plan.Bridges.Height - 1.2 > train.Height, "it takes the bridges along")
+			T.truthy(plan.Bridges.Height - train.Height < 6, "too far down to jump")
+			T.truthy(plan.Bridges.Half > plan.Line.HalfWidth, "a bridge stands on the track")
 		end)
 	end)
 
 	T.describe("The clockwork", function()
 		local subway = Place.Subway
-		T.it("sends the subway from station to station without a jump", function()
-			local time = subway.Timetable
-			local round = 2 * (time.StandSeconds + time.RideSeconds)
-			local start = 50 * round
-			local before = Clockwork.subway(start)
-			T.truthy(before.Stands and before.Station == 1)
-			T.eq(before.X, subway.Stations[1].X)
-			for i = 1, round * 60 do
-				local now = Clockwork.subway(start + i / 60)
-				T.truthy(math.abs(now.X - before.X) < 0.8, `{(now.X - before.X) * 60} studs per second`)
-				T.near((now.X - before.X) * 60, (now.Speed + before.Speed) / 2, 0.5)
-				T.truthy(now.Doors == 0 or now.Speed == 0, "the doors are open on the way")
-				if now.Stands and not before.Stands then
-					T.truthy(before.Warning, "it came without a warning")
-					T.eq(now.Station, before.Station)
-				end
-				before = now
+		T.it("sends the subway through the whole hall, every second time the other way, and gives a warning", function()
+			local every, lasts = subway.EverySeconds, Clockwork.subwaySeconds()
+			T.truthy(lasts < every / 5, "it is there too often")
+			local behind = subway.Hall[3] + subway.Tunnel.Deep + subway.Train.Length / 2
+			for number = 70, 71 do
+				local start = number * every
+				local first, last = Clockwork.subway(start + 0.001), Clockwork.subway(start + lasts - 0.001)
+				T.truthy(first.Running and last.Running)
+				T.near(math.abs(first.X), behind, 0.5, "seen to appear")
+				T.near(last.X, -first.X, 0.5, "seen to vanish")
+				T.eq(first.Direction, math.sign(last.X - first.X))
+				T.eq(first.Direction, if number % 2 == 0 then 1 else -1)
+				T.truthy(Clockwork.subway(start - 0.1).Warning)
+				T.eq(Clockwork.subway(start - 0.1).Number, first.Number)
+				T.falsy(Clockwork.subway(start - subway.WarnSeconds - 0.1).Warning)
+				T.falsy(Clockwork.subway(start + lasts + 0.1).Running)
 			end
-			T.eq(before.X, subway.Stations[1].X)
-		end)
-		T.it("knows when the next subway comes", function()
-			local time = subway.Timetable
-			T.eq(Clockwork.nextTrain(0, 1), 0)
-			T.near(Clockwork.nextTrain(0, 2), time.StandSeconds + time.RideSeconds, 1e-6)
-			local now = time.StandSeconds + 1
-			T.near(Clockwork.nextTrain(now, 1), time.RideSeconds - 1 + time.StandSeconds + time.RideSeconds, 1e-6)
+			local middle = Clockwork.subway(70 * every + lasts / 2)
+			T.near(middle.X, 0, 0.01)
+			T.near(Clockwork.subway(70 * every - 9).Until, 9, 1e-6)
 		end)
 		local express, pendulum, weights = Place.Express, Place.Pendulum, Place.TowerWeights
 		T.it("sends the Express from rim to rim, every second one the other way", function()

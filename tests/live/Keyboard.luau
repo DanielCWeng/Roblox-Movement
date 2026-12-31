@@ -13,8 +13,8 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local INFO = Instances.Fields.info
 
 local TAP = 0.05
-local AFTER = 0.7 -- seconds: a blow that comes late still belongs to its press
-local HIGH = 24 -- studs: far enough up for the whole wind-up of an air move
+local AFTER = 1.2 -- seconds: a blow that comes late still belongs to its press
+local COUNT_EVERY = 0.4
 
 local Keyboard = {}
 Keyboard.__index = Keyboard
@@ -215,6 +215,10 @@ end
 -- Both back to where they began, healed and with nothing to wait for.
 function Keyboard:again(studs: number, high: number?)
 	local fighter = self:fighter()
+	local scenes = self:server("Fight.Scenes")
+	self:waitFor(8, function() -- a blow may have had a picture of its own
+		return not scenes.isLocked(fighter)
+	end)
 	self:run(function()
 		local config = self:server("Shared.Config")
 		table.clear(fighter.Cooldowns.readyAt)
@@ -247,7 +251,7 @@ function Keyboard:says(button: string): string
 	return if index and vitals.Slots[index] then vitals.Slots[index].Move else "-"
 end
 
--- One press, watched for so long at most: two thirds of a second after the move is over there is nothing more to see.
+-- One press, watched for so long at most: soon after the move is over there is nothing more to see.
 function Keyboard:press(button: string, seconds: number): Deed
 	local deed = fresh(button)
 	deed.Says = self:says(button)
@@ -255,18 +259,23 @@ function Keyboard:press(button: string, seconds: number): Deed
 	self.deed = deed
 	self.me:press(Keyboard.Keys[button], TAP)
 	local began, over = self.stage:now(), nil
+	local nextCount = began
+	local scenes = self:server("Fight.Scenes")
 	while self.stage:now() - began < math.min(seconds, (over or seconds) + AFTER) do
 		self.stage:advance(0.05)
-		deed.Drawn = math.max(deed.Drawn, self:drawn() - before)
-		if #deed.Started > 0 and not self:fighter().Cast and not over then
+		if self.stage:now() >= nextCount then -- it takes a while
+			nextCount = self.stage:now() + COUNT_EVERY
+			deed.Drawn = math.max(deed.Drawn, self:drawn() - before)
+		end
+		if self:fighter().Cast or scenes.isLocked(self:fighter()) then -- some blows only land after a picture of their own
+			over = nil
+		elseif #deed.Started > 0 and not over then
 			over = self.stage:now() - began
 		end
 	end
 	deed.Took = over or 0
 	return deed
 end
-
-Keyboard.High = HIGH
 
 function Keyboard.text(deed: Deed): string
 	return string.format(

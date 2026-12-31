@@ -18,11 +18,11 @@ people are against him the better his evening gets. Funny because he means it.
 
 | | |
 |---|---|
-| Clothes | Violet velvet blazer, open ivory collar, white trousers, black boots with brass tips |
-| Props | Sunglasses pushed up into the hair, a gold lanyard that says WILD CARD, folding demonstration boards, a stand microphone that is always where he needs it |
-| Hair and face | A lot of dark curls, half a smile |
+| Clothes | At rest a young player at the board, not a showman: a charcoal blazer with a breath of violet, an ivory shirt open to the third button, dark trousers. The show leaks out at the edges: raspberry on the cuffs and in the lining, the gold lanyard, brass tips on black boots. It comes out when he awakens |
+| Props | A gold lanyard with a tournament pass: WILD CARD, and under it PLAYER until he draws a card (never dots or a question mark there: people read an accusation into them), folding demonstration boards, a stand microphone that is always where he needs it |
+| Hair and face | **A mop of brown curls** that covers the ears and falls into his forehead, wide rather than round; low brows, half-lowered lids, a small sullen mouth, two days of stubble. No glasses |
 | Colours | Marquee gold and raspberry on deep violet |
-| Silhouette | Curls, wide collar, one hand out as if presenting something. The most open pose of the six |
+| Silhouette | The mop, wide collar, one hand out as if presenting something. The most open pose of the six |
 | Awakened | Blazer over the shoulders like a cape, a ring of marquee bulbs behind him, gold rim light wherever he goes |
 
 ## Body language
@@ -106,14 +106,15 @@ G with a full bar awakens him where he stands, like everybody else: his scene, t
 buttons. Until v3/domainfix the first G opened the show and the awakening was its prize. Daniel played it and thought the awakening was
 broken: none of its moves ever turned up. So now the show is his domain, on the second G, and what it pays is *more* of the awakening.
 
-- **Still Leading:** 30 seconds. He heals 3 a second. Behind him glow twelve bulbs, and everybody sees them going out: 120 damage taken in
+- **Still Leading:** 30 seconds. He heals 1.5 a second, about half of what one opponent takes from him on average (100
+  health last 37 seconds in the simulated fights): it helps, it doesn't save him. Behind him glow twelve bulbs, and everybody sees them going out: 120 damage taken in
   total, whoever deals it, ends it early.
 - **All the Stars Aligned:** four rounds of ten seconds. He wins one by landing **two different** skills. Somebody inside wins it by
   stopping two: block, parry, counter, or hit him out of the wind-up. Rules in [CHARACTERS.md](../CHARACTERS.md#4-domains-in-play),
   staging in [scenes/niemann.md](../scenes/niemann.md).
 - **The clock stands still on his stage,** and so do the bulbs and the healing: what happens there decides about the show and nothing else.
-- **He wins a round:** the show is over. 20 seconds more, 9 health a second instead of 3, all twelve bulbs lit again.
-- **He loses all four:** 10 seconds more and 5 health a second. He always gets something; the enemies decide how much.
+- **He wins a round:** the show is over. 10 seconds more, 9 health a second instead of 1.5, all twelve bulbs lit again.
+- **He loses all four:** 5 seconds more and 4 health a second. He always gets something; the enemies decide how much.
 - A tap is no hit yet. The blow after it is. A blocked, parried, countered or interrupted skill is a stop; one that simply misses is
   neither, the clock already punishes it.
 - His four cooldowns start fresh with every round, so each round can be won.

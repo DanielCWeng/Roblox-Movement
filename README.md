@@ -25,6 +25,8 @@ You then stand in a town on a chess table. A lone king on the Board lets you hit
 **With several players:** in Studio, tab Test, choose "Local Server" and 2 players, then Start. Each window is one player.
 **Progress is only saved in a published game** with "Enable Studio Access to API Services" switched on. Without it everything works, but starts from zero each time.
 
+**What is new** since the last draft: [CHANGELOG.md](CHANGELOG.md).
+
 ## Controls
 
 | | Keyboard and mouse | Gamepad | Touch |

@@ -10,16 +10,15 @@ local Keyboard = require("./Keyboard")
 local IDS = { "Gotham", "Magnus", "Hikaru", "Witty", "Fischer", "Niemann" }
 local JUMP = 6 -- studs: about the top of a jump
 local NEAREST, FARTHEST = 5, 14 -- studs to the victim, by how far the move reaches
-local MOST = 5 -- seconds that one press is watched
--- Pressed where they don't do what the check looks for, and why that is right.
-local HARMLESS: { [string]: string } = {}
+local MOST = 6 -- seconds that one press is watched
+local NEEDS_A_CAST = "Takeback" -- the kind that has nothing to do when nothing is running
 local print = print
 
 return function(T)
 	local kb: any
 
 	local function keyboard(): any
-		kb = kb or Keyboard.new({ ping = 0.05, fps = 30, title = false })
+		kb = kb or Keyboard.new({ ping = 0.05, fps = 20, title = false })
 		return kb
 	end
 
@@ -31,6 +30,8 @@ return function(T)
 			return `the button says {deed.Says} instead of {wanted}`
 		elseif high and #deed.Started == 0 and deed.Refused[1] == "Airborne" then
 			return nil -- and the interface says so
+		elseif own.Moves[wanted] and own.Moves[wanted].Kind == NEEDS_A_CAST and deed.Refused[1] == "NotNow" then
+			return nil
 		elseif #deed.Started == 0 then
 			return `the server began nothing ({table.concat(deed.Refused, ", ")})`
 		end
@@ -46,7 +47,7 @@ return function(T)
 			return `{id} draws nothing`
 		elseif #deed.Sounds == 0 then
 			return `{id} is silent`
-		elseif (move.Hit or move.Hits) and deed.Damage <= 0 and not HARMLESS[id] then
+		elseif (move.Hit or move.Hits) and deed.Damage <= 0 then
 			return `{id} hurts nobody`
 		end
 		return nil

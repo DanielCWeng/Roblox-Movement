@@ -452,28 +452,27 @@ local function bow(frames: number)
 	}, { Faces = { { 0, "Grin" }, { 50, "Shut" }, { frames - 36, "Smug" }, { frames - 10, "Grin" } } })
 end
 
--- A palm up beside his head: was that all the applause? The other hand at the lapel.
-local HOLDS_UP = with(OPEN, {
-	Root = { 4, -24, 0, 0.08, -0.12, 0.05 },
-	Waist = { 7, -2, -4 },
-	Look = { 1, 8, 6 },
-	RightHand = { 2.1, 4.65, -0.55, 0.4, -0.9, 0.2 },
-	RightWrist = { 40, 0, 24 },
-	LeftHand = { -0.62, 2.95, -0.95, -1, -0.1, 0.3 },
+-- His head against his fist, in the middle of the show, looking at you from under his brows: well?
+local LEANS_ON_FIST = with(OPEN, {
+	Root = { 0, -8, 0, 0.04, -0.12, 0.05 },
+	Waist = { -5, -4, -5 },
+	Look = { -5, 6, -13 },
+	RightHand = { 1.42, 4.5, -0.3, 1, -0.4, -0.2 },
+	RightWrist = { 20, 0, 0 },
+	LeftHand = { -1.0, 2.8, -0.75, -1, -0.2, 0.3 },
 })
 local Portrait = clip(200, {
-	{ 0, HOLDS_UP, "Spline" },
+	{ 0, LEANS_ON_FIST, "Spline" },
 	{
 		100,
-		with(HOLDS_UP, {
-			Root = { 5, -24, 0, 0.08, -0.07, 0.05 },
-			Waist = { 9, 0, -4 },
-			Look = { 3, 5, 7 },
-			RightHand = { 2.12, 4.75, -0.55, 0.4, -0.9, 0.2 },
+		with(LEANS_ON_FIST, {
+			Root = { 0, -8, 0, 0.04, -0.08, 0.05 },
+			Waist = { -4, -4, -6 },
+			Look = { -3, 10, -14 },
 		}),
 		"Spline",
 	},
-}, { Looped = true, Face = "Smug" })
+}, { Looped = true, Face = "Calm" })
 
 -- Nobody is watching: he yawns, and then he practises.
 local YAWN = with(OPEN, {

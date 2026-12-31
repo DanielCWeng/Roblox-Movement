@@ -17,10 +17,10 @@ great friend is a king far too big for any board. Never sad, never sarcastic, ne
 | | |
 |---|---|
 | Clothes | Silver-blue space tracksuit with green piping and too many pockets; a paper lanyard that says VISITOR; big soft moon boots |
-| Props | A headband with two white pawns on springs as antennae; a white knight under the left arm, stroked while he idles |
-| Hair and face | Messy hair over the band, round delighted eyes, an open smile |
+| Props | **A green alien mask pushed up over the forehead**, big black eyes and all; from its strap rise two white pawns on springs as antennae; a white knight under the left arm, stroked while he idles |
+| Hair and face | Dark messy hair that falls over the forehead under the mask, round blue delighted eyes, the widest mouth of the six |
 | Colours | Alien green on night blue, silver grey |
-| Silhouette | Two bouncing antennae, thick boots, a horse head sticking out at the side. The bounciest of the six |
+| Silhouette | Two bouncing antennae, the dome of the mask, thick boots, a horse head sticking out at the side. The bounciest of the six |
 | Awakened | Standing in the shadow of the Big King; his eyes and the king's glow the same green |
 
 ## Body language

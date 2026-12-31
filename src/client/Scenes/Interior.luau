@@ -181,10 +181,17 @@ function Interior.enter(slot: number)
 	end
 end
 
--- A gesture that came to nothing.
+-- The world inside isn't for us: the gesture came to nothing, or it took only others along. A cover stays.
 function Interior.drop(slot: number)
-	if rooms[slot] and not rooms[slot].Entered then
-		destroy(rooms[slot])
+	local room = rooms[slot]
+	if not room or room.Entered then
+		return
+	elseif room.Shell then
+		room.Maid:Clean()
+		room.Folder:ClearAllChildren()
+		room.Character = nil
+	else
+		destroy(room)
 	end
 end
 

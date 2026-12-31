@@ -208,6 +208,14 @@ return function(T)
 			T.near(widest, 5, 0.6)
 			T.truthy(lowest > 3 and lowest < 6, `{lowest} over the street: a body is 5 high`)
 		end)
+		T.it("the server knows how high the weights are, and that there is none beside them", function()
+			local tower, start = Place.Districts.ClockTower.At, 40 * express.EverySeconds
+			local x, z = tower[1] + weights.At[1], tower[2] + weights.At[2]
+			T.near(Clockwork.weightAt(start, x, z) :: number, weights.Low, 0.01)
+			T.near(Clockwork.weightAt(start + weights.UpSeconds + 1, x, z) :: number, weights.High, 0.01)
+			T.near(Clockwork.weightAt(start, x, tower[2] - weights.At[2]) :: number, weights.High, 0.01)
+			T.eq(Clockwork.weightAt(start, x, tower[2]), nil)
+		end)
 		T.it("moves a weight up, lets it stay, and has both back before the next Express", function()
 			local start = 9 * express.EverySeconds
 			T.near(Clockwork.weight(start), 0, 0.01)

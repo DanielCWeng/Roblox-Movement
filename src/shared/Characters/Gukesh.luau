@@ -138,7 +138,7 @@ return Types.character({
 				Into = "FiveBlows",
 				Range = 30,
 				AimDegrees = 40,
-				BotCount = 3, -- how far a partner without a finger on the button counts
+				BotCount = 4, -- how far a partner without a finger on the button counts
 			},
 		},
 		FiveBlows = {
@@ -583,7 +583,7 @@ return Types.character({
 	Sparring = {
 		Range = 7,
 		Openers = { "LongLine", "KingGoes", "ThreeAhead" },
-		Punishes = { "LongLine", "FiveDeep" },
+		Punishes = { "LongLine", "ThreeAhead" },
 		Finishers = { "LongLine", "ThreeAhead" },
 		Avoids = { "EyesClosed", "AlreadySeen" }, -- his habits close his eyes for him
 	},

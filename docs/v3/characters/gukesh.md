@@ -169,4 +169,6 @@ Staging in [scenes/gukesh.md](../scenes/gukesh.md).
   if they come. R when they are in a hurry. Close your eyes when you are sure, not when you are afraid.
 - **Against him:** don't give him the blow he waits for. Walk up and grab. If he sits down, run: he has nothing while he sits. With three
   lights over you, stop, and look what he does.
+- **A partner who plays him** closes his eyes for about every third attack he sees and sits down to count, to four, about every second time
+  somebody lies on the floor (`Characters/Gukesh/Habits`). The bench, seven opponents with three fights each: 7 of 21 won before he counted on lying opponents, 12 of 21 after.
 - **Shift lock, touch, gamepad:** 2 goes to whoever is in the middle of the picture when you let go. Same button everywhere.

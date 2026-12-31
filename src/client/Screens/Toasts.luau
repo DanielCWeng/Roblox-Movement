@@ -8,6 +8,7 @@ local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
 local Column = require("./Shared/Column")
 local KnockoutStamp = require("./KnockoutStamp")
+local Lesson = require("./Lesson")
 local Look = require("./Kit/Look")
 local Motion = require("./Kit/Motion")
 local Notice = require("./Shared/Notice")
@@ -225,8 +226,9 @@ function Toasts.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape):
 				end
 			end
 		end
-		-- On a phone it would lie on top of a card or a menu: there good news waits, what went wrong doesn't.
-		local quiet = shape.Compact and (Now.State.Card or Now.State.Page ~= nil)
+		-- On a phone it would lie on top of a card, a menu or the king one is learning to hit: there good news waits, what
+		-- went wrong doesn't.
+		local quiet = shape.Compact and (Now.State.Card or Now.State.Page ~= nil or Lesson.Shows(Now.State))
 		for i, toast in waiting do
 			if #shown < most and (toast.Wraps or not quiet) then
 				draw(table.remove(waiting, i) :: Toast)

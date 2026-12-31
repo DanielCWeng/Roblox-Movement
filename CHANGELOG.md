@@ -45,7 +45,7 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Knight Visitor: 102 health instead of 95, and his own king and his own beam hurt him half as much as before.
 - Quick Draw: 93 health instead of 90.
 - Bored King, before he is awakened: his Table Slam is ready two seconds sooner, and Squeeze does 10 instead of 8.
-- Queen Sisters, awakened: the sister who fights along hits a little softer, and From Both Sides does 16 instead of 17. They won two thirds of their fights.
+- Queen Sisters, awakened: the sister who fights along hits a little softer, From Both Sides does 15 instead of 17, and the sister you steer takes blows in full. They won 36 of 50 fights.
 
 ## Draft 7, 31 December 2026
 

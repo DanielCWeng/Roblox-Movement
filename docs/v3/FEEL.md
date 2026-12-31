@@ -273,6 +273,8 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
 - **Lock on:** 2.4 studs right and 1.1 up, eased, with a sphere test so it never enters a wall. Reticle: a small open square; it closes when
   somebody is in M1 range. Mouse in the middle. Left Shift by default; Left Ctrl can be added in the settings, R3 on gamepad, a button on touch.
   The state is remembered. When a menu opens or the window loses focus, the mouse is free; the lock comes back by itself.
+- **Walls:** whatever solid stands between the head and the eye, the view comes in front of it at once and goes back gently (`View/Walls`). So the camera is
+  never inside a house while the body is outside, whatever shoulder, saddle and head have added to Roblox's camera.
 - **Follow:** 50 % of the head's movement (setting 0 to 1), so that leaps and falls are felt without making anyone sick.
 - **FOV:** the player's own value plus: sprint 6 (0.25 s), front dash 9, side dash 3, a hit of yours or on you -3 (last punch), -6 (skill), -7 (signature) for 0.18 s, a K.O. of yours -10 for 0.45 s. In within 2f, out eased. The largest
   counts; never more than 12 in all.

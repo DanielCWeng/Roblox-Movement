@@ -48,8 +48,8 @@ return Types.character({
 		Rook = {
 			Slots = { "BackRank", "CrushTheMind", "TheQueen", "BackRoom" },
 			M1 = {
-				Shape = { Kind = "Box", Size = { 8, 7, 11 }, Offset = { 0, 0, -5.5 } },
-				LastShape = { Kind = "Sphere", Radius = 9.5 }, -- hit 4 of a string on the ground
+				Shape = { Kind = "Box", Size = { 8, 7, 10 }, Offset = { 0, 0, -5 } },
+				LastShape = { Kind = "Sphere", Radius = 8.5 }, -- hit 4 of a string on the ground
 				Guard = 12,
 				StartupAdd = 2,
 			},
@@ -153,7 +153,7 @@ return Types.character({
 					Shape = { Kind = "Line", Length = 30, Width = 5, Height = 7 },
 				},
 				{
-					Damage = 8,
+					Damage = 6,
 					At = 20,
 					Down = 52,
 					Stop = 11,
@@ -182,7 +182,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 15,
 			Hit = {
-				Damage = 12,
+				Damage = 11,
 				Down = 46,
 				Stop = 12,
 				BreaksGuard = true,

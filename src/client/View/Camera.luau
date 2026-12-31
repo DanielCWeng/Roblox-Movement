@@ -8,6 +8,7 @@
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Settings = require("../Modes/Settings")
 local Shake = require("./Shake")
+local Walls = require("./Walls")
 
 type Kick = { Degrees: number, At: number, Seconds: number }
 
@@ -24,6 +25,7 @@ local turned: Vector3? = nil -- somebody wants the camera to look there from now
 local kicks: { Kick } = {}
 local sprint = 0
 local lastOffset = Vector3.zero -- how far the shoulder had moved the view
+local open = 1 -- share of the way from the head to the eye that nothing solid stands in
 local blend = { From = CFrame.identity, Fov = Rules.FieldOfView, At = 0, Seconds = 0 }
 
 local EYES = Vector3.new(0, 1.5, 0) -- above the middle of the body: what Roblox's camera circles around
@@ -187,7 +189,10 @@ function Camera.write(offset: Vector3, sprinting: boolean, dt: number)
 	if not taker then
 		lastOffset = offset
 	end
-	local at = focus + offset - look * distance
+	local way = offset - look * distance
+	local free = Walls.behind(focus, way)
+	open = if free < open then free else open + (free - open) * (1 - math.exp(-Rules.WallEaseSharpness * dt))
+	local at = focus + way * open
 	own = CFrame.lookAt(at, at + look)
 	local fov = fieldOfView(sprinting, dt)
 	if taker then

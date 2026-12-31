@@ -61,6 +61,36 @@ return function(T: any)
 		end)
 	end)
 
+	T.it("a wall behind the back brings the view in front of it at once, and it goes back gently", function()
+		local duel = Duel.new({ distance = 40 })
+		duel:run(0.1)
+		local own = duel.a.own[#duel.a.own].at
+		local function behind(): number
+			return camera(duel).CFrame.Position.Z - own.Z
+		end
+		local far = behind()
+		T.truthy(far > 8, `only {far} studs behind`)
+		local blocks = {}
+		for _, machine in { duel.stage.server, duel.a.player.client } do
+			local block = machine.globals.Instance.new("Part")
+			block.Anchored = true
+			block.Size = Vector3.new(60, 40, 2)
+			block.CFrame = roblox.CFrame.new(0, 10, own.Z + 6)
+			block.Parent = machine:service("Workspace")
+			table.insert(blocks, block)
+		end
+		duel:run(2 * FRAME)
+		T.truthy(behind() < 5, `the view is {behind()} studs behind, the wall 5`)
+		for _, block in blocks do
+			block.Transparency = 0.5 -- one can see through it
+		end
+		duel:run(2 * FRAME)
+		T.truthy(behind() < far - 2, "back out in one leap")
+		duel:run(1)
+		T.near(behind(), far, 0.3, "glass is no wall")
+		T.eq(duel:problems(), "")
+	end)
+
 	T.it("first person shows the own arms and nothing else of the body", function()
 		local duel = Duel.new({ distance = 40 })
 		duel.a.player.client.core.zoom = 0.5

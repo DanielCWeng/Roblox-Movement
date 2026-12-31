@@ -429,6 +429,9 @@ function Instances.create(machine: any, class: string): any
 		error(`Unable to create an Instance of type "{class}"`, 3)
 	end
 	machine.nextId += 1
+	if machine.onMade then
+		machine.onMade(machine)
+	end
 	local self = {
 		[TYPE] = "Instance",
 		[INFO] = info,

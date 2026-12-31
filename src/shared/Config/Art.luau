@@ -100,7 +100,7 @@ Art.ClearView = {
 	InSeconds = 0.008, -- how fast it thins out after that (at once, all but), and comes back
 	OutSeconds = 0.16,
 	Watched = { High = 4, Medium = 3, Low = 2 }, -- fighters, by the Effects setting: oneself, the opponent, then the nearest
-	WatchStuds = 60,
+	WatchStuds = 90, -- from the lens; whoever is carried off by a herd is still looked at
 	LeastStuds = 0.2, -- narrower than this in its second longest side it hides nobody
 	LensStuds = 6, -- nearer to the lens than this everything large thins out, whoever is behind it
 	LensLeast = 1.2, -- studs: large, for that

@@ -9,6 +9,7 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Settings = require("../Modes/Settings")
 local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
+local Walls = require("./Walls")
 
 local Rules = Config.Feel.Camera
 local MOST_FOLLOW = 2 -- studs
@@ -22,19 +23,6 @@ local behind = 0 -- studs the view hangs back below a body that has jumped in th
 local leaping = false
 local eye = 0 -- studs the view is higher than on foot
 local lastHeight = 0
-
-local rays = RaycastParams.new()
-rays.FilterType = Enum.RaycastFilterType.Exclude
-rays.RespectCanCollide = true
-
--- The part of the way that is free, for a camera of WallRadius.
-local function free(from: Vector3, way: Vector3): number
-	if way.Magnitude < 0.01 then
-		return 1
-	end
-	local hit = workspace:Spherecast(from, Rules.WallRadius, way, rays)
-	return if hit then math.clamp((hit.Distance - 0.05) / way.Magnitude, 0, 1) else 1
-end
 
 local function headMoved(body: ClientTypes.Body): Vector3
 	local head = body.Model:FindFirstChild("Head") :: BasePart?
@@ -81,7 +69,6 @@ function Shoulder.step(
 		follow, behind = Vector3.zero, 0
 		return Vector3.zero
 	end
-	rays.FilterDescendantsInstances = { body.Model.Parent :: Instance }
 	local high = Stature.of(body.Character, body.Model:GetAttribute("Style")).EyeStuds
 	eye += (high - eye) * (1 - math.exp(-Rules.HeadFollowSharpness * dt))
 	local wanted = headMoved(body) * Settings.get("HeadFollow")
@@ -91,7 +78,7 @@ function Shoulder.step(
 	right = if right.Magnitude > 0.01 then right.Unit else Vector3.xAxis
 	local side = (right * Rules.ShoulderOffset[1] + Vector3.new(0, Rules.ShoulderOffset[2], 0)) * beside
 	-- Both the point it circles around and the camera itself have to stay on this side of a wall.
-	local share = math.min(free(focus, side), free(focus - look * distance, side))
+	local share = math.min(Walls.beside(focus, side), Walls.beside(focus - look * distance, side))
 	return side * share + follow + comeAfter(body, dt) + Vector3.new(0, eye, 0)
 end
 

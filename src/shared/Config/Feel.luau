@@ -329,6 +329,8 @@ Feel.Camera = {
 	HeadFollow = 0.5, -- 0 = off, 1 = glued to the head. A setting.
 	HeadFollowSharpness = 10,
 	WallRadius = 0.4,
+	WallEaseSharpness = 9, -- in front of a wall at once, back out again gently
+	GlassFrom = 0.25, -- transparency from which a part is no wall for the camera; Roblox's own one draws the line there too
 	SceneBlendSeconds = 0.35,
 	-- After a scene: a way home longer than this, or a turn wider than this, is a cut and not a flight.
 	CutHomeStuds = 18,

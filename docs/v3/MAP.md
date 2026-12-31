@@ -246,7 +246,24 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 
 **In numbers** (`viewer plan`, 3000 random places, sixteen directions each; draft 8 is the map before this one):
 
-@@TABLE@@
+| | Draft 8 | Now |
+|---|---|---|
+| Table | 408 × 408 | 680 × 680 |
+| Open flat ground | 87.0 % | 87.4 % |
+| Small things one stumbles over | 295, on 6.4 % of the table | 96 (pawns to throw, most of them), on 0.4 % |
+| Open ground in a way at least 20 / 28 / 44 wide | 80 / 67 / 43 % | 96 / 95 / 77 % |
+| Free circle around a place: a quarter / half / three quarters are under | 4 / 9 / 14 studs | 8 / 14 / 23 studs |
+| A front dash (24) is caught by something small | 26.2 % | 2.5 % |
+| ... ends at something big | 14.4 % | 19.5 % |
+| A string with its knockback (26): small / big | 27.7 / 15.2 % | 2.7 / 21.1 % |
+| A launch (40): small / big | 15.4 / 22.8 % | 2.6 / 31.5 % |
+| A dive comes down on or against something | 17.1 % | 7.5 % |
+| Two people see each other at 25 / 45 / 80 studs | 90 / 78 / 66 % | 91 / 78 / 61 % |
+| From a spawn to the Board | 44 to 147 studs | 23 to 97 studs |
+| The longest detour on that way | 1.07 | 1.05 |
+
+"Small" ends a move without anybody having wanted it; "big" is a wall, and a wall is what one throws people at. Two people 80 studs apart see each other a little less often than before: that is the price of streets with houses.
+Chance moves a share by about 0.02.
 
 ## 10. The Bishop Line
 

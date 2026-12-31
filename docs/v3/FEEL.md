@@ -294,7 +294,7 @@ behind them, one bright accent, their timing and the hitstop. Not because they a
 | Cutscenes | may fill the screen of the people in them, nobody else's |
 
 - **How:** `View/ClearView` looks from the camera at ten places on each of the fighters that matter (oneself, the opponent, then the nearest; two on phones,
-  four on a good computer). It finds the effects in between and thins them all by the same share until 78 % of the body can be seen, down to 6 % of one part at the least (a tower is five of them, one behind the other). That happens after an effect has been drawn and without its
+  four on a good computer). It finds the effects in between and thins them all by the same share until 82 % of the body can be seen, down to 6 % of one part at the least (a tower is five of them, one behind the other). That happens after an effect has been drawn and without its
   knowledge, so it holds for every move of every character, also for those nobody has written yet, and for rubble and craters.
 - **What it can't do** is make a bad picture good: a move that is thinned out all the time looks weak. So **build moves that need no thinning.** Big pictures
   stand behind or beside the fighters, over their heads or on the floor; or they are outlines, arcs and thin shapes. What someone holds in front of themselves is small or see-through in the middle.

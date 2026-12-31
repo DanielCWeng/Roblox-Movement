@@ -17,6 +17,7 @@ type Body = ClientTypes.Body
 local SEES = 34 -- studs
 local EVERY = 21 -- frames from one ghost to the next
 local BESIDE = 3.4 -- studs: where a ghost stops
+local STEPS_OUT = 2.2 -- studs before whoever it is a ghost of: inside them it would only colour them
 local SIDE = 5.4
 local OVER = 6.2 -- studs over the floor
 
@@ -40,7 +41,7 @@ local function comes(cue: Cue, from: Body, frames: number)
 		local own = cue.Body.Root.Position
 		local away = Look.flat(start.Position - own)
 		local goal = own + away * BESIDE
-		local at = start.Position:Lerp(goal, math.min(1, t * 1.6) ^ 2)
+		local at = (start.Position - away * STEPS_OUT):Lerp(goal, math.min(1, t * 1.6) ^ 2)
 		draw(CFrame.lookAlong(at, -away), 0.5 + 0.5 * math.clamp((t - 0.6) / 0.4, 0, 1))
 	end, give))
 end

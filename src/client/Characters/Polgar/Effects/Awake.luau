@@ -134,9 +134,10 @@ local function streetPulls(cue: Cue)
 	cue:Wait(params.PullFrames)
 	Look.edges(cue, 0.3)
 	cue:Wait(hits[2].At - params.PullFrames - 2)
+	-- Thin: they go round herself, so one half of each lies between her and her own camera.
 	Punches.cut(cue, {
-		{ Up = 0.6, Roll = 8, From = 170, To = -170, Radius = 8, Width = 2, Seconds = 0.3 },
-		{ Up = -0.4, Roll = -8, From = -10, To = -340, Radius = 6.6, Width = 1.2, Seconds = 0.28 },
+		{ Up = 0.6, Roll = 8, From = 170, To = -170, Radius = 8, Width = 1.1, Seconds = 0.3 },
+		{ Up = -0.4, Roll = -8, From = -10, To = -340, Radius = 6.6, Width = 0.7, Seconds = 0.28 },
 	})
 	local floor = Hands.feet(body)
 	Fx.crack(floor, 6)

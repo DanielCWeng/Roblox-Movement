@@ -105,6 +105,15 @@ return function(T: any)
 			T.eq(loudest.Ann, 0)
 			T.eq(loudest.Bob, 0)
 			T.near(loudest.Cid, quiet, 0.01)
+			-- A warning is meant for whoever sees it, also in somebody else's fight.
+			loudest.Cid = nil
+			fight:client("Fx.Whose", fight.seats.Cid).run(true, function()
+				local at = CFrame.new(3, 0, 0)
+				fight
+					:client("Fx.Floor", fight.seats.Cid)
+					.square(at, 6, 0.4, roblox.Color3.new(1, 0, 0), { Danger = true })
+			end)
+			T.eq(loudest.Cid, 0, "a warning")
 		end)
 
 		T.it("the opponent has a rim, once blows were traded, and never on Low", function()

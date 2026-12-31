@@ -51,7 +51,7 @@ local function spin(cue: Cue)
 		local last = i == #hits
 		local shape: any = hit.Shape or hits[1].Shape
 		local radius = (shape and shape.Radius or 7.5) - 1
-		local width = if last then 1.9 else 1.3
+		local width = if last then 1.3 else 0.85 -- a ring round herself: it also passes in front of her
 		Punches.cut(cue, {
 			{ Up = 0.7, Roll = 9, From = 170, To = -170, Radius = radius, Width = width, Seconds = 0.26 },
 			{

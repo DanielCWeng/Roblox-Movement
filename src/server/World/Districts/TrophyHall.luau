@@ -1,7 +1,7 @@
 --!strict
 --[[
 	The Trophy Rotunda: a round hall under an open ring one can walk on, with a cup in the middle that is a little dented.
-	Five ways in, six niches between them, and a seventh where the sixth way went to the edge of the table: one for each character.
+	Five ways in, six niches between them, and a seventh where the sixth way went to the edge of the table: one for each of the first seven characters.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")

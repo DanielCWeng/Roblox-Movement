@@ -138,6 +138,9 @@ return function(T)
 				{ Owner = "Polgar", Name = "Twelve" },
 				{ Owner = "Polgar", Name = "Awakening", Alone = true },
 				{ Owner = "Polgar", Name = "Domain" },
+				{ Owner = "Tal", Name = "Finisher" },
+				{ Owner = "Tal", Name = "Awakening", Alone = true },
+				{ Owner = "Tal", Name = "Domain" },
 			} :: { any }
 		do
 			if ONLY and scene.Owner ~= ONLY then
@@ -196,7 +199,7 @@ return function(T)
 			end)
 		end
 
-		for _, character in { "Gotham", "Fischer", "Hikaru", "Magnus", "Niemann", "Polgar", "Witty" } do
+		for _, character in { "Gotham", "Fischer", "Hikaru", "Magnus", "Niemann", "Polgar", "Tal", "Witty" } do
 			if ONLY and character ~= ONLY then
 				continue
 			end

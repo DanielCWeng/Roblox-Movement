@@ -57,11 +57,17 @@ function Report.button(
 	})
 end
 
+-- Somebody's move asks where this player looks: for so long the server hears of every turn, also from somebody standing about.
+function Report.judged(seconds: number)
+	judgedUntil = os.clock() + seconds
+	told.Look = -lookNow()
+end
+
 -- Every frame.
 function Report.aim()
-	local active = Own.Cast ~= nil or Own.Dash ~= nil or Own.Blocking
-	local locked = ShiftLock.facesCamera()
 	local now = os.clock()
+	local active = Own.Cast ~= nil or Own.Dash ~= nil or Own.Blocking or now < judgedUntil
+	local locked = ShiftLock.facesCamera()
 	if (active or locked ~= told.Locked) and now - told.At >= AIM_SECONDS then
 		local look = lookNow()
 		if locked ~= told.Locked or math.deg(look:Angle(told.Look)) > AIM_DEGREES then

@@ -33,6 +33,10 @@ local REAL_NAMES = {
 	"alien",
 	"spassky",
 	"reykjavik",
+	"tal",
+	"mikhail",
+	"misha",
+	"riga",
 }
 local NEVER = {
 	-- accusations, gambling, drugs, sex, politics, lawsuits

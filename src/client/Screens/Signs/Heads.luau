@@ -96,4 +96,17 @@ oo.oo...ooo.
 .oooooooooo.
 ...oooooo...
 ...ooo......]],
+	Tal = [[
+..oo.oooo...
+.ooooooooo..
+oooooooooooo
+.oooxooxooo.
+.oo..xx..oo.
+..xx.xx.xx..
+..xxxxxxxx..
++.xxxxx..x.+
+++.xxxxxx.++
+++++.xx.++++
++++++..+++++
++++.+..+.+++]],
 }

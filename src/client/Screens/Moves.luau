@@ -30,15 +30,41 @@ local Write = require("./Kit/Write")
 
 local AWAKENED = 100
 local TABS = { "Moves", "Combos", "Words", "Effects" }
+local THUMB = 44 -- smaller than this nobody hits with a thumb
 
--- Everybody, to look something up about anybody. Returns how high it is.
+-- Everybody, to look something up about anybody. Under a thumb no tile gets too small: then the row can be pushed sideways, with
+-- the chosen one in the middle of it. Returns how high it is.
 local function who(page: Pages.Page, chosen: string, top: number, width: number): number
 	local all = CharacterData.all()
 	local gap = 5
 	local size = math.floor(math.min((width - (#all - 1) * gap) / #all, Look.TileHeight + 4))
+	local parent: Instance = page.Body
+	if page.Shape.Touch and size < THUMB then
+		size = THUMB
+		local step, middle = size + gap, 0
+		for i, character in all do
+			if character.Id == chosen then
+				middle = (i - 0.5) * step
+			end
+		end
+		parent = Make("ScrollingFrame", {
+			Name = "Everybody",
+			Position = UDim2.fromOffset(0, top),
+			Size = UDim2.fromOffset(width, size + 6), -- the shadow of a tile
+			CanvasSize = UDim2.fromOffset(#all * step, 0),
+			CanvasPosition = Vector2.new(math.clamp(middle - width / 2, 0, #all * step - width), 0),
+			ScrollingDirection = Enum.ScrollingDirection.X,
+			ScrollBarThickness = 0,
+			Selectable = false,
+			BackgroundTransparency = 1,
+			ClipsDescendants = true,
+			Parent = page.Body,
+		})
+		top = 0
+	end
 	for i, character in all do
 		local tile = Tile.new({
-			Parent = page.Body,
+			Parent = parent,
 			Name = `Who{character.Id}`,
 			Chosen = character.Id == chosen,
 			Position = UDim2.fromOffset((i - 1) * (size + gap), top),

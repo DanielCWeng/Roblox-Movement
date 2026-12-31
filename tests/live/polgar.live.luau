@@ -3,7 +3,7 @@ local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
-local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Hikaru", "Polgar" }
+local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Hikaru", "Polgar", "Tal" }
 local CORD = require("../../src/shared/Characters/Polgar").Moves.Hook.Params.Rope
 
 return function(T)
@@ -401,7 +401,7 @@ return function(T)
 			return a, b
 		end
 
-		T.it("opens with the first king down, against each of the seven", function()
+		T.it("opens with the first king down, against everybody", function()
 			for _, enemy in ENEMIES do
 				local a = open(enemy)
 				T.eq(a.Model:GetAttribute("KingsFallen"), 1, enemy)

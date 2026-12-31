@@ -32,6 +32,7 @@ local on: { [string]: (any) -> () } = {
 		end
 	end,
 	DomainShow = Interior.show,
+	DomainLeft = Interior.leaveAll,
 	DomainEnd = Interior.ended,
 	Clash = function(message)
 		local characters = {}

@@ -20,6 +20,7 @@ local SETS: { [string]: { [string]: string } } = {
 	Magnus = require("@self/Magnus"),
 	Niemann = require("@self/Niemann"),
 	Polgar = require("@self/Polgar"),
+	Tal = require("@self/Tal"),
 	Witty = require("@self/Witty"),
 }
 

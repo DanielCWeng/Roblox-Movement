@@ -387,6 +387,7 @@ return Types.character({
 		Fischer = "Love the suit. Hate the silence.",
 		Niemann = "There can be only one wild card.",
 		Polgar = "Someone who likes an entrance.",
+		Tal = "A cape. Why didn't I think of a cape.",
 	},
 	Emotes = {
 		{ Id = "MicTap", Name = "Is This On", Hint = "Tap, tap. Then he says nothing." },

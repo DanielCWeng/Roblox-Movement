@@ -43,6 +43,7 @@ local HEAD = 122
 local HEAD_COMPACT = 92
 local HEAD_NARROW = 68
 local THUMB = 44 -- smaller than this nobody hits with a thumb: then they stand in two rows
+local ROWED = 48 -- and may be this large
 local NAMED = 76 -- from this width on there is room for a name under the emblem
 local NAME_HIGH = 20
 local STATS_HIGH = 64
@@ -78,7 +79,7 @@ local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pic
 	local size = math.min(fits(), if page.Shape.Compact then 52 else 104)
 	if size < THUMB then
 		perRow = math.ceil(#all / 2)
-		size = math.min(fits(), THUMB)
+		size = math.min(fits(), ROWED)
 	end
 	local rows = math.ceil(#all / perRow)
 	local named = size >= NAMED

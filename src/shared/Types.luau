@@ -78,6 +78,7 @@ export type Phases<T> = { Startup: T?, Active: T?, Recovery: T? }
 
 export type Move = {
 	Name: Text, -- on the button and in the move list
+	Tag: string?, -- instead of the name on the button, where that would be too long to read
 	Hint: string, -- one line for the move list, written to the player
 	Kind: string, -- which behaviour runs it: a shared one (Strike, Projectile, ...) or the character's own
 	Startup: number,

@@ -1,8 +1,10 @@
 --[[
 	Polgar on her cord all over the real town, blindly: from many places, in any direction, held for a while and let go, jumped
 	off or dashed out of. Wherever she ends up has to be a place somebody can be: on the map, over the ground, not in a wall.
+	Fewer flights on a busy machine:  FLIGHTS=12 lune run tests/live/run polgar_town
 ]]
 
+local process = require("@lune/process")
 local roblox = require("@lune/roblox")
 
 local Arena = require("./Arena")
@@ -12,7 +14,7 @@ local Walker = require("./Walker")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
-local FLIGHTS = 36
+local FLIGHTS = tonumber(process.env.FLIGHTS) or 36
 local EDGE = Place.Table.HalfSize + Place.Table.RimWidth + 1
 local FEW = 0.55 -- of all tries at least: in a town there is nearly always something to hold on to
 local WAYS_OFF = { "", ", 0.75 Space", ", 0.7 Q+W" }
@@ -69,7 +71,7 @@ return function(T: any)
 					end
 				end
 				swung += if flew then 1 else 0
-				if i % 6 == 0 then
+				if i % 3 == 0 then
 					print(`    {i} flights, {swung} of them on a cord, {#wrong} wrong`)
 				end
 				local rest = fighter.Root.Position

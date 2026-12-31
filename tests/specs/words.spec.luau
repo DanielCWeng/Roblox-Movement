@@ -107,6 +107,7 @@ return function(T)
 				end
 				for name, move in character.Moves do
 					text(name, move.Name)
+					look(name, move.Tag or "")
 					look(name, move.Hint)
 				end
 				for name, line in character.Lines do

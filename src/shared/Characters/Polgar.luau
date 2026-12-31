@@ -241,6 +241,7 @@ return Types.character({
 		},
 		CrownOff = {
 			Name = "Off with the Crown",
+			Tag = "The Crown",
 			Hint = "The spinning cut. From behind it takes nearly twice as much.",
 			Kind = "CrownOff",
 			Startup = 14,
@@ -393,6 +394,7 @@ return Types.character({
 		},
 		WebOfThreats = {
 			Name = "Everything Is a Threat",
+			Tag = "A Threat",
 			Hint = "Threads all over the floor, and then they snap shut on everybody who moves, blocks or dashes. Stand still.",
 			Kind = "WebOfThreats",
 			Startup = 20,

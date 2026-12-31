@@ -3,7 +3,7 @@ local Labels = require("../../src/shared/Core/Labels")
 local Roster = require("../Roster")
 
 -- Every field a move and a hit may have. Something misspelt would otherwise be ignored without a word.
-local MOVE = "Name Hint Kind Startup Active Recovery Cooldown Hit Hits Every Facing Speed Motion Armour IFrames Evasive Air"
+local MOVE = "Name Tag Hint Kind Startup Active Recovery Cooldown Hit Hits Every Facing Speed Motion Armour IFrames Evasive Air"
 	.. " Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded KeepsString"
 	.. " NonLethal Status Shake Badge"

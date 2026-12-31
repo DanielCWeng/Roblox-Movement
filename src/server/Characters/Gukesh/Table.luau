@@ -21,7 +21,7 @@ local PATIENCE = 6 -- seconds in which he finds a quiet moment for it
 
 local Table = {}
 
--- Asked before the block takes the blow, and a block that takes it forgets when it went up. So this is where it is judged.
+-- Asked before the blow is judged. Afterwards the guard has filled or is broken, so this is where one can still see if it was in time.
 function Table.look(fighter: Fighter, moveId: string, frames: number)
 	fighter.Memory.TableInTime = nil
 	if TABLES[moveId] then

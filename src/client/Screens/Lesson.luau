@@ -27,7 +27,7 @@ local Words = require("./Words")
 local Write = require("./Kit/Write")
 
 local RULES = Config.Game.Tutorial
-local OFFER_WIDTH, STEP_WIDTH = 380, 620
+local OFFER_WIDTH, STEP_WIDTH = 380, 550
 local OFFER_HIGH, STEP_HIGH = 112, 84
 local PICTURE = 54 -- the key, or how it went
 local DONE_SECONDS = 4
@@ -265,7 +265,8 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		local room = width - side - 26 - tileWidth - 18
 		Write.fit(face, text.Line, 12, {
 			Name = "StepLine",
-			TextSize = if width < 420 then Look.Small else Look.Big,
+			Font = "Display",
+			TextSize = if width < 420 then Look.Body else Look.Title,
 			TextWrapped = true,
 			Position = UDim2.fromOffset(side + 26, 6),
 			Size = UDim2.fromOffset(room, 38),
@@ -284,10 +285,10 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		end
 		help = Write.fit(face, Words.LessonHelp[step.Step] or "", 10, {
 			Name = "Help",
-			TextSize = Look.Tiny,
+			TextSize = Look.Small,
 			TextColor3 = "Quiet",
 			Position = UDim2.fromOffset(side + 26 + math.max(step.Goal * 22 + 8, 44), 48),
-			Size = UDim2.fromOffset(room - math.max(step.Goal * 22 + 8, 44), 22),
+			Size = UDim2.fromOffset(room - math.max(step.Goal * 22 + 8, 44), 24),
 			Visible = false,
 		})
 		local function skip()

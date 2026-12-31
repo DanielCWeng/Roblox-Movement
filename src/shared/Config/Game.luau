@@ -245,7 +245,8 @@ Game.Tutorial = {
 	LeaveStuds = 70, -- from the spot: whoever walks off has had enough
 	HealBelow = 0.5, -- share of health at which the learner is patched up
 	Character = "Gotham",
-	Spots = { { 0, -14 }, { -36, -14 }, { 36, -14 }, { -36, 22 }, { 36, 22 }, { 0, 30 } },
+	-- Straight behind the last one stands the town's own king: two of them in one line look like a mistake.
+	Spots = { { -36, 22 }, { 36, 22 }, { -36, -14 }, { 36, -14 }, { 0, 30 }, { 0, -14 } },
 	-- Goal: how often. The king does what Dummy says. Only what a first fight needs: the lock and the parry are for later.
 	Steps = {
 		{ Id = "Hit", Goal = 4, Dummy = "Stand" },

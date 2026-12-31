@@ -332,7 +332,8 @@ return function(T: any)
 		local function find(name: string): any
 			return visit.Stage:module(visit.Player, name)
 		end
-		local characters, facts = find("Shared.Characters"), find("Shared.MoveFacts")
+		local characters, facts, route, combos =
+			find("Shared.Characters"), find("Shared.MoveFacts"), find("Shared.Route"), find("Shared.Combos")
 		for _, character in characters.all() do
 			T.it(`{character.Id}: five skills in both kits, each with a name and something to say`, function()
 				for _, awakened in { false, true } do
@@ -344,6 +345,35 @@ return function(T: any)
 				end
 				T.truthy(facts.punches(character).Damage > 0)
 			end)
+			T.it(`{character.Id}: every combo can be walked to its end`, function()
+				for _, combo in combos[character.Id] do
+					local walk = route.new(combo.Steps, character.Moves)
+					for i, step in combo.Steps do
+						local id = string.gsub(step, "^P(%d)$", "M1_%1")
+						route.blow(walk, id, true, i * 0.5)
+						T.eq(walk.Done, i, `{combo.Name}, step {i}`)
+					end
+					T.truthy(walk.Finished, combo.Name)
+				end
+			end)
 		end
+		T.it("a combo breaks at the step where it broke", function()
+			local moves = characters.get("Gotham").Moves
+			local walk = route.new({ "P1", "P2", "P3", "KnightFork", "P4" }, moves)
+			route.blow(walk, "M1_1", true, 1)
+			route.blow(walk, "M1_2", true, 1.3)
+			route.blow(walk, "M1_2", true, 1.3)
+			T.eq(walk.Done, 2, "the same step again is its second hit")
+			route.blow(walk, "TheRook", true, 1.6)
+			T.eq(walk.Broke, 3)
+			T.eq(walk.Done, 0)
+			route.blow(walk, "M1_1", true, 2)
+			T.eq(walk.Broke, nil)
+			route.wait(walk, 9)
+			T.eq(walk.Broke, 2, "waited too long")
+			route.blow(walk, "M1_1", true, 10)
+			route.blow(walk, "M1_2", false, 10.3)
+			T.eq(walk.Broke, 2, "blocked")
+		end)
 	end)
 end

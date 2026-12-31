@@ -56,7 +56,5 @@ return function(cast: FightTypes.Cast)
 	end
 	if blocked and #struck == 0 then
 		cast:Wait(cast.Move.Recovery * (M1.BlockedRecoveryMultiplier - 1))
-	elseif next(cast.Landed) == nil then
-		cast:Wait(M1.MissedFrames)
 	end
 end

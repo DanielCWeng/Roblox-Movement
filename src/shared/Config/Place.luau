@@ -236,7 +236,7 @@ Place.Throwables = {
 -- Somebody hits a table so hard that everybody's pieces notice. Reach: studs from the blow; Near: from where the pieces on
 -- boards are there at all, for they are small. Afterwards somebody has to put them up again, one after the other.
 Place.Shaken = {
-	Near = 85,
+	Near = 55,
 	Reach = 60, -- TableShook may say another one
 	WakesCat = 80, -- a reach from which the cat of the study hears it, however far away it is
 	WaveSpeed = 150, -- studs per second: what is further away jumps later

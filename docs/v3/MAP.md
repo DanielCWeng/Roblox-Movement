@@ -71,7 +71,7 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 - Felt as grass, paths of dominoes, 6 trees made of bottle-brush cones on wooden discs, 5 round stone tables with benches, a pond that is a saucer (ankle-deep, splashes).
 - A hill at the southern edge (9 high, ramps all round) with a bandstand 24 wide: the natural 1v1 place for people who don't want a real duel. Festoon lights around it.
 - Two pigeons made from folded paper sit on a table. They fly away when you come and return. *Breaks:* benches, tables (two halves), hedges of cork. *Joke:* one table has a position with a sign "White to move and worry".
-- **Pieces on the boards** of tables and of the hall are drawn by each client (`World/BoardPieces`), and only within 85 studs. When a table is slammed nearby (`Events.TableShook`, numbers in `Place.Shaken`) they jump, fall, one king rolls on, and after five seconds somebody puts them up again one by one. A table that breaks drops them. A board asks for pieces with `Carpentry.inPlay`.
+- **Pieces on the boards** of tables and of the hall are drawn by each client (`World/BoardPieces`), and only within 55 studs. When a table is slammed nearby (`Events.TableShook`, numbers in `Place.Shaken`) they jump, fall, one king rolls on, and after five seconds somebody puts them up again one by one. A table that breaks drops them. A board asks for pieces with `Carpentry.inPlay`.
 
 ### The Practice Bays · south-east, 108 × 84, flat · *learning*
 - Four bays of 44 × 34 divided by low walls (4 high, you can jump over). Floor with a ruled grid of 5 studs and distances painted on it, so ranges can be seen.

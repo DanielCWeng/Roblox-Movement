@@ -489,6 +489,7 @@ return function(T)
 					arena:frames(frame)
 					deal(b, a, { Damage = 1, Down = 30, Launch = { Distance = 4, Height = 4 } }, "Squeeze")
 					arena:frames(70)
+					arena:finish(a, 90) -- Thirteen Rounds can't be broken off from 16 on: it runs to its end
 					T.eq(a.Cast, nil, `{moveId} at {frame}`)
 					assert(b.Root.Position.Y > -1 and a.Root.Position.Y > -1, `{moveId} at {frame}: under the floor`)
 				end

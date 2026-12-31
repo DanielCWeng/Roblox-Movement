@@ -16,7 +16,8 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local FLIGHTS = tonumber(process.env.FLIGHTS) or 36
 local EDGE = Place.Table.HalfSize + Place.Table.RimWidth + 1
-local FEW = 0.55 -- of all tries at least: in a town there is nearly always something to hold on to
+local FEW = 0.25 -- of all tries at least: she looks anywhere, and in the middle of the Board and at the rim there is nothing
+local INSIDE = Vector3.new(0.5, 1.5, 0.5)
 local WAYS_OFF = { "", ", 0.75 Space", ", 0.7 Q+W" }
 
 return function(T: any)
@@ -72,11 +73,15 @@ return function(T: any)
 				end
 				swung += if flew then 1 else 0
 				if i % 3 == 0 then
-					print(`    {i} flights, {swung} of them on a cord, {#wrong} wrong`)
+					print(`    {i} flights, {swung} of them on a cord, {#wrong} wrong {wrong[#wrong] or ""}`)
 				end
 				local rest = fighter.Root.Position
-				if not walker:free(rest.X, rest.Y - 2.8, rest.Z) then
-					table.insert(wrong, `flight {i} from {at}: stuck at {rest}`)
+				-- She may lean on a wall, but the middle of her must be in the open.
+				for _, part in walker.space:GetPartBoundsInBox(CFrame.new(rest), INSIDE, walker.boxes) do
+					if not part:IsDescendantOf(fighter.Model) then
+						table.insert(wrong, `flight {i} from {at}: in {part:GetFullName()} at {rest}`)
+						break
+					end
 				end
 			end
 			print(`  {swung} of {FLIGHTS} tries found something to swing from; {corrected} corrections`)

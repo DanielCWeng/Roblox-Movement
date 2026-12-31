@@ -100,20 +100,18 @@ The place is described in MAP.md. Rules here:
 
 ## 8. The tutorial
 
-Offered once, playable again from the menu any time. **60 s**, at the lone king, in the running world, with real buttons in the language of your device. Every step waits for you, offers help after 10 s, ends by itself after 40 s and can be skipped. One line of text at a time.
+Offered once, playable again from the menu any time. **60 s**, at the lone king, in the running world, with real buttons in the language of your device. Every step waits for you, offers help after 6 s, ends by itself after 25 s and can be skipped. One short line of text at a time, in words that need no chess. Only what a first fight needs: the lock and the parry are in the move list and in the advice of the loading screen.
 
 | Step | Line | Done when |
 |---|---|---|
-| Hit | "Hit him. Hold it." | 4 hits in a string |
-| Lock | "Press Shift. Now you look where you hit." (touch: the lock button; gamepad: R3) | Lock switched on |
-| Launch | "Again, and hold jump on the last one." | An uppercut |
-| Skill | "Your best trick is on 2." | THE ROOOOK! hits |
-| Block | "He hits back now. Hold F." | One hit blocked |
-| Parry | "Press F just before it lands." | One parry, or 4 tries ("That comes with time.") |
-| Escape | "When you're down: Q. It costs you clock." | One escape |
-| Awaken | "Your meter is full. G." | Awakened, then 10 s of fun with it |
+| Hit | "Punch the king 4 times" | 4 hits in a string |
+| Skill | "Throw him with a skill" | THE ROOOOK! hits |
+| Launch | "Punch, and hold jump on punch 4" | An uppercut |
+| Block | "He hits back. Hold block" | One hit blocked |
+| Escape | "Knocked down? Dash to get up" | One escape |
+| Awaken | "Your bar is full. Awaken" | Awakened, then 7 s of fun with it |
 
-Then: "That's the rules. There's a whole table out there." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
+Then: "That's all you need. Go and find somebody to fight." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
 Every learner gets a king of their own on one of six spots of the Board. You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
 
 - **First steps** (`Config.Game.FirstSteps`, `server/Modes/FirstStepsSystem`): knock somebody out 50 Pawns, awaken 50, open your inside or play your ultimate 100, win as somebody else 50, beat a partner on the last step of the ladder 150. Each once, in any order; not in the lesson, a bay or a private server with changed rules. The strip at the top (`Screens/NextStep`) shows the first one that is open and points to the nearest partner. Today's tasks stay out of sight until four are done.

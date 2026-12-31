@@ -347,7 +347,7 @@ Words.TogetherAsked = "Asked. Waiting for them."
 Words.TogetherYes = "You practise together"
 
 -- Lesson
-Words.LessonOffer = "New here? One minute."
+Words.LessonOffer = "New here? Learn to fight"
 Words.ShowMe = "Show me"
 Words.KnowHow = "I know how this goes"
 Words.Skip = "Skip"
@@ -355,28 +355,24 @@ Words.StepDone = "That's it."
 Words.StepGaveUp = "That comes with time."
 Words.EndLesson = "End lesson"
 Words.LessonFirst = "End the lesson first"
-Words.LessonDone = "That's the rules. There's a whole table out there."
+Words.LessonDone = "That's all you need. Go and find somebody to fight."
 Words.LessonSteps = {
-	Hit = { Line = "Hit him. Hold it.", Button = "M1" },
-	Lock = { Line = "Now you look where you hit.", Button = "Lock" },
-	Launch = { Line = "Again, and hold jump on the last one.", Button = "Jump" },
-	Skill = { Line = "Your best trick is this one.", Button = "Skill2" },
-	Block = { Line = "He hits back now. Hold it.", Button = "Block" },
-	Parry = { Line = "Press it just before it lands.", Button = "Block" },
-	Escape = { Line = "When you're down: up again. It costs you clock.", Button = "Dash" },
-	Awaken = { Line = "Your meter is full.", Button = "Awaken" },
+	Hit = { Line = "Punch the king 4 times", Button = "M1" },
+	Skill = { Line = "Throw him with a skill", Button = "Skill2" },
+	Launch = { Line = "Punch, and hold jump on punch 4", Button = "Jump" },
+	Block = { Line = "He hits back. Hold block", Button = "Block" },
+	Escape = { Line = "Knocked down? Dash to get up", Button = "Dash" },
+	Awaken = { Line = "Your bar is full. Awaken", Button = "Awaken" },
 } :: { [string]: { Line: string, Button: string } }
 Words.LessonHelp = {
 	Hit = "Walk right up to the king first.",
-	Lock = "It turns you with the camera.",
 	Launch = "Keep jump held while the fourth punch lands.",
 	Skill = "Stand close. It grabs.",
-	Block = "Face him. Your back isn't covered.",
-	Parry = "Let go in between. Only a fresh block parries.",
+	Block = "Look at him. Block doesn't cover your back.",
 	Escape = "Wait until you lie on the floor.",
 	Awaken = "It is the tall bar beside your health.",
 } :: { [string]: string }
-Words.LessonOrder = { "Hit", "Lock", "Launch", "Skill", "Block", "Parry", "Escape", "Awaken" }
+Words.LessonOrder = { "Hit", "Skill", "Launch", "Block", "Escape", "Awaken" }
 
 -- Tasks, titles, shop, boards
 Words.TasksNote = "New ones every day, the same for everybody."

@@ -246,21 +246,19 @@ Game.Tutorial = {
 	HealBelow = 0.5, -- share of health at which the learner is patched up
 	Character = "Gotham",
 	Spots = { { 0, -14 }, { -36, -14 }, { 36, -14 }, { -36, 22 }, { 36, 22 }, { 0, 30 } },
-	-- Goal: how often. The king does what Dummy says; Tries: so many failures are enough.
+	-- Goal: how often. The king does what Dummy says. Only what a first fight needs: the lock and the parry are for later.
 	Steps = {
 		{ Id = "Hit", Goal = 4, Dummy = "Stand" },
-		{ Id = "Lock", Goal = 1, Dummy = "Stand" },
-		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
 		{ Id = "Skill", Goal = 1, Dummy = "Stand" },
+		{ Id = "Launch", Goal = 1, Dummy = "Stand" },
 		{ Id = "Block", Goal = 1, Dummy = "Hit back" },
-		{ Id = "Parry", Goal = 1, Dummy = "Hit back", Tries = 4 },
 		{ Id = "Escape", Goal = 1, Dummy = "Stand" },
 		{ Id = "Awaken", Goal = 1, Dummy = "Stand" },
-	} :: { { Id: string, Goal: number, Dummy: string, Tries: number? } },
+	} :: { { Id: string, Goal: number, Dummy: string } },
 	SkillMove = "TheRook",
 	KnockDownEverySeconds = 3.5, -- in "Escape"
 	KnockDown = { Damage = 2, Down = 90, Launch = { Distance = 10, Height = 4 } },
-	FunSeconds = 10, -- awakened, at the end
+	FunSeconds = 7, -- awakened, at the end
 }
 
 Game.Roster = { EverySeconds = 1 }
@@ -302,10 +300,10 @@ Game.NewProfile = {
 	Owned = {} :: { string },
 	Worn = {} :: { [string]: string }, -- kind of goods to id; costume colours by "CostumeColors/<character>"
 	Wheel = { "Wave", "Bow", "Clap", "Handshake" },
-	FirstSteps = {} :: { string }, -- of Game.FirstSteps, by id
-	FirstWith = "", -- the character of the first K.O.
 	Tasks = { Day = 0, Progress = {} :: { [string]: number }, Paid = {} :: { string } },
 	Badges = {} :: { string },
+	FirstSteps = {} :: { string }, -- of Game.FirstSteps, by id
+	FirstWith = "", -- the character of the first K.O.
 	Secrets = {} :: { string },
 	Receipts = {} :: { string }, -- purchases that have been paid out; never sent to the client
 	Settings = {} :: { [string]: any },

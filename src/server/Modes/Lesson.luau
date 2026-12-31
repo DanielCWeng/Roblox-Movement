@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Lesson: one learner, one king of their own, eight steps. docs/v3/GAME.md, section 8; the steps are listed in
+	Lesson: one learner, one king of their own, six steps. docs/v3/GAME.md, section 8; the steps are listed in
 	Config.Game.Tutorial. It happens in the middle of the running town: nobody can hit the learner, and they can hit nobody else.
 ]]
 
@@ -32,7 +32,6 @@ export type Lesson = {
 	Before: string, -- the character they came as
 	Step: number,
 	Progress: number,
-	Tries: number,
 	Since: number, -- os.clock
 	Helped: boolean,
 	DoneAt: number?, -- this step is finished; the next one comes after a breath
@@ -112,7 +111,7 @@ local function fillMeter(fighter: Fighter)
 end
 
 local function enter(lesson: Lesson, index: number)
-	lesson.Step, lesson.Progress, lesson.Tries = index, 0, 0
+	lesson.Step, lesson.Progress = index, 0
 	lesson.Since, lesson.Helped, lesson.DoneAt = os.clock(), false, nil
 	lesson.NextKnock = os.clock() + RULES.PauseSeconds
 	local step = RULES.Steps[index]
@@ -161,18 +160,8 @@ local function taught(lesson: Lesson, blow: FightTypes.Blow)
 end
 
 local function defended(lesson: Lesson, blow: FightTypes.Blow)
-	local step = RULES.Steps[lesson.Step]
-	if step.Id == "Block" and (blow.Outcome == "Blocked" or blow.Outcome == "Parried") then
+	if idOf(lesson) == "Block" and (blow.Outcome == "Blocked" or blow.Outcome == "Parried") then
 		progress(lesson, 1)
-	elseif step.Id == "Parry" then
-		if blow.Outcome == "Parried" then
-			progress(lesson, 1)
-		elseif not lesson.DoneAt then
-			lesson.Tries += 1
-			if lesson.Tries >= (step.Tries or math.huge) then
-				done(lesson)
-			end
-		end
 	end
 end
 
@@ -250,7 +239,6 @@ function Lesson.start(session: Session): boolean
 		Before = before,
 		Step = 1,
 		Progress = 0,
-		Tries = 0,
 		Since = 0,
 		Helped = false,
 		DoneAt = nil,
@@ -331,9 +319,7 @@ function Lesson.step(lesson: Lesson, dt: number): string
 	end
 
 	local step, passed = idOf(lesson), now - lesson.Since
-	if step == "Lock" and learner.Aim.Locked then
-		progress(lesson, 1)
-	elseif step == "Escape" then
+	if step == "Escape" then
 		if hasEscaped(learner) then
 			progress(lesson, 1)
 		else

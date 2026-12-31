@@ -367,6 +367,15 @@ return {
 	page("Menu"),
 	page("Characters", nil, nil, nil, 2),
 	{
+		Name = "Sisters", -- the one character who is two
+		Do = function(visit)
+			visit:run(function(game)
+				game.Pages.open("Characters", "Botez")
+			end)
+		end,
+		Wait = 2.5,
+	},
+	{
 		Name = "CharacterMoves",
 		Do = function(visit)
 			visit:run(function(game)

@@ -107,6 +107,16 @@ function Younger.Dress(add: Add, colors: ClientTypes.CostumeColors): { [string]:
 		add("Head", Vector3.new(0.17, 0.62, 0.19), at(0.52 * side, 0.12, -0.42) * turn(4, 0, 12 * side), STRAND)
 		add("Head", Vector3.new(0.13, 0.42, 0.15), at(0.6 * side, -0.34, -0.4) * turn(0, 0, -3 * side), STRAND)
 	end
+	-- Behind, the parting goes on down to the neck, and what is combed away from it runs forward into the braids.
+	local combed = Build.lighter(HAIR, 0.1)
+	add("Head", Vector3.new(0.05, 0.86, 0.06), at(0, 0.2, 0.795), Build.darker(HAIR, 0.45))
+	for side = -1, 1, 2 do
+		for i = 0, 2 do
+			local where = at(0.31 * side, 0.46 - 0.3 * i, 0.7 - 0.05 * math.abs(i - 1))
+				* turn(8 - 12 * i, 30 * side, 26 * side)
+			add("Head", Vector3.new(0.62, 0.3, 0.2), where, if i == 1 then combed else HAIR)
+		end
+	end
 	Locks.braids(add, HAIR, teal)
 
 	-- The headset, big enough to be seen from the other end of the town.

@@ -12,7 +12,6 @@ local Settings = require("../Modes/Settings")
 local Timeline = require("./Timeline")
 
 local SHOW = Config.Art.BadgeShow
-local SIZE = 2.6 -- studs of the billboard
 
 type Shown = { Body: number, Stop: () -> () }
 
@@ -87,7 +86,10 @@ function Badges.show(body: ClientTypes.Body, id: string)
 
 	local board = Instance.new("BillboardGui")
 	board.Name = "Badge"
-	board.Size = UDim2.fromScale(SIZE, SIZE)
+	-- One's own head is between the camera and whom one is hitting: there the badge stands aside.
+	local size = if body.IsLocal then SHOW.OwnSize else SHOW.Size
+	board.Size = UDim2.fromScale(size, size)
+	board.SizeOffset = Vector2.new(if body.IsLocal then -SHOW.OwnAside else 0, 0)
 	board.StudsOffsetWorldSpace = Vector3.new(0, SHOW.HeightAboveHead, 0)
 	board.LightInfluence = 0
 	board.AlwaysOnTop = true

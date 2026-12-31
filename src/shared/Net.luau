@@ -41,8 +41,8 @@ local CHANNELS: { [string]: Channel } = {
 	-- What the player pressed. Buttons only; the server decides what it means.
 	Input = {
 		FromClient = {
-			PerSecond = 25,
-			Burst = 20,
+			PerSecond = 45, -- a press and its release for each click, and nobody clicks with ten fingers. A lost release hurts
+			Burst = 30,
 			Check = Check.fields({
 				Seq = Check.integer,
 				Button = Check.oneOf(BUTTONS),

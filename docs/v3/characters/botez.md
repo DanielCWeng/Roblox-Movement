@@ -12,7 +12,7 @@ there. Loud, quick, bickering the whole time, never sorry. When something goes w
     world knows by their name. *The Gambit; "Oh no. My queen."*
   - The younger one makes music and plays as a DJ since 2023. *Sound Check, The Drop, On the Beat.*
   - The younger one fought at a chess boxing event in Los Angeles in December 2022. *Round One, Gloves On.*
-  - The elder one plays cards as seriously as chess. *Card Trick, The Bluff, Every Card.*
+  - The elder one plays cards as seriously as chess. *Card Trick, The Bluff, Everything.*
 - **What we don't:** faces; anything private; money of any kind; who beat whom; that two women play chess as a joke or a reason for
   anything. In public mode nobody is named and nobody else is meant.
 - **Cards, but no gambling.** Their cards have a tower, a horse or a crown on them and nothing else: no suits, no numbers, no chips, no
@@ -57,7 +57,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 4 | **The Gambit** `Gambit` | 34 / 2 / 28 | 21 | down 64, 26 away, 9 up | block, guard 70, no parry | 22 s | finisher |
 | Big Sis 1 | **Card Trick** `CardTrick` | 13 / 6 / 13 | 1 (12 in all) | stun 14 | block, guard 3, no parry | 11 s | - |
 | Big Sis 2 | **The Bluff** `TheBluff` | 40 / 8 / 20 | 13 | down 52, 16 away, 6 up | block, guard 30, no parry | 15 s | moves 10; finisher |
-| Big Sis 3 | **Every Card** `EveryCard` | 24 / 8 / 26 | 9 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
+| Big Sis 3 | **Everything** `EveryCard` | 24 / 8 / 26 | 9 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
 | R | **Clap** `Clap` | 4 / 9 / 3 | - | - | - | 5 s | - |
 | awake 1 | **From Both Sides** `BothSides` | 22 / 26 / 16 | 4 + 4 + 7 | down 52, 8 away, 12 up | block, guard 60 | 13 s | moves 24; finisher |
 | awake 2 | **Catch Her!** `CatchHer` | 22 / 10 / 14 | 11 | stun 50 | block, guard 35, no parry | 12 s | finisher |
@@ -70,7 +70,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | In time | Sound Check > M1 > M1 > M1 > Round One | 33 | 7 | The waves come a beat apart, and so can your punches: watch the ring at her feet. |
-| Change places | M1 > M1 > M1 > Clap > Every Card | 19 | 7 | Clap the moment the third punch lands. She comes in from the other side. |
+| Change places | M1 > M1 > M1 > Clap > Everything | 19 | 7 | Clap the moment the third punch lands. She comes in from the other side. |
 | Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 36 | 5 | Every hit by the other one of the two lights a lamp. |
 <!-- /numbers -->
 
@@ -105,7 +105,7 @@ they land within 5 frames of it. A clap starts the beat anew: whoever claps well
 | **Round One** | Slips low under your punch, untouchable for 9 frames | Left, right, hook | Gloves' stars, short and dry | Block; hit her after the hook |
 | **Card Trick** | Draws from the other shoulder | Three cards that stick where they hit, body or wall | They blink with the beat, twice, and go off together | Block as they go off; or don't stand by the wall |
 | **The Bluff** | A sign goes up over her, as big as she is: **tower** or **horse** | Tower: a blow you can block. Horse: she takes hold of whoever just stands there | The sign; the corner of her mouth for 12 frames when it lies | **Tower: block. Horse: step in.** Called right, she stands open for 54 frames |
-| **Every Card** | All her cards at once in both hands. They glow the brighter, the less health she has | One blow, 9 to 22 | A wall of cards | Block, dash. After it she is open, and the extra is gone until she falls |
+| **Everything** | All her cards at once in both hands. They glow the brighter, the less health she has | One blow, 9 to 22 | A wall of cards | Block, dash. After it she is open, and the extra is gone until she falls |
 | **The Gambit** | Both hold a queen of nine studs over their heads for 34 frames | The hardest blow in the game that isn't a scene | She turns as she flies; the ground jumps | Step aside. Then she is **yours**: hold the button at her and throw her back, once |
 
 **Your sign.** Press The Bluff with the stick pulled back and the sign is the horse; otherwise the tower. Press it a second time before frame
@@ -160,7 +160,7 @@ Staging in [scenes/botez.md](../scenes/botez.md).
 ## Playing them, playing against them
 
 - **With them:** Little Sis to get in, Big Sis to keep them out. Start with 1 or three punches, clap in time, finish with hers. Never throw the
-  queen at somebody who is looking at you, unless you want her back. Under a third of your health, clap to the big one: Every Card is the reason.
+  queen at somebody who is looking at you, unless you want her back. Under a third of your health, clap to the big one: Everything is the reason.
 - **Against them:** count the claps: 5 s, 12 after a big one. Walk up to the horse, block the tower, and if she has lied to you twice watch her
   mouth. The big one hates it when you stand close; the little one when you don't. Awakened: always the same sister, until she sits.
 - **Touch and gamepad:** the same buttons; the horse is the stick pulled back.

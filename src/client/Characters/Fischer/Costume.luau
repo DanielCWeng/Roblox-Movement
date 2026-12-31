@@ -9,6 +9,7 @@
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local HairBack = require("../../Model/HairBack")
 local Pieces = require("../../Model/Pieces")
 local Presence = require("./Presence")
 local Weapons = require("./Weapons")
@@ -18,6 +19,9 @@ local HAIR = Color3.fromRGB(88, 62, 44)
 local HAIR_LIGHT = Color3.fromRGB(110, 79, 56)
 local BRASS = Color3.fromRGB(196, 150, 70)
 local SOLE = Color3.fromRGB(34, 26, 24)
+local PAPER = Color3.fromRGB(224, 214, 190)
+local INK = Color3.fromRGB(38, 36, 40)
+local PRINT = Color3.fromRGB(150, 142, 126)
 local FABRIC = Enum.Material.Fabric
 local METAL = Enum.Material.Metal
 
@@ -78,6 +82,31 @@ local function wear(pieces: { [string]: Instance }, model: Model, cloth: Color3)
 	local limbs = model :: any
 	for _, limb in { "UpperTorso", "LeftUpperArm", "LeftLowerArm", "RightUpperArm", "RightLowerArm" } do
 		limbs[limb].Color = if inShirt then SHIRT else cloth
+	end
+end
+
+-- The jacket from behind: a yoke, two pleats, a half belt, and today's paper stuck under it.
+local function back(add: (...any) -> BasePart, cloth: Color3)
+	local seam, belt = Build.darker(cloth, 0.38), Build.darker(cloth, 0.16)
+	add(
+		"Jacket",
+		"UpperTorso",
+		"Block",
+		Vector3.new(1.96, 0.5, 0.05),
+		at(0, 0.56, 0.575),
+		Build.lighter(cloth, 0.12),
+		FABRIC
+	)
+	for side = -1, 1, 2 do
+		add("Jacket", "UpperTorso", "Block", Vector3.new(0.05, 0.98, 0.03), at(0.52 * side, -0.18, 0.57), seam)
+	end
+	add("Jacket", "UpperTorso", "Block", Vector3.new(1.56, 0.24, 0.06), at(0, -0.62, 0.6), belt, FABRIC)
+	local paper = at(0.3, -0.34, 0.62) * turn(6, 0, -24)
+	add("Jacket", "UpperTorso", "Block", Vector3.new(0.46, 1.04, 0.09), paper, PAPER)
+	add("Jacket", "UpperTorso", "Block", Vector3.new(0.36, 0.09, 0.03), paper * at(0, 0.38, 0.05), INK)
+	for line = 0, 1 do
+		local where = paper * at(0, 0.2 - 0.14 * line, 0.05)
+		add("Jacket", "UpperTorso", "Block", Vector3.new(0.34, 0.03, 0.02), where, PRINT)
 	end
 end
 
@@ -178,6 +207,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("Jacket", "UpperTorso", "Block", Vector3.new(2.08, 1.64, 0.13), at(0, 0, 0.5), cloth, FABRIC)
 	add("Jacket", "LowerTorso", "Block", Vector3.new(2.08, 0.6, 0.13), at(0, -0.04, 0.52), cloth, FABRIC)
 	add("Jacket", "LowerTorso", "Block", Vector3.new(0.05, 0.5, 0.15), at(0, -0.1, 0.53), Build.darker(cloth, 0.4))
+	back(add, cloth)
 	add(
 		"Jacket",
 		"UpperTorso",
@@ -235,8 +265,8 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			"Jacket",
 			`{name}UpperArm`,
 			"Block",
-			Vector3.new(0.98, 0.34, 1.02),
-			at(-0.04 * side, 0.43, 0) * turn(0, 0, -7 * side),
+			Vector3.new(0.9, 0.24, 0.94),
+			at(-0.02 * side, 0.47, 0) * turn(0, 0, -4 * side),
 			cloth,
 			FABRIC
 		)
@@ -293,6 +323,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			if lock[10] == 1 then HAIR_LIGHT else HAIR
 		)
 	end
+	HairBack.lay({ Head = limbs.Head, Into = model, Dark = HAIR, Light = HAIR_LIGHT, Wild = 3 })
 	for side = -1, 1, 2 do
 		add(nil, "Head", "Block", Vector3.new(0.12, 0.5, 0.42), at(0.575 * side, 0.24, 0.08), HAIR)
 		add(

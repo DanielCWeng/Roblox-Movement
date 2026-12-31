@@ -23,7 +23,7 @@ local HEADSET = Color3.fromRGB(34, 30, 44)
 local METAL = Enum.Material.Metal
 local FABRIC = Enum.Material.Fabric
 
--- The tuft: middle of each curl, seen from the head, and its width. Highest at the front, nothing at the sides.
+-- The tuft: middle of each curl, seen from the head, and its width. Highest at the front, over the crown behind, nothing at the sides.
 local CURLS: { { number } } = {
 	{ -0.34, 0.74, -0.36, 0.38 },
 	{ -0.06, 0.8, -0.44, 0.42 },
@@ -33,6 +33,11 @@ local CURLS: { { number } } = {
 	{ -0.02, 0.88, -0.1, 0.56 },
 	{ 0.38, 0.73, 0.1, 0.44 },
 	{ -0.06, 0.74, 0.26, 0.58 },
+	{ -0.36, 0.56, 0.42, 0.4 },
+	{ 0.02, 0.52, 0.52, 0.44 },
+	{ 0.36, 0.58, 0.42, 0.38 },
+	{ -0.17, 0.3, 0.54, 0.32 },
+	{ 0.19, 0.28, 0.54, 0.34 },
 }
 
 -- The other coach's hair, combed back with too much of whatever that is: middle and size of each strand.

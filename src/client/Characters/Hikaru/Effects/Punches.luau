@@ -6,16 +6,23 @@ local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
 local Shades = require("../Shades")
+local Swings = require("../../../Moves/Swings")
 
 type Cue = ClientTypes.Cue
 
 local LEAD = 4 -- frames before the contact at which the ribbon begins
 local REACH = 6 -- studs of the line a punch draws
 
+-- Thin, and gone before one is sure of it.
+local ARC: Swings.Style =
+	{ Color = Look.Mint, Core = Look.Paper, Awake = Look.Amber, Radius = 5, Width = 0.8, Seconds = 0.13 }
+
 -- A ribbon on the limb, and at the contact one level line through it. Awakened there are two, and he is seen twice.
-local function strike(limbs: { string }, wide: number): ClientTypes.Effect
+local function strike(limbs: { string }, wide: number, ...: Swings.Cut): ClientTypes.Effect
+	local arc = Swings.strike(ARC, ...)
 	return function(cue)
 		local body, move = cue.Body, cue.Move
+		task.spawn(arc, cue)
 		local startup = if move then move.Startup else 9
 		cue:Wait(math.max(0, startup - LEAD))
 		Look.ribbon(cue, limbs, wide, Look.Mint)
@@ -75,14 +82,30 @@ local function timeEdge(cue: Cue)
 end
 
 return {
-	M1_1 = strike({ "LeftHand" }, 0.8),
-	M1_2 = strike({ "RightHand" }, 0.8),
-	M1_3 = strike({ "LeftLowerArm" }, 1),
-	M1_4 = strike({ "RightFoot" }, 1.3),
-	M1_Uppercut = strike({ "RightLowerLeg" }, 1.2),
-	M1_Downslam = strike({ "RightFoot", "LeftFoot" }, 1.1),
+	M1_1 = strike({ "LeftHand" }, 0.8, { Up = 0.8, Roll = 26, From = -30, To = 100 }),
+	M1_2 = strike({ "RightHand" }, 0.8, { Up = 0.8, Roll = -26, From = 30, To = -100 }),
+	M1_3 = strike({ "LeftLowerArm" }, 1, { Up = 1, Roll = -10, From = 120, To = -60 }),
+	M1_4 = strike(
+		{ "RightFoot" },
+		1.3,
+		{ Up = 0.8, Roll = 12, From = 170, To = -120, Radius = 5.6, Width = 1.3, Seconds = 0.18 }
+	),
+	M1_Uppercut = strike(
+		{ "RightLowerLeg" },
+		1.2,
+		{ Up = 0.4, Roll = 108, From = 85, To = -110, Radius = 5.4, Width = 1.3, Seconds = 0.17 }
+	),
+	M1_Downslam = strike(
+		{ "RightFoot", "LeftFoot" },
+		1.1,
+		{ Up = 0.2, Roll = 78, From = -150, To = 80, Radius = 5.4, Width = 1.3, Seconds = 0.17 }
+	),
 	M1_DownslamHit = dropKickLands,
-	DashStrike = strike({ "RightHand" }, 1.2),
+	DashStrike = strike(
+		{ "RightHand" },
+		1.2,
+		{ Up = 0.7, Roll = 8, From = -110, To = 45, Radius = 5.4, Width = 1.2, Seconds = 0.16 }
+	),
 	Block = block,
 	TimeEdge = timeEdge,
 }

@@ -82,6 +82,7 @@ export type State = {
 		Goal: number,
 		Index: number,
 		Of: number,
+		King: number, -- fighter id
 		Help: boolean, -- at it for a while: say more
 		Done: boolean, -- the next one is about to come
 		GaveUp: boolean, -- done without having done it

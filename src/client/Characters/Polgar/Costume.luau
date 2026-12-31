@@ -8,6 +8,7 @@ local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Cloth = require("./Cloth")
 local Face = require("../../Model/Face")
+local HairBack = require("../../Model/HairBack")
 local Sights = require("./Sights")
 
 local LEATHER = Color3.fromRGB(110, 74, 48)
@@ -153,6 +154,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		add("Head", Vector3.new(0.17, 0.66, 0.2), at(0.57 * side, 0.02, -0.34) * turn(6, 0, 5 * side), light)
 		add("Head", Vector3.new(0.12, 0.5, 0.15), at(0.58 * side, -0.5, -0.36) * turn(-4, 0, -9 * side), light)
 	end
+	HairBack.lay({ Head = limbs.Head, Into = model, Dark = HAIR, Light = light, Size = 1.12, Wild = 4 })
 	for name, part in
 		Face.build(model, {
 			Brow = Build.darker(HAIR, 0.25),

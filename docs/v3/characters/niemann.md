@@ -68,7 +68,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
-| **Flicked Pawn** | Pawn on the thumb, one eye closed | It flies in straight lines, off walls up to three times, +1.5 damage per bounce | A bright ping per bounce, each a bit higher | The pawn spins like a top |
+| **Flicked Pawn** | Pawn on the thumb, one eye closed | It flies in straight lines, off walls up to three times, +1.5 damage per bounce | On its first studs it leaves four square frames, so that he sees its way past his own back. A bright ping per bounce, each a bit higher | The pawn spins like a top |
 | **Folding Boards** | Claps his hands over his head | Two demonstration boards stand up 25 studs out and shut on them | CLAP. Two halves of a square meet | Missed: they stand for 7 s. A pawn bounces off them at any angle, he bounces off them too |
 | **Speaks for Itself** | Raises one finger, long enough to see | One tap on the chest. **Nothing happens.** He turns round and walks | 44 frames of silence, then the hit lands where they stand, `!!`. If he didn't attack in between: +3 | He is adjusting his cuff |
 | **Mic Drop** (air) | Holds the microphone out | Lands with it | Feedback squeal, square dust. From high up much harder | The microphone rolls |

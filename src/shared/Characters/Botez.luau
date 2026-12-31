@@ -285,7 +285,7 @@ return Types.character({
 			Recovery = 20,
 		},
 		EveryCard = {
-			Name = "Every Card",
+			Name = "Everything",
 			Hint = "Both hands full, thrown at once. The less health she has, the harder it is, but that only once until you fall.",
 			Kind = "EveryCard",
 			Startup = 24,

@@ -11,10 +11,12 @@ local Doubles = require("../Scenes/Doubles")
 local Fx = require("../Fx/Fx")
 local Pieces = require("../Model/Pieces")
 local Pool = require("../Fx/Pool")
+local Swings = require("./Swings")
 
 type Cue = ClientTypes.Cue
 
 local COLORS = Config.Art.Colors
+local IVORY = Build.rgb(COLORS.Ivory)
 local TRAIL_SECONDS = 0.14
 local LEAD = 5 -- frames before the contact at which the ribbon begins
 
@@ -43,6 +45,21 @@ local function swing(limbs: { string }, wide: number): ClientTypes.Effect
 				)
 			end
 		end
+	end
+end
+
+-- The arc of a punch, in the character's own two colours.
+local function arc(...: Swings.Cut): ClientTypes.Effect
+	local cuts = { ... }
+	return function(cue)
+		Swings.strike({
+			Color = main(cue),
+			Core = IVORY,
+			Awake = Build.rgb(cue.Body.Character.Colors.Accent),
+			Radius = 4.8,
+			Width = 1.2,
+			Seconds = 0.18,
+		}, table.unpack(cuts))(cue)
 	end
 end
 
@@ -170,14 +187,29 @@ local function shuffled(cue: Cue)
 end
 
 return {
-	M1_1 = swing({ "LeftHand" }, 0.9),
-	M1_2 = swing({ "RightHand" }, 0.9),
-	M1_3 = swing({ "LeftHand" }, 1.1),
-	M1_4 = swing({ "RightHand", "LeftHand" }, 1.1),
-	M1_Uppercut = swing({ "RightHand" }, 1.3),
-	M1_Downslam = swing({ "RightHand", "LeftHand" }, 1.3),
+	M1_1 = Swings.with(swing({ "LeftHand" }, 0.9), arc({ Up = 0.8, Roll = -14, From = 105, To = -20 })),
+	M1_2 = Swings.with(swing({ "RightHand" }, 0.9), arc({ Up = 0.8, Roll = 14, From = -105, To = 20 })),
+	M1_3 = Swings.with(swing({ "LeftHand" }, 1.1), arc({ Up = 0.7, Roll = -8, From = 115, To = -75, Width = 1.4 })),
+	M1_4 = Swings.with(
+		swing({ "RightHand", "LeftHand" }, 1.1),
+		arc(
+			{ Up = 0.6, Roll = 22, From = -110, To = 0, Radius = 5.4, Width = 1.5 },
+			{ Up = 0.6, Roll = -22, From = 110, To = 0, Radius = 5.4, Width = 1.5 }
+		)
+	),
+	M1_Uppercut = Swings.with(
+		swing({ "RightHand" }, 1.3),
+		arc({ Up = 0.6, Roll = 112, From = 80, To = -115, Radius = 5.4, Width = 1.5, Seconds = 0.22 })
+	),
+	M1_Downslam = Swings.with(
+		swing({ "RightHand", "LeftHand" }, 1.3),
+		arc({ Up = 0.2, Roll = 76, From = -150, To = 75, Radius = 5.4, Width = 1.6, Seconds = 0.22 })
+	),
 	M1_DownslamHit = downslam,
-	DashStrike = swing({ "RightHand" }, 1.3),
+	DashStrike = Swings.with(
+		swing({ "RightHand" }, 1.3),
+		arc({ Up = 0.6, Roll = 10, From = -110, To = 50, Radius = 5.2, Width = 1.5 })
+	),
 
 	AirJump = airJump,
 

@@ -9,6 +9,7 @@
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local HairBack = require("../../Model/HairBack")
 local Lamps = require("./Lamps")
 
 local SHIRT = Color3.fromRGB(244, 242, 238)
@@ -131,16 +132,23 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			FABRIC
 		)
 		border("UpperTorso", Vector3.new(0.07, 1.08, 0.05), lapel * at(-0.17 * side, -0.02, 0))
-		for i = -2, 2 do
-			local color = if i % 2 == 0 then SANDSTONE else colors.Ink
-			diamond("UpperTorso", lapel * at(-0.17 * side, 0.21 * i - 0.02, -0.025), 0.06, color)
-		end
 		add("LowerTorso", "Block", Vector3.new(1.03, 0.5, 0.13), at(0.53 * side, 0, -0.51), navy, FABRIC)
 		add("LowerTorso", "Block", Vector3.new(0.13, 0.5, 1.1), at(1.02 * side, 0, 0), navy, FABRIC)
 	end
 	add("UpperTorso", "Block", Vector3.new(2.08, 1.66, 0.13), at(0, 0, 0.5), navy, FABRIC)
 	add("LowerTorso", "Block", Vector3.new(2.1, 0.5, 0.13), at(0, 0, 0.52), navy, FABRIC)
 	add("UpperTorso", "Block", Vector3.new(1.2, 0.2, 0.32), at(0, 0.84, 0.36), light)
+	-- His back is what one sees of him most: the border runs over the shoulders and hangs as a square on its corner below.
+	border("UpperTorso", Vector3.new(2.1, 0.17, 0.06), at(0, 0.44, 0.56))
+	for i = -2, 2 do
+		diamond("UpperTorso", at(0.4 * i, 0.44, 0.595), 0.12, if i % 2 == 0 then colors.Ink else SANDSTONE)
+	end
+	local square = at(0, -0.24, 0.575) * turn(0, 0, 45)
+	for side = -1, 1, 2 do
+		border("UpperTorso", Vector3.new(0.07, 0.62, 0.05), square * at(0.28 * side, 0, 0))
+		border("UpperTorso", Vector3.new(0.62, 0.07, 0.05), square * at(0, 0.28 * side, 0))
+	end
+	diamond("UpperTorso", at(0, -0.24, 0.57), 0.26, SANDSTONE)
 	disc("UpperTorso", 0.12, 0.05, at(0.02, -0.42, -0.61) * turn(90, 0, 0), Build.lighter(navy, 0.4))
 	-- In the breast pocket, over a hem of the same border, the card of his chair: 18. Made of blocks, as writing would hang in the air.
 	local card = at(-0.84, 0.3, -0.6) * turn(0, 0, -4)
@@ -185,6 +193,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		local color = if i % 2 == 0 then HAIR_LIGHT else HAIR
 		add("Head", "Block", Vector3.new(0.34, 0.36, 0.24), at(x, y, z) * turn(-14, yaw, roll), color)
 	end
+	HairBack.lay({ Head = limbs.Head, Into = clothes, Dark = HAIR, Light = HAIR_LIGHT, Wild = 5 })
 	for side = -1, 1, 2 do
 		add("Head", "Block", Vector3.new(0.11, 0.62, 0.36), at(0.57 * side, 0.12, 0.08), HAIR)
 		add("Head", "Ball", Vector3.new(0.15, 0.28, 0.2), at(0.63 * side, 0, 0.16), skin)

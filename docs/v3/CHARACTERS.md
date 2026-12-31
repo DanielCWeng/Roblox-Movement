@@ -89,7 +89,7 @@ is gained while it runs. **Domain** (G again): once per awakening; the awakening
 not reach the floor and ends your string. If a skill can't be blocked its button must say so; a test checks.
 
 **Outnumbered, assists, regeneration.** A K.O. belongs to whoever did the most damage in the last 15 s; 20 damage is an
-assist. After 8 s without a fight you regain 2 health a second; a K.O. heals 25.
+assist. After 6 s without a fight you regain 5 health a second; a K.O. heals 25.
 
 ## 4. Domains in play
 

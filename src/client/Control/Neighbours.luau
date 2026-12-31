@@ -12,7 +12,6 @@ local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 type Body = ClientTypes.Body
 
 local NEAR = 40
-local SAME_LEVEL = 5
 
 local Neighbours = {}
 
@@ -25,7 +24,7 @@ local function stands(other: Body, arena: any): boolean
 end
 
 -- Everybody on the same level, flat, seen from the body.
-function Neighbours.around(body: Body): { { X: number, Z: number } }
+function Neighbours.around(body: Body, level: number?): { { X: number, Z: number } }
 	local list = {}
 	-- The own body counts where it really is, not where a correction is still being worn off.
 	local here = if body.IsLocal then body.Root.Position else Overlay.position(body)
@@ -33,7 +32,7 @@ function Neighbours.around(body: Body): { { X: number, Z: number } }
 	for _, other in Bodies.all() do
 		if other ~= body and stands(other, arena) then
 			local way = Overlay.position(other) - here
-			if way.Magnitude < NEAR and math.abs(way.Y) < SAME_LEVEL then
+			if way.Magnitude < NEAR and math.abs(way.Y) < (level or RoomAhead.SAME_LEVEL) then
 				table.insert(list, { X = way.X, Z = way.Z })
 			end
 		end
@@ -43,7 +42,7 @@ end
 
 -- Studs the body may go that way until it is `gap` from the first one.
 function Neighbours.room(body: Body, direction: Vector3, gap: number): number
-	return RoomAhead.studs(direction.X, direction.Z, Neighbours.around(body), gap)
+	return RoomAhead.studs(direction.X, direction.Z, Neighbours.around(body, RoomAhead.FROM_A_JUMP), gap)
 end
 
 return Neighbours

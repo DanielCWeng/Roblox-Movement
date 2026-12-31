@@ -230,9 +230,10 @@ Game.LonelyServer = {
 	FewerThan = 3,
 	AfterSeconds = 3, -- nobody should stand on an empty board and wonder what this is
 	LeaveAt = 4,
+	-- Neither is who somebody new begins as: two alike in one fight are hard to tell apart.
 	-- How strong they are depends on whom they fight: Modes/Ladder.
 	Partners = {
-		{ Name = "Clockwork Bishop", Character = "Gotham", At = { -30, 0 } },
+		{ Name = "Clockwork Bishop", Character = "Fischer", At = { -30, 0 } },
 		{ Name = "Clockwork Rook", Character = "Magnus", At = { 30, 0 } },
 	},
 }

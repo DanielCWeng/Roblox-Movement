@@ -15,6 +15,7 @@ local Marble = require("../Marble")
 local Pool = require("../../../Fx/Pool")
 local RunService = game:GetService("RunService")
 local Sounds = require("../../../Sound/Sounds")
+local Swings = require("../../../Moves/Swings")
 local Threats = require("@game/ReplicatedStorage/Shared/Core/Threats")
 
 type Cue = ClientTypes.Cue
@@ -244,8 +245,13 @@ end
 -- One hand
 ------------------------------------------------------------------------------------------------
 
-local function hand(wide: number): ClientTypes.Effect
+-- Gold with marble inside, slow to go: nothing he does is in a hurry.
+local ARC: Swings.Style = { Color = GOLD, Core = IVORY, Awake = IVORY, Radius = 5, Width = 1.5, Seconds = 0.22 }
+
+local function hand(wide: number, ...: Swings.Cut): ClientTypes.Effect
+	local arc = Swings.strike(ARC, ...)
 	return function(cue)
+		task.spawn(arc, cue)
 		cue:Wait(math.max(0, (if cue.Move then cue.Move.Startup else 14) - 4))
 		Fx.trail(
 			Hands.limb(cue.Body, "RightHand"),
@@ -282,12 +288,12 @@ return {
 	Threats = threats,
 	Aura = aura,
 	keep = keep,
-	M1_1 = hand(0.8),
-	M1_2 = hand(1),
-	M1_3 = hand(1),
-	M1_4 = hand(0.5),
+	M1_1 = hand(0.8, { Up = 1, Roll = -8, From = 80, To = -100 }),
+	M1_2 = hand(1, { Up = 0.9, Roll = 10, From = -120, To = 15 }),
+	M1_3 = hand(1, { Up = 0.7, Roll = -14, From = -120, To = 25, Radius = 5.3 }),
+	M1_4 = hand(0.5, { Up = 1.2, Roll = 0, From = -35, To = 35, Radius = 4.4, Width = 0.5 }),
 	M1_4Hit = fingerHit,
-	M1_Uppercut = hand(1),
-	M1_Downslam = hand(1.4),
+	M1_Uppercut = hand(1, { Up = 0.6, Roll = 108, From = 70, To = -115, Width = 1.8 }),
+	M1_Downslam = hand(1.4, { Up = 0.2, Roll = 78, From = -140, To = 75, Radius = 5.4, Width = 1.7 }),
 	M1_DownslamHit = lidHit,
 }

@@ -17,7 +17,7 @@ local Timeline = require("../../../Fx/Timeline")
 type Cue = ClientTypes.Cue
 type Hung = { Lamps: { any }, Left: number, Dark: { number }, Stop: () -> () }
 
-local HIGH, APART, SIZE = 3.9, 1.15, 1.5 -- studs over the middle of the body; between two of them; how big
+local HIGH, APART, SIZE = 4.1, 1.5, 2 -- studs over the middle of the body; between two of them; how big
 local DARK = Color3.fromRGB(58, 60, 84)
 local ARRIVES = 0.18
 
@@ -131,7 +131,7 @@ local function points(cue: Cue)
 		cue:Wait(at - before)
 		before = at
 		local hand = Hands.at(cue.Body, "Right")
-		Look.stamp(CFrame.lookAlong(hand, cue.Body.Root.CFrame.LookVector), 1.1, 0.3)
+		Look.stamp(CFrame.lookAlong(hand, cue.Body.Root.CFrame.LookVector), 2.4, 0.3)
 		Look.sound("Counts", hand, { Pitch = 1 + i * 0.16 })
 	end
 end

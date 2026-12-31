@@ -16,6 +16,8 @@ local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
+local OverHead = require("./Shared/OverHead")
+local Pointer = require("./Shared/Pointer")
 local Shape = require("./Kit/Shape")
 local Sheet = require("./Kit/Sheet")
 local Sign = require("./Kit/Sign")
@@ -31,6 +33,7 @@ local OFFER_WIDTH, STEP_WIDTH = 380, 550
 local OFFER_HIGH, STEP_HIGH = 112, 84
 local PICTURE = 54 -- the key, or how it went
 local DONE_SECONDS = 4
+local NEAR_STUDS = 5
 -- What stands on the picture where the device has no keys: the sign of the button to touch.
 local TOUCH_SIGNS: { [string]: string } = {
 	M1 = "Punch",
@@ -44,7 +47,15 @@ local TOUCH_SIGNS: { [string]: string } = {
 local Lesson = { Order = Look.Layers.Strips, Top = OFFER_HIGH + 6 }
 
 -- GaveUp: done without having managed it. Help: they have been at it for a while.
-type Step = { Step: string, Progress: number, Goal: number, Done: boolean?, GaveUp: boolean?, Help: boolean? }
+type Step = {
+	Step: string,
+	Progress: number,
+	Goal: number,
+	King: number,
+	Done: boolean?,
+	GaveUp: boolean?,
+	Help: boolean?,
+}
 
 local offeredUntil = 0
 local doneUntil = 0
@@ -166,6 +177,8 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		help = nil
 	end
 	maid:Add(clear)
+	local point = Pointer.new(root, "Lesson", "Brass", NEAR_STUDS)
+	local thisOne = OverHead.new(maid, shape.Factor)
 
 	local function sheet(wide: number, high: number): (Frame, number)
 		local props, width = TopPlace.of(shape, wide)
@@ -342,6 +355,9 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 				})
 			end
 		end
+		local king = if step then Bodies.get(step.King) else nil
+		point(shape, king)
+		thisOne(king)
 		if help and step then
 			help.Visible = os.clock() - since > RULES.HelpAfterSeconds or step.Help == true
 		end

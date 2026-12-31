@@ -12,7 +12,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local PING = 0.2
 local REACTS = 0.22 -- seconds from seeing to pressing
 local PRESS = 0.2
-local CHIP = 4 -- health a block of all five may cost
+local CHIP = 5 -- health a block of all five costs: a quarter of 4 x 2 and of the last one, which grows with each move counted
 
 return function(T: any)
 	local duel: any

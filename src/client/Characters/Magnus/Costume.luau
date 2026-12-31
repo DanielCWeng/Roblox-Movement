@@ -5,6 +5,7 @@
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local HairBack = require("../../Model/HairBack")
 local Pieces = require("../../Model/Pieces")
 
 local HAIR = Color3.fromRGB(122, 84, 54)
@@ -29,8 +30,19 @@ local LOCKS: { { At: { number }, Turn: { number }, Size: { number }, Color: Colo
 	{ At = { -0.24, 0.86, -0.08 }, Turn = { -40, 10, 16 }, Size = { 0.46, 0.46, 0.4 }, Color = HAIR_LIGHT },
 	{ At = { 0.16, 0.88, -0.04 }, Turn = { -44, -8, -14 }, Size = { 0.5, 0.5, 0.42 }, Color = HAIR },
 	{ At = { -0.06, 0.78, 0.32 }, Turn = { -64, 6, 8 }, Size = { 0.72, 0.42, 0.36 }, Color = HAIR_LIGHT },
-	{ At = { 0.32, 0.4, 0.62 }, Turn = { -10, 0, -16 }, Size = { 0.44, 0.52, 0.2 }, Color = HAIR },
-	{ At = { -0.26, 0.36, 0.63 }, Turn = { -10, 0, 14 }, Size = { 0.42, 0.5, 0.2 }, Color = HAIR_LIGHT },
+}
+
+-- The king on his back, a drawing in single lines: x, y, width, height, turn.
+local KING = {
+	{ 0, 0.3, 0.05, 0.22, 0 },
+	{ 0, 0.32, 0.18, 0.05, 0 },
+	{ 0, 0.17, 0.44, 0.05, 0 },
+	{ -0.16, -0.02, 0.05, 0.36, 18 },
+	{ 0.16, -0.02, 0.05, 0.36, -18 },
+	{ 0, -0.2, 0.3, 0.05, 0 },
+	{ -0.17, -0.34, 0.05, 0.26, -16 },
+	{ 0.17, -0.34, 0.05, 0.26, 16 },
+	{ 0, -0.48, 0.56, 0.06, 0 },
 }
 
 local at, turn = CFrame.new, Build.turn
@@ -131,6 +143,27 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 	add("UpperTorso", "Block", Vector3.new(2.1, 1.66, 0.12), at(0, 0, 0.5), blazer, nil, FABRIC)
 	add("LowerTorso", "Block", Vector3.new(2.14, 0.62, 0.13), at(0, -0.06, 0.52), blazer, nil, FABRIC)
 	add("UpperTorso", "Block", Vector3.new(1.26, 0.2, 0.34), at(0, 0.84, 0.36), lapel)
+	-- From behind: a lighter yoke, the seam, two vents, and a king in gold thread so thin that it could be a mistake.
+	add("UpperTorso", "Block", Vector3.new(1.98, 0.34, 0.05), at(0, 0.62, 0.565), lapel, nil, FABRIC)
+	add("UpperTorso", "Block", Vector3.new(0.04, 1.16, 0.03), at(0, -0.24, 0.565), Build.darker(blazer, 0.5))
+	for side = -1, 1, 2 do
+		add(
+			"LowerTorso",
+			"Block",
+			Vector3.new(0.05, 0.56, 0.05),
+			at(0.56 * side, -0.1, 0.58),
+			Build.darker(blazer, 0.5)
+		)
+	end
+	for _, bar in KING do
+		add(
+			"UpperTorso",
+			"Block",
+			Vector3.new(bar[3], bar[4], 0.03),
+			at(bar[1], bar[2], 0.585) * turn(0, 0, bar[5]),
+			gold
+		)
+	end
 	add("UpperTorso", "Block", Vector3.new(0.3, 0.14, 0.05), at(-0.76, 0.34, -0.635) * turn(0, 0, 5), shirt) -- pocket square
 	for row = 0, 1 do
 		disc("UpperTorso", 0.13, 0.05, at(0.44, -0.3 - 0.32 * row, -0.62) * turn(90, 0, 0), gold).Name = "Button"
@@ -166,6 +199,7 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 			lock.Color
 		)
 	end
+	HairBack.lay({ Head = limbs.Head, Into = model, Dark = HAIR_DARK, Light = HAIR, Size = grows, Wild = 11 })
 	for side = -1, 1, 2 do
 		add("Head", "Block", Vector3.new(0.11, 0.42, 0.34), at(0.575 * side, 0.24, 0.06), HAIR_DARK)
 		add("Head", "Ball", Vector3.new(0.14, 0.26, 0.2), at(0.62 * side, 0, 0.14), skin)

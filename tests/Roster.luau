@@ -1,5 +1,5 @@
 --[[
-	Roster: the seven data files for the specs, and small sums about them. Loaded one by one, because the game's own loader
+	Roster: the data files of all characters for the specs, and small sums about them. Loaded one by one, because the game's own loader
 	(shared/Characters) looks for instances, which Lune doesn't have.
 ]]
 
@@ -16,7 +16,17 @@ Roster.All = {
 	Fischer = require("../src/shared/Characters/Fischer"),
 	Niemann = require("../src/shared/Characters/Niemann"),
 	Polgar = require("../src/shared/Characters/Polgar"),
+	Botez = require("../src/shared/Characters/Botez"),
 }
+
+-- Their ids in the order of the character select. A test that is meant for everybody goes through these.
+Roster.Ids = {} :: { string }
+for id in Roster.All do
+	table.insert(Roster.Ids, id)
+end
+table.sort(Roster.Ids, function(a, b)
+	return Roster.All[a].Order < Roster.All[b].Order
+end)
 
 Roster.Scenes = {
 	Gotham = require("../src/client/Characters/Gotham/Scenes"),
@@ -26,6 +36,7 @@ Roster.Scenes = {
 	Fischer = require("../src/client/Characters/Fischer/Scenes"),
 	Niemann = require("../src/client/Characters/Niemann/Scenes"),
 	Polgar = require("../src/client/Characters/Polgar/Scenes"),
+	Botez = require("../src/client/Characters/Botez/Scenes"),
 }
 
 -- Everything a character says, in the words of the public version: lines, greetings and captions.

@@ -403,6 +403,7 @@ return Types.character({
 		Gotham = "You gave up a ROOK? Respect.",
 		Witty = "We are not alone.",
 		Polgar = "She sacrifices. I love her.",
+		Botez = "You lose the queen by accident? Artists.",
 	},
 	Emotes = {
 		{ Id = "SilentScream", Name = "Silent Scream", Hint = "All of the scream, none of the sound." },

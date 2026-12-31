@@ -78,6 +78,7 @@ Words.Refused = {
 	Traded = "Traded off",
 	Shuffled = "Resting",
 	KingTooFar = "Your king is too far away",
+	SisterDown = "Your sister has to get up first",
 	NotDown = "You are standing",
 	Dead = "",
 	Menu = "Close the menu first",

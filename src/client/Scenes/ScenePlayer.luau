@@ -122,8 +122,9 @@ local function keepClear(scene: Playing, frame: CFrame?, fov: number, far: numbe
 	local tall = math.tan(math.rad(fov / 2))
 	for _, body in Bodies.all() :: { [number]: Body } do
 		local inside = table.find(scene.Ids, body.Id) ~= nil
+		-- Figures that the scene has put up itself belong into its picture.
 		local before = false
-		if frame and not inside then
+		if frame and not inside and not body.Model:IsDescendantOf(scene.Folder) then
 			local at = frame:PointToObjectSpace(body.Root.Position)
 			local depth = -at.Z
 			before = depth > -BODY_WIDE
@@ -132,12 +133,10 @@ local function keepClear(scene: Playing, frame: CFrame?, fov: number, far: numbe
 		end
 		if before and not scene.Aside[body] then
 			scene.Aside[body] = true
-			Doubles.hide(body)
+			Doubles.hide(body, "Aside")
 		elseif scene.Aside[body] and not before then
 			scene.Aside[body] = nil
-			if not inside then
-				Doubles.unhide(body)
-			end
+			Doubles.unhide(body, "Aside")
 		end
 	end
 end
@@ -154,7 +153,7 @@ local function handBack(scene: Playing, seconds: number)
 		for _, id in scene.Ids do
 			local body = Bodies.get(id)
 			if body then
-				Doubles.unhide(body)
+				Doubles.unhide(body, "Cast")
 			end
 		end
 		for _, double in scene.Cast :: { [number]: Body } do
@@ -213,7 +212,7 @@ local function gather(scene: Playing)
 			local double = scene.Cast[i]
 			if not double or double.Id ~= id then
 				scene.Cast[i] = Doubles.make(body, scene.Folder, scene.Maid)
-				Doubles.hide(body)
+				Doubles.hide(body, "Cast")
 			end
 		else
 			scene.Cast[i] = body

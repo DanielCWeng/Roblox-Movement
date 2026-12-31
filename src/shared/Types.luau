@@ -104,6 +104,7 @@ export type Move = {
 	Chain: { From: number, Into: { string } }?, -- on hit, may be cancelled into "M1", "Dash", "Skill" from here
 	Cost: { Eval: number?, HealthShare: number?, Clock: number? }?,
 	Labels: { string }?, -- shown on the button; see Labels in docs/v3/CHARACTERS.md
+	Whole: number?, -- damage of all of it together, where that isn't the sum of its hits: shown in lists and tables
 	Finisher: boolean?, -- a K.O. by this move plays the character's finisher scene
 	Cut: boolean?, -- when it lands, the signature cut Strike may play first (server/Fight/Cuts)
 	Counter: { Catches: { string }, Into: string }?, -- active frames catch these attack families
@@ -142,7 +143,8 @@ export type Character = {
 	Passive: { Name: string, Hint: string, Params: { [string]: any } },
 	SecondJump: { Name: string, Hint: string }?, -- what their jump in the air is called; the rules are the same for all
 	M1: { Hits: { [number]: { [string]: any } }?, Shape: Shape?, Hint: string }?, -- changes to Config.Feel.M1
-	Styles: { [string]: { Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
+	Styles: { [string]: { Name: string?, Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
+	Beside: string?, -- the style of somebody who stands next to them on the shelf of the character select
 	Slots: { string }, -- skills 1 to 4
 	Special: string, -- R
 	Awakening: {

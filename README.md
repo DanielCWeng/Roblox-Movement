@@ -1,6 +1,6 @@
 # Chess Shenanigans (working title)
 
-A Roblox battlegrounds game: anime fighting with chess personalities, on a table where a chess set has come to life. Seven characters, free roam, duels, shift lock, domains with full cutscenes.
+A Roblox battlegrounds game: anime fighting with chess personalities, on a table where a chess set has come to life. A cast of chess personalities to pick from, free roam, duels, shift lock, domains with full cutscenes.
 
 **Core rule: copy the control feel, change the flavour.** Each character follows a type that anime players already know (brawler, summoner, untouchable speedster, final boss, assassin without powers, gambler). Buttons sit where they expect them. Names, pictures and jokes come from chess. Every move
 tells something the person is really known for.

@@ -20,7 +20,7 @@ that people like him: awakened, his whole chat fights along.
 | Props | Headset round the neck with a coiled cord, whistle on a string, a rolled lesson sheet in the back pocket |
 | Hair and face | A tuft of black curls over shaved sides and a high forehead; **round dark glasses**, strong brows above them that do all the acting; a full short beard with a moustache |
 | Colours | Brass and stream violet on ink violet |
-| Silhouette | The tuft of curls on a narrow head, headset ring at the neck, square shoulders, wide stance. The widest of the seven |
+| Silhouette | The tuft of curls on a narrow head, headset ring at the neck, square shoulders, wide stance. The widest of them all |
 | Awakened | Headset on, jacket open and flying, a halo of chat bubbles circling at chest height |
 
 ## Body language

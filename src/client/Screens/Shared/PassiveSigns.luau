@@ -17,6 +17,11 @@ export type PassiveSign = {
 }
 
 local READ: { [string]: (model: Instance, passive: { [string]: any }) -> PassiveSign? } = {
+	Botez = function(model)
+		local style = model:GetAttribute("Style") :: string?
+		local who = (Characters.get("Botez").Styles :: any)[style or "Younger"]
+		return { Drawing = Signs.find("Botez", who.Slots[1]) :: string, Count = 1, Text = who.Name }
+	end,
 	Fischer = function(model)
 		local style = model:GetAttribute("Style") :: string?
 		return if style then { Drawing = Signs.button(style), Count = 1, Text = style } else nil

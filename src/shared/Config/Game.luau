@@ -192,7 +192,7 @@ Game.Badges = {
 	FirstDuel = { Id = nil :: number?, Name = "Shook Hands", Task = "Win a duel" },
 	Crown = { Id = nil :: number?, Name = "Paper Crown", Task = "Reach a streak of 5" },
 	DoubleKingWalk = { Id = nil :: number?, Name = "Half a Point Each", Task = "Be part of a Double King Walk" },
-	FullBoard = { Id = nil :: number?, Name = "All Seven", Task = "Score a K.O. with every character" },
+	FullBoard = { Id = nil :: number?, Name = "Everybody Once", Task = "Score a K.O. with every character" },
 	Secrets = { Id = nil :: number?, Name = "Looked Under the Table", Task = "Find all nine secrets" },
 }
 

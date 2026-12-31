@@ -406,6 +406,7 @@ return Types.character({
 		Niemann = "Okay, that entrance was good.",
 		Hikaru = "I'm better at being me.",
 		Polgar = "Okay, she's actually fast.",
+		Botez = "Two against one? That's a normal Tuesday.",
 	},
 	Emotes = {
 		{ Id = "Ceiling", Name = "The Ceiling", Hint = "There is a board up there. Only he can see it." },

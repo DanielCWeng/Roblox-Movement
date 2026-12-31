@@ -11,7 +11,7 @@ local RunService = game:GetService("RunService")
 local Animator = require("../../Anim/Animator")
 local Build = require("../../Model/Build")
 local Camera = require("../../View/Camera")
-local Characters = require("../../Characters")
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Costumes = require("../../Model/Costumes")
@@ -20,10 +20,12 @@ local Look = require("../Kit/Look")
 local Mine = require("./Mine")
 local MovePlayer = require("../../Moves/MovePlayer")
 local Pieces = require("../../Model/Pieces")
+local PlugIns = require("../../Characters")
 local Sounds = require("../../Sound/Sounds")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
-export type Figure = { Id: string, Model: Model, Body: ClientTypes.Body }
+-- Second: whoever stands beside them, for a character who is two (Beside in the data).
+export type Figure = { Id: string, Model: Model, Body: ClientTypes.Body, Second: Figure? }
 
 export type Booth = {
 	Folder: Folder,
@@ -43,6 +45,7 @@ local OWNER = "Booth"
 local STEP = Look.Booth.Between
 local FEET = 3 -- from the floor to the middle of a body
 local BLEND_SECONDS = 0.35
+local SECOND_BACK, SECOND_AWAY, SECOND_NEAR = 0.9, 2.8, 1.1 -- studs: behind, and beside, when chosen and when not
 
 local LIGHTING = {
 	Ambient = Color3.fromRGB(116, 100, 92),
@@ -177,9 +180,17 @@ end
 function Booth._put(self: any, id: string)
 	local model = Costumes.mannequin(id, self.Colors[id] or Mine.worn(`CostumeColors/{id}`))
 	self.Forward[id] = self.Forward[id] or (if id == self.Chosen then 1 else 0)
-	model:PivotTo(self:_place(id, self.Forward[id]))
 	model.Parent = self.Folder
-	self.Figures[id] = { Id = id, Model = model, Body = MovePlayer.figure(model, id) }
+	local figure: Figure = { Id = id, Model = model, Body = MovePlayer.figure(model, id) }
+	local beside = Characters.get(id).Beside
+	if beside then
+		local second = Costumes.mannequin(id, self.Colors[id] or Mine.worn(`CostumeColors/{id}`))
+		second:SetAttribute("Style", beside)
+		second.Parent = self.Folder
+		figure.Second = { Id = id, Model = second, Body = MovePlayer.figure(second, id) }
+	end
+	self.Figures[id] = figure
+	self:_stand(figure)
 	if id == self.Chosen then
 		self:choose(id, self.Pose)
 	end
@@ -190,6 +201,16 @@ function Booth._place(self: any, id: string, forward: number): CFrame
 	return ORIGIN * CFrame.new(self.Places[id], FEET, forward * Look.Booth.Forward) * CFrame.Angles(0, math.pi, 0)
 end
 
+function Booth._stand(self: any, figure: Figure)
+	local forward = self.Forward[figure.Id]
+	local place = self:_place(figure.Id, forward)
+	figure.Model:PivotTo(place)
+	if figure.Second then
+		local away = SECOND_NEAR + (SECOND_AWAY - SECOND_NEAR) * forward
+		figure.Second.Model:PivotTo(place * CFrame.new(away, 0, SECOND_BACK))
+	end
+end
+
 -- That one steps forward and does its pose.
 function Booth.choose(self: any, character: string, pose: string?)
 	local before = self.Figures[self.Chosen]
@@ -198,6 +219,9 @@ function Booth.choose(self: any, character: string, pose: string?)
 	end
 	if before and self.Chosen ~= character then
 		Animator.stop(before.Body, "Stance", 0.2)
+		if before.Second then
+			Animator.stop(before.Second.Body, "Stance", 0.2)
+		end
 	end
 	local again = self.Shown == `{character}/{pose}`
 	self.Chosen = character
@@ -206,8 +230,11 @@ function Booth.choose(self: any, character: string, pose: string?)
 	if figure and not again then
 		self.Shown = `{character}/{pose}`
 		Animator.play(figure.Body, pose or "Portrait", "Stance", { FadeSeconds = 0.15, Hold = true })
+		if figure.Second then
+			Animator.play(figure.Second.Body, "Portrait", "Stance", { FadeSeconds = 0.15, Hold = true, Mirror = true })
+		end
 		-- Who has another portrait, with things around it, is seen in that one now and then.
-		local own: ClientTypes.Emotes? = Characters.part(character, "Emotes")
+		local own: ClientTypes.Emotes? = PlugIns.part(character, "Emotes")
 		if not pose and own and own.Portrait and random:NextNumber() < Look.Booth.OtherPortraitShare then
 			self:act(function(body)
 				return MovePlayer.emote(body, "Portrait")
@@ -235,6 +262,9 @@ function Booth.dress(self: any, character: string, colors: string)
 		self.Figures[character] = nil
 		self.Shown = nil
 		old.Model:Destroy()
+		if old.Second then
+			old.Second.Model:Destroy()
+		end
 		self:_put(character)
 	end
 end
@@ -243,7 +273,11 @@ function Booth.preview(self: any, moveId: string)
 	local figure = self.Figures[self.Chosen]
 	self:act(nil)
 	if figure then
-		MovePlayer.preview(figure.Model, self.Chosen, moveId)
+		local character = Characters.get(self.Chosen)
+		local second = character.Beside and (character.Styles :: any)[character.Beside]
+		-- Whoever of the two can do it shows it.
+		local hers = second and table.find(second.Slots, moveId) and not table.find(character.Slots, moveId)
+		MovePlayer.preview(if hers then figure.Second.Model else figure.Model, self.Chosen, moveId)
 	end
 end
 
@@ -259,7 +293,7 @@ function Booth._step(self: any, dt: number)
 		if math.abs(goal - now) > 0.001 then
 			now += (goal - now) * math.min(1, dt * 9)
 			self.Forward[id] = now
-			figure.Model:PivotTo(self:_place(id, now))
+			self:_stand(figure)
 		end
 	end
 	if not self.HasCamera then

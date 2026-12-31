@@ -62,6 +62,7 @@ local Own = {
 	Swings = 0, -- likewise, on a cord
 	Blocking = false,
 	Held = false, -- somebody has grabbed us
+	Down = {} :: { [string]: boolean }, -- the buttons that are held just now; written by Predict
 	Burst = 0, -- own time until which "Simul" is open
 	Paces = {} :: { [string]: number }, -- slower or faster than usual, by reason; the server says so
 	Defence = nil :: Defence?,

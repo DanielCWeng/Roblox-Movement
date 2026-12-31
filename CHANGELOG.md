@@ -2,6 +2,16 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## After draft 7
+
+**Queen Sisters**
+- Two sisters, one player. R is a clap: they change places in the middle of a combo. Hold it and you change places with your opponent.
+- The little one boxes and plays her decks; a ring at her feet shuts on the beat, and what lands then is harder. The big one kicks, throws cards that go off later, and bluffs.
+- 4 is The Gambit: they throw their own queen. Nothing hits harder. If it misses, anybody may pick her up and throw her once.
+- Awakened, both are out: you steer one, the other fights along, and R changes which. Take turns hitting to light eight lamps.
+- Their domain is a live stream in which the chat votes on the rules.
+- The move list shows the skills of every way of fighting now, those of the Cold Warrior's Rook too.
+
 ## Draft 7, 31 December 2026
 
 **Crown Taker, the seventh character**

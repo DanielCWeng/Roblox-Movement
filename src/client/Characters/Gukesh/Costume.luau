@@ -151,9 +151,10 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	for side = -1, 1, 2 do
 		add("Head", "Block", Vector3.new(0.11, 0.62, 0.36), at(0.57 * side, 0.12, 0.08), HAIR)
 		add("Head", "Ball", Vector3.new(0.15, 0.28, 0.2), at(0.63 * side, 0, 0.16), skin)
-		add("Head", "Block", Vector3.new(0.1, 0.46, 0.26), at(0.56 * side, -0.3, -0.12), BEARD)
+		add("Head", "Block", Vector3.new(0.1, 0.5, 0.34), at(0.56 * side, -0.28, -0.14), BEARD)
+		add("Head", "Block", Vector3.new(0.09, 0.24, 0.1), at(0.25 * side, -0.27, -0.57), BEARD)
 	end
-	disc("Head", 1.14, 0.2, at(0, -0.48, -0.05), BEARD)
+	disc("Head", 1.16, 0.28, at(0, -0.46, -0.05), BEARD)
 	disc("Head", 1, 0.08, at(0, -0.61, -0.09), BEARD)
 	add("Head", "Block", Vector3.new(0.86, 0.34, 0.12), at(0, -0.36, 0.52), skin)
 	add("Head", "Block", Vector3.new(0.44, 0.075, 0.1), at(0, -0.17, -0.585), BEARD)

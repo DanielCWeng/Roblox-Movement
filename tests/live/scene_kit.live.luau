@@ -74,7 +74,7 @@ return function(T)
 
 	-- Plays the scene and says how the way back was: { Turn, Jump, High, Doubles }.
 	local function watch(owner: string, name: string, people: { any }, seconds: number): any
-		local before = camera().CFrame
+		local before, company = camera().CFrame, doubles() -- the other sister is always about
 		arena:run(function()
 			assert(scenes.play(owner, name, people, arena.fighters.feet(people[1]), { Short = false }), "did not start")
 		end)
@@ -94,7 +94,7 @@ return function(T)
 				end
 				seen.High = math.max(seen.High, now.Position.Y - own().Root.Position.Y)
 				if over > 1 then
-					seen.Doubles = math.max(seen.Doubles, doubles())
+					seen.Doubles = math.max(seen.Doubles, doubles() - company)
 				end
 				if over > 60 then
 					break

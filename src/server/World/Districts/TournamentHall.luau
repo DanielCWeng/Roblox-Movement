@@ -4,18 +4,18 @@
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local House = require("@game/ReplicatedStorage/Shared/MapKit/House")
 local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Standing = require("../Standing")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
-local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
 type Bench = Bench.Bench
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local X, Z = 40, 30 -- half of the box
-local CEILING, ROOF = 22, 24
+local CEILING, ROOF = 34, 36
 local WALL = 2
-local DOOR = { From = -24, To = -8, High = 13 } -- in both side walls, along z
+local DOOR = { From = -24, To = -8, High = 16 } -- in both side walls, along z
 local INSIDE = X - WALL
 local BACK = -Z + WALL -- inner face of the back wall
 local GLASS = { Transparency = 0.45, Material = Enum.Material.Glass, Shadow = false }
@@ -38,11 +38,11 @@ local function walls(hall: Bench)
 		bench:stand(WALL, CEILING - DOOR.High, wide, wall, DOOR.High, middle, "Walnut+", boards)
 		Carpentry.frame(bench:at(side * X, 0, middle, 90), wide, DOOR.High, 0.8, "Maple")
 		-- The paper band every cigar box has.
-		bench:stand(0.2, 2.4, fore - rear, side * (X + 0.05), 15, (fore + rear) / 2, "Ivory", DRAWN)
-		bench:stand(0.24, 0.5, fore - rear, side * (X + 0.05), 16, (fore + rear) / 2, "Brass", DRAWN)
+		bench:stand(0.2, 2.4, fore - rear, side * (X + 0.05), CEILING - 9, (fore + rear) / 2, "Ivory", DRAWN)
+		bench:stand(0.24, 0.5, fore - rear, side * (X + 0.05), CEILING - 8, (fore + rear) / 2, "Brass", DRAWN)
 	end
-	bench:stand(X * 2, 2.4, 0.2, 0, 15, -Z - 0.05, "Ivory", DRAWN)
-	bench:stand(X * 2, 0.5, 0.24, 0, 16, -Z - 0.05, "Brass", DRAWN)
+	bench:stand(X * 2, 2.4, 0.2, 0, CEILING - 9, -Z - 0.05, "Ivory", DRAWN)
+	bench:stand(X * 2, 0.5, 0.24, 0, CEILING - 8, -Z - 0.05, "Brass", DRAWN)
 end
 
 -- Four columns carry the beam and the front third of the lid: when only one of them is left it comes down.
@@ -182,14 +182,6 @@ local function tables(bench: Bench)
 	end
 end
 
--- The way onto the lid: three tins against the east wall, 8, 16 and 24 high, for whoever comes from the Board.
-local function tins(hall: Bench)
-	local bench = hall:at(X + 7.9, 0, 0):model("Tins")
-	for i, tin in { { "MATCHES", "Flag--" }, { "NIBS", "Ink+" }, { "CIGAR BANDS", "Felt" } } do
-		Stationery.matchbox(bench:at(0, 0, 33 - i * 10, -90), 9.9, i * 8, 14, tin[2], tin[1])
-	end
-end
-
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	for i = 0, 4 do
@@ -211,7 +203,8 @@ return function(folder: Instance, at: CFrame)
 	stage(bench)
 	lists(bench)
 	tables(bench)
-	tins(bench)
+	-- The way onto the lid: what lies under it, behind the back wall.
+	House.ramp(bench:at(0, 0, -Z - 7), X * 2, ROOF, 14, "Walnut", "Maple-")
 	for side = -1, 1, 2 do
 		-- Two chandeliers out of pencils.
 		local own = bench:at(side * 13, CEILING - 5, 4)

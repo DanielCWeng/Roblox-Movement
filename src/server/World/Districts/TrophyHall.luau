@@ -18,8 +18,9 @@ local MARBLE = Enum.Material.Marble
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local FLOOR: Bench.Options = { Shadow = false, Material = MARBLE }
 local SHINE: Bench.Options = { Drawn = true, Reflectance = 0.28, Material = Enum.Material.Metal }
-local OUTER, INNER = 28, 16
-local RING = 16
+local OUTER, INNER = 38, 28
+local RING = 24
+local IN = OUTER - 3 -- where columns and niches stand
 local SEGMENTS = 24
 
 -- Whose bust is what: a chess piece with the one thing one knows them by. Angles from +x, clockwise seen from above.
@@ -39,12 +40,12 @@ end
 
 local function floor(bench: Bench)
 	bench:disc(OUTER * 2 + 1, 0.6, CFrame.new(0, -0.24, 0), "Ivory-", FLOOR)
-	bench:disc(43, 0.6, CFrame.new(0, -0.18, 0), "Walnut-", FLOOR)
-	bench:disc(41.6, 0.6, CFrame.new(0, -0.12, 0), "Ivory", FLOOR)
+	bench:disc(63, 0.6, CFrame.new(0, -0.18, 0), "Walnut-", FLOOR)
+	bench:disc(61.6, 0.6, CFrame.new(0, -0.12, 0), "Ivory", FLOOR)
 	-- A star of two squares, then two more.
 	for i, paint in { "Brass-", "Maple" } do
 		for turn = 0, 1 do
-			local side = 30 - i * 6
+			local side = 44 - i * 9
 			bench:block(
 				Vector3.new(side, 0.6, side),
 				CFrame.new(0, -0.2 + i * 0.1 + turn * 0.05, 0) * CFrame.Angles(0, math.rad(45 * turn + 22.5 * i), 0),
@@ -61,7 +62,7 @@ local function ring(hall: Bench)
 	local bench = hall:brittle(STONE)
 	for i = 0, 11 do
 		local own = bench:on(around(15 + i * 30))
-		Carpentry.column(own:at(0, 0, -25), 2.4, RING - 2, "Ivory", "Brass")
+		Carpentry.column(own:at(0, 0, -IN), 2.4, RING - 2, "Ivory", "Brass")
 	end
 	local long = OUTER * 2 * math.tan(math.pi / SEGMENTS) + 0.06
 	for i = 0, SEGMENTS - 1 do
@@ -169,10 +170,10 @@ local MARKS: { [string]: (Bench) -> () } = {
 local function niches(bench: Bench)
 	local walls = bench:brittle(STONE)
 	for _, plan in BUSTS do
-		local own = bench:on(around(plan.Angle)):at(0, 0, -25, 180)
-		local wall = walls:on(around(plan.Angle)):at(0, 0, -25, 180)
-		wall:stand(9.4, 12, 1, 0, 0, 1.8, "Ivory-", { Material = MARBLE })
-		wall:stand(10, 0.8, 1.6, 0, 12, 1.8, "Brass", DRAWN)
+		local own = bench:on(around(plan.Angle)):at(0, 0, -IN, 180)
+		local wall = walls:on(around(plan.Angle)):at(0, 0, -IN, 180)
+		wall:stand(12, 14, 1, 0, 0, 1.8, "Ivory-", { Material = MARBLE })
+		wall:stand(12.6, 0.8, 1.6, 0, 14, 1.8, "Brass", DRAWN)
 		own:stand(4.6, 3, 4, 0, 0, -0.6, "Walnut")
 		own:stand(5.2, 0.5, 4.6, 0, 3, -0.6, "Maple", { Shadow = false })
 		local bust = own:at(0, 3.5, -0.6)
@@ -201,9 +202,9 @@ end
 -- x, z, width, depth, height, number, paint. Up over the third to the first and onto the ring; the second has the cup.
 type Step = { X: number, Z: number, Wide: number, Deep: number, High: number, Number: string, Paint: string }
 local STEPS: { Step } = {
-	{ X = 0, Z = -15, Wide = 13, Deep = 10, High = 5, Number = "3", Paint = "Maple" },
-	{ X = 0, Z = -5, Wide = 13, Deep = 10, High = 11, Number = "1", Paint = "Ivory" },
-	{ X = -12, Z = -5, Wide = 11, Deep = 10, High = 8, Number = "2", Paint = "Maple+" },
+	{ X = 0, Z = -15, Wide = 13, Deep = 10, High = 8, Number = "3", Paint = "Maple" },
+	{ X = 0, Z = -5, Wide = 13, Deep = 10, High = 16, Number = "1", Paint = "Ivory" },
+	{ X = -12, Z = -5, Wide = 11, Deep = 10, High = 12, Number = "2", Paint = "Maple+" },
 }
 
 local function podium(bench: Bench)
@@ -226,7 +227,7 @@ return function(folder: Instance, at: CFrame)
 	-- The corners outside the circle.
 	for x = -1, 1, 2 do
 		for z = -1, 1, 2 do
-			bench:slab(27.6, 27.6, x * 14, z * 14, -0.05, "Felt", { Shadow = false })
+			bench:slab(OUTER - 0.4, OUTER - 0.4, x * OUTER / 2, z * OUTER / 2, -0.05, "Felt", { Shadow = false })
 		end
 	end
 end

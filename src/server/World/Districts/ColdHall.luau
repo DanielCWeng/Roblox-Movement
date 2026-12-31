@@ -7,17 +7,18 @@
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local House = require("@game/ReplicatedStorage/Shared/MapKit/House")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 
 type Bench = Bench.Bench
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local PLAN = Config.Place.ColdRoom
-local X, Z = 28, 22
+local X, Z = 32, 30
 local WALL = 2
-local HIGH = 16
-local DOOR, DOOR_HIGH = 14, 11
-local LAMP = 9.6
+local HIGH = 24
+local DOOR, DOOR_HIGH = 20, 14
+local LAMP = 12
 
 local DEMANDS = {
 	"The hall is to be quiet.",
@@ -66,7 +67,7 @@ local function shell(hall: Bench)
 end
 
 local function lamps(bench: Bench)
-	for i, at in { { -13, -9 }, { 13, -9 }, { -13, 9 }, { 13, 9 } } do
+	for i, at in { { -15, -13 }, { 15, -13 }, { -15, 13 }, { 15, 13 } } do
 		local own = bench:breakable({ Id = `ColdLamp{i}`, Strength = 1, Look = "Glass" })
 		-- They hang low enough for somebody who jumps and hits.
 		own:stand(8, 0.5, 3, at[1], LAMP, at[2], "Ink+", { Shadow = false })
@@ -114,14 +115,14 @@ end
 -- What tells from outside how warm it is in there. -z looks away from the house.
 local function front(bench: Bench, side: number)
 	local ice: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Glass, Transparency = 0.25 }
-	local name = bench:stand(26, 2.8, 0.4, 0, 12, -0.2, "Ink+", DRAWN)
+	local name = bench:stand(32, 3.6, 0.4, 0, 16, -0.2, "Ink+", DRAWN)
 	Signs.write(name, Enum.NormalId.Front, "THE COLD ROOM", { Color = "ColdLamp", Glow = true, Fill = 0.8 })
 	for i = 0, 15 do
 		-- Icicles, never two of a length next to each other; none where one walks in.
 		local x = -Z + 1.4 + i * (Z * 2 - 2.8) / 15
 		local long = 0.8 + (i * 7 % 5) * 0.5
 		-- Short ones over the lettering.
-		long = if math.abs(x) > 13.6 then long + 1.2 else math.min(long, 0.9)
+		long = if math.abs(x) > 16.6 then long + 1.2 else math.min(long, 0.9)
 		bench:rod(0.7, Vector3.new(x, HIGH - 0.4, -0.5), Vector3.new(x, HIGH - 0.4 - long * 0.5, -0.5), "Sky++", ice)
 		bench:rod(
 			0.36,
@@ -134,10 +135,10 @@ local function front(bench: Bench, side: number)
 	bench:stand(Z * 2 + 0.6, 0.7, 1.4, 0, HIGH - 0.6, -0.2, "Ivory++", { Drawn = true, Shadow = false })
 	for i = 0, 6 do
 		local wide = 3 + (i * 5 % 4)
-		bench:disc(wide, 0.7, CFrame.new(-18 + i * 6, HIGH - 0.3, 0.2), "Ivory++", DRAWN)
+		bench:disc(wide, 0.7, CFrame.new(-24 + i * 8, HIGH - 0.3, 0.2), "Ivory++", DRAWN)
 	end
 	-- A thermometer that has given up.
-	local glass = bench:at(side * 15.4, 0, -0.3)
+	local glass = bench:at(side * 20, 0, -0.3)
 	glass:stand(3, 8, 0.4, 0, 1.6, 0, "Ivory", DRAWN)
 	glass:stand(0.7, 6, 0.3, 0, 3, -0.2, "Sky+", DRAWN)
 	glass:stand(0.7, 0.8, 0.34, 0, 3, -0.22, "Flag", DRAWN)
@@ -182,7 +183,7 @@ local function outside(bench: Bench)
 			bench,
 			5,
 			8,
-			CFrame.new(side * (X + 0.2), 5.4, side * 11) * CFrame.Angles(0, math.rad(-90) * side, 0),
+			CFrame.new(side * (X + 0.2), 5.4, side * 15) * CFrame.Angles(0, math.rad(-90) * side, 0),
 			text,
 			{ Frame = "Ink+", Text = { Lines = 16, Font = "Text", Fill = 0.92, Align = Enum.TextXAlignment.Left } }
 		)
@@ -201,4 +202,6 @@ return function(folder: Instance, at: CFrame)
 	lamps(bench)
 	game(bench)
 	outside(bench)
+	-- Snow has blown against the western wall, up to the roof.
+	House.ramp(bench:at(-X - 7, 0, 0, 90), Z * 2, HIGH, 14, "Ivory", "Ivory+")
 end

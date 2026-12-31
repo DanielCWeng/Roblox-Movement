@@ -1,5 +1,5 @@
 --!strict
--- The line of the Rook Express: bed, sleepers and rails level with the street, two stops, the tunnels in the rim. MAP.md, section 3.
+-- The line of the Rook Express: bed, sleepers and rails level with the street, two stops under bridges, the tunnels in the rim. MAP.md, section 3.
 -- The tram itself is drawn by the clients (client/World/ExpressSystem).
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
@@ -14,7 +14,8 @@ local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local WIDE = 13.6
 local SLEEPERS = 6 -- studs from one to the next
 local STRIPE = 4.25
-local PIECE = 34
+local PIECE = 34 -- a twentieth of the line
+local DECK, SPAN = PLAN.Bridge, 20 -- of the bridges: feet up there, and half of the street
 local TUNNEL = 40
 local GATE, GATE_HIGH = 9, 15.4
 
@@ -78,24 +79,24 @@ local function tunnel(bench: Bench)
 	warning:AddTag("ExpressLamp")
 end
 
--- Where one waits: a field on the ground. What there is to read hangs across the rails, on the rim. The bench looks at it (+x).
-local function stop(bench: Bench)
-	bench:slab(9, 20, 0, 0, 0.05, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
-	bench:slab(0.8, 20, 4.1, 0, 0.08, "Flag", { Shadow = false })
-	local rim = Config.Place.Table.HalfSize + 0.8 - bench.Origin.X
-	local times = Signs.board(bench, 9, 6, CFrame.new(rim, 6.4, -5.4) * CFrame.Angles(0, math.rad(90), 0))
-	Signs.write(times, Enum.NormalId.Front, "DEPARTURES\nSometimes", { Lines = 2, Fill = 0.76 })
-	local seconds = Signs.board(
-		bench,
-		9,
-		6,
-		CFrame.new(rim, 6.4, 5.4) * CFrame.Angles(0, math.rad(90), 0),
-		nil,
-		{ Paper = "Ebony", Frame = "Brass" }
-	)
-	seconds.Name = "Seconds"
-	seconds:AddTag("ExpressSeconds")
-	Signs.write(seconds, Enum.NormalId.Front, "45", { Font = "Clock", Color = "Lamp", Glow = true, Fill = 0.76 })
+-- Where one waits: a field on the ground, and over the street a bridge of a ruler on two books that stand on end, from roof to roof.
+-- What there is to read hangs under it. x = 0 is the middle of the rails.
+local function stop(bench: Bench, side: number)
+	bench:slab(9, 20, side * 13, 0, 0.05, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
+	bench:slab(0.8, 20, side * 9, 0, 0.08, "Flag", { Shadow = false })
+	for edge = -1, 1, 2 do
+		bench:stand(1.6, DECK - 0.8, 9, edge * (SPAN - 0.8), 0, 0, "Walnut-", { Shadow = true })
+	end
+	bench:stand(SPAN * 2 + 8, 0.8, 10, 0, DECK - 0.8, 0, "Maple")
+	for face = -1, 1, 2 do
+		local own = bench:at(0, 0, face * 4.8, if face > 0 then 180 else 0)
+		local times = Signs.board(own, 13, 5, CFrame.new(-7.2, DECK - 4, 0))
+		Signs.write(times, Enum.NormalId.Front, "ROOK EXPRESS\nSometimes", { Lines = 2, Fill = 0.76 })
+		local seconds = Signs.board(own, 9, 5, CFrame.new(7.2, DECK - 4, 0), nil, { Paper = "Ebony", Frame = "Brass" })
+		seconds.Name = "Seconds"
+		seconds:AddTag("ExpressSeconds")
+		Signs.write(seconds, Enum.NormalId.Front, "45", { Font = "Clock", Color = "Lamp", Glow = true, Fill = 0.76 })
+	end
 end
 
 return function(folder: Instance, at: CFrame)
@@ -105,6 +106,6 @@ return function(folder: Instance, at: CFrame)
 	tunnel(bench:at(PLAN.X, 0, half))
 	tunnel(bench:at(PLAN.X, 0, -half, 180))
 	for _, station in PLAN.Stations do
-		stop(bench:at(station[1], 0, station[2]))
+		stop(bench:at(PLAN.X, 0, station[2]), math.sign(station[1] - PLAN.X))
 	end
 end

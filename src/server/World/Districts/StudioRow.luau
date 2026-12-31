@@ -1,24 +1,25 @@
 --!strict
 --[[
-	Studio Row: three houses out of boxes, one against the other, each a storey higher than the last: 16, 24, 32. Below they are
+	Studio Row: three houses out of boxes, one against the other, each a storey higher than the last: 24, 32, 40. Below they are
 	one large room, open to the avenue (+z) over its whole length; what each of them is stands along its back wall.
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local House = require("@game/ReplicatedStorage/Shared/MapKit/House")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 
 type Bench = Bench.Bench
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local NEON: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
-local WIDE = 24.6
-local FRONT, REAR = 22, -22
+local WIDE = 26
+local FRONT, REAR = 31, -31
 local DEEP = FRONT - REAR
 local WALL = 1.2
 local STOREY = 8
-local LOW = 16 -- the first roof
+local LOW = 24 -- the first roof
 local ROOM = LOW - 1 -- of air in the large room
 local ROOF: Bench.Options = { Material = Enum.Material.SmoothPlastic }
 
@@ -76,8 +77,8 @@ end
 local function cafe(bench: Bench)
 	room(bench, -1, "Ivory-", "Flag-", "CafeRoof")
 	local shade = bench:breakable({ Id = "CafeAwning", Strength = 1, Look = "Felt" })
-	awning(shade, 24, 12.4)
-	local name = bench:stand(20, 2.2, 0.3, 0, 13.6, FRONT + 0.7, "Ebony", DRAWN)
+	awning(shade, 25, 16)
+	local name = bench:stand(20, 2.2, 0.3, 0, LOW - 2.4, FRONT + 0.7, "Ebony", DRAWN)
 	Signs.write(name, Enum.NormalId.Back, "THE EN PASSANT", { Color = "Ivory", Fill = 0.8 })
 
 	-- Counter, machine, what there is to drink.
@@ -158,7 +159,7 @@ local function studio(bench: Bench)
 			ring:block(Vector3.new(2.4, 0.4, 1.3), turn * CFrame.new(0, 6.35, 0), "Ebony", DRAWN)
 		end
 	end
-	local sign = bench:stand(9, 2.2, 0.8, 6.6, 13.6, FRONT + 0.7, "Ebony", { Drawn = true })
+	local sign = bench:stand(9, 2.2, 0.8, 6.6, LOW - 2.4, FRONT + 0.7, "Ebony", { Drawn = true })
 	sign.Name = "OnAir"
 	sign:AddTag("OnAir")
 	Signs.write(sign, Enum.NormalId.Back, "ON AIR", { Color = "Ivory--", Fill = 0.7, Glow = true })
@@ -177,7 +178,7 @@ local function studio(bench: Bench)
 	bench:disc(2.6, 0.5, CFrame.new(4, 1.8, REAR + 14), "Flag--", { Shadow = false })
 	bench:disc(0.6, 1.6, CFrame.new(4, 0.8, REAR + 14), "Ebony", DRAWN)
 	bench:stand(2.4, 2.8, 0.4, 4, 2, REAR + 15.2, "Flag--", { Shadow = false })
-	local guest = Signs.board(bench, 11, 2, CFrame.new(-5.4, 14.6, FRONT + 0.7) * CFrame.Angles(0, math.pi, 0))
+	local guest = Signs.board(bench, 11, 2, CFrame.new(-5.4, LOW - 1.4, FRONT + 0.7) * CFrame.Angles(0, math.pi, 0))
 	Signs.write(guest, Enum.NormalId.Front, "Today's guest: you")
 	local lamp = bench:stand(12, 0.4, 1.4, 0, ROOM - 0.4, 0, "Lamp+", NEON)
 	Carpentry.light(lamp, "Lamp", 1.5, 38)
@@ -240,4 +241,6 @@ return function(folder: Instance, at: CFrame)
 	cafe(bench:at(-WIDE, 0, 0))
 	studio(bench)
 	corner(bench:at(WIDE, 0, 0))
+	-- Behind them, up to the lowest roof.
+	House.ramp(bench:at(0, 0, REAR - 7, 180), WIDE * 3, LOW, 14, "Walnut-", "Maple-")
 end

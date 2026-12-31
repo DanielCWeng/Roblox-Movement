@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Opening Theory: three terraces of giant books, 8, 16 and 24 high, joined by ramps of open pages, under a reading lamp. Their
+	Opening Theory: three terraces of giant books, 12, 24 and 36 high, joined by ramps of open pages, under a reading lamp. Their
 	backs are the wall on the western side of the avenue. No real title and no real author anywhere. A ribbon leads from the
 	top over the street to the roof of the Playing Hall.
 ]]
@@ -17,8 +17,8 @@ local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local PAPER: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 
 local WIDE, DEEP = 56, 32 -- of one terrace
-local THICK = 8 -- of one book
-local PAGE_WIDE, PAGE_RUN = 16, 18
+local THICK = 12 -- of one book
+local PAGE_WIDE, PAGE_RUN = 16, 24
 
 -- From the south to the north, each terrace one book higher than the last; the lowest book first. All titles are ours.
 type Volume = { Title: string, Cover: string }
@@ -125,10 +125,10 @@ local function ribbon(bench: Bench)
 end
 
 local function lamp(bench: Bench)
-	local foot = Vector3.new(-25, 24, -20)
+	local foot = Vector3.new(-25, #TERRACES * THICK, -20)
 	bench:disc(6, 1, CFrame.new(foot) * CFrame.new(0, 0.5, 0), "Ebony")
 	local elbow = foot + Vector3.new(0, 26, 3)
-	local head = Vector3.new(-12, 47, -30)
+	local head = Vector3.new(-12, #TERRACES * THICK + 23, -30)
 	bench:rod(0.9, foot, elbow, "Brass", { Drawn = true })
 	bench:ball(2, CFrame.new(elbow), "Ebony", { Drawn = true })
 	bench:rod(0.9, elbow, head + Vector3.new(0, 3, 0), "Brass", { Drawn = true })

@@ -70,7 +70,7 @@
         "FallenPartsDestroyHeight": -500,
         "StreamingEnabled": true,
         "StreamingMinRadius": 192,
-        "StreamingTargetRadius": 640
+        "StreamingTargetRadius": 960
       }
     },
     "SoundService": { "$className": "SoundService" }

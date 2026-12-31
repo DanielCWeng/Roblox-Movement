@@ -287,7 +287,8 @@ local function roof(bench: Bench)
 	local rope = bell:stand(0.25, 2.4, 0.25, 0, y + 2, 0, "Flag", DRAWN)
 	rope:AddTag("Interest")
 	rope:SetAttribute("Kind", "Bell")
-	Standing.piece(bench, "Pawn", 4, CFrame.new(0, y + 10, 0), "Brass", { Solid = false, Trim = "Brass+" })
+	-- Higher than everything in the town, so that one always knows where the middle is.
+	Standing.piece(bench, "King", PLAN.King, CFrame.new(0, y + 10, 0), "Ivory", { Solid = false, Trim = "Brass" })
 
 	-- The telescope.
 	bench:stand(0.6, 3, 0.6, -15, y, 4, "Walnut-")

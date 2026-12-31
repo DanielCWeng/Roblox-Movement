@@ -17,8 +17,8 @@ local TABLE = Config.Place.Table
 local EXPRESS = Config.Place.Express
 local HALF, HIGH, WIDE = TABLE.HalfSize, TABLE.RimHeight, TABLE.RimWidth
 local GATE = 9 -- half of the hole the Express drives through
-local PIECE = 51 -- an eighth of a side: one letter each
-local MARK = 8.4 -- studs: how large a letter is
+local PIECE = 85 -- an eighth of a side: one letter each
+local MARK = 9 -- studs: how large a letter is
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 
 local function edge(bench: Bench, from: number, to: number)
@@ -62,26 +62,26 @@ local function shelf(bench: Bench)
 	captured(east, WHITE, "Ivory")
 	captured(west, BLACK, "Ebony")
 
-	Stationery.pencil(north, 3.4, v(-150, 1.7, -1), v(-96, 1.7, 1), "Sky-")
-	Stationery.book(north:at(-62, 0, 0), 26, 4, 7.4, { Title = "Rules (Unread)", Cover = "Felt" })
+	Stationery.pencil(north, 4.4, v(-262, 2.2, -1), v(-176, 2.2, 1), "Sky-")
+	Stationery.book(north:at(-108, 0, 0), 44, 6, 7.4, { Title = "Rules (Unread)", Cover = "Felt" })
 	Stationery.spool(north:at(66, 0, 0), 7, "Flag-")
 	Stationery.spool(north:at(74, 0, 0.4), 4, "Brass")
-	Stationery.pencil(north, 3, v(92, 1.5, 1), v(142, 1.5, -1), "Felt+")
-	Stationery.sugar(north:at(156, 0, 0), 2.6, { 3, 2, 1 })
+	Stationery.pencil(north, 4, v(120, 2, 1), v(196, 2, -1), "Felt+")
+	Stationery.sugar(north:at(270, 0, 0), 3.6, { 3, 2, 1 })
 
-	Stationery.book(west:at(-120, 0, 0), 24, 4, 7.4, { Title = "Excuses, A to K", Cover = "Ink+" })
-	Stationery.pencil(west, 3, v(-90, 1.5, 0), v(-46, 1.5, 1), "Brass")
-	Stationery.spool(west:at(104, 0, 0), 7, "Sky-")
-	Stationery.book(west:at(136, 0, 0), 24, 4, 7.4, { Title = "Lost on Purpose", Cover = "Sky--" })
+	Stationery.book(west:at(-230, 0, 0), 44, 6, 7.4, { Title = "Excuses, A to K", Cover = "Ink+" })
+	Stationery.pencil(west, 4, v(-170, 2, 0), v(-96, 2, 1), "Brass")
+	Stationery.spool(west:at(120, 0, 0), 7, "Sky-")
+	Stationery.book(west:at(204, 0, 0), 44, 6, 7.4, { Title = "Lost on Purpose", Cover = "Sky--" })
 
-	Stationery.book(east:at(-126, 0, 0), 24, 4, 7.4, { Title = "Excuses, L to Z", Cover = "Flag--" })
-	Stationery.sugar(east:at(-98, 0, 0), 2.6, { 3, 2 })
-	Stationery.pencil(east, 3.2, v(86, 1.6, 0), v(138, 1.6, 1), "Flag-")
+	Stationery.book(east:at(-220, 0, 0), 44, 6, 7.4, { Title = "Excuses, L to Z", Cover = "Flag--" })
+	Stationery.sugar(east:at(-150, 0, 0), 3.6, { 3, 2 })
+	Stationery.pencil(east, 4.2, v(130, 2.1, 0), v(214, 2.1, 1), "Flag-")
 
-	Stationery.pencil(south, 3, v(-150, 1.5, 1), v(-108, 1.5, -1), "Felt+")
-	Stationery.spool(south:at(-78, 0, 0), 7, "Felt+")
-	Stationery.sugar(south:at(80, 0, 0), 2.6, { 3, 2, 1 })
-	Stationery.pencil(south, 3, v(104, 1.5, -1), v(150, 1.5, 1), "Brass")
+	Stationery.pencil(south, 4, v(-262, 2, 1), v(-190, 2, -1), "Felt+")
+	Stationery.spool(south:at(-128, 0, 0), 7, "Felt+")
+	Stationery.sugar(south:at(128, 0, 0), 3.6, { 3, 2, 1 })
+	Stationery.pencil(south, 4, v(160, 2, -1), v(238, 2, 1), "Brass")
 end
 
 return function(folder: Instance, at: CFrame)

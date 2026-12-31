@@ -29,7 +29,7 @@ Place.Pips = {
 }
 
 Place.Table = {
-	HalfSize = 204, -- middle to the rim; the table is a square
+	HalfSize = 340, -- middle to the rim; the table is a square
 	RimHeight = 12, -- a wall to throw people against
 	RimWidth = 8,
 	WallHeight = 160, -- the invisible wall stands on the rim
@@ -37,23 +37,70 @@ Place.Table = {
 	FallY = -10, -- below this you are off the map: a K.O.
 }
 
--- Footprints: middle, size, tallest walkable height. The plan is three squares, one around the other: the Board, an avenue of
--- 40 studs around it, and a street of 36 along the rim. What is built stands between those two, with room to fight in
--- between. Open: nothing but floor and a few things; whatever isn't stands Street studs from the next one.
-export type District = { Name: string, At: { number }, Size: { number }, Top: number, Open: boolean? }
-Place.Street = 32
-Place.Avenue = { From = 72, To = 112 } -- from the middle of the table
+-- The streets lie like the files and ranks of a board: three rings of them around the Board, and every one goes right through from
+-- rim to rim. Between them stand blocks one can run around. From, To: studs from the middle, to all four sides.
+Place.Street = 32 -- no way between two houses is narrower
+Place.Streets = {
+	{ Name = "Avenue", From = 72, To = 112 },
+	{ Name = "Back Street", From = 192, To = 232 },
+	{ Name = "Rim Street", From = 308, To = 340 },
+}
+
+-- Footprints: middle, size, tallest walkable height. Open: nothing but floor and a few things. Turn: degrees by which a house is
+-- turned from looking south (+z). The first nine are the old town around the Board; the others stand in the outer ring, one
+-- file each in server/World/Districts/Houses, and look at the Back Street.
+export type District = {
+	Name: string,
+	At: { number },
+	Size: { number },
+	Top: number,
+	Open: boolean?,
+	Turn: number?,
+}
 Place.Districts = {
 	Board = { Name = "The Board", At = { 0, 0 }, Size = { 144, 144 }, Top = 0, Open = true },
-	ClockTower = { Name = "Flagfall Tower", At = { 0, -138 }, Size = { 26, 26 }, Top = 56 },
-	TournamentHall = { Name = "The Playing Hall", At = { -128, -142 }, Size = { 80, 60 }, Top = 24 },
-	StudioRow = { Name = "Studio Row", At = { 131, -138 }, Size = { 74, 44 }, Top = 32 },
-	TrophyHall = { Name = "The Trophy Rotunda", At = { 140, -8 }, Size = { 56, 56 }, Top = 16 },
-	BookStacks = { Name = "Opening Theory", At = { -140, -1 }, Size = { 56, 96 }, Top = 24 },
-	ColdHall = { Name = "The Cold Room", At = { -140, 122 }, Size = { 56, 44 }, Top = 16 },
-	Park = { Name = "Stone Table Park", At = { 0, 158 }, Size = { 128, 92 }, Top = 5, Open = true },
-	Training = { Name = "The Practice Bays", At = { 128, 150 }, Size = { 92, 70 }, Top = 0, Open = true },
+	ClockTower = { Name = "Flagfall Tower", At = { 0, -152 }, Size = { 26, 26 }, Top = 56 },
+	TournamentHall = { Name = "The Playing Hall", At = { -152, -142 }, Size = { 80, 60 }, Top = 36 },
+	StudioRow = { Name = "Studio Row", At = { 152, -144 }, Size = { 78, 62 }, Top = 40 },
+	TrophyHall = { Name = "The Trophy Rotunda", At = { 152, -12 }, Size = { 76, 76 }, Top = 24 },
+	BookStacks = { Name = "Opening Theory", At = { -144, -1 }, Size = { 56, 96 }, Top = 36 },
+	ColdHall = { Name = "The Cold Room", At = { -144, 142 }, Size = { 64, 60 }, Top = 24 },
+	Park = { Name = "Stone Table Park", At = { 0, 152 }, Size = { 144, 80 }, Top = 5, Open = true },
+	Training = { Name = "The Practice Bays", At = { 152, 152 }, Size = { 80, 80 }, Top = 0, Open = true },
+
+	CardIndex = { Name = "The Card Index", At = { -270, -270 }, Size = { 76, 76 }, Top = 72 },
+	Radio = { Name = "The Radio", At = { -152, -270 }, Size = { 80, 76 }, Top = 40 },
+	TeaTin = { Name = "The Tea Tin", At = { -44, -270 }, Size = { 56, 76 }, Top = 56 },
+	TissueBox = { Name = "The Tissue Box", At = { 44, -270 }, Size = { 56, 76 }, Top = 24 },
+	Typewriter = { Name = "The Typewriter", At = { 152, -270 }, Size = { 80, 76 }, Top = 24 },
+	ChessComputer = { Name = "The Chess Computer", At = { 270, -152 }, Size = { 76, 80 }, Top = 32, Turn = -90 },
+	TrophyCase = { Name = "The Second Place Case", At = { 270, -44 }, Size = { 76, 56 }, Top = 40, Turn = -90 },
+	Globe = { Name = "The Globe", At = { 270, 44 }, Size = { 76, 56 }, Top = 16, Turn = -90 },
+	Suitcase = { Name = "The Suitcase", At = { 270, 152 }, Size = { 76, 80 }, Top = 40, Turn = -90 },
+	BiscuitTin = { Name = "The Biscuit Tin", At = { 270, 270 }, Size = { 76, 76 }, Top = 32, Turn = 180 },
+	Printer = { Name = "The Pairings Printer", At = { 152, 270 }, Size = { 80, 76 }, Top = 40, Turn = 180 },
+	ShoeBox = { Name = "The Shoebox", At = { 44, 270 }, Size = { 56, 76 }, Top = 32, Turn = 180 },
+	CashBox = { Name = "The Prize Fund", At = { -44, 270 }, Size = { 56, 76 }, Top = 40, Turn = 180 },
+	Camera = { Name = "The Fair Play Camera", At = { -152, 270 }, Size = { 80, 76 }, Top = 48, Turn = 180 },
+	DigitalClock = { Name = "The Digital Clock", At = { -270, 152 }, Size = { 76, 80 }, Top = 40, Turn = 90 },
+	PencilPot = { Name = "The Pencil Pot", At = { -270, -44 }, Size = { 76, 56 }, Top = 48, Turn = 90 },
+	Encyclopedia = { Name = "The Encyclopedia", At = { -270, -152 }, Size = { 76, 80 }, Top = 56, Turn = 90 },
 } :: { [string]: District }
+
+-- Rulers over the streets, from roof to roof: whoever is up there can stay up there. From and To: x, z; Y: where the feet are.
+Place.Spans = {
+	Width = 9,
+	All = {
+		{ From = { -152, -171 }, To = { -152, -233 }, Y = 36 }, -- the Playing Hall, the Radio
+		{ From = { -258, -113 }, To = { -258, -67 }, Y = 48 }, -- the Encyclopedia, the Pencil Pot
+		{ From = { 71, -262 }, To = { 113, -262 }, Y = 24 }, -- the Tissue Box, the Typewriter
+		{ From = { 258, 191 }, To = { 258, 233 }, Y = 32 }, -- the Suitcase, the Biscuit Tin
+		{ From = { 233, 262 }, To = { 191, 262 }, Y = 32 }, -- the Biscuit Tin, the Printer
+		{ From = { 113, 262 }, To = { 71, 262 }, Y = 32 }, -- the Printer, the Shoebox
+		{ From = { 17, 262 }, To = { -17, 262 }, Y = 32 }, -- the Shoebox, the Prize Fund
+		{ From = { -71, 262 }, To = { -113, 262 }, Y = 40 }, -- the Prize Fund, the Camera
+	},
+}
 
 Place.Board = {
 	Squares = 8,
@@ -64,42 +111,43 @@ Place.Board = {
 }
 
 -- Flagfall Tower: a terrace around the clock, its roof, the dials. The pendulum hangs in the gate below.
-Place.Tower = { Terrace = 40, Roof = 56, DialWidth = 12.6 }
-Place.Ribbon = { Height = 24, Width = 8 } -- from the highest book to the roof of the Playing Hall
+Place.Tower = { Terrace = 40, Roof = 56, DialWidth = 12.6, King = 38 } -- King: the one on top, over the bell
+Place.Ribbon = { Height = 36, Width = 8 } -- from the highest book to the roof of the Playing Hall
 -- Four rooks as tall as a door is wide look in at the Board from the corners of the houses. The crooked one is a secret; it leans
 -- to the south, and from there one has to be able to hit it.
 Place.CornerRooks = {
 	Height = 12,
-	At = { { -81, -109 }, { 84, -117 }, { 147, 67 }, { -118, 52 } },
+	At = { { -34, -118 }, { 34, -118 }, { 122, -64 }, { -120, 58 } },
 	Crooked = 4,
 }
 
 -- Stone Table Park: the bandstand on its low hill, and the largest stone table, at the rim west of the lawn.
-Place.Park = { Stage = { 0, 176 }, StageHeight = 5, StageWidth = 40, Table = { -92, 188 }, TableHeight = 3.8 }
+Place.Park = { Stage = { 0, 150 }, StageHeight = 5, StageWidth = 40, Table = { -92, 326 }, TableHeight = 3.8 }
 
-Place.ColdRoom = { Table = -14 } -- where its one table stands: studs from the middle of the room along z
+Place.ColdRoom = { Table = -22 } -- where its one table stands: studs from the middle of the room along z
 
 -- The secret room under the largest stone table: middle of its floor, inner size.
-Place.Drawer = { At = { -92, -18, 188 }, Size = { 22, 11, 16 } }
+Place.Drawer = { At = { -92, -18, 326 }, Size = { 22, 11, 16 } }
 
--- The Rook Express: a tram shaped like a rook on a straight line along z. Its line is the one dangerous street, at the rim.
+-- The Rook Express: a tram shaped like a rook on a straight line along z. It goes along the Back Street in the east, right through the town.
 Place.Express = {
-	X = 186,
+	X = 212,
 	HalfWidth = 6,
 	Height = 14,
 	Length = 30,
 	Tunnel = 40, -- how far it goes on behind the rim
-	FromZ = -204,
-	ToZ = 204,
+	FromZ = -340,
+	ToZ = 340,
 	EverySeconds = 45,
 	WarnSeconds = 3, -- bell, and the rails light up
 	Speed = 90,
 	Damage = 25,
 	Launch = { Distance = 40, Height = 14 },
-	Stations = { { 174, 100 }, { 174, -100 } },
+	Stations = { { 199, 152 }, { 199, -144 } },
+	Bridge = 32, -- over each stop, from roof to roof: feet up there,
 }
 
--- The Bishop Line: one hall under the whole table, from rim to rim, with a track along x through its middle and one train that
+-- The Bishop Line: one hall under the middle of the table, with a track along x through its middle and one train that
 -- comes through every once in a while (docs/v3/MAP.md, section 10). Boxes are { from x, from z, to x, to z }. How the
 -- stairs run is worked out in Core/WaysDown.
 export type Entrance = {
@@ -126,9 +174,9 @@ Place.Subway = {
 	-- way, and on to the hall. On the street each is a matchbox sleeve against the wall of a house, a step to its roof.
 	Entrances = {
 		{ Street = { -116, -60 }, Way = { -1, 0 }, Leads = "Opening Theory" },
-		{ Street = { 112, 67 }, Way = { 1, 0 }, Leads = "Rotunda, Practice Bays" },
-		{ Street = { 84, -152 }, Way = { 0, 1 }, Walled = true, Leads = "Studio Row, Flagfall" },
-		{ Street = { -116, 155 }, Way = { -1, 0 }, Turn = { 0, -1 }, Leads = "The Cold Room" },
+		{ Street = { 116, 62 }, Way = { 1, 0 }, Leads = "Rotunda, Practice Bays" },
+		{ Street = { 56, -152 }, Way = { 0, 1 }, Walled = true, Leads = "Studio Row, Flagfall" },
+		{ Street = { -116, 182 }, Way = { -1, 0 }, Turn = { 0, -1 }, Leads = "The Cold Room" },
 	} :: { Entrance },
 	-- Rise and Tread of one step. Open: how much of the run has sky over it; Covered: how far the walls go down with it where
 	-- the stairs hang in the hall; Headroom: over the steps, where they run through the table.
@@ -161,34 +209,34 @@ Place.Subway = {
 
 -- Feet of the spawn points, all looking at the middle.
 Place.Spawns = {
-	{ -48, -150 },
-	{ 52, -150 },
-	{ 104, -92 },
-	{ 156, -76 },
-	{ 140, 38 },
-	{ 128, 96 },
-	{ 73, 176 },
-	{ -88, 164 },
-	{ -96, 104 },
-	{ -150, 78 },
-	{ -160, -90 },
-	{ -104, -84 },
+	{ -92, -150 },
+	{ 92, -150 },
+	{ -160, -92 },
+	{ 160, -92 },
+	{ -150, 88 },
+	{ 150, 88 },
+	{ 92, 150 },
+	{ -92, 150 },
+	{ -66, -164 },
+	{ 66, 164 },
+	{ -104, 20 },
+	{ 104, -20 },
 }
 Place.FirstSpawn = { 0, 60 } -- the very first time: on the first rank, tower straight ahead
 
 Place.Training = {
 	-- Four bays with a dummy each; a sparring partner waits in the last one.
 	Bays = {
-		{ At = { 104, 132 }, Dummy = "Stand" },
-		{ At = { 152, 132 }, Dummy = "Block" },
-		{ At = { 104, 168 }, Dummy = "Hit back" },
-		{ At = { 152, 168 }, Dummy = "Sparring" },
+		{ At = { 132, 132 }, Dummy = "Stand" },
+		{ At = { 172, 132 }, Dummy = "Block" },
+		{ At = { 132, 172 }, Dummy = "Hit back" },
+		{ At = { 172, 172 }, Dummy = "Sparring" },
 	},
-	BaySize = { 44, 34 },
+	BaySize = { 38, 38 },
 }
 Place.BoardDummy = { 8, -56 } -- the lone king that everybody hits first: at home on e8, so that the middle is empty
 
-Place.DuelBoards = { First = { 1500, 60, 0 }, Apart = 260, Size = 96, WallHeight = 60, StartApart = 36 }
+Place.DuelBoards = { First = { 2600, 60, 0 }, Apart = 260, Size = 96, WallHeight = 60, StartApart = 36 }
 Place.DomainSlots = { First = { -900, 1200, 0 }, Apart = 600, FloorRadius = 60, WallHeight = 80 }
 
 Place.Breakables = { ReturnSeconds = 25, WarnBeforeReturnSeconds = 1.5 }
@@ -218,7 +266,8 @@ Place.Sections = {
 	CafeRoof = { Least = 2 },
 	CreakSeconds = 0.8,
 } :: { [string]: any }
-Place.Craters = { Seconds = 16, Most = 14, Apart = 5, Radius = { 3.2, 5.5, 9 } }
+-- Radius: of a body that lands, of a big skill, of a domain. Only drawn: the floor stays flat to walk on.
+Place.Craters = { Seconds = 18, Most = 14, Apart = 6, Radius = { 4, 7.5, 12 } }
 -- Pawns that stand about to be thrown. At the corners of the houses, three on the platforms of the subway.
 -- x, z, and the height of the floor if it isn't the table.
 Place.Throwables = {
@@ -231,18 +280,21 @@ Place.Throwables = {
 	CarrySpeed = 0.5, -- of the usual: a slow walk, no sprint
 	Height = 4,
 	At = {
-		{ -70, -114 },
-		{ 70, -124 },
-		{ 109, -30 },
-		{ 109, 14 },
-		{ 108, 82 },
-		{ -109, 50 },
-		{ -109, -73 },
-		{ -109, 97 },
-		{ -28, 111 },
-		{ 28, 111 },
-		{ -26, -120 },
-		{ 25, -122 },
+		{ -66, -118 },
+		{ -30, -186 },
+		{ 70, -186 },
+		{ 118, -46 },
+		{ 118, 30 },
+		{ -176, -62 },
+		{ -118, 188 },
+		{ -66, 118 },
+		{ 66, 118 },
+		{ -240, 24 },
+		{ -300, 64 },
+		{ 240, -240 },
+		{ 300, -300 },
+		{ -240, 240 },
+		{ -300, 240 },
 		{ -100, -26, -60 },
 		{ 20, 27, -60 },
 		{ 120, -26, -60 },
@@ -303,7 +355,7 @@ Place.ColdLight = { ReadSeconds = 6 } -- how long one has to look at the writing
 -- A pawn's walk over the Board: from one edge to the other in one file, no faster than a pawn.
 Place.Promotion = { LeastSeconds = 5, MostSeconds = 40 }
 -- Small scenes in quiet corners. BackSeconds: how long what was done to them lasts.
-Place.Riddles = { MateInOne = { -196, -194 }, Stalemate = { -69, 196 }, Resigned = { -196, 194 }, BackSeconds = 20 }
+Place.Riddles = { MateInOne = { -326, -324 }, Stalemate = { 92, 326 }, Resigned = { -324, 324 }, BackSeconds = 20 }
 
 Place.Secrets = {
 	"UnderTheTable",
@@ -324,7 +376,7 @@ Place.Budget = { Parts = 6000, InView = 2500, Lights = 24, ShadowLights = 2, Emi
 Place.FarDetail = {
 	StudsPerSide = 112,
 	Steps = { 40, 55, 75, 100, 135, 180, 240, 320 },
-	Always = 420, -- what may be seen from farther than this is never switched
+	Always = 480, -- what may be seen from farther than this is never switched
 	Cell = 32, -- studs: the cubes whose parts come and go together
 	Slack = 10,
 	Below = 50, -- from how far one looks down the stairs of the subway, or up them
@@ -332,6 +384,6 @@ Place.FarDetail = {
 	PerFrame = 400, -- parts that go; what comes near comes at once
 }
 
-Place.Streaming = { MinRadius = 192, TargetRadius = 640 }
+Place.Streaming = { MinRadius = 192, TargetRadius = 960 }
 
 return Place

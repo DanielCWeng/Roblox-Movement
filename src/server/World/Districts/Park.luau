@@ -1,8 +1,8 @@
 --!strict
 --[[
 	Stone Table Park: one lawn of felt, open to the Board. What stands on it stands at its edges: a low hill of coasters with a
-	bandstand in the south, two bottle-brush trees beside it, two pairs of dominoes like walls towards the avenue.
-	Under the large stone table at the rim is a hatch (SecretSystem).
+	bandstand, two bottle-brush trees behind it, two pairs of dominoes like walls towards the avenue.
+	The large stone table has been pushed away to the southern rim. Under it is a hatch (SecretSystem).
 ]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
@@ -24,11 +24,11 @@ local ROOF = 13 -- studs of air under the roof of the bandstand
 local POSTS = 6
 local STONE = "Ivory--"
 
-local TREES = { { -48, 188 }, { 48, 188 } }
+local TREES = { { -56, 178 }, { 56, 178 } }
 local TREE = 26
 -- X, Z: the middle of a pair; Dots of its two tiles, from above.
 local DOMINOES: { { X: number, Z: number, Dots: { { number } } } } =
-	{ { X = -46, Z = 115, Dots = { { 6, 4 }, { 1, 5 } } }, { X = 46, Z = 115, Dots = { { 3, 3 }, { 5, 2 } } } }
+	{ { X = -52, Z = 116, Dots = { { 6, 4 }, { 1, 5 } } }, { X = 52, Z = 116, Dots = { { 3, 3 }, { 5, 2 } } } }
 local DOMINO = 24
 
 local function lawn(bench: Bench)

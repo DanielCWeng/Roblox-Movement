@@ -39,7 +39,6 @@ Fight.Statuses = {
 	-- Acting hurts: the next attack, dash or block costs Damage and staggers. Walking and waiting are free.
 	Zugzwang = { Seconds = 2.5, Damage = 10, StaggerFrames = 20 },
 	Pinned = { Seconds = 1.2, SpeedMultiplier = 0.5 }, -- no dashes
-	Tilted = { Seconds = 5, DamageMultiplier = 0.8 },
 	Slowed = { Seconds = 2, SpeedMultiplier = 0.7 },
 	Misfire = { Seconds = 6, CooldownSeconds = 3 }, -- the next skill slips out of their hands
 	Traded = { Seconds = 5 }, -- one skill slot is locked. Never M1, dash or block.

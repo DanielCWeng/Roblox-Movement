@@ -76,7 +76,6 @@ export type Cast = {
 	Landed: { [Fighter]: string }, -- everybody touched so far and the outcome
 	Target: Fighter?, -- who the move is about: the one in the sights, later the first one hit. Facing "Target" looks at them
 	Instead: Cast?, -- the cast of the same fighter that this one cut short
-	Paid: { Health: number, Eval: number }, -- what it cost, for moves that give it back
 	Caught: Fighter?, -- an open counter caught this attacker
 	CaughtFamily: string?,
 

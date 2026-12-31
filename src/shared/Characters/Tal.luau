@@ -8,6 +8,7 @@ return Types.character({
 	Name = { Parody = "Night Magician", Real = "Mikhail Tal" },
 	Role = "Trickster",
 	Tagline = "Take it. Please. It's a present.",
+	Plays = "Leaves pieces around, calls them back.",
 	Difficulty = 4,
 	Health = 100,
 	Colors = { Main = { 236, 118, 46 }, Accent = { 244, 236, 208 }, Ink = { 14, 34, 32 } },
@@ -18,13 +19,12 @@ return Types.character({
 	},
 	Passive = {
 		Name = "Given Away",
-		Hint = "Skills leave a piece on the floor. Each one you've given makes you hit harder. None left? It costs health.",
+		Hint = "Every skill leaves a piece on the floor. The more of them lie around, the harder you hit. R calls them home.",
 		Params = {
 			Row = { "Pawn", "Knight", "Bishop", "Rook" }, -- given away in this order
 			PerPiece = 0.04, -- more damage for each one that isn't in his row
 			LiesSeconds = 16, -- then it is back in his row by itself
 			TakenSeconds = 12, -- the same for one that somebody has taken
-			Price = 5, -- health, when the row is empty; never the last of it
 			TakeRadius = 2.2,
 			TakeAfterSeconds = 0.8,
 			TakerHeals = 4, -- what whoever steps on one gets for it
@@ -71,6 +71,7 @@ return Types.character({
 	Moves = {
 		SmallPresent = {
 			Name = "A Small Present",
+			Does = "Throws a piece behind them",
 			Tag = "Present",
 			Hint = "Throws one of your pieces, in a box with a bow. It lands behind them, and it isn't gone for good.",
 			Kind = "Present",
@@ -93,6 +94,7 @@ return Types.character({
 		},
 		Hippo = {
 			Name = "Out of the Marsh",
+			Does = "Hippo from below, pulls in",
 			Tag = "The Hippo",
 			Hint = "The floor turns to mud under them, two ears, some bubbles, and then a whole hippopotamus. Pulls them to you.",
 			Kind = "Hippo",
@@ -128,6 +130,7 @@ return Types.character({
 		},
 		Vanish = {
 			Name = "Vanishing Trick",
+			Does = "Swap places with a piece",
 			Tag = "Vanish",
 			Hint = "Look at a piece on the floor: you're there, and the piece is here. No piece? A few steps ahead, and one stays.",
 			Kind = "Vanish",
@@ -156,6 +159,7 @@ return Types.character({
 		},
 		Stare = {
 			Name = "The Stare",
+			Does = "Holds whoever looks at you",
 			Hint = "His eyes light up. Whoever is looking his way is held. Look somewhere else and nothing happens at all.",
 			Kind = "Stare",
 			Startup = 32,
@@ -182,6 +186,7 @@ return Types.character({
 		},
 		ComeBack = {
 			Name = "They All Come Back",
+			Does = "All your pieces fly home",
 			Tag = "Come Back",
 			Hint = "Every piece you've left comes home, through whoever stands in between, and heals you a little.",
 			Kind = "ComeBack",
@@ -205,6 +210,7 @@ return Types.character({
 		},
 		QueenGoes = {
 			Name = "There Goes the Queen",
+			Does = "Huge throw, comes back",
 			Tag = "The Queen",
 			Hint = "The biggest piece there is, straight through everybody. A second later she wants to come home.",
 			Kind = "Present",
@@ -244,6 +250,7 @@ return Types.character({
 		},
 		HippoFamily = {
 			Name = "The Whole Family",
+			Does = "Three hippos in a line",
 			Tag = "Hippos",
 			Hint = "Three of them, one after the other, in a line from you to them. The little one comes last.",
 			Kind = "Hippo",
@@ -279,6 +286,7 @@ return Types.character({
 		},
 		NobodyThere = {
 			Name = "Nobody There",
+			Does = "Gone. The cape blows up",
 			Hint = "He's gone, and his cape is still standing there. Don't stand next to it.",
 			Kind = "Vanish",
 			Startup = 11,
@@ -318,6 +326,7 @@ return Types.character({
 		},
 		EverybodyLook = {
 			Name = "Everybody, Look",
+			Does = "Holds all who look",
 			Tag = "Look!",
 			Hint = "The same eyes, all the way round. It doesn't matter where you stand, only where you look.",
 			Kind = "Stare",
@@ -340,6 +349,7 @@ return Types.character({
 		},
 		WholeBoard = {
 			Name = "The Whole Board",
+			Does = "A ring of pieces flies home",
 			Tag = "Whole Board",
 			Hint = "Eight pieces in a wide ring, and all of them want to come home at once. Outside the ring nothing happens.",
 			Kind = "WholeBoard",

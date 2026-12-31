@@ -26,6 +26,7 @@ local Kit: FightTypes.Kit = {
 		PawnStorm = PawnStorm,
 		StormSurf = Bonjour.surfOrSink,
 		AlienGambit = Gambits.alien,
+		RideOff = Gambits.rideOff,
 		TractorBeam = Beam.run,
 		MartianGambit = Gambits.martian,
 		LoyalKnight = LoyalKnight.run,

@@ -51,9 +51,9 @@ return function(T)
 				"never two storms at once"
 			)
 		end)
-		T.it("the second press comes while the knight is still in the air and he still in the throw", function()
+		T.it("the second press counts from the wind-up on until the throw is over", function()
 			local move = Witty.Moves.AlienGambit
-			T.truthy(move.Again.From > move.Startup, "after the throw")
+			T.truthy(move.Again.From > 3, "one press is never both")
 			T.truthy(move.Again.To <= move.Startup + move.Active + move.Recovery, "before he may do something else")
 		end)
 	end)

@@ -39,9 +39,9 @@ local Write = require("./Kit/Write")
 local PAGE = "Characters"
 local PAWNS = 5
 local LESSON = -1 -- instead of the seconds a fight still lasts
-local HEAD = 122
+local HEAD = 142
 local HEAD_COMPACT = 92
-local HEAD_NARROW = 68
+local HEAD_NARROW = 88
 local THUMB = 44 -- smaller than this nobody hits with a thumb: then they stand in two rows
 local ROWED = 48 -- and may be this large
 local WIDEST = 104 -- on a large screen
@@ -162,15 +162,22 @@ local function header(face: Frame, character: any, width: number, shape: Shape.S
 			Size = UDim2.new(1, -110 - PAWNS * 22 - 26, 0, 20),
 		})
 	end
-	if narrow then
+	-- What to expect of them comes first; the joke is for whoever has the room.
+	Write.fit(face, character.Plays, 12, {
+		Name = "Plays",
+		TextSize = Look.Body,
+		Position = UDim2.fromOffset(16, if compact then 62 else 86),
+		Size = UDim2.new(1, -32, 0, 24),
+	})
+	if compact then
 		return
 	end
 	Write.fit(face, character.Tagline, 12, {
 		Name = "Tagline",
-		TextSize = Look.Body,
+		TextSize = Look.Small,
 		TextColor3 = "Quiet",
-		Position = UDim2.fromOffset(16, if compact then 64 else 88),
-		Size = UDim2.new(1, -32, 0, 24),
+		Position = UDim2.fromOffset(16, 110),
+		Size = UDim2.new(1, -32, 0, 22),
 	})
 end
 

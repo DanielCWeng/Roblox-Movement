@@ -78,10 +78,10 @@ function Props.card(kind: Mark, height: number, color: Color3?, bothSides: boole
 	return Build.model("Card", parts)
 end
 
--- A plain one for when there are many: a sheet and a stripe.
+-- A plain one for when there are many: a sheet and a stripe. Only the stripe glows, or a handful of them is a white blot.
 function Props.slip(height: number, color: Color3): Model
 	local parts: { BasePart } = {}
-	draw(parts, Vector3.new(0.68 * height, height, 0.05), CFrame.identity, Look.Paper, NEON)
+	draw(parts, Vector3.new(0.68 * height, height, 0.05), CFrame.identity, Look.Paper)
 	draw(parts, Vector3.new(0.46 * height, 0.2 * height, 0.08), CFrame.identity, color, NEON)
 	return Build.model("Slip", parts)
 end

@@ -25,6 +25,7 @@ return Types.character({
 	Name = { Parody = "Crown Taker", Real = "Judit Polgár" },
 	Role = "Attacker",
 	Tagline = "No quiet moves.",
+	Plays = "Swings on cords, cuts from behind.",
 	Difficulty = 4,
 	Health = 95,
 	Walk = 17.5,
@@ -93,6 +94,7 @@ return Types.character({
 	Moves = {
 		NoQuietMoves = {
 			Name = "No Quiet Moves",
+			Does = "Charges in, keeps punches",
 			Hint = "In on a cord, two cuts on the way, and your punches go on where they were.",
 			Kind = "NoQuietMoves",
 			Startup = 13,
@@ -116,6 +118,7 @@ return Types.character({
 		},
 		WallBreaker = {
 			Name = "Wall Breaker",
+			Does = "Charge through blocks, walls",
 			Hint = "Both cords, full speed, straight through blocks and walls. Step aside or parry.",
 			Kind = "WallBreaker",
 			Startup = 26,
@@ -145,6 +148,7 @@ return Types.character({
 		},
 		Hook = {
 			Name = "Hook",
+			Does = "Pull yourself there, or swing",
 			Hint = "Tap: the cord pulls you to them. Hold: it takes a wall or a roof, and you swing. Jump to fly off.",
 			Kind = "Hook",
 			Startup = 9,
@@ -213,6 +217,7 @@ return Types.character({
 		},
 		MindGame = {
 			Name = "Mind Game",
+			Does = "Fake dive, comes from behind",
 			Hint = "Looks like a dive and isn't. Whoever blocks or dashes has her behind them. Whoever stands still, hasn't.",
 			Kind = "MindGame",
 			Startup = 24,
@@ -244,6 +249,7 @@ return Types.character({
 		},
 		CrownOff = {
 			Name = "Off with the Crown",
+			Does = "Spinning cut, best from behind",
 			Tag = "The Crown",
 			Hint = "The spinning cut. From behind it takes nearly twice as much.",
 			Kind = "CrownOff",
@@ -293,6 +299,7 @@ return Types.character({
 		},
 		ThirteenRounds = {
 			Name = "Thirteen Rounds",
+			Does = "Six cuts from six sides",
 			Hint = "Six cuts from six sides, all in one breath. The last one throws.",
 			Kind = "ThirteenRounds",
 			Startup = 15,
@@ -322,6 +329,7 @@ return Types.character({
 		},
 		EveryWall = {
 			Name = "No Wall Holds",
+			Does = "Long charge, you steer it",
 			Hint = "The long way through everything. It turns with the camera and ends in a blow all around.",
 			Kind = "WallBreaker",
 			Cut = true,
@@ -360,6 +368,7 @@ return Types.character({
 		},
 		WholeStreet = {
 			Name = "The Whole Street",
+			Does = "Pull four to you, or swing",
 			Hint = "Tap: a cord for each of up to four, and they come to you. Hold: swing, four times in one jump.",
 			Kind = "Hook",
 			Startup = 14,
@@ -397,6 +406,7 @@ return Types.character({
 		},
 		WebOfThreats = {
 			Name = "Everything Is a Threat",
+			Does = "Whoever moves is caught",
 			Tag = "A Threat",
 			Hint = "Threads all over the floor, and then they snap shut on everybody who moves, blocks or dashes. Stand still.",
 			Kind = "WebOfThreats",
@@ -425,6 +435,7 @@ return Types.character({
 		},
 		CrownsOff = {
 			Name = "All the Crowns",
+			Does = "Spinning cuts all round",
 			Hint = "Three turns of both blades, all the way round. From behind still nearly twice as much.",
 			Kind = "CrownOff",
 			Startup = 14,

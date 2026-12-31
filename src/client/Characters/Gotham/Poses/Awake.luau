@@ -112,7 +112,7 @@ local DiscoveredAttack = clip(42, {
 	{ 42, PADS, "InOut" },
 }, { Contact = 19, Faces = { { 5, "Smug" }, { 18, "Grin" } } })
 
--- The pointer: wound up like a javelin, through their shadow into the floor.
+-- The pointer: wound up like a javelin, then level in front of him like a lance while he runs (19 to 35), and into the floor.
 local JAVELIN = {
 	Root = { 14, -68, 0, 0, -0.5, 0.2 },
 	Waist = { 14, -20, 0 },
@@ -131,14 +131,32 @@ local DRIVEN = {
 	LeftFoot = { -0.85, -1.45, 0, 0, 10 },
 	RightFoot = { 0.8, 1, 0, -46, 6 },
 }
-local ThePin = clip(38, {
+local LANCE = {
+	Root = { -30, -24, 0, 0, -0.55, -0.4 },
+	Waist = { -8, -10, 0 },
+	Look = { 4, 0, 0 },
+	RightHand = { 0.95, 3.3, -0.7, 1, 0, 0.8 },
+	LeftHand = { 0.35, 3.5, -1.9, -0.8, -0.5, 0.2 },
+	LeftLeg = { 84, 0, -4, -78, 10 },
+	RightLeg = { -40, 0, 6, -34, -40 },
+}
+local STRIDE = with(LANCE, {
+	Root = { -30, -18, 0, 0, -0.4, -0.4 },
+	LeftLeg = { -38, 0, -4, -40, -40 },
+	RightLeg = { 82, 0, 6, -80, 10 },
+})
+local ThePin = clip(49, {
 	{ 0, PADS },
 	{ 9, JAVELIN, "Out" },
-	{ 17, with(JAVELIN, { Root = { 18, -74, 0, 0, -0.4, 0.1 }, RightHand = { 1.4, 6, 1.15, 1, 0, 0.3 } }), "Linear" },
-	{ 21, DRIVEN, "In" },
-	{ 27, with(DRIVEN, { Root = { -46, 26, 0, 0, -1.05, -0.8 } }), "Out" },
-	{ 38, PADS, "InOut" },
-}, { Contact = 21, Faces = { { 9, "Smug" }, { 18, "Shout" }, { 30, "Calm" } } })
+	{ 15, with(JAVELIN, { Root = { 18, -74, 0, 0, -0.4, 0.1 }, RightHand = { 1.4, 6, 1.15, 1, 0, 0.3 } }), "Linear" },
+	{ 19, LANCE, "In" },
+	{ 23, STRIDE, "InOut" },
+	{ 27, LANCE, "InOut" },
+	{ 31, STRIDE, "InOut" },
+	{ 35, LANCE, "InOut" },
+	{ 39, DRIVEN, "In" },
+	{ 49, PADS, "InOut" },
+}, { Contact = 19, Faces = { { 9, "Smug" }, { 17, "Shout" }, { 42, "Calm" } } })
 
 return {
 	ChatStorm = ChatStorm,

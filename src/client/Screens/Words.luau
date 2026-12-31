@@ -91,7 +91,6 @@ Words.Refused = {
 Words.Status = {
 	Zugzwang = { Name = "Zugzwang", Hint = "Any move costs you. Stand still, or pay." },
 	Pinned = { Name = "Pinned", Hint = "You can't dash." },
-	Tilted = { Name = "Tilted", Hint = "Your blows are softer, for a moment." },
 	Slowed = { Name = "Slowed", Hint = "Your feet are heavy." },
 	Misfire = { Name = "Misfire", Hint = "Your next skill slips out of your hands." },
 	Traded = { Name = "Traded", Hint = "One of your skills is off the board." },

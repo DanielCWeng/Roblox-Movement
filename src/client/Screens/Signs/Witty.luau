@@ -54,6 +54,19 @@ xx.xx..xx.xx]],
 ....oo..oo..
 ....oo..oo..
 ............]],
+	RideOff = [[
+.......xx...
+......xxxx..
+.......xx...
+....o.xxxx..
+...ooooooo..
+..oo.oooooo.
+.oooooooooo.
+.ooo.oooooo.
+....oooooo..
+....oo..oo..
+....oo..oo..
+............]],
 	TractorBeam = [[
 ....oooo....
 ..oooooooo..

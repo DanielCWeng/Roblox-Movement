@@ -69,8 +69,4 @@ function FightsOn.parryFrames(fighter: Fighter): number
 	return Lamps.parry(rulesOf(fighter), Config.Feel.Parry.WindowFrames, FightsOn.lamps(fighter))
 end
 
-function FightsOn.countFrames(fighter: Fighter, usual: number): number
-	return Lamps.count(rulesOf(fighter), usual, FightsOn.lamps(fighter))
-end
-
 return FightsOn

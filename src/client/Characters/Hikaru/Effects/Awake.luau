@@ -9,6 +9,7 @@ local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
 local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
+local Pool = require("../../../Fx/Pool")
 local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
@@ -44,6 +45,52 @@ local function arrowStorm(cue: Cue)
 	end
 end
 
+-- All of them together: one arrow as thick as a door, with a white middle. It is there at once, stays, and closes to a line.
+local THICK, CORE, HEAD, BEAM_UP = 6, 2, 2.4, 2.6 -- studs
+local SHELL_FROM = 5 -- studs in front of him: nearer it would stand between him and what he looks at
+local POINT = 9 -- studs that its point is ahead of the beam
+local FLIES, STAYS = 0.12, 0.62 -- shares of its time, until it has arrived and until it closes
+local SECONDS = 0.55
+local AHEAD = 4 -- frames before the hit: the hit stops him, and the arrow has to be there for it
+
+local function hugeArrow(at: CFrame, length: number)
+	local function tube(color: Color3, transparency: number): BasePart
+		local look = { Color = color, Material = Enum.Material.Neon, Transparency = transparency }
+		return Pool.take("Cylinder", Vector3.one * 0.1, Pool.Away, look)
+	end
+	local shell, core = tube(MINT, 0.62), tube(PAPER, 0)
+	local front = Look.arrow(AMBER)
+	Timeline.add(SECONDS, function(t)
+		local long = length * math.min(1, t / FLIES)
+		local open = 1 - math.clamp((t - STAYS) / (1 - STAYS), 0, 1) ^ 2
+		local pulse = 1 + 0.08 * math.sin(t * 60)
+		for part, thick in { [shell] = THICK * open * pulse, [core] = CORE * open } :: { [BasePart]: number } do
+			local from = if part == shell then math.min(SHELL_FROM, long - 0.1) else 0
+			part.Size = Vector3.new(long - from, math.max(0.05, thick), math.max(0.05, thick))
+			part.CFrame = at * CFrame.new(0, 0, -(long + from) / 2) * CFrame.Angles(0, math.pi / 2, 0)
+		end
+		front.Place(
+			(at * CFrame.new(0, 0, POINT - long)).Position,
+			(at * CFrame.new(0, 0, -long - POINT)).Position,
+			HEAD * open
+		)
+	end, function()
+		Pool.give(shell)
+		Pool.give(core)
+		front.Give()
+	end)
+	for share = 0.1, 1, 0.15 do
+		local on = at * CFrame.new(0, 0, -length * share)
+		Fx.ring(
+			CFrame.lookAlong(on.Position, at.LookVector),
+			12,
+			0.3 + 0.2 * share,
+			if share < 0.5 then MINT else AMBER
+		)
+		Fx.dust(on.Position - Vector3.new(0, BEAM_UP, 0), 7)
+	end
+end
+
 -- Chalk on the floor first, one after the other; then each of them goes off in the same order.
 local function arrowFan(cue: Cue)
 	local params: any = cue.Move and cue.Move.Params
@@ -64,7 +111,11 @@ local function arrowFan(cue: Cue)
 			Fx.arrow(from, to, 0.55, fires - born + 0.1, color)
 		end)
 	end
-	cue:Wait(warn)
+	cue:Wait(warn - AHEAD)
+	hugeArrow(floor * CFrame.new(0, BEAM_UP, -2), length - 2)
+	if cue.Mine then
+		Fx.speedLines(0.5, 0.35)
+	end
 	for index = 1, count do
 		local way = (floor * CFrame.Angles(0, ArrowFan.turn(index, count, params.Degrees), 0)).LookVector
 		local from = floor.Position + way * 2 + Vector3.new(0, 1.7, 0)

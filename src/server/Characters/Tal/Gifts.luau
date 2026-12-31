@@ -24,7 +24,6 @@ type State = { Row: GiftRow.Row, Lying: { [Piece]: Lying }, Arena: string, NextL
 
 local LOOK_EVERY = 0.1 -- seconds
 local LOW = { Radius = 0.1, Height = 0.4 } -- nothing that flies past is stopped by them
-local PRICE = "Present" -- the word for the K.O. list
 
 local Gifts = {}
 
@@ -99,16 +98,10 @@ function Gifts.pickUp(fighter: Fighter, piece: Piece): Lying?
 	return lying
 end
 
--- Out of the row. An empty row costs him, except in his bright year and in his own forest, where there is always one more.
+-- Out of the row. When it is empty, the one that has been away longest is given a second time.
 function Gifts.give(fighter: Fighter): Piece
-	local state, rules = stateOf(fighter), rulesOf(fighter)
+	local state = stateOf(fighter)
 	local before = GiftRow.isEmpty(state.Row)
-	if before then
-		local free = Awakenings.isAwake(fighter) or fighter.Memory.InForest
-		if not free then
-			Hits.hurt(fighter, rules.Price, PRICE, false)
-		end
-	end
 	local old = table.clone(state.Row.Out)
 	local piece = GiftRow.give(state.Row, Fighters.time(fighter))
 	if old[piece.Index] then

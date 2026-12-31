@@ -316,22 +316,41 @@ end
 -- The Pin
 ------------------------------------------------------------------------------------------------
 
+local RUN_SQUARE = 4 -- studs
+
 local function thePin(cue: Cue)
 	local body = cue.Body
 	local pin = Pointer()
 	pin.Parent = workspace:FindFirstChild("Effects")
 	cue.Maid:Add(pin)
-	local stop = Hands.draw(body, 38, function(frame)
+	local last = Hands.feet(body)
+	local dark = false
+	local stop = Hands.draw(body, 49, function(frame)
 		local look = flat(body.Root.CFrame.LookVector)
 		local hand = Hands.at(body, "Right")
-		local down = math.clamp((frame - 17) / 4, 0, 1)
+		local down = math.clamp((frame - 35) / 4, 0, 1)
 		local grown = math.clamp(frame / 7, 0, 1)
 		local aim = (look + Vector3.new(0, -0.05 - 1.5 * down, 0)).Unit
 		pin:PivotTo(if grown > 0.2 then CFrame.lookAlong(hand, aim) * CFrame.new(0, 0, -1.2 * down) else HIDDEN)
+		-- The line he runs down is drawn behind him, dark and light like the board's.
+		local feet = Hands.feet(body)
+		if frame >= 19 and frame <= 36 and (feet - last).Magnitude >= RUN_SQUARE then
+			last = feet
+			dark = not dark
+			local at = CFrame.lookAlong(feet, look) * CFrame.new(0, 0.05, RUN_SQUARE / 2)
+			Fx.square(at, RUN_SQUARE - 0.4, 0.1, if dark then BRASS else IVORY, { Hold = 0.5 })
+			Fx.dust(feet, 2)
+		elseif frame < 19 then
+			last = feet
+		end
 	end)
 	cue.Maid:Add(stop)
-	cue:Wait(14)
+	cue:Wait(17)
 	Fx.trail(Hands.limb(body, "RightHand"), Vector3.new(0, -0.6, 0), Vector3.new(0, 0.6, 0), BRASS, 0.18, cue.Maid)
+	Fx.streaks(body.Root.CFrame * CFrame.new(0, 0, -2), 8, 12, BRASS)
+	if cue.Mine then
+		Fx.speedLines(0.6, 0.25)
+	end
 end
 
 local function thePinHit(cue: Cue)

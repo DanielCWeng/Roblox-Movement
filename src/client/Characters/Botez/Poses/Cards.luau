@@ -43,7 +43,7 @@ local CardTrick = clip(32, {
 }, { Contact = 13, Faces = { { 0, "Smug" }, { 12, "Fierce" }, { 22, "Smug" } } })
 
 ------------------------------------------------------------------------------------------------
--- The Bluff: until frame 34 both plays look the same, whatever the sign says
+-- The Bluff: until frame 34 both plays look the same; only the sign says which it is
 ------------------------------------------------------------------------------------------------
 
 local SHOWS = {

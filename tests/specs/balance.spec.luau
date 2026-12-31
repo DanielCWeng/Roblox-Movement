@@ -12,7 +12,7 @@ local Roster = require("../Roster")
 local WORTH = {
 	Gotham = { EnPassant = 14, CounterGambit = 12, Takeback = 2 },
 	Witty = { PawnStorm = 11, TractorBeam = 11, LoyalKnight = 17, Bonjour = 6 },
-	Magnus = { Trade = 15, KingWalk = 13, Squeeze = 13, MatterOfPrinciple = 6 },
+	Magnus = { Trade = 11, KingWalk = 15, Squeeze = 13, MatterOfPrinciple = 6 },
 	Hikaru = { Takes = 12, Premove = 6 },
 	Fischer = { TheQueen = 15, BackRoom = 9, SwapPiece = 1.5, BestByTest = 11 },
 	Niemann = { FlickedPawn = 10, FoldingBoards = 12, SpeaksForItself = 12, GrandEntrance = 14, NoComment = 8 },

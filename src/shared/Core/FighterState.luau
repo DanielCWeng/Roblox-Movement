@@ -99,13 +99,6 @@ function FighterState.takeNonLethalDamage(s: State, amount: number): number
 	return dealt
 end
 
--- Self-inflicted HP cost (e.g. THE ROOOOK!). Never kills: leaves at least `minRemaining`.
-function FighterState.payHealth(s: State, amount: number, minRemaining: number): number
-	local paid = math.max(0, math.min(amount, s.hp - minRemaining))
-	s.hp -= paid
-	return paid
-end
-
 ------------------------------------------------------------------------------------------------
 -- I-frames
 ------------------------------------------------------------------------------------------------

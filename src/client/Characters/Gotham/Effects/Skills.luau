@@ -11,10 +11,11 @@ local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Ink = require("../../../Fx/Ink")
 local Paper = require("../../../Fx/Paper")
-local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
+local Pieces = require("../../../Model/Pieces")
 local Pool = require("../../../Fx/Pool")
 local Rook = require("../Rook")
 local Sounds = require("../../../Sound/Sounds")
+local Timeline = require("../../../Fx/Timeline")
 local Words = require("../../../Screens/Words")
 
 type Cue = ClientTypes.Cue
@@ -47,41 +48,44 @@ end
 -- Knight Fork
 ------------------------------------------------------------------------------------------------
 
--- The L: two squares ahead and one across, as long as the leap is.
+local FISTS = { 15, 20, 24, 28, 32, 36 } -- frames of the pose, left and right in turn; the fork itself is at 44
+
+-- The L on the floor: two squares ahead, the way he comes, and one across under whoever is being hit.
 local function knightFork(cue: Cue)
 	local body = cue.Body
 	local from = Hands.feet(body) + Vector3.new(0, 0.3, 0)
 	local look = flat(body.Root.CFrame.LookVector)
 	local right = look:Cross(Vector3.yAxis)
-	local leap = (cue.Move and cue.Move.Motion and cue.Move.Motion[1]) :: any
+	local rush = (cue.Move and cue.Move.Motion and cue.Move.Motion[1]) :: any
 	local ahead = cue.Victim and (cue.Victim.Root.Position - body.Root.Position):Dot(look)
-	leap = Paths.leap(leap, 1, ahead)
-	local step, across = leap.Distance / 2, leap.Side
-	local function light(at: Vector3, wide: number, long: number, hold: number)
-		Fx.square(CFrame.lookAlong(at, look), wide - 0.4, 0.1, BRASS, { Depth = long - 0.4, Hold = hold })
+	local step = math.clamp(ahead or rush.Distance, 8, rush.Distance) / 2
+	local function light(at: Vector3, hold: number)
+		Fx.square(CFrame.lookAlong(at, look), step - 0.4, 0.1, BRASS, { Hold = hold })
 	end
-	light(from + look * step, across, step, 0.35)
-	cue:Wait(3)
-	light(from + look * step * 2, across, step, 0.45)
-	Fx.dust(from, 3)
-	cue:Wait(3)
-	-- Which side he jumps to is his choice: seen from the first step across.
-	local moved = (body.Root.Position - from):Dot(right)
-	local corner = from + look * step * 2
-	local aside = right * (if moved >= 0 then across else -across)
-	light(corner + aside, across, step, 0.55)
-	Fx.arrow(corner, corner + aside, 0.9, 0.5, IVORY)
-	cue:Wait(5)
-	ribbon(cue, { "LeftHand" }, 1, BRASS)
-	cue:Wait(7)
-	ribbon(cue, { "RightHand" }, 1, BRASS)
-	Fx.dust(Hands.feet(body), 2)
-	cue:Wait(6)
+	light(from + look * step * 0.5, 0.3)
+	Fx.dust(from, 4)
+	ribbon(cue, { "LeftHand", "RightHand" }, 0.9, BRASS)
+	cue:Wait(4)
+	light(from + look * step * 1.5, 0.4)
+	cue:Wait(4)
+	local corner = from + look * step * 1.5
+	light(corner + right * step, 0.7)
+	Fx.arrow(corner, corner + right * step, 0.9, 0.6, IVORY)
+	local at = 8
+	for i, frame in FISTS do
+		cue:Wait(frame - at)
+		at = frame
+		local side = if i % 2 == 1 then -1 else 1
+		Fx.streaks(body.Root.CFrame * CFrame.new(0.5 * side, 0.9 + 0.35 * (i % 3), -1.6), 2, 5, BRASS)
+	end
+	cue:Wait(44 - at)
 	-- Both fists apart: two prongs.
-	local at = body.Root.CFrame
+	local front = body.Root.CFrame
 	for prong = -1, 1, 2 do
-		Fx.streaks(at * CFrame.new(0.8 * prong, 1, -2) * CFrame.Angles(0, math.rad(-14 * prong), 0), 3, 6, BRASS)
+		Fx.streaks(front * CFrame.new(0.8 * prong, 1, -2) * CFrame.Angles(0, math.rad(-14 * prong), 0), 4, 9, BRASS)
 	end
+	Fx.ring(front * CFrame.new(0, 0.8, -3), 9, 0.2, BRASS)
+	Fx.dust(Hands.feet(body), 3)
 end
 
 local function forkStomp(cue: Cue)
@@ -304,18 +308,53 @@ local function glint(cue: Cue)
 	cue.Maid:Add(stop)
 end
 
+local PAWN = 6.4 -- studs: taller than everybody it goes through
+
 local function enPassant(cue: Cue)
 	local body = cue.Body
-	local from = Hands.feet(body) + Vector3.new(0, 0.2, 0)
-	local look = flat(body.Root.CFrame.LookVector)
-	local right = look:Cross(Vector3.yAxis)
-	-- The two captures a pawn has.
-	for side = -1, 1, 2 do
-		Fx.arrow(from + look, from + look * 8 + right * side * 5.5, 0.55, 0.45, if side < 0 then IVORY else BRASS)
-	end
+	task.spawn(glint, cue)
+	cue:Wait(21)
+	ribbon(cue, { "RightHand" }, 1.4, BRASS)
+	Fx.dust(Hands.feet(body), 3)
 	cue:Wait(4)
-	ribbon(cue, { "RightHand" }, 1.2, BRASS)
-	glint(cue)
+	Fx.streaks(body.Root.CFrame * CFrame.new(0, 0.8, -2), 5, 9, BRASS)
+end
+
+-- The second blow is a pawn of light. It comes from behind him, takes whoever he hit in passing, and is gone.
+local function enPassantPawn(cue: Cue)
+	local body = cue.Body
+	local seconds = (cue.Data.Frames or 9) / 60
+	local look = flat(body.Root.CFrame.LookVector)
+	local feet = Hands.feet(body)
+	local reach = if cue.Victim then (Hands.feet(cue.Victim) - feet):Dot(look) else 5
+	local pawn =
+		Pieces.piece("Pawn", PAWN, { Color = VIOLET, Trim = IVORY, Material = Enum.Material.Neon, Detail = 0.5 })
+	pawn.Parent = workspace:FindFirstChild("Effects")
+	local from = CFrame.lookAlong(feet - look * 4, look)
+	local way = reach + 4
+	local met = false
+	local before = from
+	cue.Maid:Add(Timeline.add(seconds * 1.7, function(t)
+		local gone = t * 1.7 -- 1 when it reaches them
+		local at = from * CFrame.new(0, 0, -way * gone * gone) * CFrame.Angles(math.rad(-16 * gone), 0, 0)
+		pawn:PivotTo(at)
+		if (at.Position - before.Position).Magnitude > 2 then
+			Fx.streaks(CFrame.lookAlong(at.Position + Vector3.new(0, PAWN * 0.6, 0), -look), 2, 6, VIOLET)
+			before = at
+		end
+		if gone >= 1 and not met then
+			met = true
+			local chest = at.Position + Vector3.new(0, 3, 0)
+			Fx.ring(CFrame.lookAlong(chest, look), 13, 0.24, VIOLET)
+			Fx.streaks(CFrame.lookAlong(chest, look), 10, 14, IVORY)
+			Fx.square(CFrame.lookAlong(at.Position + Vector3.new(0, 0.1, 0), look), 6, 0.05, VIOLET, { Hold = 0.4 })
+		end
+	end, function()
+		Fx.squares(pawn:GetPivot() * CFrame.new(0, PAWN / 2, 0), 14, 14, VIOLET)
+		pawn:Destroy()
+	end))
+	Sounds.play("PawnPasses", feet, { Character = "Gotham" })
+	cue:Wait(math.ceil(seconds * 1.7 * 60) + 2)
 end
 
 local function stunner(cue: Cue)
@@ -414,6 +453,7 @@ return {
 	RookThrowShot = flying(ROOK, 13),
 	RookThrowShotEnd = rookThrowEnd,
 	EnPassant = enPassant,
+	EnPassantPawn = enPassantPawn,
 	Stunner = stunner,
 	StunnerCount = stunnerCount,
 	CounterGambit = counterGambit,

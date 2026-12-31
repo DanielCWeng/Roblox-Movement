@@ -39,18 +39,12 @@ local function show(fighter: Fighter, victim: Fighter, count: number)
 	})
 end
 
--- What one blow counts. Holding somebody is not yet a hit, and the last small advantage of a Squeeze is a big one.
+-- What one blow counts. Holding somebody is not yet a hit.
 local function worth(fighter: Fighter, blow: Blow): number
 	if blow.Damage <= 0 or not (blow.Outcome == "Hit" or blow.Outcome == "GuardBreak") then
 		return 0
 	end
-	local threats = if Awakenings.isAwake(fighter) then AWAKE.ThreatsPerHit else 1
-	local cast, move = blow.Cast, blow.Move
-	local extra = move and move.Params and move.Params.LastHitThreats
-	if cast and move and extra and cast:Frame() > move.Startup + move.Active - 2 * (move.Every or 0) then
-		threats += extra
-	end
-	return threats
+	return if Awakenings.isAwake(fighter) then AWAKE.ThreatsPerHit else 1
 end
 
 function TenThreats.count(fighter: Fighter, blow: Blow)

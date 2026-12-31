@@ -123,7 +123,8 @@ end
 -- Ride the Knight
 ------------------------------------------------------------------------------------------------
 
-local SADDLE = CFrame.new(0, -0.35, 0.9) -- where it runs, seen from the floor under him
+local RIDDEN = 6.4 -- studs: the head has to show in front of him
+local SADDLE = CFrame.new(0, -0.9, -1.1) -- where it runs, seen from the floor under him
 
 local function rides(cue: Cue)
 	local body = cue.Body
@@ -133,7 +134,7 @@ local function rides(cue: Cue)
 	end
 	local to: Vector3 = cue.Data.At.Position
 	local frames, fuse = cue.Data.Frames, cue.Data.Fuse
-	local steed = Steed.new(Given.Height + 0.4)
+	local steed = Steed.new(RIDDEN)
 	local heard = { 0 }
 	local at = body.Root.CFrame
 	local last = Hands.feet(body)

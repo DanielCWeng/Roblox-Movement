@@ -34,7 +34,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 
 **Character select** (from the menu, the K.O. card, a bust in the Rotunda, or before a duel). Not during a fight: 5 s without a hit; in between the button counts down.
 - All of them stand side by side on a shelf in the light of the lamp, drawn as their figures. The chosen one steps forward, does its pose, says one line as subtitle.
-- Right: name, role, one sentence, difficulty in one to five pawns, the four skills + special + passive with sign, name, hint, labels. Pointing at a skill plays it on the figure (`MovePlayer.preview`). Tab "Awakened" shows the second kit.
+- Right: name, one short line on how it plays (`Plays`), difficulty in one to five pawns, the four skills + special + passive with sign, name and what it is for in a few words (`Does`); the hint and the labels of the one that is pointed at. Pointing at a skill plays it on the figure (`MovePlayer.preview`). Tab "Awakened" shows the second kit.
 - Below: your K.O.s and titles with them, their other costumes if owned.
 - **Fight** changes at once: in town you reappear at the nearest free spot; in a duel it counts for the next round.
 - Order: `Order` in each character's data file, from Rookie Coach on, who is the easiest to begin with. Nothing is locked, no "coming soon".

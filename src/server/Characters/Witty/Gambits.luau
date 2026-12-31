@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Gambits: the knights he gives away. Alien Gambit: thrown like a paper plane, it jumps where he aims, looks at them, and goes
-	off. Pressed again, he rides it there. Martian Gambit: the beam and a second knight meet in the middle.
+	off. Pressed again, or with R, he rides it there. Martian Gambit: the beam and a second knight meet in the middle.
 ]]
 
 local Aiming = require("./Aiming")
@@ -70,6 +70,19 @@ function Gambits.alien(cast: Cast)
 		cast:Wait(1)
 	end
 	cast:Finish()
+end
+
+-- R while he aims: the same knight, and he sits on it from the start.
+function Gambits.rideOff(cast: Cast)
+	local gambit = Characters.move("Witty", "AlienGambit")
+	local params = gambit.Params :: any
+	cast:Say("AlienGambit")
+	cast:Startup()
+	local at = Aiming.spot(cast, params.Range)
+	local blast = Blasts.after(cast, at, gambit.Hit :: any, params.FlightFrames + params.FuseFrames)
+	blast.MoveId = "AlienGambit"
+	Summons.sacrifice(cast.Fighter)
+	ride(cast, blast)
 end
 
 -- Five more from behind; for the kit's BeforeHit.

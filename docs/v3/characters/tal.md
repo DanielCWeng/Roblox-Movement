@@ -81,7 +81,7 @@ Everything else hangs on this, so it has to be understood in one minute.
    The little boxes over his buttons show it.
 2. **A piece on the floor is his.** He can stand where it stands (3), and he can call it back through people (R). After 16 s it comes home by itself.
 3. **It is yours too:** step on one and you have it. 4 health for you, and it stays away from him for 12 s. He gets nothing for that one but the 4 %.
-4. **Row empty?** Then the oldest one goes again, and that costs him 5 health. Never his last. In his forest and while he is awakened it costs nothing.
+4. **Row empty?** Then the oldest one simply goes again.
 
 So he stands on 100 health like most and is a little stronger for as long as his things lie about in the street, which is exactly as long as others can
 pick them up.
@@ -128,7 +128,7 @@ pieces he has given away, as tall as houses. There are eyes.
 3. **One path leads out.** After 4 s the trees step aside somewhere and a round of light lies at the end of a lit path, for 6 s. It is wide enough for one: whoever stands in it
    **alone** for 1.1 s is out, with 10 health for it. With two in it nothing happens, so everybody fights for it. Then it shuts and opens elsewhere.
 4. **He sees it 1.4 s before the others.** If it is he who walks out, everybody he leaves behind loses 14, and the forest is over.
-5. 18 seconds. When it opens everybody inside loses 5. In there his presents cost him no health.
+5. 18 seconds. When it opens everybody inside loses 5.
 
 From outside it is a cape as high as a house with nobody in it, and two eyes that look at whoever hits it.
 

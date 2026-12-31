@@ -129,7 +129,7 @@ local Cues: { [string]: (CFrame, Folder, { [string]: any }) -> () } = {
 			if body then
 				Look.column(body.Root.Position - Vector3.new(0, 3, 0), Look.Pink, 0.4)
 				Fx.star(body.Root.Position + Vector3.new(0, 1, 0), 5, Look.Paper)
-				Look.sound("OnBeat", body.Root)
+				Look.sound("FreezeCatches", body.Root)
 			end
 		end
 	end,

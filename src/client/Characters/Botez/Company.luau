@@ -2,11 +2,10 @@
 --[[
 	Company: the other sister in the fight, on every screen. The server moves her about as a minion; here she gets a body, and
 	what she is told becomes a pose. She is always the one who the fighter isn't: after a clap the two bodies only swap clothes,
-	so nobody ever sees a third one. Also the home of whatever is there as long as they are: the beat, and the two bars.
+	so nobody ever sees a third one. Also the home of whatever is there as long as they are: the two bars.
 ]]
 
 local Animator = require("../../Anim/Animator")
-local BeatRing = require("./BeatRing")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientTypes = require("../../ClientTypes")
 local Doubles = require("../../Scenes/Doubles")
@@ -77,9 +76,7 @@ local function put(cue: Cue, fights: boolean)
 	local body = cue.Body
 	local sister = Sister.new(body.Model, workspace:FindFirstChild("Effects") :: Instance, cue.Maid)
 	figures[body] = sister
-	local ring = BeatRing.new(body)
 	local showPlates = if fights then plates(cue, sister) else nil
-	cue.Maid:Add(ring.Give)
 	cue.Maid:Add(body.Model:GetAttributeChangedSignal("Style"):Connect(function()
 		sister.Model:SetAttribute("Style", Sister.other(body.Model))
 	end))
@@ -173,7 +170,6 @@ local function put(cue: Cue, fights: boolean)
 				Doubles.unhide(sister, "Company")
 			end
 		end
-		ring.Step()
 		if showPlates then
 			showPlates(not off)
 		end

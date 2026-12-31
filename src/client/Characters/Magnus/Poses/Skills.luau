@@ -2,7 +2,6 @@
 -- Table Slam, Trade, King Walk, Squeeze, Matter of Principle; and what those do who are held by him.
 
 local Clip = require("../../../Anim/Clip")
-local Gait = require("../../../Anim/Gait")
 local Posture = require("../../../Anim/Posture")
 local Slouch = require("./Slouch")
 
@@ -65,13 +64,13 @@ local REACHES = with(SLOUCH, {
 	LeftFoot = { -0.66, 0.75, 0, -14, 18 },
 	RightFoot = { 0.62, -0.8, 0, 0, -4 },
 })
-local Trade = clip(50, {
+local Trade = clip(42, {
 	{ 0, SLOUCH },
-	{ 14, with(REACHES, { Root = { 0, 8, 0, 0, -0.12, 0 }, RightHand = { 0.9, 4.3, -1.5, 1, -0.5, 0.2 } }), "InOut" },
-	{ 22, REACHES, "InOut" },
-	{ 30, with(REACHES, { Root = { -7, 22, 0, 0, -0.18, -0.35 } }), "Out" },
-	{ 50, SLOUCH, "InOut" },
-}, { Contact = 22, Face = "Calm" })
+	{ 9, with(REACHES, { Root = { 0, 8, 0, 0, -0.12, 0 }, RightHand = { 0.9, 4.3, -1.5, 1, -0.5, 0.2 } }), "InOut" },
+	{ 16, REACHES, "InOut" },
+	{ 24, with(REACHES, { Root = { -7, 22, 0, 0, -0.18, -0.35 } }), "Out" },
+	{ 42, SLOUCH, "InOut" },
+}, { Contact = 16, Face = "Calm" })
 -- The other hand takes the piece out of their chest, holds it up to the light, and puts it into the breast pocket.
 local TAKES = with(REACHES, { LeftHand = { -0.15, 3.75, -2.35, -1, -0.4, 0.1 }, LeftWrist = { 0, 0, 0 } })
 local LOOKS = with(REACHES, {
@@ -80,14 +79,12 @@ local LOOKS = with(REACHES, {
 	LeftHand = { -0.7, 5.0, -1.55, -1, -0.5, 0.1 },
 	LeftWrist = { 0, 0, 0 },
 })
-local TradeHeld = clip(50, {
+local TradeHeld = clip(34, {
 	{ 0, REACHES },
-	{ 6, TAKES, "InOut" },
-	{ 10, TAKES, "Linear" },
-	{ 17, LOOKS, "Out" },
-	{ 25, with(LOOKS, { Look = { 8, 16, 8 } }), "InOut" },
+	{ 3, TAKES, "InOut" },
+	{ 9, LOOKS, "Out" },
 	{
-		28, -- and lets go of them, with a small push
+		13, -- and lets go of them, with a small push
 		with(LOOKS, {
 			Root = { -10, 26, 0, 0, -0.18, -0.4 },
 			RightHand = { 0.2, 4.4, -3.1, 1, -0.5, 0.1 },
@@ -96,15 +93,15 @@ local TradeHeld = clip(50, {
 		"In",
 	},
 	{
-		38,
+		24,
 		with(
 			SLOUCH,
 			{ Look = { -16, 8, 4 }, LeftHand = { -0.45, 3.9, -0.95, -1, -0.4, 0.3 }, LeftWrist = { 0, 0, 0 } }
 		),
 		"InOut",
 	},
-	{ 50, SLOUCH, "InOut" },
-}, { Faces = { { 0, "Calm" }, { 16, "Smug" }, { 40, "Calm" } } })
+	{ 34, SLOUCH, "InOut" },
+}, { Faces = { { 0, "Calm" }, { 8, "Smug" }, { 26, "Calm" } } })
 -- From above: the same hand, and they are on the floor.
 local FALLS_ON = with(SLOUCH, {
 	Root = { -18, 10, 0, 0, 0.05, 0 },
@@ -134,23 +131,33 @@ local DivingTrade = clip(48, {
 	{ 48, SLOUCH, "InOut" },
 }, { Contact = 14, Face = "Calm" })
 
--- King Walk: like his walk, but every step arrives. In waltz time he would say, if anybody asked.
-local KingWalk = Gait.new({
-	Stride = 10.2,
-	Reach = 1.2,
-	Lift = 0.6,
-	Lean = -9,
-	Height = -0.1,
-	Bounce = 0.18,
-	Twist = 13,
-	Sway = 9,
-	Width = 1.25,
-	Arms = { 0, 0, 0, 0 },
-	Hands = POCKETS,
-	Head = 3,
-	Look = { 6, 0, 6 },
-	Face = "Smug",
+-- King Walk: he stands there with his hands in his pockets, leans back a little, and the floor does the rest (21 to 44).
+-- His hands stay in his pockets whichever way his hips turn.
+local function strolls(root: { number }, rest: { [string]: any }): { [string]: any }
+	rest.Root = root
+	return with(pocketed(root), rest)
+end
+local WAITS = strolls({ 4, 10, 0, 0, -0.16, 0.1 }, {
+	Waist = { 6, -4, 0 },
+	Look = { 6, 0, 8 },
+	LeftFoot = { -0.6, -0.5, 0, 0, 10 },
+	RightFoot = { 0.62, 0.5, 0, 0, -12 },
 })
+local GLIDES = strolls({ 16, 24, 4, 0, -0.24, 0.5 }, {
+	Waist = { 4, -10, 0 },
+	Look = { 0, 0, 10 },
+	LeftFoot = { -0.45, -1.35, 0, 16, 14 },
+	RightFoot = { 0.6, 0.75, 0, 0, -20 },
+})
+local KingWalk = clip(64, {
+	{ 0, SLOUCH },
+	{ 8, WAITS, "InOut" },
+	{ 17, with(WAITS, { Root = { -8, 4, 0, 0, -0.34, 0 }, LeftFoot = { -0.6, -0.6, 0, 26, 10 } }), "InOut" },
+	{ 21, GLIDES, "Out" },
+	{ 43, with(GLIDES, { Root = { 20, 26, 5, 0, -0.26, 0.6 } }), "Linear" },
+	{ 50, with(WAITS, { Root = { -6, 6, 0, 0, -0.3, -0.2 } }), "Out" },
+	{ 64, SLOUCH, "InOut" },
+}, { Contact = 21, Faces = { { 0, "Smug" }, { 58, "Calm" } } })
 local KNOCKS = with(pocketed({ 6, 58, 10, 0, -0.32, -0.75 }), {
 	Root = { 6, 58, 10, 0, -0.32, -0.75 },
 	Waist = { 6, 14, 6 },
@@ -158,20 +165,40 @@ local KNOCKS = with(pocketed({ 6, 58, 10, 0, -0.32, -0.75 }), {
 	LeftFoot = { -0.55, 0.9, 0, -30, 20 },
 	RightFoot = { 0.6, -1.0, 0, 0, 0 },
 })
-local KingBump = clip(30, {
-	{
-		0,
-		with(POCKETS, {
-			Root = { -6, 6, 0, 0, -0.2, 0.2 },
-			Waist = { -4, -16, 0 },
-			LeftFoot = { -0.6, -0.8, 0, 14, 8 },
-			RightFoot = { 0.6, 0.8, 0, -30, -8 },
-		}),
-	},
-	{ 6, KNOCKS, "In" },
-	{ 11, with(KNOCKS, { Root = { 8, 64, 12, 0, -0.34, -0.95 } }), "Out" },
-	{ 30, SLOUCH, "InOut" },
-}, { Contact = 6, Faces = { { 0, "Smug" }, { 20, "Calm" } } })
+-- The shoulder at 3, a knee under them at 23, and then one finger: down, at 47. The king does the rest.
+local KNEES = strolls({ 14, 14, 0, 0, -0.02, -0.4 }, {
+	Waist = { 2, 0, 0 },
+	Look = { 16, 0, 6 },
+	LeftFoot = { -0.5, 0.35, 0, 0, 6 },
+	RightLeg = { 104, 0, 6, -96, 10 },
+})
+local POINTS_UP = with(POCKETS, {
+	Root = { 6, 10, 0, 0, -0.1, 0.1 },
+	Waist = { 8, 0, 0 },
+	Look = { 30, 0, 4 },
+	RightHand = { 0.7, 6.3, -1.0, 1, -0.2, 0.2 },
+	LeftFoot = { -0.6, -0.4, 0, 0, 10 },
+	RightFoot = { 0.62, 0.45, 0, 0, -12 },
+})
+local POINTS_DOWN = with(POINTS_UP, {
+	Root = { -10, 14, 0, 0, -0.22, -0.15 },
+	Waist = { -8, 6, 0 },
+	Look = { -12, 0, 4 },
+	RightHand = { 0.55, 2.7, -2.3, 1, -0.2, 0.1 },
+})
+local KingBump = clip(67, {
+	{ 0, GLIDES },
+	{ 3, KNOCKS, "In" },
+	{ 8, with(KNOCKS, { Root = { 8, 64, 12, 0, -0.34, -0.95 } }), "Out" },
+	{ 17, with(GLIDES, { Root = { -4, 12, 0, 0, -0.3, 0 } }), "InOut" },
+	{ 23, KNEES, "In" },
+	{ 29, with(KNEES, { Root = { 18, 16, 0, 0, 0.02, -0.4 } }), "Out" },
+	{ 38, POINTS_UP, "InOut" },
+	{ 43, with(POINTS_UP, { RightHand = { 0.75, 6.45, -0.9, 1, -0.2, 0.2 } }), "Linear" },
+	{ 47, POINTS_DOWN, "In" },
+	{ 54, with(POINTS_DOWN, { Look = { -8, 0, 10 } }), "Out" },
+	{ 67, SLOUCH, "InOut" },
+}, { Contact = 3, Faces = { { 0, "Smug" }, { 24, "Calm" }, { 46, "Smug" }, { 60, "Calm" } } })
 
 -- Squeeze: one finger draws the plan; then four small pushes, each a little further.
 local DRAWS = with(SLOUCH, {

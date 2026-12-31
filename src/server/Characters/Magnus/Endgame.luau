@@ -77,10 +77,6 @@ function Endgame.take(domain: Domain, fighter: Fighter, slot: number?): boolean
 	return true
 end
 
-function Endgame.taken(domain: Domain, fighter: Fighter): { number }
-	return guestOf(domain, fighter).Taken
-end
-
 local function winBack(domain: Domain, fighter: Fighter)
 	local guest = guestOf(domain, fighter)
 	local slot = table.remove(guest.Taken)

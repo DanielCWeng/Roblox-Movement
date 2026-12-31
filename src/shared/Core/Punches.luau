@@ -40,6 +40,7 @@ local function build(character: any, style: string?): { [string]: Types.Move }
 			numbers[key] = value
 		end
 		local finish = finisher or {}
+		local isLastOnTheGround = finisher == base.Finishers.Launcher
 		moves[id .. suffix] = {
 			Name = "Punch",
 			Hint = own.Hint or "",
@@ -64,7 +65,7 @@ local function build(character: any, style: string?): { [string]: Types.Move }
 				BreaksGuard = finish.BreaksGuard,
 				Grounded = finish.Grounded,
 				KeepsString = true,
-				Shape = shape,
+				Shape = if isLastOnTheGround then change.LastShape or shape else shape,
 				Shake = if finisher then "Light" else "Tiny",
 			},
 			Params = { Index = index, Rise = finish.Rise },

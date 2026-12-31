@@ -50,11 +50,16 @@ return {
 		{ Ids = wood, Pitch = 0.85, Volume = 0.7 },
 		{ Ids = whoosh, Pitch = 1.4, Volume = 0.4 },
 	}, 90),
+	-- Six knocks and the seventh: a woodpecker with a degree.
 	KnightFork = fight({
-		{ Ids = wood, Pitch = 1.3, Volume = 0.6, Delay = 0.03 },
-		{ Ids = wood, Pitch = 1.15, Volume = 0.7, Delay = 0.12 },
-		{ Ids = wood, Pitch = 0.9, Volume = 0.9, Delay = 0.21 },
-		{ Ids = whoosh, Volume = 0.35, Pitch = 1.3 },
+		{ Ids = whoosh, Volume = 0.5, Pitch = 1.3 },
+		{ Ids = wood, Pitch = 1.3, Volume = 0.6, Delay = 0.23 },
+		{ Ids = wood, Pitch = 1.15, Volume = 0.55, Delay = 0.32 },
+		{ Ids = wood, Pitch = 1.35, Volume = 0.55, Delay = 0.38 },
+		{ Ids = wood, Pitch = 1.2, Volume = 0.6, Delay = 0.45 },
+		{ Ids = wood, Pitch = 1.4, Volume = 0.6, Delay = 0.52 },
+		{ Ids = wood, Pitch = 1.25, Volume = 0.65, Delay = 0.58 },
+		{ Ids = wood, Pitch = 0.85, Volume = 0.9, Delay = 0.72 },
 	}, nil, 0.02),
 	ForkStomp = fight({ { Ids = whoosh, Volume = 0.6, Pitch = 0.9 } }),
 	Stomp = fight({ { Ids = drum, Volume = 0.8, Pitch = 1.1 }, { Ids = crack, Volume = 0.6 } }, 130),
@@ -69,7 +74,8 @@ return {
 	RookThrow = fight({ { Ids = whoosh, Pitch = 0.6, Volume = 0.9 } }),
 	RookTurns = fight({ { Ids = swing, Pitch = 0.6, Volume = 0.5 } }),
 	RookBreaks = fight({ { Ids = wood, Pitch = 0.75 }, { Ids = { 9114221862 }, Volume = 0.6 } }),
-	EnPassant = fight({ { Ids = whoosh, Pitch = 1.2, Volume = 0.6 } }),
+	EnPassant = fight({ { Ids = whoosh, Pitch = 1.2, Volume = 0.6, Delay = 0.36 } }),
+	PawnPasses = fight({ { Ids = whoosh, Pitch = 0.8, Volume = 0.8 }, { Ids = wood, Pitch = 0.6, Delay = 0.13 } }, 110),
 	Stunner = fight({ { Ids = whoosh, Pitch = 1.6, Volume = 0.6 } }),
 	Glint = fight({ { Ids = bell, Pitch = 2.6, Volume = 0.35 }, { Ids = click, Pitch = 1.8, Volume = 0.4 } }, 60, 0),
 	StunnerChord = fight({
@@ -104,7 +110,10 @@ return {
 		{ { Ids = whoosh, Pitch = 0.5 }, { Ids = drum, Volume = 0.8 }, { Ids = crack, Volume = 0.5 } },
 		220
 	),
-	ThePin = fight({ { Ids = swing, Pitch = 0.8, Volume = 0.7, Delay = 0.18 } }),
+	ThePin = fight({
+		{ Ids = swing, Pitch = 0.8, Volume = 0.7, Delay = 0.1 },
+		{ Ids = whoosh, Pitch = 0.75, Volume = 0.9, Delay = 0.28 },
+	}, 110),
 	PinRings = fight({ { Ids = clang, Pitch = 0.7 }, { Ids = clang, Pitch = 1.4, Volume = 0.4, Delay = 0.05 } }, 140),
 
 	-- Emotes.

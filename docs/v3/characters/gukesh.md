@@ -63,13 +63,13 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 |---|---|---|---|---|---|---|---|
 | 1 | **The Long Line** `LongLine` | 16 / 13 / 13 | 8 | stun 46 | block, guard 18, no parry | 12 s | - |
 | 2 | **Five Moves Deep** `FiveDeep` | 14 / 84 / 12 | - | - | - | 15 s | - |
-| 3 | **The King Goes First** `KingGoes` | 18 / 170 / 1 | 6 | stun 48 | block, guard 20, no parry | 14 s | - |
-| 4 | **Eyes Closed** `EyesClosed` | 9 / 42 / 24 | - | - | - | 15 s | catches melee, area, summon |
+| 3 | **Eyes Closed** `EyesClosed` | 9 / 42 / 24 | - | - | - | 15 s | catches melee, area, summon |
+| 4 | **The King Goes First** `KingGoes` | 18 / 170 / 1 | 6 | stun 48 | block, guard 20, no parry | 14 s | - |
 | R | **Three Moves Ahead** `ThreeAhead` | 14 / 2 / 12 | 13 | down 48, 3 away, 12 up | block, guard 30, no parry | 11 s | - |
 | awake 1 | **Every Line** `EveryLine` | 15 / 62 / 14 | 4 | stun 34 | block, guard 14, no parry | 12 s | - |
 | awake 2 | **To the Very End** `ToTheEnd` | 14 / 92 / 12 | - | - | - | 15 s | armour 8 to 106 (2 hits) |
-| awake 3 | **The King Walks On** `KingWalksOn` | 16 / 170 / 1 | 11 | down 50, 11 away, 7 up | block, guard 35, no parry | 13 s | - |
-| awake 4 | **Already Seen** `AlreadySeen` | 7 / 60 / 22 | - | - | - | 15 s | catches melee, area, summon |
+| awake 3 | **Already Seen** `AlreadySeen` | 7 / 60 / 22 | - | - | - | 15 s | catches melee, area, summon |
+| awake 4 | **The King Walks On** `KingWalksOn` | 16 / 170 / 1 | 11 | down 50, 11 away, 7 up | block, guard 35, no parry | 13 s | - |
 | awake R | **Everybody's Next Three** `EverybodysThree` | 14 / 2 / 12 | 16 | down 52, 4 away, 14 up | block, guard 40, no parry | 12 s | - |
 | follow-up | **Already Seen (the answers)** `AllAnswers` | 10 / 8 / 11 | 18 | down 54, 17 away, 8 up | can't block | - | i-frames 1 to 18; moves 34; finisher |
 | follow-up | **Five Moves Deep (the blows)** `FiveBlows` | 9 / 34 / 18 | 4 × 2 + 4 | down 48, 13 away, 6 up | block, guard 36 | - | moves 28; finisher |
@@ -120,8 +120,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 ## Passive: Fights On
 
 Three lamps at his feet: one burns when he is 15 health behind whoever he fights, two at 30, three at 45. Each one gives his parry one frame
-more and lets him count a move one frame sooner. **Nothing hits harder and nothing heals.** So being behind makes him a little more exact,
-not stronger; on paper that is worth 3 of 100 health. Everybody can see the lamps. They go out when the fight is over (12 s without a blow).
+more. **Nothing hits harder and nothing heals.** So being behind makes him a little more exact, not stronger. Everybody can see the lamps. They go out when the fight is over (12 s without a blow).
 
 ## He knows about tables
 
@@ -166,7 +165,7 @@ Staging in [scenes/gukesh.md](../scenes/gukesh.md).
 ## Playing him, playing against him
 
 - **With him:** don't be first. 1 to stop them, then punches. Hold 2 only when they lie on the ground or stand far away, and let go at three
-  if they come. R when they are in a hurry. Close your eyes when you are sure, not when you are afraid.
+  if they come. R when they are in a hurry. Close your eyes (3) when you are sure, not when you are afraid.
 - **Against him:** don't give him the blow he waits for. Walk up and grab. If he sits down, run: he has nothing while he sits. With three
   lights over you, stop, and look what he does.
 - **A partner who plays him** closes his eyes for about every third attack he sees and sits down to count, to four, about every second time

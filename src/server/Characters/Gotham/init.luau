@@ -49,7 +49,6 @@ local Kit: FightTypes.Kit = {
 			move.Hit = hit
 		end
 	end,
-	ParryFrames = SeenItBefore.parryFrames,
 	BeforeHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Victim then
 			SeenItBefore.weaken(fighter, blow)

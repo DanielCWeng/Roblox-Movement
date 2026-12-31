@@ -1,22 +1,17 @@
 --!strict
 --[[
 	Takes: he points at a piece and it is his: over the floor to his feet, and up. A block holds them where they are.
-	With R during the wind-up he goes to them instead. That is the Premove he has, so it has to come back afterwards.
 ]]
 
-local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Hitbox = require("../../Fight/Hitbox")
-local Moves = require("../../Fight/Moves")
 local Push = require("../../Body/Push")
 
 type Cast = FightTypes.Cast
 type Fighter = FightTypes.Fighter
 
 local LOST_STUDS = 6 -- somebody who has run this far out of reach since the press is gone
-
-local Takes = {}
 
 local function inReach(cast: Cast, victim: Fighter): boolean
 	local from, to = cast.Fighter.Root.Position, victim.Root.Position
@@ -35,7 +30,7 @@ local function pull(cast: Cast, victim: Fighter)
 	end
 end
 
-function Takes.run(cast: Cast)
+return function(cast: Cast)
 	local hits, victim = cast.Move.Hits :: any, cast.Target
 	cast:Say("Takes")
 	cast:Startup()
@@ -50,13 +45,3 @@ function Takes.run(cast: Cast)
 	end
 	cast:Recover()
 end
-
-function Takes.behind(cast: Cast)
-	local premove = Characters.move("Hikaru", "Premove")
-	Moves.cooldown(cast.Fighter, "Premove", premove.Cooldown or 0)
-	cast:Startup()
-	cast:Sweep(cast.Move.Active)
-	cast:Recover()
-end
-
-return Takes

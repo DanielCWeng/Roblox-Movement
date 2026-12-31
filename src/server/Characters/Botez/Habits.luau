@@ -13,13 +13,11 @@ type Fighter = FightTypes.Fighter
 type Cast = FightTypes.Cast
 
 local INTO_A_STRING = 0.5 -- of the third punches that land
-local FAR = 13 -- studs: the other one stands behind them, so a clap is the shortest way there
-local FAR_PER_SECOND = 0.7
-local NEAR_PER_SECOND = 0.12 -- for no reason, as people do
-local FOR_THEM = 0.2 -- of the claps from afar: held, so that it takes the opponent
-local HELD_SECONDS = 0.4
+local USED_UP = 2 -- of the three skills that are hers alone: time for the other one, who has all of hers
+local USED_UP_PER_SECOND = 1.4
+local PER_SECOND = 0.08 -- for no reason, as people do
 local LIES = 0.4 -- of the bluffs
-local LIES_AT = 16 -- frames into the sign
+local LIES_AT = 14 -- frames into the sign
 
 local Habits = {}
 
@@ -48,17 +46,19 @@ local function during(fighter: Fighter, cast: Cast)
 	end
 end
 
-function Habits.step(fighter: Fighter, dt: number)
-	local memory, now = fighter.Memory, Fighters.time(fighter)
-	if memory.ClapUntil then
-		if now >= memory.ClapUntil then
-			memory.ClapUntil = nil
-			Driver.hold(fighter, "Special", false)
+local function isUsedUp(fighter: Fighter, now: number): boolean
+	local resting = 0
+	for slot = 1, 3 do
+		if not Cooldowns.isReady(fighter.Cooldowns, fighter.Slots[slot], now) then
+			resting += 1
 		end
-		return
 	end
-	local target = Driver.opponent(fighter)
-	if not target then
+	return resting >= USED_UP
+end
+
+function Habits.step(fighter: Fighter, dt: number)
+	local now = Fighters.time(fighter)
+	if not Driver.opponent(fighter) then
 		return
 	elseif fighter.Cast then
 		during(fighter, fighter.Cast)
@@ -66,14 +66,8 @@ function Habits.step(fighter: Fighter, dt: number)
 	elseif not Driver.isFree(fighter) or not Cooldowns.isReady(fighter.Cooldowns, fighter.Special, now) then
 		return
 	end
-	local isFar = (target.Root.Position - fighter.Root.Position).Magnitude > FAR
-	if random:NextNumber() < (if isFar then FAR_PER_SECOND else NEAR_PER_SECOND) * dt then
-		if isFar and random:NextNumber() < FOR_THEM then
-			memory.ClapUntil = now + HELD_SECONDS
-			Driver.hold(fighter, "Special", true)
-		else
-			Driver.press(fighter, "Special")
-		end
+	if random:NextNumber() < (if isUsedUp(fighter, now) then USED_UP_PER_SECOND else PER_SECOND) * dt then
+		Driver.press(fighter, "Special")
 	end
 end
 

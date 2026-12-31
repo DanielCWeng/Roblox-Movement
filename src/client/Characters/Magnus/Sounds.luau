@@ -110,6 +110,7 @@ return {
 		0.01
 	),
 	WaltzTwo = fight({ { Ids = wood, Pitch = 0.75, Volume = 0.35 } }, 90, 0.01),
+	KingFalls = fight({ { Ids = whoosh, Pitch = 0.5, Volume = 0.8 } }, 140),
 	KingBump = fight({
 		{ Ids = swing, Pitch = 0.6, Volume = 0.6, Delay = 0.03 },
 		{ Ids = drum, Pitch = 1.1, Volume = 0.5, Delay = 0.09 },

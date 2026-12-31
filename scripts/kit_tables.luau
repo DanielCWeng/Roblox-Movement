@@ -1,5 +1,6 @@
 --[[
-	Writes the number tables in docs/v3/characters/*.md from the character data files, so that the two never disagree.
+	Writes the number tables in docs/v3/characters/*.md, and what every button does in docs/v3/CHARACTERS.md, from the character
+	data files, so that the two never disagree.
 	  lune run scripts/kit_tables          rewrites the tables
 	  lune run scripts/kit_tables check    only says whether they are up to date (scripts/check.sh does this)
 	A page has the marks <!-- numbers --> and <!-- /numbers -->; everything between them is replaced.
@@ -205,15 +206,65 @@ local function tables(character): string
 	return table.concat(lines, "\n")
 end
 
+-- What every button of everybody does, in the words of the character select. Two ways of fighting share a cell.
+local function buttons(): string
+	local characters = {}
+	for _, character in Roster.All do
+		table.insert(characters, character)
+	end
+	table.sort(characters, function(a, b)
+		return a.Order < b.Order
+	end)
+
+	local lines = {}
+	local function heading(title: string, plays: string)
+		table.insert(lines, `| {title} | {plays}1 | 2 | 3 | 4 | R |`)
+		table.insert(lines, "|---|" .. (if plays == "" then "" else "---|") .. "---|---|---|---|---|")
+	end
+	local function row(character, first: { string }, slots: { { string } }, special: string)
+		local cells = table.clone(first)
+		for i = 1, 4 do
+			local told = {}
+			for _, plan in slots do
+				local does = character.Moves[plan[i]].Does
+				if not table.find(told, does) then
+					table.insert(told, does)
+				end
+			end
+			table.insert(cells, table.concat(told, " / "))
+		end
+		table.insert(cells, character.Moves[special].Does)
+		table.insert(lines, "| " .. table.concat(cells, " | ") .. " |")
+	end
+
+	heading("", "How it plays | ")
+	for _, character in characters do
+		local slots = { character.Slots }
+		for _, plan in character.Styles or {} do
+			if plan.Slots[1] ~= character.Slots[1] then
+				table.insert(slots, plan.Slots)
+			end
+		end
+		row(character, { `**{name(character.Name)}**`, character.Plays }, slots, character.Special)
+	end
+	table.insert(lines, "")
+	heading("Awakened", "")
+	for _, character in characters do
+		local awake = character.Awakening
+		row(character, { `**{name(character.Name)}**` }, { awake.Slots }, awake.Special or character.Special)
+	end
+	return table.concat(lines, "\n")
+end
+
 local checking = process.args[1] == "check"
 local stale = {}
-for id, character in Roster.All do
-	local path = `docs/v3/characters/{string.lower(id)}.md`
+
+local function write(path: string, text: string)
 	local page = fs.readFile(path)
-	local from, _ = string.find(page, OPEN, 1, true)
+	local from = string.find(page, OPEN, 1, true)
 	local to = string.find(page, CLOSE, 1, true)
-	assert(from and to, `{path} has no marks for the numbers`)
-	local fresh = string.sub(page, 1, from + #OPEN - 1) .. "\n" .. tables(character) .. "\n" .. string.sub(page, to)
+	assert(from and to, `{path} has no marks for its table`)
+	local fresh = string.sub(page, 1, from + #OPEN - 1) .. "\n" .. text .. "\n" .. string.sub(page, to)
 	if fresh ~= page then
 		table.insert(stale, path)
 		if not checking then
@@ -221,6 +272,11 @@ for id, character in Roster.All do
 		end
 	end
 end
+
+for id, character in Roster.All do
+	write(`docs/v3/characters/{string.lower(id)}.md`, tables(character))
+end
+write("docs/v3/CHARACTERS.md", buttons())
 if checking and #stale > 0 then
 	print("Out of date: " .. table.concat(stale, ", ") .. "\nRun: lune run scripts/kit_tables")
 	process.exit(1)

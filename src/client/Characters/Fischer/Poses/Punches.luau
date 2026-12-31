@@ -1,7 +1,7 @@
 --!nonstrict
 --[[
 	His punches with the Bishop: straight, back, down across, and a lunge through them. Frames are those of Config.Feel.M1.
-	With the Rook: Hammer.
+	With the Rook: Chain.
 ]]
 
 local Clip = require("../../../Anim/Clip")

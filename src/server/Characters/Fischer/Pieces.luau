@@ -1,7 +1,7 @@
 --!strict
 --[[
 	Pieces: which of his two pieces he fights with. The piece decides his punches (fighter.Style) and his first two skills.
-	Right after a hit the change is nearly instant and takes time off everything else: the reason to change often.
+	Right after a hit the change is nearly instant: the reason to change often.
 ]]
 
 local Awakenings = require("../../Fight/Awakenings")
@@ -9,14 +9,12 @@ local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FightTypes = require("../../Fight/FightTypes")
 local Fighters = require("../../Fight/Fighters")
 local Moves = require("../../Fight/Moves")
-local Tell = require("../../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
 type Cast = FightTypes.Cast
 
 local FIRST = "Bishop"
 local OTHER = { Bishop = "Rook", Rook = "Bishop" } :: { [string]: string }
-local NOT_SKILLS = { Dash = true, FrontDash = true, ChaseDash = true, SwapPiece = true }
 
 local Pieces = {}
 
@@ -58,25 +56,12 @@ function Pieces.prepare(fighter: Fighter, cast: Cast)
 	end
 end
 
-local function shorten(fighter: Fighter, seconds: number)
-	local now = Fighters.time(fighter)
-	for key in table.clone(fighter.Cooldowns.readyAt) do
-		local left = Cooldowns.remaining(fighter.Cooldowns, key, now)
-		if left > 0 and not NOT_SKILLS[key] then
-			Cooldowns.refund(fighter.Cooldowns, key, seconds)
-			left = math.max(0, left - seconds)
-			Tell.vitals(fighter, { Kind = "Cooldown", Move = key, EndsAt = Tell.now() + left, Seconds = left })
-		end
-	end
-end
-
 function Pieces.swap(cast: Cast)
 	local fighter, params = cast.Fighter, cast.Params
 	local afterHit = justHit(fighter, params)
 	cast:Startup()
 	if afterHit then
 		fighter.Memory.HitAt = nil -- one hit pays for one change
-		shorten(fighter, params.CooldownCut)
 	end
 	Pieces.hold(fighter, OTHER[fighter.Style :: string])
 	cast:Show("Swapped", { Piece = fighter.Style, AfterHit = afterHit })

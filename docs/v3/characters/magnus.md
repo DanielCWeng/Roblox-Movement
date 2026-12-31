@@ -44,21 +44,21 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Table Slam** `TableSlam` | 24 / 10 / 22 | 14 | down 52, 10 away, 6 up | block, guard 45, no parry | 13 s | finisher |
-| 2 | **Trade** `Trade` | 22 / 4 / 24 | 10 | down 44, 6 away, 2 up, Traded | can't block | 16 s | finisher |
-| 3 | **King Walk** `KingWalk` | 10 / 100 / 18 | - | - | - | 18 s | armour 6 to 110 (4 hits) |
+| 2 | **Trade** `Trade` | 16 / 4 / 22 | 10 | down 44, 6 away, 2 up | can't block | 15 s | moves 7; finisher |
+| 3 | **King Walk** `KingWalk` | 20 / 24 / 20 | - | - | - | 18 s | armour 6 to 44 (2 hits); moves 46 |
 | 4 | **Squeeze** `Squeeze` | 18 / 41 / 10 | 4 × 2.5 | stun 40 | block, guard 36 | 14 s | moves 10 |
 | R | **Matter of Principle** `MatterOfPrinciple` | 6 / 120 / 6 | - | - | - | 12 s | armour 1 to 126 (3 hits) |
 | awake 1 | **Every Table** `TableQuake` | 24 / 12 / 20 | 14 | down 58, 12 away, 9 up | block, guard 60, no parry | 15 s | finisher |
-| awake 2 | **Simplify** `Simplify` | 22 / 20 / 16 | 12 | down 50, 8 away, 5 up, Traded | block, guard 50, no parry | 14 s | - |
+| awake 2 | **Simplify** `Simplify` | 22 / 20 / 16 | 12 | down 50, 8 away, 5 up | block, guard 50, no parry | 14 s | - |
 | awake 3 | **Queen Trade** `QueenTrade` | 20 / 20 / 20 | 14 | down 58, 10 away, 3 up | can't block | 18 s | moves 42; finisher |
 | awake 4 | **Zugzwang** `Zugzwang` | 26 / 4 / 16 | 4 | stun 10, Zugzwang | block, guard 20, no parry | 22 s | - |
 | follow-up | **Trade (from above)** `DivingTrade` | 14 / 8 / 26 | 11 | down 48, slammed down | can't block | - | - |
-| follow-up | **King Bump** `KingBump` | 6 / 4 / 20 | 12 | down 48, 20 away, 4 up | block, guard 40 | - | finisher |
+| follow-up | **King Bump** `KingBump` | 3 / 46 / 18 | 4 + 4 + 7 | down 46, slammed down | can't block | - | moves 16; finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| Small advantages | Squeeze > M1 > M1 > M1 > Table Slam | 35 | 7 | Ten threats on the way: their next skill slips. |
-| Off the board | M1 > M1 > M1 > Trade | 21 | 9 | Less damage, but the skill they needed is gone for five seconds. |
+| Small advantages | Squeeze > M1 > M1 > M1 > Table Slam | 35 | 7 | Two taps short of ten: after that their next skill fails. |
+| Off the board | M1 > M1 > M1 > Trade | 21 | 13 | Quick enough to follow the third punch, and no block helps. |
 <!-- /numbers -->
 
 ## The moves
@@ -66,10 +66,10 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
 | **Table Slam** | A plain wooden table is suddenly in front of him. The fist goes up slowly | One fist. Everything on the table jumps | The shock runs out along the floor as squares tipping up and falling back, 26 studs; jump it. Low wood boom, then the pieces come down | The table lies there in two halves; "...sorry." |
-| **Trade** | A hand reaches out, unhurried | Rests on their shoulder, and a square of marble rises under them; with the other he lifts something out of their chest: a small carved piece in their colour, on a gold thread that snaps | No impact flash: a soft click, `×` badge, and the piece of that slot (knight, bishop, rook, queen) falls over beside them | He pockets it. After 5 s they have the skill back |
+| **Trade** | One long step, a hand reaches out, unhurried | Rests on their shoulder, and a square of marble rises under them; with the other he lifts something out of their chest: a small carved piece in their colour, on a gold thread that snaps | No impact flash: a soft click, `×` badge, and the piece falls over beside them. A block doesn't help | He pockets it. (Only awakened, in Simplify, does it cost them a skill) |
 | **from above** | Falls feet first, bored | Lands standing on their back | Dust square, heavy thud | Steps off |
-| **King Walk** | Hands in pockets, chin up, a small gold crown over him with four points | Walks at them through four hits; each hit takes one point off the crown | Every step lays one marble square; the steps count a waltz. Bump: chest to chest, they fly, and an arrow says where to | Doesn't look back |
-| **Squeeze** | One finger draws a line towards them | Four tiny pushes, each one square further | Every push is a pair of small ivory arrows, a frame around them and a marble square that rises under it, each a little further and bigger, the last one gold; pitch goes down | He can go straight on with M1 |
+| **King Walk** | Hands in pockets, chin up, a small gold crown over him: 20 frames to see it | 46 studs in one go, straight, and two hits don't stop him. Whoever is in the way gets a shoulder, goes up on a square, and comes down with a king on top | Every step lays one marble square. Shoulder, tock, and then the heaviest knock he has | Doesn't look back |
+| **Squeeze** | Steps up to them, one finger draws a line | Four tiny pushes, each one square further | Every push is a pair of small ivory arrows, a frame around them and a marble square that rises under it, each a little further and bigger, the last one gold; pitch goes down | They are held: he goes straight on with M1 |
 | **Matter of Principle** | Plants both feet, arms crossed, chin down | Hits land and nothing happens | Each hit rings like a fingertip on glass; every beat draws a larger gold square around him, and a thin one stays at his height for each beat he has in hand | The next skill is visibly bigger |
 
 **Awakened, Sits Up Straight**
@@ -110,10 +110,9 @@ dome: from outside you see a bare board spread over the ground and the tower of 
   Whoever has their feet off the floor when it passes is safe. For players the server waits up to 0.25 s, so that a jump
   made in time on a slow line counts.
 - **The tables are his**, not the map's: one is simply there, as if it had been all the time.
-- **Trade** takes the skill they are using at that moment, otherwise the ready one with the longest cooldown.
-- **King Walk** bumps by itself when somebody in front is within 4.5 studs; the second press does it earlier. The sparring partner
-  starts it from up to 24 studs.
-- **Squeeze** counts as six threats: one for each hit, two more on the last. Squeeze and four punches are exactly ten.
+- **Skills are traded off in The Endgame and nowhere else.** Trade and Simplify only hurt: one idea per button.
+- **King Walk** bumps by itself on the first one it meets within 6 studs; there is no second press. It is aimed when it starts and can't turn. It can't be blocked: step aside.
+- **Threats** are hits, one for one. Squeeze, three punches and a slam are eight.
 - **Awakened skills** wear armour for one hit, which still hurts in full. Punches don't.
 - **Matter of Principle:** three beats of 40 frames. Each beat gives the next skill 2 damage and 15 % size, for five seconds, once.
 - **Own chair** (`Chair.luau`): the shared one is as high as a bar stool. **Clothes and face** grow with him (`Costume.sizeOf`),
@@ -122,8 +121,8 @@ dome: from outside you see a bare board spread over the ground and the tower of 
 
 ## Playing him, playing against him
 
-- **With him:** you will not catch anybody. Make them come: King Walk eats four hits, Principle eats three and makes the next slam 30 %
-  larger. Trade the skill they need, not the one they have just used.
-- **Against him:** he is late, always. Jump the slam, walk round him when the crown appears, keep moving so that the ten threats
-  run out. Throws don't work while he stands on principle, waiting does.
-- **Shift lock:** King Walk turns at 90 degrees per second with the camera; circle him close and he can't follow.
+- **With him:** 1 for everybody in front of you, 2 when they hide behind a block, 3 to get there: it eats two hits on the way. 4 holds them for your punches.
+  Principle eats three hits and makes the next slam 30 % larger.
+- **Against him:** he is late, always. Jump the slam. When the crown appears, step out of the line: he can't turn. A hand that reaches out wants a dash, not a block.
+  Throws don't work while he stands on principle, waiting does.
+- **Shift lock:** King Walk goes where the camera looks when it starts, with 12 degrees of help towards whoever is there.

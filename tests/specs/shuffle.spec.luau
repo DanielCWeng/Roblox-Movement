@@ -62,9 +62,9 @@ return function(T)
 			T.eq(press("Gotham", "Special"), `Start {Roster.All.Gotham.Special}`)
 		end)
 		T.it("second presses and joined buttons go with the skill, not with the place", function()
-			-- King Walk is his third skill: now on the first button.
-			T.eq(press("Magnus", "Skill1", "KingWalk", 30), "Again KingBump")
-			T.truthy(press("Magnus", "Skill3", "KingWalk", 30) ~= "Again KingBump")
+			-- Take Off is its fourth skill: now on the third button.
+			T.eq(press("Pigeon", "Skill3", "TakeOff", 30), "Again Swoop")
+			T.truthy(press("Pigeon", "Skill4", "TakeOff", 30) ~= "Again Swoop")
 			-- The Martian Gambit joins with the second skill: now on the fourth button.
 			T.eq(press("Witty", "Skill4", "TractorBeam", 2), "With MartianGambit")
 		end)

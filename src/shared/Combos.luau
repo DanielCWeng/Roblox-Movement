@@ -41,24 +41,24 @@ local Combos: { [string]: { Route } } = {
 		{
 			Name = "Small advantages",
 			Steps = { "Squeeze", "P1", "P2", "P3", "TableSlam" },
-			Note = "Ten threats on the way: their next skill slips.",
+			Note = "Two taps short of ten: after that their next skill fails.",
 		},
 		{
 			Name = "Off the board",
 			Steps = { "P1", "P2", "P3", "Trade" },
-			Note = "Less damage, but the skill they needed is gone for five seconds.",
+			Note = "Quick enough to follow the third punch, and no block helps.",
 		},
 	},
 	Hikaru = {
 		{
 			Name = "Blitz",
 			Steps = { "Increment", "P1", "P2", "P3", "BulletBrawl" },
-			Note = "And two seconds back on the clock.",
+			Note = "Kick, kick, and the count is still yours.",
 		},
 		{
 			Name = "Into the crowd",
 			Steps = { "P1", "P2", "P3", "KingToss" },
-			Note = "Aim the camera at their friends.",
+			Note = "Aim the camera at their friends: it goes off over all of them.",
 		},
 		{
 			Name = "Not coming down",
@@ -76,7 +76,7 @@ local Combos: { [string]: { Route } } = {
 		{
 			Name = "Change of piece",
 			Steps = { "BestByTest", "P1", "P2", "P3", "SwapPiece", "CrushTheMind" },
-			Note = "The swap takes two frames right after a hit. The hammer needs every one that is left.",
+			Note = "The swap takes two frames right after a hit. The slam needs every one that is left.",
 		},
 	},
 	Niemann = {
@@ -152,14 +152,14 @@ local Combos: { [string]: { Route } } = {
 	},
 	Botez = {
 		{
-			Name = "In time",
+			Name = "Little sister alone",
 			Steps = { "SoundCheck", "P1", "P2", "P3", "RoundOne" },
-			Note = "The waves come a beat apart, and so can your punches: watch the ring at her feet.",
+			Note = "The third wave holds them until your first punch is there.",
 		},
 		{
 			Name = "Change places",
 			Steps = { "P1", "P2", "P3", "Clap", "EveryCard" },
-			Note = "Clap the moment the third punch lands. She comes in from the other side.",
+			Note = "Clap the moment the third punch lands. The big one goes on, from where they were standing.",
 		},
 		{
 			Name = "Both of us",

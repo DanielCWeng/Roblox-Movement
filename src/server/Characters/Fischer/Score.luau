@@ -35,19 +35,7 @@ function Score.add(fighter: Fighter, points: number)
 	end
 end
 
-local function outnumbered(fighter: Fighter): number
-	local params = rules(fighter)
-	local enemies = 0
-	for _, other in Fighters.near(fighter.Arena, fighter.Root.Position, params.Radius) do
-		if Fighters.canHurt(fighter, other) then
-			enemies += 1
-		end
-	end
-	return math.min(params.MaxExtra, math.max(0, enemies - 1) * params.PerExtraEnemy)
-end
-
 function Score.sharpen(fighter: Fighter, blow: Blow)
-	blow.Damage *= 1 + outnumbered(fighter)
 	fighter.Memory.WasDown = FighterState.isRagdolled(blow.Victim.State, Fighters.time(blow.Victim))
 end
 

@@ -52,6 +52,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 4 | **Castling** `Castling` | 8 / 1 / 8 | - | - | - | 8 s | i-frames 6 to 14 |
 | follow-up | **Bonjour (behind you)** `ComeUp` | 1 / 1 / 8 | - | - | - | - | - |
 | follow-up | **Martian Gambit** `MartianGambit` | 14 / 24 / 18 | 14 | down 52, 12 away, 9 up | breaks block, no parry | - | finisher |
+| follow-up | **Alien Gambit (in the saddle)** `RideOff` | 8 / 1 / 1 | - | - | - | - | - |
 | follow-up | **Ride the Knight** `RideTheKnight` | 2 / 26 / 10 | - | - | - | - | i-frames 3 to 12; finisher |
 | follow-up | **Pawn Storm (from below)** `StormSurf` | 8 / 6 / 16 | 12 | down 46, 14 away, 7 up | block, guard 30 | - | moves 20 |
 
@@ -68,7 +69,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | **Pawn Storm** | Blows a small horn made of a pawn | Six knee-high pawns with antennae run in a wedge, jump on ankles, hang on: a bite each and a slow walk, never a stagger | Tiny feet on wood. Each pops into squares when hit: one M1 clears everyone that hangs on | Survivors salute him and run home |
 | **from below** | (inside the pool) bubbles rise | The pawns lift him out as a fountain | Green ring, splash of squares | He stands on their shoulders for a moment |
 | **Alien Gambit** | Kisses the knight on the head and throws it like a paper plane | The ghost knight jumps in an L, drawn on the floor as an arrow, lands, looks at them, goes off. One second of walking gets you out | Three clicks speeding up, then a soft WHUMP and a green dome. From behind: `!!` | One horseshoe spinning on the floor |
-| **Ride the Knight** | Grabs the tail | Sits backwards on it, one arm up | The camera swings low along the jump | A small hop off, bow |
+| **Ride the Knight** (R while he aims, or 2 again) | Jumps on before it does | Sits backwards on it, one arm up | The camera swings low along the jump | A small hop off, bow; the blast goes off behind him |
 | **Tractor Beam** | Points at the sky, then at them | A narrow green cone from above drags them on tiptoe towards him | Wavering tone going up; grass and dust lift in the beam | The mark fades: a crop circle the size of a plate |
 | **Martian Gambit** | Both hands: beam in one, knight in the other | They are pulled into the jump | "Second idea!" Two effects cross in an X at the point of contact, FOV punch | A smoking L on the floor |
 | **Loyal Knight** | Whistles, pats his leg | A waist-high ghost knight trots beside him; on order it charges, the third time it does not come back | Order 1 hoof kick, 2 head butt, 3 it looks back at him, bows, jumps | "Still... a good sacrifice." A small wreath of squares |
@@ -88,8 +89,8 @@ coming:
 A guard stops a helper like any other hit. A parry pops the helper, and its owner doesn't stagger: he stood somewhere else.
 
 Order of buttons: **3 then 2** turns the beam into Martian Gambit if skill 2 is ready, during the wind-up or as
-long as the light shines on an empty spot or on a guard (so much for the first idea); otherwise the beam simply goes on. **2 then 2**
-(frames 21 to 35) is the ride.
+long as the light shines on an empty spot or on a guard (so much for the first idea); otherwise the beam simply goes on. **2 then R**
+is the ride (2 pressed again does the same).
 
 **Awakened, The Big King.** A dark wooden king, 15 studs tall, brass cross, two green eyes, white moustache, and two mitten hands that float
 beside him. In the scene he is as tall as the sky; then he ducks, and comes up on the board in a size that fits. His health hangs under the moustache; grey

@@ -33,11 +33,6 @@ return function(T)
 			T.eq(Threats.now(count, 200, COUNT), 0)
 			T.eq(Threats.now(nil, 0, COUNT), 0)
 		end)
-		T.it("Squeeze, three punches and a table are exactly ten", function()
-			local squeeze = Magnus.Moves.Squeeze
-			local hits = math.floor(squeeze.Active / squeeze.Every)
-			T.eq(hits + squeeze.Params.LastHitThreats + 3 + 1, COUNT.HitsToFill)
-		end)
 	end)
 
 	T.describe("What is traded off", function()
@@ -47,14 +42,12 @@ return function(T)
 			{ Cooldown = 20, ReadyIn = 4 },
 			{ Cooldown = 12, ReadyIn = 2 },
 		}
-		T.it("what they are using, else the best that is ready, else what comes back first", function()
-			T.eq(TradeOff.choose(skills, {}, 4), 4)
+		T.it("the best that is ready, else what comes back first", function()
 			T.eq(TradeOff.choose(skills, {}), 2)
 			T.eq(TradeOff.choose(skills, { 2 }), 1)
 			T.eq(TradeOff.choose(skills, { 2, 1 }), 4)
 			T.eq(TradeOff.choose(skills, { 2, 1, 4 }), 3)
 			T.eq(TradeOff.choose(skills, { 1, 2, 3, 4 }), nil)
-			T.eq(TradeOff.choose(skills, { 4 }, 4), 2, "already gone")
 		end)
 		T.it("the endgame trades at 4, 8, 12 and 16 seconds, and the board ends at its smallest", function()
 			local seconds = Magnus.Domain.Seconds

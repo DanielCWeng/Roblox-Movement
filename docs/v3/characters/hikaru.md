@@ -34,7 +34,7 @@ sentence to somebody else.
 ## Numbers
 
 <!-- numbers -->
-**90 health, walks 18, sprints 29, difficulty 5 of 5.** Frames at 60 per second.
+**93 health, walks 18, sprints 29, difficulty 5 of 5.** Frames at 60 per second.
 
 M1 string (startup/active/recovery, damage): 10/3/10, 3 · 9/3/10, 3 · 10/3/12, 3 · 14/4/24, 4
 

@@ -26,12 +26,16 @@ who like to be right more than to be fast; the opposite of Hikaru (speed) and Ni
 
 | | |
 |---|---|
-| Clothes | A dark navy suit, one button closed; white shirt, no tie; brown shoes. His own is what the jacket is lined with: a woven border of marigold and sandstone, seen on the turned-back cuffs, behind the lapels, in the breast pocket and as a thin line in the hem |
+| Clothes | A dark navy suit, one button closed; white shirt, no tie; brown shoes. His own is what the jacket is lined with: a woven border of marigold and sandstone, seen on the turned-back cuffs, along the lapels, under the breast pocket and as a thin line in the hem. In the pocket the card of his chair: 18, how old he was, and the eighteenth he was |
 | Props | Three small lamps at his feet, plain lanterns. They burn when he is behind |
 | Hair and face | Thick short black hair that falls a little over the forehead, a full trimmed beard and moustache (looked up in three public photographs), strong straight brows, dark calm eyes |
 | Colours | Deep blue, marigold, sandstone; ghost blue for what only he sees |
 | Silhouette | Straight as a ruler, heels together, hands folded or behind his back. Nobody else here takes up so little room |
 | Awakened | The woven border shines from within, three lamps, thin lines on the ground that lead away from him |
+
+**Does one recognise him?** Asked as in the lane that redrew the first six: seven portraits side by side, no names, three fresh readers each time.
+With folded hands and open eyes 0 of 3 named him (they took his cuffs for a book). With closed eyes, hands behind the back and the 18 it
+was 3 of 3, and all three went by the number. So leave the number and the closed eyes in the portrait.
 
 Against the other two in dark jackets: Magnus wears a blazer open and leans, Fischer an old suit with a tie and a hunted look. He is the
 only one who is folded together, and the only one with a pattern.

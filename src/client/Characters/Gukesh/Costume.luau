@@ -14,7 +14,7 @@ local Lamps = require("./Lamps")
 local SHIRT = Color3.fromRGB(244, 242, 238)
 local HAIR = Color3.fromRGB(32, 27, 32)
 local HAIR_LIGHT = Color3.fromRGB(58, 48, 54)
-local BEARD = Color3.fromRGB(56, 41, 38)
+local BEARD = Color3.fromRGB(72, 51, 43)
 local SANDSTONE = Color3.fromRGB(206, 112, 78)
 local SHOE = Color3.fromRGB(92, 52, 40)
 local SOLE = Color3.fromRGB(42, 28, 28)
@@ -31,7 +31,7 @@ local TUFTS = {
 	{ 0.02, 0.76, -0.4, 0, -4 },
 }
 
--- 18, the age he was: x to the right, y, width, height.
+-- 18, the age he was and the how-manieth he was: x to the right, y, width, height.
 local EIGHTEEN = {
 	{ -0.13, 0, 0.06, 0.28 },
 	{ 0.03, 0, 0.055, 0.28 },
@@ -139,7 +139,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	add("UpperTorso", "Block", Vector3.new(1.2, 0.2, 0.32), at(0, 0.84, 0.36), light)
 	disc("UpperTorso", 0.12, 0.05, at(0.02, -0.42, -0.61) * turn(90, 0, 0), Build.lighter(navy, 0.4))
 	-- In the breast pocket, over a hem of the same border, the card of his chair: 18. Made of blocks, as writing would hang in the air.
-	local card = at(-0.76, 0.3, -0.6) * turn(0, 0, -4)
+	local card = at(-0.84, 0.3, -0.6) * turn(0, 0, -4)
 	add("UpperTorso", "Block", Vector3.new(0.48, 0.42, 0.05), card, SHIRT)
 	for _, bar in EIGHTEEN do
 		add(
@@ -150,7 +150,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 			colors.Ink
 		)
 	end
-	border("UpperTorso", Vector3.new(0.6, 0.1, 0.08), at(-0.76, 0.06, -0.6))
+	border("UpperTorso", Vector3.new(0.56, 0.1, 0.08), at(-0.83, 0.06, -0.6))
 
 	for _, name in { "Left", "Right" } do
 		local side = if name == "Left" then -1 else 1

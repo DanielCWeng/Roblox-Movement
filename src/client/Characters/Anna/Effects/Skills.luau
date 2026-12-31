@@ -175,8 +175,8 @@ end
 local function mooRing(cue: Cue)
 	local floor = Look.floor((cue.Data.At :: CFrame).Position) + Vector3.new(0, 0.1, 0)
 	local radius: number = cue.Data.Radius
-	Look.moo(floor, radius, 0.42, 3.2)
-	Look.moo(floor, radius * 0.72, 0.4, 1.8, 0.09)
+	Look.moo(floor, radius, 0.42, 2.2)
+	Look.moo(floor, radius * 0.72, 0.4, 1.4, 0.09)
 	Fx.ring(Fx.down(floor + Vector3.new(0, 0.3, 0)), radius * 2, 0.3, Look.Milk)
 	Fx.dust(floor, radius * 0.7)
 	Look.sound("Moo", cue.Body.Root, { Pitch = 1.25 - radius * 0.02 })

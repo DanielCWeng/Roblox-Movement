@@ -338,7 +338,8 @@ function Meadow.build(folder: Folder, center: CFrame, maid: ClientTypes.Maid, si
 		local a = i * 2.39996
 		local away = edge + 5 + (i * 7.3) % 34
 		local place = v(math.cos(a) * away, 0, math.sin(a) * away) * 1.12
-		if mine(place.Z) and math.max(math.abs(place.X), math.abs(place.Z)) > edge + 1 then
+		local isInLens = place.Z > edge and math.abs(place.X) < 20 -- the picture with the sun is taken from there
+		if mine(place.Z) and not isInLens and math.max(math.abs(place.X), math.abs(place.Z)) > edge + 1 then
 			local color = if i % 4 == 0
 				then Look.Brass
 				elseif i % 4 == 1 then Look.Pink

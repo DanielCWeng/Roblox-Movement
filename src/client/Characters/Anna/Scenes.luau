@@ -43,8 +43,8 @@ return {
 			{
 				Name = "We are up",
 				Seconds = 1.7,
-				From = { Pos = { -8.4, 7.4, -3.4 }, Look = { 0.4, 6.9, 7.4 }, Fov = 46, Roll = 4 },
-				To = { Pos = { -6.6, 7.8, -2.4 }, Look = { 0.2, 7.1, 7.2 }, Fov = 42, Roll = 2 },
+				From = { Pos = { -8.2, 6.3, -2.6 }, Look = { 0.3, 4.9, 7.4 }, Fov = 40, Roll = 4 },
+				To = { Pos = { -7, 6.5, -2 }, Look = { 0.2, 5, 7.2 }, Fov = 38, Roll = 2 },
 				Stand = { { At = { 0, 0, 8 } } },
 				Ease = "Out",
 				Out = "Cut",

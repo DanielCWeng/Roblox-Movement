@@ -63,9 +63,10 @@ return Types.character({
 		Opens = "Awakening",
 		Params = {
 			-- Each has a small bar of her own. A blow costs her bar all of it and their health this much, for the one who is steered
-			-- and for the other one. The bench turns on this number: with 0.5 they won 12 of 14 awakened fights, with 0.75 11, with 1 3.
+			-- and for the other one. The bench turns on this number: with 0.5 they won 12 of 14 awakened fights, with 0.75 11,
+			-- with 0.9 36 of 50, with 1 4 of 18.
 			SisterHealth = 32,
-			SteeredPart = 0.9,
+			SteeredPart = 0.95,
 			SharedPart = 0.5,
 			UpAgainSeconds = 6, -- the other one gets her up, unless she falls as well
 			UpAgainShare = 0.6,
@@ -403,7 +404,7 @@ return Types.character({
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 15, Shape = { Kind = "Sphere", Radius = 7 } },
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 15 },
 				{
-					Damage = 8,
+					Damage = 7,
 					Down = 52,
 					Stop = 11,
 					Guard = 30,

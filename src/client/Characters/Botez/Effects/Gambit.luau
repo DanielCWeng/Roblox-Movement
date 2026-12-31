@@ -20,7 +20,7 @@ local COMES, THERE = 8, 18 -- frames: she appears over them, and lies in their h
 local TUMBLE = 7.5 -- radians a second
 local HALF = Props.QueenHeight / 2
 local BESIDE, LETS_GO = 2.6, 14 -- studs to the other one who helps to lift, and frames she stays after the throw
-local SEEN_THROUGH = 0.55 -- on the own screen: whoever throws has to see whom at
+local SEEN_THROUGH = 0.75 -- on the own screen: whoever throws has to see whom at
 
 -- From high up into the hands, and there until the throw. The hands know where the throw is. aside: studs to the right of them,
 -- when four hands hold her.

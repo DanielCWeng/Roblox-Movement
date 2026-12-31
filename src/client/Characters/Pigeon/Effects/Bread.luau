@@ -82,7 +82,9 @@ local function crumbsOn(cue: Cue)
 	local stop: (() -> ())?
 	-- Not in the cue's maid: they stay with their bread long after the throw is over.
 	stop = Hands.draw(owner, LONGEST, function(frame)
-		local on = victim.Model:GetAttribute("Crumbs") == owner.Id and victim.Model.Parent ~= nil
+		local on = victim.Model:GetAttribute("Crumbs") == owner.Id
+			and victim.Model.Parent ~= nil
+			and owner.Model.Parent ~= nil
 		wasOn = wasOn or on
 		if not on and not leftAt and (wasOn or frame > LATE) then
 			leftAt = frame

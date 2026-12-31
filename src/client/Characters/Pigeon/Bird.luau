@@ -26,7 +26,7 @@ local EXPRESSIONS: { [string]: Expression } = {
 	-- Mild contempt is how it looks when nothing is going on.
 	Calm = { Eye = 1, Size = 1, Pupil = 0.2, Lid = 0.24, Tilt = 5, Beak = 0 },
 	Fierce = { Eye = 1, Size = 1, Pupil = 0.15, Lid = 0.42, Tilt = 24, Beak = 4 },
-	Shout = { Eye = 1, Size = 1.08, Pupil = 0.15, Lid = 0.26, Tilt = 20, Beak = 34 },
+	Shout = { Eye = 1, Size = 1.08, Pupil = 0.15, Lid = 0.26, Tilt = 20, Beak = 25 },
 	Hurt = { Eye = 0.2, Size = 1.05, Pupil = 0, Lid = 0, Tilt = -20, Beak = 18 },
 	Shock = { Eye = 1.05, Size = 1.4, Pupil = 0.12, Lid = 0, Tilt = -8, Beak = 26 },
 	Smug = { Eye = 1, Size = 1, Pupil = 0.2, Lid = 0.52, Tilt = -5, Beak = 0 },

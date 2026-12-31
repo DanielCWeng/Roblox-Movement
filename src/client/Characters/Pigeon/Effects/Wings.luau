@@ -5,6 +5,7 @@
 ]]
 
 local ClientTypes = require("../../../ClientTypes")
+local Doubles = require("../../../Scenes/Doubles")
 local Events = require("../../../Events")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
@@ -32,6 +33,9 @@ end
 -- side: -1 the left wing, 1 the right one: it comes from there.
 local function sweep(cue: Cue, side: number, reach: number, degrees: number)
 	local root = cue.Body.Root.CFrame
+	local function hidden(): boolean
+		return Doubles.isCovered(cue.Body)
+	end
 	for level = 0, 1 do
 		local at = root * CFrame.new(0, 0.7 - level * 0.9, 0) * CFrame.Angles(0, 0, math.rad(side * (6 + level * 8)))
 		Look.fan(
@@ -42,7 +46,8 @@ local function sweep(cue: Cue, side: number, reach: number, degrees: number)
 			reach * (0.46 - level * 0.1),
 			0.34 - level * 0.05,
 			if level == 0 then nil else Look.Orange,
-			level * 0.02
+			level * 0.02,
+			hidden
 		)
 	end
 end

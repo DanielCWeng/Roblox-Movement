@@ -30,8 +30,10 @@ local function peck(cue: Cue)
 	cue:Wait(startup - EYES_THEM)
 	local every: number = move and (move :: any).Every or 6
 	for i = 1, 5 do
-		local at = body.Root.CFrame * CFrame.new((i % 2 - 0.5) * 0.9, 0.9 - (i % 3) * 0.5, -2)
-		Look.beak(at * CFrame.Angles((i % 3 - 1) * -0.12, (i % 2 - 0.5) * -0.2, 0), 5, 0.13)
+		-- From the left and from the right of its head: straight ahead its own back would hide them from whoever plays it.
+		local side = (i % 2 - 0.5) * 2
+		local at = body.Root.CFrame * CFrame.new(side * 1.5, 2 - (i % 3) * 0.5, -1.2)
+		Look.beak(at * CFrame.Angles((i % 3) * -0.1, side * 0.26, 0), 5.4, 0.13)
 		Look.sound("PeckOne", body.Root, { Pitch = 0.92 + i * 0.07 })
 		if i % 2 == 1 then
 			Look.feathers(body.Root.CFrame * CFrame.Angles(0, math.pi, 0), 2, 8)
@@ -113,7 +115,12 @@ local function mess(cue: Cue)
 	end
 	local hop = Vector3.new(from.X, floor + 1, from.Z)
 	-- Not in the cue's maid: the bread lies there long after the move is over.
-	Hands.draw(cue.Body, math.ceil(seconds * 60), function(frame)
+	local stop: (() -> ())?
+	stop = Hands.draw(cue.Body, math.ceil(seconds * 60), function(frame)
+		if stop and not cue.Body.Model.Parent then
+			stop() -- whoever dropped it has left
+			return
+		end
 		local now = frame / 60
 		for _, bit in bits do
 			local u = math.clamp((now - bit.Delay) / (ROLLS - 0.14), 0, 1)

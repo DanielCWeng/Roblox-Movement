@@ -30,7 +30,7 @@ local function eats(cue: Cue)
 	-- The place that is about to be eaten empty.
 	cue.Maid:Add(Fx.square(CFrame.lookAlong(middle.Position, at.LookVector), BOX[1], COMES * 0.5 / 60, Look.Orange, {
 		Depth = BOX[3],
-		Hold = active / 60,
+		Hold = 0.15, -- after that the birds show where it is
 		Danger = not cue.Mine,
 	}))
 	local count = math.ceil(BIRDS * math.max(0.5, cue.Detail))

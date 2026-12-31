@@ -50,7 +50,8 @@ function Look.fan(
 	long: number,
 	seconds: number,
 	color: Color3?,
-	delay: number?
+	delay: number?,
+	hidden: (() -> boolean)? -- while a scene shows them in its own way
 )
 	local detail = Quality.at(at.Position)
 	if detail == 0 then
@@ -67,7 +68,7 @@ function Look.fan(
 	end
 	local wide = math.rad(math.abs(to - from)) * radius / count * 0.56
 	Timeline.add(seconds, function(t)
-		local head = math.min(1, t * 3.4)
+		local head = if hidden and hidden() then 0 else math.min(1, t * 3.4)
 		for i, part in parts do
 			local share = (i - 0.5) / count
 			local age = (head - share) + math.max(0, t - 0.3)

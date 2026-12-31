@@ -18,8 +18,8 @@ local SITS = {
 	Look = { -7, 62, 5 },
 	LeftHand = { -0.3, 1.0, -0.95, -0.7, -0.75, 0.3 },
 	RightHand = { 1.5, 0.72, -0.25, 0.5, -0.2, 0.9 },
-	LeftLeg = { 74, 10, 0, 0, 8 },
-	RightLeg = { 101, -9, 0, -44, 4 },
+	LeftLeg = { 74, 15, 0, 0, -16 },
+	RightLeg = { 101, -14, 0, -44, -12 },
 }
 local function sits(d)
 	return with(SITS, d)
@@ -88,9 +88,9 @@ local UnderTheBoard = clip(660, {
 	{ 300, SIGHS, "InOut" },
 	{ 346, SINKS, "InOut" },
 	{ 420, with(SINKS, { Waist = { -8, 0, 0 } }), "Linear" },
-	{ 436, with(SINKS, { RightLeg = { 101, -9, 0, -44, 22 } }), "InOut" },
-	{ 452, with(SINKS, { RightLeg = { 101, -9, 0, -44, 2 } }), "InOut" },
-	{ 468, with(SINKS, { RightLeg = { 101, -9, 0, -44, 20 } }), "InOut" },
+	{ 436, with(SINKS, { RightLeg = { 101, -14, 0, -44, 10 } }), "InOut" },
+	{ 452, with(SINKS, { RightLeg = { 101, -14, 0, -44, -14 } }), "InOut" },
+	{ 468, with(SINKS, { RightLeg = { 101, -14, 0, -44, 8 } }), "InOut" },
 	{ 486, SINKS, "InOut" },
 	{ 560, sits({ Look = { -26, 18, 0 } }), "InOut" }, -- into his lap
 	{ 612, sits({ Look = { -24, 16, 0 } }), "Linear" },

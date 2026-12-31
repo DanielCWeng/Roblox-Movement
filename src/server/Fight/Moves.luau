@@ -210,16 +210,8 @@ end
 
 local function pay(fighter: Fighter, cast: Cast)
 	local cost = cast.Move.Cost
-	if not cost then
-		return
-	end
-	if cost.HealthShare then
-		local state = fighter.State
-		cast.Paid.Health = FighterState.payHealth(state, state.maxHp * cost.HealthShare, 1)
-		fighter.Model:SetAttribute("Health", state.hp)
-	end
-	if cost.Eval then
-		cast.Paid.Eval = EvalBar.spend(fighter.Eval, cost.Eval)
+	if cost and cost.Eval then
+		EvalBar.spend(fighter.Eval, cost.Eval)
 		fighter.Model:SetAttribute("Eval", fighter.Eval.value)
 		Tell.vitals(fighter, { Kind = "Meter", Eval = fighter.Eval.value, Score = fighter.Score })
 	end

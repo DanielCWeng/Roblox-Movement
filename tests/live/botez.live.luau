@@ -3,7 +3,7 @@ local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 local Data = require("../../src/shared/Characters/Botez")
 
-local Vector3 = roblox.Vector3
+local CFrame, Vector3 = roblox.CFrame, roblox.Vector3
 local ENEMIES = require("../Roster").Ids
 local STEERED = Data.Awakening.Params.SteeredPart -- what a blow on her costs them both
 
@@ -62,6 +62,10 @@ return function(T)
 		end)
 	end
 
+	local function lookAway(fighter: any)
+		fighter.Root.CFrame = CFrame.lookAlong(fighter.Root.Position, Vector3.new(0, 0, 1))
+	end
+
 	-- Guard up since long ago, so that it is no parry.
 	local function block(fighter: any, on: boolean?)
 		arena:run(function()
@@ -107,7 +111,7 @@ return function(T)
 		T.it("nobody in her sights: one clap and the sisters have changed places, skills and punches", function()
 			local a, b = pair(6)
 			arena:frames(60)
-			a.Aim.Look = Vector3.new(0, 0, 1)
+			lookAway(a)
 			local at = sisterOf(a).At.Position
 			T.eq((arena:cast(a, "Clap")), true)
 			arena:finish(a, 40)
@@ -177,14 +181,14 @@ return function(T)
 			for i, target in { true, false } do
 				local a, b = pair(12)
 				if not target then
-					a.Aim.Look = Vector3.new(0, 0, 1)
+					lookAway(a)
 				end
 				arena:cast(a, "Clap", if target then b else nil)
 				arena:finish(a, 40)
+				T.eq(deeds.TradingPlaces, if target then 1 else nil)
 				left[i] = cooldowns.remaining(a.Cooldowns, "Clap", arena.fighters.time(a))
 			end
 			assert(left[1] > 5 and left[2] < 3, table.concat(left, ", "))
-			T.eq(deeds.TradingPlaces, 4)
 		end)
 	end)
 

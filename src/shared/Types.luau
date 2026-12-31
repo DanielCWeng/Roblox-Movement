@@ -103,7 +103,7 @@ export type Move = {
 	Loose: boolean?, -- any other button, jump and dash included, ends it at once
 	With: { [string]: string }?, -- another button pressed during startup turns it into this move
 	Chain: { From: number, Into: { string } }?, -- on hit, may be cancelled into "M1", "Dash", "Skill" from here
-	Cost: { Eval: number?, HealthShare: number?, Clock: number? }?,
+	Cost: { Eval: number? }?,
 	Labels: { string }?, -- shown on the button; see Labels in docs/v3/CHARACTERS.md
 	Whole: number?, -- damage of all of it together, where that isn't the sum of its hits: shown in lists and tables
 	Finisher: boolean?, -- a K.O. by this move plays the character's finisher scene

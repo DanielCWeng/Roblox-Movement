@@ -64,12 +64,6 @@ return function(T)
 			T.eq(select(2, FighterState.canAct(f, 1)), "Locked")
 			T.falsy(FighterState.isInvulnerable(f, 1.6))
 		end)
-		T.it("self HP cost never kills", function()
-			local f = FighterState.new(100)
-			f.hp = 5
-			T.eq(FighterState.payHealth(f, 10, 1), 4)
-			T.eq(f.hp, 1)
-		end)
 	end)
 
 	T.describe("Cooldowns", function()

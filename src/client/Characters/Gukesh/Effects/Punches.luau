@@ -1,5 +1,5 @@
 --!strict
--- His punches: an open palm, and for a moment the square it was put down on. The second jump is such a square too, under his foot.
+-- His punches: an open palm, and for a moment the square it was put down on.
 
 local Animator = require("../../../Anim/Animator")
 local ClientTypes = require("../../../ClientTypes")
@@ -44,19 +44,6 @@ local function downslamLands(cue: Cue)
 	end
 end
 
--- He steps on something that is only there for the step.
-local STEPS, LEAVES = 5, 12 -- frames of the pose DoubleJump
-local function stair(cue: Cue)
-	local feet = Hands.feet(cue.Body)
-	local flat = CFrame.lookAlong(feet - Vector3.new(0, 0.1, 0), -Vector3.yAxis, Vector3.zAxis)
-	Look.stamp(flat, 3, 0.36)
-	Look.sound("Step", cue.Body.Root)
-	cue:Wait(STEPS)
-	Fx.squares(CFrame.lookAlong(feet, -Vector3.yAxis), 5, 7, Look.Gold)
-	cue:Wait(LEAVES - STEPS)
-	Look.stamp(flat, 1.6, 0.16, Look.Ghost)
-end
-
 -- He can't believe it. Whatever he does next ends the pose: it is only a gesture.
 local function disbelief(cue: Cue)
 	Animator.play(cue.Body, "Disbelief", "Action")
@@ -71,6 +58,5 @@ return {
 	M1_Downslam = strike({ Side = "Right", Size = 2.8, Up = -60, Seconds = 0.24 }),
 	M1_DownslamHit = downslamLands,
 	DashStrike = strike({ Side = "Right", Size = 2.6 }),
-	DoubleJump = stair,
 	Disbelief = disbelief,
 }

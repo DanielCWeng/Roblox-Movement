@@ -14,6 +14,10 @@ return Types.character({
 	Sprint = 26.5,
 	Colors = { Main = { 58, 92, 196 }, Accent = { 246, 168, 48 }, Ink = { 20, 25, 54 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "One Square Higher",
+		Hint = "Jump again in the air: he has already seen himself up there. He doesn't move a finger.",
+	},
 	Passive = {
 		Name = "Fights On",
 		Hint = "The further behind you are, the more of your three lamps burn. Each one: a longer parry, a quicker count.",

@@ -5,6 +5,7 @@ local effects: { [string]: any } = {}
 for _, part in
 	{
 		require("@self/Punches") :: any,
+		require("@self/AirJump") :: any,
 		require("@self/Lines") :: any,
 		require("@self/Deep") :: any,
 		require("@self/King") :: any,

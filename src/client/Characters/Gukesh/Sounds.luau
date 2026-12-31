@@ -76,7 +76,11 @@ return {
 		{ Ids = wood, Pitch = 0.8, Volume = 0.5, Delay = 0.24 },
 	}),
 	Parry = fight({ { Ids = wood, Pitch = 1.3 }, { Ids = bell, Pitch = 1.5, Volume = 0.4 } }, 140, 0),
-	Step = fight({ { Ids = wood, Pitch = 1.6, Volume = 0.45 } }, 70),
+	-- Almost nothing: air, and a piece set down one square higher.
+	AirJump = fight({
+		{ Ids = whoosh, Pitch = 0.8, Volume = 0.3 },
+		{ Ids = wood, Pitch = 1.6, Volume = 0.45, Delay = 0.18 },
+	}, 90),
 
 	-- A line that runs, and a square that comes true: one always follows the other.
 	LineRuns = fight(run(click, 5, 0.03, 1.1, 1.6, 0.3), 90, 0),

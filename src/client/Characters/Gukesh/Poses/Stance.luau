@@ -1,5 +1,5 @@
 --!nonstrict
--- Gukesh standing, walking, in the air, dashing, blocking. docs/v3/characters/gukesh.md, "Body language"
+-- Gukesh standing, walking, dashing, blocking. docs/v3/characters/gukesh.md, "Body language"
 
 local Clip = require("../../../Anim/Clip")
 local Gait = require("../../../Anim/Gait")
@@ -66,68 +66,6 @@ local Sprint = Gait.new({
 	Look = { -1, 0, 0 },
 	Face = "Calm",
 })
-
-------------------------------------------------------------------------------------------------
--- In the air: the hands come apart a little, everything else stays as it was
-------------------------------------------------------------------------------------------------
-
-local RISES = {
-	Root = { 2, -8, 0, 0, 0, 0 },
-	Waist = { 3, 4, 0 },
-	Look = { 2, 0, 0 },
-	LeftArm = { 14, 0, -26, 30 },
-	RightArm = { 14, 0, 26, 30 },
-	LeftWrist = { 40, 0, 0 },
-	RightWrist = { 40, 0, 0 },
-	LeftLeg = { 34, 0, -2, -50, -26 },
-	RightLeg = { 4, 0, 2, -26, -34 },
-}
-local Jump = clip(20, {
-	{ 0, with(RISES, { LeftLeg = { 14, 0, -2, -20, -20 }, LeftArm = { 4, 0, -14, 20 }, RightArm = { 4, 0, 14, 20 } }) },
-	{ 9, RISES, "Out" },
-	{ 20, with(RISES, { LeftLeg = { 44, 0, -2, -64, -26 } }), "InOut" },
-}, { Face = "Calm" })
-local FALLS = with(RISES, {
-	Root = { -4, -6, 0, 0, 0, 0 },
-	Look = { -12, 0, 0 },
-	LeftArm = { 20, 0, -48, 24 },
-	RightArm = { 20, 0, 48, 24 },
-	LeftLeg = { 22, 0, -3, -36, -8 },
-	RightLeg = { -6, 0, 3, -30, -20 },
-})
-local Fall = clip(60, {
-	{ 0, FALLS },
-	{ 30, with(FALLS, { LeftArm = { 18, 0, -54, 22 }, RightArm = { 18, 0, 54, 22 } }), "InOut" },
-	{ 60, FALLS, "InOut" },
-}, { Looped = true, Face = "Calm" })
--- The second jump is a step up: there is a square under his foot, and he uses it like a stair.
-local STEPS_UP = {
-	Root = { 2, -10, 0, 0, -0.35, 0 },
-	Waist = { 3, 4, 0 },
-	Look = { 10, 0, 0 },
-	LeftArm = { 6, 0, -16, 30 },
-	RightArm = { 6, 0, 16, 30 },
-	LeftWrist = { 30, 0, 0 },
-	RightWrist = { 30, 0, 0 },
-	LeftLeg = { 82, 0, -2, -84, 4 },
-	RightLeg = { -10, 0, 2, -14, -30 },
-}
-local DoubleJump = clip(30, {
-	{ 0, STEPS_UP },
-	{ 5, with(STEPS_UP, { Root = { 0, -10, 0, 0, -0.5, 0 }, LeftLeg = { 92, 0, -2, -100, 8 } }), "Out" },
-	{
-		13,
-		with(STEPS_UP, {
-			Root = { 4, -10, 0, 0, 0.35, 0 },
-			LeftLeg = { 2, 0, -2, -4, -44 },
-			RightLeg = { 58, 0, 2, -74, -10 },
-			LeftArm = { 24, 0, -30, 20 },
-			RightArm = { 24, 0, 30, 20 },
-		}),
-		"In",
-	},
-	{ 30, FALLS, "InOut" },
-}, { Face = "Calm" })
 
 ------------------------------------------------------------------------------------------------
 -- Dashes: he slides like a piece somebody pushes, without a step
@@ -250,9 +188,6 @@ return {
 	Idle = Idle,
 	Walk = Walk,
 	Sprint = Sprint,
-	Jump = Jump,
-	Fall = Fall,
-	DoubleJump = DoubleJump,
 	DashFront = DashFront,
 	DashStrike = DashStrike,
 	DashBack = DashBack,

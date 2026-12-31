@@ -155,7 +155,7 @@ local function eyesOpen(stage: Stage)
 			nil,
 			if i % 2 == 0 then GOLD else Look.Ghost
 		)
-		if way.Z > -0.5 then -- nothing between him and the lens
+		if math.abs(way.Z) < 0.5 then -- nothing before this lens, nor before the player's own camera behind him
 			stage:Once(begins + 0.16, function()
 				Look.box((stage.Origin * CFrame.new(way * FAR)).Position, 4.4, 9, 0.7)
 			end)

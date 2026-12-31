@@ -28,7 +28,7 @@ who like to be right more than to be fast; the opposite of Hikaru (speed) and Ni
 |---|---|
 | Clothes | A dark navy suit, one button closed; white shirt, no tie; brown shoes. His own is what the jacket is lined with: a woven border of marigold and sandstone, seen on the turned-back cuffs, behind the lapels, in the breast pocket and as a thin line in the hem |
 | Props | Three small lamps at his feet, plain lanterns. They burn when he is behind |
-| Hair and face | Short black hair combed to one side, trimmed beard and moustache, strong straight brows, dark calm eyes |
+| Hair and face | Thick short black hair that falls a little over the forehead, a full trimmed beard and moustache (looked up in three public photographs), strong straight brows, dark calm eyes |
 | Colours | Deep blue, marigold, sandstone; ghost blue for what only he sees |
 | Silhouette | Straight as a ruler, heels together, hands folded or behind his back. Nobody else here takes up so little room |
 | Awakened | The woven border shines from within, three lamps, thin lines on the ground that lead away from him |
@@ -91,7 +91,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | **The King Goes First** | A king of light grows out of his hand and walks ahead, no faster than a man | Stops whoever he meets | His steps can be heard; a square under each | Press again |
 | **... go to him** | He is gone from here | and is there, pushing everybody away | The king becomes him | Second punch in reach |
 | **Eyes Closed** | Heels together, hands behind the back, chin up, eyes shut. **The tell:** a square closes round his feet, and a ghost of your next blow comes out of you | Hit him now and he has answered it | Everything goes quiet, then one blow | Nobody hit him: he stands open for 24 frames, and it takes 15 s |
-| **Three Moves Ahead** | One finger points | Nothing yet: three lights over their head | Every punch, skill, dash or jump of theirs puts one out | At the third a square closes round them, 24 frames of warning, and it goes off. Whoever does nothing for 7 seconds has won: "Good. You saw it too." |
+| **Three Moves Ahead** | One finger points | Nothing yet: three lights over their head | Every punch, skill, dash or block of theirs puts one out | At the third a square closes round them, 34 frames of warning, and it goes off. Whoever does nothing for 7 seconds has won: "Good. You saw it too." |
 
 **Awakened, I'll Bring It Back.** All three lamps burn, whatever the score.
 
@@ -111,7 +111,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Five Moves Deep | Hit him while he sits: anything will do. Too far away? Block; only the seventh move of the awakened one breaks it |
 | The King Goes First | Jump or step aside: he walks straight and slower than you. Or block, then expect the man |
 | Eyes Closed | Wait. Or grab. From far away: shots move him towards you, so don't shoot from close by |
-| Three Moves Ahead | Do less. Or do the third thing on purpose and walk out of the square: 24 frames |
+| Three Moves Ahead | Do less. Or do the third thing on purpose and dash out of the square: 34 frames |
 
 ## Passive: Fights On
 

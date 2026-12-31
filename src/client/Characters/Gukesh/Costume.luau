@@ -2,7 +2,7 @@
 --[[
 	Quiet Prodigy's clothes: a long navy suit jacket, buttoned, over a white shirt without a tie. All that is loud about it is on
 	the inside: a woven border of steps and squares, marigold and sandstone, that shows on the cuffs, behind the lapels, in the
-	breast pocket and as a thin line in the hem. Short black hair, a trimmed beard. Awake, the border is lit from within.
+	breast pocket and as a thin line in the hem. Thick short black hair, a full trimmed beard. Awake, the border is lit from within.
 	The three small lamps at his feet are in Lamps. docs/v3/characters/gukesh.md
 ]]
 
@@ -21,6 +21,15 @@ local SOLE = Color3.fromRGB(42, 28, 28)
 local FABRIC = Enum.Material.Fabric
 local CLOTH = Enum.Material.SmoothPlastic
 local NEON = Enum.Material.Neon
+
+-- The hair over his forehead, from his right to his left: x, y, z, yaw, roll.
+local TUFTS = {
+	{ -0.41, 0.55, -0.4, 36, 8 },
+	{ -0.14, 0.56, -0.53, 8, -7 },
+	{ 0.15, 0.6, -0.53, -8, 5 },
+	{ 0.42, 0.57, -0.4, -36, -9 },
+	{ 0.02, 0.76, -0.4, 0, -4 },
+}
 
 local NAVY = 0.7 -- the cloth is so much darker than the colour of his effects
 
@@ -141,17 +150,22 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		add(`{name}Foot`, "Block", Vector3.new(0.95, 0.09, 1.34), at(0, -0.13, -0.14), SOLE)
 	end
 
-	-- Head: short hair, combed to one side, close at the sides; the beard follows the jaw and is no longer than that.
+	-- Head: thick short hair that falls a little over the forehead, close at the sides; a full beard, no longer than the jaw.
 	local skin = Build.rgb(Costume.Skin)
-	disc("Head", 1.26, 0.22, at(0, 0.53, 0.03), HAIR)
-	disc("Head", 1.16, 0.14, at(0, 0.68, 0.03), HAIR)
+	disc("Head", 1.26, 0.24, at(0, 0.52, 0.03), HAIR)
+	disc("Head", 1.18, 0.2, at(0, 0.7, 0.03), HAIR)
 	add("Head", "Block", Vector3.new(1.1, 0.74, 0.32), at(0, 0.2, 0.45), HAIR)
-	add("Head", "Block", Vector3.new(0.94, 0.22, 0.4), at(0.04, 0.66, -0.36) * turn(8, 0, -7), HAIR_LIGHT)
-	add("Head", "Block", Vector3.new(0.8, 0.14, 0.62), at(0.05, 0.79, -0.06) * turn(4, 0, -5), HAIR)
+	add("Head", "Block", Vector3.new(0.86, 0.18, 0.78), at(0.03, 0.82, 0) * turn(5, 0, -4), HAIR)
+	for i, tuft in TUFTS do
+		local x, y, z, yaw, roll = table.unpack(tuft)
+		local color = if i % 2 == 0 then HAIR_LIGHT else HAIR
+		add("Head", "Block", Vector3.new(0.34, 0.36, 0.24), at(x, y, z) * turn(-14, yaw, roll), color)
+	end
 	for side = -1, 1, 2 do
 		add("Head", "Block", Vector3.new(0.11, 0.62, 0.36), at(0.57 * side, 0.12, 0.08), HAIR)
 		add("Head", "Ball", Vector3.new(0.15, 0.28, 0.2), at(0.63 * side, 0, 0.16), skin)
-		add("Head", "Block", Vector3.new(0.1, 0.5, 0.34), at(0.56 * side, -0.28, -0.14), BEARD)
+		add("Head", "Block", Vector3.new(0.1, 0.56, 0.46), at(0.55 * side, -0.24, -0.12), BEARD)
+		add("Head", "Block", Vector3.new(0.2, 0.2, 0.1), at(0.43 * side, -0.28, -0.41) * turn(0, -42 * side, 0), BEARD)
 		add("Head", "Block", Vector3.new(0.09, 0.24, 0.1), at(0.25 * side, -0.27, -0.57), BEARD)
 	end
 	disc("Head", 1.16, 0.28, at(0, -0.46, -0.05), BEARD)

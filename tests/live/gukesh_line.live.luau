@@ -1,0 +1,180 @@
+--[[
+	Gukesh on a slow line: 200 ms there and back for both. What he counts is what he gets, he stands where his king stood on both
+	machines, and whoever sees a move of his coming and answers it like a person, REACTS seconds after it was on their screen, is all right.
+]]
+
+local roblox = require("@lune/roblox")
+
+local Duel = require("./Duel")
+
+local Vector3 = roblox.Vector3
+
+local PING = 0.2
+local REACTS = 0.22 -- seconds from seeing to pressing
+local PRESS = 0.2
+
+return function(T: any)
+	-- Gukesh at 0, 0 and somebody `studs` ahead of him. Everything that lands is written down as "MoveId Outcome".
+	local function meet(studs: number, enemy: string?): (any, { string })
+		local duel = Duel.new({ ping = PING, characters = { "Gukesh", enemy or "Gotham" }, distance = studs })
+		local landed = {}
+		duel.cast:onServer(function()
+			duel.stage:module("server", "Events").HitLanded:Connect(function(blow)
+				table.insert(landed, `{blow.MoveId} {blow.Outcome}`)
+			end)
+		end)
+		return duel, landed
+	end
+
+	local function corrections(side: any): number
+		local count = 0
+		for _, entry in side.messages do
+			count += if entry.m.Kind == "Correct" then 1 else 0
+		end
+		return count
+	end
+
+	-- Runs on until `side` has heard a message for which `test` is true, and then for as long as a person needs to press something.
+	local function sees(duel: any, side: any, what: string, test: (any) -> boolean)
+		for _ = 1, 240 do
+			for _, entry in side.messages do
+				if test(entry.m) then
+					duel:run(REACTS)
+					return
+				end
+			end
+			duel:run(1 / 60)
+		end
+		error(`{side.name} never sees {what}: {Duel.text(side)}`)
+	end
+	local function begins(moveId: string): (any) -> boolean
+		return function(message)
+			return message.Kind == "Start" and message.Move == moveId
+		end
+	end
+	local function shows(cue: string): (any) -> boolean
+		return function(message)
+			return message.Kind == "Show" and message.Cue == cue
+		end
+	end
+
+	local function count(landed: { string }, wanted: string): number
+		local found = 0
+		for _, one in landed do
+			found += if one == wanted then 1 else 0
+		end
+		return found
+	end
+
+	T.describe("Gukesh at 200 ms", function()
+		T.it("as many blows as he has counted", function()
+			local duel, landed = meet(10)
+			duel.a:script(`{PRESS} Two:1.2`)
+			duel:run(3.4)
+			local counted = 0
+			for _, entry in duel.a.messages do
+				if shows("Deeper")(entry.m) then
+					counted = math.max(counted, entry.m.Data.Count)
+				end
+			end
+			assert(counted >= 3 and counted <= 5, `{counted} counted in 1.2 s`)
+			T.eq(count(landed, "FiveBlows Hit"), counted)
+			T.eq(corrections(duel.a), 0, "corrections")
+			T.eq(duel:problems(), "")
+		end)
+
+		T.it("he stands where his king stood, on both machines", function()
+			local duel, landed = meet(14)
+			duel.a:script(`{PRESS} Three, {PRESS + 0.95} Three`)
+			duel:run(2.4)
+			T.eq(count(landed, "KingGoes Hit"), 1)
+			T.eq(count(landed, "KingHere Hit"), 1, table.concat(landed, ", "))
+			local now = duel:now()
+			local own, server = duel.a:at("own", now).at, duel.a:at("server", now).at
+			assert(own.Z < -7, `he is at {own}`)
+			assert((own - server).Magnitude < 2, `{(own - server).Magnitude} studs apart`)
+			T.eq(corrections(duel.a), 0, "corrections")
+			T.eq(duel:problems(), "")
+		end)
+
+		T.it("Eyes Closed answers a slam he has seen begin", function()
+			local duel, landed = meet(9, "Magnus")
+			duel.b:script(`{PRESS} One`)
+			sees(duel, duel.a, "the slam", begins("TableSlam"))
+			duel.a:script("0 Four")
+			duel:run(1.6)
+			T.eq(count(landed, "TableSlam Countered"), 1, table.concat(landed, ", "))
+			T.eq(duel:problems(), "")
+		end)
+
+		for _, answer in
+			{
+				{ What = "The Long Line is blocked", Studs = 16, Keys = "One", Move = "LongLine", Answer = "F:1" },
+				{ What = "one steps off The Long Line", Studs = 20, Keys = "One", Move = "LongLine", Answer = "Q+D" },
+				{ What = "the king is blocked", Studs = 16, Keys = "Three", Move = "KingGoes", Answer = "F:1.4" },
+				{
+					What = "one walks out of the king's way",
+					Studs = 18,
+					Keys = "Three",
+					Move = "KingGoes",
+					Answer = "D:0.8",
+				},
+				{
+					What = "all five moves are blocked",
+					Studs = 16,
+					Keys = "Two:1.8",
+					Move = "FiveDeep",
+					Answer = "F:3",
+				},
+				{ What = "whoever waits before closed eyes is safe", Studs = 7, Keys = "Four", Move = "EyesClosed" },
+			}
+		do
+			T.it(answer.What, function()
+				local duel, landed = meet(answer.Studs)
+				duel.a:script(`{PRESS} {answer.Keys}`)
+				sees(duel, duel.b, answer.Move, begins(answer.Move))
+				if answer.Answer then
+					duel.b:script(`0 {answer.Answer}`)
+				end
+				duel:run(3)
+				for _, one in landed do
+					assert(
+						string.find(one, "Blocked") or string.find(one, "Parried"),
+						`{one} (all: {table.concat(landed, ", ")})`
+					)
+				end
+				T.eq(duel:problems(), "")
+			end)
+		end
+
+		T.it("he sits: one runs up and punches him out of it", function()
+			local duel, landed = meet(14)
+			duel.a:script(`{PRESS} Two:1.8`)
+			sees(duel, duel.b, "FiveDeep", begins("FiveDeep"))
+			duel.b:script("0 W:1, 0.35 M1, 0.5 M1, 0.65 M1, 0.8 M1")
+			duel:run(2.6)
+			T.eq(count(landed, "FiveBlows Hit"), 0, table.concat(landed, ", "))
+			assert(#landed > 0, "nobody hit anybody")
+		end)
+
+		T.it("the third light: a dash leaves the square", function()
+			local duel, landed = meet(16)
+			duel.a:script(`{PRESS} R`)
+			sees(duel, duel.b, "the lights", shows("LightsOn"))
+			duel.b:script("0 M1, 0.6 M1, 1.2 F:0.1")
+			sees(duel, duel.b, "the square", shows("SquareCloses"))
+			duel.b:script("0 Q+S")
+			duel:run(1.4)
+			T.eq(count(landed, "ThreeAhead Hit"), 0, table.concat(landed, ", "))
+		end)
+
+		T.it("the third light: whoever stays is struck", function()
+			local duel, landed = meet(16)
+			duel.a:script(`{PRESS} R`)
+			sees(duel, duel.b, "the lights", shows("LightsOn"))
+			duel.b:script("0 M1, 0.6 M1, 1.2 F:0.1")
+			duel:run(3)
+			T.eq(count(landed, "ThreeAhead Hit"), 1, table.concat(landed, ", "))
+		end)
+	end)
+end

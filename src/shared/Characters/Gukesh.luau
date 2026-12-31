@@ -284,7 +284,7 @@ return Types.character({
 				MaxTargets = 1,
 				Lights = 3,
 				Seconds = 7, -- then it is over, and whoever did nothing has won it
-				WarnFrames = 24, -- from the third light to the blow
+				WarnFrames = 34, -- from the third light to the blow: a dash gets out of it on a line of 200 ms
 				BetweenFrames = 14, -- one string of clicks isn't three moves
 			},
 		},
@@ -485,7 +485,7 @@ return Types.character({
 				MaxTargets = 4,
 				Lights = 3,
 				Seconds = 9,
-				WarnFrames = 21,
+				WarnFrames = 30,
 				BetweenFrames = 12,
 			},
 		},

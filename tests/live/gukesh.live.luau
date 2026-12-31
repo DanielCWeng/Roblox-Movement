@@ -202,7 +202,7 @@ return function(T)
 					acts(b, what)
 					arena:frames(20)
 				end
-				arena:frames(10)
+				arena:frames(20)
 				assert(b.State.hp < full - 9, `{enemy}: {full - b.State.hp} damage`)
 				T.eq(deeds.ThirdLight, 1)
 			end

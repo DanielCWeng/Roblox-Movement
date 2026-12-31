@@ -5,7 +5,9 @@
 
 local roblox = require("@lune/roblox")
 
-local Vector3 = roblox.Vector3
+local Roster = require("../Roster")
+
+local CFrame, Vector3 = roblox.CFrame, roblox.Vector3
 
 export type Deed = {
 	Name: string,
@@ -45,6 +47,30 @@ local EVERYBODY: { Deed } = {
 	button("Skill4", "4"),
 	button("Special", "R"),
 }
+
+-- Four in one place: Ann with Bob, and across them Cid with a fourth, who all press what they have.
+local function four(fight: any)
+	local fighters = fight.cast.fighters
+	local middle = Vector3.new(0, 0, -3)
+	fight:run(function()
+		fighters.place(fight.guest, CFrame.lookAt(Vector3.new(5, 0, -3), middle))
+	end)
+	local dan = fight.cast:spawn({
+		Character = "Niemann",
+		Name = "Dan",
+		At = CFrame.lookAt(Vector3.new(-5, 0, -3), middle),
+	})
+	fight.seats.Cid:aim(Vector3.new(-100, 0, -3))
+	fight.me:script("0.2 M1:0.8, 1.4 2, 2.6 1, 3.8 3")
+	fight.seats.Bob:script("0.9 1, 2 2, 3.2 M1:1")
+	fight.seats.Cid:script("0.2 2, 1.5 1, 2.8 3")
+	local press = fight:server("Sparring.Driver").press
+	for i, name in { "Skill1", "Skill2", "Skill4", "Skill1" } do
+		fight.me:at(0.3 + i * 0.9, function()
+			fight:run(press, dan, name)
+		end)
+	end
+end
 
 -- What is the same for all of them.
 local SHARED: { Deed } = {
@@ -106,6 +132,7 @@ local SHARED: { Deed } = {
 			fight.me:press("G", 0.07)
 		end,
 	},
+	{ Name = "Four", Studs = 6, Most = 5, Do = four },
 	{
 		Name = "Crater",
 		Studs = 7,
@@ -118,11 +145,40 @@ local SHARED: { Deed } = {
 	},
 }
 
-function Deeds.of(id: string, kind: string): { Deed }
-	local list = table.clone(EVERYBODY)
-	if kind == "shared" then
-		list = SHARED
+-- Moves that need somebody to walk into them, or a second press, once more with that: "Skill4+".
+local function more(id: string, kind: string): { Deed }
+	local character = Roster.All[id]
+	local slots = if kind == "awake" then character.Awakening.Slots else character.Slots
+	local special = if kind == "awake" then character.Awakening.Special or character.Special else character.Special
+	local list: { Deed } = {}
+	for i, key in { "1", "2", "3", "4", "R" } do
+		local move = character.Moves[if i == 5 then special else slots[i]]
+		if not move or not (move.Counter or move.Again) then
+			continue
+		end
+		table.insert(list, {
+			Name = (if i == 5 then "Special" else `Skill{i}`) .. "+",
+			Most = 4.5,
+			Studs = if move.Counter then NEAREST else nil,
+			Do = function(fight)
+				fight.me:press(key, 0.07)
+				if move.Counter then
+					fight.seats.Bob:script("0.1 M1:0.8")
+				else
+					fight.me:script(`{(move.Again.From + 2) / 60} {key}`)
+				end
+			end,
+		})
 	end
+	return list
+end
+
+function Deeds.of(id: string, kind: string): { Deed }
+	if kind == "shared" then
+		return SHARED
+	end
+	local list = table.clone(EVERYBODY)
+	table.move(more(id, kind), 1, 5, #list + 1, list)
 	return list
 end
 
@@ -132,7 +188,7 @@ local function studs(fight: any, id: string, deed: Deed): number
 		return deed.Studs
 	end
 	local fighter = fight:fighter()
-	local index = tonumber(string.match(deed.Name, "^Skill(%d)$"))
+	local index = tonumber(string.match(deed.Name, "^Skill(%d)"))
 	local name = if index then fighter.Slots[index] else fighter.Special
 	local move = fight:server("Shared.Characters").move(id, name)
 	return math.clamp(fight:server("Shared.Core.MoveReach").of(move) * 0.6, NEAREST, FARTHEST)

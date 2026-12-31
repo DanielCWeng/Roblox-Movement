@@ -63,16 +63,16 @@ local pooled: { [BasePart]: Thing } = {}
 local built: { [Instance]: Thing } = {} -- models and single parts that an effect has made itself
 local thinned: { [Thing]: true } = {}
 local patience: { [number]: number } = {} -- fighter -> seconds something may still hide them
-local folder: Instance? = nil
+local watchedFolders: { [Instance]: true } = setmetatable({}, { __mode = "k" }) :: any
 
 local function thingOf(parts: { BasePart }): Thing
 	return { Parts = parts, Own = table.create(#parts, 0), Set = table.create(#parts, 0), Kept = 1, Wanted = 1 }
 end
 
--- The child of the folder that an item belongs to: a model goes as a whole.
+-- What of a watched folder an item belongs to: a model goes as a whole.
 local function topOf(item: Instance): Instance
 	local top = item
-	while top.Parent and top.Parent ~= folder do
+	while top.Parent and not watchedFolders[top.Parent] do
 		if top:IsA("Model") and not (top.Parent :: Instance):IsA("Model") then
 			break -- a folder of many models: each by itself
 		end
@@ -111,12 +111,12 @@ local function removing(item: Instance)
 	end
 end
 
--- Called once, by ClearViewSystem.
-function ClearView.watch(effects: Instance)
-	folder = effects
-	effects.DescendantAdded:Connect(added)
-	effects.DescendantRemoving:Connect(removing)
-	for _, item in effects:GetDescendants() do
+-- Everything in this folder may be thinned from now on. By ClearViewSystem.
+function ClearView.watch(folder: Instance)
+	watchedFolders[folder] = true
+	folder.DescendantAdded:Connect(added)
+	folder.DescendantRemoving:Connect(removing)
+	for _, item in folder:GetDescendants() do
 		added(item)
 	end
 end

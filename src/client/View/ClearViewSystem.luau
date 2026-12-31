@@ -10,10 +10,19 @@ local Events = require("../Events")
 local RivalRim = require("./RivalRim")
 local Rivals = require("../Moves/Rivals")
 
+-- A domain seen from outside is a dome in the middle of the town, and somebody may be fighting behind it.
+local function watchShell(room: Instance)
+	if string.find(room.Name, "^Shell") then
+		ClearView.watch(room)
+	end
+end
+
 return {
 	Needs = { "CameraSystem", "MovesSystem" },
 	init = function()
 		ClearView.watch(workspace:WaitForChild("Effects"))
+		local domains = workspace:WaitForChild("Domains")
+		domains.ChildAdded:Connect(watchShell)
 		Events.BodyRemoved:Connect(function(body)
 			Rivals.forget(body.Id)
 			ClearView.forget(body.Id)

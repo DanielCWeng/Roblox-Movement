@@ -46,9 +46,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 3 | **Tractor Beam** `TractorBeam` | 18 / 24 / 10 | 3 | stun 52 | block, guard 15, no parry | 14 s | - |
 | 4 | **Loyal Knight** `LoyalKnight` | 14 / 1 / 10 | 4 + 4 + 8 | down 45, 10 away, 6 up | block, guard 54 | 20 s | - |
 | R | **Bonjour** `Bonjour` | 6 / 72 / 8 | - | - | - | 10 s | - |
-| awake 1 | **Stomp!** `BigStomp` | 26 / 6 / 6 | 16 | down 55, 10 away, 6 up | block, guard 60, no parry | 9 s | finisher |
-| awake 2 | **Sweep!** `BigSweep` | 26 / 10 / 10 | 14 | down 50, 24 away, 6 up | block, guard 50, no parry | 10 s | - |
-| awake 3 | **Throw Me!** `Catch` | 24 / 24 / 14 | 15 | down 50, 12 away, 5 up | block, guard 45 | 10 s | i-frames 10 to 24; finisher |
+| awake 1 | **Stomp!** `BigStomp` | 24 / 6 / 6 | 18 | down 55, 10 away, 6 up | block, guard 60, no parry | 8 s | finisher |
+| awake 2 | **Sweep!** `BigSweep` | 26 / 10 / 10 | 15 | down 50, 24 away, 6 up | block, guard 50, no parry | 10 s | - |
+| awake 3 | **Throw Me!** `Catch` | 24 / 24 / 14 | 17 | down 50, 12 away, 5 up | block, guard 45 | 10 s | i-frames 10 to 24; finisher |
 | awake 4 | **Castling** `Castling` | 8 / 1 / 8 | - | - | - | 8 s | i-frames 6 to 14 |
 | follow-up | **Bonjour (behind you)** `ComeUp` | 1 / 1 / 8 | - | - | - | - | - |
 | follow-up | **Martian Gambit** `MartianGambit` | 14 / 24 / 18 | 14 | down 52, 12 away, 9 up | breaks block, no parry | - | finisher |
@@ -93,7 +93,7 @@ long as the light shines on an empty spot or on a guard (so much for the first i
 
 **Awakened, The Big King.** A dark wooden king, 15 studs tall, brass cross, two green eyes, white moustache, and two mitten hands that float
 beside him. In the scene he is as tall as the sky; then he ducks, and comes up on the board in a size that fits. His health hangs under the moustache; grey
-means he shrugged that one off. In front of his friend's own camera he turns to glass, and the bar goes. He is a body in the world: 190 health, walks to where he points at 13
+means he shrugged that one off. In front of his friend's own camera he turns to glass, and the bar goes. He is a body in the world: 220 health, walks to where he points at 13
 studs per second with a step every 0.55 s that everyone near feels. Small hits do less to him if you repeat them (25 %
 less each time the same move hits, at most 60 %): use different moves. Beaten, he goes over like a tree and the awakening ends; when time is
 up he sinks, waving. He does not like his friend at his feet: 6 damage for standing there.

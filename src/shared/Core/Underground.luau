@@ -11,6 +11,7 @@ export type Room = {
 	Kind: string, -- "Hall", "Tunnel", "Stairs", "Landing", "Corridor", "Lost", "Drawer"
 	Low: Vector3,
 	High: Vector3,
+	Flight: WaysDown.Flight?, -- stairs: their ceiling goes down with them
 }
 
 local PLAN = Place.Subway
@@ -21,11 +22,12 @@ local Underground = {}
 
 local rooms: { Room } = {}
 
-local function add(kind: string, box: WaysDown.Box, low: number, high: number)
+local function add(kind: string, box: WaysDown.Box, low: number, high: number, flight: WaysDown.Flight?)
 	table.insert(rooms, {
 		Kind = kind,
 		Low = Vector3.new(box[1], low, box[2]),
 		High = Vector3.new(box[3], high, box[4]),
+		Flight = flight,
 	})
 end
 
@@ -36,7 +38,8 @@ for _, box in { { HALL[1] - PLAN.Tunnel.Open, HALL[1] }, { HALL[3], HALL[3] + PL
 end
 for _, way in WaysDown.all() do
 	for _, flight in way.Flights do
-		add("Stairs", WaysDown.boxOf(flight), flight.Y - flight.Drop, math.min(0, flight.Y + PLAN.Stairs.Headroom))
+		local high = math.min(0, flight.Y + PLAN.Stairs.Headroom)
+		add("Stairs", WaysDown.boxOf(flight), flight.Y - flight.Drop, high, flight)
 	end
 	for _, floor in way.Floors do
 		add(floor.Kind, floor.Box, floor.Y, floor.Y + PLAN.Stairs.Headroom)
@@ -61,6 +64,15 @@ local function nearestPoint(room: Room, at: Vector3): Vector3
 	return at:Max(room.Low):Min(room.High)
 end
 
+-- The box around a flight of stairs also holds what lies on top of their ceiling.
+local function isOverStairs(room: Room, at: Vector3, slack: number): boolean
+	local flight = room.Flight
+	if not flight then
+		return false
+	end
+	return at.Y > WaysDown.stepsAt(flight, at.X, at.Z) + PLAN.Stairs.Headroom + slack
+end
+
 -- margin: studs around the rooms that still count.
 function Underground.at(at: Vector3, margin: number?): Room?
 	if at.Y > TABLE_TOP then
@@ -68,7 +80,7 @@ function Underground.at(at: Vector3, margin: number?): Room?
 	end
 	local slack = margin or 0
 	for _, room in rooms do
-		if (nearestPoint(room, at) - at).Magnitude <= slack then
+		if (nearestPoint(room, at) - at).Magnitude <= slack and not isOverStairs(room, at, slack) then
 			return room
 		end
 	end

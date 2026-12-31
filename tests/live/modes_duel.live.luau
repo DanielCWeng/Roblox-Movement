@@ -135,7 +135,7 @@ return function(T)
 			local crowd, guests = town(2, { "Fight.Domain.CastRadius=400", "Fight.Clash.Range=400" }) -- the marks are far apart
 			local a, b = guests[1], guests[2]
 			local domains, awakenings = crowd:get("Fight.Domains"), crowd:get("Fight.Awakenings")
-			local clash = crowd:get("Fight.Clash")
+			local clash, scenes = crowd:get("Fight.Clash"), crowd:get("Fight.Scenes")
 			local function open(guest: any)
 				crowd:run(function()
 					awakenings.give(guest:fighter())
@@ -156,11 +156,14 @@ return function(T)
 			agree(crowd, a, b)
 			T.truthy(toFight(crowd, a))
 			open(a)
-			T.truthy(crowd:waitFor(10, function()
-				return domains.of(b:fighter()) ~= nil
+			T.truthy(crowd:waitFor(20, function()
+				return domains.of(b:fighter()) ~= nil and not scenes.isLocked(b:fighter()) -- nobody falls in the scene itself
 			end))
 			a:knockOut(b)
 			T.truthy(crowd:waitFor(3, isFree), "the domain is gone")
+			T.truthy(crowd:waitFor(6, function() -- the round is over, and only then comes the next one
+				return stage(a) ~= "Fighting"
+			end))
 			T.truthy(toFight(crowd, a))
 			open(a)
 			crowd:wait(0.3)

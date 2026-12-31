@@ -356,7 +356,7 @@ return Types.character({
 			Cut = true,
 			Cooldown = 14,
 			Hit = {
-				Damage = 17,
+				Damage = 16,
 				Down = 56,
 				Stop = 14,
 				BreaksGuard = true,
@@ -418,7 +418,7 @@ return Types.character({
 			Recovery = 0,
 			Family = "Area",
 			Hit = {
-				Damage = 28,
+				Damage = 24,
 				Down = 60,
 				Stop = 14,
 				Launch = { Distance = 12, Height = 4 },

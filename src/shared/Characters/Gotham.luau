@@ -252,7 +252,7 @@ return Types.character({
 			Cooldown = 12,
 			Every = 5,
 			Hit = {
-				Damage = 1.6,
+				Damage = 1.8,
 				Stun = 24,
 				Stop = 1,
 				Guard = 7,
@@ -273,12 +273,12 @@ return Types.character({
 			Startup = 22,
 			Active = 30,
 			Recovery = 20,
-			Cooldown = 16,
+			Cooldown = 14,
 			Family = "Projectile",
 			Hits = {
-				{ Damage = 9, Stun = 50, Stop = 9, Guard = 35, Parryable = false },
+				{ Damage = 10, Stun = 50, Stop = 9, Guard = 35, Parryable = false },
 				{
-					Damage = 13,
+					Damage = 14,
 					At = 24,
 					Down = 60,
 					Stop = 12,
@@ -302,12 +302,12 @@ return Types.character({
 			Startup = 18,
 			Active = 6,
 			Recovery = 18,
-			Cooldown = 13,
+			Cooldown = 11,
 			Family = "Projectile",
 			IFrames = { From = 6, To = 16 },
 			Evasive = true,
 			Hit = {
-				Damage = 16,
+				Damage = 17,
 				Down = 48,
 				Stop = 10,
 				Guard = 40,
@@ -325,7 +325,7 @@ return Types.character({
 			Startup = 20,
 			Active = 4,
 			Recovery = 14,
-			Cooldown = 15,
+			Cooldown = 12,
 			Cut = true,
 			Family = "Grab",
 			Hit = {

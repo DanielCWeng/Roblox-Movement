@@ -74,7 +74,7 @@ is gained while it runs. **Domain** (G again): once per awakening; the awakening
 
 | Status | What it does | Drawn as |
 |---|---|---|
-| Zugzwang | For 3 s, attacking, dashing or blocking costs 10 health and a stagger. Walking and waiting are free | A question mark that ticks |
+| Zugzwang | For 2.5 s, attacking, dashing or blocking costs 10 health and a stagger. Walking and waiting are free | A question mark that ticks |
 | Pinned | 1.2 s: no dashes, half speed | A brass pin through the shadow |
 | Tilted | 5 s: 20 % less damage | A crooked little crown |
 | Slowed | 2 s: 30 % slower | Pawns hanging on the ankles |

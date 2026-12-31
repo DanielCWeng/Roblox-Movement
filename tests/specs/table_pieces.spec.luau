@@ -65,5 +65,12 @@ return function(T)
 			T.eq(table.concat(asked, " "), "0 0 0 10 25")
 			T.eq(OwnEmotes.knockouts(3, 4, locks), 10)
 		end)
+		T.it("lie on the squares of the wheel that nobody has filled", function()
+			local function shown(wheel: { string }, own: { string }): string
+				return table.concat(OwnEmotes.fill(wheel, own, 6), " ")
+			end
+			T.eq(shown({ "Wave", "Bow" }, { "Slam", "Late" }), "Wave Bow Slam Late  ")
+			T.eq(shown({ "Late", "", "Bow", "" }, { "Slam", "Late", "Nod" }), "Late Slam Bow Nod  ")
+		end)
 	end)
 end

@@ -1,6 +1,6 @@
 --[[
 	Everything a fighter can do to somebody, in the order in which cover.live and tests/stress/cover watch it. `Do` presses
-	the buttons; Studs is how far away the victim stands, Kind "normal" or "awake".
+	the buttons; Studs is how far away the victim stands. Kinds: "normal", "awake", "shared" (the same for all), "scenes".
 ]]
 
 local roblox = require("@lune/roblox")
@@ -124,14 +124,6 @@ local SHARED: { Deed } = {
 			fight.me:script("0 M1")
 		end,
 	},
-	{
-		Name = "Awakening",
-		Studs = 8,
-		Most = 7,
-		Do = function(fight)
-			fight.me:press("G", 0.07)
-		end,
-	},
 	{ Name = "Four", Studs = 6, Most = 5, Do = four },
 	{
 		Name = "Crater",
@@ -141,6 +133,18 @@ local SHARED: { Deed } = {
 			fight:run(function()
 				fight:server("World.Craters").add(Vector3.new(0, 0, -7), 8)
 			end)
+		end,
+	},
+}
+
+-- What only its owner's screen may be full of: Cid stands beside it.
+local SCENES: { Deed } = {
+	{
+		Name = "Awakening",
+		Studs = 8,
+		Most = 7,
+		Do = function(fight)
+			fight.me:press("G", 0.07)
 		end,
 	},
 }
@@ -176,6 +180,8 @@ end
 function Deeds.of(id: string, kind: string): { Deed }
 	if kind == "shared" then
 		return SHARED
+	elseif kind == "scenes" then
+		return SCENES
 	end
 	local list = table.clone(EVERYBODY)
 	table.move(more(id, kind), 1, 5, #list + 1, list)
@@ -196,7 +202,7 @@ end
 
 -- Returns what each of the three saw: Onlookers.watch.
 function Deeds.watch(fight: any, id: string, kind: string, deed: Deed): any
-	if fight.cast:of(fight.me).Character.Id ~= id or not fight.foe or kind == "shared" then
+	if fight.cast:of(fight.me).Character.Id ~= id or not fight.foe or kind == "shared" or kind == "scenes" then
 		fight:become(id, "Gotham", 6)
 	end
 	if kind == "awake" and not fight:fighter().Model:GetAttribute("Awake") then

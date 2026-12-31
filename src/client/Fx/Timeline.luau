@@ -61,6 +61,8 @@ function Timeline.add(
 	end
 end
 
+local afterwards: ((dt: number) -> ())? = nil
+
 function Timeline.step(dt: number)
 	Whose.set(false) -- one that failed in the frame before may have left it
 	for i = #items, 1, -1 do
@@ -81,6 +83,14 @@ function Timeline.step(dt: number)
 		end
 	end
 	Whose.set(false)
+	if afterwards then
+		afterwards(dt)
+	end
+end
+
+-- Called in every frame once all of this is in its place: what looks at the finished picture (View/ClearViewSystem).
+function Timeline.afterwards(fn: (dt: number) -> ())
+	afterwards = fn
 end
 
 RunService.RenderStepped:Connect(Timeline.step)

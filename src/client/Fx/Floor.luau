@@ -11,6 +11,7 @@ local Paper = require("./Paper")
 local Pool = require("./Pool")
 local Quality = require("./Quality")
 local Timeline = require("./Timeline")
+local Whose = require("./Whose")
 
 local IVORY = Build.rgb(Config.Art.Colors.Ivory)
 local EBONY = Build.rgb(Config.Art.Colors.Ebony)
@@ -18,6 +19,7 @@ local FLAG = Build.rgb(Config.Art.Colors.Flag)
 
 local GRID = 2 -- studs between two cracks that run side by side
 local LIFT = 0.04
+local DUST_CLEAR = 0.55 -- it lies round the feet of whoever has just been hit
 
 local Floor = {}
 
@@ -120,16 +122,16 @@ function Floor.dust(at: Vector3, size: number)
 		local angle = (i + random:NextNumber(-0.4, 0.4)) / count * math.pi * 2
 		local way = Vector3.new(math.cos(angle), 0, math.sin(angle))
 		local far = size * random:NextNumber(0.55, 1.1)
-		local big = size * random:NextNumber(0.16, 0.34)
+		local big = size * random:NextNumber(0.12, 0.25)
 		local spin = random:NextNumber(-2, 2)
-		local part = Pool.take("Block", Vector3.one * 0.1, Pool.Away, { Color = color, Transparency = 0.5 })
+		local part = Pool.take("Block", Vector3.one * 0.1, Pool.Away, { Color = color, Transparency = DUST_CLEAR })
 		Timeline.add(random:NextNumber(0.35, 0.6), function(t)
 			local grow = 0.4 + 0.6 * out(t)
 			part.Size = Vector3.new(big * grow, big * grow * 0.75, big * grow)
 			part.CFrame = CFrame.new(
-				Vector3.new(at.X, height + big * (0.25 + 0.7 * t), at.Z) + way * far * (0.25 + 0.75 * out(t))
+				Vector3.new(at.X, height + big * (0.25 + 0.5 * t), at.Z) + way * far * (0.25 + 0.75 * out(t))
 			) * CFrame.Angles(spin * t, angle + spin * t, 0)
-			part.Transparency = 0.5 + 0.5 * t * t
+			part.Transparency = DUST_CLEAR + (1 - DUST_CLEAR) * t * t
 		end, function()
 			Pool.give(part)
 		end)
@@ -155,6 +157,9 @@ function Floor.square(at: CFrame, size: number, seconds: number, color: Color3, 
 		Vector3.new(at.X, (height or at.Y) + 0.06, at.Z),
 		if flat.Magnitude > 0.01 then flat.Unit else -Vector3.zAxis
 	)
+	-- A warning is never quiet, whoever it comes from.
+	local isQuiet = Whose.isQuiet()
+	Whose.set(isQuiet and not (options and options.Danger))
 	local parts: { BasePart } = {}
 	local function part(partSize: Vector3, where: CFrame, partColor: Color3): BasePart
 		local made = Pool.take("Block", partSize, place * where, { Color = partColor, Material = Enum.Material.Neon })
@@ -187,6 +192,8 @@ function Floor.square(at: CFrame, size: number, seconds: number, color: Color3, 
 			table.insert(cells, { Part = made, Far = far, Dark = (x + z) % 2 == 0 })
 		end
 	end
+
+	Whose.set(isQuiet)
 
 	local total = seconds + hold
 	return Timeline.add(total, function(t)

@@ -13,6 +13,7 @@ export type Look = {
 	Color: Color3,
 	Material: Enum.Material?,
 	Transparency: number?,
+	Skin: boolean?, -- lies on a body like paint: it hides nobody, whatever ClearView may think
 }
 
 local KEEP = 220 -- of each kind; more than that are destroyed when they come back
@@ -33,6 +34,7 @@ local out: { BasePart } = {} -- all that are lent out
 local placeOf: { [BasePart]: number } = {} -- and where each of them stands in that list
 
 local shapes: { [BasePart]: { BasePart } } = {}
+local skins: { [BasePart]: boolean? } = {}
 
 local folder = Instance.new("Folder")
 folder.Name = "Effects"
@@ -68,6 +70,7 @@ function Pool.take(kind: Kind, size: Vector3, at: CFrame, look: Look): BasePart
 	part.Color = if look.Material == NEON then look.Color:Lerp(INK, NEON_INK) else look.Color
 	part.Material = look.Material or Enum.Material.SmoothPlastic
 	part.Transparency = look.Transparency or 0
+	skins[part] = if look.Skin then true else nil
 	part.LocalTransparencyModifier = if Whose.isQuiet() then QUIET else 0
 	return part
 end
@@ -112,6 +115,10 @@ end
 
 function Pool.shapeOf(part: BasePart): { BasePart }?
 	return shapes[part]
+end
+
+function Pool.isSkin(part: BasePart): boolean
+	return skins[part] == true
 end
 
 function Pool.owns(part: Instance): boolean

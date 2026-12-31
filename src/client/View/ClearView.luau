@@ -54,7 +54,7 @@ local LIMBS = {
 	"RightFoot",
 }
 local REACH = 3.2 -- studs from the middle of a body to its farthest place
-local SKIN = 0.9 -- studs in front of a place that still belong to the body: the white of a hit lies on it
+local SKIN = 0.5 -- studs in front of the middle of a limb that are the limb itself
 local WRITE_FROM = 0.015 -- smaller changes aren't worth a write
 
 local ClearView = {}
@@ -321,7 +321,9 @@ function ClearView.step(dt: number, active: boolean)
 		local eye, look = camera.Position, camera.LookVector
 		local list = fighters(eye, look)
 		for _, part in Pool.out() do
-			hold(part, eye, look, list, ofPool)
+			if not Pool.isSkin(part) then
+				hold(part, eye, look, list, ofPool)
+			end
 		end
 		for _, thing in built do
 			local function itself()

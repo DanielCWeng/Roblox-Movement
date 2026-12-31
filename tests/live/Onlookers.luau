@@ -16,7 +16,7 @@ local INFO, PROPS = Instances.Fields.info, Instances.Fields.props
 local FPS = 30
 local ASIDE = 15 -- studs from the middle of the fight to Cid
 local LINES_FROM = 0.9 -- a speed line thinner than this can't be seen
-local LINGERS = 0.8 -- seconds after a move in which its effects still hang about
+local LINGERS = 0.6 -- seconds after a move in which its effects still hang about
 -- What has nothing to do with a fight, and costs half the time.
 local IDLE = {
 	"AmbienceSystem",

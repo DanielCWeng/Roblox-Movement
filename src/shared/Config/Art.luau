@@ -94,14 +94,14 @@ Art.Limits = {
 ]]
 Art.ClearView = {
 	MostHidden = 0.22, -- of a fighter, aimed at; the promise (and the test) is a third
-	LeastOpacity = 0.12, -- a thing that is in the way can still be made out
+	LeastOpacity = 0.06, -- of one part. A tower has five behind each other and can still be made out
 	FreeSeconds = 0.04, -- so long anything may hide somebody: a blow lands with its whole picture
 	FreeAgain = 0.12, -- seconds of that won back in a second of clear view
-	InSeconds = 0.02, -- how fast it thins out after that, and comes back
+	InSeconds = 0.008, -- how fast it thins out after that (at once, all but), and comes back
 	OutSeconds = 0.16,
 	Watched = { High = 4, Medium = 3, Low = 2 }, -- fighters, by the Effects setting: oneself, the opponent, then the nearest
 	WatchStuds = 60,
-	LeastStuds = 0.55, -- narrower than this in its second longest side it hides nobody
+	LeastStuds = 0.35, -- narrower than this in its second longest side it hides nobody
 	LensStuds = 6, -- nearer to the lens than this everything large thins out, whoever is behind it
 	LensLeast = 1.2, -- studs: large, for that
 	NeonInk = 0.12, -- so much ink is mixed into every light an effect draws: a shape, not a lamp in one's eyes

@@ -38,7 +38,13 @@ local function isSmall(limb: BasePart): boolean
 end
 
 -- The pose of right now in one colour. grow: its size, as a share of the limbs.
-local function copy(body: ClientTypes.Body, color: Color3, transparency: number, grow: number): { BasePart }
+local function copy(
+	body: ClientTypes.Body,
+	color: Color3,
+	transparency: number,
+	grow: number,
+	isSkin: boolean?
+): { BasePart }
 	local parts: { BasePart } = {}
 	local detail = Quality.at(body.Root.Position)
 	if detail == 0 then
@@ -61,6 +67,7 @@ local function copy(body: ClientTypes.Body, color: Color3, transparency: number,
 					Color = color,
 					Material = Enum.Material.Neon,
 					Transparency = transparency,
+					Skin = isSkin,
 				})
 			)
 		end
@@ -88,7 +95,7 @@ end
 -- A blow has landed: the body is white for a moment. The hitstop holds it still under the blocks.
 function Ghosts.struck(body: ClientTypes.Body)
 	local transparency = if Settings.get("Flashes") then STRUCK.Transparency else STRUCK.DimTransparency
-	fade(copy(body, IVORY, transparency, STRUCK.Grow), transparency, STRUCK.Seconds)
+	fade(copy(body, IVORY, transparency, STRUCK.Grow, true), transparency, STRUCK.Seconds)
 end
 
 local function ribbon(a: Attachment, b: Attachment, color: Color3, seconds: number): Trail

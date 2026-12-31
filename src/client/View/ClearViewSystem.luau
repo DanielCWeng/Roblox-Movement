@@ -1,14 +1,13 @@
 --!strict
 -- ClearViewSystem: ClearView and RivalRim, one step per frame, after the camera and everything that is drawn.
 
-local RunService = game:GetService("RunService")
-
 local Bodies = require("../Bodies")
 local Camera = require("./Camera")
 local ClearView = require("./ClearView")
 local Events = require("../Events")
 local RivalRim = require("./RivalRim")
 local Rivals = require("../Moves/Rivals")
+local Timeline = require("../Fx/Timeline")
 
 -- A domain seen from outside is a dome in the middle of the town, and somebody may be fighting behind it. The rooms of
 -- domains are left alone: they are places, not effects.
@@ -32,7 +31,7 @@ return {
 		end)
 	end,
 	start = function()
-		RunService.PreRender:Connect(function(dt)
+		Timeline.afterwards(function(dt)
 			local active = not Camera.isTaken() and Bodies.mine() ~= nil
 			ClearView.step(dt, active)
 			RivalRim.step(dt, active)

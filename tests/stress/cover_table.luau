@@ -41,8 +41,15 @@ local function titleOf(run: any): string
 		end
 	end
 	local what = if run.Deed == "M1" then "the string" elseif #names > 0 then table.concat(names, ", ") else run.Deed
-	local kind = if run.Kind == "awake" then " (awakened)" elseif run.Kind == "shared" then ` ({run.Deed})` else ""
+	local kind = if run.Kind == "awake" then " (awakened)" elseif run.Kind ~= "normal" then ` ({run.Deed})` else ""
 	return `{character.Name.Parody}: {what}{kind}`
+end
+
+-- By the move and not by the button: between two versions of a kit it may have gone to another one.
+local function keyOf(run: any): string
+	local plain = run.Deed ~= "M1" and run.Kind ~= "shared" and run.Kind ~= "scenes"
+	local again = if string.find(run.Deed, "+", 1, true) then "+" else ""
+	return `{run.Character}/{run.Kind}/{if plain and run.Moves[1] then run.Moves[1] .. again else run.Deed}`
 end
 
 local function read(paths: string): { [string]: Move }
@@ -72,7 +79,7 @@ local function read(paths: string): { [string]: Move }
 					end
 				end
 			end
-			moves[`{run.Character}/{run.Kind}/{run.Deed}`] = move
+			moves[keyOf(run)] = move
 		end
 	end
 	return moves

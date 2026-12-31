@@ -131,7 +131,7 @@ return function(T: any)
 			T.it(`{id} keeps the view clear`, function()
 				local fight = Onlookers.new({ ping = 0.05 })
 				local found = {}
-				for _, kind in { "normal", "awake" } do
+				for _, kind in { "normal", "awake", "scenes" } do
 					for _, deed in Deeds.of(id, kind) do
 						local moments = Deeds.watch(fight, id, kind, deed)
 						for _, fault in faults(`{kind} {deed.Name} ({table.concat(fight.deed.Started, ", ")})`, moments) do

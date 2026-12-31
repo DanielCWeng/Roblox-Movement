@@ -17,7 +17,7 @@ local PROPS, CHILDREN, INFO, DATA = F.props, F.children, F.info, F.data
 
 local Cover = {}
 
-local WIDE, HIGH = 48, 27 -- rays over the whole picture
+local WIDE, HIGH = 32, 18 -- rays over the whole picture
 local ACROSS, DOWN = 11, 18 -- rays over one fighter
 local FLAT = 0.45 -- studs over the floor up to which something lies on it
 local SOLID = 0.5 -- transparency under which a part of a fighter counts as visible

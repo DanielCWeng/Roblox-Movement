@@ -1,8 +1,9 @@
 --[[
 	How much every move hides, as the one who does it, the one it is done to and somebody beside them see it.
-	From the repo root:  lune run tests/stress/cover <out.jsonl> [characters, or all] [normal,awake] [deeds] [another checkout]
-	One line of numbers for every deed; scripts/cover_table.luau makes the table of the worst from it.
-	Takes about ten minutes a character.
+	From the repo root:  lune run tests/stress/cover <out.jsonl> <checkout, or .> [what ...]
+	what: characters:kinds:deeds, each a list with commas or "all", as in Gotham,Tal:awake:Skill1,Skill2.
+	One line of numbers for every deed; tests/stress/cover_table makes the tables of the worst from it.
+	Takes some minutes a character.
 ]]
 
 local fs = require("@lune/fs")
@@ -13,14 +14,8 @@ local Deeds = require("../live/Deeds")
 local Onlookers = require("../live/Onlookers")
 local Roster = require("../Roster")
 
-local out = process.args[1] or "out/cover.jsonl"
-local function list(index: number, all: { string }): { string }
-	local text = process.args[index]
-	return if text and text ~= "all" then string.split(text, ",") else all
-end
-local ids, kinds = list(2, Roster.Ids), list(3, { "normal", "awake" })
-local wanted = list(4, {})
-local project = process.args[5]
+local out, project = process.args[1] or "build/cover.jsonl", process.args[2]
+local wishes = table.move(process.args, 3, #process.args, 1, {})
 
 -- Which parts hide somebody at this moment, the worst first.
 local function culprits(moments: { Onlookers.Moment }, of: string, at: number): string
@@ -47,65 +42,63 @@ if fs.isFile(out) then
 	table.insert(lines, fs.readFile(out))
 end
 
-for _, id in ids do
-	local fight = Onlookers.new({ ping = 0.05, project = project })
-	for _, kind in kinds do
-		for _, deed in Deeds.of(id, kind) do
-			if #wanted > 0 and not table.find(wanted, deed.Name) then
-				continue
-			end
-			local ok, moments: any = pcall(Deeds.watch, fight, id, kind, deed)
-			if not ok then
-				print(id, kind, deed.Name, "failed:", moments)
-				continue
-			end
-			local text = {}
-			for _, view in { "Ann", "Bob", "Cid" } do
-				local own = Onlookers.sum(moments[view], "Self", 1 / 3)
-				local other = Onlookers.sum(moments[view], "Other", 1 / 3)
-				table.insert(
-					text,
-					string.format(
-						"%s %3.0f%% %.2fs | %3.0f%% %.2fs",
-						view,
-						own.Peak * 100,
-						own.Longest,
-						other.Peak * 100,
-						other.Longest
-					)
-				)
-				for of, sum in { Self = own, Other = other } do
-					if sum.Longest > 0.1 then
-						table.insert(
-							text,
-							`\n    {view} {of} at {string.format("%.2f", sum.At)}: {culprits(moments[view], of, sum.At)}`
-						)
-					end
-				end
-				for _, moment in moments[view] do
-					moment.By = nil
-				end
-			end
-			print(
-				id,
-				kind,
-				deed.Name,
-				table.concat(fight.deed.Started, "+"),
-				table.concat(fight.deed.Refused, "+"),
-				table.concat(text, "  ")
+local fight = Onlookers.new({ ping = 0.05, project = project })
+
+local function measure(id: string, kind: string, deed: Deeds.Deed)
+	local ok, moments: any = pcall(Deeds.watch, fight, id, kind, deed)
+	if not ok then
+		print(id, kind, deed.Name, "failed:", moments)
+		return
+	end
+	local text = {}
+	for _, view in { "Ann", "Bob", "Cid" } do
+		local own = Onlookers.sum(moments[view], "Self", 1 / 3)
+		local other = Onlookers.sum(moments[view], "Other", 1 / 3)
+		table.insert(
+			text,
+			string.format(
+				"%s %3.0f%% %.2fs | %3.0f%% %.2fs",
+				view,
+				own.Peak * 100,
+				own.Longest,
+				other.Peak * 100,
+				other.Longest
 			)
-			table.insert(lines, serde.encode("json", {
-				Character = id,
-				Kind = kind,
-				Deed = deed.Name,
-				Moves = fight.deed.Started,
-				Moments = moments,
-			}) .. "\n")
-			fs.writeFile(out, table.concat(lines))
+		)
+		for of, sum in { Self = own, Other = other } do
+			if sum.Longest > 0.1 then
+				local at = string.format("%.2f", sum.At)
+				table.insert(text, `\n    {view} {of} at {at}: {culprits(moments[view], of, sum.At)}\n`)
+			end
+		end
+		for _, moment in moments[view] do
+			moment.By = nil
 		end
 	end
-	local problems = fight:problems()
-	if problems ~= "" then
-		print(problems)
+	print(id, kind, deed.Name, table.concat(fight.deed.Started, "+"), table.concat(text, "  "))
+	table.insert(lines, serde.encode("json", {
+		Character = id,
+		Kind = kind,
+		Deed = deed.Name,
+		Moves = fight.deed.Started,
+		Moments = moments,
+	}) .. "\n")
+	fs.writeFile(out, table.concat(lines))
+end
+
+local function all(text: string?, everything: { string }): { string }
+	return if text and text ~= "all" then string.split(text, ",") else everything
+end
+for _, wish in if #wishes > 0 then wishes else { "all" } do
+	local parts = string.split(wish, ":")
+	for _, id in all(parts[1], Roster.Ids) do
+		for _, kind in all(parts[2], { "normal", "awake", "scenes" }) do
+			for _, deed in Deeds.of(id, kind) do
+				if table.find(all(parts[3], { deed.Name }), deed.Name) then
+					measure(id, kind, deed)
+				end
+			end
+		end
 	end
 end
+print(fight:problems())

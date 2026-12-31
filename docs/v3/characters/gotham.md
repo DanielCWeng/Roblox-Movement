@@ -87,9 +87,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 ## Passive: Seen It Before
 
-After the third use of the same skill on him he "has seen it": 40 % less damage and a longer parry against it until 12 s
-pass without it. On screen: a small lesson card flips up beside him with a picture of the move and a tick. The attacker
-sees the `?!` badge, so they know why it hurt less.
+Hit him with the same skill twice in a row and the second one does 30 % less. Another skill in between, and it is new again. On
+screen: a small card flips up beside him with the name of the move and a tick, and the attacker sees the `?!` badge, so they
+know why it hurt less.
 
 ## Domain, scenes
 

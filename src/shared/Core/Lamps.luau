@@ -1,7 +1,7 @@
 --!strict
 -- Lamps: how many of the three lamps of "Fights On" burn, and what they are worth. Pure module.
 
-export type Rules = { LampsAt: { number }, ParryFrames: number, CountFrames: number }
+export type Rules = { LampsAt: { number }, ParryFrames: number }
 
 local Lamps = {}
 
@@ -22,11 +22,6 @@ end
 -- The parry window with so many lamps, in frames.
 function Lamps.parry(rules: Rules, usual: number, lamps: number): number
 	return usual + rules.ParryFrames * lamps
-end
-
--- Frames between two moves he counts.
-function Lamps.count(rules: Rules, usual: number, lamps: number): number
-	return math.max(1, usual - rules.CountFrames * lamps)
 end
 
 return Lamps

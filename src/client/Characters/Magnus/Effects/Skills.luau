@@ -4,7 +4,6 @@
 local Animator = require("../../../Anim/Animator")
 local Characters = require("../../../Characters")
 local ClientTypes = require("../../../ClientTypes")
-local Doubles = require("../../../Scenes/Doubles")
 local Events = require("../../../Events")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
@@ -179,23 +178,7 @@ local function tradeHeld(cue: Cue)
 	Sounds.play("Click", victim.Root, OWN)
 end
 
-local PIECES = { "Knight", "Bishop", "Rook", "Queen" } -- by the button that is gone
-
 -- The badge over them: which one it was, crossed out.
-local function traded(cue: Cue)
-	local victim = cue.Victim
-	if not victim or Doubles.isCovered(victim) then
-		return -- in The Endgame the scene shows it
-	end
-	Fx.badge(victim, "Takes")
-	local kind = PIECES[cue.Data.Slot] or "Pawn"
-	local feet = Marble.stand(victim)
-	local piece = Marble.piece(kind, 2.2, LACQUER)
-	Marble.topple(piece, feet * CFrame.new(2.2, 0, 0) * CFrame.Angles(0, -math.pi / 2, 0), 2.2, 0.1, 0.9)
-	Marble.square(feet, 4, 1.2, GOLD)
-	Sounds.play("PieceFalls", feet.Position, OWN)
-end
-
 local function divingTrade(cue: Cue)
 	cue:Wait(8)
 	Fx.trail(Hands.limb(cue.Body, "RightHand"), Vector3.new(0, -0.5, 0), Vector3.new(0, 0.5, 0), IVORY, 0.16, cue.Maid)
@@ -405,7 +388,6 @@ return {
 	TableSlam = tableSlam,
 	Jumped = jumped,
 	TradeHold = tradeHeld,
-	Traded = traded,
 	DivingTrade = divingTrade,
 	DivingTradeHit = divingTradeHit,
 	KingWalk = kingWalk,

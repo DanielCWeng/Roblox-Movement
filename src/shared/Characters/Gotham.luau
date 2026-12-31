@@ -19,8 +19,8 @@ return Types.character({
 	},
 	Passive = {
 		Name = "Seen It Before",
-		Hint = "The same skill three times in a row? The fourth one does 40% less to him.",
-		Params = { Uses = 3, ForgetSeconds = 12, DamageTaken = 0.6 },
+		Hint = "The same skill twice in a row? The second one does 30% less to him.",
+		Params = { DamageTaken = 0.7 },
 	},
 	Slots = { "KnightFork", "TheRook", "EnPassant", "CounterGambit" },
 	Special = "Takeback",

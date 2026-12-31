@@ -65,7 +65,7 @@ one wants a second press, which one swaps. That comes before any order that woul
 | **Wild Card** | Bounces things, sends hits back. | Bouncing shot | Boards shut on them from afar | A tap that hits later | Flying kick | Counter, sends shots back |
 | **Crown Taker** | Swings on cords, cuts from behind. | Charges in, keeps punches | Charge through blocks, walls | Pull yourself there, or swing | Fake dive, comes from behind | Spinning cut, best from behind |
 | **Night Magician** | Leaves pieces around, calls them back. | Throws a piece behind them | Hippo from below, pulls in | Swap places with a piece | Holds whoever looks at you | All your pieces fly home |
-| **Queen Sisters** | Two sisters. A clap swaps places. | Three quick punches / All cards at once, close | Big slow blast around her / Fake: high or low | Three waves of sound / Cards that go off later | Thrown queen, very hard | Swap places with them |
+| **Queen Sisters** | Two sisters. A clap swaps places. | Three quick punches / All cards at once, close | Big slow blast around her / Blow. Press again: a grab | Three waves of sound / Cards that go off later | Thrown queen, very hard | Swap places with them |
 | **Quiet Prodigy** | Sees it coming. Hits where you'll be. | Three blasts in a line | Hold to count, then hit | Counter | King walks, you follow | Marks them: three moves left |
 | **The Pigeon** | Pecks, struts, makes a mess. | Five pecks, keeps punches | Wing all round, pieces fly | Crumbs: runners fall over | Flies up, comes down on them | Walk through hits |
 | **Cow and Company** | Has a cow. Rides it. | The cow runs them over / Mounted: long charge | Pushes everybody away | Knights jump at both sides | Heals you while it stands | Ride the cow |
@@ -74,7 +74,7 @@ one wants a second press, which one swaps. That comes before any order that woul
 |---|---|---|---|---|---|
 | **Rookie Coach** | Long-range barrage | Huge throw, hits twice | Long rush, holds them | Shot through everybody | Cancels your own move |
 | **Knight Visitor** | Giant king stamps | Giant king swings | Giant king throws you | Swap places with the king | Sink away, come up behind |
-| **Bored King** | Shockwave in every direction | Instant hit, takes a skill | Crosses the board and lifts | They mustn't do anything | Hold: next skill gets bigger |
+| **Bored King** | Shockwave in every direction | Five blows down a line | Crosses the board and lifts | They mustn't do anything | Hold: next skill gets bigger |
 | **Quick Draw** | Huge throw, you steer it | Hits from every side | One huge beam of arrows | Away, and the ghost blows up | Teleport beside your target |
 | **Cold Warrior** | Three lunges in a row | Breaks walls and blocks | Spinning cuts, mixes up keys | Invisible for a moment | Changes your weapon |
 | **Wild Card** | Five bouncing shots | A box shuts around them | The tap, for everybody near | You ride, they are run over | Next two skills are faster |

@@ -17,7 +17,7 @@ local FAR = 13 -- studs: a clap is the shortest way there
 local FAR_PER_SECOND = 0.7
 local NEAR_PER_SECOND = 0.12 -- for no reason, as people do
 local LIES = 0.4 -- of the bluffs
-local LIES_AT = 16 -- frames into the sign
+local LIES_AT = 14 -- frames into the sign
 
 local Habits = {}
 

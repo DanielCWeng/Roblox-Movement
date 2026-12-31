@@ -64,7 +64,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 3 | **Remix** `Remix` | 26 / 30 / 14 | 4 | stun 20 | can't block | 17 s | - |
 | awake 4 | **Double Gambit** `DoubleGambit` | 34 / 26 / 22 | 15 + 15 | down 60, 24 away, 9 up | block, guard 100, no parry | 19 s | finisher |
 | awake R | **Your Turn** `YourTurn` | 4 / 6 / 3 | - | - | - | 4 s | - |
-| follow-up | **The Bluff (the other one)** `BluffOther` | 40 / 8 / 20 | - | - | - | - | - |
+| follow-up | **The Bluff, turned** `BluffOther` | 40 / 8 / 20 | - | - | - | - | - |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
@@ -96,12 +96,13 @@ What it is for: standing where they stood, behind their own friends; getting out
 | **The Drop** | Everything goes quiet: the ring opens as far as it will reach, bars in it sink to nothing, 36 frames | The bass. Everybody on the floor in it flies up | Bars shoot up all round; the picture drops with them | Be in the air. A block doesn't help |
 | **Round One** | Slips low under your punch, untouchable for 9 frames | Left, right, hook | Gloves' stars, short and dry | Block; hit her after the hook |
 | **Card Trick** | Draws from the other shoulder | Three cards that stick where they hit, body or wall | They blink twice and go off together a second later | Block as they go off; or don't stand by the wall |
-| **The Bluff** | A sign goes up over her, as big as she is: **tower** or **horse** | Tower: a blow you can block. Horse: she takes hold of whoever just stands there | The sign; the corner of her mouth for 12 frames when it lies | **Tower: block. Horse: step in.** Called right, she stands open for 54 frames |
+| **The Bluff** | A sign goes up over her, as big as she is: a teal **tower**. Pressed again, it turns round: a pink **horse** | Tower: a blow you can block. Horse: she takes hold of whoever blocks or just stands there | The sign, with a note for each side | **Tower: block. Horse: step in.** Called right, she stands open for 54 frames |
 | **Everything** | All her cards at once in both hands | One blow, 14, right in front of her | A wall of cards | Block, dash. After it she is open |
 | **The Gambit** | Both hold a queen of nine studs over their heads for 34 frames | The hardest blow in the game that isn't a scene | She turns as she flies; the ground jumps | Step aside. Then she is **yours**: hold the button at her and throw her back, once |
 
-**Your sign.** Press The Bluff with the stick pulled back and the sign is the horse; otherwise the tower. Press it a second time before frame
-32 and she plays the one that isn't shown. So the liar decides late, and whoever watches her face has 8 frames more.
+**The bluff in it.** One press is a blow. A second press before frame 24 turns the sign, and whoever has already put up their hands is
+taken hold of. The sign never lies: it turns in front of everybody, 16 frames before the blow. (It used to have a sign to choose with the
+stick, a lie and a face that gave the lie away. That was three rules for one button.)
 
 **Awakened, Both of Us.** Two figures, one of them steered.
 

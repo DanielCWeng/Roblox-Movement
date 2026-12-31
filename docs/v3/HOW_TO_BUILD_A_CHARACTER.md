@@ -37,6 +37,14 @@ A folder with an `init.luau` works like a file; inside an `init.luau` its neighb
 7. Emotes, win pose, first words, titles.
 8. Play against the partner in the viewer, read the log, fix.
 
+**The measure for clean is Crown Taker** (`Polgar`), whom Daniel called neat, tidy and clean. Not a template: a loud character stays loud. What to
+hold a new kit against:
+
+- One idea runs through every button. Hers is the cord: it pulls her in, through, up, behind. If a move would fit any other character as well, it isn't yours yet.
+- Each button is clear from seeing it once: in, through, along, behind, round. Nobody has to know a rule to know what hit them.
+- Whatever a rule needs, it shows in the picture (the line on the floor, the sign, the lamp). A rule that only the move list tells is one to take out.
+- Effects are thin: lines and arcs in one colour, with one bright point. Between the player and the opponent there is air.
+
 ## 3. The data
 
 Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offsets are { right, up, back }, so in front is negative z.

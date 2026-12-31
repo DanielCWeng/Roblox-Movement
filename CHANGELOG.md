@@ -12,13 +12,16 @@ button, and to the button where one looks for it.
 - **Rookie Coach.** 1 runs at them with seven quick hits and keeps your punches. 2 grabs; if nobody is there he throws the rook. 3 lands twice, and a press
   on the flash puts him behind them, up to three times. Awakened, 3 is a long run that pins and 4 the shot through everybody.
 - **Quick Draw.** 2 throws a king that explodes, and R in the wind-up puts him behind them with it. Fifteen Arrows is one huge beam now.
-- **Bored King.** 2 is a quick grab that no block stops. 3 is one long charge that lifts whoever is in the way and puts them down again. Taking a skill away
-  is for when he is awake (Simplify).
+- **Bored King.** 2 is a quick grab that no block stops. 3 is one long charge that lifts whoever is in the way and puts them down again. Skills are
+  taken away in his Endgame and nowhere else.
 - **Cold Warrior.** His Rook hangs on a chain: 1 pulls them in and kicks them away, 2 brings the whole chain down, and the last punch goes all the way round.
   The Poisoned Pawn and the slate of chalk strokes are gone.
 - **Queen Sisters.** One clap does it all: you and they change places, and the other sister goes on. No holding, no beat to keep. Little Sis has Round One
   on 1 and Sound Check on 3; Big Sis has Everything on 1 and her cards on 3.
+  The Bluff is one sign: a tower to block. Pressed again it turns into a horse in front of everybody, and that one goes through a block.
 - **Quiet Prodigy.** The counter is on 3, the king who walks ahead on 4.
+- **Fewer rules in small print.** Rookie Coach takes 30 % less from the same skill twice in a row (it was the fourth time in twelve seconds). Quiet Prodigy's
+  lamps only help him parry. Cold Warrior no longer hits harder for each enemy around him.
 - **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
 - **Night Magician.** An empty row costs him nothing any more.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.

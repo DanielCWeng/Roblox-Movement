@@ -258,8 +258,8 @@ return Types.character({
 		},
 		Simplify = {
 			Name = "Simplify",
-			Does = "Instant hit, takes a skill",
-			Hint = "Five trades in a straight line. Whoever it hits loses a skill for six seconds.",
+			Does = "Five blows down a line",
+			Hint = "Five trades, one behind the other, in a straight line. Whoever stands on it flies.",
 			Kind = "Simplify",
 			Startup = 22,
 			Active = 20,
@@ -273,7 +273,6 @@ return Types.character({
 				Guard = 50,
 				Launch = { Distance = 8, Height = 5 },
 				Shape = { Kind = "Line", Length = 40, Width = 7, Height = 8 },
-				Status = { Id = "Traded", Seconds = 6 },
 				Parryable = false,
 				Shake = "Medium",
 			},
@@ -354,7 +353,6 @@ return Types.character({
 	Lines = {
 		Awakening = "Fine. I'll play.",
 		DomainOpen = "Take your time.",
-		Traded = "That one's mine.",
 		KingWalk = "Excuse me.",
 		TableSlam = "...sorry.",
 		Principle = "It's a matter of principle.",

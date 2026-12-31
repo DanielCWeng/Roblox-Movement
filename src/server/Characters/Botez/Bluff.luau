@@ -1,8 +1,8 @@
 --!strict
 --[[
-	Bluff: she holds up one of two signs and may play the other. The tower is a blow that a block stops; the horse takes hold
-	of whoever blocks or only stands there, and misses whoever steps in. Called right, she stands open for a free hit.
-	A second press swaps what she plays; from then on her face says so for a moment, and the sign doesn't.
+	Bluff: she holds up a sign with a tower on it, a blow that a block stops. A second press turns the sign round, for everybody
+	to see: a horse, which takes hold of whoever blocks or only stands there, and misses whoever steps in. Answered right, she
+	stands open for a free hit.
 ]]
 
 local Events = require("../../Events")
@@ -14,16 +14,8 @@ local Tell = require("../../Fight/Tell")
 type Fighter = FightTypes.Fighter
 type Cast = FightTypes.Cast
 
-local OTHER: { [string]: string } = { Tower = "Horse", Horse = "Tower" }
 local WATCHED = 26 -- studs: farther away nobody can step in
-
--- The stick pulled back when the button went down asks for the horse.
-local function signOf(cast: Cast): string
-	local look = cast.Aim.Look
-	local flat = Vector3.new(look.X, 0, look.Z)
-	local back = if flat.Magnitude > 0.01 then -cast.Aim.Move:Dot(flat.Unit) else 0
-	return if back > cast.Params.PullsBack then "Horse" else "Tower"
-end
+local LEFT_UP = 10 -- frames that the sign is still there after the blow
 
 local function called(cast: Cast, by: Fighter)
 	local fighter, frames = cast.Fighter, cast.Params.CaughtFrames
@@ -57,18 +49,18 @@ end
 
 return function(cast: Cast)
 	local fighter, params = cast.Fighter, cast.Params
-	local sign = signOf(cast)
-	local lied = false
-	cast:Show("BluffSign", { Sign = sign, Frames = cast.Move.Startup })
+	local turned = false
+	cast:Show("BluffSign", { Sign = "Tower", Frames = cast.Move.Startup })
 	while cast:Frame() <= params.DecideAt do
-		if not lied and cast:Again() then
-			lied = true
-			cast:Show("BluffTell", { Frames = params.TellFrames })
+		if cast:Again() then
+			turned = true
+			cast:Show("BluffTurns", { Sign = "Horse", Frames = cast.Move.Startup - cast:Frame() + LEFT_UP })
+			break
 		end
 		cast:Wait(1)
 	end
-	local plays = if lied then OTHER[sign] else sign
-	cast:Show("BluffPlays", { Plays = plays, Sign = sign, Frames = cast.Move.Startup - cast:Frame() })
+	cast:Wait(math.max(0, params.DecideAt - cast:Frame()))
+	cast:Show("BluffPlays", { Sign = if turned then "Horse" else "Tower", Frames = cast.Move.Startup - cast:Frame() })
 	-- What counts as stepping in is measured from a moment ago, before her own rush.
 	local stood: { [Fighter]: Vector3 } = {}
 	for _, other in Fighters.near(fighter.Arena, fighter.Root.Position, WATCHED) do
@@ -77,12 +69,12 @@ return function(cast: Cast)
 		end
 	end
 	cast:Startup()
-	if plays == "Tower" then
-		tower(cast)
-	else
+	if turned then
 		horse(cast, stood)
+	else
+		tower(cast)
 	end
-	if lied and next(cast.Landed) then
+	if turned then
 		for _, outcome in cast.Landed do
 			if outcome == "Hit" or outcome == "GuardBreak" then
 				cast:Say("BluffLied")

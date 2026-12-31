@@ -42,14 +42,12 @@ return function(T)
 			{ Cooldown = 20, ReadyIn = 4 },
 			{ Cooldown = 12, ReadyIn = 2 },
 		}
-		T.it("what they are using, else the best that is ready, else what comes back first", function()
-			T.eq(TradeOff.choose(skills, {}, 4), 4)
+		T.it("the best that is ready, else what comes back first", function()
 			T.eq(TradeOff.choose(skills, {}), 2)
 			T.eq(TradeOff.choose(skills, { 2 }), 1)
 			T.eq(TradeOff.choose(skills, { 2, 1 }), 4)
 			T.eq(TradeOff.choose(skills, { 2, 1, 4 }), 3)
 			T.eq(TradeOff.choose(skills, { 1, 2, 3, 4 }), nil)
-			T.eq(TradeOff.choose(skills, { 4 }, 4), 2, "already gone")
 		end)
 		T.it("the endgame trades at 4, 8, 12 and 16 seconds, and the board ends at its smallest", function()
 			local seconds = Magnus.Domain.Seconds

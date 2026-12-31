@@ -183,14 +183,14 @@ return {
 		{ Ids = click, Pitch = 1.8, Volume = 0.5, Delay = 0.03 },
 	}, 140),
 
-	-- The two signs have a note each, a fourth apart, so that one can play against her with closed eyes. A lie is a third.
+	-- The two signs have a note each, a fourth apart, so that one can play against her with closed eyes.
 	SignTower = fight({ { Ids = bell, Pitch = 0.9, Volume = 0.5 }, { Ids = wood, Pitch = 0.8, Volume = 0.5 } }, 110, 0),
 	SignHorse = fight(
 		{ { Ids = bell, Pitch = 1.35, Volume = 0.5 }, { Ids = wood, Pitch = 1.4, Volume = 0.5 } },
 		110,
 		0
 	),
-	BluffTell = fight({ { Ids = bell, Pitch = 2.7, Volume = 0.2 } }, 45, 0),
+
 	SignTurns = fight(
 		{ { Ids = click, Pitch = 1.1, Volume = 0.7 }, { Ids = whoosh, Pitch = 2, Volume = 0.4 } },
 		110,

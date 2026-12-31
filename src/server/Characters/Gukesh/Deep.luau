@@ -7,7 +7,6 @@
 local Driver = require("../../Sparring/Driver")
 local Events = require("../../Events")
 local FightTypes = require("../../Fight/FightTypes")
-local FightsOn = require("./FightsOn")
 local Hitbox = require("../../Fight/Hitbox")
 
 type Cast = FightTypes.Cast
@@ -28,10 +27,9 @@ function Deep.count(cast: Cast)
 	local fighter, params = cast.Fighter, cast.Params
 	cast:Startup()
 	cast:Say("FiveDeep")
-	local every = FightsOn.countFrames(fighter, params.CountFrames)
 	local count = 0
 	repeat
-		cast:Wait(every)
+		cast:Wait(params.CountFrames)
 		count += 1
 		cast:Show("Deeper", { Count = count, Of = params.Most })
 	until not goesOn(cast, count)

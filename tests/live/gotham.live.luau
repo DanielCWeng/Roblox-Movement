@@ -247,22 +247,22 @@ return function(T)
 			assert(b.State.hp < full, "still out of reach")
 		end)
 
-		T.it("Seen It Before: the fourth time it does 40 % less", function()
-			local a, b = pair(5)
-			local damages = {}
-			for i = 1, 4 do
-				local before = a.State.hp
-				deal(b, a, { Damage = 10, Stun = 5 }, "Squeeze", nil)
-				damages[i] = before - a.State.hp
-				arena:frames(20)
+		T.it(
+			"Seen It Before: the same skill twice in a row does 30 % less, another one in between makes it new",
+			function()
+				local a, b = pair(5)
+				local function hurt(skill: string): number
+					local before = a.State.hp
+					deal(b, a, { Damage = 10, Stun = 5 }, skill, nil)
+					arena:frames(20)
+					return before - a.State.hp
+				end
+				T.near(hurt("Squeeze"), 10, 0.01)
+				T.near(hurt("Squeeze"), 7, 0.01)
+				T.near(hurt("TableSlam"), 10, 0.01)
+				T.near(hurt("Squeeze"), 10, 0.01)
 			end
-			T.near(damages[3], 10, 0.01)
-			T.near(damages[4], 6, 0.01)
-			arena:frames(60 * 13)
-			local before = a.State.hp
-			deal(b, a, { Damage = 10, Stun = 5 }, "Squeeze", nil)
-			T.near(before - a.State.hp, 10, 0.01, "forgotten")
-		end)
+		)
 
 		T.it("Guess the Rating: the first drop is free, mistakes cost, parries pay, low numbers hurt", function()
 			local a, b = pair(10)

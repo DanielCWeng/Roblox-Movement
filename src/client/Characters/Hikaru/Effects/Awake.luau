@@ -46,7 +46,8 @@ local function arrowStorm(cue: Cue)
 end
 
 -- All of them together: one arrow as thick as a door, with a white middle. It is there at once, stays, and closes to a line.
-local THICK, CORE, HEAD, BEAM_UP = 7, 3.4, 2.8, 2.6 -- studs
+local THICK, CORE, HEAD, BEAM_UP = 6, 2, 2.4, 2.6 -- studs
+local SHELL_FROM = 5 -- studs in front of him: nearer it would stand between him and what he looks at
 local POINT = 9 -- studs that its point is ahead of the beam
 local FLIES, STAYS = 0.12, 0.62 -- shares of its time, until it has arrived and until it closes
 local SECONDS = 0.55
@@ -57,15 +58,16 @@ local function hugeArrow(at: CFrame, length: number)
 		local look = { Color = color, Material = Enum.Material.Neon, Transparency = transparency }
 		return Pool.take("Cylinder", Vector3.one * 0.1, Pool.Away, look)
 	end
-	local shell, core = tube(MINT, 0.45), tube(PAPER, 0)
+	local shell, core = tube(MINT, 0.62), tube(PAPER, 0)
 	local front = Look.arrow(AMBER)
 	Timeline.add(SECONDS, function(t)
 		local long = length * math.min(1, t / FLIES)
 		local open = 1 - math.clamp((t - STAYS) / (1 - STAYS), 0, 1) ^ 2
 		local pulse = 1 + 0.08 * math.sin(t * 60)
 		for part, thick in { [shell] = THICK * open * pulse, [core] = CORE * open } :: { [BasePart]: number } do
-			part.Size = Vector3.new(long, math.max(0.05, thick), math.max(0.05, thick))
-			part.CFrame = at * CFrame.new(0, 0, -long / 2) * CFrame.Angles(0, math.pi / 2, 0)
+			local from = if part == shell then math.min(SHELL_FROM, long - 0.1) else 0
+			part.Size = Vector3.new(long - from, math.max(0.05, thick), math.max(0.05, thick))
+			part.CFrame = at * CFrame.new(0, 0, -(long + from) / 2) * CFrame.Angles(0, math.pi / 2, 0)
 		end
 		front.Place(
 			(at * CFrame.new(0, 0, POINT - long)).Position,

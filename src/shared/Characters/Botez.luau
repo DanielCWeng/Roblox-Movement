@@ -233,14 +233,14 @@ return Types.character({
 		},
 		TheBluff = {
 			Name = "The Bluff",
-			Does = "Fake: high or low",
-			Hint = "A sign goes up. Tower: block it. Horse (pull back for it): step in. Press again and she plays the other one.",
+			Does = "Blow. Press again: a grab",
+			Hint = "A tower on her sign: block it. Press again and the sign turns into a horse, which takes hold of whoever blocks.",
 			Kind = "TheBluff",
 			Startup = 40,
 			Active = 8,
 			Recovery = 20,
 			Cooldown = 15,
-			Again = { Move = "BluffOther", From = 6, To = 32 },
+			Again = { Move = "BluffOther", From = 6, To = 24 },
 			Hit = {
 				Damage = 13,
 				Down = 52,
@@ -253,13 +253,12 @@ return Types.character({
 			},
 			Speed = { Startup = 0.55, Active = 0.2, Recovery = 0.2 },
 			Motion = { { Kind = "Rush", At = 34, Frames = 7, Distance = 10, Exit = 0, StopAtTarget = true } },
-			Labels = { "TWO SIGNS" },
+			Labels = { "WATCH THE SIGN" },
 			Finisher = true,
 			Params = {
 				Range = 20,
 				AimDegrees = 40,
-				DecideAt = 32, -- the frame after which it is what it is
-				TellFrames = 12, -- bluffing, the corner of her mouth gives it away for so long
+				DecideAt = 24, -- the last frame on which the sign can still turn: 16 are left to answer it
 				-- The horse: takes hold of whoever only stands or blocks.
 				Horse = {
 					Damage = 13,
@@ -273,12 +272,11 @@ return Types.character({
 				},
 				SteppedIn = 1.6, -- studs nearer after that frame, of their own will
 				CaughtFrames = 54, -- she has been called: a free hit
-				PullsBack = 0.4, -- of the stick, away from where she looks: the horse
 			},
 		},
 		BluffOther = {
-			Name = "The Bluff (the other one)",
-			Hint = "What she plays isn't what the sign says. Look at her face, not at the sign.",
+			Name = "The Bluff, turned",
+			Hint = "The sign turns into a horse. Whoever still blocks is taken hold of; step in and she stands open.",
 			Kind = "TheBluff",
 			Startup = 40,
 			Active = 8,

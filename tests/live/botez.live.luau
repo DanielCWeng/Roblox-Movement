@@ -260,40 +260,18 @@ return function(T)
 			assert(stuck - b.State.hp < 3, `{stuck - b.State.hp} through the block`)
 		end)
 
-		-- press: again, so she plays the other one. move: what they do about it.
-		local function bluff(
-			horse: boolean,
-			lies: boolean,
-			answer: ((any, any) -> ())?,
-			before: number?,
-			after: number?
-		): (any, any)
+		-- turned: pressed again at frame 12, so that it is the horse. answer: what they do about it, so many frames in.
+		local function bluff(turned: boolean, answer: ((any, any) -> ())?, before: number?, after: number?): (any, any)
 			local a, b = pair(9, nil, "Elder")
-			if horse then
-				arena:run(function()
-					a.Aim.Move = Vector3.new(0, 0, 1)
-				end)
-			end
-			local ok = arena:run(function()
-				local look = Vector3.new(0, 0, -1)
-				a.Aim = {
-					Look = look,
-					Point = b.Root.Position,
-					Move = if horse then -look else Vector3.zero,
-					Locked = false,
-					Target = b,
-				}
-				return arena.moves.start(a, "TheBluff", a.Aim)
-			end)
-			T.eq(ok, true)
-			if lies then
+			arena:cast(a, "TheBluff", b)
+			if turned then
 				arena:frames(12)
 				arena:run(function()
 					arena:get("Fight.Casts").pressAgain(a.Cast)
 				end)
 			end
 			if answer then
-				arena:frames((before or 20) - (if lies then 12 else 0))
+				arena:frames((before or 20) - (if turned then 12 else 0))
 				answer(a, b)
 			end
 			arena:frames(after or 50)
@@ -318,36 +296,24 @@ return function(T)
 			end
 		end
 
-		T.it("the tower: a block calls it, nothing else helps", function()
-			local _, b = bluff(false, false)
+		T.it("the tower: a block answers it, and she stands open", function()
+			local _, b = bluff(false)
 			assert(b.State.hp <= b.State.maxHp - 12, "unanswered")
-			local a, c = bluff(false, false, function(_, other)
+			local a, c = bluff(false, function(_, other)
 				block(other)
 			end)
 			assert(c.State.hp > c.State.maxHp - 6, "blocked")
 			assert(isOpen(a), "she stands open")
 		end)
 
-		T.it("the horse: takes a block, and misses whoever steps in", function()
-			local _, b = bluff(true, false, function(_, other)
+		T.it("pressed again it is the horse: takes a block, and misses whoever steps in", function()
+			local _, b = bluff(true, function(_, other)
 				block(other)
 			end)
 			assert(b.State.hp <= b.State.maxHp - 12, "through the block")
-			local a, c = bluff(true, false, walkIn, 28, 10)
-			T.eq(c.State.hp, c.State.maxHp)
-			assert(isOpen(a), "she stands open")
-		end)
-
-		T.it("a lie turns the answers round", function()
-			local _, b = bluff(false, true, function(_, other)
-				block(other)
-			end)
-			assert(b.State.hp <= b.State.maxHp - 12, "the sign said tower, and it was the horse")
 			T.eq(deeds.NobodySaw, 1)
-			local a, c = bluff(true, true, function(_, other)
-				block(other)
-			end)
-			assert(c.State.hp > c.State.maxHp - 6, "the sign said horse, and the block was right")
+			local a, c = bluff(true, walkIn, 28, 10)
+			T.eq(c.State.hp, c.State.maxHp)
 			assert(isOpen(a), "she stands open")
 		end)
 

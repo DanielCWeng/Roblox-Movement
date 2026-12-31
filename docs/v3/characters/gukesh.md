@@ -120,8 +120,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 ## Passive: Fights On
 
 Three lamps at his feet: one burns when he is 15 health behind whoever he fights, two at 30, three at 45. Each one gives his parry one frame
-more and lets him count a move one frame sooner. **Nothing hits harder and nothing heals.** So being behind makes him a little more exact,
-not stronger; on paper that is worth 3 of 100 health. Everybody can see the lamps. They go out when the fight is over (12 s without a blow).
+more. **Nothing hits harder and nothing heals.** So being behind makes him a little more exact, not stronger. Everybody can see the lamps. They go out when the fight is over (12 s without a blow).
 
 ## He knows about tables
 

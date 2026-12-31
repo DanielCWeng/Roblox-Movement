@@ -28,9 +28,6 @@ return Types.character({
 			KnockoutPoints = 2,
 			DomainImmuneSeconds = 12,
 			AfterImmunity = 0.5,
-			PerExtraEnemy = 0.08, -- more damage the more of them there are
-			MaxExtra = 0.24,
-			Radius = 30,
 			CircleRadius = 4,
 		},
 	},

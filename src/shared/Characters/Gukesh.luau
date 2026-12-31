@@ -21,11 +21,10 @@ return Types.character({
 	},
 	Passive = {
 		Name = "Fights On",
-		Hint = "The further behind you are, the more of your three lamps burn. Each one: a longer parry, a quicker count.",
+		Hint = "The further behind you are, the more of your three lamps burn. Each one makes your parry easier.",
 		Params = {
 			LampsAt = { 15, 30, 45 }, -- health behind whoever you fight
 			ParryFrames = 1, -- longer for each lamp
-			CountFrames = 1, -- a move counted so much sooner for each lamp
 			ForgetSeconds = 12, -- after so long without a blow it isn't a fight any more
 		},
 	},

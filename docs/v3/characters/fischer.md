@@ -99,7 +99,6 @@ M1s with the Rook: +2 frames wind-up, reach 11 instead of 9, guard 12 instead of
 - **No board of his own.** Domains can't find him for 12 s after he enters, then work at half strength. From outside he can open a door in
   the shell. Around his feet is always a circle of plain wooden floor, four studs, whatever world he stands in.
 - **Walking in** through the shell leaves a door in it that shuts behind him; from the twentieth on he has the title Back Room.
-- **Outnumbered** he gets better: 8 % more damage for each further enemy within 30 studs, at most 24 %.
 
 ### Shuffled
 

@@ -1,6 +1,7 @@
 --!strict
 --[[
-	Every Card: all of them at once. First a wheel of cards taller than she is, then every one of them in somebody's face.
+	Every Card: all of them at once. First a fan of cards in each hand, then every one of them in somebody's face.
+	The middle between the fans stays open: that is where the other one stands.
 ]]
 
 local ClientTypes = require("../../../ClientTypes")
@@ -13,8 +14,10 @@ local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
 
-local CARDS = 14 -- in the wheel
-local TALL = 2.6 -- studs
+local CARDS = 14 -- seven in each hand
+local TALL = 2 -- studs
+local FAN_FROM, FAN_TO = 34, 128 -- degrees from straight up, on either side of her
+local FAN_AWAY = 2.3 -- studs from her to the middle of a card
 
 local function charge(cue: Cue)
 	local body, move = cue.Body, cue.Move
@@ -29,12 +32,14 @@ local function charge(cue: Cue)
 		local swing = Look.smooth((frame - startup + 5) / 6)
 		local hub = CFrame.new(Hands.between(body)) * body.Root.CFrame.Rotation
 		for i, card in cards do
-			local angle = (i - (CARDS + 1) / 2) / CARDS * math.pi * 1.8 * open
+			local side = if i % 2 == 0 then 1 else -1
+			local place = math.floor((i - 1) / 2) / (CARDS / 2 - 1)
+			local angle = math.rad(FAN_FROM + (FAN_TO - FAN_FROM) * place * open) * -side
 			card:PivotTo(
 				hub
 					* CFrame.Angles(-swing * 1.5, 0, 0)
-					* CFrame.Angles(0, 0, angle + frame * 0.02)
-					* CFrame.new(0, 1.25 * open + swing * 1.6, i * 0.03)
+					* CFrame.Angles(0, 0, angle)
+					* CFrame.new(0, FAN_AWAY * open, i * 0.03)
 			)
 		end
 	end, function()
@@ -47,9 +52,9 @@ local function charge(cue: Cue)
 	local front = body.Root.CFrame * CFrame.new(0, 0, -3)
 	Look.sound("DeckGoes", body.Root)
 	Fx.streaks(front, 14, 8, Look.Brass)
-	Fx.star(front.Position, 7, Look.Paper)
+	Fx.star(front.Position, 4, Look.Paper)
 	for i = 1, CARDS do
-		local card = Look.put(Props.slip(TALL * 0.8, if i % 2 == 0 then Look.Brass else Look.Ink))
+		local card = Look.put(Props.slip(TALL, if i % 2 == 0 then Look.Brass else Look.Ink))
 		local aside, up = math.rad(((i * 5) % CARDS / CARDS - 0.5) * 62), math.rad(((i * 3) % CARDS / CARDS - 0.4) * 34)
 		local way = front * CFrame.Angles(up, aside, 0)
 		Timeline.add(0.3, function(t)
@@ -70,7 +75,7 @@ end
 local function lands(cue: Cue)
 	if cue.Victim then
 		local at = cue.Victim.Root.Position
-		Look.ring(at - Vector3.new(0, 1.5, 0), 1, 6, 0.3, { High = 3, Count = 22, Color = Look.Teal })
+		Look.ring(at - Vector3.new(0, 1.5, 0), 1, 6, 0.3, { High = 1.2, Count = 22, Color = Look.Teal })
 		Fx.squares(CFrame.new(at), 12, 20, Look.Paper)
 	end
 end

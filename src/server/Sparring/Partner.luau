@@ -137,7 +137,7 @@ local function skillsOf(fighter: Fighter): { Skill }
 		end
 	end
 	for i, id in fighter.Slots do
-		add(`Skill{i}`, id, roleOf(fighter, id))
+		add(Driver.button(fighter, i), id, roleOf(fighter, id))
 	end
 	add("Special", fighter.Special, namedRoles(fighter, fighter.Special))
 	return skills
@@ -269,7 +269,7 @@ local function pressAgain(partner: Partner)
 	for i, id in partner.Fighter.Slots do
 		if id == key or id == cast.MoveId then
 			partner.AgainFor = cast.Id
-			Driver.press(partner.Fighter, `Skill{i}`)
+			Driver.press(partner.Fighter, Driver.button(partner.Fighter, i))
 		end
 	end
 end

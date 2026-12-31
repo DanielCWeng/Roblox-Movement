@@ -7,6 +7,7 @@ local parts = {
 	require("@self/Punches"),
 	require("@self/Hammer"),
 	require("@self/Skills"),
+	require("@self/Pawn"),
 	require("@self/Heavy"),
 	require("@self/Awake"),
 	require("@self/Acting"),

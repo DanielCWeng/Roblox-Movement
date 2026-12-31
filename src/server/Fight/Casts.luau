@@ -18,7 +18,9 @@ local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local Place = require("../World/Place")
 local Projectiles = require("./Projectiles")
 local Push = require("../Body/Push")
+local Shuffle = require("@game/ReplicatedStorage/Shared/Core/Shuffle")
 local SlowMotion = require("../Body/SlowMotion")
+local Statuses = require("./Statuses")
 local Tell = require("./Tell")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 local Types = require("@game/ReplicatedStorage/Shared/Types")
@@ -301,7 +303,7 @@ function Tools.Holding(cast: Cast): boolean
 	local fighter = cast.Fighter
 	local key = MoveClass.cooldownKey(fighter.Character, cast.MoveId)
 	local slot = table.find(fighter.Slots, key)
-	return fighter.Held[if slot then `Skill{slot}` else "Special"] == true
+	return fighter.Held[if slot then `Skill{Shuffle.buttonOf(Statuses.order(fighter), slot)}` else "Special"] == true
 end
 
 local function shapeOf(cast: Cast, hit: Types.Hit?): Types.Shape?

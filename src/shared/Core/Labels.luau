@@ -27,4 +27,6 @@ return {
 	["SHOW MOVE"] = "Counts for the rounds of the show.",
 	["BOUNCES"] = "Comes back off walls.",
 	["HOLD"] = "Hold the button.",
+	["HOLD FOR MORE"] = "Keep the button down and it becomes the big version.",
+	["SHUFFLES"] = "For a few seconds their skills lie on each other's buttons.",
 }

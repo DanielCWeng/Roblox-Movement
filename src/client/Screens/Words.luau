@@ -75,6 +75,7 @@ Words.Refused = {
 	NoDomain = "This one has no inside",
 	Missing = "Not on the board",
 	Traded = "Traded off",
+	Shuffled = "Resting",
 	KingTooFar = "Your king is too far away",
 	NotDown = "You are standing",
 	Dead = "",
@@ -89,8 +90,9 @@ Words.Status = {
 	Pinned = { Name = "Pinned", Hint = "You can't dash." },
 	Tilted = { Name = "Tilted", Hint = "You take more, for a moment." },
 	Slowed = { Name = "Slowed", Hint = "Your feet are heavy." },
-	Misfire = { Name = "Misfire", Hint = "Your buttons are not where they were." },
+	Misfire = { Name = "Misfire", Hint = "Your next skill slips out of your hands." },
 	Traded = { Name = "Traded", Hint = "One of your skills is off the board." },
+	Shuffled = { Name = "Shuffled", Hint = "Your skills lie on each other's buttons. Look before you press." },
 } :: { [string]: { Name: string, Hint: string } }
 
 -- Touch

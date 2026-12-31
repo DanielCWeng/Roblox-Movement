@@ -50,6 +50,7 @@ local Own = {
 	Clock = ChessClock.new(Feel.Clock, 0),
 	Slots = {} :: { string },
 	Special = "",
+	Order = nil :: { number }?, -- which skill lies on which button, while they are shuffled (Core/Shuffle)
 	Style = nil :: string?,
 	Locked = {} :: { [string]: string }, -- moves that can't be used, and why
 	Cast = nil :: Cast?,
@@ -108,6 +109,7 @@ function Own.become(body: ClientTypes.Body?)
 		Own.Special = body.Character.Special
 		Own.Style = nil
 		Own.Locked = {}
+		Own.Order = nil
 	end
 end
 
@@ -176,6 +178,7 @@ local onBody: { [string]: (any) -> () } = {
 local onVitals: { [string]: (any) -> () } = {
 	Slots = function(message)
 		Own.Slots, Own.Special, Own.Style, Own.Locked = message.Slots, message.Special, message.Style, message.Locked
+		Own.Order = message.Order
 	end,
 	Cooldown = function(message)
 		Cooldowns.clear(Own.Cooldowns, message.Move)

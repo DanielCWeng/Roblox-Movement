@@ -11,12 +11,16 @@ local FighterState = require("@game/ReplicatedStorage/Shared/Core/FighterState")
 local Fighters = require("../Fight/Fighters")
 local InputIntake = require("../Body/InputIntake")
 local Puppets = require("../Body/Puppets")
+local Shuffle = require("@game/ReplicatedStorage/Shared/Core/Shuffle")
+local Statuses = require("../Fight/Statuses")
 
 type Fighter = FightTypes.Fighter
 
 local TURN_PER_SECOND = 7 -- how quickly it turns to whoever it watches while it stands, in shares of the way
 
 local Driver = {}
+
+local learnt: { [Fighter]: { Order: { number }, From: number } } = setmetatable({}, { __mode = "k" }) :: any
 
 function Driver.flat(vector: Vector3): Vector3
 	return Vector3.new(vector.X, 0, vector.Z)
@@ -69,11 +73,28 @@ function Driver.opponent(fighter: Fighter): Fighter?
 	return target
 end
 
+-- Where it looks for its nth skill. Shuffled, its fingers know the old places for a while, as anybody's would: it then gets
+-- whatever lies there.
+function Driver.button(fighter: Fighter, skill: number): string
+	local order = Statuses.order(fighter)
+	if order then
+		local before = learnt[fighter]
+		local known = if before and before.Order == order
+			then before
+			else { Order = order, From = Fighters.time(fighter) + Config.Practice.Sparring.ShuffleLearnSeconds }
+		learnt[fighter] = known
+		if Fighters.time(fighter) < known.From then
+			return `Skill{skill}`
+		end
+	end
+	return `Skill{Shuffle.buttonOf(order, skill)}`
+end
+
 -- Presses the button a skill is on. False: it isn't on any, or isn't back yet.
 function Driver.use(fighter: Fighter, moveId: string): boolean
 	local slot = table.find(fighter.Slots, moveId)
 	if slot and Cooldowns.isReady(fighter.Cooldowns, moveId, Fighters.time(fighter)) then
-		Driver.press(fighter, `Skill{slot}`)
+		Driver.press(fighter, Driver.button(fighter, slot))
 		return true
 	end
 	return false

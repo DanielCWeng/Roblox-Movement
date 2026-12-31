@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Statuses: Zugzwang, Pinned, Tilted, Slowed, Misfire, Traded. Numbers: Config.Fight.Statuses.
+	Statuses: Zugzwang, Pinned, Tilted, Slowed, Misfire, Traded, Shuffled. Numbers: Config.Fight.Statuses.
 	Time runs on the fighter's own clock. Everybody near is told, because everybody near sees the small drawing.
 ]]
 
@@ -13,6 +13,8 @@ local Fighters = require("./Fighters")
 local Health = require("./Health")
 local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Pace = require("../Body/Pace")
+local Rules = require("./Rules")
+local Shuffle = require("@game/ReplicatedStorage/Shared/Core/Shuffle")
 local Tell = require("./Tell")
 
 type Fighter = FightTypes.Fighter
@@ -21,6 +23,8 @@ type Status = { Until: number, Info: any?, By: Fighter? }
 local NUMBERS: { [string]: any } = Config.Fight.Statuses
 
 local Statuses = {}
+
+local random = Random.new()
 
 local of: { [Fighter]: { [string]: Status } } = {}
 
@@ -33,6 +37,19 @@ local function setPace(fighter: Fighter)
 		end
 	end
 	Pace.set(fighter, "Status", share)
+end
+
+-- A new order of the skills, or none for a player who doesn't want that. Whoever is shuffled already keeps the order they have
+-- just learnt.
+local function shuffled(fighter: Fighter): ({ number }?, number)
+	local numbers = NUMBERS.Shuffled
+	if fighter.Player and Rules.MayShuffle and not Rules.MayShuffle(fighter.Player) then
+		return nil, numbers.RestSeconds
+	end
+	local order = Statuses.order(fighter) or Shuffle.order(function()
+		return random:NextNumber()
+	end)
+	return order, numbers.Seconds
 end
 
 -- A second one of the same kind only refreshes the time. info says which slot a Traded status locks.
@@ -48,6 +65,9 @@ function Statuses.give(fighter: Fighter, id: string, seconds: number?, info: any
 		of[fighter] = own
 	end
 	local lasts = seconds or numbers.Seconds
+	if id == "Shuffled" then
+		info, lasts = shuffled(fighter)
+	end
 	own[id] = { Until = Fighters.time(fighter) + lasts, Info = info, By = by }
 	Tell.near(fighter, { Kind = "Status", Fighter = fighter.Id, Id = id, Seconds = lasts, Info = info })
 	setPace(fighter)
@@ -83,6 +103,16 @@ function Statuses.lockedSlot(fighter: Fighter, moveId: string): boolean
 	end
 	local info = of[fighter].Traded.Info
 	return info == moveId or (type(info) == "table" and table.find(info, moveId) ~= nil)
+end
+
+-- Which skill lies on which button (Core/Shuffle); nil: each on its own.
+function Statuses.order(fighter: Fighter): { number }?
+	return if Statuses.has(fighter, "Shuffled") then of[fighter].Shuffled.Info else nil
+end
+
+-- Shuffled, but with every skill still in its place: then the four of them rest.
+function Statuses.isResting(fighter: Fighter): boolean
+	return Statuses.has(fighter, "Shuffled") and of[fighter].Shuffled.Info == nil
 end
 
 --[[

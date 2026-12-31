@@ -52,7 +52,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | R | **Swap Piece** `SwapPiece` | 14 / 1 / 4 | - | - | - | 4 s | - |
 | awake 1 | **Best, Best, Best** `BestAndBest` | 10 / 8 / 16 | 6 | stun 44 | block, guard 22 | 12 s | moves 22; finisher |
 | awake 2 | **Fortress Breaker** `FortressBreaker` | 24 / 8 / 20 | 17 | down 56, 22 away, 5 up | breaks block | 14 s | armour 10 to 32 (2 hits); moves 16; finisher |
-| awake 3 | **Windmill** `Windmill` | 20 / 56 / 18 | 7 × 2.4 + 6 | down 54, 16 away, 6 up | block, guard 77 | 17 s | finisher |
+| awake 3 | **Windmill** `Windmill` | 20 / 56 / 18 | 7 × 2.4 + 4 | down 54, 16 away, 6 up, Shuffled | block, guard 77 | 17 s | finisher |
 | awake 4 | **No Cameras** `NoCameras` | 14 / 1 / 6 | - | - | - | 16 s | - |
 | awake G | **The Empty Chair** `EmptyChair` | 75 / 1 / 0 | 28 | down 60, 12 away, 4 up | can't block | - | - |
 | follow-up | **The Queen (again)** `AfterTheQueen` | 8 / 5 / 16 | 6 | down 44, 10 away, 5 up | block, guard 20 | - | i-frames 4 to 8; finisher |
@@ -60,6 +60,8 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | follow-up | **Best, Best, Best (second)** `BestAgain` | 9 / 8 / 16 | 6 | stun 44 | block, guard 22 | - | moves 22; finisher |
 | follow-up | **Best, Best, Best (third)** `BestLast` | 10 / 8 / 18 | 6 | down 50, 14 away, 4 up | block, guard 22 | - | moves 22; finisher |
 | follow-up | **Crush the Mind** `CrushTheMind` | 24 / 5 / 20 | 12 | down 46, slammed down, Tilted | breaks block | 15 s | finisher |
+| follow-up | **The Poisoned Pawn (locked in)** `LockedIn` | 0 / 52 / 10 | - | - | - | - | - |
+| follow-up | **The Poisoned Pawn** `PoisonedPawn` | 22 / 10 / 18 | 19 | down 58, 16 away, 6 up | block, guard 45 | - | moves 28; finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|

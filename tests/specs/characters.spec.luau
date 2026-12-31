@@ -65,7 +65,11 @@ return function(T)
 				T.eq(#character.Awakening.Slots, 4)
 				T.truthy(moves[character.Special], "special")
 				T.truthy(character.Health >= 90 and character.Health <= 110, "health")
-				T.truthy(#character.Emotes == 4 and #character.Titles == 4, "four emotes, four titles")
+				T.truthy(#character.Emotes >= 4 and #character.Titles >= 4, "at least four emotes, four titles")
+				T.truthy(
+					#character.Emotes <= #Config.Game.Emotes.CharacterUnlocks,
+					"every emote has its price in K.O.s"
+				)
 				for _, title in character.Titles do
 					T.truthy(title.Goal >= 1, `{title.Id} needs a Goal`)
 				end

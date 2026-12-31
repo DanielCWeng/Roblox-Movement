@@ -39,7 +39,8 @@ end
 -- Whoever writes fighter.Slots, Special or Style doesn't have to think of the player's screen.
 local function tellButtons(fighter: Fighter)
 	local locked: { [string]: string } = {}
-	local words = { table.concat(fighter.Slots, ","), fighter.Special, fighter.Style or "" }
+	local order = Statuses.order(fighter)
+	local words = { table.concat(fighter.Slots, ","), fighter.Special, fighter.Style or "", table.concat(order or {}) }
 	local function look(id: string)
 		local why = Moves.closed(fighter, id)
 		if why then
@@ -63,6 +64,7 @@ local function tellButtons(fighter: Fighter)
 			Special = fighter.Special,
 			Style = fighter.Style,
 			Locked = locked,
+			Order = order,
 		})
 	end
 end

@@ -21,10 +21,13 @@ local Words = require("../Words")
 export type SkillTile = {
 	Whole: Frame,
 	show: (SkillTile, character: any, slot: Vitals.Slot?, withLabels: boolean) -> (),
+	mark: (SkillTile, on: boolean) -> (), -- not the skill that usually lies here
+	slideFrom: (SkillTile, way: Vector2, delay: number) -> (), -- its sign comes from another button, that many pixels away
 }
 
 local NAME_HEIGHT = 18
 local SHINE_SECONDS = 0.28
+local SLIDE_SECONDS, HOP = 0.4, 26 -- a sign that changes buttons, and how high it goes over the others
 local QUIET_UNDER = 0.4 -- a cooldown shorter than this comes and goes without a shine
 
 local SkillTile = {}
@@ -187,6 +190,28 @@ local function shineOnce(self: any)
 	end, function()
 		self.Shine.Position = UDim2.fromScale(-1, 0.5)
 	end)
+end
+
+function SkillTile.mark(self: any, on: boolean)
+	self.Face.BackgroundColor3 = Theme.color(if on then "Sky" else "Maple")
+end
+
+function SkillTile.slideFrom(self: any, way: Vector2, delay: number)
+	if Motion.isReduced() then
+		return
+	end
+	local inlay: Frame = self.Inlay
+	local home = UDim2.fromOffset(3, 3)
+	-- Those that go to the right pass above, those that go to the left below: one can follow each of them.
+	local hop = if way.X < 0 then -HOP else HOP
+	local function at(t: number)
+		local left = 1 - t * t * (3 - 2 * t)
+		inlay.Position = home + UDim2.fromOffset(way.X * left, way.Y * left + hop * math.sin(t * math.pi))
+	end
+	at(0)
+	Timeline.add(SLIDE_SECONDS, at, function()
+		inlay.Position = home
+	end, delay)
 end
 
 function SkillTile.show(self: any, character: any, slot: Vitals.Slot?, withLabels: boolean)

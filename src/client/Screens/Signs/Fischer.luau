@@ -41,6 +41,32 @@ ooo......xxx
 .xxx....ooo.
 xxx......ooo
 xx........oo]],
+	PoisonedPawn = [[
+............
+.........oo.
+........oooo
+........oooo
+.........oo.
+xxxxxxx.oooo
+.xxxxxxx.oo.
+xxxxxxx.oooo
+........oooo
+.......ooooo
+.......ooooo
+............]],
+	LockedIn = [[
+.oo......oo.
+oooo....oooo
+.oo..xx..oo.
+oooo.xx.oooo
+.oo..xx..oo.
+.oo..xx..oo.
+oooo.xx.oooo
+oooo.xx.oooo
+.....xx.....
+....xxxx....
+.....xx.....
+.....xx.....]],
 	BackRank = [[
 xx.xx.xx.xx.
 ............

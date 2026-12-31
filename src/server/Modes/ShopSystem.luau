@@ -15,6 +15,9 @@ return {
 		Rules.SceneSetting = function(player)
 			return SavedSettings.get(player, "Scenes")
 		end
+		Rules.MayShuffle = function(player)
+			return SavedSettings.get(player, "Shuffles")
+		end
 		Profiles.Loaded:Connect(function(player, data)
 			Publish.set(player, "Settings", SavedSettings.page(data))
 		end)

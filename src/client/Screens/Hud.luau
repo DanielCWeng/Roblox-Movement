@@ -22,7 +22,9 @@ local PassiveSigns = require("./Shared/PassiveSigns")
 local Shape = require("./Kit/Shape")
 local Sign = require("./Kit/Sign")
 local Signs = require("./Signs")
+local SkillShuffle = require("./Shared/SkillShuffle")
 local SkillTile = require("./Shared/SkillTile")
+local Slate = require("./Shared/Slate")
 local Slip = require("./Kit/Slip")
 local Sounds = require("../Sound/Sounds")
 local StatusSign = require("./Shared/StatusSign")
@@ -34,6 +36,7 @@ local Write = require("./Kit/Write")
 type Plan = {
 	Health: { X: number, Y: number, Width: number, Height: number }, -- middle of its lower edge
 	Eval: { X: number, Y: number, Width: number, Height: number, Lying: boolean }, -- lower left corner
+	Slate: { X: number, Y: number }, -- middle of its lower edge
 	Clock: { X: number, Y: number, Small: boolean }, -- lower right corner
 	Signs: { X: number, Y: number }, -- lower left corner of the row of statuses
 	Passive: { X: number, Y: number }, -- lower right corner
@@ -47,6 +50,7 @@ local DASH = 46
 local LABELS_LIFT = 42 -- over the health bar
 local LABELS_SECONDS = 5 -- in training, after a skill was used
 local STATUSES = 4
+local CAPTION = 38 -- over the bar, where it says what the key does
 local REFUSED_SECONDS = 0.9
 local BUTTONS = { "Skill1", "Skill2", "Skill3", "Skill4" }
 
@@ -63,6 +67,7 @@ local function plan(shape: Shape.Shape): Plan
 		return {
 			Health = { X = 0, Y = floor, Width = half * 2, Height = 26 },
 			Eval = { X = -half, Y = floor - 34, Width = half * 2 - 118, Height = 26, Lying = true },
+			Slate = { X = 0, Y = floor - 68 },
 			Clock = { X = half, Y = floor - 34, Small = true },
 			Signs = { X = -half, Y = floor - 68 },
 			Passive = { X = half, Y = floor - 76 },
@@ -72,6 +77,7 @@ local function plan(shape: Shape.Shape): Plan
 		return {
 			Health = { X = -8, Y = -14, Width = width, Height = 26 },
 			Eval = { X = -8 - width / 2 - 42, Y = -14, Width = 36, Height = 104, Lying = false },
+			Slate = { X = -8 - width / 2 - 42 + 18, Y = -150 },
 			Clock = { X = -8 + width / 2, Y = -50, Small = true },
 			Signs = { X = -8 - width / 2, Y = -52 },
 			Passive = { X = -8 + width / 2, Y = -92 },
@@ -81,6 +87,7 @@ local function plan(shape: Shape.Shape): Plan
 	return {
 		Health = { X = 0, Y = -skills - 14, Width = ROW, Height = 28 },
 		Eval = { X = -ROW / 2 - 50, Y = -16, Width = 38, Height = skills + 26, Lying = false },
+		Slate = { X = -ROW / 2 - 50 + 19, Y = -16 - skills - 26 - CAPTION },
 		Clock = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -16, Small = false },
 		Signs = { X = -ROW / 2, Y = -skills - 52 },
 		Passive = { X = ROW / 2 + 20 + SPECIAL + 14 + 112, Y = -skills - 14 },
@@ -332,6 +339,16 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 	local guard = guardBar(cluster, at)
 	local statuses = statusRow(cluster, at)
 	local passive = passiveChip(cluster, at)
+	local slate = Slate.new({
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, at.Slate.X, 1, at.Slate.Y),
+		Parent = cluster,
+	})
+	local shuffle = SkillShuffle.new(function(button)
+		return tiles[button]
+	end, function(button)
+		return Vector2.new(tiles[button].Whole.Position.X.Offset, 0)
+	end)
 	local refused = refusals(cluster, at, maid, shaken)
 
 	-- A menu takes the right side: the block goes to the left and gets smaller, but it stays. One can still be hit.
@@ -373,12 +390,14 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		guard(vitals.Guard)
 		statuses(vitals.Statuses)
 		passive(body, vitals)
+		slate:show(vitals.Passive.Run or 0)
 		refused()
 		if dash then
 			dash(vitals)
 			for i, button in BUTTONS do
 				tiles[button]:show(character, vitals.Slots[i], labelled(button, vitals.Slots[i]))
 			end
+			shuffle(vitals)
 			tiles.Special:show(character, vitals.Special, labelled("Special", vitals.Special))
 		end
 	end

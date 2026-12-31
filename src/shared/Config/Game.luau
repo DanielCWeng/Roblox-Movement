@@ -193,7 +193,7 @@ Game.Emotes = {
 		GiftBox = { Others = 1, Apart = 4.5 },
 		SignAutograph = { Others = 1, Apart = 4 },
 	} :: { [string]: { Others: number, Apart: number } },
-	CharacterUnlocks = { 0, 0, 10, 25 }, -- K.O.s with a character for each of its four own emotes
+	CharacterUnlocks = { 0, 0, 10, 25, 25 }, -- K.O.s with a character for each of its own emotes, in their order
 	JoinRange = 8,
 }
 

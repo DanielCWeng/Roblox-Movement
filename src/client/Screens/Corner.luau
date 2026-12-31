@@ -38,6 +38,7 @@ local BUTTONS: { { Button: string, Page: string, Sign: string, Text: string?, La
 	{ Button = "Emotes", Page = "EmoteWheel", Sign = "Emotes", Later = true },
 }
 local TEXT_WIDTH = 176 -- of the button that says what it is for
+local WORDS_FROM = 1200 -- on a narrower screen (a tablet) its words would lie under the strip at the top
 local TODAY_SECONDS = 6
 local PAWNS_SECONDS = 3
 local AWAY = 340 -- where folded things wait, outside the screen
@@ -87,6 +88,7 @@ end
 
 local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean): number
 	local size = if shape.Touch then 50 else 46
+	local wordless = shape.Compact or shape.Portrait or shape.Width < WORDS_FROM
 	local x = 0
 	for i = #BUTTONS, 1, -1 do
 		local one = BUTTONS[i]
@@ -96,7 +98,7 @@ local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean): number
 		elseif one.Later and isNew then
 			continue
 		end
-		local text = if shape.Compact or shape.Portrait then nil else one.Text
+		local text = if wordless then nil else one.Text
 		local width = if text then TEXT_WIDTH else size
 		local tile = Tile.new({
 			Parent = root,

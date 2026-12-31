@@ -50,7 +50,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 10/3/12
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Peck** `Peck` | 13 / 30 / 14 | 5 × 2 | stun 34, pushed 1.4 | block, guard 40 | 13 s | moves 11 |
-| 2 | **Knock Them Over** `KnockThemOver` | 19 / 5 / 20 | 10 | down 50, 15 away, 5 up | block, guard 30 | 15 s | finisher |
+| 2 | **Knock Them Over** `KnockThemOver` | 19 / 5 / 20 | 11 | down 50, 15 away, 5 up | block, guard 30 | 15 s | finisher |
 | 3 | **A Mess on the Board** `Mess` | 16 / 4 / 14 | - | - | - | 18 s | - |
 | 4 | **Take Off** `TakeOff` | 9 / 45 / 2 | - | - | - | 14 s | moves 10; finisher |
 | R | **Strut** `Strut` | 5 / 45 / 6 | - | - | - | 13 s | i-frames 8 to 22 |
@@ -59,13 +59,13 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 10/3/12
 | awake 3 | **Bread** `Bread` | 17 / 3 / 16 | 5 | stun 32 | block, guard 15, no parry | 15 s | - |
 | awake 4 | **The Sky Is Ours** `TheSky` | 10 / 47 / 2 | - | - | - | 15 s | moves 12; finisher |
 | awake R | **Victory Lap** `VictoryLap` | 5 / 60 / 6 | 7 | stun 34, pushed 8 | block, guard 18 | 13 s | i-frames 8 to 34 |
-| follow-up | **Take Off (down again)** `Swoop` | 7 / 45 / 20 | 10 | down 46, 11 away, 5 up | block, guard 30 | - | finisher |
+| follow-up | **Take Off (down again)** `Swoop` | 7 / 45 / 20 | 11 | down 46, 11 away, 5 up | block, guard 30 | - | finisher |
 | follow-up | **The Sky Is Ours (down again)** `TheSkyFalls` | 8 / 48 / 22 | 17 | down 54, 16 away, 9 up | block, guard 45 | - | finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > Peck > M1 | 24 | 12 | The pecks keep your count. Hold jump on the last one and it goes up with them. |
-| Off the board | Peck > M1 > M1 > M1 > Knock Them Over | 29 | 8 | They are down, so it celebrates: the next one hits harder. |
+| Off the board | Peck > M1 > M1 > M1 > Knock Them Over | 30 | 8 | They are down, so it celebrates: the next one hits harder. |
 | Awakened | M1 > M1 > M1 > Everybody Eats | 28 | 9 | Point first, then count the courses. |
 <!-- /numbers -->
 

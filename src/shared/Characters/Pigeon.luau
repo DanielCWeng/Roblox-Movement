@@ -113,7 +113,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 15,
 			Hit = {
-				Damage = 10,
+				Damage = 11,
 				Down = 50,
 				Stop = 9,
 				Guard = 30,
@@ -177,7 +177,7 @@ return Types.character({
 			Active = 45,
 			Recovery = 20,
 			Hit = {
-				Damage = 10,
+				Damage = 11,
 				Down = 46,
 				Stop = 9,
 				Guard = 30,

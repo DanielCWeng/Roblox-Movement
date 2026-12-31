@@ -13,6 +13,7 @@ local Hands = require("../../../Moves/Hands")
 local Loaf = require("../Loaf")
 local Look = require("../Look")
 local Pool = require("../../../Fx/Pool")
+local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
 
@@ -80,8 +81,10 @@ local function crumbsOn(cue: Cue)
 	local leftAt: number?
 	local wasOn = false
 	local stop: (() -> ())?
-	-- Not in the cue's maid: they stay with their bread long after the throw is over.
-	stop = Hands.draw(owner, LONGEST, function(frame)
+	-- Not in the cue's maid: they stay with their bread long after the throw is over. Not by its owner's clock either:
+	-- that of somebody who has left no longer runs.
+	stop = Timeline.add(LONGEST / 60, function(t)
+		local frame = t * LONGEST
 		local on = victim.Model:GetAttribute("Crumbs") == owner.Id
 			and victim.Model.Parent ~= nil
 			and owner.Model.Parent ~= nil

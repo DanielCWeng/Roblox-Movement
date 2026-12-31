@@ -27,6 +27,7 @@ You then stand in a town on a chess table. A lone king on the Board lets you hit
 **Progress is only saved in a published game** with "Enable Studio Access to API Services" switched on. Without it everything works, but starts from zero each time.
 
 **What is new** since the last draft: [CHANGELOG.md](CHANGELOG.md).
+**What to try and to judge** in fifteen minutes: [docs/STUDIO_CHECKLIST.md](docs/STUDIO_CHECKLIST.md).
 
 ## Controls
 

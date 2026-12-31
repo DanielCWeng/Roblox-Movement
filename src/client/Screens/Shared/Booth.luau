@@ -45,7 +45,8 @@ local OWNER = "Booth"
 local STEP = Look.Booth.Between
 local FEET = 3 -- from the floor to the middle of a body
 local BLEND_SECONDS = 0.35
-local SECOND_BACK, SECOND_AWAY, SECOND_NEAR = 0.9, 2.8, 1.1 -- studs: behind, and beside, when chosen and when not
+local SECOND_BACK = 0.9 -- studs behind, as long as they aren't chosen; then both stand in one line
+local SECOND_AWAY, SECOND_NEAR = 3.7, 1.1 -- studs beside, when chosen and when not
 
 local LIGHTING = {
 	Ambient = Color3.fromRGB(116, 100, 92),
@@ -207,7 +208,7 @@ function Booth._stand(self: any, figure: Figure)
 	figure.Model:PivotTo(place)
 	if figure.Second then
 		local away = SECOND_NEAR + (SECOND_AWAY - SECOND_NEAR) * forward
-		figure.Second.Model:PivotTo(place * CFrame.new(away, 0, SECOND_BACK))
+		figure.Second.Model:PivotTo(place * CFrame.new(away, 0, SECOND_BACK * (1 - forward)))
 	end
 end
 
@@ -310,10 +311,13 @@ function Booth._step(self: any, dt: number)
 	-- Seen a little from above. It is turned down, not moved down, to put the figure higher in the picture: from below, the
 	-- edge of the shelf would hide the feet.
 	local above = aim.Distance * Look.Booth.Above
+	-- Two of them: the middle between both is what should be there.
+	local chosen = self.Figures[self.Chosen]
+	local beside = aim.Beside - (if chosen and chosen.Second then SECOND_AWAY / 2 else 0)
 	local down = math.atan(Look.Booth.Above) + math.atan(aim.Y * half / aim.Distance)
 	local goal = ORIGIN
 		* CFrame.new(
-			self.Places[self.Chosen] + aim.Beside - aim.X * half * size.X / math.max(size.Y, 1),
+			self.Places[self.Chosen] + beside - aim.X * half * size.X / math.max(size.Y, 1),
 			FEET + 0.3 + above,
 			Look.Booth.Forward + aim.Distance
 		)

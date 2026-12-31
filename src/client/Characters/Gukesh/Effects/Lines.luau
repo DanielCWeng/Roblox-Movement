@@ -22,7 +22,7 @@ local function longLine(cue: Cue)
 	local startup = if move then move.Startup else MOVES.LongLine.Startup
 	cue:Wait(DRAWS)
 	Look.sound("LineRuns", body.Root)
-	local ribbon = Look.ribbon()
+	local ribbon = Look.ribbon(nil, Look.isSimple(body.Root.Position))
 	local far = params.Squares[#params.Squares]
 	cue.Maid:Add(Hands.draw(body, startup - DRAWS, function(_, t)
 		local from = Look.onFloor(Hands.feet(body))

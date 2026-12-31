@@ -112,7 +112,6 @@ end
 local function answer(cue: Cue)
 	local move = cue.Move
 	local body = cue.Body
-	Fx.afterimage(body, Look.Ghost, 0.3)
 	cue:Wait(if move then move.Startup - 1 else 8)
 	local root = body.Root.CFrame
 	local reach = if move and move.Hit then (move.Hit.Shape :: any).Radius else 0

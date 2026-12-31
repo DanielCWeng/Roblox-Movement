@@ -11,6 +11,7 @@ local Ink = require("../../Fx/Ink")
 local Own = require("../../Control/Own")
 local Paper = require("../../Fx/Paper")
 local Pool = require("../../Fx/Pool")
+local Quality = require("../../Fx/Quality")
 local Sounds = require("../../Sound/Sounds")
 local Timeline = require("../../Fx/Timeline")
 
@@ -21,6 +22,8 @@ local NEON = Enum.Material.Neon
 local FLOOR = 0.09 -- studs over the floor, so that it doesn't flicker
 local STITCH, MOST_STITCHES = 2.1, 14 -- studs from one diamond of the border to the next
 local DIAMOND = CFrame.Angles(0, math.pi / 4, 0)
+local SIMPLE_UNDER = 0.5 -- detail: from here on only what one has to read
+local SMALL_LIMB = 0.9 -- studs: a ghost without the limbs whose longest side is shorter
 
 local Look = {}
 
@@ -36,6 +39,11 @@ function Look.flat(v: Vector3): Vector3
 	return if f.Magnitude > 0.01 then f.Unit else -Vector3.zAxis
 end
 
+-- In a crowd, on a weak device or far away: the shapes stay, their trimmings go.
+function Look.isSimple(at: Vector3): boolean
+	return Quality.at(at) < SIMPLE_UNDER
+end
+
 function Look.onFloor(at: Vector3): Vector3
 	local height = Paper.floor(at + Vector3.new(0, 1, 0), 14)
 	return Vector3.new(at.X, (height or at.Y) + FLOOR, at.Z)
@@ -44,7 +52,8 @@ end
 type Ribbon = { Place: (from: Vector3, to: Vector3, wide: number) -> (), Give: () -> () }
 
 -- The border as a strip from one place to another: marigold with an ink edge and diamonds. Place it as often as you like.
-function Look.ribbon(color: Color3?): Ribbon
+-- isPlain: without the diamonds.
+function Look.ribbon(color: Color3?, isPlain: boolean?): Ribbon
 	local gold = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = color or Look.Gold, Material = NEON })
 	local edge = Pool.take("Block", Vector3.one * 0.05, Pool.Away, { Color = Look.Ink })
 	local stitches: { BasePart } = {}
@@ -52,7 +61,11 @@ function Look.ribbon(color: Color3?): Ribbon
 		Place = function(from, to, wide)
 			local way = to - from
 			local long = way.Magnitude
-			local count = if long < 0.3 or wide < 0.12 then 0 else math.min(MOST_STITCHES, math.floor(long / STITCH))
+			local count = if isPlain
+					or long < 0.3
+					or wide < 0.12
+				then 0
+				else math.min(MOST_STITCHES, math.floor(long / STITCH))
 			for i = #stitches, count + 1, -1 do
 				Pool.give(table.remove(stitches, i) :: BasePart)
 			end
@@ -86,7 +99,7 @@ end
 
 -- A line on the floor. It is drawn from him outward, waits, and is rolled up from his end.
 function Look.line(from: Vector3, to: Vector3, wide: number, seconds: number, color: Color3?, delay: number?): () -> ()
-	local ribbon = Look.ribbon(color)
+	local ribbon = Look.ribbon(color, Look.isSimple(from))
 	return Timeline.add(seconds, function(t)
 		local now = t * seconds
 		local head = 1 - (1 - math.clamp(now / math.min(0.12, seconds * 0.4), 0, 1)) ^ 3
@@ -103,7 +116,8 @@ function Look.box(at: Vector3, side: number, high: number, seconds: number, colo
 	for i = 1, 4 do
 		posts[i] = Pool.take("Block", Vector3.one * 0.05, Pool.Away, look)
 	end
-	local lid, foot = Ink.frame(look), Ink.frame({ Color = Look.Paper, Material = NEON })
+	local lid = Ink.frame(look)
+	local foot = if Look.isSimple(at) then nil else Ink.frame({ Color = Look.Paper, Material = NEON })
 	Timeline.add(seconds, function(t)
 		local up = high * (1 - (1 - math.min(1, t * 3.6)) ^ 3)
 		local thin = 1 - math.clamp((t - 0.35) / 0.65, 0, 1) ^ 1.5
@@ -115,15 +129,19 @@ function Look.box(at: Vector3, side: number, high: number, seconds: number, colo
 		end
 		local flat = CFrame.Angles(math.pi / 2, 0, 0)
 		lid.Place(floor * CFrame.new(0, up, 0) * flat, side, wide)
-		foot.Place(floor * CFrame.new(0, 0.05, 0) * flat, side * (1 + 0.35 * t), wide * 0.8)
 		lid.Fade(1 - thin)
-		foot.Fade(1 - thin)
+		if foot then
+			foot.Place(floor * CFrame.new(0, 0.05, 0) * flat, side * (1 + 0.35 * t), wide * 0.8)
+			foot.Fade(1 - thin)
+		end
 	end, function()
 		for _, post in posts do
 			Pool.give(post)
 		end
 		Ink.release(lid)
-		Ink.release(foot)
+		if foot then
+			Ink.release(foot)
+		end
 	end)
 end
 
@@ -154,8 +172,14 @@ function Look.ghost(body: Body, color: Color3): ((at: CFrame, clear: number) -> 
 	local limbs: { Limb } = {}
 	local parts: { BasePart } = {}
 	local root = body.Root.CFrame
+	local least = if Look.isSimple(root.Position) then SMALL_LIMB else 0
 	for _, limb in body.Model:GetChildren() do
-		if limb:IsA("BasePart") and limb ~= body.Root and limb.Transparency < 1 then
+		if
+			limb:IsA("BasePart")
+			and limb ~= body.Root
+			and limb.Transparency < 1
+			and math.max(limb.Size.X, limb.Size.Y, limb.Size.Z) >= least
+		then
 			table.insert(limbs, { Size = limb.Size * 0.94, From = root:ToObjectSpace(limb.CFrame) })
 			table.insert(parts, Pool.take("Block", limb.Size * 0.94, Pool.Away, { Color = color, Material = NEON }))
 		end

@@ -89,7 +89,7 @@ end
 local function goes(cue: Cue)
 	Fx.afterimage(cue.Body, Look.Ghost, 0.3)
 	Look.sound("Rush", cue.Body.Root)
-	for _ = 1, 3 do
+	for _ = 1, if Look.isSimple(cue.Body.Root.Position) then 1 else 3 do
 		cue:Wait(2)
 		Fx.afterimage(cue.Body, Look.Ghost, 0.24)
 	end
@@ -116,8 +116,9 @@ local function last(cue: Cue)
 	local root = body.Root.CFrame
 	local hand = CFrame.lookAlong(Hands.at(body, "Right"), root.LookVector)
 	Look.sound("LastBlow", body.Root, { Pitch = 1.25 - n * 0.06 })
-	-- As many squares behind each other as he had counted.
-	for i = 1, n do
+	-- As many squares behind each other as he had counted; in a crowd every other one, and always the last.
+	local step = if Look.isSimple(root.Position) then 2 else 1
+	for i = 1 + (n - 1) % step, n, step do
 		Look.stamp(
 			hand * CFrame.new(0, 0, -0.9 * i),
 			2 + 0.7 * i,

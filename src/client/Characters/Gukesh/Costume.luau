@@ -56,6 +56,10 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	local navy = colors.Main:Lerp(colors.Ink, NAVY)
 	local light, dark = Build.lighter(navy, 0.12), Build.darker(navy, 0.3)
 	local gold = colors.Accent
+	-- Beside the limbs, not among them: an afterimage copies whatever is a direct part of the body.
+	local clothes = Instance.new("Folder")
+	clothes.Name = "Clothes"
+	clothes.Parent = model
 
 	local function add(
 		limb: string,
@@ -67,7 +71,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 	): BasePart
 		local to = limbs[limb] :: BasePart
 		local part = Build.part(shape, size, to.CFrame * where, color, { Material = material })
-		part.Parent = model
+		part.Parent = clothes
 		Build.weld(to, part)
 		return part
 	end

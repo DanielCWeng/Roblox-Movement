@@ -44,6 +44,7 @@ return function(T: any)
 	local walker = Walker.new(arena.server, function(at)
 		return at.Y > -Place.Table.Depth or underground.at(at, Place.Rescue.Slack) ~= nil
 	end)
+	print(`  {#walker.spots} places a body fits on`)
 	local board = walker:at(6, 6)
 	walker:explore(board)
 

@@ -8,6 +8,7 @@
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Paint = require("@game/ReplicatedStorage/Shared/MapKit/Paint")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
@@ -65,7 +66,7 @@ local function page(bench: Bench, width: number, height: number, run: number)
 	for i = 1, 7 do
 		local line = Instance.new("Frame")
 		line.BorderSizePixel = 0
-		line.BackgroundColor3 = Config.Art.Colors and Color3.fromRGB(unpack(Config.Art.Colors.Maple))
+		line.BackgroundColor3 = Paint.color("Maple")
 		line.Position = UDim2.fromScale(0.1, i / 8)
 		line.Size = UDim2.fromScale(if i % 3 == 0 then 0.5 else 0.8, 0.012)
 		line.Parent = gui

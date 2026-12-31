@@ -32,18 +32,16 @@ local DOMINOES: { { X: number, Z: number, Dots: { { number } } } } =
 local DOMINO = 24
 
 local function lawn(bench: Bench)
-	local count = 0
 	Cut.even(-WIDE / 2, WIDE / 2, 32, function(x, width)
 		Cut.even(-DEEP / 2, DEEP / 2, 32, function(z, depth)
-			count += 1
 			bench:slab(
 				width - 0.1,
 				depth - 0.1,
 				x,
 				z,
 				0,
-				if (count + math.floor(x / 32)) % 2 == 0 then "Felt" else "Felt+",
-				{ Shadow = false }
+				"Lawn",
+				{ Shadow = false, Material = Enum.Material.SmoothPlastic }
 			)
 		end)
 	end)

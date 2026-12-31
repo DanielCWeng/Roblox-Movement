@@ -274,7 +274,8 @@ return function(T: any)
 			end
 		end)
 		T.it("a pawn stands ready on the platform, and one can throw it down there", function()
-			local spot = Place.Throwables.At[14]
+			local at = Place.Throwables.At
+			local spot = at[#at - 1] -- the last three stand down here
 			local a = stand(ann, spot[1] + 3, spot[3], spot[2] + 1)
 			local b = stand(ben, spot[1] + 15, spot[3], spot[2])
 			arena:frames(20)

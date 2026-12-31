@@ -297,7 +297,8 @@ return function(T: any)
 	end)
 
 	T.it("a player who is off the map is knocked out, wherever that is; the edge and the drawer are fine", function()
-		for _, at in { { 230, 5, 20 }, { 20, 5, -217 }, { 30, -14, 150 }, { 74, 5, 230 } } do
+		local out = Place.Table.HalfSize + 14
+		for _, at in { { out + 8, 5, 20 }, { 20, 5, -out }, { 30, -14, 150 }, { 74, 5, out + 8 } } do
 			local fighter = stand(ann, 0, 0)
 			arena:run(function()
 				fighters.place(fighter, CFrame.new(at[1], at[2], at[3]))
@@ -305,7 +306,7 @@ return function(T: any)
 			arena:frames(45)
 			T.truthy(fighter.State.dead, `still alive at {at[1]}, {at[2]}, {at[3]}`)
 		end
-		local fighter = stand(ann, 208, 60, Place.Table.RimHeight)
+		local fighter = stand(ann, Place.Table.HalfSize + 4, 60, Place.Table.RimHeight)
 		arena:frames(30)
 		T.falsy(fighter.State.dead, "on the rim")
 	end)
@@ -318,7 +319,7 @@ return function(T: any)
 			end
 		end
 		arena:run(function()
-			fighters.place(fighter, CFrame.new(230, -60, 20))
+			fighters.place(fighter, CFrame.new(Place.Table.HalfSize + 24, -60, 20))
 		end)
 		arena:frames(45)
 		T.truthy(math.abs(fighter.Root.Position.Y - 3) < 1.5, `at {fighter.Root.Position}`)

@@ -11,7 +11,7 @@ local Place = require("../../src/shared/Config/Place")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
-local EDGE = 192
+local EDGE = Place.Table.HalfSize - 12
 -- x, z, and the height of the floor if it isn't the table.
 local SPOTS = {
 	{ EDGE, EDGE },
@@ -26,7 +26,7 @@ local SPOTS = {
 	{ 0, 60, Place.Subway.Floor },
 	{ 60, 0, Place.Subway.Floor + Place.Subway.Bridges.Height },
 	{ -130, -60, -9 },
-	{ -126.5, 155, -6.2 },
+	{ -126.5, 182, -6.2 },
 }
 local LOOKS = 16 -- directions
 local DOWN = 0.12

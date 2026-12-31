@@ -38,7 +38,7 @@ local function line(bench: Bench)
 	local count = half * 2 / PIECE
 	for i = 1, count do
 		local z = -half + (i - 0.5) * PIECE
-		bench:slab(WIDE, PIECE, 0, z, -0.08, "Ink+", { Shadow = false, Material = Enum.Material.Fabric })
+		bench:slab(WIDE, PIECE, 0, z, -0.08, "Street-", { Shadow = false, Material = Enum.Material.SmoothPlastic })
 		for side = -1, 1, 2 do
 			local rail = bench:slab(0.6, PIECE - 0.1, side * 3.4, z, 0.16, "Brass-", { Shadow = false })
 			rail.Name = "Rail"
@@ -82,7 +82,7 @@ end
 -- Where one waits: a field on the ground, and over the street a bridge of a ruler on two books that stand on end, from roof to roof.
 -- What there is to read hangs under it. x = 0 is the middle of the rails.
 local function stop(bench: Bench, side: number)
-	bench:slab(9, 20, side * 13, 0, 0.05, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
+	bench:slab(9, 20, side * 13, 0, 0.05, "Lawn", { Shadow = false, Material = Enum.Material.SmoothPlastic })
 	bench:slab(0.8, 20, side * 9, 0, 0.08, "Flag", { Shadow = false })
 	for edge = -1, 1, 2 do
 		bench:stand(1.6, DECK - 0.8, 9, edge * (SPAN - 0.8), 0, 0, "Walnut-", { Shadow = true })

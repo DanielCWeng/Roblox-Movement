@@ -28,8 +28,8 @@ local EVERY = 0.9 -- seconds between two skills of the same fighter
 local WANDER = 26 -- studs from their spot before they are put back
 local CHARACTERS = require("../Roster").Ids
 local PLACES = {
-	{ X = { -162, -94 }, Z = { -166, -108 } }, -- the Hall and its front
-	{ X = { 98, 164 }, Z = { -154, -96 } }, -- the Row and the Avenue before it
+	{ X = { -188, -116 }, Z = { -168, -108 } }, -- the Hall and its front
+	{ X = { 117, 186 }, Z = { -170, -100 } }, -- the Row and the Avenue before it
 }
 
 local random = require("../../tools/viewer/lib/Types").Random.new(7)

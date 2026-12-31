@@ -121,7 +121,10 @@ function House.shell(bench: Bench, plan: Plan): (Bench, Bench)
 		deck(top, plan.Wide - WALL * 2, plan.Deep - WALL * 2, y, plan.Floor or "Maple-", true, {})
 	end
 	Cut.even(-plan.Wide / 2, plan.Wide / 2, 40, function(x, wide)
-		bench:slab(wide, plan.Deep, x, 0, 0.02, plan.Floor or "Maple-", { Shadow = false })
+		bench:slab(wide, plan.Deep, x, 0, 0.02, plan.Floor or "Street", {
+			Shadow = false,
+			Material = Enum.Material.SmoothPlastic,
+		})
 	end)
 	return sides, top
 end

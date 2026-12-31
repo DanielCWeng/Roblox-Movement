@@ -55,7 +55,17 @@ end
 -- side: where its outer edge is, 1 south, -1 north. There stands its board.
 local function bay(bench: Bench, index: number, name: string, side: number)
 	bench:slab(WIDE, DEEP, 0, 0, PAINTED - 0.02, "Ivory", { Shadow = false })
-	ruled(bench:slab(WIDE - 1, DEEP - 1, 0, 0, PAINTED, "Felt-", { Shadow = false }))
+	ruled(
+		bench:slab(
+			WIDE - 1,
+			DEEP - 1,
+			0,
+			0,
+			PAINTED,
+			"Lawn",
+			{ Shadow = false, Material = Enum.Material.SmoothPlastic }
+		)
+	)
 	-- The word on the ground, read from outside.
 	local word = bench:slab(24, 4.4, 0, side * (DEEP / 2 - 3.4), PAINTED + 0.03, "Ivory", { Shadow = false })
 	local gui = Signs.canvas(word, Enum.NormalId.Top, 14, "Word")
@@ -109,10 +119,10 @@ end
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	local district = Config.Place.Districts.Training
-	local boards = { Vary = true, Shadow = false, Material = Enum.Material.WoodPlanks }
+	local boards = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 	Cut.even(-district.Size[1] / 2, district.Size[1] / 2, 31, function(x, width)
 		Cut.even(-district.Size[2] / 2, district.Size[2] / 2, 36, function(z, depth)
-			bench:slab(width - 0.15, depth - 0.15, x, z, 0, "Maple-", boards)
+			bench:slab(width - 0.15, depth - 0.15, x, z, 0, "Street", boards)
 		end)
 	end)
 	for index, plan in PLAN.Bays do

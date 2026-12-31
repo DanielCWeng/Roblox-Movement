@@ -301,7 +301,7 @@ end
 
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
-	bench:slab(ARCH * 2, HALF * 2 + 4, 0, 0, 0, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
+	bench:slab(ARCH * 2, HALF * 2 + 4, 0, 0, 0, "Street", { Shadow = false, Material = Enum.Material.SmoothPlastic })
 	foot(bench)
 	shaft(bench)
 	chamber(bench)

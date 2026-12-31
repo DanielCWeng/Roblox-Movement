@@ -14,6 +14,7 @@ local Walker = require("./Walker")
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local TRIES = 70
+local EDGE = Place.Table.HalfSize - 14
 local WAY = Feel.Dash.Front.Distance + 2
 local STAIR = 1.4 -- between two looks along the way
 
@@ -96,7 +97,7 @@ return function(T: any)
 
 	T.it("dashes go their full way over streets, mats, joints, frames and stairs", function()
 		dashes(TRIES, function()
-			return Vector3.new(random:NextNumber(-190, 190), 12, random:NextNumber(-190, 190))
+			return Vector3.new(random:NextNumber(-EDGE, EDGE), 12, random:NextNumber(-EDGE, EDGE))
 		end)
 	end)
 	T.it("and under the table: on the platforms, in the corridors, on the stairs and the bridges", function()

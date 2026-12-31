@@ -9,13 +9,29 @@ local Place = {}
 Place.Empty = false -- for tests of the fight: true builds nothing but the table and the Board
 Place.Seed = 64 -- everything that looks thrown together is thrown the same way on every server
 
--- Colours only the map has. The others are those of Config.Art; how they are shaded: shared/MapKit/Paint.
+-- The colours of the map: those of Config.Art in a softer tone, all of a middle brightness, so that a fighter is always the
+-- strongest thing in the picture (docs/v3/ART.md, section 2; measured by `viewer contrast`). Shades: shared/MapKit/Paint.
 Place.Paints = {
-	Plaster = { 226, 232, 236 }, -- the Cold Room
+	Ivory = { 224, 217, 202 },
+	Ebony = { 66, 63, 70 },
+	Felt = { 106, 131, 117 },
+	Brass = { 192, 165, 112 },
+	Walnut = { 136, 114, 99 },
+	Maple = { 188, 167, 139 },
+	Flag = { 178, 120, 106 },
+	Ink = { 104, 111, 130 },
+	Mint = { 124, 170, 146 },
+	Sky = { 146, 171, 187 },
+	-- What one fights on: one ground for streets, one for blocks, and the squares of the Board.
+	Street = { 186, 175, 158 },
+	Lawn = { 154, 162, 142 },
+	Light = { 216, 208, 191 },
+	Dark = { 154, 133, 117 },
+	Plaster = { 214, 219, 223 }, -- the Cold Room
 	Lamp = { 255, 218, 158 }, -- warm light
 	ColdLamp = { 214, 234, 255 },
-	Vary = 0.08, -- how far neighbouring boards may differ, as a share towards Ivory or Ink
-}
+} :: { [string]: { number } }
+Place.PaintVary = 0.05 -- how far neighbouring boards may differ, as a share towards Ivory or Ink
 
 -- Where the dots of a domino are, from the middle of its half: -1 to 1.
 Place.Pips = {
@@ -218,7 +234,7 @@ Place.Spawns = {
 	{ 92, 150 },
 	{ -92, 150 },
 	{ -66, -164 },
-	{ 66, 164 },
+	{ 20, 94 },
 	{ -104, 20 },
 	{ 104, -20 },
 }
@@ -286,7 +302,7 @@ Place.Throwables = {
 		{ 118, -46 },
 		{ 118, 30 },
 		{ -176, -62 },
-		{ -118, 188 },
+		{ -100, 206 },
 		{ -66, 118 },
 		{ 66, 118 },
 		{ -240, 24 },

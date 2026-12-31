@@ -8,7 +8,7 @@ local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 
 local PLAN = Config.Place.Board
 local HALF = PLAN.Squares * PLAN.SquareSize / 2
-local FRAME: Bench.Options = { Shadow = false, Material = Enum.Material.Wood }
+local FRAME: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPlastic }
 
 local function squares(bench: Bench.Bench)
 	local size = PLAN.SquareSize
@@ -21,8 +21,8 @@ local function squares(bench: Bench.Bench)
 				(column - 0.5) * size - HALF,
 				(row - 0.5) * size - HALF,
 				0,
-				if light then "Ivory" else "Walnut",
-				{ Vary = true, Shadow = false, Material = Enum.Material.Wood, Name = "Square" }
+				if light then "Light" else "Dark",
+				{ Shadow = false, Material = Enum.Material.SmoothPlastic, Name = "Square" }
 			)
 		end
 	end

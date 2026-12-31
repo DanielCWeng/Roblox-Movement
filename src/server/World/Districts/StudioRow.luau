@@ -30,7 +30,7 @@ local function room(house: Bench, ends: number, paint: string, lid: string, sect
 	local bench = house:brittle({ Look = "Paper", Section = section, Role = if section then "Support" else nil })
 	local top = house:brittle({ Look = "Wood", Section = section, Role = if section then "Load" else nil })
 	for _, z in { -DEEP / 4, DEEP / 4 } do
-		house:slab(WIDE, DEEP / 2 - 0.1, 0, z, 0, "Maple", { Shadow = false, Material = Enum.Material.WoodPlanks })
+		house:slab(WIDE, DEEP / 2 - 0.1, 0, z, 0, "Street", { Shadow = false, Material = Enum.Material.SmoothPlastic })
 	end
 	bench:stand(WIDE - 0.06, ROOM, WALL, 0, 0, REAR + WALL / 2, paint)
 	if ends ~= 0 then

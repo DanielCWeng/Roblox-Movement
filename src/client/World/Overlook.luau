@@ -16,12 +16,12 @@ local FOV = 46
 
 -- Where it looks from and to, one after the other, and back to the first.
 local STOPS: { { From: Vector3, To: Vector3 } } = {
-	{ From = Vector3.new(-14, 66, -124), To = Vector3.new(0, 0, 0) },
-	{ From = Vector3.new(50, 54, -60), To = Vector3.new(138, 8, -40) },
-	{ From = Vector3.new(66, 48, 60), To = Vector3.new(134, 0, 130) },
-	{ From = Vector3.new(0, 52, 70), To = Vector3.new(0, 6, 160) },
-	{ From = Vector3.new(-60, 52, 56), To = Vector3.new(-140, 12, 20) },
-	{ From = Vector3.new(-54, 56, -50), To = Vector3.new(-126, 14, -130) },
+	{ From = Vector3.new(-16, 74, -124), To = Vector3.new(0, 0, 0) },
+	{ From = Vector3.new(66, 70, -84), To = Vector3.new(230, 16, -110) },
+	{ From = Vector3.new(92, 62, 60), To = Vector3.new(190, 8, 210) },
+	{ From = Vector3.new(0, 74, 92), To = Vector3.new(0, 10, 260) },
+	{ From = Vector3.new(-92, 62, 70), To = Vector3.new(-230, 14, 110) },
+	{ From = Vector3.new(-72, 78, -70), To = Vector3.new(-210, 24, -200) },
 }
 
 local Overlook = {}

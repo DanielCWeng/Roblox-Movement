@@ -7,6 +7,7 @@
 local roblox = require("@lune/roblox")
 
 local Feel = require("../../src/shared/Config/Feel")
+local Place = require("../../src/shared/Config/Place")
 local Instances = require("../../tools/viewer/lib/Instances")
 local Shapes = require("../../tools/viewer/lib/Shapes")
 
@@ -14,7 +15,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local DATA = Instances.Fields.data
 
 local STEP = 3 -- studs between two points of the grid
-local HALF = 198
+local HALF = Place.Table.HalfSize - 6
 local GRAVITY = 196.2
 local SKY = 150
 local DEEP = -66 -- under the bed of the subway

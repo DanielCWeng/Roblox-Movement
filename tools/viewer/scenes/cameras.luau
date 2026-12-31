@@ -95,7 +95,7 @@ local cameras: { any } = {
 	{ name = "street3", from = { 96, 7, 300 }, to = { 90, 6, -200 }, fov = 70 },
 	{ name = "street4", from = { 208, 7, 240 }, to = { 213, 8, -200 }, fov = 70 },
 	{ name = "street5", from = { -300, 7, 212 }, to = { 200, 6, 211 }, fov = 70 },
-	{ name = "street6", from = { 180, 7, -306 }, to = { -200, 6, -308 }, fov = 70 },
+	{ name = "street6", from = { 180, 7, -324 }, to = { -200, 6, -322 }, fov = 70 },
 	{ name = "tunnel", from = { 200, 7, 280 }, to = { 214, 10, 338 }, fov = 75 },
 	{ name = "stop", from = { 200, 7, 190 }, to = { 212, 14, 140 }, fov = 75 },
 }

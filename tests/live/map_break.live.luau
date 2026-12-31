@@ -14,7 +14,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local RETURN = 5
 local BIG_SKILL = "TableSlam" -- of Magnus: 14 damage, a wide cone
 local SOUTH = Vector3.zAxis
-local PLASTER = { X = -156, Z = 101 } -- the north wall of the Cold Room, two studs thick
+local PLASTER = { X = -164, Z = 113 } -- the north wall of the Cold Room, two studs thick
 
 return function(T: any)
 	local arena = Arena.new({
@@ -276,7 +276,7 @@ return function(T: any)
 					blow(Vector3.new(at[1], high, at[2]), 3, 20)
 				end
 			end
-			blow(Vector3.new(196, 3, 60), 3, 12)
+			blow(Vector3.new(Place.Express.X - 5, 3, 60), 3, 12)
 			for item, home in kept do
 				T.eq(item.Parent, home, `{item:GetFullName()} is gone`)
 			end
@@ -306,7 +306,7 @@ return function(T: any)
 				table.insert(if wall.Role == "Load" then load else columns, wall)
 			end
 		end
-		for _, x in { -164, -140, -116, -92 } do
+		for _, x in { -188, -164, -140, -116 } do
 			blow(Vector3.new(x, 6, -116), 2, 3)
 		end
 		arena:frames(20)
@@ -347,7 +347,7 @@ return function(T: any)
 		T.it("many breaks in one step are one message", function()
 			table.clear(messages)
 			arena:run(function()
-				for x = -168, -88, 8 do
+				for x = -188, -116, 8 do
 					place.breakAt(Vector3.new(x, 5, -171), 4, 3, nil)
 				end
 			end)
@@ -360,18 +360,18 @@ return function(T: any)
 			local settings = stage:module(ben, "Modes.Settings")
 			for _, level in { "High", "Low" } do
 				ben.client.scheduler:spawn(settings.set, "Effects", level)
-				stand(ben, -118, -90, -SOUTH)
+				stand(ben, -136, -92, -SOUTH)
 				arena:frames(6)
 				local rubble, marks = stage:module(ben, "World.Rubble"), stage:module(ben, "World.Scars")
 				for round = 0, 2 do
-					for x = -168, -88, 10 do
+					for x = -188, -116, 9 do
 						arena:run(function()
 							place.breakAt(Vector3.new(x, 4 + round * 5, -171), 5, 3, nil)
-							place.breakAt(Vector3.new(x, 4 + round * 5, -117), 5, 3, nil)
-							place.breakAt(Vector3.new(x + 262, 4 + round * 5, -159), 5, 3, nil)
+							place.breakAt(Vector3.new(x, 4 + round * 5, -116), 5, 3, nil)
+							place.breakAt(Vector3.new(x + 304, 4 + round * 5, -174), 5, 3, nil)
 						end)
 						arena:frames(2)
-						if x % 40 == 32 then
+						if x % 36 == 28 then
 							most = math.max(most, parts() - atFirst)
 						end
 						flying[level] = math.max(flying[level], rubble.count())

@@ -28,16 +28,47 @@ return function(T)
 				end
 			end
 		end)
-		T.it("keeps the Avenue around the Board and the Back Street along the rim free of houses", function()
-			local from, to = Place.Avenue.From, Place.Avenue.To
-			T.eq(from, Place.Board.Squares * Place.Board.SquareSize / 2 + Place.Board.FrameWidth)
-			T.truthy(to - from >= 40)
+		T.it("keeps the streets free of houses, right through from rim to rim", function()
+			local streets = Place.Streets
+			T.eq(streets[1].From, Place.Board.Squares * Place.Board.SquareSize / 2 + Place.Board.FrameWidth)
+			T.eq(streets[#streets].To, Place.Table.HalfSize)
+			T.truthy(streets[1].To - streets[1].From >= 40)
+			for i, street in streets do
+				T.truthy(street.To - street.From >= STREET, `street {i} is narrow`)
+				for name, district in Place.Districts do
+					local x, z, X, Z = edges(district)
+					for _, side in { { x, X }, { -X, -x }, { z, Z }, { -Z, -z } } do
+						local clear = side[1] >= street.To or side[2] <= street.From
+						T.truthy(district.Open or clear, `{name} stands on street {i}`)
+					end
+				end
+			end
+		end)
+		T.it("has a town around the Board: two rings of houses of different heights, under the Tower", function()
+			local inner, outer = 0, 0
 			for name, district in Place.Districts do
-				local x, z, X, Z = edges(district)
-				local far = math.max(x, -X, z, -Z)
-				T.truthy(district.Open or far >= to, `{name} stands on the Avenue`)
-				local rim = Place.Table.HalfSize - math.max(-x, X, -z, Z)
-				T.truthy(district.Open or rim >= STREET, `{name} is {rim} from the rim`)
+				if district.Open then
+					continue
+				end
+				local out = math.max(math.abs(district.At[1]), math.abs(district.At[2])) > Place.Streets[2].From
+				inner += if out then 0 else 1
+				outer += if out then 1 else 0
+				T.truthy(name == "ClockTower" or district.Top < Place.Districts.ClockTower.Top + Place.Tower.King, name)
+			end
+			T.truthy(inner >= 5 and outer >= 14, `{inner} and {outer} houses`)
+		end)
+		T.it("hangs every bridge from roof to roof over a street", function()
+			for i, span in Place.Spans.All do
+				for _, stop in { span.From, span.To } do
+					local over = false
+					for _, district in Place.Districts do
+						local x, z, X, Z = edges(district)
+						local on = stop[1] > x - 8 and stop[1] < X + 8 and stop[2] > z - 8 and stop[2] < Z + 8
+						over = over or on
+					end
+					T.truthy(over, `bridge {i} ends in the air at {stop[1]}, {stop[2]}`)
+				end
+				T.truthy(span.Y >= 16, `bridge {i} hangs into the street`)
 			end
 		end)
 		T.it("keeps districts on the table and off the rails", function()
@@ -76,14 +107,17 @@ return function(T)
 		local function footOf(way): WaysDown.Flight
 			return way.Flights[#way.Flights]
 		end
-		T.it("is one hall from rim to rim, high and wide, with room to fight on both sides of the track", function()
-			T.truthy(hall[3] - hall[1] >= Place.Table.HalfSize * 2 - 10, "it doesn't reach from rim to rim")
-			T.truthy(plan.Vault.Crown >= 45 and plan.Vault.Aisle >= 45 and plan.Vault.Crown < high)
-			for _, wall in { -hall[2], hall[4] } do
-				local deep = wall - math.abs(plan.Line.Z) - plan.Line.HalfWidth
-				T.truthy(deep >= 60, `a platform is only {deep} deep`)
+		T.it(
+			"is one hall under the middle of the town, high and wide, with room to fight on both sides of the track",
+			function()
+				T.truthy(hall[3] - hall[1] >= 400, "it is short")
+				T.truthy(plan.Vault.Crown >= 45 and plan.Vault.Aisle >= 45 and plan.Vault.Crown < high)
+				for _, wall in { -hall[2], hall[4] } do
+					local deep = wall - math.abs(plan.Line.Z) - plan.Line.HalfWidth
+					T.truthy(deep >= 60, `a platform is only {deep} deep`)
+				end
 			end
-		end)
+		)
 		T.it("has wide stairs all over the table, clear of spawns, rails, the Board and the pawns", function()
 			local ways = WaysDown.all()
 			T.truthy(#ways >= 4 and plan.Stairs.Width >= 16)
@@ -267,7 +301,7 @@ return function(T)
 			for _, spawn in Place.Spawns do
 				T.eq(Regions.at(spawn[1], spawn[2]), "Outside")
 			end
-			local beside = Place.Avenue.From + 2
+			local beside = Place.Streets[1].From + 2
 			T.eq(Regions.at(beside, 0), "Outside")
 			T.eq(Regions.at(beside, 0, 4), "Board")
 		end)

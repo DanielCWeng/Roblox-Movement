@@ -16,6 +16,7 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 
 local FLIGHTS = tonumber(process.env.FLIGHTS) or 36
 local EDGE = Place.Table.HalfSize + Place.Table.RimWidth + 1
+local FAR = Place.Table.HalfSize - 15
 local FEW = 0.25 -- of all tries at least: she looks anywhere, and at the rim there is nothing
 local INSIDE = Vector3.new(0.5, 1.5, 0.5)
 local WAYS_OFF = { "", ", 0.75 Space", ", 0.7 Q+W" }
@@ -39,7 +40,7 @@ return function(T: any)
 
 	local function street(): (any, any)
 		while true do
-			local at = Vector3.new(random:NextInteger(-185, 185), 6, random:NextInteger(-185, 185))
+			local at = Vector3.new(random:NextInteger(-FAR, FAR), 6, random:NextInteger(-FAR, FAR))
 			local hit = walker:floor(at.X, at.Y, at.Z)
 			if hit and math.abs(hit.Position.Y) < 1 and walker:free(at.X, hit.Position.Y, at.Z) then
 				return Vector3.new(at.X, hit.Position.Y, at.Z), math.rad(random:NextInteger(0, 359))

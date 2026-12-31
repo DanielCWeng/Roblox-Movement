@@ -192,8 +192,8 @@ return function(folder: Instance, at: CFrame)
 				-X + (i + 0.5) * X * 2 / 5,
 				-Z + 7.5 + k * 15,
 				0,
-				"Maple+",
-				{ Vary = true, Shadow = false, Material = Enum.Material.WoodPlanks }
+				"Street",
+				{ Shadow = false, Material = Enum.Material.SmoothPlastic }
 			)
 		end
 	end

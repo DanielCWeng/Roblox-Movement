@@ -15,17 +15,17 @@ local Vector3, CFrame = roblox.Vector3, roblox.CFrame
 local TOPS = {
 	{ "ClockTower", Place.Tower.Terrace },
 	{ "ClockTower", Place.Tower.Roof },
-	{ "TournamentHall", 24 },
-	{ "StudioRow", 16 },
 	{ "StudioRow", 24 },
 	{ "StudioRow", 32 },
-	{ "TrophyHall", 16 },
-	{ "BookStacks", 8 },
-	{ "BookStacks", 16 },
+	{ "BookStacks", 12 },
 	{ "BookStacks", 24 },
-	{ "ColdHall", 16 },
 	{ "Park", Place.Park.StageHeight },
 }
+for name, district in Place.Districts do
+	if not district.Open and name ~= "ClockTower" then
+		table.insert(TOPS, { name, district.Top })
+	end
+end
 
 return function(T: any)
 	-- What is broken stays broken.
@@ -193,7 +193,7 @@ return function(T: any)
 		local edge = Place.Table.HalfSize + Place.Table.RimWidth + Place.Express.Tunnel + 10
 		for turn = 0, 3 do
 			local out = CFrame.Angles(0, turn * math.pi / 2, 0)
-			for along = -200, 200, 4 do
+			for along = 4 - Place.Table.HalfSize, Place.Table.HalfSize - 4, 4 do
 				for _, high in { 1.5, 4, 8, 13, 20, 60, 120, 155 } do
 					local from = out * Vector3.new(along, high, -(Place.Table.HalfSize - 12))
 					local way = out:VectorToWorldSpace(Vector3.new(0, 0, -(edge - Place.Table.HalfSize + 12)))

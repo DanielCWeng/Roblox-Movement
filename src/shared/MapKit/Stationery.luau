@@ -250,8 +250,15 @@ end
 -- A wooden ruler as a floor or a bridge: depth along z, marks on both edges, every tenth stud with its number. from: which
 -- stud it begins with, for a ruler of several pieces.
 function Stationery.ruler(bench: Bench, width: number, depth: number, top: number, from: number, paint: string?)
-	local slab =
-		bench:slab(width, depth, 0, 0, top, paint or "Maple+", { Shadow = false, Material = Enum.Material.Wood })
+	local slab = bench:slab(
+		width,
+		depth,
+		0,
+		0,
+		top,
+		paint or "Maple+",
+		{ Shadow = false, Material = Enum.Material.SmoothPlastic }
+	)
 	local gui = Signs.canvas(slab, Enum.NormalId.Top, 10, "Marks")
 	local share = width / 18 -- the wider the ruler, the larger its marks
 	for stud = math.ceil(from / 2) * 2, from + depth, 2 do
@@ -260,7 +267,7 @@ function Stationery.ruler(bench: Bench, width: number, depth: number, top: numbe
 		for side = 0, 1 do
 			local mark = Instance.new("Frame")
 			mark.BorderSizePixel = 0
-			mark.BackgroundColor3 = Paint.color("Ebony")
+			mark.BackgroundColor3 = Paint.color("Walnut")
 			mark.AnchorPoint = Vector2.new(side, 0)
 			mark.Position = UDim2.new(side, 0, 1, y)
 			mark.Size = UDim2.fromOffset((if isTen then 19 else 9) * share, 1 + share)
@@ -272,7 +279,7 @@ function Stationery.ruler(bench: Bench, width: number, depth: number, top: numbe
 				tostring(stud),
 				UDim2.new(0, 36 * share, 1, y),
 				UDim2.fromOffset(30 * share, 22 * share),
-				{ Font = "Clock" }
+				{ Font = "Clock", Color = "Walnut" }
 			)
 		end
 	end

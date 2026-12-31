@@ -102,17 +102,13 @@ return function(T: any)
 		local config = arena:get("Config")
 		local known = {}
 		arena:run(function()
-			local names = { "Plaster", "Lamp", "ColdLamp" }
-			for name in config.Art.Colors do
-				table.insert(names, name)
-			end
-			for _, name in names do
+			for name in config.Place.Paints do
 				for _, shade in SHADES do
 					table.insert(known, paint.color(name .. shade))
 				end
 			end
 		end)
-		local vary = Place.Paints.Vary + NEAR
+		local vary = Place.PaintVary + NEAR
 		for _, part in parts do
 			if not string.match(part.Name, "^%a+[%+%-]*$") or PIECES[part.Name] then
 				continue

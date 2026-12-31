@@ -118,6 +118,21 @@ return function(T)
 				end
 			end
 		end)
+		T.it("knows how high the steps are, so that nobody on top of their ceiling counts as inside", function()
+			for i, way in WaysDown.all() do
+				for _, flight in way.Flights do
+					for _, share in { 0, 0.5, 1 } do
+						local x = flight.X + flight.Way[1] * flight.Run * share
+						local z = flight.Z + flight.Way[2] * flight.Run * share
+						local steps = flight.Y - flight.Drop * share
+						T.near(WaysDown.stepsAt(flight, x, z), steps, 1e-6, `entrance {i}`)
+					end
+					local beyond = flight.Run + 5
+					local x, z = flight.X + flight.Way[1] * beyond, flight.Z + flight.Way[2] * beyond
+					T.near(WaysDown.stepsAt(flight, x, z), flight.Y - flight.Drop, 1e-6, "past the last step")
+				end
+			end
+		end)
 		T.it("touches neither the drawer nor the duel boards nor the domains", function()
 			local at, size = Place.Drawer.At, Place.Drawer.Size
 			local drawer = {

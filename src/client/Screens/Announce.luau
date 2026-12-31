@@ -9,6 +9,7 @@ local ClientState = require("../Modes/ClientState")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Events = require("../Events")
+local KnockoutStamp = require("./KnockoutStamp")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
@@ -125,7 +126,7 @@ function Announce.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 		if showing and now - showing.At > SECONDS + FADE then
 			showing = nil
 		end
-		if not showing and waiting[1] and now - lastHit > HIT_SECONDS then
+		if not showing and waiting[1] and now - lastHit > HIT_SECONDS and now > KnockoutStamp.Until then
 			showing = { News = table.remove(waiting, 1) :: News, At = now }
 		end
 		local current = showing

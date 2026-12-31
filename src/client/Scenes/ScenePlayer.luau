@@ -20,6 +20,7 @@ local Fx = require("../Fx/Fx")
 local Input = require("../Control/Input")
 local Interior = require("./Interior")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
+local Outfits = require("../Model/Outfits")
 local PlugIns = require("../Characters")
 local SceneRules = require("@game/ReplicatedStorage/Shared/Core/SceneRules")
 local SceneStage = require("./SceneStage")
@@ -474,7 +475,7 @@ local function announce(scene: Playing, shot: Types.Shot, seconds: number)
 	end
 	if shot.Caption then
 		local speaker = speakerOf(scene, shot)
-		local words = Names.text(shot.Caption)
+		local words = if speaker then Outfits.words(speaker, shot.Caption) else Names.text(shot.Caption)
 		local at = shot.CaptionAt or 0
 		table.insert(scene.Words, {
 			At = at,

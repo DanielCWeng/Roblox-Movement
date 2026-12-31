@@ -3,6 +3,7 @@
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
+local Grips = require("@game/ReplicatedStorage/Shared/Grips")
 local Standing = require("../Standing")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 
@@ -71,6 +72,21 @@ local function side(bench: Bench.Bench, marks: { string })
 	end
 end
 
+-- A lamp as they hang over tables in a chess club, from a ceiling nobody sees. y = 0 is its lower edge. Nothing bumps into it.
+local function lamp(bench: Bench.Bench)
+	local plan = PLAN.Lamps
+	local drawn: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.SmoothPlastic }
+	local shade = bench:disc(plan.Width, 1.6, CFrame.new(0, 0.8, 0), "Felt", drawn)
+	bench:disc(plan.Width * 0.45, 1.6, CFrame.new(0, 2.4, 0), "Brass", drawn)
+	bench:disc(plan.Width - 1.4, 0.3, CFrame.identity, "Lamp", {
+		Drawn = true,
+		Shadow = false,
+		Material = Enum.Material.Neon,
+	})
+	bench:rod(0.35, Vector3.new(0, 3, 0), Vector3.new(0, plan.CordTo - plan.Height, 0), "Ebony", drawn)
+	shade:AddTag(Grips.Tag)
+end
+
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	squares(bench)
@@ -87,6 +103,13 @@ return function(folder: Instance, at: CFrame)
 	side(bench:at(0, 0, 0, 90), numbers)
 	side(bench:at(0, 0, 0, 180), backwards(letters))
 	side(bench:at(0, 0, 0, 270), backwards(numbers))
+
+	local lamps = PLAN.Lamps
+	for _, x in { -lamps.At, lamps.At } do
+		for _, z in { -lamps.At, lamps.At } do
+			lamp(bench:at(x, lamps.Height, z))
+		end
+	end
 
 	-- Four rooks at the corners look in at the fight. The crooked one is a secret (SecretSystem finds them by name).
 	for i, corner in { { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } } do

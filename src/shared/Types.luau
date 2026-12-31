@@ -96,6 +96,7 @@ export type Move = {
 	IFrames: Window?,
 	Evasive: boolean?, -- its i-frames can earn a perfect dodge
 	Air: string?, -- the move used instead when you are off the ground
+	AirJump: boolean?, -- its recovery may be left for the second jump; otherwise that waits until the move is over
 	Again: { Move: string, From: number, To: number }?, -- the same button pressed again inside this window
 	Hold: string?, -- its button still down when the wind-up ends: the move it may turn into (Core/HookChoice)
 	Loose: boolean?, -- any other button, jump and dash included, ends it at once
@@ -120,6 +121,7 @@ export type SceneTiming = {
 	WindUp: number?, -- the part before anybody is locked
 	Seen: number?, -- studs from which people outside it are told; nil: Config.Fight.Scenes.BystanderRadius
 	Cut: boolean?, -- a signature cut: has no short version
+	Skit: boolean?, -- a cut before or after a duel that tells a small story: up to four seconds and three shots
 	Marks: { [string]: number }, -- seconds into the full scene: Swap, Rule, Hit, Return
 	ShortMarks: { [string]: number },
 }
@@ -138,6 +140,7 @@ export type Character = {
 	Colors: { Main: Vec, Accent: Vec, Ink: Vec }, -- 0 to 255
 	Meter: "Eval" | "Score",
 	Passive: { Name: string, Hint: string, Params: { [string]: any } },
+	SecondJump: { Name: string, Hint: string }?, -- what their jump in the air is called; the rules are the same for all
 	M1: { Hits: { [number]: { [string]: any } }?, Shape: Shape?, Hint: string }?, -- changes to Config.Feel.M1
 	Styles: { [string]: { Name: string?, Slots: { string }, M1: { [string]: any } } }?, -- ways to fight a character switches between
 	Beside: string?, -- the style of somebody who stands next to them on the shelf of the character select
@@ -157,6 +160,7 @@ export type Character = {
 	Scenes: { [string]: SceneTiming },
 	Lines: { [string]: Text }, -- subtitles by moment
 	Meets: { [string]: Text }?, -- first words to another character, by id
+	Outfits: { [string]: { [string]: string } }?, -- by the Outfit of a costume: other words for what he says otherwise
 	Emotes: { { Id: string, Name: string, Hint: string } },
 	-- Goal counts what Events.Deed reports. The character's plug-in reports it; those marked Duel are counted by server/Modes.
 	Titles: { { Id: string, Name: string, Task: string, Goal: number, Duel: boolean? } },

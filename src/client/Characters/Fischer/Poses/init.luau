@@ -4,6 +4,7 @@
 local poses = {}
 local parts = {
 	require("@self/Stance"),
+	require("@self/AirJump"),
 	require("@self/Punches"),
 	require("@self/Hammer"),
 	require("@self/Skills"),

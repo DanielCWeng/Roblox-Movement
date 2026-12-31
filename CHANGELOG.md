@@ -2,6 +2,43 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 7, 31 December 2026
+
+**Crown Taker, the seventh character**
+- A leather jacket, a red scarf and two slim blades. Hook (3) pulls her to somebody when tapped; held, she swings from roofs, walls and bridges.
+- Who has more health than she has takes more damage from her: a small crown over their head says how much.
+- Awakened, twelve and a half good hits fill her score sheet, and the next one is the thirteenth round. Her domain is a hall of seven giant kings that fall one by one.
+- Four lamps hang over the Board now, so that she can swing there as well.
+
+**The second jump**
+- Everybody can jump once more in the air, at any height. It ends a fall, and with the stick held it turns the flight.
+- Each character does it in their own way: a rook, an afterimage, two marble steps, the light of the ship, a lit square, a somersault, a short cord.
+- One second jump and one dash each time you are in the air, in any order. Standing gives them back, a hit doesn't.
+- The slam (last punch while falling) reaches the floor from twice the height, and takes a little longer to recover from.
+- Dummies set to "Jump" and sparring partners use it. The lesson and the move list explain it.
+
+**The first evening**
+- Sparring partners come after 3 seconds instead of 20, walk up to you wherever you start, and fight you one at a time. They start easy; each win makes them stronger for you, each defeat weaker.
+- One line at the top says what to do next, five goals in all, each paid in Pawns. A sign at the edge of the screen shows the way and how far it is.
+- Knocking somebody out slams "K.O.!" onto the picture. Beating a partner now pays XP and Pawns too.
+- After a defeat the card names who got you, partners too, and how much health they had left. The big button says "Get even", and the sign leads you there.
+- The lesson has seven short steps in plain words, in large letters.
+- Punches flash white, shake more and rise in pitch; the last one of a string pushes the camera.
+- Healing starts after 6 seconds instead of 8 and is two and a half times as fast.
+- G awakens in the middle of a punch. The key for the domain leaves the screen once the domain is used.
+- A full bar says MAX. News no longer covers the title or, on phones, the lesson.
+
+**Chess people will laugh**
+- Bored King slams the table after a lost duel, and arrives late to the next one. Every board nearby jumps, and so does the cat of the study.
+- Quick Draw works it out on the ceiling, and doesn't even care when he loses.
+- Evil Coach, a second outfit for Rookie Coach with lines turned round: earned, not bought.
+- The Queen Blunder, an emote for everybody. New arbiter signs, chat bubbles and last words on the K.O. card.
+
+**Repaired**
+- Two stairs of the subway had a gap where the last step before the landing should have been.
+- Whoever leaves the map is out everywhere, and a dummy that falls off the table comes back.
+- Fischer's Best, Best, Best hits what he runs into, also on a slow connection.
+
 ## Draft 6, 30 December 2026
 
 **Scenes**

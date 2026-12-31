@@ -8,6 +8,7 @@ local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local GoodsData = require("@game/ReplicatedStorage/Shared/Config/Goods")
 local Look = require("./Look")
+local OwnEmotes = require("@game/ReplicatedStorage/Shared/Core/OwnEmotes")
 local Profiles = require("./Profiles")
 local Publish = require("./Publish")
 local Titles = require("./Titles")
@@ -23,15 +24,21 @@ end
 
 local function owns(data: Profiles.Data, id: string): boolean
 	local good = byId[id]
-	return good ~= nil and (good.Price == 0 or table.find(data.Owned, id) ~= nil)
+	if not good then
+		return false
+	elseif good.Earned then
+		return Titles.isEarned(data, good.Earned)
+	end
+	return good.Price == 0 or table.find(data.Owned, id) ~= nil
 end
 
--- One of a character's own four, and whether it is unlocked: the third and fourth come with K.O.s.
+-- One of a character's own, and whether it is unlocked.
 local function ownEmote(data: Profiles.Data, character: string, id: string): boolean
-	for i, emote in Characters.get(character).Emotes do
+	local emotes = Characters.get(character).Emotes
+	for i, emote in emotes do
 		if emote.Id == id then
 			local own = data.Characters[character]
-			return (if own then own.Knockouts else 0) >= Game.Emotes.CharacterUnlocks[i]
+			return (if own then own.Knockouts else 0) >= OwnEmotes.knockouts(i, #emotes, Game.Emotes.CharacterLocks)
 		end
 	end
 	return false
@@ -53,6 +60,8 @@ function Goods.buy(player: Player, id: string)
 		Publish.refuse(player, "Your profile is still loading. Try again in a moment.")
 	elseif owns(data, id) then
 		Publish.refuse(player, "You have that already.")
+	elseif good.Earned then
+		Publish.refuse(player, "That one is earned, not bought.")
 	elseif not Profiles.pay(player, good.Price) then
 		Publish.refuse(player, `{good.Price - data.Pawns} Pawns short.`)
 	else

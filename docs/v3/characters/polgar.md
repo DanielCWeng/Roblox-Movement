@@ -37,7 +37,7 @@ no straps over the chest, no cloak, no emblem.
 - **Idle:** on the balls of her feet, blades low and open, a breath, then a look at your king.
 - **Walk and sprint:** always leaning into the next step. Sprinting, both arms trail and the scarf lies flat in the air.
 - **Dashes:** a short pull on a cord, low over the ground; sideways she turns round her own shoulder.
-- **Double jump:** a cord hop: she throws a short cord up, pulls once, lets it go.
+- **Second jump, Cord Hop:** she throws a short cord up, pulls once, lets it go.
 - **M1:** 1 cut, 2 back, 3 across with a turn, 4 both blades together. Uppercut: both up. Downslam: both down, scarf over her head.
 - **Block:** blades crossed. Parry: a cord snaps tight between her hands.
 
@@ -55,9 +55,9 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 | 3 | **Hook** `Hook` | 9 / 4 / 16 | - | - | - | 13 s | - |
 | 4 | **Mind Game** `MindGame` | 24 / 10 / 26 | 14 | down 48, 12 away, 5 up | block, guard 30 | 16 s | moves 9; finisher |
 | R | **Off with the Crown** `CrownOff` | 14 / 16 / 18 | 3 + 6 | down 46, 10 away, 7 up | block, guard 30 | 10 s | moves 9; finisher |
-| awake 1 | **Thirteen Rounds** `ThirteenRounds` | 15 / 54 / 16 | 6 × 2 + 8 | down 52, 18 away, 7 up | block, guard 60 | 14 s | i-frames 16 to 60; moves 32; finisher |
+| awake 1 | **Thirteen Rounds** `ThirteenRounds` | 15 / 54 / 16 | 6 × 2.5 + 8 | down 52, 18 away, 7 up | block, guard 60 | 12 s | i-frames 16 to 60; moves 32; finisher |
 | awake 2 | **No Wall Holds** `EveryWall` | 24 / 38 / 20 | 15 | down 56, 26 away, 8 up | breaks block | 16 s | moves 72; finisher |
-| awake 3 | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 13 s | - |
+| awake 3 | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 11 s | - |
 | awake 4 | **Everything Is a Threat** `WebOfThreats` | 20 / 46 / 16 | 17 | stun 50 | can't block | 17 s | - |
 | awake R | **All the Crowns** `CrownsOff` | 14 / 28 / 18 | 4 + 4 + 8 | down 52, 16 away, 9 up | block, guard 49 | 10 s | moves 14; finisher |
 | follow-up | **Off with the Crown (from above)** `CrownFall` | 8 / 40 / 16 | 9 | down 46, 10 away, 5 up | block, guard 28 | - | finisher |
@@ -70,7 +70,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 |---|---|---|---|---|
 | No quiet moves | No Quiet Moves > M1 > M1 > M1 > Off with the Crown | 28 | 12 | Get round them on the third punch: from behind the R takes seven more. |
 | From far away | Hook (to them) > M1 > M1 > M1 > M1 | 21 | 12 | Hook, tapped. Hold jump on the last punch and swing after them. |
-| Awakened | M1 > M1 > M1 > Thirteen Rounds | 29 | 12 | Ten hits for the sheet in one go. |
+| Awakened | M1 > M1 > M1 > Thirteen Rounds | 32 | 12 | Ten hits for the sheet in one go. |
 <!-- /numbers -->
 
 ## The moves
@@ -102,6 +102,7 @@ smaller one a half.
   At least 9 studs over her, at most 62 away. To be pulled there (tap) it only has to be hip-high: never the floor. The marker shows the very point before the button is pressed: a small ring on people, a square
   on stone, nothing at all when there is nothing. The search is generous (`client/Control/Grip`): it looks along the camera first and then above
   it, so nobody has to aim at a cornice.
+- **Over the open Board** four lamps hang for it: they are caught by looking roughly at one.
 - **How it feels.** Long arcs with less gravity than usual, reeled in to 84 % of the length so that she never scrapes the ground, up to 66
   studs a second. The stick pushes. She turns with the travel, not with the camera.
 - **What carries over.** Letting go keeps the speed. A jump on the cord adds height. A dash keeps up to nine tenths of it. R comes down along

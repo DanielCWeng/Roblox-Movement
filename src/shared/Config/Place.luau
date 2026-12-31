@@ -51,7 +51,13 @@ Place.Districts = {
 	Training = { Name = "The Practice Bays", At = { 142, 116 }, Size = { 108, 84 }, Top = 0 },
 } :: { [string]: District }
 
-Place.Board = { Squares = 8, SquareSize = 12, FrameWidth = 8 }
+Place.Board = {
+	Squares = 8,
+	SquareSize = 12,
+	FrameWidth = 8,
+	-- Four lamps of the study hang over it: At from the middle, along x and z. Whoever has a cord can swing from them.
+	Lamps = { At = 27, Height = 35, Width = 9, CordTo = 150 },
+}
 
 -- Flagfall Tower: a terrace around the clock, its roof, the dials. The pendulum hangs in the gate below.
 Place.Tower = { Terrace = 40, Roof = 56, DialWidth = 12.6 }
@@ -231,6 +237,20 @@ Place.Throwables = {
 		{ 20, 27, -60 },
 		{ 120, -26, -60 },
 	},
+}
+
+-- Somebody hits a table so hard that everybody's pieces notice. Reach: studs from the blow; Near: from where the pieces on
+-- boards are there at all, for they are small. Afterwards somebody has to put them up again, one after the other.
+Place.Shaken = {
+	Near = 45,
+	Reach = 60, -- TableShook may say another one
+	WakesCat = 80, -- a reach from which the cat of the study hears it, however far away it is
+	WaveSpeed = 150, -- studs per second: what is further away jumps later
+	Rise = { 0.7, 1.7 }, -- studs, from the edge of the reach to the blow itself
+	Slide = 0.5, -- studs a piece may lie from its square
+	KingRolls = 2.4, -- seconds the one king rolls on
+	LiesSeconds = 5,
+	NextSeconds = 0.35, -- from one piece that is put up again to the next
 }
 
 -- A launched fighter hits something: once per launch.

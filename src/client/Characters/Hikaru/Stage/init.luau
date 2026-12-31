@@ -12,4 +12,5 @@ return {
 	LastHit = Cuts.LastHit,
 	Entrance = Cuts.Entrance,
 	Victory = Cuts.Victory,
+	Defeat = Cuts.Defeat,
 }

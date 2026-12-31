@@ -1,8 +1,11 @@
 --!strict
 -- Ground: is there floor under it, how far down, and does it rise or fall? Bodies themselves never count as floor.
 
+local Clockwork = require("@game/ReplicatedStorage/Shared/Core/Clockwork")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local FightTypes = require("../Fight/FightTypes")
+
+local LATE = 1.5 -- studs that a body on a rising weight may be behind it: it gets here later than the clock says
 
 local Ground = {}
 
@@ -20,11 +23,14 @@ end
 -- Studs from the feet to the floor; math.huge without a floor.
 function Ground.height(fighter: FightTypes.Fighter): number
 	local root = fighter.Root
+	local feet = root.Position.Y - fighter.Humanoid.HipHeight - root.Size.Y / 2
 	local floor = Ground.under(root.Position)
-	if not floor then
-		return math.huge
+	-- The weights in the tower are moved by the clients alone; here we know where they are by the clock.
+	local weight = Clockwork.weightAt(workspace:GetServerTimeNow(), root.Position.X, root.Position.Z)
+	if weight and feet > weight - LATE then
+		return math.max(0, feet - weight)
 	end
-	return root.Position.Y - floor.Y - fighter.Humanoid.HipHeight - root.Size.Y / 2
+	return if floor then feet - floor.Y else math.huge
 end
 
 function Ground.isAirborne(fighter: FightTypes.Fighter): boolean

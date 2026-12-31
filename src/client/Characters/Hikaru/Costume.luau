@@ -8,6 +8,7 @@
 local Build = require("../../Model/Build")
 local ClientTypes = require("../../ClientTypes")
 local Face = require("../../Model/Face")
+local Habits = require("./Habits")
 local Haste = require("./Haste")
 local Pieces = require("../../Model/Pieces")
 
@@ -205,6 +206,7 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 
 	followTimeEdge(model, seams, glow, maid)
 	Haste.wear(model, glow, maid)
+	Habits.keep(model, maid)
 	return pieces
 end
 

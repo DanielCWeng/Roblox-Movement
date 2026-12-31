@@ -13,7 +13,9 @@ local Overlay = require("../../../Control/Overlay")
 local Paper = require("../../../Fx/Paper")
 local Pieces = require("../../../Model/Pieces")
 local Poses = require("../Poses")
+local Shout = require("../../../Fx/Shout")
 local Timeline = require("../../../Fx/Timeline")
+local Words = require("../../../Screens/Words")
 
 type Cue = ClientTypes.Cue
 type Body = ClientTypes.Body
@@ -93,6 +95,15 @@ local function wake(victim: Body, seconds: number, weight: number)
 	end)
 end
 
+-- He counts along. Every one of them is louder than the one before and stands higher.
+local function counted(at: Vector3, count: number)
+	Shout.word(
+		Shout.beside(at, 3.4 + 0.5 * count, 1.7 * count - 1),
+		Words.Shouts.Takes[count],
+		{ Color = if count == 3 then PAPER else MINT, Height = 1.1 + 0.45 * count }
+	)
+end
+
 -- Dragged over the floor. The way they came stays as an arrow, the square they were on goes dark.
 local function takesPull(cue: Cue)
 	local victim, from: Vector3 = cue.Victim, cue.Data.From
@@ -108,6 +119,7 @@ local function takesPull(cue: Cue)
 	Look.sound("TakesPull", from)
 	Fx.afterimage(victim, MINT, 0.14) -- one, where they were: several in a row would be a cloud
 	wake(victim, 0.25, 1)
+	counted(from, 1)
 	for _ = 1, 4 do
 		Fx.dust(Hands.feet(victim), 2)
 		cue:Wait(3)
@@ -117,7 +129,9 @@ end
 local function takesHit(cue: Cue)
 	local playing = Casts.get(cue.CastId)
 	-- The first of the two hits only holds them; the kick throws them up.
-	if playing and Casts.frame(playing) > playing.Move.Startup + 9 then
+	local kicked = playing and Casts.frame(playing) > playing.Move.Startup + 9
+	counted(cue.At.Position, if kicked then 3 else 2)
+	if kicked then
 		Look.line(cue.At.Position - Vector3.new(0, 3, 0), cue.At.Position + Vector3.new(0, 7, 0), 0.4, 0.16, MINT)
 	end
 end

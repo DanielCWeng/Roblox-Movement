@@ -14,6 +14,10 @@ return Types.character({
 	Sprint = 29,
 	Colors = { Main = { 110, 230, 215 }, Accent = { 255, 190, 70 }, Ink = { 14, 20, 30 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Already Upstairs",
+		Hint = "Jump again in the air: what you see down there is where he was.",
+	},
 	Passive = {
 		Name = "Time Edge",
 		Hint = "He has already moved: the first punch of an enemy's string misses him. Comes back after 15 seconds.",
@@ -378,6 +382,7 @@ return Types.character({
 		Answer = { Full = 1.3, Cut = true, Marks = {}, ShortMarks = {} },
 		LastHit = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 		Entrance = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
+		Defeat = { Full = 2.85, Cut = true, Skit = true, Marks = {}, ShortMarks = {} },
 		Victory = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
@@ -393,6 +398,7 @@ return Types.character({
 		Flagged = "Flag.",
 		Win = "Chat, that was thirty seconds.",
 		Knockout = "I premoved that. Wrong one.",
+		Ceiling = "Takes, takes, takes. And I'm just winning.",
 	},
 	Meets = {
 		Magnus = "Traffic.",
@@ -403,6 +409,7 @@ return Types.character({
 		Botez = "Two against one? That's a normal Tuesday.",
 	},
 	Emotes = {
+		{ Id = "Ceiling", Name = "The Ceiling", Hint = "There is a board up there. Only he can see it." },
 		{ Id = "ArrowDoodle", Name = "Just One Arrow", Hint = "It is never just one." },
 		{ Id = "SipTempo", Name = "Sip", Hint = "A can of TEMPO. Lemon." },
 		{ Id = "TwoScreens", Name = "Two Screens", Hint = "He is also winning over there." },

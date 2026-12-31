@@ -10,7 +10,7 @@ return function(T)
 	local function town(guests: number, set: { string }?): (any, { any })
 		local settings = table.clone(set or {})
 		table.insert(settings, "Game.LonelyServer.AfterSeconds=0")
-		local crowd = Crowd.new({ guests = guests, lonely = true, set = settings })
+		local crowd = Crowd.new({ guests = guests, lonely = true, map = true, set = settings })
 		for _, guest in crowd.guests do
 			guest:ask("Begin")
 		end
@@ -45,7 +45,7 @@ return function(T)
 	end
 
 	T.describe("The lesson among partners", function()
-		T.it("they leave the learner alone through all eight steps", function()
+		T.it("they leave the learner alone through every step", function()
 			local crowd, guests = town(1, { "Game.Tutorial.MaxSecondsPerStep=4" })
 			local guest = guests[1]
 			T.eq(#partners(crowd), 2)

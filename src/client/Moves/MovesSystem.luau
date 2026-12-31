@@ -5,6 +5,7 @@
 
 local RunService = game:GetService("RunService")
 
+local AirJumps = require("./AirJumps")
 local Bearing = require("./Bearing")
 local Blows = require("./Blows")
 local Bodies = require("../Bodies")
@@ -16,10 +17,9 @@ local Events = require("../Events")
 local Flights = require("./Flights")
 local HitboxView = require("./HitboxView")
 local Knockouts = require("./Knockouts")
-local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Predict = require("../Control/Predict")
-local Sounds = require("../Sound/Sounds")
+local Speech = require("./Speech")
 
 type Body = ClientTypes.Body
 
@@ -57,13 +57,14 @@ local function show(body: Body, message: any)
 end
 
 local function say(body: Body, message: any)
-	local character = body.Character
 	local other = string.match(message.Line, "^Meets/(.+)$")
-	local text: any = if other then character.Meets and character.Meets[other] else character.Lines[message.Line]
-	if text then
-		local words = Names.text(text)
-		Sounds.voice(body, words)
-		Events.Said:Fire(body, words)
+	local meets = body.Character.Meets
+	if other then
+		if meets and meets[other] then
+			Speech.say(body, meets[other])
+		end
+	else
+		Speech.line(body, message.Line)
 	end
 end
 
@@ -86,6 +87,11 @@ local onFight: { [string]: (Body, any) -> () } = {
 	Dash = function(body, message)
 		if not body.IsLocal then -- the own one was shown at the press
 			Bearing.dash(body, message.Dash, message.Direction)
+		end
+	end,
+	AirJump = function(body, message)
+		if not body.IsLocal then
+			AirJumps.begin(body, message.Direction)
 		end
 	end,
 	Ragdoll = function(body, message)
@@ -133,6 +139,7 @@ end
 local function forget(body: Body)
 	Casts.forget(body)
 	Bearing.forget(body)
+	AirJumps.forget(body)
 	Flights.forget(body)
 end
 
@@ -162,6 +169,12 @@ local function predict()
 			Bearing.dash(own, kind, direction)
 		end
 	end
+	Predict.AirJump = function(direction)
+		local own = Bodies.mine()
+		if own then
+			AirJumps.begin(own, direction)
+		end
+	end
 	Predict.Expected = Blows.expected
 end
 
@@ -187,6 +200,7 @@ return {
 			Cues.step()
 			Casts.step()
 			Bearing.step(dt)
+			AirJumps.step()
 			Flights.step(dt)
 			HitboxView.step()
 		end)

@@ -103,10 +103,64 @@ local Fall = clip(24, {
 	},
 })
 
+-- The second jump of whoever has none of their own: steps on something that isn't there, knee up, and stretches off it.
+local AirJump = clip(30, {
+	{
+		0,
+		{
+			Root = { -20, -10, 0, 0, -0.3, 0 },
+			Waist = { -14, -6, 0 },
+			Look = { -4, 0, 0 },
+			LeftArm = { -44, 0, -30, 30 },
+			RightArm = { -44, 0, 30, 30 },
+			LeftLeg = { 96, 0, -6, -112, 10 },
+			RightLeg = { 58, 0, 6, -96, 20 },
+		},
+	},
+	{
+		5,
+		{
+			Root = { 2, -14, 0, 0, 0.25, 0 },
+			Waist = { 8, -6, 0 },
+			Look = { 10, 0, 0 },
+			LeftArm = { 168, 0, -16, 14 },
+			RightArm = { 120, 0, 30, 30 },
+			LeftLeg = { 82, 0, -6, -100, 10 },
+			RightLeg = { -16, 0, 4, -4, -46 },
+		},
+		"Out",
+	},
+	{
+		16,
+		{
+			Root = { -8, -10, 0, 0, 0.1, 0 },
+			Waist = { 0, -4, 0 },
+			LeftArm = { 96, 0, -56, 40 },
+			RightArm = { 40, 0, 60, 40 },
+			LeftLeg = { 54, 0, -6, -76, 10 },
+			RightLeg = { -4, 0, 6, -48, -26 },
+		},
+		"InOut",
+	},
+	{
+		30,
+		{
+			Root = { -8, -8, 0, 0, 0.1, 0 },
+			Waist = { -8, 0, 0 },
+			LeftArm = { 50, 0, -112, 30 },
+			RightArm = { 40, 0, 114, 30 },
+			LeftLeg = { 26, 0, -8, -30, 4 },
+			RightLeg = { -6, 0, 8, -30, -10 },
+		},
+		"InOut",
+	},
+})
+
 return {
 	Idle = Idle,
 	Walk = Walk,
 	Sprint = Sprint,
 	Jump = Jump,
 	Fall = Fall,
+	AirJump = AirJump,
 }

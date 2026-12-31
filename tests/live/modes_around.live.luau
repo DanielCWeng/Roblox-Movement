@@ -312,6 +312,28 @@ return function(T)
 	end)
 
 	T.describe("One's own things", function()
+		T.it("the evil coach can't be bought: he comes with 25 caught hits", function()
+			local crowd, guests = town(1)
+			local a = guests[1]
+			crowd:run(function()
+				a:data().Pawns = 5000
+			end)
+			local slot = "CostumeColors/Gotham"
+			a:ask("Buy", "ColorsGothamEvil")
+			a:ask("Wear", `{slot}:ColorsGothamEvil`)
+			crowd:wait(0.3)
+			T.eq(a:data().Pawns, 5000)
+			T.eq(a.state.Profile.Worn[slot], nil)
+			crowd:run(function()
+				crowd:get("Server.Events").Deed:Fire(a:fighter(), "OtherCoach", 25)
+			end)
+			crowd:wait(0.3)
+			a:ask("Wear", `{slot}:ColorsGothamEvil`)
+			crowd:wait(0.3)
+			T.eq(a.state.Profile.Worn[slot], "ColorsGothamEvil")
+			T.eq(a:fighter().Model:GetAttribute("CostumeColors"), "ColorsGothamEvil")
+			clean(crowd)
+		end)
 		T.it("buying, wearing, titles, the wheel", function()
 			local crowd, guests = town(1)
 			local a = guests[1]

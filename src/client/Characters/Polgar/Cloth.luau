@@ -31,12 +31,12 @@ Cloth.Strips = {
 	{
 		Name = "ScarfLeft",
 		Limb = "UpperTorso",
-		At = Vector3.new(-0.42, 0.66, 0.74),
+		At = Vector3.new(-0.42, 0.54, 0.74),
 		Side = -7,
 		Weight = 15,
 		Back = 0.12,
 	},
-	{ Name = "ScarfRight", Limb = "UpperTorso", At = Vector3.new(0.3, 0.66, 0.76), Side = 6, Weight = 12, Back = 0.12 },
+	{ Name = "ScarfRight", Limb = "UpperTorso", At = Vector3.new(0.3, 0.54, 0.76), Side = 6, Weight = 12, Back = 0.12 },
 	{ Name = "Hair", Limb = "Head", At = Vector3.new(0, -0.3, 0.66), Side = 0, Weight = 34, Back = 0.16 },
 } :: { Strip }
 

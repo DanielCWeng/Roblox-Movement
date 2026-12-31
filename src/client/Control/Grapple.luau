@@ -85,13 +85,14 @@ function Grapple.step(isHeld: (string) -> boolean)
 	end
 end
 
--- Jump, on a cord: off it, upwards.
-function Grapple.jump()
+-- Jump, on a cord: off it, upwards. True: the press was for that; the second jump is still there afterwards.
+function Grapple.jump(): boolean
 	local cast = Own.Cast
 	jumps = cast ~= nil and hangs(cast)
 	if cast and jumps and cast.Id > 0 then
 		OwnCast.leave(true)
 	end
+	return jumps
 end
 
 return Grapple

@@ -1,5 +1,8 @@
 --!strict
--- Arbiter: whoever hits somebody in the Playing Hall is asked for silence by a small paper sign on a spring.
+--[[
+	Arbiter: whoever hits somebody in the Playing Hall is asked for silence by a small paper sign on a spring. Every second
+	time or so it has something else to say: Words.Arbiter, the first of them being the plain SHH.
+]]
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -7,10 +10,12 @@ local Events = require("../../Events")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 local Sounds = require("../../Sound/Sounds")
+local Words = require("../../Screens/Words")
 
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local HALL = Config.Place.Districts.TournamentHall.At
-local LASTS = 2.2 -- seconds
+local LASTS = 2.4 -- seconds
+local PLAIN = 0.4 -- how often it only says SHH
 local HIDDEN = -9 -- studs under the floor
 local BESIDE = 6 -- studs from the blow
 local AWAY = CFrame.new(0, 5000, 0)
@@ -34,13 +39,15 @@ return {
 		bench:stand(0.3, 1, 0.32, 0, 4.7, 0, "Flag", DRAWN)
 		bench:rod(1.7, Vector3.new(0, 7, 0.14), Vector3.new(0, 7, -0.14), "Ivory-", DRAWN)
 		bench:stand(1.3, 0.24, 0.32, 0, 7.1, 0, "Ebony", DRAWN) -- glasses
-		local sheet =
-			Signs.board(bench, 4, 2, CFrame.new(0, 9.4, 0), "SHH", { Both = true, Text = { Color = "Flag-" } })
-		sheet.Name = "Shh"
+		local sheet = Signs.board(bench, 5.4, 2.5, CFrame.new(0, 9.6, 0))
+		sheet.Name = "Sign"
+		local words = Signs.write(sheet, Enum.NormalId.Front, Words.Arbiter[1], { Color = "Flag-", Lines = 2 })
 		local model = bench.Folder :: Model
 		model.WorldPivot = CFrame.identity
 		model:PivotTo(AWAY)
 
+		local random = Random.new()
+		local other = 1 -- the last joke; they come in turn
 		local at, began, up = CFrame.identity, -math.huge, false
 		Events.HitSeen:Connect(function(hit)
 			local where: Vector3 = hit.At
@@ -53,6 +60,9 @@ return {
 				place = Vector3.new(place.X, 0, place.Z)
 				at = CFrame.lookAt(place, Vector3.new(eye.X, 0, eye.Z))
 				began, up = now, true
+				local plain = random:NextNumber() < PLAIN
+				other = if plain then other else other % (#Words.Arbiter - 1) + 1
+				words.Text = Words.Arbiter[if plain then 1 else other + 1]
 				Sounds.play("SoftThump", place, { Pitch = 1.6, Group = "World" })
 			end
 		end)

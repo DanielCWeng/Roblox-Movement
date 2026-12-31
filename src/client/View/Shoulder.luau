@@ -17,6 +17,9 @@ local Shoulder = {}
 
 local beside = 0 -- 0 behind the body, 1 at the shoulder
 local follow = Vector3.zero
+local behind = 0 -- studs the view hangs back below a body that has jumped in the air
+local leaping = false
+local lastHeight = 0
 
 local rays = RaycastParams.new()
 rays.FilterType = Enum.RaycastFilterType.Exclude
@@ -41,6 +44,25 @@ local function headMoved(body: ClientTypes.Body): Vector3
 	return if moved.Magnitude > MOST_FOLLOW then moved.Unit * MOST_FOLLOW else moved
 end
 
+-- A second jump: the view stays behind a little and comes after, or it would be a jerk in the middle of the flight.
+function Shoulder.leap()
+	leaping = true
+end
+
+local function comeAfter(body: ClientTypes.Body, dt: number): Vector3
+	local rules = Config.Feel.Jump.Air
+	local height = body.Root.Position.Y
+	local up = height - lastHeight
+	lastHeight = height
+	if leaping and up > 0 and up < MOST_FOLLOW then
+		behind += up * rules.CameraLag
+	else
+		leaping = false
+	end
+	behind *= math.exp(-rules.CameraLagSharpness * dt)
+	return Vector3.new(0, -behind, 0)
+end
+
 -- How far the view moves from Roblox's own, in the world. locked: over the shoulder.
 function Shoulder.step(
 	body: ClientTypes.Body?,
@@ -54,7 +76,7 @@ function Shoulder.step(
 	local goal = if locked and not firstPerson and body then 1 else 0
 	beside += (goal - beside) * (1 - math.exp(-Rules.ShoulderSharpness * dt))
 	if not body or firstPerson then
-		follow = Vector3.zero
+		follow, behind = Vector3.zero, 0
 		return Vector3.zero
 	end
 	rays.FilterDescendantsInstances = { body.Model.Parent :: Instance }
@@ -66,7 +88,7 @@ function Shoulder.step(
 	local side = (right * Rules.ShoulderOffset[1] + Vector3.new(0, Rules.ShoulderOffset[2], 0)) * beside
 	-- Both the point it circles around and the camera itself have to stay on this side of a wall.
 	local share = math.min(free(focus, side), free(focus - look * distance, side))
-	return side * share + follow
+	return side * share + follow + comeAfter(body, dt)
 end
 
 return Shoulder

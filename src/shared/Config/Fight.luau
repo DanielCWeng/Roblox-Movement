@@ -8,8 +8,8 @@ local Fight = {}
 
 Fight.Health = {
 	Base = 100, -- characters set their own, 90 to 110
-	RegenDelaySeconds = 8, -- without giving or taking damage
-	RegenPerSecond = 2, -- never in a duel
+	RegenDelaySeconds = 6, -- without giving or taking damage
+	RegenPerSecond = 5, -- never in a duel
 	KnockoutHeal = 25,
 	HurtboxHalfSize = { 1.6, 2.7, 1.3 },
 }
@@ -23,7 +23,7 @@ Fight.Eval = {
 	PerDamageDealt = 0.625, -- a whole K.O. is about two thirds of the bar
 	PerDamageTaken = 0.25,
 	DisplayMaxPawns = 9.9,
-	MateText = "M1",
+	MateText = "MAX",
 }
 
 Fight.Awakening = {

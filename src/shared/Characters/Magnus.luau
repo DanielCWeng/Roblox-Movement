@@ -15,6 +15,10 @@ return Types.character({
 	Scale = 1.08,
 	Colors = { Main = { 226, 218, 200 }, Accent = { 190, 160, 84 }, Ink = { 24, 26, 32 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Stairs",
+		Hint = "Jump again in the air: two steps up on squares nobody else can find. The hands stay in the pockets.",
+	},
 	Passive = {
 		Name = "Ten Threats",
 		Hint = "Ten hits on the same person and they blunder: their next skill slips. A parry or a perfect dodge clears it.",
@@ -37,7 +41,7 @@ return Types.character({
 		Hint = "He is paying attention now. That is the whole transformation.",
 		Slots = { "TableQuake", "Simplify", "QueenTrade", "Zugzwang" },
 		Special = "MatterOfPrinciple",
-		Params = { ArmourOnSkills = 1, ArmourDamage = 0.5, ThreatsPerHit = 2 },
+		Params = { ArmourOnSkills = 1, ArmourDamage = 0.75, ThreatsPerHit = 2 },
 	},
 	Domain = {
 		Id = "Endgame",
@@ -209,10 +213,10 @@ return Types.character({
 			Active = 12,
 			Recovery = 20,
 			Cut = true,
-			Cooldown = 13,
+			Cooldown = 15,
 			Family = "Area",
 			Hit = {
-				Damage = 18,
+				Damage = 16,
 				Down = 58,
 				Stop = 14,
 				Guard = 60,
@@ -232,10 +236,10 @@ return Types.character({
 			Startup = 22,
 			Active = 20,
 			Recovery = 16,
-			Cooldown = 12,
+			Cooldown = 14,
 			Family = "Area",
 			Hit = {
-				Damage = 16,
+				Damage = 14,
 				Down = 50,
 				Stop = 10,
 				Guard = 50,
@@ -254,10 +258,10 @@ return Types.character({
 			Startup = 20,
 			Active = 20,
 			Recovery = 20,
-			Cooldown = 15,
+			Cooldown = 17,
 			Family = "Grab",
 			Hit = {
-				Damage = 20,
+				Damage = 17,
 				Down = 58,
 				Stop = 13,
 				Launch = { Distance = 10, Height = 3 },
@@ -313,7 +317,8 @@ return Types.character({
 		Strike = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 		Answer = { Full = 1.25, Cut = true, Marks = {}, ShortMarks = {} },
 		LastHit = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
-		Entrance = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
+		Entrance = { Full = 4.05, Cut = true, Skit = true, Marks = {}, ShortMarks = {} },
+		Defeat = { Full = 3.9, Cut = true, Skit = true, Marks = {}, ShortMarks = {} },
 		Victory = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} },
 	},
 	Lines = {
@@ -337,6 +342,7 @@ return Types.character({
 		Botez = "Take your time. Both of you.",
 	},
 	Emotes = {
+		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },
 		{ Id = "Yawn", Name = "Yawn", Hint = "It is contagious." },
 		{ Id = "BoardFlip", Name = "Board Game Night", Hint = "He is fine at chess. This is a different game." },
 		{ Id = "Shush", Name = "Quiet, Please", Hint = "Finger to the lips. The crowd listens." },

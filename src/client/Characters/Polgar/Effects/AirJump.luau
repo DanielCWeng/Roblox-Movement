@@ -1,5 +1,5 @@
 --!strict
--- The second jump: a short cord thrown straight up, one pull, and it falls behind her. The pose is DoubleJump in Poses/Stance.
+-- The second jump: a short cord thrown straight up, one pull, and it falls behind her. Its sound is AirJump, played with it.
 
 local ClientTypes = require("../../../ClientTypes")
 local Cord = require("../Cord")
@@ -15,7 +15,6 @@ local function hop(cue: ClientTypes.Cue)
 	local body = cue.Body
 	local cord = Cord.new(WIDTH)
 	local top = Hands.at(body, "Right") + Vector3.new(0, HIGH, 0)
-	Look.sound("CordOut", body.Root)
 	Fx.ring(CFrame.lookAlong(Hands.feet(body), Vector3.yAxis), 4.4, 0.24, Look.Red)
 	cue.Maid:Add(Hands.draw(body, GONE, function(frame)
 		local hand = Hands.at(body, "Right")
@@ -29,8 +28,7 @@ local function hop(cue: ClientTypes.Cue)
 	end, cord.Give))
 	cue:Wait(PULLED)
 	Fx.star(top, 1.6, Look.Brass)
-	Look.sound("CordLets", body.Root)
 	cue:Wait(GONE - PULLED)
 end
 
-return { DoubleJump = hop }
+return { AirJump = hop }

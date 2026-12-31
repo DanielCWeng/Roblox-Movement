@@ -7,6 +7,8 @@
 local Build = require("../../Model/Build")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Pool = require("../../Fx/Pool")
+local Timeline = require("../../Fx/Timeline")
+local Words = require("../../Screens/Words")
 
 export type Bubble = {
 	Part: BasePart,
@@ -18,24 +20,9 @@ export type Bubble = {
 	Place: (at: Vector3, size: number, fade: number) -> (),
 }
 
-local LINES = {
-	"!!",
-	"forced",
-	"ROOK?",
-	"book move",
-	"gg",
-	"no way",
-	"he saw it",
-	"one more",
-	"wait what",
-	"GO GO GO",
-	"sac it",
-	"clean",
-	"??",
-	"best move",
-	"I'm calm",
-	"so close",
-}
+local LINES = Words.Viewers
+local FOUNTAIN = 1.3 -- seconds
+local GUESSES = 0.7 -- share of the messages in the studio
 
 local EBONY = Build.rgb(Config.Art.Colors.Ebony)
 local WHITE = Color3.fromRGB(250, 246, 255)
@@ -128,6 +115,11 @@ function Chat.line(): string
 	return LINES[random:NextInteger(1, #LINES)]
 end
 
+-- In his studio they guess the rating, mostly too high.
+function Chat.guess(): string
+	return if random:NextNumber() < GUESSES then Words.Guesses[random:NextInteger(1, #Words.Guesses)] else Chat.line()
+end
+
 -- text: default one of our lines. color: default one of the three of his chat.
 function Chat.take(text: string?, color: Color3?): Bubble
 	local bubble = table.remove(free) or make()
@@ -144,6 +136,27 @@ function Chat.give(bubble: Bubble)
 		table.insert(free, bubble)
 	else
 		bubble.Part:Destroy()
+	end
+end
+
+-- What he has just done was so good that everybody writes at once: a fountain of bubbles around
+-- the place, small enough that nobody loses sight of the fight.
+function Chat.fountain(at: Vector3, texts: { string }, count: number)
+	for i = 1, count do
+		local bubble = Chat.take(texts[(i - 1) % #texts + 1])
+		local angle = i / count * math.pi * 2 + random:NextNumber(-0.3, 0.3)
+		local out, high = random:NextNumber(5, 8), random:NextNumber(6, 10)
+		local way = Vector3.new(math.cos(angle) * out, high, math.sin(angle) * out)
+		local waits = 0.04 * (i - 1)
+		Timeline.add(FOUNTAIN + waits, function(t)
+			local now = t * (FOUNTAIN + waits) - waits
+			local u = math.clamp(now / FOUNTAIN, 0, 1)
+			local pop = math.clamp(now / 0.1, 0, 1)
+			-- fast at first, then they hang in the air
+			bubble.Place(at + way * (1 - (1 - u) ^ 3), 0.95 * pop, math.clamp((u - 0.75) / 0.25, 0, 1))
+		end, function()
+			Chat.give(bubble)
+		end)
 	end
 end
 

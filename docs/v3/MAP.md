@@ -17,7 +17,7 @@ Look: [ART.md](ART.md). x is east, z is south, y = 0 is the floor.
 4. **Give people something to hit each other into.** At any place where one fights there is something breakable or dangerous within 30 studs.
 5. Runs on a phone: ≤ 6000 parts, ≤ 2500 in view, 24 lights.
 
-**Sizes:** a fighter is 5 high and 4 wide. Streets 16 to 18 between the districts, 14 at least. Doors 8 × 10. Rooms for fighting at least 40 × 30 with 14 of height. Vault up to 4.5, climb up to 8.5 (ledges are 4, 8 or a clear 12+, never in between). A jump from a sprint carries 12 studs on the level (27 studs/s for 0.45 s): gaps meant to be jumped are at most 10, all others at least 16.
+**Sizes:** a fighter is 5 high and 4 wide. Streets 16 to 18 between the districts, 14 at least. Doors 8 × 10. Rooms for fighting at least 40 × 30 with 14 of height. Vault up to 4.5, climb up to 8.5 (ledges are 4, 8 or a clear 12+, never in between). A jump from a sprint carries 12 studs on the level (27 studs/s for 0.45 s): gaps meant to be jumped are at most 10, all others at least 16. With the second jump it is 23 studs, and 9.1 up: whoever knows it takes the roofs across a street. That is meant; the Walker of the live tests does the same, so nothing it finds may be a trap.
 
 ## 2. The districts
 
@@ -28,7 +28,8 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 - **Four corner rooks** of 8.4 studs outside the frame at (±62, ±62) at angles, one of them (south-west) crooked. Climbable by a jump and a pull; breakable by awakened skills only.
 - **Eight pawns of 4 studs** stand around the frame as bollards: throwable (section 5).
 - The **lone king** at (0, -34): a dummy with crown; hits count but nothing is lost. Every newcomer hits him first.
-- **It stays free.** Nothing else on it, nothing hangs over it. Domains open and close here.
+- **It stays free.** Nothing else stands on it. Domains open and close here.
+- **Four lamps** hang over it at (±27, ±27), 35 up, on long cords from a ceiling nobody sees, as over the tables of a chess club. Nothing bumps into them; they are there so that the Crown Taker can swing here too (`Config.Place.Board.Lamps`).
 - *Lights:* when somebody wears the Paper Crown, the square under them glows Brass; people see from far where to go.
 
 ### Flagfall Tower · north, 26 × 26, 56 high · *the landmark*
@@ -41,7 +42,7 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 ### The Playing Hall · north-west, 80 × 60, roof 22 · *the big fight indoors*
 - A tournament hall out of a cigar box: open front with six columns to the south, two side doors. Inside one hall of 72 × 48, 18 high, with a gallery at 8 along three sides (8 wide, stairs in the corners).
 - Two rows of 5 tables with boards, clocks, two chairs. Everything breaks. A stage at the north end with the demonstration board, 16 × 16, on which the current top three of the server are written as a pairing.
-- **SILENCE** in big letters over the door. If anybody hits anybody inside, a small paper arbiter (a sign on a spring) shoots up from the floor and holds up "SHH". That's the joke; it does nothing.
+- **SILENCE** in big letters over the door. If anybody hits anybody inside, a small paper arbiter (a sign on a spring) shoots up from the floor and holds up "SHH", or one of the other sentences an arbiter has to say all day (`Words.Arbiter`). That's the joke; it does nothing.
 - *Come back:* the leaderboards of all time hang here (K.O.s, streak, duel rating).
 
 ### Studio Row · north-east, 104 × 44, roofs 13, 21 and 29 · *up and down*
@@ -71,6 +72,7 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 - Felt as grass, paths of dominoes, 6 trees made of bottle-brush cones on wooden discs, 5 round stone tables with benches, a pond that is a saucer (ankle-deep, splashes).
 - A hill at the southern edge (9 high, ramps all round) with a bandstand 24 wide: the natural 1v1 place for people who don't want a real duel. Festoon lights around it.
 - Two pigeons made from folded paper sit on a table. They fly away when you come and return. *Breaks:* benches, tables (two halves), hedges of cork. *Joke:* one table has a position with a sign "White to move and worry".
+- **Pieces on the boards** of tables and of the hall are drawn by each client (`World/BoardPieces`), and only within 45 studs. When a table is slammed nearby (`Events.TableShook`, numbers in `Place.Shaken`) they jump, fall, one king rolls on, and after five seconds somebody puts them up again one by one. A table that breaks drops them. A board asks for pieces with `Carpentry.inPlay`.
 
 ### The Practice Bays · south-east, 108 × 84, flat · *learning*
 - Four bays of 44 × 34 divided by low walls (4 high, you can jump over). Floor with a ruled grid of 5 studs and distances painted on it, so ranges can be seen.
@@ -94,7 +96,7 @@ A tram shaped like a rook on its side, 12 wide, 14 high, 30 long, on a dead stra
 - **Rim** 6 high, 8 wide: you can walk on it. Behind it the invisible wall, 160 high. Nobody falls off by walking; launched fighters bounce off the wall (that counts as a wall hit).
 - Whoever still gets off the map (3 studs behind the rim, or below y = -10 and in none of the rooms under the table) is knocked out and comes back like after any K.O.; dummies and partners are put back. Outside the rim that takes half a second (`Place.Rescue.GoneSeconds`): whoever comes home from a domain is in town before their own client knows it. Under the table there are rooms (section 10, the drawer): whoever slips through a wall of one comes back into it after half a second, without a K.O.
 - **The study around it**, only on clients, about 600 parts (most of them books on shelves), no collision, no shadows: a table edge and a carpet far below, a bookshelf wall 700 studs away, a window in the west with the low sun (this is the "sky": dusty light), a table lamp of 180 studs in the north-east,
-  a mug in the south-east with steam, two notebooks and a pencil as hills in the south, four pieces of the real size in the north, a cat's tail that hangs into the picture from above once in ten minutes and then goes away again.
+  a mug in the south-east with steam, two notebooks and a pencil as hills in the south, four pieces of the real size in the north, and the cat, asleep on the notebooks. Once in ten minutes it walks past above and only its tail hangs into the picture. When somebody hits a table with all his heart (The Slam) it goes straight up and then stares at the town until it is bored (`World/Cat`).
 - Fill between districts: pencils, dominoes, paper clips, buttons, spools as benches and fences. No empty area larger than 40 × 40 outside the Board.
 
 ## 5. Things that break and things to throw
@@ -184,7 +186,7 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 ## 9. How it is checked
 
 1. `tests/specs/place.spec.luau`: the plan (streets, rails, spawns) and the clockwork.
-2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers.
+2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_stairs`: a player's own body walks all six stairs down and up. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers.
 3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau`; `viewer run tests/screens/breaking.luau --out <folder>` for everything that breaks.
 4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.
 

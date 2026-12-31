@@ -40,11 +40,10 @@ end
 
 -- Only the player's own body: everybody else's feet are moved by somebody else.
 local function pace(model: Model, id: any)
-	for _, body in Bodies.all() do
-		if body.Model == model and body.IsLocal then
-			local plain = Characters.get(body.Character.Id)
-			body.Character = Paced.of(plain, speeds[id] or 1, WALK.Speed, WALK.SprintSpeed)
-		end
+	local body = Bodies.of(model)
+	if body and body.IsLocal then
+		local plain = Characters.get(body.Character.Id)
+		body.Character = Paced.of(plain, speeds[id] or 1, WALK.Speed, WALK.SprintSpeed)
 	end
 end
 

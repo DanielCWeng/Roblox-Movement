@@ -105,7 +105,7 @@ return function(T)
 				text("Name", character.Name)
 				look("Role", character.Role)
 				look("Tagline", character.Tagline)
-				for _, part in { character.Passive, character.Awakening, character.Domain or {} } do
+				for _, part in { character.Passive, character.SecondJump, character.Awakening, character.Domain or {} } do
 					look("Name", (part :: any).Name or "")
 					look("Hint", (part :: any).Hint or "")
 				end
@@ -119,6 +119,11 @@ return function(T)
 				end
 				for name, line in character.Meets or {} do
 					text(`Meets.{name}`, line)
+				end
+				for outfit, lines in character.Outfits or {} do
+					for _, line in lines do
+						look(`Outfits.{outfit}`, line)
+					end
 				end
 				for _, list in { character.Emotes, character.Titles } do
 					for _, entry in list :: any do

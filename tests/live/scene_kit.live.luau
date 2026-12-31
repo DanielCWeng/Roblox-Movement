@@ -120,6 +120,19 @@ return function(T)
 		T.eq(scenes.isLocked(own()), false)
 	end)
 
+	T.it("every shot has its staging: without it one sees somebody stand there", function()
+		local parts = arena.stage:module(watcher, "Client.Characters")
+		for _, owner in { "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann" } do
+			local shotsOf, stages = parts.part(owner, "Scenes"), parts.part(owner, "Stage")
+			for name, scene in shotsOf do
+				for _, shot in scene.Shots do
+					local staged = stages[name] and stages[name][shot.Name]
+					T.truthy(shot.Name == "Hand back" or staged, `{owner}.{name}: nobody stages "{shot.Name}"`)
+				end
+			end
+		end
+	end)
+
 	T.describe("the way back", function()
 		for _, owner in { "Shared", "Gotham", "Magnus", "Fischer", "Hikaru", "Witty", "Niemann", "Polgar" } do
 			if ONLY and ONLY ~= owner then
@@ -193,7 +206,7 @@ return function(T)
 			for _ = 1, 40 do
 				arena:frames(1)
 				clashed = arena:run(function()
-					return cuts.clash(a, b)
+					return cuts.clash(a, b, "M1_1")
 				end)
 				if clashed then
 					break

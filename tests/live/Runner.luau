@@ -110,6 +110,10 @@ end
 -- The game as it is, server and all, for so long: something is broken, or built.
 function Runner:advance(seconds: number)
 	self.client.space.big = self.big
+	-- What the others missed while they stood still isn't made up for.
+	local world = self.stage.world
+	world.serverNext = world.time
+	self.client.schedule.nextAt = world.time
 	self.stage:advance(seconds)
 	self:alone()
 end

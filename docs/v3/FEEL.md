@@ -49,6 +49,7 @@ a jolt. The server moves dummies with the same module.
 | Turning round | keeps 60 % of the speed and skids | |
 | Turning the body, lock off | 720° per second | |
 | Jump | 44 power: 4.9 studs, 0.45 s | Clears nothing by accident, dodges JUMP IT moves |
+| Second jump, in the air | 40.5 power: 4.2 studs, 85 % of the first; both together 9.1 | High enough to change your mind, not to fly away |
 | Forgiveness | 6f after an edge, 8f before landing; held, it jumps again on landing | |
 | In the air | You keep your speed; the stick changes it by 45 studs/s² | Momentum from a sprint jump is the reward for sprinting |
 | Landing from 14 studs or more | 10f crouch, or a roll without loss if you are moving | |
@@ -63,7 +64,8 @@ slopes up to 45 degrees; dashes on the ground follow it up and down as well and 
 Whoever moves a floor faster than people sprint tells the movement check so (`MoveBudget.allow` or `forgive`) for the ones on it.
 
 **Nobody gets caught on an edge.** Before a hop or a climb starts, `Control/Clearance` sweeps a body the whole way: up, over, down. Only
-if it fits, and can stand or fall on behind the edge, does it go; close beside a corner it goes 20° to the side where there is room. A way that
+if it fits, and can stand or fall on behind the edge, does it go; close beside a corner it goes 20° to the side where there is room. A roof may
+stick out up to 3 studs over its wall (`Feel.Vault.EavesStuds`); under a low ceiling the feet pass closer to the edge. A way that
 turns out to be blocked is given up after 1.2 studs and that edge is left alone for 1.5 s. Whoever falls into a gap narrower than a body, and has neither a floor
 nor got a stud away after 0.4 s, hops out to the nearest free side (`Control/Release`); if that fails too, they are put there. Roblox's own climbing state is off:
 it takes stacked boxes and thin edges for ladders. So a gap in the map should be at least 2.5 studs wide or closed.
@@ -74,8 +76,32 @@ a rise faster than a jump with a wall in front. Their animations are in `Control
 **Sprint ends** when you attack, block, are hit, or move more than 55° away from forward with the lock on. After an attack it builds up again
 from the walk, 0.25 s later.
 
-**In the air.** Everything works, with these rules: one dash per jump, it stops a rise and you fall as usual afterwards; the front dash strikes the same way. M1s hit in the air and don't hold you up; hit 4 becomes the uppercut or the downslam (section 4). You can block, but not walk. A skill with an air version
+**In the air.** Everything works, with these rules: one dash each time you are in the air, it stops a rise and you fall as usual afterwards; the front dash strikes the same way. M1s hit in the air and don't hold you up; hit 4 becomes the uppercut or the downslam (section 4). You can block, but not walk. A skill with an air version
 (`Air` in its data) becomes that one, every other can be used and falls with you. Awakening, domain and King Walks need ground under your feet: pressed in the air they wait in the buffer for the landing.
+
+**The second jump.** Jump again in the air, at any height, once each time you leave the floor (falling off an edge counts as leaving it). The press is on
+your screen in the same frame. It ends a fall as well: what is counted for a hard landing starts again where you jumped. With the stick held, 70 % of
+your speed goes where it points (`Feel.Jump.Air.TurnShare`); without it you fly on as you were. It is never faster than you already are.
+- **The button.** Only a fresh press counts: holding it from the first jump on spends nothing and hops on at the floor, as before. A press in the last 5f
+  before the feet are down is a jump from the ground, not a wasted second one; if the ground goes away meanwhile, it is the second one after all.
+- **When not:** stunned, thrown, held, in a scene, in hitstop, blocking, in a dash, during a move. In the recovery of a move only if its data says
+  `AirJump = true`: punches 1 to 3 do, the last punch, the slam and all skills don't, so what ends in the air can be punished. The press waits its 8f, then it is gone.
+- **What gives it back:** standing. Not a hit, not a hop off a wall, not the dash.
+- **With the dash:** one of each per time in the air, in any order. A press during the dash waits for its end.
+- **What it is for:** another way out over somebody's head, a wave along the floor that comes twice, a roof opposite, the last punch from twice as high (the
+  slam reaches the floor from there: it dives at 90 studs/s). It is no way to run: a flight with both jumps from a sprint takes 0.86 s for 23 studs, which is
+  sprinting speed, and nobody in the air can block and walk or roll away. The front dash and the chase dash are faster, and shots follow.
+- **Look.** Everybody has their own: pose `AirJump`, something under the feet, a sound, some a landing (`AirJumpLand`). Others see it when the body really
+  goes up, not when the message comes. FOV +3; the camera comes after softly, up to a third of the way late, and is there again before the landing.
+
+| | Their second jump |
+|---|---|
+| Gotham | Stamps on a brass rook, throws his arms up, looks after it: it breaks on the floor |
+| Hikaru | He stays behind as an afterimage over a lit square; he is a line, and then already up there. An arrow shows where he meant to go |
+| Magnus | Two steps on two marble squares, hands in the pockets, looking elsewhere |
+| Knight Visitor | The ship has him by the belt for a quarter of a second; he hangs in the light, then swims |
+| Fischer | One step from a white square with dark neighbours. Then the lamp is switched off |
+| Niemann | A somersault over a spotlight and a flashbulb, arms open, paper; lands like a gymnast |
 
 **Slowdowns** are shares of walking speed, eased in over 0.08 s and out over 0.18 s: M1 55 %, skills 35 % unless the move says otherwise,
 recovery 55 %, block 45 %, hitstun and counters 0. The client applies them at the press; the server only confirms.
@@ -133,7 +159,7 @@ catch in `Core/HookChoice` and `shared/Cords`. Numbers: `Params.Rope` of her Hoo
 | 3 | 12 / 3 / 12 | 4 | 42 | 4 | |
 | 4 ground | 15 / 4 / 24 | 4 | down 50 | 7 | 14 studs away |
 | 4 holding jump | same | 4 | down 62 | 7 | 12 up, you rise with them |
-| 4 falling | same | 4 | down 56 | 9 | you hang in the air for the wind-up, then slam; breaks block, reaches the floor |
+| 4 falling | same | 4 | down 56 | 9 | you hang in the air for the wind-up, then slam; breaks block, reaches the floor from 9 studs up (active 12f: longer than the way down, so that it also lands on a bad line; recovery 16f) |
 
 - **It is a real combo.** From contact to contact the attacker needs 24 to 30f; the stun is always at least 10f longer. That is 160 ms of
   spare for bad connections. A test checks it for every character.
@@ -239,10 +265,12 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
   somebody is in M1 range. Mouse in the middle. Left Shift by default; Left Ctrl can be added in the settings, R3 on gamepad, a button on touch.
   The state is remembered. When a menu opens or the window loses focus, the mouse is free; the lock comes back by itself.
 - **Follow:** 50 % of the head's movement (setting 0 to 1), so that leaps and falls are felt without making anyone sick.
-- **FOV:** the player's own value plus: sprint 6 (0.25 s), front dash 9, side dash 3, heavy hit -6 for 0.18 s. In within 2f, out eased. The largest
+- **FOV:** the player's own value plus: sprint 6 (0.25 s), front dash 9, side dash 3, a hit of yours or on you -3 (last punch), -6 (skill), -7 (signature) for 0.18 s, a K.O. of yours -10 for 0.45 s. In within 2f, out eased. The largest
   counts; never more than 12 in all.
 - **Shake** is place and roll only, never pitch or yaw: those would turn your aim. Tiny for punches, Light for enders, blocks and parries, Medium for skills,
   Heavy for signature moves. 30 % for bystanders, nothing beyond 60 studs. Scaled by the setting; off with reduced motion.
+- **White flash.** Whoever you hit, and you when you are hit, is white for 0.09 s (`Fx.struck`, `Config.Feel.HitFlash`), dimmer with bright
+  flashes off. Nobody else's fights flash. Each punch of a string sounds 7 % higher than the one before.
 - After a cutscene or a teleport the camera looks the way the body looks.
 
 ## 9. Input
@@ -310,6 +338,11 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
 - **The movement check** is a bucket of studs that every permitted movement fills (walk, dash, push, scene) and real movement empties, with 15 % slack.
   Late packets can't empty it. Too fast: put back to the last good place, softly. It takes 25 studs more than everything allowed, so
   a burst after lost packets is no reason. Nobody is kicked and nobody is punished for lag.
+- **How high** is an account of its own (`Core/RiseAllowance`): since the last floor one jump, a second one once the client has said so, what we threw or
+  lifted them, and 2 studs. Beside a wall also a climb. The button and the body come separately, so too high is a debt for 0.6 s first; a landing doesn't
+  wipe it out. A third jump is put back, at any ping, and nobody else ever sees it.
+- **The second jump** is made by the client at once (`Control/Movement`), said (`AirJump`), counted by the server (`Body/AirJumps`) and told to everybody near.
+  A claim that comes a little before the end of a stun is asked again for 0.3 s.
 
 ## 11. Slow motion
 
@@ -321,6 +354,8 @@ people of a K.O. Moves, stuns, cooldowns, poses and effects of that fighter foll
 
 Automatic (viewer, two clients at 0, 80 and 200 ms, lock on and off):
 `lune run tests/live/run feel_` plays all of this with the real game code; the rules themselves are in `tests/specs/feel_*`.
+- `feel_airjump`: the second jump at 0 ms, at 200 ms and at 200 ms with 40 of jitter and 5 % lost: same frame, how high, once, held, just before landing,
+  with the dash in both orders, stunned, blocking, and a client that cheats.
 - Frame of the first visible reaction after any press: 1. Time from M1 press to the attacker's own hit feedback: 11f at any ping.
 - Dash distance within 0.5 studs, speed never rising inside a dash, final speed equal to walk or sprint.
 - Every direction in the table of section 7, within 5°, including a lock switch in each phase of a move.

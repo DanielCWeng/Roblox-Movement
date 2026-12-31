@@ -55,6 +55,10 @@ return {
 	},
 
 	Piece = fight({ { Ids = wood, Pitch = 0.8, Volume = 0.6 } }, 80, 0.02),
+	AirJump = fight({
+		{ Ids = wood, Pitch = 0.7, Volume = 0.65 },
+		{ Ids = wood, Pitch = 0.79, Volume = 0.5, Delay = 0.23 },
+	}, 80, 0.02),
 	Click = fight({ { Ids = click, Pitch = 0.8, Volume = 0.8 } }, 80, 0),
 	Tick = fight({ { Ids = click, Pitch = 1.3, Volume = 0.5 } }, 90, 0),
 	Threat = fight({ { Ids = click, Pitch = 1.6, Volume = 0.25 } }, 50, 0),
@@ -202,6 +206,8 @@ return {
 		{ Ids = wood, Pitch = 1.3, Volume = 0.5, Delay = 0.06 },
 		{ Ids = wood, Pitch = 0.5, Volume = 0.8, Delay = 0.2 },
 	}),
+	SceneStep = scene({ { Ids = wood, Pitch = 0.62, Volume = 0.3 } }),
+	SceneKnock = scene({ { Ids = wood, Pitch = 1.25, Volume = 0.6 } }),
 	SceneFingers = scene(row(wood, 1.3, 0.6, 0, 0.055, 0.11, 0.165, 0.27, 0.325)),
 	SceneString = scene({
 		{ Ids = low, Pitch = 1, Volume = 1 },

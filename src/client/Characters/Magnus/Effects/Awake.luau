@@ -4,6 +4,7 @@
 local Animator = require("../../../Anim/Animator")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
+local Events = require("../../../Events")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Marble = require("../Marble")
@@ -73,6 +74,7 @@ local function tableQuake(cue: Cue)
 		Skills.thrown(place(i) * CFrame.new(0, 2.2, 0), math.ceil(4 * cue.Detail))
 	end
 	Fx.dust(at.Position, 10)
+	Events.TableShook:Fire(at.Position)
 	Marble.wave(at, radius, 360, move.Params :: any, cue.Detail * 0.7)
 	Sounds.play("TablesBreak", at.Position, OWN)
 end

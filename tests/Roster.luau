@@ -30,6 +30,28 @@ Roster.Scenes = {
 	Botez = require("../src/client/Characters/Botez/Scenes"),
 }
 
+-- Everything a character says, in the words of the public version: lines, greetings and captions.
+function Roster.texts(id: string): { [string]: boolean }
+	local said = {}
+	local function add(text: any)
+		if text then
+			said[if type(text) == "string" then text else text.Parody] = true
+		end
+	end
+	for _, line in Roster.All[id].Lines do
+		add(line)
+	end
+	for _, line in Roster.All[id].Meets or {} do
+		add(line)
+	end
+	for _, scene in Roster.Scenes[id] do
+		for _, shot in scene.Shots do
+			add(shot.Caption)
+		end
+	end
+	return said
+end
+
 -- Every hit in a move, with where it was found: single, listed, last of a barrage, special cases in Params.
 function Roster.hits(move): { { Where: string, Hit: any } }
 	local found = {}

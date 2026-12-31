@@ -133,7 +133,13 @@ Jab = Clip.new(24, { { 0, GUARD }, { 7, WINDUP, "Out" }, { 11, HIT, "In" }, { 14
 - Reach: the middle of a hand gets about 1.7 studs from the shoulder. Ask for more and the arm is only stretched. For a longer blow move the hips (`Root` z) and put the front foot out.
 - **What makes it look alive:** the wind-up goes the other way and is held; "Out" into it, "In" into the contact; two or three frames past the contact; hips first, then chest, then hand (give them different keys). A pose where both arms do the same thing looks like a doll.
 - **Faces:** Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Shut. Brow slant above 0 is angry, below 0 worried.
-- Names that replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, Block, Parry, Domain, Win, Portrait. At least Idle, the four punches, Block and Win should be yours. Everything else is found by the name of the move.
+- Names that replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, AirJump, AirJumpLand, Block, Parry, Domain, Win, Portrait. At least Idle, the four punches, AirJump, Block and Win should be yours. Everything else is found by the name of the move.
+- **The second jump** (`AirJump`, FEEL.md, section 2) is a must: a test looks for `Poses/AirJump.luau`, `Effects/AirJump.luau` and `AirJump` in `Sounds`, and
+  `SecondJump = { Name, Hint }` in the data. Until you have them a plain one plays. It is the smallest place in which to say who somebody is, so one idea:
+  what lifts them? About 30 frames; the body is up after 12. The outline must be yours by frame 5. Bring the legs to something like falling at the end, because the
+  flight may go on. `AirJumpLand` (upper body only, 18 to 24 frames) if the landing is part of the joke. In the effect `cue.At` is where the feet were, looking
+  the way of the flight, and `cue.Data.Direction` the stick. The body has left by then: draw what stays behind. Keep it out of the player's own view upwards.
+  `viewer move AirJump --character <Id> --views side,player --frames 9` shows it in play.
 - `Anim/Shared/*` has poses for being hit, thrown, stunned, frightened, walking: use them for victims (`LookUp`, `LookAround`, `NoseToNose`, `SlidesBack` ...) rather than writing them again.
 - The Animator leaves the legs to walking while he moves, except when the move carries him. Don't put anything important only into the legs of a move one can walk with.
 
@@ -148,6 +154,7 @@ Jab = Clip.new(24, { { 0, GUARD }, { 7, WINDUP, "Out" }, { 11, HIT, "In" }, { 14
 | `<Move>End` | when the cast is over |
 | `<Look>` and `<Look>End` | a shot or minion with that `Look`. `cue.Data.Each(function(at, dt) end)` gives you its place in every frame, `cue.Data.Said(function(cue, data) end)` what the server says to a minion |
 | any other name | `cast:Show("Name", data)` on the server |
+| `AirJump` | at a second jump, on every screen when that body goes up |
 | `Block`, `Aura`, `Status<Id>` | while blocking, while awakened, while a status lasts |
 
 - `cue:Wait(frames)` is the only waiting allowed: it follows the fighter's own time, so hitstop and slow motion hold your effect too. For things drawn in every picture use `Hands.draw(body, frames, function(frame, t) end)`, same clock.

@@ -1,11 +1,12 @@
 --[[
 	Walker: where can somebody get to on foot? For the live tests of the map.
 	Lays a grid over the table, finds every floor in it on which a body has room, and joins the ones between which one can
-	walk, climb, drop or jump. No physics: the numbers are those of docs/v3/MAP.md, section 1.
+	walk, climb, drop or jump, a second time in the air as well. No physics: the numbers are those of docs/v3/MAP.md, section 1.
 ]]
 
 local roblox = require("@lune/roblox")
 
+local Feel = require("../../src/shared/Config/Feel")
 local Instances = require("../../tools/viewer/lib/Instances")
 local Shapes = require("../../tools/viewer/lib/Shapes")
 
@@ -14,12 +15,21 @@ local DATA = Instances.Fields.data
 
 local STEP = 3 -- studs between two points of the grid
 local HALF = 198
+local GRAVITY = 196.2
 local SKY = 150
 local DEEP = -66 -- under the bed of the subway
 local GROUND = -1 -- what is lower is under the table
 local CLIMB = 8.5
 local STAIR = 1.4
-local LEAP = { Cells = 4, Up = 4, Down = 30 } -- a jump from a sprint: 12 studs
+-- A jump from a sprint and a second one in the air: how high, for how many seconds up, and how far down one still aims.
+local FIRST, SECOND = Feel.Jump.Power, Feel.Jump.Air.Power
+local LEAP = {
+	High = (FIRST ^ 2 + SECOND ^ 2) / (2 * GRAVITY) - 0.3,
+	Rising = (FIRST + SECOND) / GRAVITY,
+	Down = 30,
+	Speed = Feel.Walk.SprintSpeed,
+	Arcs = { 1, 6 }, -- studs over the higher end: close over the edge, or over something in between
+}
 local WALKABLE = 0.64 -- of the normal: 50 degrees
 local WIDTH = 0.95 -- half a body
 local WAYS = {} -- short steps, for tight corners
@@ -192,18 +202,19 @@ local function flood(from: Spot, ways: string, mark: string)
 	end
 end
 
-function Walker:leaps(a: Spot, b: Spot): boolean
-	local up = b.Y - a.Y
-	if up > LEAP.Up or up < -LEAP.Down then
-		return false
-	end
-	local high = math.max(a.Y, b.Y)
-	if up < -STAIR and not self:falls(high, b) then
-		return false
-	end
-	for f = 0, 5 do
-		local share = f / 6
-		local y = high + 0.3 + math.sin(share * math.pi)
+-- How far one gets in the air before the feet are so much higher (or lower) than where they left.
+local function reach(up: number): number
+	return if up > LEAP.High or up < -LEAP.Down
+		then 0
+		else LEAP.Speed * (LEAP.Rising + math.sqrt(2 * (LEAP.High - up) / GRAVITY))
+end
+local CELLS = math.ceil(reach(-LEAP.Down) / STEP)
+
+function Walker:arc(a: Spot, b: Spot, high: number, over: number): boolean
+	local points = math.max(6, math.ceil(math.sqrt((a.X - b.X) ^ 2 + (a.Z - b.Z) ^ 2) / 2))
+	for f = 0, points - 1 do
+		local share = f / points
+		local y = high + 0.3 + math.sin(share * math.pi) * over
 		if not self:free(a.X + (b.X - a.X) * share, y, a.Z + (b.Z - a.Z) * share) then
 			return false
 		end
@@ -211,35 +222,70 @@ function Walker:leaps(a: Spot, b: Spot): boolean
 	return true
 end
 
+function Walker:leaps(a: Spot, b: Spot): boolean
+	local up = b.Y - a.Y
+	if math.sqrt((a.X - b.X) ^ 2 + (a.Z - b.Z) ^ 2) > reach(up) then
+		return false
+	end
+	local high = math.max(a.Y, b.Y)
+	if up < -STAIR and not self:falls(high, b) then
+		return false
+	end
+	for _, over in LEAP.Arcs do
+		if high + over <= a.Y + LEAP.High + 1 and self:arc(a, b, high, over) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Marks every spot one can get to from here, and every one from which one can get here.
 function Walker:explore(from: Spot)
 	flood(from, "Out", "Reached")
+	local around = {}
+	for di = -CELLS, CELLS do
+		for dk = -CELLS, CELLS do
+			if di * di + dk * dk <= CELLS * CELLS then
+				table.insert(around, { di, dk })
+			end
+		end
+	end
+	-- From near to far: most leaps are short ones, and those are quickly looked at.
+	table.sort(around, function(a, b)
+		return a[1] ^ 2 + a[2] ^ 2 < b[1] ^ 2 + b[2] ^ 2
+	end)
+	local function leapTo(spot: Spot): boolean
+		for _, way in around do
+			for _, other in self:column(spot.I + way[1], spot.K + way[2]) do
+				if other.Reached and self:leaps(other, spot) then
+					link(other, spot)
+					flood(spot, "Out", "Reached")
+					return true
+				end
+			end
+		end
+		return false
+	end
 	local again = true
 	while again do
 		again = false
 		for _, spot in self.spots do
-			for di = -LEAP.Cells, LEAP.Cells do
-				for dk = -LEAP.Cells, LEAP.Cells do
-					if spot.Reached or di * di + dk * dk > LEAP.Cells * LEAP.Cells then
-						continue
-					end
-					for _, other in self:column(spot.I + di, spot.K + dk) do
-						if other.Reached and self:leaps(other, spot) then
-							link(other, spot)
-							flood(spot, "Out", "Reached")
-							again = true
-							break
-						end
-					end
-				end
-			end
+			again = (not spot.Reached and leapTo(spot)) or again
 		end
 	end
 	flood(from, "Into", "Back")
 end
 
--- The grid is coarse. Can one get from here to a spot with a way back, in steps of one stud?
+-- The grid is coarse. Can one get from here to a spot with a way back, in steps of one stud? What is found out holds for
+-- everything that leads here, so that a roof full of such spots is only searched once.
 function Walker:escapes(from: Spot): boolean
+	if not from.Back and self:creeps(from) then
+		flood(from, "Into", "Back")
+	end
+	return from.Back == true
+end
+
+function Walker:creeps(from: Spot): boolean
 	local seen, queue, head = {}, { Vector3.new(from.X, from.Y, from.Z) }, 1
 	while queue[head] and head < 1500 do
 		local at = queue[head]

@@ -5,10 +5,12 @@ local poses = {}
 for _, part in
 	{
 		require("@self/Stance"),
+		require("@self/AirJump"),
 		require("@self/Punches"),
 		require("@self/Skills"),
 		require("@self/Awake"),
 		require("@self/Acting"),
+		require("@self/Ceiling"),
 	}
 do
 	for name, anim in part do

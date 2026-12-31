@@ -10,6 +10,7 @@ local Events = require("../Events")
 local FightTypes = require("./FightTypes")
 local Fighters = require("./Fighters")
 local Health = require("./Health")
+local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Moves = require("./Moves")
 local Push = require("../Body/Push")
 local Scenes = require("./Scenes")
@@ -142,7 +143,8 @@ end
 
 -- G was pressed. The first one awakens, the second one opens the domain or the ultimate. False and why, if nothing happens.
 function Awakenings.press(fighter: Fighter): (boolean, string?)
-	if fighter.Cast and not Awakenings.isAwake(fighter) then
+	local cast = fighter.Cast
+	if cast and not Awakenings.isAwake(fighter) and not MoveClass.yieldsToAwakening(cast.MoveId) then
 		return false, "Busy"
 	elseif Moves.isAirborne(fighter) then
 		return false, "Airborne"
@@ -165,6 +167,7 @@ function Awakenings.press(fighter: Fighter): (boolean, string?)
 	if not can then
 		return false, why
 	end
+	Moves.interrupt(fighter, "Awaken")
 	local begun = awaken(fighter)
 	return begun, if begun then nil else "NotNow"
 end

@@ -12,6 +12,8 @@ export type Good = {
 	Price: number,
 	Character: string?, -- for costume colours
 	Colors: { { number } }?, -- title colour, or Main, Accent and Ink of a costume
+	Earned: string?, -- not for sale: comes with this title
+	Outfit: string?, -- more than colours: the costume is cut differently, and the character's Outfits have other words for it
 }
 
 local function costume(character: string, name: string, hint: string, main, accent, ink): Good
@@ -47,6 +49,13 @@ local Goods: { Good } = {
 		Price = 300,
 	},
 	{ Id = "DrawOffer", Kind = "Emote", Name = "Draw?", Hint = "Holds up a sign. Nobody ever says yes.", Price = 300 },
+	{
+		Id = "QueenBlunder",
+		Kind = "Emote",
+		Name = "The Queen Blunder",
+		Hint = "A very good move, until you look at it.",
+		Price = 300,
+	},
 	{ Id = "Spectator", Kind = "Emote", Name = "Popcorn", Hint = "For other people's fights.", Price = 300 },
 	{ Id = "Statue", Kind = "Emote", Name = "Just a Pawn", Hint = "Stands very still as a wooden piece.", Price = 450 },
 	{ Id = "CanCan", Kind = "Emote", Name = "Caro-Can-Can", Hint = "A solid opening. With kicks.", Price = 450 },
@@ -105,6 +114,17 @@ local Goods: { Good } = {
 	{ Id = "TrailHoofs", Kind = "WalkTrail", Name = "Hoof Prints", Hint = "Always two and one.", Price = 500 },
 
 	costume("Gotham", "Red Pen", "The strict version.", { 224, 96, 72 }, { 240, 214, 170 }, { 52, 24, 28 }),
+	{
+		Id = "ColorsGothamEvil",
+		Kind = "CostumeColors",
+		Name = "Evil Coach",
+		Hint = "The opposite of good advice.",
+		Price = 0,
+		Character = "Gotham",
+		Colors = { { 196, 38, 46 }, { 74, 16, 24 }, { 20, 18, 22 } },
+		Earned = "OtherCoach",
+		Outfit = "Evil",
+	},
 	costume("Witty", "Moon Shift", "He works nights there.", { 150, 214, 255 }, { 128, 92, 190 }, { 22, 22, 50 }),
 	costume("Magnus", "Winter", "Even less interested.", { 206, 222, 232 }, { 120, 146, 170 }, { 20, 28, 40 }),
 	costume("Hikaru", "Night Bus", "The late, late stream.", { 255, 170, 90 }, { 120, 220, 255 }, { 26, 16, 34 }),

@@ -18,6 +18,7 @@ local ShiftLock = require("../Control/ShiftLock")
 local Shoulder = require("./Shoulder")
 
 local Rules = Config.Feel.Camera
+local KICK_SECONDS = 0.25
 
 local body: ClientTypes.Body? = nil
 
@@ -47,8 +48,9 @@ local function hit(message: any)
 		kind = (SOFTER :: any)[kind] or "Tiny"
 	end
 	Camera.shake(kind, message.At, mine)
-	if mine and outcome == "Hit" and (kind == "Heavy" or kind == "Medium") then
-		Camera.kick(Rules.HeavyHitFov)
+	local push = Rules.HitFov[kind]
+	if mine and outcome == "Hit" and push then
+		Camera.kick(push)
 	end
 end
 
@@ -62,6 +64,10 @@ return {
 				camera.CameraSubject = own.Humanoid
 				Camera.turn(own.Root.CFrame.LookVector)
 			end
+		end)
+		Movement.JumpedAgain:Connect(function()
+			Shoulder.leap()
+			Camera.kick(Config.Feel.Jump.Air.Fov, KICK_SECONDS)
 		end)
 		Net.listen("Fight", function(message: any)
 			if message.Kind == "Hit" then

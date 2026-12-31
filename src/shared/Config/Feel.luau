@@ -39,6 +39,16 @@ Feel.Jump = {
 	HardLandingStuds = 14, -- falls higher than this land in a crouch, or a roll if you are moving
 	HardLandingFrames = 10,
 	RollKeepsSpeed = true,
+	-- The second jump, in the air. It ends a fall, and the stick turns the flight.
+	Air = {
+		PerJump = 1, -- between two floors, like the dash
+		Power = 40.5, -- 4.2 studs: 85 % of the first
+		TurnShare = 0.7, -- this much of the speed goes where the stick points; the rest keeps its way
+		LandingFrames = 5, -- a press this short before the floor waits for it and is a jump from the ground
+		Fov = 3, -- degrees the view opens for a moment
+		CameraLag = 0.35, -- share of the leap that the view stays behind at first, and comes after softly
+		CameraLagSharpness = 9,
+	},
 }
 
 -- Sprinting into something low goes over it without a key press. Off during fights in a duel arena or a domain.
@@ -103,6 +113,11 @@ Feel.M1 = {
 			Grounded = true,
 			Stop = 9,
 			Hop = { Frames = 15, Distance = 2, Height = 2 },
+			-- Then straight down with the fists ahead, from as high as two jumps go. The blow stays open longer than the
+			-- way down takes: the server sees a player's body land a few frames after the button that sent it there.
+			Dive = { Speed = 90, Forward = 6 },
+			Active = 12,
+			Recovery = 16,
 		},
 	},
 	RisingMinSpeed = 1,
@@ -274,6 +289,15 @@ Feel.MoveBudget = {
 	DebtStuds = 25, -- this far beyond everything allowed is no accident
 	FreeRise = 60, -- studs per second upwards that never count: jumps, steps, ragdolls
 	AfterCorrectionSeconds = 0.6,
+	-- Upwards: one jump, one more in the air, a climb beside a wall, and whatever the server lifts them.
+	Rise = {
+		Slack = 2,
+		GraceSeconds = 0.6, -- so long the button may arrive after the body that has already jumped
+		MemorySeconds = 0.35,
+		LiftSeconds = 1.5,
+		FloorStuds = 2.6, -- the lowest point of a jump on the spot is seldom seen: this near was on the floor
+		WallStuds = 3,
+	},
 }
 
 Feel.Camera = {
@@ -282,7 +306,7 @@ Feel.Camera = {
 	SprintFovSeconds = 0.25,
 	FrontDashFov = 9,
 	SideDashFov = 3,
-	HeavyHitFov = -6, -- a quick push in
+	HitFov = { Light = -3, Medium = -6, Heavy = -7 }, -- a quick push in when your own blow or theirs lands; none for Tiny
 	HitFovSeconds = 0.18,
 	FovInFrames = 2,
 	MaxFovAdd = 12,
@@ -302,13 +326,31 @@ Feel.Camera = {
 }
 
 Feel.Shake = {
-	Tiny = { Amplitude = 0.08, Frequency = 30, Seconds = 0.1 }, -- M1 1 to 3
-	Light = { Amplitude = 0.22, Frequency = 26, Seconds = 0.16 }, -- M1 4, blocks, parries
+	Tiny = { Amplitude = 0.15, Frequency = 30, Seconds = 0.12 }, -- M1 1 to 3
+	Light = { Amplitude = 0.36, Frequency = 26, Seconds = 0.2 }, -- M1 4, blocks, parries
 	Medium = { Amplitude = 0.55, Frequency = 22, Seconds = 0.26 }, -- skills
 	Heavy = { Amplitude = 1.2, Frequency = 16, Seconds = 0.45 }, -- signature hits, domains
 	Roll = 0.4, -- degrees per 0.1 of amplitude; never pitch or yaw, they would turn your aim
 	BystanderScale = 0.3,
 	BystanderRadius = 60,
+}
+
+-- Whoever is hit by you, or hits you, is white for a moment: the eye finds the blow before it reads the number.
+Feel.HitFlash = {
+	Seconds = 0.09,
+	Transparency = 0.1,
+	DimTransparency = 0.65, -- with bright flashes off
+	Grow = 1.06, -- a little larger than the limbs
+	PunchPitch = 0.07, -- each punch of a string sounds this much higher than the one before
+}
+
+-- The moment you knock somebody out: Screens/KnockoutStamp.
+Feel.KnockoutMoment = {
+	Shake = "Heavy",
+	Fov = -10, -- a hard push in, and slowly back
+	FovSeconds = 0.45,
+	Flash = 0.4,
+	FlashSeconds = 0.14,
 }
 
 -- Who your attack turns to when the lock is off, and how much help touch and gamepad get.

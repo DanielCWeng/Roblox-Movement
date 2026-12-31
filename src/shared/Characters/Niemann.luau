@@ -13,6 +13,10 @@ return Types.character({
 	Health = 100,
 	Colors = { Main = { 255, 206, 84 }, Accent = { 190, 70, 120 }, Ink = { 24, 16, 52 } },
 	Meter = "Eval",
+	SecondJump = {
+		Name = "Somersault",
+		Hint = "Jump again in the air: over his own spotlight, arms open at the end.",
+	},
 	Passive = {
 		Name = "Wild Card",
 		Hint = "Draws a card when he appears and after every K.O. Five different cards, and each comes up once before any comes back.",
@@ -35,12 +39,12 @@ return Types.character({
 		Special = "Swagger",
 		Seconds = 30,
 		Params = {
-			HealPerSecond = 1.5, -- about half of what one opponent takes from him: it helps, it doesn't save him
+			HealPerSecond = 1, -- about a third of what one opponent takes from him: it helps, it doesn't save him
 			DamageToEnd = 120, -- it ends early when so much has got through
 			Bulbs = 12,
 			-- What All the Stars Aligned adds when he comes home from it.
-			Won = { Seconds = 10, HealPerSecond = 9 },
-			Lost = { Seconds = 5, HealPerSecond = 4 },
+			Won = { Seconds = 10, HealPerSecond = 6 },
+			Lost = { Seconds = 5, HealPerSecond = 3 },
 		},
 	},
 	Domain = {
@@ -215,10 +219,10 @@ return Types.character({
 			Startup = 12,
 			Active = 25,
 			Recovery = 10,
-			Cooldown = 9,
+			Cooldown = 12,
 			Every = 5,
 			Family = "Projectile",
-			Hit = { Damage = 3.4, Stun = 34, Stop = 3, Guard = 12, Push = { Distance = 2, Frames = 6 } },
+			Hit = { Damage = 2.6, Stun = 34, Stop = 3, Guard = 12, Push = { Distance = 2, Frames = 6 } },
 			Params = {
 				Speed = 130,
 				Range = 75,
@@ -236,7 +240,7 @@ return Types.character({
 			Startup = 20,
 			Active = 30,
 			Recovery = 12,
-			Cooldown = 13,
+			Cooldown = 14,
 			Family = "Area",
 			Hits = {
 				{
@@ -269,7 +273,7 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 14,
 			Hit = {
-				Damage = 18,
+				Damage = 16,
 				Down = 60,
 				Stop = 14,
 				Launch = { Distance = 20, Height = 9 },
@@ -305,7 +309,7 @@ return Types.character({
 			Cooldown = 15,
 			Family = "Area",
 			Hit = {
-				Damage = 17,
+				Damage = 15,
 				Down = 56,
 				Stop = 12,
 				Guard = 60,

@@ -1,7 +1,8 @@
 --!strict
 --[[
-	KnockoutCard: you have been taken. By whom, with what, what hurt most, one useful sentence, and three ways on. "Again"
-	comes by itself after three seconds; Change and Watch stop that clock. Behind it the camera goes slowly round the place.
+	KnockoutCard: you have been knocked out. By whom, what you say to that, how close it was, what hurt most, one useful
+	sentence, and three ways on. The big one, "Get even" if somebody did it, comes by itself after three seconds; Change and
+	Watch stop that clock. Behind it the camera goes slowly round the place.
 ]]
 
 local Box = require("./Kit/Box")
@@ -17,6 +18,7 @@ local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
+local Outfits = require("../Model/Outfits")
 local Pages = require("./Kit/Pages")
 local People = require("./Shared/People")
 local Shape = require("./Kit/Shape")
@@ -29,11 +31,27 @@ local Write = require("./Kit/Write")
 
 local SPAWN = Config.Game.Spawn
 local CAMERA = "Knockout"
+local CLOSE = 35 -- health the winner had left: up to here it was close
 local ORBIT = { Distance = 15, Height = 6, DegreesPerSecond = 7, EaseSeconds = 0.8 }
+
+local OWN_WORDS = 0.3 -- how often it is the character's own line
 
 local KnockoutCard = { Order = Look.Layers.Cards, Holds = true }
 
 local fell: { At: Vector3, Since: number, From: CFrame }? = nil
+local lastWords = Words.LastWords[1]
+local random = Random.new()
+
+local function sayTo(body: ClientTypes.Body)
+	local own = body.Character.Lines.Knockout
+	if own and random:NextNumber() < OWN_WORDS then
+		lastWords = Outfits.words(body, own)
+		return
+	end
+	-- Any but the one of last time.
+	local before = table.find(Words.LastWords, lastWords) or 0
+	lastWords = Words.LastWords[(before + random:NextInteger(0, #Words.LastWords - 2)) % #Words.LastWords + 1]
+end
 
 function KnockoutCard.Shows(now: Now.Now): boolean
 	return now.Phase == "KnockedOut" and not now.InScene and now.Page == nil
@@ -45,6 +63,7 @@ function KnockoutCard.start()
 		local own = Bodies.mine()
 		if own and knockout.Victim == own.Id then
 			last = own.Root.Position
+			sayTo(own)
 		end
 	end)
 	-- The camera circles as long as nobody else wants it; the body is gone or about to be.
@@ -132,7 +151,7 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 		local narrow = shape.Compact and not shape.Portrait
 		local width = if narrow then Look.CardCompact else math.min(440, shape.Width - 24)
 		local lines = knockout.Moves or {}
-		local head = if narrow then 64 else 92
+		local head = if narrow then 64 else 120
 		local tipHeight = if knockout.Tip then 44 else 0
 		local height = head + (if #lines > 0 then #lines * 30 + 8 else 0) + tipHeight + Look.MainHeight + 34
 		local face, whole = Sheet({
@@ -158,19 +177,31 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 			TextXAlignment = Enum.TextXAlignment.Center,
 			Size = UDim2.fromScale(1, 1),
 		})
-		local by = if knockout.By then People.called(knockout.By, knockout.ByName) else nil
+		-- Partners have a name but no player's id.
+		local by = if knockout.By then People.called(knockout.By, knockout.ByName) else knockout.ByName
+		local onward = if by then Words.GetEven else Words.Again
 		Write.fit(face, if by then Words.takenBy(by) else Words.Alone, 17, {
 			Font = "Display",
 			TextSize = if narrow then 24 else Look.Title,
 			Position = UDim2.fromOffset(16, if narrow then 8 else 14),
 			Size = UDim2.new(1, -140, 0, 38),
 		})
-		Write.line(face, Words.WhatHurt, {
-			TextSize = Look.Small,
-			TextColor3 = "Quiet",
-			Position = UDim2.fromOffset(16, head - 26),
-			Size = UDim2.new(1, -140, 0, 20),
-			Visible = #lines > 0,
+		local left = if by then knockout.Left else nil
+		local isClose = left ~= nil and left <= CLOSE
+		Write.line(face, if left then Words.leftWith(left, isClose) else Words.WhatHurt, {
+			Name = "Left",
+			TextSize = if isClose then Look.Body else Look.Small,
+			TextColor3 = if isClose then "Flag" else "Quiet",
+			Position = UDim2.fromOffset(16, head - 28),
+			Size = UDim2.new(1, -140, 0, 22),
+			Visible = (left ~= nil or #lines > 0) and (isClose or not narrow),
+		})
+		Write.fit(face, lastWords, 12, {
+			Font = "Display",
+			TextSize = if narrow then 17 else 21,
+			Position = UDim2.fromOffset(16, if narrow then 38 else 62),
+			Size = UDim2.new(1, if narrow then -110 else -32, 0, if narrow then 22 else 28),
+			Visible = not (narrow and isClose), -- a phone has room for one of the two
 		})
 		hurt(face, lines, head)
 		if knockout.Tip then
@@ -214,7 +245,7 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 		})
 		local main = Tile.new({
 			Parent = face,
-			Text = Words.Again,
+			Text = onward,
 			Main = true,
 			TextSize = Look.Title,
 			AnchorPoint = Vector2.new(0, 1),
@@ -234,7 +265,7 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 			Parent = main.Face,
 		})
 		Motion.enter(whole, 0, Look.SlideFrom)
-		Focus.claim(root, Words.Again)
+		Focus.claim(root, onward)
 	end
 
 	maid:Add(clear)

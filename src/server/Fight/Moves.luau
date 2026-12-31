@@ -257,6 +257,9 @@ function Moves.start(fighter: Fighter, moveId: string, aim: FightTypes.Aim): (bo
 	end
 	Fighters.endProtection(fighter)
 	FighterState.clearIFrames(fighter.State, "WakeUp")
+	if MoveClass.startsAfresh(moveId, move) then
+		ComboChain.startOver(fighter.Chain)
+	end
 
 	local cast = Casts.start(fighter, moveId, move, aim, function(cast: Cast)
 		cast.Target = target

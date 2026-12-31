@@ -11,8 +11,9 @@ local Events = require("../Events")
 local KeyCap = require("./Kit/KeyCap")
 local Look = require("./Kit/Look")
 local Now = require("./Shared/Now")
+local MoveFacts = require("./Shared/MoveFacts")
 local Practice = require("./Shared/Practice")
-local Route = require("./Shared/Route")
+local Route = require("@game/ReplicatedStorage/Shared/Core/Route")
 local RouteSteps = require("./Shared/RouteSteps")
 local Shape = require("./Kit/Shape")
 local Sheet = require("./Kit/Sheet")
@@ -46,6 +47,12 @@ local function mine(id: number): Practice.Trying?
 	return if own and own.Id == id then Practice.Trying else nil
 end
 
+-- Does pressing it already count? A step that hits nobody can't land.
+local function countsAtOnce(trying: Practice.Trying, moveId: string): boolean
+	local move = trying.Character.Moves[moveId]
+	return move ~= nil and MoveFacts.damage(move) == nil
+end
+
 function ComboTry.start()
 	Events.HitSeen:Connect(function(hit)
 		local trying = mine(hit.Attacker)
@@ -60,7 +67,7 @@ function ComboTry.start()
 	end)
 	Events.CastSeen:Connect(function(body, moveId)
 		local trying = mine(body.Id)
-		if trying and Route.countsAtOnce(trying.Route, moveId) then
+		if trying and countsAtOnce(trying, moveId) then
 			Route.blow(trying.Route, moveId, true, os.clock())
 			version += 1
 		end

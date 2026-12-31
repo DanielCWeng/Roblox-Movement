@@ -15,6 +15,12 @@ function MoveClass.of(moveId: string): string
 	return if string.sub(plain, 1, 3) == "M1_" or plain == "DashStrike" then "M1" else "Skill"
 end
 
+-- Does the string of punches begin again after it? After every skill that hits; a change of piece between two punches or a
+-- takeback leaves it where it was.
+function MoveClass.startsAfresh(moveId: string, move: Types.Move): boolean
+	return MoveClass.of(moveId) == "Skill" and (move.Hit ~= nil or move.Hits ~= nil)
+end
+
 -- Awakening cuts into a running punch, not into a skill: whoever hammers on the punch button gets it with the first press.
 function MoveClass.yieldsToAwakening(moveId: string): boolean
 	return MoveClass.of(moveId) == "M1"

@@ -66,6 +66,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
+| First one to learn | M1 > M1 > M1 > Best by Test > M1 > M1 > M1 > Long Diagonal | 44 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 34 | 7 | Bishop all the way. |
 | Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 33 | 12 | The swap takes two frames right after a hit. The hammer needs every one that is left. |
 <!-- /numbers -->

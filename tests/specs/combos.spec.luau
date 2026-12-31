@@ -8,6 +8,7 @@ return function(T)
 					local damage, spare = Combos.walk(id, route)
 					T.truthy(spare >= 1, `{Combos.names(id, route)} misses by {1 - spare} frames`)
 					T.truthy(damage <= Combos.Cap, `{damage} damage is over the cap`)
+					T.eq(Combos.miscount(id, route), nil, "the string says otherwise")
 				end)
 			end
 		end

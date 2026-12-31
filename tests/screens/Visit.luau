@@ -26,7 +26,7 @@ function Visit.new(stage: any, player: any)
 			Now = find("Shared.Now"),
 			Notice = find("Shared.Notice"),
 			Practice = find("Shared.Practice"),
-			Combos = find("Shared.Combos"),
+			Routes = find("Core.Routes"),
 			Workspace = player.client:service("Workspace"),
 			Players = player.client:service("Players"),
 		},

@@ -5,7 +5,7 @@
 ]]
 
 local MovePlayer = require("../../Moves/MovePlayer")
-local Route = require("./Route")
+local Route = require("@game/ReplicatedStorage/Shared/Core/Route")
 
 export type Trying = { Character: any, Name: string, Route: Route.Route }
 
@@ -25,7 +25,7 @@ end
 
 -- combo: one of shared/Combos
 function Practice.try(character: any, combo: any)
-	Practice.Trying = { Character = character, Name = combo.Name, Route = Route.new(combo.Steps, character.Moves) }
+	Practice.Trying = { Character = character, Name = combo.Name, Route = Route.new(character, combo.Steps) }
 end
 
 function Practice.stop()

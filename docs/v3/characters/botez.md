@@ -69,6 +69,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
+| First one to learn | M1 > M1 > M1 > Sound Check > M1 > M1 > M1 > Round One | 43 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | In time | Sound Check > M1 > M1 > M1 > Round One | 33 | 7 | The waves come a beat apart, and so can your punches: watch the ring at her feet. |
 | Change places | M1 > M1 > M1 > Clap > Everything | 19 | 7 | Clap the moment the third punch lands. She comes in from the other side. |
 | Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 36 | 5 | Every hit by the other one of the two lights a lamp. |

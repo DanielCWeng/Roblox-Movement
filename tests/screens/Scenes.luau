@@ -430,7 +430,7 @@ return {
 			visit:set("Training", Fake.training())
 			visit:run(function(game)
 				local own = game.Bodies.mine()
-				game.Practice.try(own.Character, game.Combos[own.Character.Id][1])
+				game.Practice.try(own.Character, game.Routes.of(own.Character)[1])
 				for _, move in { "M1_1", "M1_2", "M1_3" } do
 					game.Events.HitSeen:Fire({
 						Attacker = own.Id,

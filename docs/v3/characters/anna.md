@@ -75,7 +75,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > The Cow | 23 | 7 | She comes from behind you, so whistle the moment the third punch lands. A wall makes it better. |
+| First one to learn | M1 > M1 > M1 > The Cow | 23 | 7 | Three punches, then the skill that ends it. |
 | You go ahead | Hop Off > M1 > M1 > M1 > M1 | 19 | 12 | Get off right in front of them. The cow holds them for you. |
 | Awakened | M1 > M1 > M1 > All Together Now | 26 | 7 | They all moo three times, and the last one is the one they'll remember. |
 <!-- /numbers -->

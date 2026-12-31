@@ -3,7 +3,8 @@
 	ComboChain: which M1 of the 4-hit string a click becomes.
 
 	The next punch must be pressed within ChainWindowFrames of the last swing's active frames ending, or the string
-	starts over. Hit 4 ends the string and locks it for StringEndLockFrames. Presses during a swing are held by the input
+	starts over. A skill starts it over too (MoveClass.startsAfresh): three punches, a skill, three punches is the combo of
+	the genre. Hit 4 ends the string and locks it for StringEndLockFrames. Presses during a swing are held by the input
 	buffer (Body/InputIntake). Pure module.
 ]]
 
@@ -45,6 +46,12 @@ function ComboChain.nextIndex(c: Chain, pressTime: number, cfg: M1Config): numbe
 		return 1
 	end
 	return c.lastIndex + 1
+end
+
+-- A skill has come out: the next punch is the first one. The lock after hit 4 stays.
+function ComboChain.startOver(c: Chain)
+	c.lastIndex = 0
+	c.chainDeadline = -math.huge
 end
 
 -- Call when a swing starts. `totalSeconds` is the swing's full length (used to lock after the last hit).

@@ -57,8 +57,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
+| First one to learn | M1 > M1 > M1 > Tractor Beam > M1 > M1 > M1 > Alien Gambit | 34 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | Come here | Tractor Beam > M1 > M1 > M1 > M1 | 17 | 7 | The only sure way from far away into a string. |
-| Come back | M1 > M1 > M1 > Tractor Beam > M1 > M1 > M1 > M1 | 27 | 7 | The beam starts your count again. Close to the fifty-point rule when you are nearly down yourself. |
+| Come back | M1 > M1 > M1 > Tractor Beam > M1 > M1 > M1 > M1 | 27 | 7 | Close to the fifty-point rule when you are nearly down yourself. |
 <!-- /numbers -->
 
 ## The moves

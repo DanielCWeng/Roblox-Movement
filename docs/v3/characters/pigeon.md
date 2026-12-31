@@ -64,7 +64,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 10/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > Peck > M1 | 24 | 12 | The pecks keep your count. Hold jump on the last one and it goes up with them. |
+| First one to learn | M1 > M1 > M1 > Peck > M1 > M1 > M1 > Knock Them Over | 39 | 8 | Three punches, a skill that holds them, three more, and the skill that ends it. |
 | Off the board | Peck > M1 > M1 > M1 > Knock Them Over | 30 | 8 | They are down, so it celebrates: the next one hits harder. |
 | Awakened | M1 > M1 > M1 > Everybody Eats | 28 | 9 | Point first, then count the courses. |
 <!-- /numbers -->

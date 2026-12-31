@@ -3,10 +3,11 @@
 -- turn green, the next one has a brass frame and the one where it broke a red one.
 
 local Box = require("../Kit/Box")
+local ComboWalk = require("@game/ReplicatedStorage/Shared/Core/ComboWalk")
 local KeyCap = require("../Kit/KeyCap")
 local Look = require("../Kit/Look")
 local Make = require("../Kit/Make")
-local Route = require("./Route")
+local Route = require("@game/ReplicatedStorage/Shared/Core/Route")
 local Sign = require("../Kit/Sign")
 local Signs = require("../Signs")
 local Theme = require("../Kit/Theme")
@@ -18,29 +19,6 @@ local RouteSteps = {
 
 local CAP = 12 -- how far a key hangs over the lower edge
 local KEYED = 34 -- a smaller square has no room for a key
-
-local function isPunch(step: string): boolean
-	return string.match(step, "^P%d$") ~= nil
-end
-
-local function buttonOf(character: any, step: string): string?
-	if isPunch(step) then
-		return "M1"
-	elseif step == character.Special or step == character.Awakening.Special then
-		return "Special"
-	end
-	local all = { character.Slots, character.Awakening.Slots }
-	for _, style in character.Styles or {} do
-		table.insert(all, style.Slots)
-	end
-	for _, slots in all do
-		local at = table.find(slots, step)
-		if at then
-			return `Skill{at}`
-		end
-	end
-	return nil
-end
 
 -- How high a row is with the keys below it, where the device has any.
 function RouteSteps.height(): number
@@ -81,7 +59,7 @@ function RouteSteps.draw(
 			Shadow = 0,
 		})
 		Sign(
-			if isPunch(step) then Signs.button("Punch") else Signs.move(character, step),
+			if ComboWalk.isPunch(step) then Signs.button("Punch") else Signs.move(character, step),
 			{
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.fromScale(0.5, 0.5),
@@ -92,7 +70,7 @@ function RouteSteps.draw(
 				then { Paper = "Ebony", Main = "Ebony", Accent = "Ebony" }
 				else { Paper = "Ivory", Main = colors.Main, Accent = colors.Accent }
 		)
-		local button = buttonOf(character, step)
+		local button = ComboWalk.button(character, step)
 		if button and size >= KEYED then
 			KeyCap.of(button, {
 				AnchorPoint = Vector2.new(0.5, 0.5),

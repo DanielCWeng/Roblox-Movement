@@ -11,6 +11,7 @@ local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
 local Props = require("../Props")
+local Sister = require("../Sister")
 
 type Body = ClientTypes.Body
 type Cue = ClientTypes.Cue
@@ -18,10 +19,20 @@ type Cue = ClientTypes.Cue
 local COMES, THERE = 8, 18 -- frames: she appears over them, and lies in their hands
 local TUMBLE = 7.5 -- radians a second
 local HALF = Props.QueenHeight / 2
+local BESIDE, LETS_GO = 2.6, 14 -- studs to the other one who helps to lift, and frames she stays after the throw
+local SEEN_THROUGH = 0.55 -- on the own screen: whoever throws has to see whom at
 
--- From high up into the hands, and there until the throw. The hands know where the throw is.
-local function lift(cue: Cue, body: Body, startup: number)
+-- From high up into the hands, and there until the throw. The hands know where the throw is. aside: studs to the right of them,
+-- when four hands hold her.
+local function lift(cue: Cue, body: Body, startup: number, aside: number)
 	local queen = Look.put(Props.queen(), cue.Maid)
+	if body.IsLocal then
+		for _, item in queen:GetDescendants() do
+			if item:IsA("BasePart") then
+				item.LocalTransparencyModifier = SEEN_THROUGH
+			end
+		end
+	end
 	cue.Maid:Add(Hands.draw(body, startup, function(frame)
 		if frame < COMES then
 			return
@@ -32,7 +43,7 @@ local function lift(cue: Cue, body: Body, startup: number)
 		-- Lying across their hands, the crown to the front, then tipping over it.
 		queen:PivotTo(
 			hands
-				* CFrame.new(0, 1.6 + (1 - u) * 16, 0.4)
+				* CFrame.new(aside, 1.6 + (1 - u) * 16, 0.4)
 				* CFrame.Angles(math.rad(-90) * u - throw * 0.7, 0, (1 - u) * 1.2)
 				* CFrame.new(0, -HALF, 0)
 		)
@@ -54,7 +65,14 @@ end
 
 local function gambit(cue: Cue)
 	local startup = if cue.Move then cue.Move.Startup else 34
-	lift(cue, cue.Body, startup)
+	-- She is as heavy as she looks: the one who rests comes for as long as it takes. Awakened each has one of her own.
+	local helps = Company.of(cue.Body) ~= nil and cue.Body.Model:GetAttribute("Awake") ~= true
+	if helps then
+		cue.Maid:Add(Company.lend(cue.Body, "Gambit", (startup + LETS_GO) / 60, function()
+			return Sister.beside(cue.Body, CFrame.new(BESIDE, 0, 0))
+		end))
+	end
+	lift(cue, cue.Body, startup, if helps then BESIDE / 2 else 0)
 	cue:Wait(startup - THERE)
 	goes(cue.Body)
 end
@@ -71,7 +89,7 @@ local function double(cue: Cue)
 		task.spawn(function()
 			later:Wait(move.Params.SecondAfter)
 			Animator.play(sister, "Gambit", "Action", {})
-			lift(later, sister, move.Startup)
+			lift(later, sister, move.Startup, 0)
 			later:Wait(move.Startup - THERE)
 			goes(sister)
 		end)

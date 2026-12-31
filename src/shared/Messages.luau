@@ -100,7 +100,15 @@ export type Body =
 
 -- Channel "Vitals": to the player whose numbers they are. Only what changed.
 export type Vitals =
-	{ Kind: "Slots", Slots: { string }, Special: string, Style: string?, Locked: { [string]: string } } -- reason by move id
+	-- Locked: reason by move id. Order: which skill lies on which button, while they are shuffled (Core/Shuffle)
+	{
+		Kind: "Slots",
+		Slots: { string },
+		Special: string,
+		Style: string?,
+		Locked: { [string]: string },
+		Order: { number }?,
+	}
 	| { Kind: "Cooldown", Move: string, EndsAt: number, Seconds: number } -- also "Dash" and "FrontDash"; 0 seconds: ready
 	| { Kind: "Clock", Seconds: number, At: number, PerSecond: number } -- the chess clock and how it is changing
 	| { Kind: "Meter", Eval: number, Score: number }

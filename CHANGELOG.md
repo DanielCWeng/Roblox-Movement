@@ -44,10 +44,24 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Evil Coach, a second outfit for Rookie Coach with lines turned round: earned, not bought.
 - The Queen Blunder, an emote for everybody. New arbiter signs, chat bubbles and last words on the K.O. card.
 
+**Cold Warrior**
+- New emote, Under the Blackboard. He also sits there after a duel he has lost, and now and then after one he has won.
+- Awake he wears an open pale shirt, without jacket and tie.
+- Long Diagonal, held: The Poisoned Pawn. Deep, hard, and he is locked in for a second if nobody was there.
+- Twenty in a Row: each move that lands makes the next a little harder, until somebody hurts him. The slate is above his meter. Fighting several at once pays a little less in exchange.
+- The Windmill's last blow shuffles the four skill buttons for a few seconds. Settings, Controls: "Skills may change buttons".
+- He has a word for the interviewer. The key for The Empty Chair says "Finish!" instead of "Domain!".
+
+**Duels**
+- Whoever has lost is there for the result, too, and shows what they think of it.
+
+**Balance**
+- Awakened, the Bored King and the Wild Card were far too strong: less damage and longer rests. The Knight Visitor's big king lasts longer, and the Crown Taker's two best moves come back sooner.
+
 **Repaired**
-- Two stairs of the subway had a gap where the last step before the landing should have been.
+- Four stairs of the subway had a gap where the last step before a landing or corridor should have been.
 - Whoever leaves the map is out everywhere, and a dummy that falls off the table comes back.
-- Fischer's Best, Best, Best hits what he runs into, also on a slow connection.
+- Best, Best, Best hits whoever Fischer runs through. A player's own lunge had often passed them before the blow began, and hurt nobody.
 
 ## Draft 6, 30 December 2026
 

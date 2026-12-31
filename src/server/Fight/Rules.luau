@@ -17,6 +17,8 @@ return {
 
 	-- The player's choice in the setting "Scenes": "First time", "Always", "Short" or "Off". Modes knows the saved settings.
 	SceneSetting = nil :: ((player: Player) -> string)?,
+	-- Do this player's skills change places when they are shuffled? Otherwise they rest for a moment.
+	MayShuffle = nil :: ((player: Player) -> boolean)?,
 	-- Is this the finisher of a deciding round? Everywhere else duels show the short version.
 	DecidesDuel = nil :: ((victim: FightTypes.Fighter) -> boolean)?,
 }

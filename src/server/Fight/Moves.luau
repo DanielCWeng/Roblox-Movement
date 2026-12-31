@@ -94,6 +94,7 @@ local function situation(fighter: Fighter): Buttons.Situation
 	return {
 		Slots = fighter.Slots,
 		Special = fighter.Special,
+		Order = Statuses.order(fighter),
 		Airborne = Moves.isAirborne(fighter),
 		Casting = if fighter.Cast then fighter.Cast.MoveId else nil,
 		Frame = Moves.frame(fighter),
@@ -151,6 +152,8 @@ end
 function Moves.closed(fighter: Fighter, moveId: string): string?
 	if Statuses.lockedSlot(fighter, MoveClass.cooldownKey(fighter.Character, moveId)) then
 		return "Traded"
+	elseif Statuses.isResting(fighter) and table.find(fighter.Slots, moveId) then
+		return "Shuffled"
 	end
 	return (Moves.Forbidden and Moves.Forbidden(fighter, moveId))
 		or (fighter.Kit.Closed and fighter.Kit.Closed(fighter, moveId))

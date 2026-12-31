@@ -11,6 +11,7 @@ return function(T)
 	local awakenings = arena:get("Fight.Awakenings")
 	local cooldowns = arena:get("Fight.Moves")
 	local events = arena:get("Events")
+	local statuses = arena:get("Fight.Statuses")
 
 	local deeds: { [string]: number } = {}
 	arena:run(function()
@@ -46,6 +47,12 @@ return function(T)
 	local function deal(from: any, to: any, hit: any, moveId: string?): string
 		return arena:run(function()
 			return hits.deal(from, to, hit, { MoveId = moveId or "Test" })
+		end)
+	end
+
+	local function held(fighter: any, button: string, down: boolean)
+		arena:run(function()
+			arena:get("Body.InputIntake").press(fighter, button, down)
 		end)
 	end
 
@@ -100,6 +107,71 @@ return function(T)
 			T.eq(deeds.BestByTest, before + 1)
 		end)
 
+		T.it("Long Diagonal, let go in time, cuts twice; held, it is the Poisoned Pawn", function()
+			local a, b = pair(12)
+			arena:cast(a, "LongDiagonal", b)
+			arena:finish(a, 160)
+			local plain = lost(b)
+			a, b = pair(24)
+			held(a, "Skill2", true)
+			arena:cast(a, "LongDiagonal", b)
+			arena:frames(16)
+			T.eq(a.Cast and a.Cast.MoveId, "PoisonedPawn")
+			held(a, "Skill2", false)
+			arena:finish(a, 160)
+			T.near(lost(b), 19, 0.6)
+			assert(lost(b) > plain * 1.2, `{lost(b)} against {plain}`)
+			T.eq(a.Score, 1, "a knockdown")
+		end)
+
+		T.it("the pawn was poisoned: nobody there, and he stands locked in; a block is somebody", function()
+			local a, b = pair(60)
+			held(a, "Skill2", true)
+			arena:cast(a, "LongDiagonal", b)
+			arena:frames(56)
+			T.eq(a.Cast and a.Cast.MoveId, "LockedIn")
+			T.eq((arena:cast(a, "BestByTest", b)), false, "nothing gets him out sooner")
+			local frames = arena:finish(a, 120)
+			assert(frames > 35, `only {frames} frames more`)
+			a, b = pair(20)
+			arena:run(function()
+				b.Aim.Look = Vector3.new(0, 0, 1)
+			end)
+			held(b, "Block", true)
+			held(a, "Skill2", true)
+			arena:cast(a, "LongDiagonal", b)
+			local wasLocked = false
+			for _ = 1, 160 do
+				wasLocked = wasLocked or (a.Cast ~= nil and a.Cast.MoveId == "LockedIn")
+				arena:frames(1)
+			end
+			T.eq(wasLocked, false)
+			assert(lost(b) < 6, `{lost(b)} through a block`)
+		end)
+
+		T.it("twenty in a row: a stroke for every move that lands, until he is hurt himself", function()
+			local a, b = pair(5)
+			b.State.maxHp, b.State.hp = 1000, 1000
+			for _, strokes in { 0, 1, 19, 20 } do -- more in one go and whoever is hit can no longer be
+				if strokes == 19 then
+					a.Memory.Slate.Strokes = 19
+				end
+				local before = lost(b)
+				deal(a, b, { Damage = 10, Stun = 5 })
+				T.near(lost(b) - before, 10 * (1 + 0.01 * strokes), 0.02, `after {strokes}`)
+				arena:frames(45)
+			end
+			T.eq(a.Memory.Slate.Strokes, 20)
+			T.eq(deeds.TwentyInARow, 1)
+			deal(b, a, { Damage = 1, Stun = 5 })
+			T.eq(a.Memory.Slate, nil, "wiped")
+			arena:frames(240)
+			deal(a, b, { Damage = 10, Stun = 5 })
+			T.eq(a.Memory.Slate.Strokes, 1)
+			arena:frames(15 * 60 + 20)
+			T.eq(a.Memory.Slate, nil, "too long a pause")
+		end)
+
 		T.it("Back Rank carries them and knocks them down at the end", function()
 			local a, b = pair(6)
 			hold(a, "Rook")
@@ -128,7 +200,7 @@ return function(T)
 			arena:run(function()
 				wall:Destroy()
 			end)
-			T.near(lost(b), 15, 0.6)
+			T.near(lost(b), 4 + 11 + 3, 0.6, "three of them are what any wall takes from whoever is thrown into it")
 			assert(b.Root.Position.Z > -20, "nobody goes through the wall")
 		end)
 
@@ -212,12 +284,12 @@ return function(T)
 			T.near(lost(b), 10, 0.05)
 			local c = arena:fighter("Gotham", 8, 0)
 			deal(a, c, { Damage = 10, Stun = 5 })
-			T.near(lost(c), 10.8, 0.05)
+			T.near(lost(c), 10.7, 0.05, "six per cent for the second enemy, one for the stroke before")
 			for i = 1, 5 do
 				arena:fighter("Gotham", -8, i * 3)
 			end
 			deal(a, c, { Damage = 10, Stun = 5 })
-			T.near(lost(c), 10.8 + 12.4, 0.05, "at most 24 %")
+			T.near(lost(c), 10.7 + 12, 0.05, "at most 18 %, and two strokes")
 		end)
 
 		T.it("keeps his piece through an awakening, with quick changes all the time", function()
@@ -264,7 +336,45 @@ return function(T)
 			awake(a)
 			arena:cast(a, "Windmill", b)
 			arena:finish(a, 260)
-			T.near(lost(b), 7 * 2.4 + 6, 1)
+			T.near(lost(b), 7 * 2.4 + 4, 1)
+		end)
+
+		T.it("the last blow of the windmill changes their buttons for a moment", function()
+			local a, b = pair(6)
+			awake(a)
+			arena:cast(a, "Windmill", b)
+			arena:finish(a, 260)
+			local order = statuses.order(b)
+			assert(order, "shuffled")
+			local slots = b.Character.Slots
+			for button, skill in order do
+				assert(button ~= skill, `button {button} has kept its skill`)
+				T.eq(b.Slots[skill], slots[skill], "the skills themselves stay")
+			end
+			arena:frames(5 * 60)
+			T.eq(statuses.order(b), nil, "and back")
+		end)
+
+		T.it("whoever doesn't want that keeps their order, and the four skills rest instead", function()
+			local a, b = pair(6)
+			local rules = arena:get("Fight.Rules")
+			local before, player = rules.MayShuffle, b.Player
+			rules.MayShuffle = function()
+				return false
+			end
+			b.Player = {}
+			arena:run(function()
+				statuses.give(b, "Shuffled", nil, nil, a)
+			end)
+			b.Player, rules.MayShuffle = player, before
+			T.eq(statuses.order(b), nil)
+			T.eq(statuses.isResting(b), true)
+			local can, why = arena:cast(b, b.Slots[1], a)
+			T.eq(can, false)
+			T.eq(why, "Shuffled")
+			arena:frames(100)
+			T.eq(statuses.isResting(b), false)
+			T.eq((arena:cast(b, b.Slots[1], a)), true)
 		end)
 
 		T.it("no cameras: gone until he hits or the time is over", function()
@@ -284,7 +394,7 @@ return function(T)
 			arena:frames(200)
 			T.eq(a.Model:GetAttribute("Hidden"), nil, "two and a half seconds are over")
 			deal(a, b, { Damage = 5, Stun = 5 })
-			T.near(lost(b), 16, 0.05, "and so is the bonus")
+			T.near(lost(b), 16.05, 0.02, "and so is the bonus; one stroke is on the slate")
 		end)
 
 		T.it("the empty chair leaves them with one point at worst", function()

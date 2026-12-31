@@ -28,6 +28,7 @@ type Mode = "Hold" | "Camera" | "Attack" | "Drift" | "Target" | "Path" | "Travel
 local Feel = Config.Feel
 local FPS = Feel.FPS
 local EASE = 6 / FPS
+local FREE_TURN = 14 / FPS
 local WINDUP = Feel.Aim.WindupTurnFrames / FPS
 
 local Facing = {}
@@ -37,7 +38,7 @@ local state = Turning.new(0)
 local current = "" -- the rule of the last frame, with the phase it belongs to
 local drift = { From = 0, Camera = 0 } -- where Drift started
 local holdUntil = 0 -- own time: after an attack with the lock off
-local given: { { Reason: string, Rule: Types.FacingRule, Target: Body? } } = {}
+local given: { { Reason: string, Rule: Types.FacingRule, Target: Body?, Towards: Vector3? } } = {}
 
 function Facing.pop(reason: string)
 	for i = #given, 1, -1 do
@@ -47,10 +48,11 @@ function Facing.pop(reason: string)
 	end
 end
 
--- For what isn't a move: emotes, scenes, carried props. The last one pushed counts.
-function Facing.push(reason: string, rule: Types.FacingRule, target: Body?)
+-- For what isn't a move: emotes, scenes, carried props. The last one pushed counts. towards: with the rule Free, turn that way
+-- first.
+function Facing.push(reason: string, rule: Types.FacingRule, target: Body?, towards: Vector3?)
 	Facing.pop(reason)
-	table.insert(given, { Reason = reason, Rule = rule, Target = target })
+	table.insert(given, { Reason = reason, Rule = rule, Target = target, Towards = towards })
 end
 
 -- Where an attack goes now: the camera, or with the lock off the best enemy near the stick or the camera.
@@ -157,7 +159,16 @@ function Facing.step(dt: number)
 	current = key
 
 	if mode == "Free" then
-		state = Turning.new(yawOf(own.Root.CFrame.LookVector) or state.Yaw)
+		local last = given[#given]
+		local goal = last and last.Towards and yawOf(last.Towards)
+		if goal then
+			if fresh then
+				Turning.ease(state, goal, FREE_TURN)
+			end
+			follow(goal, nil, dt)
+		else
+			state = Turning.new(yawOf(own.Root.CFrame.LookVector) or state.Yaw)
+		end
 	elseif mode == "Camera" or mode == "Attack" or mode == "Target" or mode == "Path" then
 		local goal: number? = cameraYaw
 		if mode == "Attack" then

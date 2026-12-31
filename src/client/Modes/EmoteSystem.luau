@@ -8,6 +8,8 @@
 local RunService = game:GetService("RunService")
 
 local Bodies = require("../Bodies")
+local Camera = require("../View/Camera")
+local Characters = require("../Characters")
 local ClientState = require("./ClientState")
 local ClientTypes = require("../ClientTypes")
 local Events = require("../Events")
@@ -60,12 +62,20 @@ end
 local function begin(body: Body, id: string, place: number): (() -> ())?
 	if id == "Win" then
 		return MovePlayer.emote(body, id) or MovePlayer.emote(body, id, { Pose = "Win" })
+	elseif id == "Lose" then
+		return MovePlayer.emote(body, id) or MovePlayer.emote(body, id, SharedEmotes.Resign)
 	elseif place > 1 then
 		return MovePlayer.emote(body, id, Joined.Others[id] or SharedEmotes[id])
 	elseif Joined.First[id] and isMet(body, id) then
 		return MovePlayer.emote(body, id, Joined.First[id])
 	end
 	return MovePlayer.emote(body, id) or MovePlayer.emote(body, id, SharedEmotes[id])
+end
+
+local function facesCamera(body: Body, id: string?): boolean
+	local own: ClientTypes.Emotes? = Characters.part(body.Character.Id, "Emotes")
+	local emote = id and own and own[id]
+	return emote ~= nil and emote.FacesCamera == true
 end
 
 local function changed(body: Body)
@@ -75,7 +85,11 @@ local function changed(body: Body)
 	if ends then
 		stops[body] = ends
 		if body.IsLocal then
-			Facing.push(FACING, "Free") -- look at oneself from all sides
+			-- Look at oneself from all sides.
+			Facing.push(FACING, "Free", nil, if facesCamera(body, id) then -Camera.look() else nil)
+			if id == "Lose" then
+				Camera.turn(-body.Root.CFrame.LookVector) -- whoever has won is on that side, too
+			end
 		end
 	end
 end

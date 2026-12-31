@@ -16,6 +16,7 @@ local Now = require("./Shared/Now")
 local Settings = require("../Modes/Settings")
 local Shape = require("./Kit/Shape")
 local ShiftLock = require("../Control/ShiftLock")
+local SkillShuffle = require("./Shared/SkillShuffle")
 local SkillTile = require("./Shared/SkillTile")
 local TouchButton = require("./Shared/TouchButton")
 local TouchPlan = require("./Shared/TouchPlan")
@@ -85,12 +86,19 @@ function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 			Motion.shake(own.Block, UDim2.new())
 		end
 	end)
+	local shuffle = SkillShuffle.new(function(name)
+		return tiles[name]
+	end, function(name)
+		local at = buttons[name].Button.Position
+		return Vector2.new(at.X.Offset, at.Y.Offset)
+	end)
 	return function()
 		local vitals = Vitals.read()
 		local character = Characters.get(vitals.Character)
 		for name, index in SKILLS do
 			tiles[name]:show(character, vitals.Slots[index], false)
 		end
+		shuffle(vitals)
 		tiles.Special:show(character, vitals.Special, false)
 		buttons.Awaken.Button.Visible = vitals.Awaken.Ready or vitals.Awaken.DomainReady
 		buttons.Lock:light(ShiftLock.isOn())

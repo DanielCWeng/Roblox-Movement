@@ -144,12 +144,18 @@ function Walker:falls(high: number, spot: Spot): boolean
 	return hit ~= nil and hit.Position.Y < spot.Y + 0.6
 end
 
+-- Nothing over the head on the way straight up to this height: a ceiling is thinner than the steps one looks in.
+function Walker:rises(spot: Spot, high: number): boolean
+	local head = Vector3.new(spot.X, spot.Y + 3, spot.Z)
+	return self.space:Raycast(head, Vector3.new(0, high + 3 - head.Y, 0), self.rays) == nil
+end
+
 function Walker:passes(a: Spot, b: Spot): boolean
 	local up = b.Y - a.Y
 	local high = math.max(a.Y, b.Y)
 	if up > CLIMB then
 		return false
-	elseif up > STAIR and not self:free(a.X, high, a.Z) then
+	elseif up > STAIR and not (self:rises(a, high) and self:free(a.X, high, a.Z)) then
 		return false
 	elseif up < -STAIR and not (self:free(b.X, high, b.Z) and self:falls(high, b)) then
 		return false
@@ -229,6 +235,8 @@ function Walker:leaps(a: Spot, b: Spot): boolean
 	end
 	local high = math.max(a.Y, b.Y)
 	if up < -STAIR and not self:falls(high, b) then
+		return false
+	elseif up > STAIR and not self:rises(a, high) then
 		return false
 	end
 	for _, over in LEAP.Arcs do

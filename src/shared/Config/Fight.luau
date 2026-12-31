@@ -43,6 +43,9 @@ Fight.Statuses = {
 	Slowed = { Seconds = 2, SpeedMultiplier = 0.7 },
 	Misfire = { Seconds = 6, CooldownSeconds = 3 }, -- the next skill slips out of their hands
 	Traded = { Seconds = 5 }, -- one skill slot is locked. Never M1, dash or block.
+	-- The four skills lie on each other's buttons. Whoever has switched that off (Settings, Shuffles) keeps them where they are,
+	-- but they rest for RestSeconds.
+	Shuffled = { Seconds = 3.5, RestSeconds = 1.4 },
 }
 
 Fight.Domain = {
@@ -120,6 +123,7 @@ Fight.Cuts = {
 	EverySeconds = 40, -- for each player, whatever cut it is
 	SameEverySeconds = 100,
 	AloneStuds = 35, -- a third fighter this close: no cut
+	OtherVictoryShare = 0.3, -- of the duels won by somebody who has two pictures for it
 	ClashFrames = 6, -- both blows within so many frames
 	ClashMostFrames = 60, -- slow moves don't clash
 	ClashStuds = 11,

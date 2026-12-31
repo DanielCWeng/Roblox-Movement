@@ -338,6 +338,7 @@ Words.Difficulty = "Hard to play"
 Words.ChangeCharacter = "Change character"
 Words.PressToAwaken = "Awaken!"
 Words.PressForDomain = "Domain!"
+Words.PressForUltimate = "Finish!" -- for who has a last blow instead of a domain
 Words.Stats = { Health = "Health", Speed = "Speed", Punches = "4 punches", Skills = "4 skills" }
 Words.ChooseHint = "Changes at once. Your things stay yours."
 Words.Domain = "Inside"

@@ -6,6 +6,7 @@
 ]]
 
 local Box = require("../Kit/Box")
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local KeyCap = require("../Kit/KeyCap")
 local Look = require("../Kit/Look")
 local Make = require("../Kit/Make")
@@ -128,7 +129,12 @@ function EvalBar.show(self: any, vitals: Vitals.Vitals, longest: number)
 		self.Fill.Visible = not points
 		self.Text.Visible = not points
 	end
-	self.Caption.Text = if awaken.Awake then Words.PressForDomain else Words.PressToAwaken
+	if ready then
+		local another = if Characters.get(vitals.Character).Ultimate
+			then Words.PressForUltimate
+			else Words.PressForDomain
+		self.Caption.Text = if awaken.Awake then another else Words.PressToAwaken
+	end
 	if points then
 		for i, square in self.Squares do
 			square.Visible = i <= vitals.Score

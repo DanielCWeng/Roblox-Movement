@@ -7,6 +7,7 @@
 local Box = require("./Box")
 local Look = require("./Look")
 local Make = require("./Make")
+local Numbers = require("./Numbers")
 local Theme = require("./Theme")
 
 export type HealthBar = {
@@ -71,6 +72,7 @@ function HealthBar.new(
 		Pale = 1,
 		Since = 0,
 		Low = nil,
+		Says = nil,
 	}, HealthBar) :: any
 end
 
@@ -82,13 +84,18 @@ function HealthBar.show(self: any, health: number, max: number, dt: number)
 		end
 		self.Share = share
 		self.Full.Size = UDim2.fromScale(share, 1)
-		if self.Number then
-			self.Number.Text = tostring(math.ceil(health))
-		end
 		local low = share < LOW
 		if low ~= self.Low then
 			self.Low = low
 			self.Full.BackgroundColor3 = Theme.color(if low then "Flag" else "Mint")
+		end
+	end
+	if self.Number then
+		local says = Numbers.write(math.ceil(health))
+		if says ~= self.Says then
+			self.Says = says
+			self.Number.Text = says
+			self.Number.TextColor3 = Theme.color(if Numbers.areWrong() then "Brass" else "Ivory")
 		end
 	end
 	self.Since += dt

@@ -180,6 +180,23 @@ function Props.emptyCape(isHot: boolean?): Empty
 	}
 end
 
+-- What champions have on their heads, in stories. Pivot in the middle of its rim.
+function Props.crown(): Model
+	local parts =
+		{ Build.disc(1.02, 0.24, CFrame.identity, Look.Brass), Build.disc(0.9, 0.26, at(0, 0.01, 0), Look.Fir) }
+	for i = 0, 5 do
+		local turned = turn(0, i * 60, 0)
+		local size = Vector3.new(0.3, if i % 2 == 0 then 0.5 else 0.36, 0.1)
+		table.insert(parts, Build.part("Block", size, turned * at(0, 0.28, -0.47), Look.Brass))
+		local stone = turned * at(0, 0.3 + size.Y / 2, -0.47)
+		table.insert(
+			parts,
+			Build.part("Ball", Vector3.one * 0.17, stone, Look.Ember, { Material = Enum.Material.Neon })
+		)
+	end
+	return Build.model("Crown", parts)
+end
+
 -- Dark glasses. Pivot between the lenses, which look to -z. wide: from hinge to hinge.
 function Props.glasses(wide: number): Model
 	local parts = {}

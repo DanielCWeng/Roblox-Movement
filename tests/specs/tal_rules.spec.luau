@@ -1,10 +1,34 @@
 -- Tal's own pure rules: the row of pieces he gives away.
 local GiftRow = require("../../src/shared/Core/GiftRow")
 local Tal = require("../../src/shared/Characters/Tal")
+local WrongNumbers = require("../../src/shared/Core/WrongNumbers")
 
 local RULES = Tal.Passive.Params
 
 return function(T)
+	T.describe("Tal: the numbers in his forest", function()
+		T.it("are never true, never below nothing and never far off", function()
+			for number = 0, 160 do
+				for round = 0, 24 do
+					local says = WrongNumbers.of(number, round * WrongNumbers.Seconds + 0.01)
+					T.truthy(says ~= number, `{number} said the truth`)
+					T.truthy(
+						says >= 0 and math.abs(says - number) <= math.max(1, number * 0.35 + 0.5),
+						`{number} said {says}`
+					)
+				end
+			end
+		end)
+		T.it("change now and then, not in every frame", function()
+			local seen, changes = nil, 0
+			for tick = 0, 540 do
+				local says = WrongNumbers.of(70, tick / 60)
+				changes += if seen and seen ~= says then 1 else 0
+				seen = says
+			end
+			T.truthy(changes >= 6 and changes <= 10, `{changes} changes in 9 s`)
+		end)
+	end)
 	T.describe("Tal: his row", function()
 		T.it("goes from left to right, and what is away counts", function()
 			local row = GiftRow.new(RULES.Row)

@@ -218,6 +218,29 @@ function Look.opens(body: ClientTypes.Body, open: number)
 	body.Model:SetAttribute("Open", open)
 end
 
+-- He isn't in his cape, and the cape isn't there either. Keep is called in every picture, Give brings back what was to be seen before.
+function Look.hide(body: ClientTypes.Body): { Keep: () -> (), Give: () -> () }
+	local before: { [BasePart]: number } = {}
+	for _, item in body.Model:GetDescendants() do
+		if item:IsA("BasePart") then
+			before[item] = item.LocalTransparencyModifier
+		end
+	end
+	return {
+		Keep = function()
+			for part in before do
+				part.LocalTransparencyModifier = 1
+			end
+		end,
+		Give = function()
+			for part, clear in before do
+				part.LocalTransparencyModifier = clear
+			end
+			table.clear(before)
+		end,
+	}
+end
+
 -- A ring on the floor that opens with a blow.
 function Look.lands(at: Vector3, radius: number)
 	Fx.ring(Fx.down(at + Vector3.new(0, 0.4, 0)), radius * 2.2, 0.28, Look.Paper)

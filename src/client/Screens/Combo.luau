@@ -6,6 +6,7 @@ local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
 local Now = require("./Shared/Now")
+local Numbers = require("./Kit/Numbers")
 local Shape = require("./Kit/Shape")
 local Theme = require("./Kit/Theme")
 local Vitals = require("../Vitals")
@@ -47,7 +48,7 @@ function Combo.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape): 
 		if hits >= FROM then
 			number.Text = tostring(hits)
 			number.TextColor3 = Theme.color(if hits >= BRASS_FROM then "Brass" else "Ivory")
-			below.Text = `{Words.Hits}  {math.floor(combo.Damage + 0.5)}`
+			below.Text = `{Words.Hits}  {Numbers.write(math.floor(combo.Damage + 0.5))}`
 			Motion.pop(scale, 1.5)
 		end
 		frame.Visible = hits >= FROM

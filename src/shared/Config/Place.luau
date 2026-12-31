@@ -160,7 +160,7 @@ Place.Express = {
 	Speed = 90,
 	Damage = 25,
 	Launch = { Distance = 40, Height = 14 },
-	Stations = { { 199, 152 }, { 199, -144 }, { -199, 142 }, { -199, -144 } }, -- on the side nearer to the Board
+	Stations = { { 199, 178 }, { 199, -126 }, { -199, 126 }, { -199, -144 } }, -- on the side nearer to the Board, beside the doors
 	Bridge = 32, -- over each stop, from roof to roof: feet up there
 }
 

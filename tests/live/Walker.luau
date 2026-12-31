@@ -73,8 +73,10 @@ function Walker.eye(machine: any): any
 	return self
 end
 
-function Walker.new(machine: any): any
+-- counts: is this place (a body over a floor) one anybody could be at? The others aren't looked at.
+function Walker.new(machine: any, counts: ((any) -> boolean)?): any
 	local self = Walker.eye(machine)
+	self.counts = counts
 	self:survey()
 	self:join()
 	return self
@@ -111,7 +113,8 @@ function Walker:survey()
 					break
 				end
 				local y = hit.Position.Y
-				if hit.Normal.Y > WALKABLE and self:free(x, y, z) then
+				local counts = not self.counts or self.counts(Vector3.new(x, y + 3, z))
+				if counts and hit.Normal.Y > WALKABLE and self:free(x, y, z) then
 					local spot: Spot = { X = x, Y = y, Z = z, I = i, K = k, Part = hit.Instance, Out = {}, Into = {} }
 					table.insert(column, spot)
 					table.insert(self.spots, spot)

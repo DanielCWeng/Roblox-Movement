@@ -97,7 +97,7 @@ local cameras: { any } = {
 	{ name = "street5", from = { -300, 7, 212 }, to = { 200, 6, 211 }, fov = 70 },
 	{ name = "street6", from = { 180, 7, -324 }, to = { -200, 6, -322 }, fov = 70 },
 	{ name = "tunnel", from = { 200, 7, 280 }, to = { 214, 10, 338 }, fov = 75 },
-	{ name = "stop", from = { 200, 7, 190 }, to = { 212, 14, 140 }, fov = 75 },
+	{ name = "stop", from = { 200, 7, 222 }, to = { 212, 14, 172 }, fov = 75 },
 }
 
 -- Every house of the outer ring: from the street before it, from behind (`-back`), from within (`-inside`) and on its roof

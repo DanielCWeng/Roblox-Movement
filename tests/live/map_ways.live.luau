@@ -40,7 +40,10 @@ return function(T: any)
 		breaks.smash({ breaks.named("LooseBoards") }, Vector3.zero, 1, nil)
 	end)
 	arena:frames(5) -- they come off with the next step
-	local walker = Walker.new(arena.server)
+	-- Over the ceilings of the subway there is nothing: RescueSystem has whoever slips out there back in a room at once.
+	local walker = Walker.new(arena.server, function(at)
+		return at.Y > -Place.Table.Depth or underground.at(at, Place.Rescue.Slack) ~= nil
+	end)
 	local board = walker:at(6, 6)
 	walker:explore(board)
 
@@ -85,16 +88,10 @@ return function(T: any)
 		end
 	end)
 
-	-- Over the ceilings of the subway there is nothing: RescueSystem has whoever slips out there back in a room at once.
-	local function rescued(spot: any): boolean
-		local at = Vector3.new(spot.X, spot.Y + 3, spot.Z)
-		return at.Y <= -Place.Table.Depth and underground.at(at, Place.Rescue.Slack) == nil
-	end
-
 	T.it("nobody can get stuck", function()
 		local wrong = {}
 		for _, spot in walker.spots do
-			if spot.Reached and not spot.Back and not rescued(spot) and not walker:escapes(spot) then
+			if spot.Reached and not spot.Back and not walker:escapes(spot) then
 				table.insert(wrong, `{spot.X}, {spot.Y}, {spot.Z} on {spot.Part:GetFullName()}`)
 			end
 		end

@@ -11,6 +11,7 @@ local Look = require("../Look")
 local Paper = require("../../../Fx/Paper")
 local Pool = require("../../../Fx/Pool")
 local Shout = require("../../../Fx/Shout")
+local Timeline = require("../../../Fx/Timeline")
 
 type Cue = ClientTypes.Cue
 
@@ -114,14 +115,15 @@ local function mess(cue: Cue)
 		)
 	end
 	local hop = Vector3.new(from.X, floor + 1, from.Z)
-	-- Not in the cue's maid: the bread lies there long after the move is over.
+	-- Not in the cue's maid and not by its body's clock: the bread lies there long after the move is over, and
+	-- the clock of somebody who has left no longer runs.
 	local stop: (() -> ())?
-	stop = Hands.draw(cue.Body, math.ceil(seconds * 60), function(frame)
+	stop = Timeline.add(seconds, function(t)
 		if stop and not cue.Body.Model.Parent then
 			stop() -- whoever dropped it has left
 			return
 		end
-		local now = frame / 60
+		local now = t * seconds
 		for _, bit in bits do
 			local u = math.clamp((now - bit.Delay) / (ROLLS - 0.14), 0, 1)
 			if u >= 1 and now < seconds - LEAVES then

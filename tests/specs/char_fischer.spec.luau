@@ -31,7 +31,7 @@ return function(T)
 				local bishop, rook = Fischer.Styles.Bishop.M1, Fischer.Styles.Rook.M1
 				T.truthy(rook.StartupAdd > 0)
 				T.truthy(rook.Guard > bishop.Guard)
-				T.truthy(Shapes.reach(rook.Shape) > Shapes.reach(bishop.Shape) + 0.5)
+				T.truthy(Shapes.reach(rook.Shape) >= Shapes.reach(bishop.Shape) + 1)
 				T.eq(Punches.get(Fischer, "M1_4:Rook").Hit.Shape.Kind, "Sphere")
 				T.eq(Punches.get(Fischer, "M1_4:Bishop").Hit.Shape.Kind, "Box")
 				for slot = 1, 2 do

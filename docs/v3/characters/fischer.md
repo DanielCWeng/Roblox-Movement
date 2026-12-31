@@ -69,7 +69,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 32 | 12 | The swap takes two frames right after a hit. The slam needs every one that is left. |
 <!-- /numbers -->
 
-M1s with the Rook: +2 frames wind-up, reach 10 instead of 9, guard 12 instead of 8, and the last one hits everybody within 8.5 studs around him.
+M1s with the Rook: +2 frames wind-up, reach 10.5 instead of 9.5, guard 12 instead of 8, and the last one hits everybody within 8.5 studs around him.
 
 ## The moves
 

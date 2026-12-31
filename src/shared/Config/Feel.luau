@@ -298,6 +298,12 @@ Feel.MoveBudget = {
 		FloorStuds = 2.6, -- the lowest point of a jump on the spot is seldom seen: this near was on the floor
 		WallStuds = 3,
 	},
+	-- In the air and not coming down: nobody we haven't lifted stays up for long. A flight with both jumps takes under a second.
+	Hang = {
+		Seconds = 4,
+		DropStuds = 6, -- whoever has fallen this far is falling
+		NewsSeconds = 0.25, -- without news of the body for longer, the time doesn't count
+	},
 }
 
 Feel.Camera = {

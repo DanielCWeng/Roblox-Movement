@@ -220,16 +220,47 @@ return function(T: any)
 		end)
 	end)
 
-	T.it("a body that really cheats is put back", function()
-		local duel = Duel.new({ ping = 0.08, distance = 200 })
-		local a = duel.a
-		duel:run(0.5)
-		a.player:stand(roblox.Vector3.new(0, 3, 0))
-		local root = a.player:root()
+	T.describe("a body that really cheats", function()
 		local Parts = require("../../tools/viewer/lib/Parts")
-		Parts.move(root, roblox.CFrame.new(0, 3, 150))
-		duel:run(1.5)
-		T.truthy(corrections(a) > 0, "nobody noticed")
-		T.truthy(math.abs(a.own[#a.own].at.Z) < 40, "still there")
+
+		-- A client that writes its own place in every frame, whatever the server says.
+		local function insists(seconds: number, place: (t: number) -> any): any
+			local duel = Duel.new({ ping = 0.08, distance = 200 })
+			local a = duel.a
+			duel:run(0.5)
+			a.player:stand(roblox.Vector3.new(0, 3, 0))
+			local root = a.player:root()
+			for i = 1, math.round(seconds / FRAME / 2) do
+				Parts.move(root, place(i * 2 * FRAME))
+				root.AssemblyLinearVelocity = roblox.Vector3.zero
+				duel:run(2 * FRAME)
+			end
+			return a
+		end
+
+		T.it("is put back", function()
+			local duel = Duel.new({ ping = 0.08, distance = 200 })
+			local a = duel.a
+			duel:run(0.5)
+			a.player:stand(roblox.Vector3.new(0, 3, 0))
+			Parts.move(a.player:root(), roblox.CFrame.new(0, 3, 150))
+			duel:run(1.5)
+			T.truthy(corrections(a) > 0, "nobody noticed")
+			T.truthy(math.abs(a.own[#a.own].at.Z) < 40, "still there")
+		end)
+
+		T.it("and again, if it doesn't listen", function()
+			local a = insists(3, function()
+				return roblox.CFrame.new(0, 3, 150)
+			end)
+			T.truthy(corrections(a) >= 3, `put back only {corrections(a)} times`)
+		end)
+
+		T.it("can't stay in the air", function()
+			local a = insists(5.5, function(t)
+				return roblox.CFrame.new(math.sin(t) * 8, 8, 0)
+			end)
+			T.truthy(corrections(a) >= 1, "it flies about and nobody minds")
+		end)
 	end)
 end

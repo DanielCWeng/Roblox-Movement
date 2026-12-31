@@ -123,7 +123,7 @@ they land within 5 frames of it. A clap starts the beat anew: whoever claps well
 
 - **The other one fights along.** One plain blow every 2.6 s with a wind-up of 28 frames, a kick from near, a card from afar. Nothing she
   does alone ends a string or knocks anybody down.
-- **Two bars.** Over each of them is a small bar of 32. A blow on the one you steer costs their health all of it, a blow on the other one half. At nothing she sits down for 6 s, a
+- **Two bars.** Over each of them is a small bar of 32. A blow on the one you steer costs their health nearly all of it (95 %), a blow on the other one half. At nothing she sits down for 6 s, a
   countdown over her, and the other one gets her up with 60 %. If the one you steer goes down, you are the other one from now on. **If both are down, the awakening is over.**
 - **Perfect turns.** Eight lamps. Each blow that comes from the *other* sister than the last one lights a lamp. With all eight lit, the next
   big hit is **Perfect Turns**: one throws them up, the other is already there, and the last one is for both. 34 damage. Both players see the lamps.

@@ -53,6 +53,13 @@ function Habits.step(fighter: Fighter, dt: number)
 	then
 		return
 	elseif
+		lies
+		and distance < KNIGHTS_WITHIN
+		and feelsLike(KNIGHTS_PER_SECOND)
+		and Driver.use(fighter, "TwoKnights")
+	then
+		return
+	elseif
 		target.Guard.blocking
 		and distance < MOOS_WITHIN
 		and feelsLike(MOOS_PER_SECOND)

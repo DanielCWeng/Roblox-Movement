@@ -338,7 +338,7 @@ return Types.character({
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, KeepsString = true, Shake = "Light" },
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 30, Parryable = false, KeepsString = true, Shake = "Light" },
 				{
-					Damage = 9,
+					Damage = 8,
 					Down = 48,
 					Stop = 9,
 					Guard = 45,
@@ -364,7 +364,7 @@ return Types.character({
 			Hits = {
 				{ Damage = 4, Stun = 40, Stop = 4, Guard = 40, Parryable = false, Shake = "Light" },
 				{
-					Damage = 14,
+					Damage = 12,
 					Down = 60,
 					Stop = 11,
 					Guard = 20,
@@ -397,7 +397,7 @@ return Types.character({
 			Recovery = 16,
 			Cooldown = 17,
 			Hit = {
-				Damage = 12,
+				Damage = 11,
 				Down = 54,
 				Stop = 7,
 				Launch = { Distance = 12, Height = 5 },
@@ -428,7 +428,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 13,
 			Hit = {
-				Damage = 18,
+				Damage = 17,
 				Down = 58,
 				Stop = 13,
 				Guard = 60,

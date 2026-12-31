@@ -67,17 +67,17 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | In the Saddle 1 | **Headbutt** `Headbutt` | 20 / 12 / 20 | 14 | down 52, 20 away, 7 up | block, guard 45 | 10 s | armour 8 to 32 (1 hits); moves 22; finisher |
 | R | **Hop On** `HopOn` | 16 / 2 / 4 | - | - | - | 3 s | - |
 | awake 1 | **Stampede** `Stampede` | 32 / 44 / 14 | 4 + 16 | down 58, 24 away, 11 up | block, guard 90, no parry | 15 s | moves 40; finisher |
-| awake 2 | **All Together Now** `HerdMoo` | 20 / 46 / 14 | 4 + 4 + 9 | down 48, 22 away, 8 up | block, guard 105, no parry | 14 s | finisher |
-| awake 3 | **Four Knights** `FourKnights` | 16 / 36 / 10 | 4 + 14 | down 60, 3 away, 14 up | block, guard 60, no parry | 14 s | finisher |
-| awake 4 | **A Round for Everybody** `MilkRound` | 26 / 8 / 16 | 12 | down 54, 12 away, 5 up | can't block | 17 s | - |
-| awake R | **Over the Moon** `OverTheMoon` | 18 / 52 / 20 | 18 | down 58, 12 away, 9 up | block, guard 60, no parry | 13 s | i-frames 22 to 52; moves 34; finisher |
+| awake 2 | **All Together Now** `HerdMoo` | 20 / 46 / 14 | 4 + 4 + 8 | down 48, 22 away, 8 up | block, guard 105, no parry | 14 s | finisher |
+| awake 3 | **Four Knights** `FourKnights` | 16 / 36 / 10 | 4 + 12 | down 60, 3 away, 14 up | block, guard 60, no parry | 14 s | finisher |
+| awake 4 | **A Round for Everybody** `MilkRound` | 26 / 8 / 16 | 11 | down 54, 12 away, 5 up | can't block | 17 s | - |
+| awake R | **Over the Moon** `OverTheMoon` | 18 / 52 / 20 | 17 | down 58, 12 away, 9 up | block, guard 60, no parry | 13 s | i-frames 22 to 52; moves 34; finisher |
 | follow-up | **Hop Off** `HopOff` | 9 / 6 / 6 | 5 | stun 46, pushed 4 | block, guard 20, no parry | 3 s | - |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > The Cow | 23 | 7 | She comes from behind you, so whistle the moment the third punch lands. A wall makes it better. |
 | You go ahead | Hop Off > M1 > M1 > M1 > M1 | 19 | 12 | Get off right in front of them. The cow holds them for you. |
-| Awakened | M1 > M1 > M1 > All Together Now | 27 | 7 | They all moo three times, and the last one is the one they'll remember. |
+| Awakened | M1 > M1 > M1 > All Together Now | 26 | 7 | They all moo three times, and the last one is the one they'll remember. |
 <!-- /numbers -->
 
 ## The saddle

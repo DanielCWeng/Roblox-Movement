@@ -16,14 +16,14 @@ local Saddle = require("./Saddle")
 type Fighter = FightTypes.Fighter
 
 local GETS_ON_FROM = 18 -- studs
-local GETS_ON_PER_SECOND = 0.5
+local GETS_ON_PER_SECOND = 0.8
 local GETS_OFF_WITHIN = 14 -- studs, and with the other one before her
 local GETS_OFF_PER_SECOND = 1.6
 local BEFORE_HER = 0.8 -- of 1: straight ahead
 local MOOS_WITHIN = 9 -- studs
 local MOOS_PER_SECOND = 1.5 -- at somebody who hides behind a block
-local KNIGHTS_WITHIN = 7 -- studs, of somebody who is about to get up between them
-local KNIGHTS_PER_SECOND = 1
+local KNIGHTS_WITHIN = 14 -- studs, of somebody who is about to get up between them
+local KNIGHTS_PER_SECOND = 2.5
 local DRINKS_UNDER = 0.75 -- of her health
 local DRINKS_FROM = 20 -- studs, or while the other one lies there
 local DRINKS_PER_SECOND = 1.5

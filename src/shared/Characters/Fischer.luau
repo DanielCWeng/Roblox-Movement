@@ -93,7 +93,7 @@ return Types.character({
 			Recovery = 16,
 			Cooldown = 12,
 			Hit = {
-				Damage = 11,
+				Damage = 9,
 				Stun = 44,
 				Stop = 9,
 				Guard = 28,
@@ -117,14 +117,14 @@ return Types.character({
 			Cooldown = 14,
 			Hits = {
 				{
-					Damage = 6,
+					Damage = 5,
 					Stun = 40,
 					Stop = 6,
 					Guard = 18,
 					Shape = { Kind = "Cone", Radius = 20, Degrees = 60, Height = 7 },
 				},
 				{
-					Damage = 8,
+					Damage = 7,
 					At = 10,
 					Down = 46,
 					Stop = 9,
@@ -182,7 +182,7 @@ return Types.character({
 			Recovery = 20,
 			Cooldown = 15,
 			Hit = {
-				Damage = 11,
+				Damage = 10,
 				Down = 46,
 				Stop = 12,
 				BreaksGuard = true,
@@ -205,7 +205,7 @@ return Types.character({
 			Cooldown = 16,
 			Family = "Projectile",
 			Hit = {
-				Damage = 11,
+				Damage = 9,
 				Stun = 50,
 				Stop = 10,
 				Guard = 35,

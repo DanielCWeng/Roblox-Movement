@@ -35,16 +35,16 @@ great friend is a king far too big for any board. Never sad, never sarcastic, ne
 ## Numbers
 
 <!-- numbers -->
-**102 health, walks 17, sprints 27, difficulty 3 of 5.** Frames at 60 per second.
+**94 health, walks 17, sprints 27, difficulty 3 of 5.** Frames at 60 per second.
 
 M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 4 · 15/4/24, 4
 
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
 | 1 | **Pawn Storm** `PawnStorm` | 16 / 1 / 12 | 2 | Slowed | block, guard 5 | 17 s | - |
-| 2 | **Alien Gambit** `AlienGambit` | 20 / 1 / 14 | 11 | down 46, 10 away, 6 up | block, guard 35, no parry | 15 s | finisher |
+| 2 | **Alien Gambit** `AlienGambit` | 20 / 1 / 14 | 9 | down 46, 10 away, 6 up | block, guard 35, no parry | 15 s | finisher |
 | 3 | **Tractor Beam** `TractorBeam` | 18 / 24 / 10 | 3 | stun 52 | block, guard 15, no parry | 14 s | - |
-| 4 | **Loyal Knight** `LoyalKnight` | 14 / 1 / 10 | 4 + 4 + 8 | down 45, 10 away, 6 up | block, guard 54 | 20 s | - |
+| 4 | **Loyal Knight** `LoyalKnight` | 14 / 1 / 10 | 3 + 3 + 7 | down 45, 10 away, 6 up | block, guard 54 | 20 s | - |
 | R | **Bonjour** `Bonjour` | 6 / 72 / 8 | - | - | - | 10 s | - |
 | awake 1 | **Stomp!** `BigStomp` | 24 / 6 / 6 | 18 | down 55, 10 away, 6 up | block, guard 60, no parry | 8 s | finisher |
 | awake 2 | **Sweep!** `BigSweep` | 26 / 10 / 10 | 15 | down 50, 24 away, 6 up | block, guard 50, no parry | 10 s | - |

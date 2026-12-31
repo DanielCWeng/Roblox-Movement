@@ -10,7 +10,7 @@ return Types.character({
 	Tagline = "Good game! Mind the cow.",
 	Plays = "Has a cow. Rides it.",
 	Difficulty = 1,
-	Health = 106,
+	Health = 110,
 	Walk = 16,
 	Sprint = 26,
 	Colors = { Main = { 116, 186, 244 }, Accent = { 255, 178, 190 }, Ink = { 34, 30, 44 } },
@@ -34,6 +34,12 @@ return Types.character({
 	},
 	M1 = {
 		Hint = "On foot she swings the big bell. In the saddle the cow does it: slower, harder and a step farther out.",
+		Hits = {
+			[1] = { Startup = 11, Damage = 3, Stun = 36 },
+			[2] = { Startup = 11, Damage = 4, Stun = 38 },
+			[3] = { Startup = 12, Damage = 4, Stun = 42 },
+			[4] = { Startup = 15, Damage = 5 },
+		},
 	},
 	Styles = {
 		-- On foot there is no style: the bell. The saddle changes the punches, the first skill, R, and what her body can do.
@@ -109,9 +115,9 @@ return Types.character({
 			Recovery = 12,
 			Cooldown = 11,
 			Hits = {
-				{ Damage = 4, Stun = 40, Stop = 4, Guard = 30, Parryable = false, Shake = "Light" },
+				{ Damage = 5, Stun = 40, Stop = 4, Guard = 30, Parryable = false, Shake = "Light" },
 				{
-					Damage = 9,
+					Damage = 10,
 					Down = 50,
 					Stop = 9,
 					Guard = 20,
@@ -175,7 +181,7 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 11,
 			Hit = {
-				Damage = 6,
+				Damage = 7,
 				Stun = 32,
 				Stop = 5,
 				Guard = 30,

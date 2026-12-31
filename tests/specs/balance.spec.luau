@@ -20,22 +20,23 @@ local WORTH = {
 	Tal = { SmallPresent = 8, Vanish = 9, Stare = 11, ComeBack = 8 },
 	Gukesh = { LongLine = 10, FiveDeep = 13, KingGoes = 12, EyesClosed = 10, ThreeAhead = 11 },
 	Botez = { SoundCheck = 11, Clap = 2 },
-	Anna = { MilkBreak = 9, HopOn = 3 },
+	Anna = { TwoKnights = 8, MilkBreak = 9, HopOn = 3 }, -- a jump is enough against her knights
 	Pigeon = { KnockThemOver = 13, Mess = 11, TakeOff = 11, Strut = 6 },
 }
--- Passives and speed, as a share on top. Magnus pays for his health: slower on foot, slower fists, bigger body.
+-- Passives and speed, as a share on top, set by what 198 fights of tests/stress/fights said on 31-12. Magnus pays for his health:
+-- slower on foot, slower fists, bigger body. Fischer has a second set of skills behind every swap.
 local EXTRA = {
 	Gotham = 0.03,
-	Witty = 0.08,
+	Witty = 0.18,
 	Magnus = -0.08,
-	Hikaru = 0.1,
-	Fischer = 0.1,
+	Hikaru = 0.16,
+	Fischer = 0.22,
 	Niemann = 0.05,
 	Polgar = 0.06,
 	Tal = 0.07,
 	Gukesh = 0.03,
 	Botez = 0.08,
-	Anna = 0.05,
+	Anna = -0.05,
 	Pigeon = 0.07,
 }
 

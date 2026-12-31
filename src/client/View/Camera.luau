@@ -18,6 +18,7 @@ local Camera = {}
 
 local look = Vector3.new(0, 0, -1) -- the player's own direction, also while a scene has the camera
 local distance = Rules.Distance
+local returning = false -- on the way back out from in front of a wall
 local focus = Vector3.zero
 local own = CFrame.identity -- the finished view without shake
 local taker: string? = nil
@@ -170,14 +171,23 @@ local function round(from: Vector3, to: CFrame, u: number): Vector3
 	return to.RightVector * push * math.sin(u * math.pi)
 end
 
+-- The part of the way back out from in front of a wall that one frame takes.
+local function ease(dt: number): number
+	return 1 - math.exp(-Rules.WallEaseSharpness * dt)
+end
+
 -- Reads what Roblox's camera has done. Returns where it looks from and at, or nil while somebody else has the camera.
-function Camera.read(): (Vector3?, Vector3)
+function Camera.read(dt: number): (Vector3?, Vector3)
 	if taker then
 		return nil, look
 	end
 	local camera = workspace.CurrentCamera
 	focus = camera.Focus.Position
-	distance = (camera.CFrame.Position - focus).Magnitude
+	local wanted = (camera.CFrame.Position - focus).Magnitude
+	-- Roblox's camera leaps out again as soon as nothing solid is behind it. A wheel or a pinch never moves it that far at once.
+	returning = wanted > distance and (returning or (wanted - distance > Rules.WallLeapStuds and distance > 1))
+	distance = if returning then distance + (wanted - distance) * ease(dt) else wanted
+	returning = returning and wanted - distance > 0.05
 	look = turned or camera.CFrame.LookVector
 	turned = nil
 	return focus, look
@@ -191,7 +201,7 @@ function Camera.write(offset: Vector3, sprinting: boolean, dt: number)
 	end
 	local way = offset - look * distance
 	local free = Walls.behind(focus, way)
-	open = if free < open then free else open + (free - open) * (1 - math.exp(-Rules.WallEaseSharpness * dt))
+	open = if free < open then free else open + (free - open) * ease(dt)
 	local at = focus + way * open
 	own = CFrame.lookAt(at, at + look)
 	local fov = fieldOfView(sprinting, dt)

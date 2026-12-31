@@ -155,7 +155,7 @@ local function header(face: Frame, character: any, width: number, shape: Shape.S
 		}, { Paper = if i <= character.Difficulty then "Ebony" else "Rule" })
 	end
 	if width > 380 and not narrow then
-		Write.line(face, Words.Difficulty, {
+		Write.line(face, Words.Difficulty[character.Difficulty], {
 			TextSize = Look.Tiny,
 			TextColor3 = "Quiet",
 			Position = UDim2.fromOffset(110 + PAWNS * 22 + 10, if compact then 42 else 62),

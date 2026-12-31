@@ -23,7 +23,7 @@ local KICK_SECONDS = 0.25
 local body: ClientTypes.Body? = nil
 
 local function step(dt: number)
-	local focus, look = Camera.read()
+	local focus, look = Camera.read(dt)
 	ShiftLock.step()
 	local offset = Vector3.zero
 	if focus then

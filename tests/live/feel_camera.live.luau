@@ -88,6 +88,12 @@ return function(T: any)
 		T.truthy(behind() < far - 2, "back out in one leap")
 		duel:run(1)
 		T.near(behind(), far, 0.3, "glass is no wall")
+		for _, block in blocks do
+			block.Transparency = 1
+			block:SetAttribute("Hides", true)
+		end
+		duel:run(2 * FRAME)
+		T.truthy(behind() < 5, "the unseen body of a statue hides as well as a wall")
 		T.eq(duel:problems(), "")
 	end)
 

@@ -330,6 +330,7 @@ Feel.Camera = {
 	HeadFollowSharpness = 10,
 	WallRadius = 0.4,
 	WallEaseSharpness = 9, -- in front of a wall at once, back out again gently
+	WallLeapStuds = 1.5, -- a view that goes back by more than this in one frame comes from a wall, not from a wheel
 	GlassFrom = 0.25, -- transparency from which a part is no wall for the camera; Roblox's own one draws the line there too
 	SceneBlendSeconds = 0.35,
 	-- After a scene: a way home longer than this, or a turn wider than this, is a cut and not a flight.

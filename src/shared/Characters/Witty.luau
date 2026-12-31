@@ -10,7 +10,7 @@ return Types.character({
 	Tagline = "A full piece down. Perfect.",
 	Plays = "Summons fight for him.",
 	Difficulty = 3,
-	Health = 102,
+	Health = 94,
 	Colors = { Main = { 126, 217, 87 }, Accent = { 72, 78, 160 }, Ink = { 16, 26, 46 } },
 	Meter = "Eval",
 	SecondJump = {
@@ -125,7 +125,7 @@ return Types.character({
 			Cooldown = 15,
 			Family = "Summon",
 			Hit = {
-				Damage = 11,
+				Damage = 9,
 				Down = 46,
 				Stop = 10,
 				Guard = 35,
@@ -223,10 +223,10 @@ return Types.character({
 			Cooldown = 20,
 			Family = "Summon",
 			Hits = {
-				{ Damage = 4, Stun = 30, Stop = 4, Guard = 12 },
-				{ Damage = 4, Stun = 30, Stop = 4, Guard = 12 },
+				{ Damage = 3, Stun = 30, Stop = 4, Guard = 12 },
+				{ Damage = 3, Stun = 30, Stop = 4, Guard = 12 },
 				{
-					Damage = 8,
+					Damage = 7,
 					Down = 45,
 					Stop = 9,
 					Guard = 30,

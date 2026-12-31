@@ -54,14 +54,14 @@ Effects follow one rule: **black and white pieces** are the cow's voice, **turf 
 ## Numbers
 
 <!-- numbers -->
-**106 health, walks 16, sprints 26, difficulty 1 of 5.** Frames at 60 per second.
+**110 health, walks 16, sprints 26, difficulty 1 of 5.** Frames at 60 per second.
 
-M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 4 · 15/4/24, 4
+M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 4 · 12/3/12, 4 · 15/4/24, 5
 
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
-| 1 | **The Cow** `TheCow` | 20 / 4 / 12 | 4 + 9 | down 50, 15 away, 8 up | block, guard 50, no parry | 11 s | armour 3 to 20 (1 hits); finisher |
-| 2 | **Moo** `Moo` | 15 / 10 / 14 | 6 | stun 32, pushed 11 | block, guard 30, no parry | 11 s | - |
+| 1 | **The Cow** `TheCow` | 20 / 4 / 12 | 5 + 10 | down 50, 15 away, 8 up | block, guard 50, no parry | 11 s | armour 3 to 20 (1 hits); finisher |
+| 2 | **Moo** `Moo` | 15 / 10 / 14 | 7 | stun 32, pushed 11 | block, guard 30, no parry | 11 s | - |
 | 3 | **Two Knights** `TwoKnights` | 14 / 38 / 8 | 12 | stun 54 | block, guard 35, no parry | 14 s | finisher |
 | 4 | **Milk Break** `MilkBreak` | 20 / 6 / 10 | - | - | - | 20 s | - |
 | In the Saddle 1 | **Headbutt** `Headbutt` | 20 / 12 / 20 | 14 | down 52, 20 away, 7 up | block, guard 45 | 10 s | armour 8 to 32 (1 hits); moves 22; finisher |
@@ -75,9 +75,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > The Cow | 23 | 7 | Three punches, then the skill that ends it. |
-| You go ahead | Hop Off > M1 > M1 > M1 > M1 | 19 | 12 | Get off right in front of them. The cow holds them for you. |
-| Awakened | M1 > M1 > M1 > All Together Now | 26 | 7 | They all moo three times, and the last one is the one they'll remember. |
+| First one to learn | M1 > M1 > M1 > The Cow | 26 | 7 | Three punches, then the skill that ends it. |
+| You go ahead | Hop Off > M1 > M1 > M1 > M1 | 21 | 12 | Get off right in front of them. The cow holds them for you. |
+| Awakened | M1 > M1 > M1 > All Together Now | 27 | 7 | They all moo three times, and the last one is the one they'll remember. |
 <!-- /numbers -->
 
 ## The saddle

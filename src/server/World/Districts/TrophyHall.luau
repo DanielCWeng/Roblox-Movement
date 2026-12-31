@@ -114,7 +114,7 @@ local function cup(bench: Bench)
 			last = at
 		end
 	end
-	bench:disc(5, y, CFrame.new(0, y / 2, 0), "Brass", { Hidden = true, Name = "Body" })
+	bench:disc(5, y, CFrame.new(0, y / 2, 0), "Brass", { Hidden = true, Name = "Body" }):SetAttribute("Hides", true)
 	local shine = bench:ball(1, CFrame.new(0, y + 1.4, 0), "Lamp", { Drawn = true, Transparency = 1 })
 	Carpentry.light(shine, "Lamp", 1.2, 36)
 end

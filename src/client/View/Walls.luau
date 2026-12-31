@@ -1,7 +1,8 @@
 --!strict
 --[[
 	Walls: how far the view may go from the body before something solid stands in between. Roblox's camera keeps out of walls
-	by itself; what we add to it (shoulder, head, saddle) has to be asked again. What one can see through is no wall.
+	by itself; what we add to it (shoulder, head, saddle) has to be asked again. What one can see through is no wall, except the
+	unseen body of a statue (server/World/Standing), which Roblox's camera takes for glass.
 ]]
 
 local Bodies = require("../Bodies")
@@ -28,7 +29,7 @@ local function first(from: Vector3, way: Vector3, cast: Cast): RaycastResult?
 	for _ = 1, MOST_SKIPPED do
 		rays.FilterDescendantsInstances = ignored
 		local hit = cast(from, way)
-		if not hit or hit.Instance.Transparency < Rules.GlassFrom then
+		if not hit or hit.Instance.Transparency < Rules.GlassFrom or hit.Instance:GetAttribute("Hides") then
 			return hit
 		end
 		table.insert(ignored, hit.Instance)

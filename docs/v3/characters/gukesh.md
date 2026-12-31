@@ -55,16 +55,16 @@ only one who is folded together, and the only one with a pattern.
 ## Numbers
 
 <!-- numbers -->
-**102 health, walks 16.5, sprints 26.5, difficulty 4 of 5.** Frames at 60 per second.
+**106 health, walks 16.5, sprints 26.5, difficulty 4 of 5.** Frames at 60 per second.
 
-M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 3 · 15/4/24, 5
+M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 4 · 15/4/24, 5
 
 | Button | Move | Startup / active / recovery | Damage | On hit | Defence | Cooldown | Also |
 |---|---|---|---|---|---|---|---|
-| 1 | **The Long Line** `LongLine` | 16 / 13 / 13 | 8 | stun 46 | block, guard 18, no parry | 12 s | - |
+| 1 | **The Long Line** `LongLine` | 16 / 13 / 13 | 10 | stun 46 | block, guard 18, no parry | 12 s | - |
 | 2 | **Five Moves Deep** `FiveDeep` | 14 / 84 / 12 | - | - | - | 15 s | - |
 | 3 | **Eyes Closed** `EyesClosed` | 9 / 42 / 24 | - | - | - | 15 s | catches melee, area, summon |
-| 4 | **The King Goes First** `KingGoes` | 18 / 170 / 1 | 6 | stun 48 | block, guard 20, no parry | 14 s | - |
+| 4 | **The King Goes First** `KingGoes` | 18 / 170 / 1 | 8 | stun 48 | block, guard 20, no parry | 14 s | - |
 | R | **Three Moves Ahead** `ThreeAhead` | 14 / 2 / 12 | 13 | down 48, 3 away, 12 up | block, guard 30, no parry | 11 s | - |
 | awake 1 | **Every Line** `EveryLine` | 15 / 62 / 14 | 4 | stun 34 | block, guard 14, no parry | 12 s | - |
 | awake 2 | **To the Very End** `ToTheEnd` | 14 / 92 / 12 | - | - | - | 15 s | armour 8 to 106 (2 hits) |
@@ -72,18 +72,18 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 4 | **The King Walks On** `KingWalksOn` | 16 / 170 / 1 | 11 | down 50, 11 away, 7 up | block, guard 35, no parry | 13 s | - |
 | awake R | **Everybody's Next Three** `EverybodysThree` | 14 / 2 / 12 | 16 | down 52, 4 away, 14 up | block, guard 40, no parry | 12 s | - |
 | follow-up | **Already Seen (the answers)** `AllAnswers` | 10 / 8 / 11 | 18 | down 54, 17 away, 8 up | can't block | - | i-frames 1 to 18; moves 34; finisher |
-| follow-up | **Five Moves Deep (the blows)** `FiveBlows` | 9 / 34 / 18 | 4 × 2 + 4 | down 48, 13 away, 6 up | block, guard 36 | - | moves 28; finisher |
-| follow-up | **The King Goes First (go to him)** `KingHere` | 7 / 4 / 14 | 5 | stun 38 | block, guard 16 | - | - |
+| follow-up | **Five Moves Deep (the blows)** `FiveBlows` | 9 / 34 / 18 | 4 × 2.5 + 4 | down 48, 13 away, 6 up | block, guard 36 | - | moves 28; finisher |
+| follow-up | **The King Goes First (go to him)** `KingHere` | 7 / 4 / 14 | 6 | stun 38 | block, guard 16 | - | - |
 | follow-up | **The King Walks On (go to him)** `KingThere` | 6 / 4 / 14 | 8 | down 44, 12 away, 7 up | block, guard 24 | - | finisher |
 | follow-up | **To the Very End (the blows)** `SevenBlows` | 8 / 40 / 18 | 6 × 2 + 6 | down 56, 20 away, 8 up | block, guard 48 | - | moves 38; finisher |
 | follow-up | **Eyes Closed (the answer)** `TheAnswer` | 9 / 8 / 11 | 13 | down 46, 12 away, 6 up | can't block | - | i-frames 1 to 17; moves 26; finisher |
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 31 | 13 | Three punches, a skill that holds them, three more, and the skill that ends it. |
-| All in one line | The Long Line > M1 > M1 > M1 > M1 | 22 | 13 | Walk in while the squares go off. |
-| One more move | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 31 | 13 | Hold jump on the last punch: it goes up instead of away. |
-| The king first | The King Goes First (go to him) > M1 > M1 > M1 > The Long Line | 22 | 13 | Press 3 again the moment he meets somebody. |
+| First one to learn | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 35 | 13 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| All in one line | The Long Line > M1 > M1 > M1 > M1 | 25 | 13 | Walk in while the squares go off. |
+| One more move | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 35 | 13 | Hold jump on the last punch: it goes up instead of away. |
+| The king first | The King Goes First (go to him) > M1 > M1 > M1 > The Long Line | 26 | 13 | Press 3 again the moment he meets somebody. |
 <!-- /numbers -->
 
 ## The moves

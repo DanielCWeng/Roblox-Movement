@@ -239,7 +239,7 @@ return Types.character({
 			Cooldown = 14,
 			Family = "Area",
 			Hit = {
-				Damage = 14,
+				Damage = 13,
 				Down = 50,
 				Stop = 10,
 				Guard = 50,
@@ -261,7 +261,7 @@ return Types.character({
 			Cooldown = 18,
 			Family = "Grab",
 			Hit = {
-				Damage = 15,
+				Damage = 14,
 				Down = 58,
 				Stop = 13,
 				Launch = { Distance = 10, Height = 3 },

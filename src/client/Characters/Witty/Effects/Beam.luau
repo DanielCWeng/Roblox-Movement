@@ -33,7 +33,8 @@ local function mark(cue: Cue)
 	if not target then
 		return
 	end
-	local circle, inner = Glow.circle(16, Paint.Green, true), Glow.circle(8, Paint.Window)
+	local circle, inner =
+		Glow.circle(16, Paint.Green, true, cue.Detail), Glow.circle(8, Paint.Window, false, cue.Detail)
 	cue.Maid:Add(Hands.draw(cue.Body, cue.Data.Frames, function(frame, t)
 		local at = CFrame.new(Glow.floor(target.Root.Position))
 		circle.Place(at * CFrame.Angles(0, frame * 0.09, 0), 5.5 - 2.4 * t, 0.3, 0.1)
@@ -49,7 +50,7 @@ end
 local function lock(cue: Cue)
 	local at: Vector3 = cue.Data.At.Position
 	local frames, radius = cue.Data.Frames, cue.Data.Radius
-	local beam, circle = Glow.beam(cue.Detail), Glow.circle(18, Paint.Window)
+	local beam, circle = Glow.beam(cue.Detail), Glow.circle(18, Paint.Window, false, cue.Detail)
 	sound("BeamOn", at)
 	Hands.draw(cue.Body, frames + 12, function(frame)
 		-- First a hair, then all of it, then it shuts from the sides.

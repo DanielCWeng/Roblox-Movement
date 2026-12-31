@@ -25,6 +25,21 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - After each knockdown it celebrates and hits harder, until somebody hits it.
 - Its domain is a park in which everybody is as small as a pigeon. Whoever has the bread is followed by the flock: hit somebody, and it is theirs.
 
+**For everybody**
+- Whoever meets somebody for the first time has a line for them now, both ways, old characters and new ones. (One pair stays silent on purpose.)
+- There is one way to have lost, and it is shown once: either the picture of it or an emote, never one after the other.
+- The new characters stand in the Trophy Rotunda, on small pillars between the niches. E in front of one opens their page.
+- The character page shows every emblem with its name again: two rows on a big screen.
+- On a small phone the clock is no longer hidden behind the Block button.
+- With twenty people fighting in one place there are fewer pieces of effects in the air, above all afterimages and the Visitor's circles of light.
+- Leaping off the floor just before a blow lands no longer pulls you back.
+
+**Balance**
+- Knight Visitor: 102 health instead of 95, and his own king and his own beam hurt him half as much as before.
+- Quick Draw: 93 health instead of 90.
+- Bored King, before he is awakened: his Table Slam is ready two seconds sooner, and Squeeze does 10 instead of 8.
+- Queen Sisters, awakened: the sister who fights along hits a little softer, and From Both Sides does 16 instead of 17. They won two thirds of their fights.
+
 ## Draft 7, 31 December 2026
 
 **Crown Taker, the seventh character**

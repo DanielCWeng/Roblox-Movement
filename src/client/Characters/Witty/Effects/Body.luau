@@ -84,7 +84,7 @@ local function uppercut(cue: Cue)
 	trail(cue, "LeftHand", Vector3.new(0, 0, -0.4), Vector3.new(0, 0, -2.2))
 	-- The ring he stands on goes up with him, and two more after it.
 	for i = 0, 2 do
-		local circle = Glow.circle(14, Paint.Green)
+		local circle = Glow.circle(14, Paint.Green, false, cue.Detail)
 		local base = CFrame.new(Hands.feet(cue.Body))
 		Timeline.add(0.34, function(t)
 			local up = (1 - (1 - t) ^ 2) * 7

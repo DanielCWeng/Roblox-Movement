@@ -44,9 +44,11 @@ local HEAD_COMPACT = 92
 local HEAD_NARROW = 68
 local THUMB = 44 -- smaller than this nobody hits with a thumb: then they stand in two rows
 local ROWED = 48 -- and may be this large
-local NAMED = 76 -- from this width on there is room for a name under the emblem
+local WIDEST = 104 -- on a large screen
+local NAMED = 76 -- from this width on there is room for a name under the emblem; a large screen takes a second row for it
 local NAME_HIGH = 20
 local STATS_HIGH = 64
+local ABOVE_ROWS = { Y = 0.1, Distance = 2 } -- the figure steps up and back from two rows with names
 local KIT_COMPACT = 180 -- on a phone held sideways it stands beside the name, or two moves would be all one sees
 
 local booth: Booth.Booth? = nil
@@ -68,18 +70,19 @@ local function speak(character: any)
 	)
 end
 
--- An emblem for everybody: always there, so that one can go straight to anybody.
-local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pick: (string) -> ())
+-- An emblem for everybody: always there, so that one can go straight to anybody. Returns how many rows they take.
+local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pick: (string) -> ()): number
 	local all = CharacterData.all()
-	local gap = if page.Shape.Compact then 6 else 10
+	local compact = page.Shape.Compact
+	local gap = if compact then 6 else 10
 	local perRow = #all
 	local function fits(): number
 		return math.floor((at.Free.Width - (perRow - 1) * gap) / perRow)
 	end
-	local size = math.min(fits(), if page.Shape.Compact then 52 else 104)
-	if size < THUMB then
+	local size = math.min(fits(), if compact then 52 else WIDEST)
+	if size < (if compact then THUMB else NAMED) then
 		perRow = math.ceil(#all / 2)
-		size = math.min(fits(), ROWED)
+		size = math.min(fits(), if compact then ROWED else WIDEST)
 	end
 	local rows = math.ceil(#all / perRow)
 	local named = size >= NAMED
@@ -123,6 +126,7 @@ local function shelf(page: Pages.Page, at: BoothPage.Places, chosen: string, pic
 			})
 		end
 	end
+	return rows
 end
 
 local function header(face: Frame, character: any, width: number, shape: Shape.Shape)
@@ -267,10 +271,6 @@ local function draw(page: Pages.Page)
 	local chosen = page.Keep.Chosen
 	local character = CharacterData.get(chosen)
 	local at = BoothPage.places(shape)
-	if booth then
-		booth:aim(at.Aim.X, at.Aim.Y, at.Aim.Distance)
-		booth:choose(chosen)
-	end
 	local function pick(id: string)
 		if id ~= page.Keep.Chosen then
 			page.Keep.Chosen = id
@@ -280,9 +280,14 @@ local function draw(page: Pages.Page)
 			speak(CharacterData.get(id))
 		end
 	end
-	shelf(page, at, chosen, pick)
-
 	local compact = shape.Compact
+	local rows = shelf(page, at, chosen, pick)
+	if booth then
+		local above = if rows > 1 and not compact then ABOVE_ROWS else { Y = 0, Distance = 0 }
+		booth:aim(at.Aim.X, at.Aim.Y + above.Y, at.Aim.Distance + above.Distance)
+		booth:choose(chosen)
+	end
+
 	local face = BoothPage.panel(page, at)
 	local narrow = compact and not shape.Portrait
 	header(face, character, at.Panel.Width, shape)

@@ -76,7 +76,7 @@ return Types.character({
 				WindUpFrames = 28,
 				Sees = 34,
 				ThrowsFrom = 14, -- the elder; closer than that she kicks
-				Hit = { Damage = 4, Stun = 24, Stop = 3, Guard = 10, KeepsString = true, Shake = "Light" },
+				Hit = { Damage = 3, Stun = 24, Stop = 3, Guard = 10, KeepsString = true, Shake = "Light" }, -- 4 won too much
 				Reach = 7.5,
 				CardSpeed = 95,
 			},
@@ -403,7 +403,7 @@ return Types.character({
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 15, Shape = { Kind = "Sphere", Radius = 7 } },
 				{ Damage = 4, Stun = 34, Stop = 4, Guard = 15 },
 				{
-					Damage = 9,
+					Damage = 8,
 					Down = 52,
 					Stop = 11,
 					Guard = 30,

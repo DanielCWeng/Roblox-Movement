@@ -35,7 +35,7 @@ great friend is a king far too big for any board. Never sad, never sarcastic, ne
 ## Numbers
 
 <!-- numbers -->
-**95 health, walks 17, sprints 27, difficulty 3 of 5.** Frames at 60 per second.
+**102 health, walks 17, sprints 27, difficulty 3 of 5.** Frames at 60 per second.
 
 M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 4 · 15/4/24, 4
 

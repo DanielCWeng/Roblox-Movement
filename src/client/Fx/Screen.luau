@@ -1,6 +1,7 @@
 --!strict
 --[[
 	Screen: effects on the whole picture: flash, speed lines, tint.
+	Only for one's own fight: what others do never touches this player's whole picture.
 	The limits protect people who react to flicker: two flashes a second at most, never strong, never saturated red.
 ]]
 
@@ -12,6 +13,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Flicker = require("@game/ReplicatedStorage/Shared/Core/Flicker")
 local Settings = require("../Modes/Settings")
 local Timeline = require("./Timeline")
+local Whose = require("./Whose")
 
 local LIMITS = Config.Art.Limits
 local IVORY = Build.rgb(Config.Art.Colors.Ivory)
@@ -46,7 +48,7 @@ end
 
 -- strength 0 to 1, of what is allowed
 function Screen.flash(color: Color3, strength: number, seconds: number)
-	if not Screen.mayFlash() then
+	if Whose.isQuiet() or not Screen.mayFlash() then
 		return
 	end
 	local frame = flashFrame
@@ -73,6 +75,7 @@ function Screen.flash(color: Color3, strength: number, seconds: number)
 end
 
 local LINES = 34
+local LINES_OPACITY = Config.Art.ClearView.SpeedLines
 local lines: { Frame }?
 local endLines: (() -> ())?
 local random = Random.new()
@@ -100,6 +103,9 @@ end
 
 -- Thin lines from the edges towards the middle, drawn anew every few frames like in a comic. strength 0 to 1.
 function Screen.speedLines(strength: number, seconds: number)
+	if Whose.isQuiet() then
+		return
+	end
 	if endLines then
 		endLines()
 	end
@@ -123,7 +129,7 @@ function Screen.speedLines(strength: number, seconds: number)
 				local view = workspace.CurrentCamera.ViewportSize
 				line.Rotation = math.deg(math.atan2(math.sin(angle) * view.Y, math.cos(angle) * view.X)) + 180
 			end
-			line.BackgroundTransparency = 1 - 0.75 * power
+			line.BackgroundTransparency = 1 - LINES_OPACITY * power
 		end
 		drawn = picture
 	end, function()
@@ -147,6 +153,9 @@ end
 ]]
 function Screen.tint(reason: string, properties: { [string]: any }?, fadeSeconds: number?)
 	local tint = tints[reason]
+	if properties and Whose.isQuiet() then
+		return
+	end
 	if not tint then
 		if not properties then
 			return

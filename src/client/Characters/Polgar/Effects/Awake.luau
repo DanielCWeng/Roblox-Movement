@@ -27,6 +27,7 @@ local CORD = 0.17
 ------------------------------------------------------------------------------------------------
 
 local FAR = 9 -- studs on each side of them
+local ROUND = 6 -- studs from the middle to the edge of a cut
 
 local function goes(cue: Cue)
 	local victim = Look.target(cue)
@@ -63,7 +64,8 @@ local function storm(cue: Cue)
 			0.24,
 			Look.Red
 		)
-		Look.crescent(middle * CFrame.new(0, 0, 2), 4.6, 100, -100, if last then 1.8 else 1.2, 0.2, Look.Paper)
+		-- Wide and thin: they cut round her opponent, not over them.
+		Look.crescent(middle * CFrame.new(0, 0, 2), ROUND, 100, -100, if last then 1.3 else 0.7, 0.2, Look.Paper)
 		Look.sound("RoundCut", at, { Pitch = 0.9 + i * 0.07 })
 		Fx.squares(CFrame.lookAlong(at, way.LookVector), 4, 12, if i % 2 == 0 then Look.Brass else Look.Red)
 		cue:Wait(each)

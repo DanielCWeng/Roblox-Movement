@@ -96,7 +96,7 @@ colour, then paper squares that fall down.
 
 | At | What | Weight Tiny / Light / Medium / Heavy |
 |---|---|---|
-| 0 | **Core:** a four-pointed ink star in Ivory with an Ebony edge, 2 frames, then gone | 2 / 3 / 5 / 9 studs |
+| 0 | **Core:** a four-pointed ink star in Ivory with an Ebony edge, 2 frames, then gone | 2 / 3 / 4.5 / 7 studs |
 | 0 | **Lines:** thin wedges along the direction of the hit, not a sphere of them; 5 frames | 3 / 5 / 8 / 14 |
 | 0 | Hitstop, victim shake, camera | see FEEL |
 | 2f | **Frame:** a square ring, flat across the direction, grows and thins in 8 frames | none / 4 / 7 / 14 studs |

@@ -12,7 +12,8 @@ local Props = require("./Props")
 
 local Pieces = {}
 
-export type Look = { Color: Color3, Trim: Color3?, Material: Enum.Material?, Detail: number? }
+-- Clear: how far one sees through it; its trim stays solid, so that it keeps an outline.
+export type Look = { Color: Color3, Trim: Color3?, Material: Enum.Material?, Detail: number?, Clear: number? }
 
 local BIG, HUGE = 3, 20 -- studs: from here on a bevel, from here on worn edges
 local FELT = Color3.fromRGB(47, 93, 80)
@@ -89,6 +90,7 @@ type Maker = {
 	Trim: Color3,
 	Edge: Color3,
 	Options: Build.Options,
+	Solid: Build.Options, -- for the trim
 	Simple: boolean,
 }
 
@@ -101,7 +103,7 @@ local function put(m: Maker, shape: Build.Shape, size: { number }, at: CFrame, c
 			Vector3.new(size[1], size[2], size[3]) * h,
 			CFrame.new(at.Position * h) * at.Rotation,
 			color or m.Color,
-			m.Options
+			if color == m.Trim then m.Solid else m.Options
 		)
 	)
 end
@@ -110,7 +112,13 @@ local function disc(m: Maker, bottom: number, top: number, width: number, color:
 	local h = m.Height
 	table.insert(
 		m.Parts,
-		Build.disc(width * h, (top - bottom) * h, CFrame.new(0, (bottom + top) / 2 * h, 0), color, m.Options)
+		Build.disc(
+			width * h,
+			(top - bottom) * h,
+			CFrame.new(0, (bottom + top) / 2 * h, 0),
+			color,
+			if color == m.Trim then m.Solid else m.Options
+		)
 	)
 end
 
@@ -231,7 +239,8 @@ function Pieces.piece(kind: string, height: number, look: Look): Model
 		Trim = look.Trim or trimFor(look.Color),
 		-- Dark pieces disappear in the shadow without a lighter edge; light ones need a shade to have one at all.
 		Edge = if value > 0.45 then Build.darker(look.Color, 0.14) else Build.lighter(look.Color, 0.15),
-		Options = { Material = look.Material, Shadow = height >= 0.8 },
+		Options = { Material = look.Material, Shadow = height >= 0.8 and not look.Clear, Transparency = look.Clear },
+		Solid = { Material = look.Material, Shadow = height >= 0.8 },
 		Simple = simple,
 	}
 	local colors: { [string]: Color3 } = { Felt = FELT, Trim = maker.Trim, Edge = maker.Edge }

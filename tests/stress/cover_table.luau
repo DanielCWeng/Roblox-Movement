@@ -1,7 +1,7 @@
 --[[
-	The table of the worst: which moves hide a fighter longest, before and after.
+	The tables of the worst, before and after: which moves hide a fighter longest, and which shake or colour the picture most.
 	From the repo root:  lune run tests/stress/cover_table <rows> <before.jsonl[,more]> [<after.jsonl[,more]>]
-	A row is one deed seen by one of the three; it counts by the time a fighter is more than a third hidden without a break.
+	A move counts by the one of three people who sees least: for whom somebody is more than a third hidden longest in a row.
 ]]
 
 local fs = require("@lune/fs")
@@ -12,78 +12,144 @@ local Onlookers = require("../live/Onlookers")
 local Roster = require("../Roster")
 
 local LIMIT = 1 / 3
-local VIEWS = { Ann = "who does it", Bob = "the opponent", Cid = "somebody beside them" }
+local ALLOWED = 0.137 -- seconds: a tenth, and the one picture more that thirty a second may show of it
+local VIEWS = { Ann = "who does it", Bob = "the opponent", Cid = "beside them" }
 local WHOM = {
 	Ann = { Self = "themselves", Other = "the opponent" },
 	Bob = { Self = "themselves", Other = "who does it" },
 	Cid = { Self = "who does it", Other = "the opponent" },
 }
+local SCREEN = { "Shake", "Fov", "Flash", "Tint", "Lines" }
 
-type Row = { Key: string, Title: string, Sum: Onlookers.Sum }
+type Screen = { [string]: number }
+type Move = {
+	Title: string,
+	Worst: string, -- who sees whom
+	Sum: Onlookers.Sum,
+	Air: number, -- the most of a picture that is covered at once
+	Over: number, -- of the six: each of the three looks at two
+	Screen: { [string]: Screen }, -- by view
+}
 
-local function read(paths: string): { [string]: Row }
-	local rows = {}
+local function titleOf(run: any): string
+	local character = Roster.All[run.Character]
+	local names = {}
+	for _, id in run.Moves do
+		local move = character.Moves[id]
+		if move and not table.find(names, move.Name) then
+			table.insert(names, move.Name)
+		end
+	end
+	local what = if run.Deed == "M1" then "the string" elseif #names > 0 then table.concat(names, ", ") else run.Deed
+	local kind = if run.Kind == "awake" then " (awakened)" elseif run.Kind == "shared" then ` ({run.Deed})` else ""
+	return `{character.Name.Parody}: {what}{kind}`
+end
+
+local function read(paths: string): { [string]: Move }
+	local moves = {}
 	for _, path in string.split(paths, ",") do
 		for line in string.gmatch(fs.readFile(path), "[^\n]+") do
 			local run = serde.decode("json", line)
-			local character = Roster.All[run.Character]
-			local names = {}
-			for _, id in run.Moves do
-				local move = character.Moves[id]
-				table.insert(names, if move then move.Name else id)
-			end
-			local name = if #names > 0 and run.Deed ~= "M1" then table.concat(names, ", ") else run.Deed
+			local move: Move = { Title = titleOf(run), Worst = "", Sum = nil :: any, Air = 0, Over = 0, Screen = {} }
 			for view, moments in run.Moments do
+				local screen: Screen = {}
+				for _, moment in moments do
+					move.Air = math.max(move.Air, if moment.Scene then 0 else moment.Air)
+					for _, of in SCREEN do
+						screen[of] = math.max(screen[of] or 0, if moment.Scene then 0 else math.abs(moment[of]))
+					end
+				end
+				move.Screen[view] = screen
 				for _, of in { "Self", "Other" } do
-					local key = `{run.Character}/{run.Kind}/{run.Deed}/{view}/{of}`
-					rows[key] = {
-						Key = key,
-						Title = `{character.Name.Parody}: {name}{if run.Kind == "awake" then " (awakened)" else ""} | {VIEWS[view]} | {WHOM[view][of]}`,
-						Sum = Onlookers.sum(moments, of, LIMIT),
-					}
+					local sum = Onlookers.sum(moments, of, LIMIT)
+					move.Over += if sum.Longest > ALLOWED then 1 else 0
+					if
+						not move.Sum
+						or sum.Longest > move.Sum.Longest
+						or (sum.Longest == move.Sum.Longest and sum.Peak > move.Sum.Peak)
+					then
+						move.Sum, move.Worst = sum, `{VIEWS[view]} / {WHOM[view][of]}`
+					end
 				end
 			end
+			moves[`{run.Character}/{run.Kind}/{run.Deed}`] = move
 		end
 	end
-	return rows
+	return moves
 end
 
-local function text(sum: Onlookers.Sum): string
-	return string.format("%d %% | %.2f s", math.round(sum.Peak * 100), sum.Longest)
-end
-
-local count, before, after = tonumber(process.args[1]) or 20, read(process.args[2]), nil
-if process.args[3] then
-	after = read(process.args[3])
-end
-local order = {}
-local over = { Before = 0, After = 0 }
-for key, row in before do
-	table.insert(order, row)
-	over.Before += if row.Sum.Longest > 0.101 then 1 else 0
-end
-for _, row in after or {} do
-	over.After += if row.Sum.Longest > 0.101 then 1 else 0
-end
-table.sort(order, function(a, b)
-	if a.Sum.Longest ~= b.Sum.Longest then
-		return a.Sum.Longest > b.Sum.Longest
+local function sorted(moves: { [string]: Move }, before: (Move, Move) -> boolean): { string }
+	local keys = {}
+	for key in moves do
+		table.insert(keys, key)
 	end
-	return a.Sum.Peak > b.Sum.Peak
-end)
-print("| | Move | Seen by | Hides | Most | In a row |" .. if after then " Most now | In a row now |" else "")
-print("|---|---|---|---|---|---|" .. if after then "---|---|" else "")
-for i = 1, math.min(count, #order) do
-	local row = order[i]
-	local now = after and after[row.Key]
-	print(
-		`| {i} | {row.Title} | {text(row.Sum)} |{if after
-			then (if now then ` {text(now.Sum)} |` else " - | - |")
-			else ""}`
-	)
+	table.sort(keys, function(a, b)
+		return before(moves[a], moves[b])
+	end)
+	return keys
+end
+
+local count = tonumber(process.args[1]) or 20
+local before = read(process.args[2])
+local after = if process.args[3] then read(process.args[3]) else nil
+
+local function hidden(move: Move?): string
+	return if move
+		then string.format("%.2f s, %d %% (%s)", move.Sum.Longest, math.round(move.Sum.Peak * 100), move.Worst)
+		else "-"
+end
+print(`| | Move | Longest in a row, most (seen by / hidden) |{if after then " Now |" else ""}`)
+print(`|---|---|---|{if after then "---|" else ""}`)
+for i, key in
+	sorted(before, function(a, b)
+		return a.Sum.Longest > b.Sum.Longest or (a.Sum.Longest == b.Sum.Longest and a.Sum.Peak > b.Sum.Peak)
+	end)
+do
+	if i <= count then
+		print(`| {i} | {before[key].Title} | {hidden(before[key])} |{if after then ` {hidden(after[key])} |` else ""}`)
+	end
+end
+
+local function views(moves: { [string]: Move }): string
+	local over, all = 0, 0
+	for _, move in moves do
+		over += move.Over
+		all += 6
+	end
+	return `{over} of {all}`
 end
 print(
-	`\nViews in which somebody is more than a third hidden for longer than a tenth of a second: {over.Before} of {#order}{if after
-		then `, now {over.After}`
+	`\nViews in which somebody is more than a third hidden for longer than a tenth of a second: {views(before)}{if after
+		then `, now {views(after)}`
 		else ""}`
 )
+
+-- The whole picture: for the one who does it, the opponent and somebody beside them.
+local function screen(move: Move?, of: string): string
+	if not move then
+		return "-"
+	end
+	local texts = {}
+	for _, view in { "Ann", "Bob", "Cid" } do
+		table.insert(texts, string.format("%.2f", move.Screen[view][of]))
+	end
+	return table.concat(texts, " / ")
+end
+for _, of in SCREEN do
+	local function most(move: Move): number
+		return math.max(move.Screen.Ann[of], move.Screen.Bob[of], move.Screen.Cid[of])
+	end
+	print(`\n| {of} | who does it / the opponent / beside them |{if after then " Now |" else ""}`)
+	print(`|---|---|{if after then "---|" else ""}`)
+	for i, key in
+		sorted(before, function(a, b)
+			return most(a) > most(b)
+		end)
+	do
+		if i <= math.ceil(count / 4) and most(before[key]) > 0.01 then
+			print(
+				`| {before[key].Title} | {screen(before[key], of)} |{if after then ` {screen(after[key], of)} |` else ""}`
+			)
+		end
+	end
+end

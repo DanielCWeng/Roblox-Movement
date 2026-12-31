@@ -20,6 +20,7 @@ local MOVES: any = Characters.get("Gukesh").Moves
 local CHEST = 3 -- studs: a shot flies so high
 local SQUARE, HOP = 4, 0.7 -- studs of one step, and how high it goes
 local SMALL = 1 -- the piece in his hand
+local CLEAR = 0.6 -- he is light, and stands where the two of them fight: his gold bands draw him
 
 local function make(tall: number): Model
 	return Pieces.piece("King", tall, {
@@ -27,6 +28,7 @@ local function make(tall: number): Model
 		Trim = Look.Gold,
 		Material = Enum.Material.Neon,
 		Detail = 0.4,
+		Clear = if tall > SMALL then CLEAR else nil,
 	})
 end
 

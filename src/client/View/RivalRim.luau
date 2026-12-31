@@ -1,7 +1,8 @@
 --!strict
 --[[
 	RivalRim: a thin light line round the one I am fighting, so that my eye finds them again after every blow, in a crowd and
-	in front of any wall. One Highlight and never more; Roblox leaves it out by itself on weak devices, and we do on Low.
+	in front of any wall. At arm's length my own back stands before them: the line is drawn over it, and over effects, but
+	never through the map. One Highlight and never more; Roblox leaves it out on weak devices, and we do on Low.
 	Numbers: Config.Art.ClearView.Rim.
 ]]
 
@@ -16,6 +17,8 @@ type Body = ClientTypes.Body
 
 local Rules = Config.Art.ClearView.Rim
 
+local NOT_THE_MAP = { "Fighters", "Effects", "Scenes" }
+
 local RivalRim = {}
 
 local line: Highlight? = nil
@@ -27,7 +30,6 @@ local function make(): Highlight
 	made.Name = "RivalRim"
 	made.FillTransparency = 1
 	made.OutlineColor = Build.rgb(Config.Art.Colors.Ivory)
-	made.DepthMode = Enum.HighlightDepthMode.Occluded -- never through a wall
 	made.Enabled = false
 	made.Parent = workspace
 	return made
@@ -39,6 +41,23 @@ local function maySee(body: Body): boolean
 		and body.Model.Parent ~= nil
 		and not Doubles.isCovered(body)
 		and ((body.Model:GetAttribute("Health") :: number?) or 1) > 0
+end
+
+local sight = RaycastParams.new()
+sight.FilterType = Enum.RaycastFilterType.Exclude
+
+-- Is nothing of the map between the camera and them?
+local function inSight(body: Body): boolean
+	local out: { Instance } = {}
+	for _, name in NOT_THE_MAP do
+		local folder = workspace:FindFirstChild(name)
+		if folder then
+			table.insert(out, folder)
+		end
+	end
+	sight.FilterDescendantsInstances = out
+	local eye = workspace.CurrentCamera.CFrame.Position
+	return workspace:Raycast(eye, body.Root.Position - eye, sight) == nil
 end
 
 function RivalRim.step(dt: number, active: boolean)
@@ -55,6 +74,9 @@ function RivalRim.step(dt: number, active: boolean)
 	rim.Enabled = shown > 0
 	if shown > 0 and around then
 		rim.Adornee = around.Model
+		rim.DepthMode = if inSight(around)
+			then Enum.HighlightDepthMode.AlwaysOnTop
+			else Enum.HighlightDepthMode.Occluded
 		rim.OutlineTransparency = 1 - Rules.Opacity * shown
 	else
 		rim.Adornee, around = nil, nil

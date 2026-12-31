@@ -337,6 +337,7 @@ Feel.Shake = {
 	Light = { Amplitude = 0.36, Frequency = 26, Seconds = 0.2 }, -- M1 4, blocks, parries
 	Medium = { Amplitude = 0.55, Frequency = 22, Seconds = 0.26 }, -- skills
 	Heavy = { Amplitude = 1.2, Frequency = 16, Seconds = 0.45 }, -- signature hits, domains
+	Most = 1.1, -- studs, whatever comes together: more, and one loses sight of whom one aims at
 	Roll = 0.4, -- degrees per 0.1 of amplitude; never pitch or yaw, they would turn your aim
 	BystanderScale = 0.3,
 	BystanderRadius = 60,

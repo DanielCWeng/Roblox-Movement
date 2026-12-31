@@ -95,6 +95,15 @@ function Ink.frame(look: Pool.Look): Shape
 	}
 end
 
+-- A shape and its dark edge: what thins one out thins both.
+function Ink.join(shape: Shape, edge: Shape?)
+	if edge then
+		local parts = table.clone(shape.Parts)
+		table.move(edge.Parts, 1, #edge.Parts, #parts + 1, parts)
+		Pool.join(parts)
+	end
+end
+
 function Ink.release(shape: Shape)
 	for _, part in shape.Parts do
 		Pool.give(part)

@@ -651,6 +651,9 @@ static void smoothAmbient(int w, int h, std::vector<Vec3>& light, const std::vec
 	}
 }
 
+// Studs: heads and hair are rounder than the boxes that are looked for here; what lies this close is the same body.
+static const float SAME_BODY = 0.5f;
+
 static void drawOverlays(const Picture& pic, const Tree&, Canvas& out, const std::function<Vec3(float, float)>& ray) {
 	int w = pic.w, h = pic.h;
 	for (const Overlay& o : pic.overlays) {
@@ -663,13 +666,14 @@ static void drawOverlays(const Picture& pic, const Tree&, Canvas& out, const std
 				for (int k = 0; k < 4; k++) {
 					Vec3 d = ray(x + 0.25f + 0.5f * (k & 1), y + 0.25f + 0.5f * (k >> 1));
 					Hit hit = tree.nearest(pic.camera.p, d, 0.05f);
-					if (hit.part && (o.onTop || hit.t <= out.depth[(size_t)y * w + x] * 1.002f + 0.06f)) cover += 0.25f;
+					if (hit.part && (o.onTop || hit.t <= out.depth[(size_t)y * w + x] * 1.002f + SAME_BODY)) cover += 0.25f;
 				}
 				mask[(size_t)y * w + x] = cover;
 			}
 		});
-		// Outline: pixels just outside the mask.
+		// Outline: pixels just outside the mask. In a small picture a line can't be thin enough, so it is paler there.
 		int reach = std::max(1, (int)std::round(h / 360.0f));
+		float pale = std::min(1.0f, h / 540.0f);
 		Vec3 fill = o.fill, line = o.outline;
 		parallel(h, [&](int y) {
 			for (int x = 0; x < w; x++) {
@@ -687,7 +691,7 @@ static void drawOverlays(const Picture& pic, const Tree&, Canvas& out, const std
 					for (int k = 0; k < 3; k++) c[k] = mix(c[k], color[k], a);
 				};
 				if (m > 0) blend(toLinear(fill), m * o.fillAlpha);
-				if (edge > m) blend(toLinear(line), (edge - m) * o.outlineAlpha);
+				if (edge > m) blend(toLinear(line), (edge - m) * o.outlineAlpha * pale);
 			}
 		});
 	}

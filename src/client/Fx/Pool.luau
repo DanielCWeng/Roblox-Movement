@@ -17,6 +17,8 @@ export type Look = {
 
 local KEEP = 220 -- of each kind; more than that are destroyed when they come back
 local QUIET = 1 - Config.Art.ClearView.OthersOpacity
+local NEON, NEON_INK = Enum.Material.Neon, Config.Art.ClearView.NeonInk
+local INK = Color3.fromRGB(table.unpack(Config.Art.Colors.Ink))
 
 local Pool = {
 	Given = nil :: ((BasePart) -> ())?, -- told about every part that comes back; View/ClearView listens
@@ -52,8 +54,8 @@ local function make(kind: Kind): BasePart
 	part.CastShadow = false
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
+	kindOf[part] = kind -- before anybody hears of it: ClearView asks
 	part.Parent = folder
-	kindOf[part] = kind
 	return part
 end
 
@@ -63,7 +65,7 @@ function Pool.take(kind: Kind, size: Vector3, at: CFrame, look: Look): BasePart
 	placeOf[part] = #out
 	part.Size = size
 	part.CFrame = at
-	part.Color = look.Color
+	part.Color = if look.Material == NEON then look.Color:Lerp(INK, NEON_INK) else look.Color
 	part.Material = look.Material or Enum.Material.SmoothPlastic
 	part.Transparency = look.Transparency or 0
 	part.LocalTransparencyModifier = if Whose.isQuiet() then QUIET else 0

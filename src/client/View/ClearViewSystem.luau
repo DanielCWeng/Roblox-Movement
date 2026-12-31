@@ -10,7 +10,8 @@ local Events = require("../Events")
 local RivalRim = require("./RivalRim")
 local Rivals = require("../Moves/Rivals")
 
--- A domain seen from outside is a dome in the middle of the town, and somebody may be fighting behind it.
+-- A domain seen from outside is a dome in the middle of the town, and somebody may be fighting behind it. The rooms of
+-- domains are left alone: they are places, not effects.
 local function watchShell(room: Instance)
 	if string.find(room.Name, "^Shell") then
 		ClearView.watch(room)
@@ -23,6 +24,8 @@ return {
 		ClearView.watch(workspace:WaitForChild("Effects"))
 		local domains = workspace:WaitForChild("Domains")
 		domains.ChildAdded:Connect(watchShell)
+		-- What a scene puts up on the map, for everybody who isn't in it: ScenePlayer makes a folder for each.
+		workspace:WaitForChild("Scenes").ChildAdded:Connect(ClearView.watch)
 		Events.BodyRemoved:Connect(function(body)
 			Rivals.forget(body.Id)
 			ClearView.forget(body.Id)

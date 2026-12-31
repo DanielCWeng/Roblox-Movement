@@ -33,12 +33,13 @@ type Weight = {
 local WEIGHTS: { [string]: Weight } = {
 	Tiny = { Star = 2, Lines = 3, LineCount = 3, Ring = 0, Paper = 3, Dust = 0, Crack = 0 },
 	Light = { Star = 3, Lines = 5, LineCount = 5, Ring = 4, Paper = 6, Dust = 2.5, Crack = 0 },
-	Medium = { Star = 5, Lines = 8, LineCount = 7, Ring = 7, Paper = 12, Dust = 4, Crack = 6 },
-	Heavy = { Star = 9, Lines = 14, LineCount = 10, Ring = 14, Paper = 24, Dust = 7, Crack = 12 },
+	Medium = { Star = 4.5, Lines = 8, LineCount = 7, Ring = 7, Paper = 12, Dust = 4, Crack = 6 },
+	Heavy = { Star = 7, Lines = 14, LineCount = 10, Ring = 14, Paper = 24, Dust = 7, Crack = 12 },
 }
 local NEAR_FLOOR = 5 -- a hit this low also marks the ground
 
 local OUTLINE_FROM = 0.35 -- detail
+local STAR_ARM, RING_BAR = 0.17, 0.06 -- how thick they are drawn, as a share of their size
 
 local PIECE, LEAST_PIECES, MOST_PIECES = 27, 4, 13 -- degrees of a crescent for each piece of it
 local BOWL = math.rad(42) -- its outer edge is turned up: flat in its plane it is but a line to whoever stands behind it
@@ -58,6 +59,7 @@ end
 function Strokes.star(at: Vector3, size: number, color: Color3?)
 	local back = if hasOutline(at) then Ink.star({ Color = EBONY }) else nil
 	local front = Ink.star({ Color = color or IVORY, Material = NEON })
+	Ink.join(front, back)
 	local roll = random:NextNumber(0, math.pi / 2)
 	local seconds = 5 * FRAME
 	Timeline.add(seconds, function(t)
@@ -72,7 +74,7 @@ function Strokes.star(at: Vector3, size: number, color: Color3?)
 			* CFrame.Angles(roll, 0, 0)
 		local gone = math.clamp((t * 5 - 2) / 3, 0, 1) -- two frames full, then it closes to a line
 		local radius = size / 2 * (1 + 0.25 * gone)
-		local thick = size * 0.2 * (1 - gone)
+		local thick = size * STAR_ARM * (1 - gone)
 		front.Place(frame, radius, math.max(thick, 0.02))
 		if back then
 			back.Place(frame * CFrame.new(-0.08, 0, 0), radius * 1.14, math.max(thick * 1.55, 0.02))
@@ -119,10 +121,11 @@ function Strokes.ring(at: CFrame, size: number, seconds: number, color: Color3)
 	end
 	local front = Ink.frame({ Color = color, Material = NEON })
 	local back = if hasOutline(at.Position) then Ink.frame({ Color = EBONY }) else nil
+	Ink.join(front, back)
 	local frame = at * CFrame.Angles(0, 0, math.pi / 4)
 	Timeline.add(seconds, function(t)
 		local side = size * 0.72 * (0.25 + 0.75 * out(t))
-		local wide = math.max(size * 0.075 * (1 - t), 0.02)
+		local wide = math.max(size * RING_BAR * (1 - t), 0.02)
 		front.Place(frame * CFrame.Angles(0, 0, 0.5 * out(t)), side, wide)
 		if back then
 			back.Place(frame * CFrame.Angles(0, 0, 0.5 * out(t)) * CFrame.new(0, 0, 0.05), side + wide, wide * 0.8)

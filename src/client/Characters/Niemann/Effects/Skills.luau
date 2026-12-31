@@ -426,7 +426,7 @@ end
 
 local function answer(cue: Cue, words: string): Model
 	local model =
-		Build.model("Answer", Sign.board(Vector3.new(2.6, 2, 0.16), CFrame.identity, words, IVORY, NIGHT, GOLD))
+		Build.model("Answer", Sign.board(Vector3.new(2.1, 1.6, 0.16), CFrame.identity, words, IVORY, NIGHT, GOLD))
 	-- In front of his palm, upright whatever his wrist does.
 	model.Parent = effects()
 	cue.Maid:Add(model)
@@ -444,17 +444,20 @@ local function carried(cue: Cue, model: Model, frames: number, tilt: number)
 	end))
 end
 
+local PRESS_FROM, PRESS_WIDE = 38, 45 -- degrees to the side of where he looks
+
 local function noComment(cue: Cue)
 	local body = cue.Body
 	local model = answer(cue, "?")
-	carried(cue, model, 60, 0.3)
+	carried(cue, model, 60, 0.9)
 	local active = if cue.Move then cue.Move.Active else 36
 	cue.Maid:Add(Fx.square(CFrame.lookAlong(Hands.feet(body), flat(cue.At.LookVector)), 5, 0.06, RASPBERRY, {
 		Hold = (active + 4) / 60,
 	}))
 	-- The press is here.
 	for i = 0, math.floor(active / 7) do
-		local angle = math.rad((i * 97) % 150 - 75)
+		-- On both sides of whoever stands in front of him, never over them.
+		local angle = math.rad((if i % 2 == 0 then 1 else -1) * (PRESS_FROM + (i * 37) % PRESS_WIDE))
 		local where = body.Root.CFrame * CFrame.Angles(0, angle, 0) * CFrame.new(0, 0.5 + i % 3, -7)
 		Glitter.flashbulb(where.Position, 2 + i % 2)
 		play("Shutter", where.Position, 0.7)

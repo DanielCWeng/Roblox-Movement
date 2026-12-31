@@ -19,7 +19,7 @@ type Cue = ClientTypes.Cue
 
 local MARKS: { Props.Mark } = { "Tower", "Horse", "Crown" }
 local SPIN = 26 -- radians a second
-local STUCK = 1.15 -- studs high, on somebody
+local STUCK = 1.35 -- studs high, on somebody
 local LYING = 1.7
 -- Where they sit on a chest: across, up, and how crooked.
 local SEATS = {
@@ -31,9 +31,11 @@ local SEATS = {
 	{ 0.05, 1.15, -28 },
 }
 
+type Card = { Model: Model, Turn: CFrame } -- Turn: on their chest, or on their back
+
 local thrown = 0
 -- Whoever has cards on them: the cards, and when they go off (server time).
-local stuck: { [Body]: { Cards: { Model }, Due: number, Stop: () -> () } } = {}
+local stuck: { [Body]: { Cards: { Card }, Due: number, Stop: () -> () } } = {}
 
 -- 1 for the moments it is lit; quicker the nearer it is.
 local function blink(left: number): number
@@ -113,17 +115,22 @@ local function sticks(cue: Cue)
 	local on = stuck[victim]
 	local count = math.min(cue.Data.Count or 1, #SEATS)
 	Look.sound("CardSticks", victim.Root)
+	-- They sit where they hit, so that whoever threw them sees them, too.
+	local behind = victim.Root.CFrame:PointToObjectSpace(cue.Body.Root.Position).Z > 0
+	local turn = CFrame.Angles(0, if behind then math.pi else 0, 0)
+	local function add(cards: { Card })
+		while #cards < count do
+			local model = Look.put(Props.card(MARKS[#cards % 3 + 1], STUCK, Look.Teal))
+			table.insert(cards, { Model = model, Turn = turn })
+		end
+	end
 	if on then
 		on.Due = cue.Data.Due
-		while #on.Cards < count do
-			table.insert(on.Cards, Look.put(Props.card(MARKS[#on.Cards % 3 + 1], STUCK, Look.Teal)))
-		end
+		add(on.Cards)
 		return
 	end
-	local mine = { Cards = {} :: { Model }, Due = cue.Data.Due :: number, Stop = function() end }
-	for i = 1, count do
-		mine.Cards[i] = Look.put(Props.card(MARKS[(i - 1) % 3 + 1], STUCK, Look.Teal))
-	end
+	local mine = { Cards = {} :: { Card }, Due = cue.Data.Due :: number, Stop = function() end }
+	add(mine.Cards)
 	stuck[victim] = mine
 	local beeps = 0
 	local function left(): number
@@ -145,19 +152,20 @@ local function sticks(cue: Cue)
 		local covered = Doubles.isCovered(victim)
 		for i, card in mine.Cards do
 			local seat = SEATS[i]
-			card:PivotTo(
+			card.Model:PivotTo(
 				if covered
 					then Pool.Away
-					else torso.CFrame
-						* CFrame.new(seat[1], seat[2] - 0.2, -torso.Size.Z / 2 - 0.22 - i * 0.03)
-						* CFrame.Angles(math.rad(-6), 0, math.rad(seat[3]))
-						* CFrame.new(0, 0, -0.16 * lit)
+					else torso.CFrame * card.Turn * CFrame.new(
+						seat[1],
+						seat[2] - 0.2,
+						-torso.Size.Z / 2 - 0.22 - i * 0.03
+					) * CFrame.Angles(math.rad(-6), 0, math.rad(seat[3])) * CFrame.new(0, 0, -0.16 * lit)
 			)
 		end
 	end, function()
 		stuck[victim] = nil
 		for _, card in mine.Cards do
-			card:Destroy()
+			card.Model:Destroy()
 		end
 		if left() <= 0.1 and victim.Model.Parent and not Doubles.isCovered(victim) then
 			pop(victim.Root.Position + victim.Root.CFrame.LookVector * 0.8, #mine.Cards)

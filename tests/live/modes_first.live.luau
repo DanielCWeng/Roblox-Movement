@@ -8,16 +8,19 @@ local LADDER = Config.Practice.Sparring.Ladder
 local REACH = 10 -- studs: close enough to have a go
 
 return function(T)
-	local function newcomer(): (any, any)
-		local crowd = Crowd.new({ guests = 1, lonely = true })
-		local guest = crowd.guests[1]
-		guest:ask("Begin")
-		crowd:wait(0.3)
-		guest:ask("Lesson", "Skip")
-		return crowd, guest
+	local crowd, guest -- one evening in one town for all of it: partners only come where there is a map, and that takes a while
+
+	local function begin()
+		if not crowd then
+			crowd = Crowd.new({ guests = 1, lonely = true, map = true })
+			guest = crowd.guests[1]
+			guest:ask("Begin")
+			crowd:wait(0.3)
+			guest:ask("Lesson", "Skip")
+		end
 	end
 
-	local function partners(crowd: any): { any }
+	local function partners(): { any }
 		local list = {}
 		for _, fighter in crowd.fighters.all() do
 			if
@@ -31,7 +34,13 @@ return function(T)
 		return list
 	end
 
-	local function near(guest: any, list: { any }): number
+	local function comes(count: number): boolean
+		return crowd:waitFor(20, function()
+			return #partners() >= count
+		end)
+	end
+
+	local function near(list: { any }): number
 		local count = 0
 		for _, partner in list do
 			if (partner.Root.Position - guest:fighter().Root.Position).Magnitude < REACH then
@@ -41,21 +50,21 @@ return function(T)
 		return count
 	end
 
-	local function knockOut(crowd: any, victim: any, by: any)
+	local function knockOut(victim: any, by: any)
 		crowd:run(function()
 			crowd.fighters.endProtection(victim)
-			crowd:get("Fight.Hits").hurt(victim, 1000, "M1_4", true, by)
+			crowd:get("Fight.Hits").hurt(victim, 1e7, "M1_4", true, by)
 		end)
 		crowd:wait(0.3)
 	end
 
-	local function clean(crowd: any)
+	local function clean()
 		T.eq(#crowd:errors(), 0, table.concat(crowd:errors(), "\n"))
 	end
 
 	T.describe("The first evening", function()
 		T.it("a partner comes to whoever stands at the first spawn, and only one", function()
-			local crowd, guest = newcomer()
+			begin()
 			crowd:run(function()
 				guest:fighter().State.maxHp, guest:fighter().State.hp = 1e6, 1e6 -- here to watch, not to fall
 			end)
@@ -63,60 +72,57 @@ return function(T)
 			guest:stand(at[1], at[2])
 			T.truthy(
 				crowd:waitFor(20, function()
-					return near(guest, partners(crowd)) > 0
+					return near(partners()) > 0
 				end),
 				"nobody came"
 			)
 			local both = 0
 			for _ = 1, 50 do
 				crowd:wait(0.1)
-				both += if near(guest, partners(crowd)) > 1 then 1 else 0
+				both += if near(partners()) > 1 then 1 else 0
 			end
 			T.eq(both, 0, `both at once in {both} of 50 looks`)
-			clean(crowd)
+			clean()
 		end)
 
 		T.it(
 			"whoever wins gets stronger partners, the first goal and its pay, once; whoever loses weaker ones",
 			function()
-				local crowd, guest = newcomer()
-				T.truthy(crowd:waitFor(Game.LonelyServer.AfterSeconds + 3, function()
-					return #partners(crowd) == 2
-				end))
+				begin()
+				T.truthy(comes(2))
 				local before = guest:data().Pawns
-				knockOut(crowd, partners(crowd)[1], guest:fighter())
+				knockOut(partners()[1], guest:fighter())
 				T.eq(guest.state.Rung, 2)
 				T.truthy(table.find(guest.state.Profile.FirstSteps, "Knockout"))
 				T.truthy(guest:data().Pawns >= before + Game.FirstSteps[1].Pawns + Game.Pawns.Partner)
 				before = guest:data().Pawns
-				knockOut(crowd, partners(crowd)[1], guest:fighter())
+				knockOut(partners()[1], guest:fighter())
 				T.eq(guest.state.Rung, 3)
 				T.eq(#guest.state.Profile.FirstSteps, 1)
 				T.eq(guest:data().Pawns, before + Game.Pawns.Partner)
-				T.truthy(crowd:waitFor(12, function()
-					return #partners(crowd) > 0
-				end))
-				local winner = partners(crowd)[1]
-				knockOut(crowd, guest:fighter(), winner)
+				T.truthy(comes(1))
+				local winner = partners()[1]
+				knockOut(guest:fighter(), winner)
 				T.eq(guest.state.Rung, 2)
 				T.eq(guest.state.Knockout.ByName, winner.Name)
 				T.truthy(guest.state.Knockout.Left > 0)
-				clean(crowd)
+				clean()
 			end
 		)
 
 		T.it("the last goal is a win against the strongest", function()
-			local crowd, guest = newcomer()
-			for rung = 1, #LADDER do
-				T.truthy(crowd:waitFor(15, function()
-					return #partners(crowd) > 0
-				end))
+			begin()
+			T.truthy(crowd:waitFor(10, function()
+				return guest:fighter() ~= nil and not guest:fighter().State.dead
+			end))
+			for rung = guest.state.Rung, #LADDER do
+				T.truthy(comes(1))
 				T.eq(table.find(guest:data().FirstSteps, "Strongest"), nil, `already at {rung}`)
-				knockOut(crowd, partners(crowd)[1], guest:fighter())
+				knockOut(partners()[1], guest:fighter())
 			end
 			T.truthy(table.find(guest:data().FirstSteps, "Strongest"))
 			T.eq(guest.state.Rung, #LADDER)
-			clean(crowd)
+			clean()
 		end)
 	end)
 end

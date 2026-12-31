@@ -83,7 +83,7 @@ function Panel.new(face: BasePart): Panel
 		end,
 		Step = function()
 			local seconds = math.max(0, math.ceil(ends - workspace:GetServerTimeNow()))
-			title.Text = if isOpen then `THE CHAT DECIDES: {seconds}` else "LAST SONG"
+			title.Text = if isOpen then `THE CHAT DECIDES: {seconds}` else "WE ARE LIVE"
 			for _, item in { left, right, back, mine, middle } :: { GuiObject } do
 				item.Visible = isOpen and shout.Text == ""
 			end

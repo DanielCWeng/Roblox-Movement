@@ -180,9 +180,9 @@ local function ourGuest(stage: Stage)
 		local cone = Props.put(
 			stage,
 			Build.model("Beam", {
-				Build.part("Cylinder", Vector3.new(LAMP, 6, 6), Build.turn(0, 0, 90), PAPER, {
+				Build.part("Cylinder", Vector3.new(LAMP, 5, 5), Build.turn(0, 0, 90), PAPER, {
 					Material = Enum.Material.Neon,
-					Transparency = 0.9,
+					Transparency = 0.965,
 					Shadow = false,
 				}),
 				Build.disc(6.4, 0.06, CFrame.new(0, -LAMP / 2 + 0.05, 0), Look.Brass, {

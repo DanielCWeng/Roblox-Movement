@@ -143,6 +143,7 @@ local Cues: { [string]: (CFrame, Folder, { [string]: any }) -> () } = {
 
 -- From outside: a dark box of little screens that flicker, and the red lamp over it.
 local LAMP_BLINKS = 1.2
+local SHELL_RATE = 8 -- times a second the screens change; they are screens
 local function shell(folder: Folder, at: CFrame, radius: number, maid: Maid): (number) -> ()
 	local dome = Dome.new({
 		Radius = radius,
@@ -163,9 +164,13 @@ local function shell(folder: Folder, at: CFrame, radius: number, maid: Maid): (n
 		lamps[i] = Sets.sign(folder, turn * CFrame.Angles(math.rad(12), 0, 0), radius / 16)
 	end
 	-- One band of screens lit at a time, going up like a level.
-	local began = os.clock()
+	local began, drawn = os.clock(), -1
 	local link = RunService.RenderStepped:Connect(function()
 		local t = os.clock() - began
+		if math.floor(t * SHELL_RATE) == drawn then
+			return
+		end
+		drawn = math.floor(t * SHELL_RATE)
 		for i, part in dome.Parts do
 			local high = (part.Position.Y - at.Position.Y) / radius
 			local lit = high < 0.35 + 0.5 * math.abs(math.sin(t * math.pi + i * 0.05))

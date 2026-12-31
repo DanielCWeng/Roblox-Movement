@@ -22,7 +22,7 @@ local NAMES = {
 	"mr_en_passant",
 	"knight_shift",
 	"two_bishops",
-	"touch_move",
+	"book_move",
 	"g3_enjoyer",
 	"flag_me",
 	"sixty_four",

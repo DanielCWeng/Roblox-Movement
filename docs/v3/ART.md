@@ -153,7 +153,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 - **The back** is what a player sees of their own fighter all evening, so it gets as much as the front: hair in locks that lie over each other like tiles (`Model/HairBack`), and one sign on the jacket that says who it is: a rook, a king in one gold line, a star, a newspaper under the belt.
 - **Glasses** come from `Model/Glasses`: the eyes are painted on the lenses, so every expression stays readable. A face behind them takes `Glasses.EyeOut` and `Glasses.BrowUp`.
 - **Hands** matter: closed for blows, open for commands, one finger for Magnus. `HeroHand` is the detailed hand for close-ups.
-- **Movement style.** Strong poses, few in-betweens: anticipation 3 to 6f, one or two frames of smear, held contact, overshoot, settle. Strikes start where the last one ended. A pose must be
+- **Movement style** (the whole brief: ANIMATION.md). Strong poses, few in-betweens: anticipation 3 to 6f, one or two frames of smear, held contact, overshoot, settle. Strikes start where the last one ended. A pose must be
   readable as a black shape. The hips lead, the head stays on the opponent.
 - Toy humour in small things: a wooden click when somebody lands, felt under the soles.
 

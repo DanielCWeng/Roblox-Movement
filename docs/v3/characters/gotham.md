@@ -48,7 +48,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | R | **Takeback** `Takeback` | 0 / 1 / 3 | - | - | - | 2.5 s | - |
 | awake 1 | **Chat Storm** `ChatStorm` | 16 / 48 / 14 | 9 × 2.1 + 2 | down 45, 12 away, 4 up | block, guard 63, no parry | 11 s | - |
 | awake 2 | **THE ROOOOKS!** `DoubleRook` | 22 / 30 / 20 | 11 + 16 | down 60, 8 away, 6 up | block, guard 85, no parry | 12 s | finisher |
-| awake 3 | **Discovered Attack** `DiscoveredAttack` | 18 / 6 / 18 | 19 | down 48, 16 away, 4 up | block, guard 40, no parry | 10 s | i-frames 6 to 16 |
+| awake 3 | **Discovered Attack** `DiscoveredAttack` | 18 / 6 / 18 | 18 | down 48, 16 away, 4 up | block, guard 40, no parry | 10 s | i-frames 6 to 16 |
 | awake 4 | **The Pin** `ThePin` | 20 / 4 / 14 | 8 | stun 72, Pinned | can't block | 10 s | moves 10 |
 | follow-up | **Fork Stomp** `ForkStomp` | 12 / 6 / 18 | 9 | down 45, slammed down | block, guard 30 | - | - |
 | follow-up | **Gambit Accepted** `GambitAccepted` | 7 / 4 / 14 | 10 | down 50, 12 away, 7 up | can't block | - | i-frames 1 to 11; finisher |
@@ -59,7 +59,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > Knight Fork > M1 | 23 | 12 | The fork keeps your count, so the fourth punch is still there. Hold jump for the uppercut. |
 | The donation | Knight Fork > M1 > M1 > M1 > THE ROOOOK! | 33 | 9 | The rook can't be blocked and can't be escaped. |
-| Awakened | The Pin > M1 > M1 > M1 > Discovered Attack | 37 | 9 | Pinned, they can't dash out between the punches. |
+| Awakened | The Pin > M1 > M1 > M1 > Discovered Attack | 36 | 9 | Pinned, they can't dash out between the punches. |
 <!-- /numbers -->
 
 ## The moves

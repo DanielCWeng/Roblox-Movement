@@ -153,6 +153,15 @@ function Costume.Dress(model: Model, maid: ClientTypes.Maid, colors: ClientTypes
 		)
 	end
 	add("UpperTorso", "Block", Vector3.new(2.1, 1.72, 0.12), at(0, -0.04, 0.5), cloth, "Back")
+	-- From behind: satin over the shoulders with gold piping, and the star every number of his ends with.
+	add("UpperTorso", "Block", Vector3.new(2.0, 0.36, 0.05), at(0, 0.6, 0.565), lapel)
+	add("UpperTorso", "Block", Vector3.new(2.0, 0.05, 0.06), at(0, 0.41, 0.57), gold, nil, METAL)
+	for i, ray in { 0, 45 } do
+		local star = at(0, -0.18, 0.555 + 0.012 * i) * turn(0, 0, ray)
+		add("UpperTorso", "Block", Vector3.new(0.62, 0.62, 0.04), star, gold, nil, METAL)
+	end
+	add("UpperTorso", "Block", Vector3.new(0.4, 0.4, 0.05), at(0, -0.18, 0.585) * turn(0, 0, 22.5), cloth)
+	add("UpperTorso", "Block", Vector3.new(0.2, 0.2, 0.05), at(0, -0.18, 0.6) * turn(0, 0, 45), silk)
 	add("UpperTorso", "Block", Vector3.new(1.24, 0.3, 0.2), at(0, 0.9, 0.36) * turn(-14, 0, 0), IVORY)
 	add("UpperTorso", "Block", Vector3.new(0.3, 0.18, 0.05), at(0.76, 0.28, -0.61) * turn(0, 0, 8), gold) -- the silk in his pocket
 

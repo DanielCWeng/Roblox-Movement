@@ -62,8 +62,8 @@ local function body(add: Add, colors: ClientTypes.CostumeColors)
 	add("UpperTorso", "Ball", Vector3.new(1.96, 1.3, 1.96), at(0, 0.44, -0.24) * turn(-12, 0, 0), PURPLE, "NeckLow")
 	add("UpperTorso", "Ball", Vector3.new(1.62, 1.0, 1.62), at(0, 0.74, -0.16) * turn(-8, 0, 0), GREEN, "NeckMiddle")
 	add("Head", "Ball", Vector3.new(1.36, 0.9, 1.34), at(0, -0.44, 0.03), Build.darker(GREEN, 0.22), "NeckHigh")
-	for i = 1, 11 do -- scales that catch the light, on the lower ring
-		local round, up = (i - 6) * 25, ((i * 2) % 3 - 1) * 0.2
+	for i = 1, 9 do -- scales that catch the light, on the lower ring
+		local round, up = (i - 5) * 31, ((i * 2) % 3 - 1) * 0.2
 		local out = 0.98 * math.sqrt(1 - (up / 0.65) ^ 2)
 		local place = at(0, 0.44, -0.24)
 			* turn(-12, 0, 0)
@@ -133,29 +133,28 @@ end
 local function leg(add: Add, side: string, sign: number, colors: ClientTypes.CostumeColors)
 	add(side .. "UpperLeg", "Ball", Vector3.new(1.02, 1.35, 1.16), at(0, 0.02, 0), colors.Main, `Trouser{side}`)
 	add(side .. "LowerLeg", "Ball", Vector3.new(0.62, 0.62, 0.68), at(0, 0.42, 0.02), Build.lighter(colors.Main, 0.18))
-	add(side .. "LowerLeg", "Block", Vector3.new(0.31, 0.07, 0.31), at(0, 0.02, 0), Build.darker(CORAL, 0.16))
-	add(side .. "LowerLeg", "Block", Vector3.new(0.31, 0.07, 0.31), at(0, -0.24, 0), Build.darker(CORAL, 0.16))
-	-- Three toes ahead, one behind, a claw on each.
+	add(side .. "LowerLeg", "Block", Vector3.new(0.31, 0.08, 0.31), at(0, -0.12, 0), Build.darker(CORAL, 0.16))
+	-- Three toes ahead with a claw on each, and one behind.
 	for i, round in { -30, 0, 30, 180 } do
 		local long = if i == 4 then 0.42 else 0.72
 		local toe = CFrame.Angles(0, math.rad(-round), 0) * at(0, -0.07, -0.12 - long / 2)
 		add(side .. "Foot", "Block", Vector3.new(0.19, 0.16, long), toe, CORAL)
-		add(side .. "Foot", "Block", Vector3.new(0.12, 0.12, 0.15), toe * at(0, -0.01, -long / 2 - 0.05), colors.Ink)
+		if i < 4 then
+			add(
+				side .. "Foot",
+				"Block",
+				Vector3.new(0.12, 0.12, 0.15),
+				toe * at(0, -0.01, -long / 2 - 0.05),
+				colors.Ink
+			)
+		end
 	end
 	if sign > 0 then
 		-- Move 14 of somebody else's game.
 		local scrap = at(0.12, 0.05, -0.28) * turn(8, 24, 6)
 		add("RightFoot", "Block", Vector3.new(0.62, 0.035, 0.86), scrap, PAPER, "Scrap", CLOTH)
 		add("RightFoot", "Block", Vector3.new(0.44, 0.045, 0.05), scrap * at(0, 0.005, -0.2), colors.Ink, "ScrapLine1")
-		add(
-			"RightFoot",
-			"Block",
-			Vector3.new(0.34, 0.045, 0.05),
-			scrap * at(-0.05, 0.005, -0.02),
-			colors.Ink,
-			"ScrapLine2"
-		)
-		add("RightFoot", "Block", Vector3.new(0.4, 0.045, 0.05), scrap * at(-0.02, 0.005, 0.16), CORAL, "ScrapLine3")
+		add("RightFoot", "Block", Vector3.new(0.4, 0.045, 0.05), scrap * at(-0.02, 0.005, 0.08), CORAL, "ScrapLine2")
 	end
 end
 

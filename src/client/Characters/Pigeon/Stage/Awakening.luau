@@ -42,6 +42,7 @@ local LOW, HIGH = 14.4, 18.8 -- the two wires
 local FROM, TO, DEEP = -34, 30, -26
 local ON_LOW, BIRDS = 13, 24
 local SIZE = 2.3
+local SITS = 0.4 * SIZE -- from the wire to the middle of a bird
 local HEARS, LAST = 0.12, 0.62 -- shares of the shot: the first head, the last one
 local LEAVES = 0.7
 local HANGS = 1.1
@@ -93,7 +94,7 @@ local function onTheWire(stage: Stage)
 		local yaw = if t > hears
 			then math.pi + (x - 2) * 0.03
 			else 1.2 * (if i % 3 == 0 then -1 else 1) + math.sin(i) * 0.4
-		local at = Vector3.new(x, wireAt(x, if low then LOW else HIGH, 1) + Flock.Stands * SIZE * 0.86, DEEP)
+		local at = Vector3.new(x, wireAt(x, if low then LOW else HIGH, 1) + SITS, DEEP)
 		local since = t - LEAVES * long - (i % 6) * 0.035
 		if since <= 0 then
 			return CFrame.new(at) * CFrame.Angles(0, yaw, 0), nil, 0

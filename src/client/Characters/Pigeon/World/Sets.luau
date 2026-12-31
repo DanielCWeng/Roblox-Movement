@@ -8,8 +8,8 @@ local Look = require("../Look")
 type Add = (Build.Shape, Vector3, CFrame, Color3, boolean?) -> ()
 
 local SAND, PEBBLE = Color3.fromRGB(222, 206, 174), Color3.fromRGB(168, 158, 148)
-local SKY, LOW = Color3.fromRGB(150, 196, 228), Color3.fromRGB(222, 232, 234)
-local EVENING, GLOW, DUSK = Color3.fromRGB(246, 166, 112), Color3.fromRGB(255, 208, 150), Color3.fromRGB(116, 94, 132)
+local SKY, LOW = Color3.fromRGB(112, 164, 208), Color3.fromRGB(176, 206, 218)
+local EVENING, GLOW, DUSK = Color3.fromRGB(206, 118, 92), Color3.fromRGB(232, 166, 104), Color3.fromRGB(104, 82, 124)
 local ROOF, WALL, POLE = Color3.fromRGB(76, 62, 84), Color3.fromRGB(104, 82, 100), Color3.fromRGB(52, 42, 54)
 
 local function adder(folder: Folder, origin: CFrame): Add

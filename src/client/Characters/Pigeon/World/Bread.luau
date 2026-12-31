@@ -15,6 +15,7 @@ local Fx = require("../../../Fx/Fx")
 local Loaf = require("../Loaf")
 local Look = require("../Look")
 local Park = require("./Park")
+local Pool = require("../../../Fx/Pool")
 local RunService = game:GetService("RunService")
 local Shout = require("../../../Fx/Shout")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
@@ -78,6 +79,18 @@ local function draw(park: Park.Park, run: Run, index: number)
 		end
 		local way = Look.flat(to - run.Shown)
 		local eats = near and os.clock() - run.PeckedAt < 0.4
+		if inScene then
+			-- The scene shows a bread of its own.
+			for i = 1, RUNNERS do
+				flock.Hide(i)
+			end
+			flock.Show()
+			for _, bar in ring do
+				bar.CFrame = Pool.Away
+			end
+			loaf:PivotTo(Pool.Away)
+			return
+		end
 		for i = 1, RUNNERS do
 			local turn, out = i * 2.4 + clock * 0.25, math.sqrt(i / RUNNERS) * (RULES.FlockReach - 1)
 			local spot = run.Shown + Vector3.new(math.sin(turn), 0, math.cos(turn)) * out
@@ -110,7 +123,7 @@ local function draw(park: Park.Park, run: Run, index: number)
 		local place = if from and u < 1 then from:Lerp(rest, u) + Vector3.new(0, 14 * u * (1 - u), 0) else rest
 		loaf:PivotTo(CFrame.new(place) * CFrame.Angles((1 - u) * 9, clock * 1.6, 0.12))
 		shed += dt
-		if shed > 0.3 and not inScene then
+		if shed > 0.3 then
 			shed = 0
 			Look.crumbs(place, 1, 2)
 		end

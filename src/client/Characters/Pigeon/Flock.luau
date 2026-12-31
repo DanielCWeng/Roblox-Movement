@@ -44,13 +44,13 @@ local HEAD = CFrame.new(0, 0.42, -0.52) -- the head turns round this place when 
 local WING = Vector3.new(1.1, 0.07, 0.6)
 local SHOULDER = Vector3.new(0.2, 0.2, 0) -- on each side
 local function wingFolded(side: number): CFrame
-	-- Along the body, on edge: its length to the back.
+	-- Along the body, on edge: its length to the back, and there a little down and in.
 	return CFrame.fromMatrix(
-		Vector3.new(side * 0.35, 0.08, 0.2),
+		Vector3.new(side * 0.33, 0.1, 0.1),
 		Vector3.zAxis,
 		Vector3.xAxis * side,
 		Vector3.yAxis * side
-	) * CFrame.Angles(0, 0.16, 0)
+	) * CFrame.Angles(0, side * 0.2, -0.22)
 end
 
 local PLAIN: { Spec } = {

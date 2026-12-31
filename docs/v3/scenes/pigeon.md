@@ -2,7 +2,7 @@
 
 Staging notes. Camera numbers and exact lengths are in `src/client/Characters/Pigeon/Scenes.luau`; this page says what the viewer sees and hears. Rules for all scenes: [CUTSCENES.md](../CUTSCENES.md).
 
-Colours in all of them: a bright morning, feather grey, bread, one orange. One rule for the acting: **it never knows that it is funny.** No wink, no music that laughs. The joke is always how long it looks at something. The two sets are `Underfoot` (paving, seen from a crumb's height) and `Wires` (two power lines over roofs).
+Colours in all of them: a bright morning, feather grey, bread, one orange. One rule for the acting: **it never knows that it is funny.** No wink, no music that laughs. The joke is always how long it looks at something. The two sets are `Underfoot` (sand and pebbles, seen from a crumb's height) and `Wires` (two power lines over roofs).
 
 ## Domain: The Park
 
@@ -17,7 +17,7 @@ Colours in all of them: a bright morning, feather grey, bread, one orange. One r
 | # | Time | Shot | Figures | World | Sound | Words |
 |---|---|---|---|---|---|---|
 | 1 | 0 to 1.25 (wind-up) | One crumb | A crumb on the floor. It pecks once, twice, it's gone. The head comes up with a jerk: something is over us. | Live map in morning light. A shadow gets bigger on the floor. | A crumb falls; peck, peck; a whistle from very high up. |  |
-| 2 | 1.25 to 2.25 | It was a small one | Nobody. | Paving from a crumb's height, slabs like squares. A piece of bread as big as a house comes down on it. | It lands like a rook. |  |
+| 2 | 1.25 to 2.25 | It was a small one | Nobody. | The ground from a crumb's height: every grain is a rock. A piece of bread as big as a house comes down on it. | It lands like a rook. |  |
 | 3 | 2.25 to 4.55 | The park | A flock flies over our heads, on towards the bench. | A man as high as a tower, a bag of bread, a stone chess table, trees. This is the scale shot. | The air of a park; two hundred pairs of wings. | Title **THE PARK** |
 | 4 | 4.55 to 6.15 | Two hundred eyes | It stands in the middle, thirty-two friends in rows behind it. They all look somewhere else. Then all of them look at you, nearly at once. | The paving; hedges behind. | Nothing; then one jerk of many heads, and one coo. | "Coo. (Welcome to my office.)" |
 | 5 | 6.15 to 7.65 | You have the bread | A victim looks round. A loaf lands on their head and bounces. They look up at it. Behind them everybody has seen it, too, and comes. | From below, close to them. | A soft knock; then wings. | "Somebody has the bread. Everybody knows who." |

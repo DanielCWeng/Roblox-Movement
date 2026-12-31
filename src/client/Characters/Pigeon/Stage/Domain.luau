@@ -163,7 +163,7 @@ end
 ------------------------------------------------------------------------------------------------
 
 local FALLS, SEES = 0.42, 0.62
-local ALONE = CFrame.new(0, 0, -16)
+local ALONE = CFrame.new(0, 0, -16) * Props.FACING
 
 local function youHaveIt(stage: Stage)
 	local shown = 2

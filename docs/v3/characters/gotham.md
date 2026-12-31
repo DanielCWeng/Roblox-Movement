@@ -46,10 +46,10 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 3 | **En Passant** `EnPassant` | 8 / 34 / 12 | 5 + 6 | down 42, 9 away, 3 up | block, guard 36 | 14 s | i-frames 5 to 15; moves 13 |
 | 4 | **Counter-Gambit** `CounterGambit` | 4 / 36 / 22 | - | - | - | 18 s | catches melee, grab, summon |
 | R | **Takeback** `Takeback` | 0 / 1 / 3 | - | - | - | 2.5 s | - |
-| awake 1 | **Chat Storm** `ChatStorm` | 16 / 48 / 14 | 9 × 1.6 + 2 | down 45, 12 away, 4 up | block, guard 63, no parry | 12 s | - |
-| awake 2 | **THE ROOOOKS!** `DoubleRook` | 22 / 30 / 20 | 9 + 13 | down 60, 8 away, 6 up | block, guard 85, no parry | 16 s | finisher |
-| awake 3 | **Discovered Attack** `DiscoveredAttack` | 18 / 6 / 18 | 16 | down 48, 16 away, 4 up | block, guard 40, no parry | 13 s | i-frames 6 to 16 |
-| awake 4 | **The Pin** `ThePin` | 20 / 4 / 14 | 8 | stun 72, Pinned | can't block | 15 s | moves 10 |
+| awake 1 | **Chat Storm** `ChatStorm` | 16 / 48 / 14 | 9 × 1.8 + 2 | down 45, 12 away, 4 up | block, guard 63, no parry | 12 s | - |
+| awake 2 | **THE ROOOOKS!** `DoubleRook` | 22 / 30 / 20 | 10 + 14 | down 60, 8 away, 6 up | block, guard 85, no parry | 14 s | finisher |
+| awake 3 | **Discovered Attack** `DiscoveredAttack` | 18 / 6 / 18 | 17 | down 48, 16 away, 4 up | block, guard 40, no parry | 11 s | i-frames 6 to 16 |
+| awake 4 | **The Pin** `ThePin` | 20 / 4 / 14 | 8 | stun 72, Pinned | can't block | 12 s | moves 10 |
 | follow-up | **Fork Stomp** `ForkStomp` | 12 / 6 / 18 | 9 | down 45, slammed down | block, guard 30 | - | - |
 | follow-up | **Gambit Accepted** `GambitAccepted` | 7 / 4 / 14 | 10 | down 50, 12 away, 7 up | can't block | - | i-frames 1 to 11; finisher |
 | follow-up | **THE ROOOOK! (thrown)** `RookThrow` | 0 / 1 / 22 | 15 | down 52, 14 away, 5 up | block, guard 45, no parry | - | finisher |
@@ -59,7 +59,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > Knight Fork > M1 | 23 | 12 | The fork keeps your count, so the fourth punch is still there. Hold jump for the uppercut. |
 | The donation | Knight Fork > M1 > M1 > M1 > THE ROOOOK! | 33 | 9 | The rook can't be blocked and can't be escaped. |
-| Awakened | The Pin > M1 > M1 > M1 > Discovered Attack | 34 | 9 | Pinned, they can't dash out between the punches. |
+| Awakened | The Pin > M1 > M1 > M1 > Discovered Attack | 35 | 9 | Pinned, they can't dash out between the punches. |
 <!-- /numbers -->
 
 ## The moves

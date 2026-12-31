@@ -52,10 +52,10 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 4 | **The Back Room** `BackRoom` | 10 / 34 / 10 | - | - | - | 18 s | i-frames 11 to 40 |
 | R | **Swap Piece** `SwapPiece` | 14 / 1 / 4 | - | - | - | 4 s | - |
 | awake 1 | **Best, Best, Best** `BestAndBest` | 10 / 11 / 13 | 6 | stun 44 | block, guard 22 | 12 s | moves 22; finisher |
-| awake 2 | **Fortress Breaker** `FortressBreaker` | 24 / 8 / 20 | 17 | down 56, 22 away, 5 up | breaks block | 14 s | armour 10 to 32 (2 hits); moves 16; finisher |
+| awake 2 | **Fortress Breaker** `FortressBreaker` | 24 / 8 / 20 | 16 | down 56, 22 away, 5 up | breaks block | 14 s | armour 10 to 32 (2 hits); moves 16; finisher |
 | awake 3 | **Windmill** `Windmill` | 20 / 56 / 18 | 7 × 2.4 + 4 | down 54, 16 away, 6 up, Shuffled | block, guard 77 | 17 s | finisher |
 | awake 4 | **No Cameras** `NoCameras` | 14 / 1 / 6 | - | - | - | 16 s | - |
-| awake G | **The Empty Chair** `EmptyChair` | 75 / 1 / 0 | 28 | down 60, 12 away, 4 up | can't block | - | - |
+| awake G | **The Empty Chair** `EmptyChair` | 75 / 1 / 0 | 24 | down 60, 12 away, 4 up | can't block | - | - |
 | follow-up | **The Queen (again)** `AfterTheQueen` | 8 / 5 / 16 | 6 | down 44, 10 away, 5 up | block, guard 20 | - | i-frames 4 to 8; finisher |
 | follow-up | **Back Rank** `BackRank` | 16 / 26 / 18 | 4 + 5 | down 44, 8 away, 3 up | block, guard 35 | 14 s | armour 12 to 42 (1 hits); moves 32 |
 | follow-up | **Best, Best, Best (second)** `BestAgain` | 9 / 11 / 13 | 6 | stun 44 | block, guard 22 | - | moves 22; finisher |

@@ -49,8 +49,8 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | 4 | **Squeeze** `Squeeze` | 18 / 41 / 10 | 4 × 2 | stun 40 | block, guard 36 | 14 s | moves 10 |
 | R | **Matter of Principle** `MatterOfPrinciple` | 6 / 120 / 6 | - | - | - | 12 s | armour 1 to 126 (3 hits) |
 | awake 1 | **Every Table** `TableQuake` | 24 / 12 / 20 | 15 | down 58, 12 away, 9 up | block, guard 60, no parry | 15 s | finisher |
-| awake 2 | **Simplify** `Simplify` | 22 / 20 / 16 | 14 | down 50, 8 away, 5 up, Traded | block, guard 50, no parry | 14 s | - |
-| awake 3 | **Queen Trade** `QueenTrade` | 20 / 20 / 20 | 15 | down 58, 10 away, 3 up | can't block | 18 s | moves 42; finisher |
+| awake 2 | **Simplify** `Simplify` | 22 / 20 / 16 | 13 | down 50, 8 away, 5 up, Traded | block, guard 50, no parry | 14 s | - |
+| awake 3 | **Queen Trade** `QueenTrade` | 20 / 20 / 20 | 14 | down 58, 10 away, 3 up | can't block | 18 s | moves 42; finisher |
 | awake 4 | **Zugzwang** `Zugzwang` | 26 / 4 / 16 | 4 | stun 10, Zugzwang | block, guard 20, no parry | 22 s | - |
 | follow-up | **Trade (from above)** `DivingTrade` | 14 / 8 / 26 | 11 | down 48, slammed down | can't block | - | - |
 | follow-up | **King Bump** `KingBump` | 6 / 4 / 20 | 12 | down 48, 20 away, 4 up | block, guard 40 | - | finisher |

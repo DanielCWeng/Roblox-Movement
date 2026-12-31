@@ -20,7 +20,7 @@ sentence to somebody else.
 | Props | A big dark headset with a mint ring; a can of TEMPO in the breast pocket; chewing gum |
 | Hair and face | Thick black hair that falls across the forehead in strands, straight black brows, a thin moustache and a beard on the chin. **No glasses** |
 | Colours | Mint on near-black blue; amber for the clock |
-| Silhouette | Round headset, strands over the brow, narrow body, weight on the front foot. The slimmest of the seven |
+| Silhouette | Round headset, strands over the brow, narrow body, weight on the front foot. The slimmest of them all |
 | Awakened | Headphones round the neck, hair lifted, pupils like clock hands. Mint lines trail from hands and feet |
 
 ## Body language

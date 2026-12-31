@@ -369,7 +369,7 @@ return function(T)
 		end)
 
 		T.it("his skills work on every other fighter", function()
-			for _, other in { "Gotham", "Hikaru", "Witty", "Niemann", "Fischer", "Polgar", "Magnus" } do
+			for _, other in { "Gotham", "Hikaru", "Witty", "Niemann", "Fischer", "Polgar", "Pigeon", "Magnus" } do
 				for _, id in
 					{ "TableSlam", "Trade", "KingWalk", "Squeeze", "TableQuake", "Simplify", "QueenTrade", "Zugzwang" }
 				do

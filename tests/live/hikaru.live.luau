@@ -3,7 +3,7 @@ local roblox = require("@lune/roblox")
 local Arena = require("./Arena")
 
 local Vector3, CFrame = roblox.Vector3, roblox.CFrame
-local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Polgar", "Hikaru" }
+local ENEMIES = { "Gotham", "Magnus", "Witty", "Fischer", "Niemann", "Polgar", "Pigeon", "Hikaru" }
 
 return function(T)
 	local arena = Arena.new()

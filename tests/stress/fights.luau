@@ -22,7 +22,7 @@ local SEED = tonumber(process.args[2]) or 1
 local ONLY = process.args[3] and process.args[3] ~= "all" and string.split(process.args[3], ",") or nil
 local DIFFICULTY = process.args[4] or "Hard"
 local METER = tonumber(process.args[5]) or 0
-local CHARACTERS = { "Gotham", "Hikaru", "Magnus", "Witty", "Fischer", "Niemann", "Polgar" }
+local CHARACTERS = { "Gotham", "Hikaru", "Magnus", "Witty", "Fischer", "Niemann", "Polgar", "Pigeon" }
 
 local AT_ONCE = 6 -- fights side by side, each in an arena of its own
 local APART = 60 -- studs between two of them: rays only meet the map, but keep them off each other all the same

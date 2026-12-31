@@ -419,6 +419,7 @@ return Types.character({
 		Hikaru = "Slow down. It's correct at any speed.",
 		Fischer = "There's only one chair.",
 		Polgar = "Fine. No odds this time.",
+		Pigeon = "I asked for no noise. Who let the bird in?",
 	},
 	Emotes = {
 		{ Id = "ChairSpin", Name = "The Good Chair", Hint = "He had it flown in." },

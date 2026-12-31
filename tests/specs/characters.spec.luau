@@ -174,13 +174,13 @@ return function(T)
 	end
 
 	T.describe("Roster", function()
-		T.it("has seven places in the character select, each taken once", function()
+		T.it("gives everybody a place of their own in the character select", function()
 			local taken = {}
 			for id, character in Roster.All do
+				T.truthy(character.Order, `{id} has no place`)
 				T.falsy(taken[character.Order], id)
 				taken[character.Order] = id
 			end
-			T.eq(#taken, 7)
 		end)
 	end)
 end

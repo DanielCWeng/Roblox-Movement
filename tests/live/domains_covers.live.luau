@@ -5,7 +5,7 @@ local Arena = require("./Arena")
 
 local CFrame = roblox.CFrame
 
-local OWNERS = { "Gotham", "Magnus", "Hikaru", "Witty", "Niemann", "Polgar" }
+local OWNERS = { "Gotham", "Magnus", "Hikaru", "Witty", "Niemann", "Polgar", "Pigeon" }
 local FALLS_WITHIN = 1.5 -- seconds from the moment nobody is left to the free street
 local WAYS = { "is knocked out", "leaves the game", "is taken out", "time" }
 local ON_SCREEN = 0.8 -- more for the watcher: the way there, and a picture or two

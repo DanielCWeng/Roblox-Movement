@@ -18,7 +18,6 @@ button, and to the button where one looks for it.
   The Poisoned Pawn and the slate of chalk strokes are gone.
 - **Queen Sisters.** One clap does it all: you and they change places, and the other sister goes on. No holding, no beat to keep. Little Sis has Round One
   on 1 and Sound Check on 3; Big Sis has Everything on 1 and her cards on 3.
-- **Crown Taker.** The cord is on R: tap to be there, hold to swing. The spinning cut is on 3.
 - **Quiet Prodigy.** The counter is on 3, the king who walks ahead on 4.
 - **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
 - **Night Magician.** An empty row costs him nothing any more.

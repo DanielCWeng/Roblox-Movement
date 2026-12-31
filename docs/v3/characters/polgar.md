@@ -52,14 +52,14 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 |---|---|---|---|---|---|---|---|
 | 1 | **No Quiet Moves** `NoQuietMoves` | 13 / 22 / 14 | 4 + 6 | stun 44 | block, guard 30 | 14 s | moves 27 |
 | 2 | **Wall Breaker** `WallBreaker` | 26 / 26 / 20 | 12 | down 50, 20 away, 5 up | breaks block | 17 s | moves 46; finisher |
-| 3 | **Off with the Crown** `CrownOff` | 14 / 16 / 18 | 3 + 6 | down 46, 10 away, 7 up | block, guard 30 | 10 s | moves 9; finisher |
+| 3 | **Hook** `Hook` | 9 / 4 / 16 | - | - | - | 13 s | - |
 | 4 | **Mind Game** `MindGame` | 24 / 10 / 26 | 14 | down 48, 12 away, 5 up | block, guard 30 | 16 s | moves 9; finisher |
-| R | **Hook** `Hook` | 9 / 4 / 16 | - | - | - | 11 s | - |
+| R | **Off with the Crown** `CrownOff` | 14 / 16 / 18 | 3 + 6 | down 46, 10 away, 7 up | block, guard 30 | 10 s | moves 9; finisher |
 | awake 1 | **Thirteen Rounds** `ThirteenRounds` | 15 / 54 / 16 | 6 × 2 + 8 | down 52, 18 away, 7 up | block, guard 60 | 13 s | i-frames 16 to 60; moves 32; finisher |
 | awake 2 | **No Wall Holds** `EveryWall` | 24 / 38 / 20 | 14 | down 56, 26 away, 8 up | breaks block | 16 s | moves 72; finisher |
-| awake 3 | **All the Crowns** `CrownsOff` | 14 / 28 / 18 | 4 + 4 + 8 | down 52, 16 away, 9 up | block, guard 49 | 10 s | moves 14; finisher |
+| awake 3 | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 12 s | - |
 | awake 4 | **Everything Is a Threat** `WebOfThreats` | 20 / 46 / 16 | 17 | stun 50 | can't block | 17 s | - |
-| awake R | **The Whole Street** `WholeStreet` | 14 / 20 / 16 | 5 + 10 | down 50, 12 away, 10 up | block, guard 45, no parry | 12 s | - |
+| awake R | **All the Crowns** `CrownsOff` | 14 / 28 / 18 | 4 + 4 + 8 | down 52, 16 away, 9 up | block, guard 49 | 10 s | moves 14; finisher |
 | follow-up | **Off with the Crown (from above)** `CrownFall` | 8 / 40 / 16 | 9 | down 46, 10 away, 5 up | block, guard 28 | - | finisher |
 | follow-up | **All the Crowns (from above)** `CrownsFall` | 8 / 40 / 16 | 14 | down 52, 14 away, 7 up | block, guard 35 | - | finisher |
 | follow-up | **Hook (to a wall)** `HookPull` | 4 / 22 / 2 | - | - | - | - | moves 40 |
@@ -80,7 +80,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 | **No Quiet Moves** | A flick of the wrist: the cord is out before she is. It leads to them, up or down as well; without anybody it is level | One cut as she arrives, one as she turns | Two long thin cuts that cross on them; the reel sings | Stands in range: your next punch goes on where the string was |
 | **Wall Breaker** | Both cords shoot out to the left and right and go tight; she leans back into them for 26 frames | Shoulder first, both blades ahead | Dust along the way, bricks fly **away** from her, a ring at every wall | Slides, one hand on the ground |
 | **Hook**, tapped | The marker sits on whom it will take | The cord is seen on its way to them; she arrives with a kick | Short bright line, a click when it holds | The string goes on |
-| **Hook**, held | The marker sits on the wall, roof or branch | Swings as long as she holds, 150 frames at most | The cord hangs, tightens, hums with her speed; the scarf stands straight back | Let go and keep the speed; jump off for more height; dash; 3 |
+| **Hook**, held | The marker sits on the wall, roof or branch | Swings as long as she holds, 150 frames at most | The cord hangs, tightens, hums with her speed; the scarf stands straight back | Let go and keep the speed; jump off for more height; dash; R |
 | **Mind Game** | Looks exactly like a dive. **The tell:** both blades glint at frame 12, two bells, and her cord runs *past* you, to the ground behind you | If you block or dash: she is behind you and cuts | A cut from behind with a still picture of you looking the wrong way | If you stand still or walk, she lands in front of you, open for 26 frames, and says "Hm. Good." |
 | **Off with the Crown** | Blades out, one turn on the toes | A round cut, then a second one that throws | From behind a paper crown flies off them, whoever they are | It falls to the ground with a small sound |
 | **from above** | In the air she tips over | Spins down along the line of the camera | Red spiral, a cracked tile | The best end of a swing |
@@ -94,7 +94,7 @@ smaller one a half.
 | **No Wall Holds** | As Wall Breaker, brass in the cords | Longer, can turn, and ends in a blow all around | Everything in front of her opens | |
 | **The Whole Street** | Cords to up to four people and the walls behind them | They come to her, and she turns once | A star of thread with her in the middle | Held: four swings in one jump |
 | **Everything Is a Threat** | Lays a net of thread over the floor. It trembles for 40 frames and nobody is hurt | It closes on whoever moves, blocks or dashes in the last 9 frames | One low note while it lies, one sharp one when it shuts | Whoever stood still sees the threads fall |
-| **All the Crowns** | As Off with the Crown, three turns | | Crowns fly off everybody who had their back to her | |
+| **All the Crowns** | As R, three turns | | Crowns fly off everybody who had their back to her | |
 
 ## Hook: how the swing works
 
@@ -105,7 +105,7 @@ smaller one a half.
 - **Over the open Board** four lamps hang for it: they are caught by looking roughly at one.
 - **How it feels.** Long arcs with less gravity than usual, reeled in to 84 % of the length so that she never scrapes the ground, up to 66
   studs a second. The stick pushes. She turns with the travel, not with the camera.
-- **What carries over.** Letting go keeps the speed. A jump on the cord adds height. A dash keeps up to nine tenths of it. 3 comes down along
+- **What carries over.** Letting go keeps the speed. A jump on the cord adds height. A dash keeps up to nine tenths of it. R comes down along
   the camera.
 - **Limits.** 2.5 seconds on one cord, two swings for each time off the ground (four awakened), then 4 s after landing. A miss costs 5 s
   instead of 13. Any hit cuts the cord.
@@ -134,7 +134,7 @@ So her best hits end her own domain sooner: she can go for a quick end or keep t
 
 ## At twelve and a half
 
-The next hit of 1, 3 or R that lands is the thirteenth round: a scene of its own, 38 damage, and the end if they
+The next No Quiet Moves, Hook or R (awakened: 1, 3 or R) that lands is the thirteenth round: a scene of its own, 38 damage, and the end if they
 have no more than that. Then the sheet starts again at nothing. Both players see the sheet; the circle at her feet turns brass; that is the
 moment to block, run or hit her first. It is gone with the awakening.
 
@@ -150,10 +150,10 @@ Staging in [scenes/polgar.md](../scenes/polgar.md).
 
 ## Playing her, playing against her
 
-- **With her:** 95 health and no way of waiting. 1, two or three punches, 3. Fly over on R, let go above them, 3 down. Use 4 on people who
+- **With her:** 95 health and no way of waiting. 1, two or three punches, R. Fly over, let go above them, R down. Use 4 on people who
   dash as soon as you move. Stay on their back.
 - **Against her:** stand still when the blades ring twice. Watch the reel hand: the cord is there before she is. Hit her on the cord. Keep
   your back to a wall, and when she leans into two cords, step aside: the wall won't hold.
-- **Shift lock:** the camera aims everything. Look up a little, hold R, look where you want to go, let go at the bottom of the arc for
+- **Shift lock:** the camera aims everything. Look up a little, hold 3, look where you want to go, let go at the bottom of the arc for
   distance and after it for height.
 - **Touch and gamepad:** the same button. The marker shows what a tap or a hold will take, and it searches wider than with a mouse.

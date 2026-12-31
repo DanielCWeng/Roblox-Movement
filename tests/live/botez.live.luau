@@ -183,7 +183,7 @@ return function(T)
 				if not target then
 					lookAway(a)
 				end
-				arena:cast(a, "Clap", if target then b else nil)
+				T.eq((arena:cast(a, "Clap", if target then b else nil)), true)
 				arena:finish(a, 40)
 				T.eq(deeds.TradingPlaces, if target then 1 else nil)
 				left[i] = cooldowns.remaining(a.Cooldowns, "Clap", arena.fighters.time(a))

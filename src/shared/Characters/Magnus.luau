@@ -182,7 +182,8 @@ return Types.character({
 				},
 			},
 			Facing = { Active = "Target" },
-			Motion = { { Kind = "Rush", At = 9, Frames = 12, Distance = 16, Exit = 0, StopAtTarget = true } },
+			-- Not before they have left him on his own screen, which is a ping behind: he would stop at them at once.
+			Motion = { { Kind = "Rush", At = 15, Frames = 9, Distance = 16, Exit = 0, StopAtTarget = true } },
 			Finisher = true,
 		},
 		Squeeze = {

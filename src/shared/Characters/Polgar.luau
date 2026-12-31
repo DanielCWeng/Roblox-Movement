@@ -56,13 +56,13 @@ return Types.character({
 		},
 		Shape = { Kind = "Box", Size = { 7, 7, 7.6 }, Offset = { 0, 0, -4.3 } },
 	},
-	Slots = { "NoQuietMoves", "WallBreaker", "CrownOff", "MindGame" },
-	Special = "Hook",
+	Slots = { "NoQuietMoves", "WallBreaker", "Hook", "MindGame" },
+	Special = "CrownOff",
 	Awakening = {
 		Name = "Twelve and a Half",
 		Hint = "Every hit scores: a big one a point, a small one a half. At 12½, land 1, 3 or R and it is over for them.",
-		Slots = { "ThirteenRounds", "EveryWall", "CrownsOff", "WebOfThreats" },
-		Special = "WholeStreet",
+		Slots = { "ThirteenRounds", "EveryWall", "WholeStreet", "WebOfThreats" },
+		Special = "CrownsOff",
 		Params = {
 			Goal = 12.5,
 			BigFrom = 8, -- damage of a blow that counts a whole point
@@ -154,7 +154,7 @@ return Types.character({
 			Startup = 9,
 			Active = 4,
 			Recovery = 16,
-			Cooldown = 11,
+			Cooldown = 13,
 			Hold = "HookSwing",
 			Speed = { Startup = 0.8, Active = 0.6 },
 			Labels = { "HOLD" },

@@ -366,7 +366,6 @@ return Types.character({
 			Cooldown = 6,
 			Speed = { Startup = 1, Active = 1, Recovery = 1 },
 			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
-			Labels = { "TARGET" },
 			Params = {
 				CutsInto = { "Hit" },
 				ChangeFrames = 11, -- what it takes in all, close by; the routes in shared/Combos count with it
@@ -505,7 +504,6 @@ return Types.character({
 			Cooldown = 4,
 			Speed = { Startup = 1, Active = 1, Recovery = 1 },
 			Facing = { Startup = "Camera", Active = "Camera", Recovery = "Camera" },
-			Labels = { "TARGET" },
 			Params = {
 				CutsInto = { "Hit" },
 				ChangeFrames = 11, -- what it takes in all, close by; the routes in shared/Combos count with it

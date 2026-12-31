@@ -63,7 +63,7 @@ one wants a second press, which one swaps. That comes before any order that woul
 | **Quick Draw** | Teleports, kicks, never stands still. | Pulls them in, kicks them up | Thrown king that blows up | Barrage, hold it on them | Two kicks, keeps your punches | Teleport beside your target |
 | **Cold Warrior** | Two weapons. Swap to go on hitting. | Straight lunge / Pulls them in, kicks them away | Two crossing cuts / Long slam, breaks blocks | Thrown spear. Press: go there | Comes out behind them | Changes your weapon |
 | **Wild Card** | Bounces things, sends hits back. | Bouncing shot | Boards shut on them from afar | A tap that hits later | Flying kick | Counter, sends shots back |
-| **Crown Taker** | Swings on cords, cuts from behind. | Charges in, keeps punches | Charge through blocks, walls | Spinning cut, best from behind | Fake dive, comes from behind | Pull yourself there, or swing |
+| **Crown Taker** | Swings on cords, cuts from behind. | Charges in, keeps punches | Charge through blocks, walls | Pull yourself there, or swing | Fake dive, comes from behind | Spinning cut, best from behind |
 | **Night Magician** | Leaves pieces around, calls them back. | Throws a piece behind them | Hippo from below, pulls in | Swap places with a piece | Holds whoever looks at you | All your pieces fly home |
 | **Queen Sisters** | Two sisters. A clap swaps places. | Three quick punches / All cards at once, close | Big slow blast around her / Fake: high or low | Three waves of sound / Cards that go off later | Thrown queen, very hard | Swap places with them |
 | **Quiet Prodigy** | Sees it coming. Hits where you'll be. | Three blasts in a line | Hold to count, then hit | Counter | King walks, you follow | Marks them: three moves left |
@@ -78,7 +78,7 @@ one wants a second press, which one swaps. That comes before any order that woul
 | **Quick Draw** | Huge throw, you steer it | Hits from every side | One huge beam of arrows | Away, and the ghost blows up | Teleport beside your target |
 | **Cold Warrior** | Three lunges in a row | Breaks walls and blocks | Spinning cuts, mixes up keys | Invisible for a moment | Changes your weapon |
 | **Wild Card** | Five bouncing shots | A box shuts around them | The tap, for everybody near | You ride, they are run over | Next two skills are faster |
-| **Crown Taker** | Six cuts from six sides | Long charge, you steer it | Spinning cuts all round | Whoever moves is caught | Pull four to you, or swing |
+| **Crown Taker** | Six cuts from six sides | Long charge, you steer it | Pull four to you, or swing | Whoever moves is caught | Spinning cuts all round |
 | **Night Magician** | Huge throw, comes back | Three hippos in a line | Gone. The cape blows up | Holds all who look | A ring of pieces flies home |
 | **Queen Sisters** | Both sisters at once | Throws her sister | Four rings, jump them | Two thrown queens | Swap places with them |
 | **Quiet Prodigy** | Blasts where they will be | Hold to count to seven | Counter that hits everybody | Huge king, you follow | Marks everybody near |

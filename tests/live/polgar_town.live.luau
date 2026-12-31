@@ -57,7 +57,7 @@ return function(T: any)
 				arena:frames(20)
 				ann:aim(toward + Vector3.new(0, 16, 0)) -- over their heads, not at the lamp itself
 				arena:frames(12)
-				ann:script("0 R:0.9")
+				ann:script("0 Three:0.9")
 				local far = 0
 				for _ = 1, 20 do
 					arena:frames(4)
@@ -80,7 +80,7 @@ return function(T: any)
 				local look = (CFrame.Angles(0, turn, 0) * CFrame.Angles(math.rad(12), 0, 0)).LookVector
 				ann:aim(at + look * 60)
 				arena:frames(12)
-				ann:script("0 R:0.8" .. WAYS_OFF[i % #WAYS_OFF + 1])
+				ann:script("0 Three:0.8" .. WAYS_OFF[i % #WAYS_OFF + 1])
 				local flew = false
 				for _ = 1, 26 do
 					arena:frames(6)

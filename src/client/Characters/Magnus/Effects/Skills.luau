@@ -309,12 +309,12 @@ local function kingBump(cue: Cue)
 	local body, victim = cue.Body, cue.Victim
 	Fx.streaks(body.Root.CFrame * CFrame.new(0, 0.2, -2), 7, 12, IVORY)
 	Fx.dust(Hands.feet(body), 4)
-	cue:Wait(BUMP.Up)
-	Fx.streaks(CFrame.lookAlong(Hands.feet(body) + body.Root.CFrame.LookVector * 3, Vector3.yAxis), 8, 14, GOLD)
-	cue:Wait(BUMP.Falls - BUMP.Up)
 	local function below(): Vector3
 		return if victim then Marble.stand(victim).Position else (Marble.stand(body) * CFrame.new(0, 0, -5)).Position
 	end
+	cue:Wait(BUMP.Up)
+	Fx.streaks(CFrame.lookAlong(below(), Vector3.yAxis), 8, 14, GOLD)
+	cue:Wait(BUMP.Falls - BUMP.Up)
 	local king = Marble.piece("King", BUMP.King, IVORY)
 	cue.Maid:Add(king)
 	Marble.square(CFrame.new(below()), 8, 0.4, GOLD)

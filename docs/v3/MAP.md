@@ -160,20 +160,20 @@ The town gives way where it is hit, and grows back. No statics, no loose physics
 
 | Kind | What | How it breaks |
 |---|---|---|
-| Things (tag `Breakable`) | Crates, lamps, statues, stands, tables | As a whole. `Strength` 1 (skills, launched bodies) or 2 (awakened skills, domains). `Flimsy` ones also give way to a punch, and to a dash or a run at 45 studs/s without slowing down (the own screen doesn't wait for the server) |
-| Walls (made on `bench:brittle`) | Walls, columns, roofs, rails, fences, gallery floors: 240 parts of the Hall, Studio Row, Cold Room, Rotunda, Bandstand, Bays, tower terrace, tram stops, and the tiles and bridge rails of the subway | In panels, about 3.5 studs wide, where they are hit |
-| Floor | Any level ground | Never opens. A crater: a few tilted tiles around a dark patch for 16 s, at most 14 of them |
+| Things (tag `Breakable`) | Lamps, statues, tables, trees | As a whole. `Strength` 1 (skills, launched bodies) or 2 (awakened skills, domains). `Flimsy` ones also give way to a punch, and to a dash or a run at 45 studs/s without slowing down (the own screen doesn't wait for the server) |
+| Walls (made on `bench:brittle`) | Walls, columns, roofs, upper floors, rails: some 700 parts of all houses, the Bandstand, the tower terrace, and the tiles and bridge rails of the subway | In panels, about 3.5 studs wide, where they are hit |
+| Floor | Any level ground | Never opens. A crater: three rings of slabs, few and large, each in the colour of the floor it came out of, around a dark patch; 18 s, at most 14 of them, 4 to 12 studs in radius (`Place.Craters`). One walks over all of it |
 
 **What it takes.** A blow counts 1 (a skill, a slow body), 2 (a skill with 14 damage or 18 studs of launch; anything while awakened; a body at 42 studs/s or thrown 18 studs), 3 (a domain) or 4 (a falling roof). A wall holds 2. A panel that is hit too weakly is cracked for 18 s and then takes one less: two ordinary skills on the same place go through. The bite has a radius of 3.5, 4.8 or 7 studs. A wall behind another is safe, unless the first one already has a hole there.
 
 **A thrown body** takes a doorway along (4.6 wide, from the feet to over the head), through at most three walls, loses 4 health once and flies on as far as the throw goes. If the wall holds: a crack, 3 damage, 12f longer down. Once per launch.
 The server works out the whole flight when it begins (`Body/WallHits`, `GivesWay`), and tells the thrown player's own machine which panels will open. Their body, which arrives half a ping before the news, therefore never bumps into a wall that is already a hole for everybody else.
 
-**Sections** (`Config.Place.Sections`): a front or a roof that has lost what carries it creaks for 0.8 s and comes down once, as a whole. The Hall's front needs 3 of 6 columns, the Bandstand's roof 4 of 8 beams, the café's roof 2 of 3 walls. It returns after its supports.
+**Sections** (`Config.Place.Sections`): a front or a roof that has lost what carries it creaks for 0.8 s and comes down once, as a whole. The Hall's front needs 2 of 4 columns, the Bandstand's roof 3 of 6 posts, the café's roof 2 of 3 walls. It returns after its supports.
 
 **Growing back.** 24 s after the last blow, or 9 s if nobody is within 70 studs, one panel every 0.3 s, from below, each seen coming for 0.9 s. A panel waits as long as somebody is in its place or will be there in 0.35 s. If one appears at a body all the same (its owner is always a little ahead), that body can walk out of it. Things return after 25 s with a pencil outline 1.5 s before.
 
-**What never breaks:** ground, rim, Board, tower and its clock, spawns, benches and stairs, duel boards; and every panel that carries a leaderboard, a screen, a dial or something one can use (tags in `World/WallBook`, `FIRM`).
+**What never breaks:** ground, rim, Board, tower and its clock, spawns, ramps, stairs and the rulers over the streets, duel boards; and every panel that carries a leaderboard, a screen, a dial or something one can use (tags in `World/WallBook`, `FIRM`).
 
 **No lag.** Whole, a wall is one part like any other: the town has as many parts as before. A hole replaces it by a few blocks; all open holes together may add 300 parts, after that the oldest one closes or the blow only cracks. The truth is in attributes of the model tagged `Holes`, so whoever joins or streams in later sees the same. All that breaks in one step is one `Break` message on the World channel. Everything that flies is made on the client: pooled, steered by our own few lines instead of the physics engine, no collision, at most 150 pieces on High, 90 on Medium, 40 on Low, the oldest goes first; cracks and torn edges at most 240, 130, 60 (`Config.Art.Limits`).
 
@@ -181,7 +181,7 @@ The server works out the whole flight when it begins (`Body/WallHits`, `GivesWay
 
 **For builders:** `bench:brittle({ Look = "Wood", Strength = 2?, Section = "HallFront"?, Role = "Support" | "Load" })` gives a bench; every solid part made on it breaks. `Backed = true` says that something firm stands right behind: the face breaks, but no throw goes through. What is only decoration needs nothing: signs, frames and lamps that touch a wall go and come with it. **For other lanes:** `Place.breakAt(at, radius, power, by)`, `Place.breakIn(at, shape, power, by)` and `Place.powerOf(by, hit)`; moves with a shape and shots break things by themselves.
 
-**Throwing:** 17 pawn bollards on the map, three of them on the platforms of the subway. Within 6 studs a card offers "Pick up" (E, L3 on a gamepad, a tap on the card on a phone) when no enemy is within 5 studs. Carry: over the head at half speed; being hit makes you drop it. Any punch throws it, or the same button again. Throw: 10 damage, 85 studs/s, 70 range, can be blocked and thrown back by No Comment. It stands there again after 25 s.
+**Throwing:** 18 pawns on the map, three of them on the platforms of the subway. Within 6 studs a card offers "Pick up" (E, L3 on a gamepad, a tap on the card on a phone) when no enemy is within 5 studs. Carry: over the head at half speed; being hit makes you drop it. Any punch throws it, or the same button again. Throw: 10 damage, 85 studs/s, 70 range, can be blocked and thrown back by No Comment. It stands there again after 25 s.
 
 ## 6. Secrets
 
@@ -210,9 +210,10 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 | File | What |
 |---|---|
 | `server/World/PlaceSystem.luau` | Calls the builders, all at once before anybody is there; keeps the model `workspace.Place`. `Config.Place.Empty` leaves only table and Board, for tests of the fight |
-| `shared/MapKit/*.luau` | How things are made: `Paint` (colours by name and shade: "Maple-"), `Bench` (blocks, discs, rods at a place; what breaks), `Carpentry`, `Signs`, `Stationery`. Shared, because the client builds backdrop, tram and gears with it |
+| `shared/MapKit/*.luau` | How things are made: `Paint` (colours by name and shade: "Maple-", from `Place.Paints`), `Bench` (blocks, discs, rods at a place; what breaks), `House`, `Carpentry`, `Signs`, `Stationery`, `Cut`. Shared, because the client builds backdrop, tram and gears with it |
 | `server/World/Standing.luau` | Chess pieces that stand on the map, from the outlines of `client/Model/Pieces` |
-| `server/World/Districts/<Key>.luau` | One file per district, returns `function(folder, at: CFrame)`. Named like the keys in `Config.Place.Districts`; `Ground`, `Rim`, `Tracks`, `Fill`, `Drawer`, `Riddles` belong to none |
+| `server/World/Districts/<Key>.luau` | One file per district, returns `function(folder, at: CFrame)`. Named like the keys in `Config.Place.Districts`; `Ground`, `Rim`, `Tracks`, `Corners`, `Spans`, `Drawer`, `Riddles` belong to none |
+| `server/World/Districts/Houses/<Key>.luau` | The houses of the outer ring, one file each: a plan for `MapKit/House` (walls, lid, doors, floors, way up) and what makes it a radio or a tin. A new one: an entry in `Config.Place.Districts` (`At`, `Size`, `Top`, `Turn`: which way its front looks) and a file of that name |
 | `shared/Core/Clockwork.luau` | Where Express, pendulum and weights are at a given server time. Server and client ask the same function |
 | `shared/Core/Regions.luau` | Which district a point is in |
 | `shared/Core/Panels.luau` | How a block is cut into panels, which hang on, what is left of it. Pure; the same for everybody, from the number of the wall |
@@ -231,17 +232,21 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 - Server parts: anchored, `CanTouch` off, `CanQuery` only where bodies or shots should be stopped, `CastShadow` off below 2 studs. What moves is made by the client and doesn't count for the server.
 - Floors overlap by nothing and differ in height by at least 0.05: no flickering surfaces. One collision group `Place`; decoration doesn't collide.
 - Everything is deterministic: fixed seed 64. Same place on each server.
-- Streaming on: 192 studs at least, 640 desired. Tower, Express and Board are `Persistent`.
+- Streaming on: 192 studs at least, 960 desired: the whole town from everywhere but its corners. Tower, Express and Board are `Persistent`.
 - `Place.spawnPoint`, `freeSpot`, `breakAt`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` are what the fight and the modes call.
 
 **Parts, measured on the built map** (budget 6000): Board 168, Tower 333, Hall 445, Studio Row 288, Rotunda 517, Opening Theory 215, Cold Room 223, Park 337, Bays 102, Ground 496, Rim 114, Tracks 210, Fill 854, Drawer 129, Subway 1390, riddles 121: 5942. A duel board 311. That leaves 58 for everybody: whoever builds more takes something away first, larger pieces before fewer things. On each client up to 983 more (limit 1000), without the subway train, which adds 76 while it runs: the study 504, props 233 (111 of them the busts from the eighth character on, section 4), pieces on the boards near the camera 107, clockwork 84, tram 48. The lowest row of books on the north wall, which the table hides, is one dark block: that paid for the busts. 16 lamps, two of them with shadows (reading lamp, Cold Room); under the table seven more that go along with the eye, and one on the train: 24, the most there may be. A phone may have 2500 in its picture at once; `map_view` looks from every spawn and platform and names the worst.
 
 ## 9. How it is checked
 
-1. `tests/specs/place.spec.luau`: the plan (streets, rails, spawns) and the clockwork.
-2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_stairs`: a player's own body walks all stairs down and up. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers.
-3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau`; `viewer run tests/screens/breaking.luau --out <folder>` for everything that breaks.
+1. `tests/specs/place.spec.luau`: the plan (streets free from rim to rim, blocks, bridges, rails, spawns) and the clockwork. `tests/specs/paint.spec.luau`: the colours.
+2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ground`: how wide the ways are, what lies in them, how far one sees, how near the spawns are. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_stairs`: a player's own body walks all stairs down and up. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_stuck`: runs, jumps and dashes at ledges, corners and gaps. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `polgar_town`: the cord among houses. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers. `lune run tests/stress/places`: partners fight at twenty places of the town, and what the place did to them.
+3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau` (streets, and every house from the street, from behind, inside and on the roof); `viewer plan` for the ground; `viewer contrast` for the colours; `viewer run tests/screens/breaking.luau --out <folder>` for everything that breaks.
 4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.
+
+**In numbers** (`viewer plan`, 3000 random places, sixteen directions each; draft 8 is the map before this one):
+
+@@TABLE@@
 
 ## 10. The Bishop Line
 

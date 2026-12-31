@@ -19,11 +19,14 @@ function SkillShuffle.new(
 	placeOf: (button: string) -> Vector2
 ): (vitals: Vitals.Vitals) -> ()
 	local known: { number }? = nil
+	local shown = ""
 	return function(vitals)
 		local order = vitals.Order
-		if order == known then
+		local name = if order then table.concat(order) else ""
+		if name == shown then
 			return
 		end
+		shown = name
 		for button = 1, #vitals.Slots do
 			local before = Shuffle.buttonOf(known, Shuffle.skillOn(order, button))
 			local tile = tileOf(`Skill{button}`)

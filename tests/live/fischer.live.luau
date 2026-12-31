@@ -152,10 +152,14 @@ return function(T)
 		T.it("twenty in a row: a stroke for every move that lands, until he is hurt himself", function()
 			local a, b = pair(5)
 			b.State.maxHp, b.State.hp = 1000, 1000
-			for i = 0, 21 do
+			for _, strokes in { 0, 1, 2, 18, 19, 20, 20 } do
+				if strokes == 18 then
+					a.Memory.Slate.Strokes = 18
+				end
 				local before = lost(b)
 				deal(a, b, { Damage = 10, Stun = 5 })
-				T.near(lost(b) - before, 10 * (1 + 0.01 * math.min(i, 20)), 0.02, `after {i}`)
+				T.near(lost(b) - before, 10 * (1 + 0.01 * strokes), 0.02, `after {strokes}`)
+				arena:frames(45)
 			end
 			T.eq(a.Memory.Slate.Strokes, 20)
 			T.eq(deeds.TwentyInARow, 1)

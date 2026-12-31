@@ -331,8 +331,8 @@ return {
 			{
 				Name = "Under the blackboard",
 				Seconds = 1.5,
-				From = { Pos = { 0.9, 3.7, -11.6 }, Look = { 0.5, 3.7, 0 }, Fov = 42 },
-				To = { Pos = { 0.6, 3.4, -10.2 }, Look = { 0.4, 3.4, 0 }, Fov = 42 },
+				From = { Pos = { -6.6, 4.6, -11.4 }, Look = { -0.3, 3.2, -0.6 }, Fov = 44 },
+				To = { Pos = { -5.9, 4.3, -10.4 }, Look = { -0.3, 3.1, -0.6 }, Fov = 43 },
 				Stand = { { At = { 0, 0, 0 } } },
 				Ease = "Linear",
 				Out = "Cut",

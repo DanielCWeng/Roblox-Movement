@@ -5,6 +5,7 @@
 ]]
 
 local Awakenings = require("../Fight/Awakenings")
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cuts = require("../Fight/Cuts")
 local Daily = require("./Daily")
@@ -20,6 +21,7 @@ local Figures = require("./Figures")
 local Health = require("../Fight/Health")
 local Place = require("../World/Place")
 local Publish = require("./Publish")
+local Scenes = require("../Fight/Scenes")
 local Sessions = require("./Sessions")
 local Tell = require("../Fight/Tell")
 local Town = require("./Town")
@@ -165,14 +167,34 @@ local function goHome(duel: Duel)
 	Place.closeDuelBoard(duel.Board)
 end
 
--- The winner's own picture; false: there is none, or nobody wants to see it.
-local function showOff(duel: Duel, standing: Fighter, winner: number): boolean
-	local loser = duel.Sides[3 - winner].Session
-	local scene = Cuts.victory(standing, if loser then { loser.Player } else nil)
+local function watch(duel: Duel, scene: Scenes.Scene?): boolean
 	while scene and Tell.now() < scene.EndsAt and not duel.Void do
 		task.wait()
 	end
 	return scene ~= nil
+end
+
+-- The player of the other side, who sees it too.
+local function audience(duel: Duel, side: number): { Player }?
+	local session = duel.Sides[3 - side].Session
+	return if session then { session.Player } else nil
+end
+
+-- The winner's own picture; false: there is none, or nobody wants to see it.
+local function showOff(duel: Duel, standing: Fighter, winner: number): boolean
+	return watch(duel, Cuts.victory(standing, audience(duel, winner)))
+end
+
+-- What the loser thinks of it: a picture, if they have one, and then for as long as the result is read the emote Lose.
+local function sulk(duel: Duel, loser: number)
+	local fighter = if duel.Void then nil else DuelRound.standAgain(duel, loser)
+	if fighter then
+		if Characters.get(duel.Sides[loser].Character).Scenes.Defeat then
+			task.wait(RULES.StandAgainSeconds)
+			watch(duel, Cuts.defeat(fighter, audience(duel, loser)))
+		end
+		Emotes.show(fighter, "Lose", true)
+	end
 end
 
 local function play(duel: Duel)
@@ -194,8 +216,8 @@ local function play(duel: Duel)
 		if standing and not (result ~= "Next" and showOff(duel, standing, index)) then
 			Emotes.show(standing, "Win")
 		end
-		if standing and result ~= "Next" and not duel.Void then
-			DuelRound.showLoser(duel, 3 - index, standing)
+		if result ~= "Next" and winnerOf(duel) then
+			sulk(duel, 3 - index)
 		end
 		if result == "Next" and not duel.Over then
 			local ends = Tell.now() + RULES.BetweenRoundsSeconds

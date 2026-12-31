@@ -13,7 +13,7 @@ local SKIRTING = Color3.fromRGB(206, 205, 200)
 local BOARD = Color3.fromRGB(38, 45, 43)
 local GRID = Color3.fromRGB(74, 84, 81)
 local LEDGE = Color3.fromRGB(246, 246, 243)
-local CARPET = Color3.fromRGB(46, 47, 51)
+local CARPET = Color3.fromRGB(66, 67, 72)
 local SPONGE = Color3.fromRGB(120, 112, 98)
 local PAPER = Color3.fromRGB(240, 239, 233)
 

@@ -8,10 +8,11 @@
 		Answer    a parry
 		LastHit   the blow that decides a duel, unless the finisher plays
 		Collide   two awakened fighters strike at the same time (a shared scene)
-		Entrance, Victory   before and after a duel: pictures only, nobody is locked by them. Who has a VictoryOther, too, is
-		                    seen in that one now and then
+		Entrance, Victory, Defeat   before and after a duel: pictures only, nobody is locked by them.
+		          Who has a VictoryOther, too, is seen in that one now and then
 ]]
 
+local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Cooldowns = require("@game/ReplicatedStorage/Shared/Core/Cooldowns")
 local FightTypes = require("./FightTypes")
@@ -144,6 +145,11 @@ function Cuts.clash(a: Fighter, b: Fighter, blowOfA: string): boolean
 	return true
 end
 
+function Cuts.entranceSeconds(character: string): number
+	local timing = Characters.get(character).Scenes.Entrance
+	return if timing then timing.Full else 0
+end
+
 -- For the modes: before a duel. Both stand still already; whoever wants no cutscenes sees nothing of it.
 function Cuts.entrance(hero: Fighter, other: Fighter): Scenes.Scene?
 	return if hero.Character.Scenes.Entrance
@@ -160,6 +166,13 @@ function Cuts.victory(winner: Fighter, others: { Player }?): Scenes.Scene?
 	local other = scenes.VictoryOther ~= nil and random:NextNumber() < RULES.OtherVictoryShare
 	local name = if other then "VictoryOther" else "Victory"
 	return start(winner.Character.Id, name, { winner }, { Show = true, Audience = others })
+end
+
+-- And whoever lost, if they have something to say about it. The caller has given them a body to say it with.
+function Cuts.defeat(loser: Fighter, others: { Player }?): Scenes.Scene?
+	return if loser.Character.Scenes.Defeat and not loser.State.dead
+		then start(loser.Character.Id, "Defeat", { loser }, { Show = true, Audience = others })
+		else nil
 end
 
 return Cuts

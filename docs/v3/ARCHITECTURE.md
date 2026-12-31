@@ -189,6 +189,7 @@ Channels are in `shared/Net.luau`, shapes in `shared/Messages.luau`. Nobody make
 | Blocking, Downed | boolean | InputIntake, Ragdoll |
 | Title, TitleColor, Streak, Crown, Rank, KnockoutEffect, WalkTrail, CostumeColors | string or number | Modes |
 | Emote | "id/serial/place/room": who began it has place 1; so many more can join | Modes |
+| `Roams` | boolean, true or absent | `Sparring/Partner`: a partner that walks about the town, not one of the bays |
 
 The model lies in `workspace.Fighters`, has a normal R15 build with a `Humanoid` (`BreakJointsOnDeath` off, `RequiresNeck` off, health always 100: real health is ours), is `Persistent` for its owner.
 

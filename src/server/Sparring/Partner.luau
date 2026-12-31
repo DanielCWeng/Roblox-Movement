@@ -82,6 +82,9 @@ function Partner.new(fighter: Fighter, difficulty: string, home: CFrame, manner:
 		Seen = home.Position,
 		AgainFor = 0,
 	}
+	if partner.Manner.Roams then
+		fighter.Model:SetAttribute("Roams", true) -- the signs that lead to partners know them from those in the bays by it
+	end
 	fighter.Maid:Connect(Events.MoveStarted, function(cast)
 		if cast.Fighter == fighter and MoveClass.of(cast.MoveId) == "M1" then
 			partner.Swings += 1

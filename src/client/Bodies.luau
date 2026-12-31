@@ -81,6 +81,11 @@ function Bodies.all(): { [number]: Body }
 	return byId
 end
 
+-- Both in town, or in the same duel or domain.
+function Bodies.together(a: Body, b: Body): boolean
+	return a.Model:GetAttribute("Arena") == b.Model:GetAttribute("Arena")
+end
+
 -- A copy that only this client sees and nobody simulates: for scenes, pictures and the character select.
 -- Costume pieces are found again by the name of their instance.
 function Bodies.double(body: Body, parent: Instance, maid: ClientTypes.Maid): Body

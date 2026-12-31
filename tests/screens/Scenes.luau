@@ -154,6 +154,29 @@ return {
 		Wait = 0.5,
 	},
 	{
+		-- Back in town after a partner has won: their name at the top, and where they are.
+		Name = "GetEven",
+		Noisy = true,
+		Do = function(visit)
+			visit:vitals()
+			visit:run(function(game)
+				local own = game.Bodies.mine()
+				for id, body in game.Bodies.all() do
+					if body ~= own and body.Model:GetAttribute("Roams") then
+						game.Events.KnockoutSeen:Fire({
+							Victim = own.Id,
+							By = id,
+							Assists = {},
+							MoveId = "M1_4",
+							Mine = false,
+						})
+						break
+					end
+				end
+			end)
+		end,
+	},
+	{
 		Name = "NextStep",
 		Do = function(visit)
 			visit:vitals()

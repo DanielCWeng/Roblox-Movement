@@ -54,12 +54,12 @@ local function open(): (any?, number)
 	return nil, 0
 end
 
--- The nearest one made of clockwork who hits back.
+-- The nearest partner that walks about the town.
 local function clockwork(): ClientTypes.Body?
 	local own = Bodies.mine()
 	local best, least = nil, math.huge
 	for id, body in Bodies.all() do
-		if own and id > 0 and not body.Player and body.Character.Order and not body.Model:GetAttribute("Arena") then
+		if own and id > 0 and body.Model:GetAttribute("Roams") and Bodies.together(own, body) then
 			local far = (body.Root.Position - own.Root.Position).Magnitude
 			if far < least and ((body.Model:GetAttribute("Health") :: number?) or 0) > 0 then
 				best, least = body, far

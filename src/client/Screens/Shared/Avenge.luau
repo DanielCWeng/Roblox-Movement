@@ -22,7 +22,7 @@ local function isRival(body: ClientTypes.Body, who: Rival): boolean
 		return body.Player.UserId == who.UserId
 	end
 	-- Clockwork comes back as somebody new with the same name.
-	return who.UserId == nil and body.Id > 0 and body.Model.Name == who.Name
+	return who.UserId == nil and body.Model:GetAttribute("Roams") == true and body.Model.Name == who.Name
 end
 
 -- Did this K.O. settle it? Ask before telling Avenge of it; Screens/KnockoutStamp does both.
@@ -37,10 +37,10 @@ end
 
 -- The body to go for, if there is one here.
 function Avenge.body(): ClientTypes.Body?
-	local who = rival
-	if who and os.clock() - who.At < SECONDS then
+	local who, own = rival, Bodies.mine()
+	if who and own and os.clock() - who.At < SECONDS then
 		for _, body in Bodies.all() do
-			if isRival(body, who) and not body.IsLocal and not body.Model:GetAttribute("Arena") then
+			if body ~= own and isRival(body, who) and Bodies.together(own, body) then
 				return body
 			end
 		end

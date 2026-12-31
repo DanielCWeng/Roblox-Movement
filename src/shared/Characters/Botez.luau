@@ -62,7 +62,7 @@ return Types.character({
 		Special = "YourTurn",
 		Opens = "Awakening",
 		Params = {
-			-- A blow on one of them is shared: this much of it goes to their health, all of it to her own small bar.
+			-- Each has a small bar of her own. A blow on the one who is steered costs their health as always, a blow on the other this much of it.
 			SisterHealth = 32,
 			SharedPart = 0.5,
 			UpAgainSeconds = 6, -- the other one gets her up, unless she falls as well
@@ -439,8 +439,8 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 17,
 			Hit = {
-				Damage = 5,
-				Stun = 24,
+				Damage = 4,
+				Stun = 20,
 				Stop = 4,
 				Blockable = false,
 				Parryable = false,

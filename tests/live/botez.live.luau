@@ -102,6 +102,19 @@ return function(T)
 			end
 		end)
 
+		T.it("she stays on the floor while her sister is in the air", function()
+			local a = pair(6)
+			arena:frames(60)
+			local floor = sisterOf(a).At.Position.Y
+			for _ = 1, 20 do
+				a.Root.CFrame += Vector3.new(0, 1, 0)
+				arena:frames(1)
+			end
+			local up = a.Root.Position.Y - floor
+			assert(up > 10, `only {up} studs up`)
+			T.near(sisterOf(a).At.Position.Y, floor, 0.3)
+		end)
+
 		T.it("one clap and they have changed places, skills and punches", function()
 			local a, b = pair(6)
 			arena:frames(60)
@@ -481,40 +494,43 @@ return function(T)
 			assert(longest <= 5, `{longest} at once`)
 		end)
 
-		T.it("a blow is shared; one down gets up after six seconds, both down is the end", function()
-			local a, b = pair(6)
-			awake(a)
-			local full = a.State.hp
-			deal(b, a, { Damage = 10, Stun = 10 }, "M1_1")
-			T.near(full - a.State.hp, 5, 0.6)
-			T.near(a.Model:GetAttribute("LifeYounger"), 22 / 32, 0.02)
-			arena:frames(30)
-			deal(b, a, { Damage = 25, Down = 60 }, "TableSlam")
-			arena:frames(2)
-			T.eq(a.Style, "Elder", "the other one takes over")
-			assert(a.Model:GetAttribute("UpYounger"), "the countdown")
-			T.eq(
-				arena:run(function()
-					return arena.moves.canAct(a)
-				end),
-				true
-			)
-			T.eq((arena:cast(a, "YourTurn", b)), false, "nobody to change with")
-			for _ = 1, 380 do
-				arena:frames(1)
-				if not a.Model:GetAttribute("UpYounger") then
-					break
+		T.it(
+			"a blow costs her bar and their health; one down gets up after six seconds, both down is the end",
+			function()
+				local a, b = pair(6)
+				awake(a)
+				local full = a.State.hp
+				deal(b, a, { Damage = 10, Stun = 10 }, "M1_1")
+				T.near(full - a.State.hp, 10, 0.6)
+				T.near(a.Model:GetAttribute("LifeYounger"), 22 / 32, 0.02)
+				arena:frames(30)
+				deal(b, a, { Damage = 25, Down = 60 }, "TableSlam")
+				arena:frames(2)
+				T.eq(a.Style, "Elder", "the other one takes over")
+				assert(a.Model:GetAttribute("UpYounger"), "the countdown")
+				T.eq(
+					arena:run(function()
+						return arena.moves.canAct(a)
+					end),
+					true
+				)
+				T.eq((arena:cast(a, "YourTurn", b)), false, "nobody to change with")
+				for _ = 1, 380 do
+					arena:frames(1)
+					if not a.Model:GetAttribute("UpYounger") then
+						break
+					end
 				end
+				T.near(a.Model:GetAttribute("LifeYounger"), 0.6, 0.02)
+				deal(b, a, { Damage = 33, Stun = 5 }, "TableSlam")
+				arena:frames(50)
+				deal(b, a, { Damage = 20, Stun = 5 }, "TableSlam")
+				arena:frames(3)
+				T.eq(a.Model:GetAttribute("Awake"), false)
+				T.eq(a.Model:GetAttribute("LifeElder"), nil)
+				T.eq(a.State.dead, false)
 			end
-			T.near(a.Model:GetAttribute("LifeYounger"), 0.6, 0.02)
-			deal(b, a, { Damage = 40, Stun = 5 }, "TableSlam")
-			arena:frames(50)
-			deal(b, a, { Damage = 40, Stun = 5 }, "TableSlam")
-			arena:frames(3)
-			T.eq(a.Model:GetAttribute("Awake"), false)
-			T.eq(a.Model:GetAttribute("LifeElder"), nil)
-			T.eq(a.State.dead, false)
-		end)
+		)
 
 		T.it("From Both Sides hits three times, and a block only helps against the first", function()
 			local taken = {}

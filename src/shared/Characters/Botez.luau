@@ -64,9 +64,9 @@ return Types.character({
 		Params = {
 			-- Each has a small bar of her own. A blow costs her bar all of it and their health this much, for the one who is steered
 			-- and for the other one. The bench turns on this number: with 0.5 they won 12 of 14 awakened fights, with 0.75 11,
-			-- with 0.9 36 of 50, with 1 3 of 14 before they learned to clap.
+			-- with 0.9 36 of 50, with 1 4 of 18.
 			SisterHealth = 32,
-			SteeredPart = 1,
+			SteeredPart = 0.95,
 			SharedPart = 0.5,
 			UpAgainSeconds = 6, -- the other one gets her up, unless she falls as well
 			UpAgainShare = 0.6,

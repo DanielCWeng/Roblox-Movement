@@ -12,17 +12,6 @@ type Stage = ClientTypes.Stage
 local IVORY, GOLD = Color3.fromRGB(238, 230, 212), Color3.fromRGB(214, 178, 92)
 local SLAB = Color3.fromRGB(158, 150, 138) -- marble in the shade
 
--- How all of them look: colours almost gone, dust that hardly moves.
-local function dim(stage: Stage, middle: Vector3)
-	stage:Grade({ Saturation = -0.6, Contrast = 0.22, Brightness = -0.06 })
-	Air.motes(
-		stage,
-		middle,
-		Vector3.new(12, 8, 12),
-		{ Wind = Vector3.new(0.3, 0.2, 0.1), Count = 34, Color = IVORY, Size = 0.09 }
-	)
-end
-
 ------------------------------------------------------------------------------------------------
 -- Strike: Every Table
 ------------------------------------------------------------------------------------------------
@@ -41,7 +30,7 @@ local function bothFists(stage: Stage)
 	stage:Rim(2, GOLD, { Side = -1 })
 	stage:Swell(0, DOWN_AT - 0.08)
 	stage:Blow("SceneSlam", DOWN_AT)
-	dim(stage, Vector3.new(0, 4, -4))
+	Props.dim(stage, Vector3.new(0, 4, -4))
 	Air.shatter(stage, DOWN_AT, Vector3.new(-1.6, 0, -6), 5, { Lift = 6, Hang = 0.5, Color = SLAB })
 	Air.dust(stage, DOWN_AT, Vector3.new(0, 0, -2), 6, { Color = SLAB, Count = 10, Size = 1.2, Up = 0.5 })
 	stage:Once(DOWN_AT, function()
@@ -78,7 +67,7 @@ local function notToday(stage: Stage)
 	stage:Rim(2, GOLD, { Side = 1 })
 	stage:Shake(STOPS_AT, Vector3.new(-0.18, 0, 0), 0.25, 2)
 	stage:Sound("SceneTok", STOPS_AT)
-	dim(stage, Vector3.new(0, 4, -2))
+	Props.dim(stage, Vector3.new(0, 4, -2))
 	stage:Each(function(t)
 		stage:Place(2, CFrame.new(0, 0, -4.8 - 1.2 * Props.out((t - STOPS_AT) / 0.7)) * CFrame.Angles(0, math.pi, 0))
 	end)
@@ -104,61 +93,11 @@ local function theLastMove(stage: Stage)
 	stage:Each(function(t)
 		stage:Place(2, CFrame.new(0, 0, -5.6 - 2 * Props.out((t - LAST_AT) / 0.3)) * CFrame.Angles(0, math.pi, 0))
 	end)
-	dim(stage, Vector3.new(0, 4, -2))
-end
-
-------------------------------------------------------------------------------------------------
--- Entrance and Victory
-------------------------------------------------------------------------------------------------
-
-local function stillSitting(stage: Stage)
-	stage:Pose(1, "Hangs", { From = 0.3 })
-	stage:Pose(1, "SitsUp", { At = 0.55, Speed = 1, Fade = 0.1 })
-	stage:Sound("SceneFingers", 0.05)
-	stage:Sound("SceneString", 0.5)
-	stage:Rim(1, IVORY, { Side = 1 })
-	stage:Focus(6, 3, 0.4)
-	dim(stage, Vector3.new(0, 3, 0))
-	Props.chair(stage, Props.feet(stage, CFrame.new(0, 0, 0.4)))
-end
-
--- Somebody's king lies there. He is already leaving, and comes back for it: things have to stand properly.
-local KING_TALL = 1.9
-local KING_AT = Vector3.new(0.2, 0, -2.15)
-
-local function lyingKing(stage: Stage): (stands: number) -> ()
-	local king = Props.put(stage, Marble.piece("King", KING_TALL, Marble.Ivory))
-	local edge = KING_TALL * 0.2
-	return function(stands)
-		king:PivotTo(
-			stage.Origin
-				* CFrame.new(KING_AT)
-				* CFrame.Angles(0, math.rad(-70), 0)
-				* CFrame.new(0, 0.12 * (1 - stands), -edge)
-				* CFrame.Angles(-math.rad(90 * (1 - stands)), 0, 0)
-				* CFrame.new(0, 0, edge)
-		)
-	end
-end
-
-local SET_AT = 0.6
-
-local function standsAgain(stage: Stage)
-	stage:Pose(1, "Win", { From = 1.45, Fade = 0 })
-	stage:Rim(1, GOLD, { Side = -1 })
-	stage:Focus(6, 4, 0.4)
-	stage:Sound("SceneTok", SET_AT)
-	dim(stage, Vector3.new(0, 3, -1))
-	local king = lyingKing(stage)
-	stage:Each(function(t)
-		king(Props.smooth((t - 0.18) / (SET_AT - 0.18)))
-	end)
+	Props.dim(stage, Vector3.new(0, 4, -2))
 end
 
 return {
 	Strike = { ["Both fists"] = bothFists },
 	Answer = { ["Not today"] = notToday },
 	LastHit = { ["The last move"] = theLastMove },
-	Entrance = { ["Still sitting"] = stillSitting },
-	Victory = { ["Stands again"] = standsAgain },
 }

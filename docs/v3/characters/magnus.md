@@ -96,6 +96,9 @@ dome: from outside you see a bare board spread over the ground and the tower of 
 
 - **Win pose:** already walking away; stops, comes back, straightens the fallen king, leaves again. It is played like an emote
   (`Emotes.Win`), because the king belongs to it; it is not sold and not in the wheel.
+- **The Slam:** a table, a board in the middle of a game, and his fist. All pieces jump and fall, one king rolls on, half a second in
+  which nobody breathes, then he stands that king up again: "...sorry." Pieces on every board within 90 studs jump along, the pigeons
+  are in the air, and the cat of the study stares at the town (`Events.TableShook`). Table Slam and Every Table shake boards within 60 studs.
 - **Yawn:** whoever stands within 14 studs yawns a moment later.
 - **Board Game Night:** a children's board on a crate. He slides, thinks, and flips it.
 - **Quiet, Please:** finger to the lips; bars of noise around him go flat.

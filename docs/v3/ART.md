@@ -43,6 +43,7 @@ trees, rarity colours, 3D bevelled logos, gold coins raining down, "epic" partic
 - **Badges over the head** are the one exception to our own colours and to the rule about squares: round discs with the names, signs and colours of
   Chess.com's game review (Brilliant teal, Great blue, Best and Excellent green, Good soft green, Book tan, Inaccuracy yellow, Mistake orange, Miss pink,
   Blunder red), because every player knows them. Daniel asked for this on 30-12. Numbers in `Config.Art.Badges`; the signs are drawn by us.
+- **Words over a hit** (`Fx/Shout`) only where everybody quotes the word anyway: "takes, takes, TAKES!", "PREMOVED", and what the king says who walks through your punches. Texts in `Words.Shouts`. Whoever adds one asks first whether a badge wouldn't do.
 - **Colour is never the only sign.** Good and bad also differ by shape and symbol. The setting for colour blindness changes Flag to `#D55E00`
   and Mint to `#0072B2`.
 

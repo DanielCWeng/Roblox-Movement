@@ -36,6 +36,11 @@ function Titles.all(): { Title }
 	return list
 end
 
+function Titles.task(id: string): string
+	local title = byId[id]
+	return if title then title.Task else ""
+end
+
 -- What is written under a name. The server may send an id or, for something it knows and we don't, the text itself.
 function Titles.name(id: string): string?
 	if id == "" then

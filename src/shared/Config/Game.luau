@@ -95,7 +95,9 @@ Game.Duel = {
 	BestOf = 3,
 	RoundSeconds = 99,
 	CountdownSeconds = 3,
+	AfterEntranceSeconds = 0.4, -- between the last picture of somebody's entrance and the first punch
 	BetweenRoundsSeconds = 3,
+	StandAgainSeconds = 0.35, -- a loser with something to say is back on their mark; so long until everybody has seen them arrive
 	ResultSeconds = 12, -- to choose a rematch
 	SafeSecondsAfter = 4,
 	Boards = 4, -- more than this and a duel waits for a free board
@@ -194,7 +196,7 @@ Game.Emotes = {
 		GiftBox = { Others = 1, Apart = 4.5 },
 		SignAutograph = { Others = 1, Apart = 4 },
 	} :: { [string]: { Others: number, Apart: number } },
-	CharacterUnlocks = { 0, 0, 10, 25 }, -- K.O.s with a character for each of its four own emotes
+	CharacterLocks = { 10, 25 }, -- K.O.s with a character for the last two of its own emotes; the others are free
 	JoinRange = 8,
 }
 

@@ -14,13 +14,13 @@ return function(T)
 				T.truthy(seen[id], `{id} is on the first emote wheel but doesn't exist`)
 			end
 		end)
-		T.it("has one other set of colours for each character", function()
+		T.it("has one other set of colours to buy for each character", function()
 			local count = 0
 			for _, good in Config.Goods do
 				if good.Kind == "CostumeColors" then
 					T.truthy(Roster.All[good.Character], `{good.Character} is nobody`)
 					T.eq(#good.Colors, 3)
-					count += 1
+					count += if good.Earned then 0 else 1
 				end
 			end
 			local people = 0
@@ -28,6 +28,30 @@ return function(T)
 				people += 1
 			end
 			T.eq(count, people)
+		end)
+		T.it("gives what is earned for a title of that character, and free", function()
+			for _, good in Config.Goods do
+				if good.Earned then
+					local found = false
+					for _, title in Roster.All[good.Character].Titles do
+						found = found or title.Id == good.Earned
+					end
+					T.truthy(found, `{good.Id}: nobody has the title {good.Earned}`)
+					T.eq(good.Price, 0, good.Id)
+				end
+			end
+		end)
+		T.it("an outfit has words of its own only where the character says something", function()
+			for _, good in Config.Goods do
+				if good.Outfit then
+					local character = Roster.All[good.Character]
+					local said = Roster.texts(good.Character)
+					T.truthy(character.Outfits and character.Outfits[good.Outfit], `{good.Id} has no words`)
+					for usual in character.Outfits[good.Outfit] do
+						T.truthy(said[usual], `{good.Character} never says "{usual}"`)
+					end
+				end
+			end
 		end)
 	end)
 end

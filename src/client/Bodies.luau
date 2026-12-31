@@ -68,6 +68,16 @@ function Bodies.get(id: number): Body?
 	return byId[id]
 end
 
+-- Whose figure is this? nil for mannequins and doubles, and for a moment after somebody has joined.
+function Bodies.of(model: Model): Body?
+	for _, body in byId do
+		if body.Model == model then
+			return body
+		end
+	end
+	return nil
+end
+
 function Bodies.mine(): Body?
 	for _, body in byId do
 		if body.IsLocal then

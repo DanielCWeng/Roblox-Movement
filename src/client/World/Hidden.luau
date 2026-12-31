@@ -26,4 +26,9 @@ function Hidden.set(part: BasePart, why: string, on: boolean)
 	end
 end
 
+function Hidden.is(part: BasePart, why: string): boolean
+	local own = reasons[part]
+	return own ~= nil and own[why] == true
+end
+
 return Hidden

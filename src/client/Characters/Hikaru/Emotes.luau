@@ -3,6 +3,7 @@
 
 local ClientTypes = require("../../ClientTypes")
 local Build = require("../../Model/Build")
+local Ceiling = require("./Ceiling")
 local Costume = require("./Costume")
 local Fx = require("../../Fx/Fx")
 local Hands = require("../../Moves/Hands")
@@ -254,7 +255,12 @@ local function kingFlip(cue: Cue)
 	cue:Wait(118)
 end
 
+local function ceiling(cue: Cue)
+	Ceiling.look(cue, true)
+end
+
 return {
+	Ceiling = { Pose = "Ceiling", Effect = ceiling },
 	ArrowDoodle = { Pose = "ArrowDoodle", Effect = arrowDoodle },
 	SipTempo = { Pose = "SipTempo", Effect = sipTempo },
 	TwoScreens = { Pose = "TwoScreens", Loop = true, Effect = twoScreens },

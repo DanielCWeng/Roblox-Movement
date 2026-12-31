@@ -86,6 +86,7 @@ function Carpentry.chessTable(bench: Bench, cloth: string)
 	bench:stand(3.4, 0.3, 2.6, 0, 0, 0, "Walnut-", DRAWN)
 	local board = bench:stand(3.2, 0.12, 3.2, -0.4, 3, 0, "Ivory", DRAWN)
 	Carpentry.checks(board, 8)
+	Carpentry.inPlay(board)
 	-- The clock, one button always pressed.
 	bench:stand(0.7, 0.8, 1.7, 2.5, 3, 0, "Maple", DRAWN)
 	for side = -1, 1, 2 do
@@ -115,6 +116,12 @@ function Carpentry.checks(part: BasePart, count: number, dark: string?)
 			square.Parent = gui
 		end
 	end
+end
+
+-- A game stands on this board. Its pieces are only a picture, so every client makes its own (client/World/BoardPiecesSystem).
+function Carpentry.inPlay(board: BasePart, position: string?)
+	board:AddTag("InPlay")
+	board:SetAttribute("Position", position)
 end
 
 -- A low bench made of a domino on two buttons.

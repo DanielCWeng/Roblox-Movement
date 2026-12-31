@@ -45,7 +45,7 @@ export type Cue = {
 export type Effect = (Cue) -> ()
 
 -- The character's Main, Accent and Ink, or the ones the player bought.
-export type CostumeColors = { Main: Color3, Accent: Color3, Ink: Color3 }
+export type CostumeColors = { Main: Color3, Accent: Color3, Ink: Color3, Outfit: string? } -- Outfit: Model/Outfits
 
 -- client/Characters/<Id>/Costume.luau
 export type Costume = {

@@ -70,13 +70,11 @@ end
 function Presence.begin(model: Model, maid: ClientTypes.Maid)
 	local waiting: RBXScriptConnection
 	waiting = RunService.Heartbeat:Connect(function()
-		for _, body in Bodies.all() do
-			if body.Model == model then
-				waiting:Disconnect()
-				if body.Id > 0 then
-					follow(body, maid)
-				end
-				return
+		local body = Bodies.of(model)
+		if body then
+			waiting:Disconnect()
+			if body.Id > 0 then
+				follow(body, maid)
 			end
 		end
 	end)

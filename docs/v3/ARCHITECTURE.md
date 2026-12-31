@@ -151,12 +151,15 @@ Every loss of health, also from a wall, the Express, a clause or a flag that fel
 | Stage | Functions by scene and name of the shot | Scenes/ScenePlayer |
 | World | The inside of the domain, its shell, its half for the clash | Scenes/ScenePlayer |
 | Emotes | By id: pose, effect, sound | Modes/EmoteSystem, through `MovePlayer.emote(body, id, emote?)`, which returns the function that ends it |
+| Habits | What the body does after standing around for a while, given to `Anim/Patience` by its costume (Hikaru, Niemann) | Anim/Patience, on the layer Habit |
+
+**Saying something** without a move or a scene: `Moves/Speech.say(body, text)` or `.line(body, name)`; heard within 80 studs. **Outfits:** a costume colour with an `Outfit` (Config/Goods) may give the character other words, by the usual ones, in its data (`Outfits.<Name>`); everything said goes through `Model/Outfits.words`. **A blow that shakes tables** fires `Events.TableShook(at, reach?)`; pieces, pigeons and the cat listen.
 
 **Step by step:** [HOW_TO_BUILD_A_CHARACTER.md](HOW_TO_BUILD_A_CHARACTER.md).
 
 **Rules for effects.** They get a `Cue` and never yield except through `cue:Wait(frames)`, which follows the fighter's time. Everything goes into `cue.Maid`, which is cleaned with the cast (a cue without a cast: 2 s after its function is done); what should lie about longer goes on a `Fx/Timeline`. A model from `Build.model` has an anchored root and is moved with `PivotTo`; `Build.attach` hangs it on a body. Draw as much as `cue.Detail` allows. Own shapes with `Fx` and `Pieces` as building blocks. An effect never moves a real body, never touches the camera except through `View/Camera`, never decides anything.
 
-**What `Animator` promises.** Writes only `Transform`, on Motor6D and AnimationConstraint alike, never C0 or C1. Layers: Walk < Stance < Action < Reaction < Scene. Action takes only the upper body as long as the fighter walks, unless the move has a `Motion` that isn't a Step or has speed 0. Fades from the current pose, never from rest.
+**What `Animator` promises.** Writes only `Transform`, on Motor6D and AnimationConstraint alike, never C0 or C1. Layers: Walk < Habit (standing around, `Anim/Patience`) < Stance < Action < Reaction < Scene. Action takes only the upper body as long as the fighter walks, unless the move has a `Motion` that isn't a Step or has speed 0. Fades from the current pose, never from rest.
 
 **Prediction** (`Control/Predict` ↔ `Moves/MovePlayer`): which move a button means is decided by the same pure function on both sides (`Core/Buttons.meaning`, punches by `Core/ComboChain` and `M1Variant`). On the press Predict calls `Start(moveId, -seq)`. The server's `Start` with the same `Seq` renames this cast to the real id and changes nothing visible if they're less than 4 frames apart; otherwise it eases to the server's time.
 `Refuse` with this `Seq` calls `Undo(-seq)`: 6 frames fade. That should stay rare: `Control/Tries` and `DashTries` ask `Control/Refusals` first, which says why a press can do nothing and how soon that may change; FEEL.md, section 9.

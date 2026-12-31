@@ -20,6 +20,7 @@ export type Look = {
 	LidShare: number?, -- how far the lids hang down, 0 to 1
 	Mouth: Color3?, -- ink, if nothing is said
 	MouthWidth: number?,
+	Calm: string?, -- the expression that is worn instead of Calm
 	Radius: number?, -- how far out the mouth sits, for beards
 }
 
@@ -54,6 +55,10 @@ local EXPRESSIONS: { [string]: Expression } = {
 	},
 	Smug = { Brow = { 0.25, 0.29, 10 }, Eye = { 0.23, 0.17, 0.03 }, Mouth = { 0.07, -0.26, 0.28, 0.055, 14 } },
 	Shut = { Brow = { 0.25, 0.27, 6 }, Eye = { 0.24, 0.045, 0 }, Mouth = { 0, -0.27, 0.18, 0.045, 0 } },
+	-- Lips that move over words nobody hears. In turns with Calm.
+	Mutter = { Brow = { 0.25, 0.32, 2 }, Eye = { 0.22, 0.26, 0 }, Mouth = { 0, -0.28, 0.17, 0.15, 0 } },
+	-- A smile as thin as a pencil line, and eyes that take no part in it.
+	Thin = { Brow = { 0.24, 0.25, 15 }, Eye = { 0.23, 0.15, 0 }, Mouth = { 0.03, -0.26, 0.4, 0.035, 5 } },
 	-- For big moments: whites all round, brows on the way to the ceiling.
 	Shock = {
 		Brow = { 0.26, 0.42, -10 },
@@ -90,7 +95,8 @@ end
 
 -- Where everything is with this expression, seen from the middle of the head.
 local function layout(head: Instance, name: string): Layout
-	local e = EXPRESSIONS[name] or EXPRESSIONS.Calm
+	local calm = head:GetAttribute("Calm")
+	local e = EXPRESSIONS[if name == "Calm" and type(calm) == "string" then calm else name] or EXPRESSIONS.Calm
 	local browWidth, browHeight = number(head, "BrowWidth", 1), number(head, "BrowHeight", 1)
 	local eyeOut, browUp = number(head, "EyeOut", 0), number(head, "BrowUp", 0)
 	local browTilt, mouthWidth = number(head, "BrowTilt", 0), number(head, "MouthWidth", 1)
@@ -178,6 +184,7 @@ function Face.build(model: Model, look: Look): { [string]: Instance }
 	head:SetAttribute("BrowUp", look.BrowUp or 0)
 	head:SetAttribute("LidShare", look.LidShare or 0)
 	head:SetAttribute("MouthOut", (look.Radius or HEAD_RADIUS) - HEAD_RADIUS)
+	head:SetAttribute("Calm", look.Calm)
 	head:SetAttribute("Face", "Calm")
 	local colors: { [string]: Color3 } = {
 		FaceBrow = look.Brow,

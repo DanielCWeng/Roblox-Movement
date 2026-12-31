@@ -7,7 +7,7 @@ local MOVE = "Name Tag Hint Kind Startup Active Recovery Cooldown Hit Hits Every
 	.. " Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded KeepsString"
 	.. " NonLethal Status Shake Badge"
-local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Slots Special Awakening"
+local CHARACTER = "Id Order Name Role Tagline Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Slots Special Awakening Outfits"
 	.. " Domain Ultimate Moves Scenes Lines Meets Emotes Titles Sparring"
 local FAMILIES = "Melee Projectile Grab Area Summon Domain"
 local MOTIONS = {
@@ -68,7 +68,7 @@ return function(T)
 				T.truthy(moves[character.Special], "special")
 				T.truthy(character.Health >= 90 and character.Health <= 110, "health")
 				T.truthy(character.SecondJump, "a second jump")
-				T.truthy(#character.Emotes == 4 and #character.Titles == 4, "four emotes, four titles")
+				T.truthy(#character.Emotes >= 4 and #character.Titles >= 4, "at least four emotes and four titles")
 				for _, title in character.Titles do
 					T.truthy(title.Goal >= 1, `{title.Id} needs a Goal`)
 				end

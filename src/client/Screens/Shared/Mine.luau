@@ -14,6 +14,9 @@ function Mine.get(field: string): any
 end
 
 function Mine.owns(good: any): boolean
+	if good.Earned then
+		return table.find(Mine.get("Titles"), good.Earned) ~= nil
+	end
 	return good.Price == 0 or table.find(Mine.get("Owned"), good.Id) ~= nil
 end
 

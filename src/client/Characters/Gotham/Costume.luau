@@ -1,7 +1,8 @@
 --!strict
 --[[
 	Rookie Coach's clothes: round dark glasses, a tuft of curls over shaved sides, a full short beard; a varsity jacket over a
-	lavender hoodie, headset round the neck, whistle, a rolled lesson sheet. docs/v3/characters/gotham.md
+	lavender hoodie, headset round the neck, whistle, a rolled lesson sheet. The outfit "Evil" is his other half: everything
+	black with red under it, the hair combed flat, dark lenses, a thin smile. docs/v3/characters/gotham.md
 ]]
 
 local Build = require("../../Model/Build")
@@ -33,6 +34,18 @@ local CURLS: { { number } } = {
 	{ 0.38, 0.73, 0.1, 0.44 },
 	{ -0.06, 0.74, 0.26, 0.58 },
 }
+
+-- The other coach's hair, combed back with too much of whatever that is: middle and size of each strand.
+local SLICK: { { number } } = {
+	{ -0.36, 0.63, -0.02, 0.34, 0.26, 1.06 },
+	{ -0.12, 0.7, -0.02, 0.32, 0.28, 1.14 },
+	{ 0.12, 0.7, -0.02, 0.32, 0.28, 1.14 },
+	{ 0.36, 0.63, -0.02, 0.34, 0.26, 1.06 },
+	{ 0, 0.44, 0.52, 0.9, 0.44, 0.34 },
+}
+local GLOSS = Color3.fromRGB(74, 70, 80)
+local NIGHT = Color3.fromRGB(26, 24, 29) -- his sleeves and shoes
+local DARK_LENS = Color3.fromRGB(120, 40, 44)
 
 local at, turn = CFrame.new, Build.turn
 
@@ -72,13 +85,15 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		end
 	end
 
+	local isEvil = colors.Outfit == "Evil"
 	local jacket, knit = colors.Ink, colors.Main
+	local sleeves = if isEvil then NIGHT else IVORY
 	paint(jacket, "UpperTorso")
 	paint(TROUSERS, "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg")
-	paint(IVORY, "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftFoot", "RightFoot")
+	paint(sleeves, "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftFoot", "RightFoot")
 
 	-- The hoodie, and the jacket open over it. The two fronts are named because they fly when he awakens.
-	local hoodie = Build.lighter(colors.Accent, 0.34)
+	local hoodie = if isEvil then colors.Accent else Build.lighter(colors.Accent, 0.34)
 	local strings = Build.lighter(colors.Accent, 0.8)
 	add("UpperTorso", "Block", Vector3.new(0.62, 1.5, 0.06), at(0, 0.02, -0.5), hoodie, nil, FABRIC)
 	for side = -1, 1, 2 do
@@ -111,7 +126,7 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 		add(`{sideName}UpperArm`, "Block", Vector3.new(1.14, 0.42, 1.16), at(0.03 * side, 0.42, 0), jacket)
 		add(`{sideName}UpperArm`, "Block", Vector3.new(1.05, 0.1, 1.06), at(0, 0.02, 0), knit)
 		add(`{sideName}LowerArm`, "Block", Vector3.new(1.08, 0.24, 1.08), at(0, -0.34, 0), knit)
-		add(`{sideName}Foot`, "Block", Vector3.new(0.94, 0.3, 1.34), at(0, 0.01, -0.14), IVORY)
+		add(`{sideName}Foot`, "Block", Vector3.new(0.94, 0.3, 1.34), at(0, 0.01, -0.14), sleeves)
 		add(`{sideName}Foot`, "Block", Vector3.new(0.97, 0.1, 1.4), at(0, -0.12, -0.14), knit)
 	end
 
@@ -120,14 +135,20 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 	disc("Head", 1.24, 0.2, at(0, 0.54, 0.03), SHAVED)
 	disc("Head", 1.12, 0.14, at(0, 0.66, 0.02), HAIR)
 	add("Head", "Block", Vector3.new(1.06, 0.66, 0.3), at(0, 0.14, 0.46), SHAVED)
-	for i, curl in CURLS do
-		add(
-			"Head",
-			"Ball",
-			Vector3.one * curl[4],
-			at(curl[1], curl[2], curl[3]),
-			if i % 3 == 2 then HAIR_LIGHT else HAIR
-		)
+	if isEvil then
+		for i, strand in SLICK do
+			local size = Vector3.new(strand[4], strand[5], strand[6])
+			add("Head", "Ball", size, at(strand[1], strand[2], strand[3]) * turn(7, 0, 0), HAIR)
+			if i <= 4 then -- a line of light on each
+				local shine = at(strand[1], strand[2] + 0.115, strand[3] - 0.08) * turn(7, 0, 0)
+				add("Head", "Ball", Vector3.new(0.06, 0.06, 0.66), shine, GLOSS)
+			end
+		end
+	else
+		for i, curl in CURLS do
+			local color = if i % 3 == 2 then HAIR_LIGHT else HAIR
+			add("Head", "Ball", Vector3.one * curl[4], at(curl[1], curl[2], curl[3]), color)
+		end
 	end
 	for side = -1, 1, 2 do
 		add("Head", "Block", Vector3.new(0.1, 0.5, 0.44), at(0.575 * side, 0.26, 0.14), SHAVED) -- sideburns
@@ -146,12 +167,14 @@ function Costume.Dress(model: Model, _maid: ClientTypes.Maid, colors: ClientType
 			BrowUp = Glasses.BrowUp,
 			EyeOut = Glasses.EyeOut,
 			MouthWidth = 0.96,
+			BrowTilt = if isEvil then 6 else nil,
+			Calm = if isEvil then "Thin" else nil,
 			Radius = 0.64,
 		})
 	do
 		pieces[name] = part
 	end
-	local glasses = Glasses.make({ Frame = FRAMES, Lens = LENS })
+	local glasses = Glasses.make({ Frame = FRAMES, Lens = if isEvil then DARK_LENS else LENS })
 	Build.attach(glasses, limbs.Head, CFrame.identity)
 	pieces.Glasses = glasses
 

@@ -12,6 +12,7 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Data = require("@game/ReplicatedStorage/Shared/Characters")
 local Face = require("./Face")
+local Outfits = require("./Outfits")
 local Trove = require("@game/ReplicatedStorage/Shared/Vendor/Trove")
 
 type Body = ClientTypes.Body
@@ -26,7 +27,7 @@ local Costumes = {}
 type Dressed = { Parts: { BasePart }, Near: boolean }
 local dressed: { [Body]: Dressed } = {}
 
--- The player's own colours from the attribute CostumeColors ("r,g,b;r,g,b;r,g,b"), otherwise the character's.
+-- The player's own colours: the attribute CostumeColors is the id of a good. Otherwise the character's.
 local function colorsOf(model: Model, character: string): ClientTypes.CostumeColors
 	local plain = Data.get(character).Colors
 	local colors = { Build.rgb(plain.Main), Build.rgb(plain.Accent), Build.rgb(plain.Ink) }
@@ -40,7 +41,7 @@ local function colorsOf(model: Model, character: string): ClientTypes.CostumeCol
 			end
 		end
 	end
-	return { Main = colors[1], Accent = colors[2], Ink = colors[3] }
+	return { Main = colors[1], Accent = colors[2], Ink = colors[3], Outfit = Outfits.of(model) }
 end
 
 local function bare(model: Model): { [Instance]: boolean }

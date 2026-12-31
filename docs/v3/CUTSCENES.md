@@ -190,9 +190,12 @@ Scenes of 1.2 to 1.6 seconds, one shot and one blow, that interrupt a fight at i
 | `LastHit` | The blow that decides a duel, if the finisher doesn't play | Attacker |
 | `Collide` | Two awakened fighters hit each other within 6 frames. Shared scene; nobody is hurt, both are thrown back and get their moves back | Whoever was first |
 | `Entrance`, `Victory` | Before and after a duel, called by the modes: `Cuts.entrance(hero, other)`, `Cuts.victory(winner, { loserPlayer })`. Pictures only, nobody is locked by them | |
+| `Defeat` | After a duel, when the winner's victory is over, for a character that has one (`Cuts.defeat`); so far Magnus and Hikaru | Who lost |
 
 - **Only for the people in it, and seldom:** 40 s between two cuts of a player, 100 s for the same one, never if a third fighter is within 35 studs, never for somebody with cutscenes on Short or Off, in duels only `LastHit`. If a cut doesn't play, the blow lands as always.
 - **To give a character one:** shots in `Scenes.luau` under that name (a last shot `Hand back` of 0.1 to 0.2 s), the length in the data file (`Strike = { Full = 1.5, Cut = true, Marks = {}, ShortMarks = {} }`), a table of that name in `Stage/`. No short version. For `Strike` also `Cut = true` on the move. A name that isn't there never plays.
+
+- **Skits:** `Skit = true` in the timing lets an entrance or a defeat tell a small story: up to 4.2 s and three shots. Only before and after a duel, where nobody is waiting to press anything.
 
 ## 10. The kit: how to make a shot hit
 

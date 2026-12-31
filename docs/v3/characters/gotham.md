@@ -105,13 +105,22 @@ windows show the same face-in-hands silhouette. At 300 he may use the finisher.
 - **En Passant** on somebody who has dashed a moment ago takes them "in passing": the first hit counts as a Stunner by itself. If nobody is there at all, he doesn't look back and is free sooner.
 - **Pressing again** too early is as good as not pressing; the flash is the only moment.
 - **Discovered Attack**: the line lies where he stood when he pressed and doesn't turn with him. Everybody sees it on the floor for its 18 frames.
-- **THE ROOOOK!** costs 8 % of his health and gives it back when it lands, held or thrown.
+- **THE ROOOOK!** costs 8 % of his health and gives it back when it lands, held or thrown. When it lands on somebody his whole chat writes at once, and the pieces on the boards nearby jump.
 
 ## Win, emotes, first words
 
 - **Win pose:** closes an invisible laptop, points at the camera, then the hands go to the face because he saw the score.
-- **Emotes:** Face in Hands (loop), Whiteboard Lesson (a board unfolds, he draws one arrow and underlines it twice), Headset Throw
+- **Emotes:** Face in Hands (loop; his chat tries to comfort him: `Words.Comfort`), Whiteboard Lesson (a board unfolds, he draws one arrow and underlines it twice), Headset Throw
   (throws it, the cord brings it back into his neck), Read the Board (a sign that says ROOK; he taps it).
+
+In his domain the wall of messages guesses the rating of whoever is in there (`Words.Guesses`).
+
+## The evil coach
+
+A second costume, earned with the title for catching 25 hits with Counter-Gambit: black jacket, red lining, slicked hair, a thin smile.
+Only colours, a few parts of the costume and the words change (`Outfits.Evil` in his data): he says the opposite of what a coach would.
+No number is different. An outfit replaces a line by what the character would otherwise have said, so a new line without an evil
+version is simply said as it is.
 
 ## Playing him, playing against him
 

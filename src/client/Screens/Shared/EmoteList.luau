@@ -1,12 +1,13 @@
 --!strict
 --[[
-	EmoteList: every emote there is: those of the shop, then each character's own four. Which ones are yours, and what is
+	EmoteList: every emote there is: those of the shop, then each character's own. Which ones are yours, and what is
 	still missing for the others.
 ]]
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Mine = require("./Mine")
+local OwnEmotes = require("@game/ReplicatedStorage/Shared/Core/OwnEmotes")
 
 export type Emote = {
 	Id: string,
@@ -18,7 +19,7 @@ export type Emote = {
 	Knockouts: number?, -- still needed with that character
 }
 
-local UNLOCKS = Config.Game.Emotes.CharacterUnlocks
+local LOCKS = Config.Game.Emotes.CharacterLocks
 
 local EmoteList = {}
 
@@ -39,7 +40,7 @@ function EmoteList.all(): { Emote }
 	for _, character in Characters.all() do
 		local done = Mine.with(character.Id).Knockouts
 		for i, emote in character.Emotes do
-			local missing = math.max(0, (UNLOCKS[i] or 0) - done)
+			local missing = math.max(0, OwnEmotes.knockouts(i, #character.Emotes, LOCKS) - done)
 			table.insert(list, {
 				Id = emote.Id,
 				Name = emote.Name,

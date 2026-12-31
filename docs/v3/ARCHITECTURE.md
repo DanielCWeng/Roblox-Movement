@@ -85,6 +85,7 @@ A system that fails is reported and left out; the others run. Only `*System` mod
 | `PreSimulation` 1 | Control/Motion | Own velocity |
 | `PreSimulation` 2 | Anim/AnimatorSystem | Every body's joints, on its own time |
 | `PreSimulation` 3 | Moves/MovesSystem | Cues that wait for a frame, projectiles, minions |
+| `Heartbeat` | client/WarmUpSystem | After joining: reads the characters' modules, at most 3 or 2 ms per frame, whoever is present first |
 
 **Who owns what on the server:** health `Fight/Hits` · position and speed `Body/Push` and `Fighters.place` · who has jumped a second time `Body/AirJumps` · a fighter's time `Body/SlowMotion` · starting and stopping moves `Fight/Moves` · Arena and Safe `Fighters` (Modes and Domains ask) · saved data `Modes/Profiles`.
 
@@ -182,6 +183,7 @@ Channels are in `shared/Net.luau`, shapes in `shared/Messages.luau`. Nobody make
 | Ask | client → server | ClientState.ask → Modes; `Dummy` and `Sparring` are passed on to Sparring |
 
 - A client's message is checked by `Net` for shape and rate. The handler then only asks: may this player do this now?
+- **A message never waits for a body, so the body may come later.** With streaming, models arrive after the messages sent beside them. What concerns one's own new fighter carries its id (`Fighter`) and goes through `Control/OwnMail`, which keeps it until that body is there. A scene starts with whoever is there and takes in the others as they come.
 - Broken messages are dropped silently, never answered, never an error.
 - Everything that happens is sent as an event with its server time. State that somebody who comes later must know too stands as an **attribute** on the model:
 

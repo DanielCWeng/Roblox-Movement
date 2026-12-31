@@ -69,6 +69,11 @@ local function mine(message: any): boolean
 	return own ~= nil and (message.Attacker == own.Id or message.Victim == own.Id)
 end
 
+-- For Speakers: when too much sounds at once, the own fight is heard.
+local function rankOf(isMine: boolean): string
+	return if isMine then "Own" else "Around"
+end
+
 local function react(victim: Body, message: any)
 	local fromBehind = victim.Root.CFrame.LookVector:Dot(message.Direction) > 0.4
 	local plain = Punches.plain(message.Move)
@@ -90,9 +95,9 @@ local function landed(message: any, attacker: Body?, victim: Body, at: CFrame, i
 		local own = if attacker then attacker.Character.Id else nil
 		local name = Punches.plain(message.Move) .. "Hit"
 		if own and Sounds.exists(name, own) then
-			Sounds.play(name, at.Position, { Character = own })
+			Sounds.play(name, at.Position, { Character = own, Rank = rankOf(isMine) })
 		else
-			Sounds.play("Hit" .. weight, at.Position, { Pitch = pitchOf(message.Move) })
+			Sounds.play("Hit" .. weight, at.Position, { Pitch = pitchOf(message.Move), Rank = rankOf(isMine) })
 		end
 		if isMine then
 			Fx.struck(victim)
@@ -106,14 +111,14 @@ onOutcome.Hit = landed
 function onOutcome.Armoured(message, _attacker, victim, at, isMine)
 	Animator.flinch(victim, message.Direction, 0.4)
 	Fx.blocked(CFrame.lookAlong(at.Position, -at.LookVector), Build.rgb(Config.Art.Colors.Maple))
-	Sounds.play("Blocked", at.Position, { Pitch = 0.8 })
+	Sounds.play("Blocked", at.Position, { Pitch = 0.8, Rank = rankOf(isMine) })
 end
 
 function onOutcome.Blocked(message, _attacker, victim, at, isMine)
 	Animator.play(victim, "BlockHit", "Reaction", { FadeSeconds = 0.02 })
 	Animator.flinch(victim, message.Direction, 0.25)
 	Fx.blocked(CFrame.lookAlong(at.Position, -at.LookVector))
-	Sounds.play("Blocked", at.Position)
+	Sounds.play("Blocked", at.Position, { Rank = rankOf(isMine) })
 end
 
 function onOutcome.Parried(message, attacker, victim, at, isMine)
@@ -131,7 +136,7 @@ function onOutcome.Parried(message, attacker, victim, at, isMine)
 	Fx.streaks(CFrame.lookAlong(at.Position, -at.LookVector), 8, 8, MINT)
 	Fx.squares(at, 10, 16, MINT)
 	Fx.badge(victim, "Great")
-	Sounds.play("Parry", at.Position)
+	Sounds.play("Parry", at.Position, { Rank = rankOf(isMine) })
 	if message.Victim == (Bodies.mine() or victim).Id and isMine then
 		Fx.flash(MINT, 0.25, 0.12)
 	end
@@ -144,7 +149,7 @@ function onOutcome.GuardBreak(message, attacker, victim, at, isMine)
 	Fx.ring(at, 12, 0.22, FLAG)
 	Fx.debris(at.Position, 8, 16, SKY)
 	Fx.badge(victim, "Blunder")
-	Sounds.play("GuardBreak", at.Position)
+	Sounds.play("GuardBreak", at.Position, { Rank = rankOf(isMine) })
 end
 
 function onOutcome.Countered(_message, attacker, victim, at, isMine)
@@ -154,7 +159,7 @@ function onOutcome.Countered(_message, attacker, victim, at, isMine)
 	end
 	Fx.ring(at, 10, 0.2, mainOf(victim))
 	Fx.star(at.Position, 5)
-	Sounds.play("Parry", at.Position, { Pitch = 0.85 })
+	Sounds.play("Parry", at.Position, { Pitch = 0.85, Rank = rankOf(isMine) })
 end
 
 function onOutcome.Dodged(message, _attacker, victim, _at, isMine)
@@ -162,7 +167,7 @@ function onOutcome.Dodged(message, _attacker, victim, _at, isMine)
 		Fx.afterimage(victim, SKY, 0.6)
 		Fx.badge(victim, "Brilliant")
 		Fx.squares(victim.Root.CFrame, 8, 12, SKY)
-		Sounds.play("PerfectDodge", victim.Root)
+		Sounds.play("PerfectDodge", victim.Root, { Rank = rankOf(isMine) })
 		if isMine then
 			local slow = Config.Feel.PerfectDodge.SlowSeconds
 			Fx.tint("PerfectDodge", { Saturation = -0.55, Contrast = 0.12 }, 0.05)
@@ -178,7 +183,7 @@ function Blows.expected(castId: number, moveId: string, victim: Body, at: Vector
 	local move = playing and playing.Move
 	local weight = if move and move.Hit and move.Hit.Shake then move.Hit.Shake else "Light"
 	Fx.star(at, if weight == "Tiny" then 1.6 else 2.6)
-	Sounds.play("Hit" .. weight, at, { Pitch = pitchOf(moveId) })
+	Sounds.play("Hit" .. weight, at, { Pitch = pitchOf(moveId), Rank = "Own" })
 	Fx.struck(victim)
 	shown[key(castId, victim.Id)] = os.clock()
 	Animator.flinch(victim, victim.Root.Position - (Bodies.mine() or victim).Root.Position, 0.3)

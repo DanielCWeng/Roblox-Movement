@@ -22,6 +22,7 @@ local Interior = require("./Interior")
 local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Outfits = require("../Model/Outfits")
 local PlugIns = require("../Characters")
+local SceneCamera = require("./SceneCamera")
 local SceneRules = require("@game/ReplicatedStorage/Shared/Core/SceneRules")
 local SceneStage = require("./SceneStage")
 local Settings = require("../Modes/Settings")
@@ -45,8 +46,8 @@ type Playing = SceneStage.Scene & {
 	Place: CFrame, -- the origin on the map
 	Shot: SceneStage.Running?,
 	ShotIndex: number,
-	Mirrored: boolean, -- something is in the way of this shot's camera
-	Reach: number, -- 1, or less: how far from what it looks at the camera may be
+	Eye: SceneCamera.Eye,
+	Passed: number, -- seconds, in the last frame
 	Aside: { [Body]: boolean }, -- people who aren't in the scene and would stand in front of its camera
 	Words: { { At: number, Say: () -> () } }, -- title and line of this shot, until it is this far (Shot.TitleAt, CaptionAt)
 	Entered: boolean, -- the world has changed
@@ -57,8 +58,6 @@ type Playing = SceneStage.Scene & {
 
 local RULES = Config.Fight.Scenes
 local HEARD_WITHIN = 80 -- studs at which outsiders read the lines
-local LONG_FLIGHT = 12 -- studs a camera may travel in a shot with reduced motion
-local CALM_FOV = 10
 local BODY_WIDE = 1.8 -- studs from the middle of somebody to their hands
 local WIDEST = 2.2 -- a phone on its side
 local LEAST_SAID = 1.2 -- seconds a line stays, also over the next shot
@@ -102,20 +101,6 @@ end
 local function markOf(scene: Playing, name: string): number?
 	local marks = if scene.Short then scene.Timing.ShortMarks else scene.Timing.Marks
 	return marks[name]
-end
-
-local function vector(v: Types.Vec): Vector3
-	return Vector3.new(v[1], v[2], v[3])
-end
-
-local function frameOf(view: ShotList.View, mirrored: boolean?, reach: number?, noRoll: boolean?): CFrame
-	local pos, look = vector(view.Pos), vector(view.Look)
-	local roll = if noRoll then 0 else view.Roll
-	if mirrored then
-		pos, look, roll = Vector3.new(-pos.X, pos.Y, pos.Z), Vector3.new(-look.X, look.Y, look.Z), -roll
-	end
-	pos = look + (pos - look) * (reach or 1)
-	return CFrame.lookAt(pos, look) * CFrame.Angles(0, 0, math.rad(roll))
 end
 
 ------------------------------------------------------------------------------------------------
@@ -177,6 +162,7 @@ local function leaveShot(scene: Playing)
 		scene.Elsewhere = scene.Shot.Set ~= nil
 		SceneStage.finish(scene.Shot)
 	end
+	SceneCamera.leave(scene.Eye)
 end
 
 local function free(scene: Playing)
@@ -225,6 +211,16 @@ local function gather(scene: Playing)
 	end
 end
 
+-- Somebody whose body has only come now.
+local function hasNewcomer(scene: Playing): boolean
+	for i, id in scene.Ids do
+		if not scene.Cast[i] and Bodies.get(id) then
+			return true
+		end
+	end
+	return false
+end
+
 local function open(message: any): Playing?
 	local data = sceneOf(message.Owner, message.Name)
 	if not data then
@@ -266,8 +262,8 @@ local function open(message: any): Playing?
 		Place = message.Origin,
 		Shot = nil,
 		ShotIndex = 0,
-		Mirrored = false,
-		Reach = 1,
+		Eye = SceneCamera.new(),
+		Passed = 0,
 		Aside = {},
 		Words = {},
 		Entered = false,
@@ -392,71 +388,15 @@ end
 -- One frame
 ------------------------------------------------------------------------------------------------
 
-local sight = RaycastParams.new()
-sight.FilterType = Enum.RaycastFilterType.Exclude
-
-local function blocked(from: Vector3, to: Vector3): number
-	local out: { Instance } = {}
-	for _, name in { "Fighters", "Effects", "Scenes", "Domains", "Interiors" } do
-		local folder = workspace:FindFirstChild(name)
-		if folder then
-			table.insert(out, folder)
-		end
-	end
-	sight.FilterDescendantsInstances = out
-	local way = to - from
-	local hit = workspace:Raycast(from, way, sight)
-	return if hit then math.max(0.25, ((hit.Position - from).Magnitude - 0.6) / way.Magnitude) else 1
-end
-
--- Scenes on the map: if something stands between the camera and what it looks at, film from the other side, or closer.
-local function clearView(scene: Playing, entry: ShotList.Entry)
-	scene.Mirrored, scene.Reach = false, 1
-	local shot = entry.Shot
-	if not shot.From or (scene.Slot and scene.Entered) then
-		return
-	end
-	local function worst(mirrored: boolean): number
-		local least = 1
-		for _, t in { 0, entry.Seconds } do
-			local view = ShotList.view(entry, t) :: ShotList.View
-			local frame = scene.Place * frameOf(view, mirrored)
-			local look = vector(view.Look) * Vector3.new(if mirrored then -1 else 1, 1, 1)
-			least = math.min(least, blocked(scene.Place * look, frame.Position))
-		end
-		return least
-	end
-	local straight = worst(false)
-	if straight < 1 then
-		local other = worst(true)
-		scene.Mirrored = other > straight
-		scene.Reach = math.max(other, straight)
-	end
-end
-
--- The camera, its lens, and how far away the thing is that it looks at.
-local function lens(scene: Playing, entry: ShotList.Entry, t: number): (CFrame?, number, number)
-	local view = ShotList.view(entry, t)
-	if not view then
-		return nil, 70, 0
-	end
-	local calm = Settings.get("Shake") <= 0
-	if calm and entry.Shot.From and entry.Shot.To then
-		local from, to = entry.Shot.From, entry.Shot.To
-		if (vector(from.Pos) - vector(to.Pos)).Magnitude > LONG_FLIGHT then
-			view = ShotList.view(entry, entry.Seconds) :: ShotList.View
-		else
-			view.Fov = from.Fov + math.clamp(view.Fov - from.Fov, -CALM_FOV, CALM_FOV)
-		end
-	end
-	local origin = if scene.Shot and scene.Shot.Set then scene.Shot.Set else scene.Origin()
-	if entry.Shot.OnVictim and scene.Viewer == "Victim" then
+-- Where the shot's coordinates begin: on the map, in a domain, or in a set of its own.
+local function originOf(scene: Playing, running: SceneStage.Running?, shot: Types.Shot): CFrame
+	local origin = if running and running.Set then running.Set else scene.Origin()
+	if shot.OnVictim and scene.Viewer == "Victim" then
 		local mine = Bodies.mine()
 		local index = mine and table.find(scene.Ids, mine.Id)
 		origin *= SceneStage.turnTo(index or 2)
 	end
-	local far = (vector(view.Pos) - vector(view.Look)).Magnitude * scene.Reach
-	return origin * frameOf(view, scene.Mirrored, scene.Reach, calm), view.Fov, far
+	return origin
 end
 
 local function speakerOf(scene: Playing, shot: Types.Shot): Body?
@@ -508,12 +448,10 @@ local function enterShot(scene: Playing, index: number, t: number)
 	table.clear(scene.Words)
 	local entry = scene.List[index]
 	local shot = entry.Shot
-	if scene.Close then
-		clearView(scene, entry)
-	end
 	local running: SceneStage.Running
 	running = SceneStage.begin(scene, entry, function(at)
-		local frame = lens(scene, if running then SceneStage.entry(running) else entry, at)
+		local now = if running then SceneStage.entry(running) else entry
+		local frame = SceneCamera.lens(scene.Eye, originOf(scene, running, shot), now, at)
 		return frame or workspace.CurrentCamera.CFrame
 	end, t)
 	scene.Shot = running
@@ -522,6 +460,19 @@ local function enterShot(scene: Playing, index: number, t: number)
 		local ok, problem: any = pcall(stage :: any, running.Stage)
 		if not ok then
 			warnOnce(`{scene.Owner}.{scene.Name}/{shot.Name}`, tostring(problem))
+		end
+	end
+	if scene.Close and shot.From then
+		SceneStage.step(running, t, false) -- everybody takes their place, so that one knows who is to be seen
+		-- A set of its own, or a domain, has nothing in it that isn't meant to be there.
+		if not (running.Set or (scene.Slot and scene.Entered)) then
+			SceneCamera.clear(
+				scene.Eye,
+				scene.Folder,
+				originOf(scene, running, shot),
+				SceneStage.entry(running),
+				scene.Cast
+			)
 		end
 	end
 	if t < 0.5 then
@@ -557,6 +508,9 @@ local function step(scene: Playing)
 	if passed >= SceneRules.returnAt(scene.Timing, scene.Short, RULES.HandBack) then
 		free(scene)
 	end
+	if not scene.Given and hasNewcomer(scene) then
+		gather(scene)
+	end
 	local index, t = ShotList.at(scene.List, passed)
 	if index ~= scene.ShotIndex then
 		enterShot(scene, index, t)
@@ -576,13 +530,17 @@ local function step(scene: Playing)
 		end
 		local camera = workspace.CurrentCamera
 		if scene.Close and not scene.Given then
-			local frame, fov, far = lens(scene, SceneStage.entry(shot), shot.Tools.inner(t))
+			local entry, inner = SceneStage.entry(shot), shot.Tools.inner(t)
+			local origin = originOf(scene, shot, entry.Shot)
+			SceneCamera.measure(scene.Eye, origin, entry, scene.Cast, inner, math.max(0, passed - scene.Passed))
+			local frame, fov, far = SceneCamera.lens(scene.Eye, origin, entry, inner)
 			if frame then
 				keepClear(scene, frame, fov, if aboutOthers(shot.Entry.Shot) then ELBOW_ROOM else far)
 				camera.CFrame, camera.FieldOfView = shot.Tools.view(t, frame, fov)
 			end
 		end
 		shot.Tools.draw(t, camera.CFrame, camera.FieldOfView)
+		scene.Passed = passed
 	end
 end
 

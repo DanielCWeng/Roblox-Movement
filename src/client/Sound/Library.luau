@@ -8,7 +8,7 @@
 ]]
 
 export type Layer = { Ids: { number }, Volume: number?, Pitch: number?, Delay: number? }
-export type Sound = { Group: string, Range: number?, PitchSpread: number?, Layers: { Layer } }
+export type Sound = { Group: string, Range: number?, PitchSpread: number?, Rank: string?, Layers: { Layer } }
 
 local punch = { 9117969584, 9117969687, 9117969717, 9117969878 }
 local swing = { 9120728815, 9120728883, 9120729007 }
@@ -66,6 +66,7 @@ local Library: { [string]: Sound } = {
 
 	KnockOut = {
 		Group = "Fight",
+		Rank = "Decisive",
 		Range = 200,
 		PitchSpread = 0,
 		Layers = {
@@ -77,6 +78,7 @@ local Library: { [string]: Sound } = {
 	-- For whoever did it, on top: three notes that go up.
 	Triumph = {
 		Group = "Interface",
+		Rank = "Decisive",
 		PitchSpread = 0,
 		Layers = {
 			{ Ids = { 9113804436 }, Volume = 0.35, Pitch = 1, Delay = 0.1 },

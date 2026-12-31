@@ -99,7 +99,7 @@ function Stairs.tube(bench: Bench, from: number, to: number)
 	for side = -1, 1, 2 do
 		local x = side * (HALF + PLAN.Wall / 2)
 		local low, high = -to * FALL - Stairs.Under, PLAN.Headroom + 1 - from * FALL
-		bench:stand(PLAN.Wall, high - low, to - from, x, low, -(from + to) / 2, "Ivory", {
+		bench:stand(PLAN.Wall, high - low, to - from, x, low, -(from + to) / 2, "Ivory-", {
 			Shadow = true,
 			Material = Enum.Material.SmoothPlastic,
 		})

@@ -18,6 +18,7 @@ local HARMLESS: { [string]: string } = {
 	WebOfThreats = "it takes who moves",
 	ThreeAhead = "whoever does nothing has answered it",
 	EverybodysThree = "whoever does nothing has answered it",
+	LoyalKnight = "the first press only calls it; it is sent with the next",
 }
 local print = print
 

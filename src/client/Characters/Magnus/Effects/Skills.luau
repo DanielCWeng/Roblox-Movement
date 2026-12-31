@@ -361,7 +361,8 @@ end
 -- A square he won't leave; every beat draws another one around it. What he keeps of it is in Marks.
 local function matterOfPrinciple(cue: Cue)
 	local body = cue.Body
-	cue:Wait(4)
+	-- At once: whoever only taps the button lets go before the first beat, and must have seen and heard something too.
+	Sounds.play("Piece", body.Root, OWN)
 	Marble.square(Marble.stand(body), 4, 0.8, GOLD, 0.2)
 	Marble.dust(body.Root.Position + Vector3.new(0, 3, 0), 3, 1)
 end

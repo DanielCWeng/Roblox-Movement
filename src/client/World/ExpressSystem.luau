@@ -29,6 +29,11 @@ local lit = false
 local lastSecond = -1
 local rumbled = 0
 
+-- Is this part of the track it takes this time?
+local function onItsTrack(part: BasePart, ride: Clockwork.Ride): boolean
+	return part.Position.X * ride.X > 0
+end
+
 -- Rails and warning lamps. They light up from the end it comes from.
 local function light(ride: Clockwork.Ride, now: number)
 	if not ride.Warning then
@@ -51,19 +56,22 @@ local function light(ride: Clockwork.Ride, now: number)
 	for _, item in CollectionService:GetTagged("Rail") do
 		local rail = item :: BasePart
 		local from = if ride.Direction > 0 then rail.Position.Z - PLAN.FromZ else PLAN.ToZ - rail.Position.Z
-		if from / span <= share * 1.1 and rail.Material ~= Enum.Material.Neon then
+		if onItsTrack(rail, ride) and from / span <= share * 1.1 and rail.Material ~= Enum.Material.Neon then
 			rail.Color, rail.Material = flag, Enum.Material.Neon
 		end
 	end
 	local on = now * BLINKS % 1 < 0.5
-	for _, lamp in CollectionService:GetTagged("ExpressLamp") do
-		(lamp :: BasePart).Color = Paint.color(if on then "Flag" else "Flag--");
-		(lamp :: BasePart).Material = if on then Enum.Material.Neon else Enum.Material.SmoothPlastic
+	for _, item in CollectionService:GetTagged("ExpressLamp") do
+		local lamp = item :: BasePart
+		if onItsTrack(lamp, ride) then
+			lamp.Color = Paint.color(if on then "Flag" else "Flag--")
+			lamp.Material = if on then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		end
 	end
 end
 
 local function count(ride: Clockwork.Ride)
-	local second = if ride.Running then 0 else math.ceil(ride.Until)
+	local second = math.ceil(ride.Until)
 	if second == lastSecond then
 		return
 	end
@@ -71,7 +79,8 @@ local function count(ride: Clockwork.Ride)
 	for _, sign in CollectionService:GetTagged("ExpressSeconds") do
 		local label = sign:FindFirstChildWhichIsA("TextLabel", true)
 		if label then
-			label.Text = if second == 0 then "NOW" else tostring(second)
+			local left = math.ceil(Clockwork.expressUntil(ride, (sign :: BasePart).Position.X))
+			label.Text = if left == 0 then "NOW" else tostring(left)
 		end
 	end
 end
@@ -94,7 +103,7 @@ local function step()
 		rails.SoundGroup = SoundService:FindFirstChild("World") :: SoundGroup?
 		rails:Play()
 	end
-	local at = Vector3.new(PLAN.X, 0, ride.Z)
+	local at = Vector3.new(ride.X, 0, ride.Z)
 	-- It runs towards its own -z, and shakes a little on the rails.
 	local sway = math.sin(now * 23) * 0.004
 	tram:PivotTo(CFrame.lookAlong(at, Vector3.new(0, 0, ride.Direction)) * CFrame.Angles(0, 0, sway))

@@ -146,8 +146,9 @@ Place.ColdRoom = { Table = -22 } -- where its one table stands: studs from the m
 Place.Drawer = { At = { -92, -18, 326 }, Size = { 22, 11, 16 } }
 
 -- The Rook Express: a tram shaped like a rook on a straight line along z. It goes along the Back Street in the east, right through the town.
+-- A circle line: down the eastern track, back up the western one.
 Place.Express = {
-	X = 212,
+	X = 212, -- and -X
 	HalfWidth = 6,
 	Height = 14,
 	Length = 30,
@@ -159,8 +160,8 @@ Place.Express = {
 	Speed = 90,
 	Damage = 25,
 	Launch = { Distance = 40, Height = 14 },
-	Stations = { { 199, 152 }, { 199, -144 } },
-	Bridge = 32, -- over each stop, from roof to roof: feet up there,
+	Stations = { { 199, 152 }, { 199, -144 }, { -199, 142 }, { -199, -144 } }, -- on the side nearer to the Board
+	Bridge = 32, -- over each stop, from roof to roof: feet up there
 }
 
 -- The Bishop Line: one hall under the middle of the table, with a track along x through its middle and one train that

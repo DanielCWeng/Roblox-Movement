@@ -32,7 +32,7 @@ local function onRails(at: Vector3): boolean
 	if at.Y < 0 then
 		return Underground.onTrack(at, 0)
 	end
-	return math.abs(at.X - EXPRESS.X) < EXPRESS.HalfWidth + 3
+	return math.abs(math.abs(at.X) - EXPRESS.X) < EXPRESS.HalfWidth + 3
 		and math.abs(at.Z) < TABLE.HalfSize
 		and at.Y < EXPRESS.Height
 end

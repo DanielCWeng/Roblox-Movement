@@ -80,10 +80,10 @@ local cues: { [string]: (any) -> () } = {
 		Fx.star(data.At, 9, IVORY)
 		Fx.debris(data.At, 8, 22, IVORY)
 	end,
-	-- At the point of its line that is nearest to us.
-	ExpressBell = function()
+	-- At the point of its track that is nearest to us.
+	ExpressBell = function(data)
 		local eye = workspace.CurrentCamera.CFrame.Position
-		local at = Vector3.new(EXPRESS.X, 6, math.clamp(eye.Z, EXPRESS.FromZ, EXPRESS.ToZ))
+		local at = Vector3.new(data.X, 6, math.clamp(eye.Z, EXPRESS.FromZ, EXPRESS.ToZ))
 		for i = 0, BELLS - 1 do
 			task.delay(i * 0.9, MapVoice.once, "TramBell", at)
 		end

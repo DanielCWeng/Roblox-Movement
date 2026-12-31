@@ -16,6 +16,7 @@ export type Ride = {
 	Until: number, -- seconds until it leaves the tunnel; negative once it has
 	Warning: boolean, -- bell and lights
 	Running: boolean,
+	X: number, -- of the track it takes: down in the east, back up in the west
 	Z: number, -- of its middle
 	Direction: number, -- 1 southwards, -1 northwards
 }
@@ -54,6 +55,14 @@ local function shuttle(
 	return number, if running then -since else every - since, running, direction * (gone - reach), direction
 end
 
+-- Seconds until something comes along this track (its x), 0 while it is there.
+function Clockwork.expressUntil(ride: Ride, x: number): number
+	if x * ride.X > 0 then
+		return math.max(0, ride.Until)
+	end
+	return ride.Until + EXPRESS.EverySeconds
+end
+
 -- From end to end, and as far as the tunnels reach on both sides.
 function Clockwork.expressSeconds(): number
 	return (EXPRESS.ToZ - EXPRESS.FromZ + EXPRESS.Tunnel * 2) / EXPRESS.Speed
@@ -67,6 +76,7 @@ function Clockwork.express(now: number): Ride
 		Until = untilStart,
 		Warning = running or untilStart <= EXPRESS.WarnSeconds,
 		Running = running,
+		X = direction * EXPRESS.X,
 		Z = z,
 		Direction = direction,
 	}

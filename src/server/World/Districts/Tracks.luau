@@ -1,5 +1,5 @@
 --!strict
--- The line of the Rook Express: bed, sleepers and rails level with the street, two stops under bridges, the tunnels in the rim. MAP.md, section 3.
+-- The two tracks of the Rook Express: bed, sleepers and rails level with the street, stops under bridges, the tunnels in the rim. MAP.md, section 3.
 -- The tram itself is drawn by the clients (client/World/ExpressSystem).
 
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
@@ -102,10 +102,14 @@ end
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	local half = Config.Place.Table.HalfSize
-	line(bench:at(PLAN.X, 0, 0))
-	tunnel(bench:at(PLAN.X, 0, half))
-	tunnel(bench:at(PLAN.X, 0, -half, 180))
+	for side = -1, 1, 2 do
+		local x = side * PLAN.X
+		line(bench:at(x, 0, 0))
+		tunnel(bench:at(x, 0, half))
+		tunnel(bench:at(x, 0, -half, 180))
+	end
 	for _, station in PLAN.Stations do
-		stop(bench:at(PLAN.X, 0, station[2]), math.sign(station[1] - PLAN.X))
+		local x = math.sign(station[1]) * PLAN.X
+		stop(bench:at(x, 0, station[2]), math.sign(station[1] - x))
 	end
 end

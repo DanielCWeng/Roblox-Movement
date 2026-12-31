@@ -25,7 +25,7 @@ local RUN_OVER = { Source = "RookExpress", Damage = PLAN.Damage, Launch = PLAN.L
 
 local function look(fighter: Fighter, ride: Clockwork.Ride)
 	local at = fighter.Root.Position
-	local beside, along = math.abs(at.X - PLAN.X), math.abs(at.Z - ride.Z)
+	local beside, along = math.abs(at.X - ride.X), math.abs(at.Z - ride.Z)
 	local reached = beside <= PLAN.HalfWidth + BODY and along <= PLAN.Length / 2 + BODY
 	if not reached or at.Y < 0 or fighter.Arena ~= "Town" then
 		return
@@ -34,7 +34,7 @@ local function look(fighter: Fighter, ride: Clockwork.Ride)
 	if feet > PLAN.Height - ROOF_SLACK then
 		MoveBudget.forgive(fighter, 0.5) -- faster than anybody can run, and that's the point
 	else
-		local side = if at.X >= PLAN.X then 1 else -1
+		local side = if at.X >= ride.X then 1 else -1
 		RunOver.hit(fighter, RUN_OVER, ride.Number, Vector3.new(side, 0, ride.Direction * 0.7))
 	end
 end
@@ -47,7 +47,7 @@ return {
 			local ride = Clockwork.express(workspace:GetServerTimeNow())
 			if ride.Warning and belled ~= ride.Number then
 				belled = ride.Number
-				Net.tell("World", nil, { Kind = "Cue", Name = "ExpressBell" })
+				Net.tell("World", nil, { Kind = "Cue", Name = "ExpressBell", Data = { X = ride.X } })
 			end
 			if ride.Running then
 				for _, fighter in Fighters.all() do

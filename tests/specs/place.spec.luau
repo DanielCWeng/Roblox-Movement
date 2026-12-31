@@ -77,7 +77,10 @@ return function(T)
 				local x, z, X, Z = edges(district)
 				local half = Place.Table.HalfSize
 				T.truthy(math.min(x, z) >= -half and math.max(X, Z) <= half, `{name} hangs over the rim`)
-				T.truthy(X < rail.X - rail.HalfWidth or x > rail.X + rail.HalfWidth, `{name} is on the rails`)
+				for side = -1, 1, 2 do
+					local track = side * rail.X
+					T.truthy(X < track - rail.HalfWidth or x > track + rail.HalfWidth, `{name} is on the rails`)
+				end
 			end
 		end)
 		T.it("spawns nobody in a building, on the rails or off the table", function()
@@ -88,7 +91,7 @@ return function(T)
 					T.falsy(inside, `spawn {i} is in {name}`)
 				end
 				T.truthy(
-					math.abs(spawn[1] - Place.Express.X) > Place.Express.HalfWidth + 8,
+					math.abs(math.abs(spawn[1]) - Place.Express.X) > Place.Express.HalfWidth + 8,
 					`spawn {i} is near the rails`
 				)
 				T.truthy(math.max(math.abs(spawn[1]), math.abs(spawn[2])) < Place.Table.HalfSize - 8, `spawn {i}`)
@@ -132,7 +135,10 @@ return function(T)
 					T.truthy(apart(own, point) >= 12, `entrance {i} is {apart(own, point)} from spawn {k}`)
 				end
 				T.truthy(apart(own, { x, z, X, Z }) >= STREET, `entrance {i} is at the Board`)
-				T.truthy(own[1] > Place.Express.X + 10 or own[3] < Place.Express.X - 10, `entrance {i} is on the rails`)
+				for side = -1, 1, 2 do
+					local track = side * Place.Express.X
+					T.truthy(own[1] > track + 10 or own[3] < track - 10, `entrance {i} is on the rails`)
+				end
 				for name, district in Place.Districts do
 					T.truthy(apart(own, { edges(district) }) >= 0, `entrance {i} is in {name}`)
 				end
@@ -240,7 +246,7 @@ return function(T)
 			T.near(Clockwork.subway(70 * every - 9).Until, 9, 1e-6)
 		end)
 		local express, pendulum, weights = Place.Express, Place.Pendulum, Place.TowerWeights
-		T.it("sends the Express from rim to rim, every second one the other way", function()
+		T.it("sends the Express round: from rim to rim, and the next one back on the other track", function()
 			local directions = {}
 			for number = 100, 101 do
 				local start = number * express.EverySeconds
@@ -251,6 +257,9 @@ return function(T)
 				T.near(math.abs(last.Z - first.Z), Clockwork.expressSeconds() * express.Speed, 5)
 				T.eq(first.Direction, math.sign(last.Z - first.Z))
 				table.insert(directions, first.Direction)
+				T.eq(first.X, first.Direction * express.X)
+				T.eq(Clockwork.expressUntil(first, first.X), 0)
+				T.near(Clockwork.expressUntil(first, -first.X), express.EverySeconds, 0.1)
 			end
 			T.eq(directions[1], -directions[2])
 		end)

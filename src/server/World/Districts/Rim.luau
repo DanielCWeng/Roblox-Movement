@@ -34,7 +34,7 @@ end
 local function marks(bench: Bench, words: { string }, gate: number?)
 	for i, word in words do
 		local x = (4.5 - i) * PIECE
-		if gate and math.abs(x - gate) < GATE + MARK then
+		if gate and math.abs(math.abs(x) - gate) < GATE + MARK then
 			x -= math.sign(x) * (GATE + MARK) -- beside the tunnel
 		end
 		local plate = bench:stand(MARK, MARK, 0.1, x, 2, HALF + 0.98, "Walnut", DRAWN)
@@ -62,7 +62,7 @@ local function shelf(bench: Bench)
 	captured(east, WHITE, "Ivory")
 	captured(west, BLACK, "Ebony")
 
-	Stationery.pencil(north, 4.4, v(-262, 2.2, -1), v(-176, 2.2, 1), "Sky-")
+	Stationery.pencil(north, 4.4, v(-318, 2.2, -1), v(-240, 2.2, 1), "Sky-")
 	Stationery.book(north:at(-108, 0, 0), 44, 6, 7.4, { Title = "Rules (Unread)", Cover = "Felt" })
 	Stationery.spool(north:at(66, 0, 0), 7, "Flag-")
 	Stationery.spool(north:at(74, 0, 0.4), 4, "Brass")
@@ -78,10 +78,10 @@ local function shelf(bench: Bench)
 	Stationery.sugar(east:at(-150, 0, 0), 3.6, { 3, 2 })
 	Stationery.pencil(east, 4.2, v(130, 2.1, 0), v(214, 2.1, 1), "Flag-")
 
-	Stationery.pencil(south, 4, v(-262, 2, 1), v(-190, 2, -1), "Felt+")
+	Stationery.pencil(south, 4, v(-318, 2, 1), v(-246, 2, -1), "Felt+")
 	Stationery.spool(south:at(-128, 0, 0), 7, "Felt+")
 	Stationery.sugar(south:at(128, 0, 0), 3.6, { 3, 2, 1 })
-	Stationery.pencil(south, 4, v(160, 2, -1), v(238, 2, 1), "Brass")
+	Stationery.pencil(south, 4, v(246, 2, -1), v(318, 2, 1), "Brass")
 end
 
 return function(folder: Instance, at: CFrame)
@@ -98,10 +98,11 @@ return function(folder: Instance, at: CFrame)
 	-- South, east, north, west.
 	for i, words in { letters, numbers, backwards(letters), backwards(numbers) } do
 		local own = bench:at(0, 0, 0, (i - 1) * 90)
-		-- North and south have the gates of the Express; seen from outside in the north it is the other way round.
-		local gate = if i == 1 then EXPRESS.X elseif i == 3 then -EXPRESS.X else nil
+		-- North and south have the gates of the Express.
+		local gate = if i % 2 == 1 then EXPRESS.X else nil
 		if gate then
-			edge(own, -HALF - WIDE, gate - GATE)
+			edge(own, -HALF - WIDE, -gate - GATE)
+			edge(own, -gate + GATE, gate - GATE)
 			edge(own, gate + GATE, HALF + WIDE)
 		else
 			edge(own, -HALF, HALF)

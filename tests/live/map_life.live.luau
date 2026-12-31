@@ -171,7 +171,8 @@ return function(T: any)
 		T.it("throws whoever stands on its line off it, once", function()
 			untilRide(true)
 			untilRide(false)
-			local fighter = stand(ann, Place.Express.X + 2, 0)
+			local track = clockwork.express(space:GetServerTimeNow()).X
+			local fighter = stand(ann, track + 2, 0)
 			untilRide(true)
 			-- The throw may end at a wall, and that hurts as after any other throw.
 			local taken = lost(fighter, 60 * 6)
@@ -180,7 +181,7 @@ return function(T: any)
 					or math.abs(taken - Place.Express.Damage - Place.WallHit.Damage) < 0.5,
 				`it took {taken}`
 			)
-			T.truthy(math.abs(fighter.Root.Position.X - Place.Express.X) > 12, `still at {fighter.Root.Position}`)
+			T.truthy(math.abs(fighter.Root.Position.X - track) > 12, `still at {fighter.Root.Position}`)
 		end)
 	end)
 

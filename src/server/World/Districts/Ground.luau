@@ -53,7 +53,10 @@ for _, district in PLAN.Districts do
 	local x, z, wide, deep = district.At[1], district.At[2], district.Size[1] / 2, district.Size[2] / 2
 	table.insert(TAKEN, { x - wide, z - deep, x + wide, z + deep })
 end
-table.insert(TAKEN, { PLAN.Express.X - TRACK, -EDGE, PLAN.Express.X + TRACK, EDGE })
+for side = -1, 1, 2 do
+	local x = side * PLAN.Express.X
+	table.insert(TAKEN, { x - TRACK, -EDGE, x + TRACK, EDGE })
+end
 for _, way in WaysDown.all() do
 	table.insert(TAKEN, way.Pit)
 	table.insert(HOLES, way.Hole)

@@ -124,7 +124,7 @@ local function shelves(bench: Bench, wide: number, glimpse: boolean)
 			local x = (column / columns - 0.5) * wide + 14
 			local last = ((column + 1) / columns - 0.5) * wide - 12
 			while x < last - 20 do
-				local broad = math.min(random:NextNumber(27, 70), last - x)
+				local broad = math.min(random:NextNumber(30, 74), last - x)
 				local high = random:NextNumber(98, 150)
 				local cover = COVERS[random:NextInteger(1, #COVERS)]
 				local at = CFrame.new(x + broad / 2, FLOOR + row * each + 14 + high / 2, random:NextNumber(2, 16))
@@ -135,7 +135,7 @@ local function shelves(bench: Bench, wide: number, glimpse: boolean)
 					cover,
 					FAR
 				)
-				if broad > 46 and not leans then
+				if broad > 50 and not leans then
 					bench:block(Vector3.new(broad - 1, 10, 71), at * CFrame.new(0, high * 0.28, 0), "Brass", FAR)
 				end
 				x += broad + (if random:NextNumber() < 0.16 then random:NextNumber(26, 60) else 1)

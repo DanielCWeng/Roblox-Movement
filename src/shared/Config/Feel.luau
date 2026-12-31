@@ -306,7 +306,7 @@ Feel.Camera = {
 	SprintFovSeconds = 0.25,
 	FrontDashFov = 9,
 	SideDashFov = 3,
-	HeavyHitFov = -6, -- a quick push in
+	HitFov = { Light = -3, Medium = -6, Heavy = -7 }, -- a quick push in when your own blow or theirs lands; none for Tiny
 	HitFovSeconds = 0.18,
 	FovInFrames = 2,
 	MaxFovAdd = 12,
@@ -326,13 +326,31 @@ Feel.Camera = {
 }
 
 Feel.Shake = {
-	Tiny = { Amplitude = 0.08, Frequency = 30, Seconds = 0.1 }, -- M1 1 to 3
-	Light = { Amplitude = 0.22, Frequency = 26, Seconds = 0.16 }, -- M1 4, blocks, parries
+	Tiny = { Amplitude = 0.15, Frequency = 30, Seconds = 0.12 }, -- M1 1 to 3
+	Light = { Amplitude = 0.36, Frequency = 26, Seconds = 0.2 }, -- M1 4, blocks, parries
 	Medium = { Amplitude = 0.55, Frequency = 22, Seconds = 0.26 }, -- skills
 	Heavy = { Amplitude = 1.2, Frequency = 16, Seconds = 0.45 }, -- signature hits, domains
 	Roll = 0.4, -- degrees per 0.1 of amplitude; never pitch or yaw, they would turn your aim
 	BystanderScale = 0.3,
 	BystanderRadius = 60,
+}
+
+-- Whoever is hit by you, or hits you, is white for a moment: the eye finds the blow before it reads the number.
+Feel.HitFlash = {
+	Seconds = 0.09,
+	Transparency = 0.1,
+	DimTransparency = 0.65, -- with bright flashes off
+	Grow = 1.06, -- a little larger than the limbs
+	PunchPitch = 0.07, -- each punch of a string sounds this much higher than the one before
+}
+
+-- The moment you knock somebody out: Screens/KnockoutStamp.
+Feel.KnockoutMoment = {
+	Shake = "Heavy",
+	Fov = -10, -- a hard push in, and slowly back
+	FovSeconds = 0.45,
+	Flash = 0.4,
+	FlashSeconds = 0.14,
 }
 
 -- Who your attack turns to when the lock is off, and how much help touch and gamepad get.

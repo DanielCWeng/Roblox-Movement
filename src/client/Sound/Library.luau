@@ -74,6 +74,16 @@ local Library: { [string]: Sound } = {
 			{ Ids = { 9113804436 }, Volume = 0.4, Delay = 0.12 },
 		},
 	},
+	-- For whoever did it, on top: three notes that go up.
+	Triumph = {
+		Group = "Interface",
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9113804436 }, Volume = 0.35, Pitch = 1, Delay = 0.1 },
+			{ Ids = { 9113804436 }, Volume = 0.4, Pitch = 1.26, Delay = 0.2 },
+			{ Ids = { 9113804436 }, Volume = 0.5, Pitch = 1.5, Delay = 0.3 },
+		},
+	},
 	Awaken = {
 		Group = "Fight",
 		Range = 250,
@@ -164,6 +174,26 @@ local Library: { [string]: Sound } = {
 	Press = { Group = "Interface", Layers = { { Ids = click, Volume = 0.5 } } },
 	Choose = { Group = "Interface", Layers = { { Ids = wood, Volume = 0.6 }, { Ids = click, Volume = 0.4 } } },
 	Refused = { Group = "Interface", PitchSpread = 0, Layers = { { Ids = wood, Volume = 0.4, Pitch = 0.6 } } },
+	-- Four pieces put down in another order, and put back.
+	Shuffled = {
+		Group = "Interface",
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = whoosh, Volume = 0.3, Pitch = 1.2 },
+			{ Ids = wood, Volume = 0.7, Pitch = 0.9, Delay = 0.36 },
+			{ Ids = wood, Volume = 0.7, Pitch = 1.2, Delay = 0.41 },
+			{ Ids = wood, Volume = 0.7, Pitch = 1, Delay = 0.46 },
+			{ Ids = wood, Volume = 0.7, Pitch = 1.35, Delay = 0.51 },
+		},
+	},
+	Sorted = {
+		Group = "Interface",
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = wood, Volume = 0.45, Pitch = 1.1, Delay = 0.36 },
+			{ Ids = click, Volume = 0.35, Pitch = 1.2, Delay = 0.5 },
+		},
+	},
 	Ready = { Group = "Interface", PitchSpread = 0, Layers = { { Ids = click, Volume = 0.35, Pitch = 1.4 } } },
 	Cheer = { Group = "World", Range = 200, Layers = { { Ids = { 9112766176 }, Volume = 0.6 } } },
 	Crowd = { Group = "World", Range = 90, Layers = { { Ids = { 9120974515 }, Volume = 0.3 } } },

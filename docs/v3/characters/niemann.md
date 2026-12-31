@@ -49,10 +49,10 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 3 | **Speaks for Itself** `SpeaksForItself` | 22 / 4 / 16 | 11 | down 52, 16 away, 6 up | can't block | 13 s | finisher |
 | 4 | **Grand Entrance** `GrandEntrance` | 14 / 14 / 18 | 11 | down 48, 18 away, 5 up | block, guard 35 | 14 s | moves 30; finisher |
 | R | **No Comment** `NoComment` | 4 / 36 / 20 | - | - | - | 15 s | catches melee, projectile, summon |
-| awake 1 | **Rapid Fire** `RapidPawns` | 12 / 25 / 10 | 5 × 3.4 | stun 34, pushed 2 | block, guard 60, no parry | 9 s | - |
-| awake 2 | **Curtain Call** `CurtainCall` | 20 / 30 / 12 | 5 + 11 | down 54, 12 away, 9 up | block, guard 70, no parry | 13 s | - |
-| awake 3 | **Louder** `Louder` | 20 / 4 / 14 | 18 | down 60, 20 away, 9 up | can't block | 14 s | finisher |
-| awake 4 | **Rollercoaster** `Rollercoaster` | 24 / 32 / 14 | 17 | down 56, 20 away, 10 up | block, guard 60, no parry | 15 s | armour 20 to 56 (9 hits); moves 5; moves 0.5; moves 38; finisher |
+| awake 1 | **Rapid Fire** `RapidPawns` | 12 / 25 / 10 | 5 × 2.6 | stun 34, pushed 2 | block, guard 60, no parry | 12 s | - |
+| awake 2 | **Curtain Call** `CurtainCall` | 20 / 30 / 12 | 5 + 11 | down 54, 12 away, 9 up | block, guard 70, no parry | 14 s | - |
+| awake 3 | **Louder** `Louder` | 20 / 4 / 14 | 16 | down 60, 20 away, 9 up | can't block | 14 s | finisher |
+| awake 4 | **Rollercoaster** `Rollercoaster` | 24 / 32 / 14 | 15 | down 56, 20 away, 10 up | block, guard 60, no parry | 15 s | armour 20 to 56 (9 hits); moves 5; moves 0.5; moves 38; finisher |
 | awake R | **Swagger** `Swagger` | 4 / 40 / 4 | - | - | - | 7 s | - |
 | follow-up | **Mic Drop** `MicDrop` | 12 / 6 / 20 | 9 | down 46, 6 away, 5 up | block, guard 35 | - | - |
 | follow-up | **Next Question** `NextQuestion` | 6 / 4 / 14 | 7 | down 44, 22 away, 4 up | can't block | - | i-frames 1 to 10 |
@@ -106,7 +106,7 @@ G with a full bar awakens him where he stands, like everybody else: his scene, t
 buttons. Until v3/domainfix the first G opened the show and the awakening was its prize. Daniel played it and thought the awakening was
 broken: none of its moves ever turned up. So now the show is his domain, on the second G, and what it pays is *more* of the awakening.
 
-- **Still Leading:** 30 seconds. He heals 1.5 a second, about half of what one opponent takes from him on average (100
+- **Still Leading:** 30 seconds. He heals 1 a second, about a third of what one opponent takes from him on average (100
   health last 37 seconds in the simulated fights): it helps, it doesn't save him. Behind him glow twelve bulbs, and everybody sees them going out: 120 damage taken in
   total, whoever deals it, ends it early.
 - **All the Stars Aligned:** four rounds of ten seconds. He wins one by landing **two different** skills. Somebody inside wins it by

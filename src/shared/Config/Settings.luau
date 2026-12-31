@@ -35,6 +35,7 @@ local Settings: { Setting } = {
 		Default = "Normal",
 		Choices = { "Off", "Light", "Normal" },
 	},
+	{ Id = "Shuffles", Page = "Controls", Name = "Skills may change buttons (off: they rest)", Default = true },
 	{ Id = "Vibration", Page = "Controls", Name = "Vibration", Default = true },
 	{
 		Id = "ButtonSize",

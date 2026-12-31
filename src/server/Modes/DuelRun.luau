@@ -188,14 +188,15 @@ local function showOff(duel: Duel, standing: Fighter, winner: number): boolean
 	return watch(duel, Cuts.victory(standing, audience(duel, winner)))
 end
 
--- What the loser thinks of it. Only few of them have a picture for that; all others are gone by now.
+-- What the loser thinks of it: a picture, if they have one, and then for as long as the result is read the emote Lose.
 local function sulk(duel: Duel, loser: number)
-	if Characters.get(duel.Sides[loser].Character).Scenes.Defeat and not duel.Void then
-		local fighter = DuelRound.standAgain(duel, loser)
-		if fighter then
+	local fighter = if duel.Void then nil else DuelRound.standAgain(duel, loser)
+	if fighter then
+		if Characters.get(duel.Sides[loser].Character).Scenes.Defeat then
 			task.wait(RULES.StandAgainSeconds)
 			watch(duel, Cuts.defeat(fighter, audience(duel, loser)))
 		end
+		Emotes.show(fighter, "Lose", true)
 	end
 end
 

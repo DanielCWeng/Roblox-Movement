@@ -20,6 +20,7 @@ local Ground = require("./Ground")
 local Guard = require("@game/ReplicatedStorage/Shared/Core/Guard")
 local LateDefence = require("./LateDefence")
 local Meaning = require("../Fight/Meaning")
+local MoveClass = require("@game/ReplicatedStorage/Shared/Core/MoveClass")
 local Moves = require("../Fight/Moves")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Ragdoll = require("./Ragdoll")
@@ -90,10 +91,11 @@ local function move(fighter: Fighter, press: Press): (boolean, string?)
 end
 
 local function awaken(fighter: Fighter, seq: number?): (boolean, string?)
-	local ok = FighterState.canAct(fighter.State, Fighters.time(fighter))
+	local ok, cast = FighterState.canAct(fighter.State, Fighters.time(fighter)), fighter.Cast
+	local mayCut = cast and not Awakenings.isAwake(fighter) and MoveClass.yieldsToAwakening(cast.MoveId)
 	if not ok then
 		return false, "Stunned"
-	elseif fighter.Cast or Dashes.isDashing(fighter) then
+	elseif cast and not mayCut or Dashes.isDashing(fighter) then
 		return false, "Busy"
 	elseif Ground.isAirborne(fighter) then
 		return false, "Airborne"

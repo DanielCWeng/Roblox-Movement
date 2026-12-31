@@ -265,10 +265,12 @@ Zoomed in all the way counts as locked: same column. No shoulder offset, arms st
   somebody is in M1 range. Mouse in the middle. Left Shift by default; Left Ctrl can be added in the settings, R3 on gamepad, a button on touch.
   The state is remembered. When a menu opens or the window loses focus, the mouse is free; the lock comes back by itself.
 - **Follow:** 50 % of the head's movement (setting 0 to 1), so that leaps and falls are felt without making anyone sick.
-- **FOV:** the player's own value plus: sprint 6 (0.25 s), front dash 9, side dash 3, heavy hit -6 for 0.18 s. In within 2f, out eased. The largest
+- **FOV:** the player's own value plus: sprint 6 (0.25 s), front dash 9, side dash 3, a hit of yours or on you -3 (last punch), -6 (skill), -7 (signature) for 0.18 s, a K.O. of yours -10 for 0.45 s. In within 2f, out eased. The largest
   counts; never more than 12 in all.
 - **Shake** is place and roll only, never pitch or yaw: those would turn your aim. Tiny for punches, Light for enders, blocks and parries, Medium for skills,
   Heavy for signature moves. 30 % for bystanders, nothing beyond 60 studs. Scaled by the setting; off with reduced motion.
+- **White flash.** Whoever you hit, and you when you are hit, is white for 0.09 s (`Fx.struck`, `Config.Feel.HitFlash`), dimmer with bright
+  flashes off. Nobody else's fights flash. Each punch of a string sounds 7 % higher than the one before.
 - After a cutscene or a teleport the camera looks the way the body looks.
 
 ## 9. Input

@@ -45,12 +45,18 @@ function Town.isBusy(player: Player): boolean
 	return false
 end
 
--- The point farthest from everybody who could be waiting there.
+-- Away from everybody who could be waiting there. Dummies and whoever practises on them are waiting for nobody.
 function Town.spawnPoint(player: Player?): CFrame
 	local others = {}
 	for _, fighter in Fighters.all() do
-		if fighter.Arena == "Town" and not fighter.State.dead and (not player or fighter.Player ~= player) then
-			table.insert(others, fighter.Root.Position)
+		local at = fighter.Root.Position
+		if
+			fighter.Arena == "Town"
+			and not fighter.State.dead
+			and (not player or fighter.Player ~= player)
+			and Place.districtAt(at) ~= "Training"
+		then
+			table.insert(others, at)
 		end
 	end
 	return Place.spawnPoint(others)

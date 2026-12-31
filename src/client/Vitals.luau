@@ -40,6 +40,7 @@ export type Vitals = {
 	CanEscape: boolean,
 	CanBurst: boolean,
 	Slots: { Slot }, -- 1 to 4
+	Order: { number }?, -- while they are shuffled: which skill lies on which button
 	Special: Slot?,
 	Awaken: { Ready: boolean, Awake: boolean, SecondsLeft: number, DomainReady: boolean },
 	DashReadyIn: number,
@@ -69,6 +70,7 @@ local EMPTY: Vitals = {
 	CanEscape = false,
 	CanBurst = false,
 	Slots = {},
+	Order = nil,
 	Special = nil,
 	Awaken = { Ready = false, Awake = false, SecondsLeft = 0, DomainReady = false },
 	DashReadyIn = 0,
@@ -145,6 +147,7 @@ local function slot(button: string): Slot?
 	local meaning = Buttons.meaning(body.Character, {
 		Slots = Own.Slots,
 		Special = Own.Special,
+		Order = Own.Order,
 		Airborne = Movement.isAirborne(),
 		Casting = if cast then cast.MoveId else nil,
 		Frame = Own.castFrame(),
@@ -222,6 +225,7 @@ local function build(): Vitals
 		CanEscape = Own.isDown() and seconds >= Config.Feel.Clock.EscapeCostSeconds,
 		CanBurst = Own.Burst > now,
 		Slots = slots,
+		Order = Own.Order,
 		Special = slot("Special"),
 		Awaken = {
 			Ready = not awake.Awake and (if isScore then score >= needed else EvalBar.isMate(eval, EVAL)),

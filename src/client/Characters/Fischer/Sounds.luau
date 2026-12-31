@@ -100,6 +100,39 @@ return {
 		120
 	),
 
+	-- The Poisoned Pawn: a small thing is put down, and then something shuts.
+	PawnStands = fight({ { Ids = wood, Pitch = 1.5, Volume = 0.6 } }, 90, 0),
+	PoisonedPawn = fight({
+		{ Ids = swing, Pitch = 0.5, Volume = 0.5, Delay = 0.06 },
+		{ Ids = whoosh, Pitch = 1.1, Volume = 0.9, Delay = 0.35 },
+		{ Ids = clang, Pitch = 1.7, Volume = 0.16, Delay = 0.37 },
+	}, 120),
+	PoisonedPawnHit = fight({
+		{ Ids = crack, Pitch = 1 },
+		{ Ids = wood, Pitch = 0.5 },
+		{ Ids = drum, Pitch = 1.2, Volume = 0.6 },
+		{ Ids = clang, Pitch = 1.8, Volume = 0.2 },
+	}, 150),
+	PawnCloses = fight(
+		{ { Ids = wood, Pitch = 0.62, Volume = 0.9 }, { Ids = drum, Pitch = 1.6, Volume = 0.3 } },
+		100,
+		0
+	),
+	BladeSticks = fight(
+		{ { Ids = clang, Pitch = 1.4, Volume = 0.16 }, { Ids = wood, Pitch = 0.9, Volume = 0.45 } },
+		70
+	),
+	BladeLoose = fight({ { Ids = clang, Pitch = 2, Volume = 0.24 }, { Ids = whoosh, Pitch = 1.5, Volume = 0.5 } }, 80),
+	-- The slate.
+	ChalkCounts = fight({
+		{ Ids = click, Pitch = 2.1, Volume = 0.35 },
+		{ Ids = click, Pitch = 2.1, Volume = 0.35, Delay = 0.05 },
+		{ Ids = click, Pitch = 2.2, Volume = 0.35, Delay = 0.1 },
+		{ Ids = click, Pitch = 2.2, Volume = 0.35, Delay = 0.15 },
+		{ Ids = wood, Pitch = 1.9, Volume = 0.35, Delay = 0.21 },
+	}, 70, 0),
+	ChalkWiped = fight({ { Ids = swing, Pitch = 1.4, Volume = 0.4 } }, 60),
+
 	-- With the Rook.
 	BackRank = fight({
 		{ Ids = swing, Pitch = 0.5, Volume = 0.5, Delay = 0.1 },
@@ -170,6 +203,15 @@ return {
 	},
 	LampsBack = fight({ { Ids = click, Pitch = 0.75, Volume = 0.9 }, { Ids = low, Pitch = 1.6, Volume = 0.25 } }, 120),
 	ChairTouched = fight({ { Ids = swing, Pitch = 0.5, Volume = 0.5 }, { Ids = wood, Pitch = 0.6, Volume = 0.5 } }, 60),
+
+	-- Under the Blackboard.
+	BoardOpens = fight(
+		{ { Ids = whoosh, Pitch = 1.2, Volume = 0.35 }, { Ids = wood, Pitch = 0.6, Volume = 0.4, Delay = 0.2 } },
+		60,
+		0
+	),
+	SlidesDown = fight({ { Ids = swing, Pitch = 0.45, Volume = 0.4 } }, 40),
+	SitsDown = fight({ { Ids = wood, Pitch = 0.5, Volume = 0.45 }, { Ids = drum, Pitch = 1.8, Volume = 0.2 } }, 50),
 
 	-- Win and emotes.
 	Glass = fight({ { Ids = bell, Pitch = 2.4, Volume = 0.25 }, { Ids = wood, Pitch = 1.6, Volume = 0.5 } }, 50),

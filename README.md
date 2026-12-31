@@ -22,7 +22,7 @@ tells something the person is really known for.
 3. Press **Play** (F5). The title appears; any key or click goes on.
 4. The first time, a short lesson shows you how to move, hit and block. You can skip it.
 
-You then stand in a town on a chess table. A lone king on the Board lets you hit it, more dummies stand in the training bays, and after 20 seconds alone two sparring partners come out who hit back.
+You then stand in a town on a chess table. A lone king on the Board lets you hit it, more dummies stand in the training bays, and if you are alone two sparring partners come out who hit back, gently at first and harder the more often you win.
 **With several players:** in Studio, tab Test, choose "Local Server" and 2 players, then Start. Each window is one player.
 **Progress is only saved in a published game** with "Enable Studio Access to API Services" switched on. Without it everything works, but starts from zero each time.
 

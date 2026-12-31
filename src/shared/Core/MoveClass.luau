@@ -15,6 +15,11 @@ function MoveClass.of(moveId: string): string
 	return if string.sub(plain, 1, 3) == "M1_" or plain == "DashStrike" then "M1" else "Skill"
 end
 
+-- Awakening cuts into a running punch, not into a skill: whoever hammers on the punch button gets it with the first press.
+function MoveClass.yieldsToAwakening(moveId: string): boolean
+	return MoveClass.of(moveId) == "M1"
+end
+
 local bases: { [Types.Character]: { [string]: string } } = {}
 
 -- Air versions share the cooldown of the skill they stand in for.

@@ -10,6 +10,7 @@ local Bodies = require("../Bodies")
 local Casts = require("./Casts")
 local Characters = require("../Characters")
 local ClientTypes = require("../ClientTypes")
+local Costumes = require("../Model/Costumes")
 local Cues = require("./Cues")
 local HitboxView = require("./HitboxView")
 local MovePhase = require("@game/ReplicatedStorage/Shared/Core/MovePhase")
@@ -30,7 +31,9 @@ function MovePlayer.figure(model: Model, character: string): ClientTypes.Body
 	local figure = figures[model]
 	if not figure then
 		local maid = Trove.new() :: any
-		figure = { Body = Bodies.figure(model, character, maid), Maid = maid }
+		local body = Bodies.figure(model, character, maid)
+		body.Costume = Costumes.piecesOf(model)
+		figure = { Body = body, Maid = maid }
 		figures[model] = figure
 		model.Destroying:Connect(function()
 			figures[model] = nil

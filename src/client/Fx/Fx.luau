@@ -35,6 +35,7 @@ return {
 
 	-- Bodies
 	afterimage = Ghosts.afterimage, -- (body, color, seconds?)
+	struck = Ghosts.struck, -- (body): white for a moment
 	trail = Ghosts.trail, -- (part, from, to, color, seconds, maid)
 	badge = Badges.show, -- (body, id): Config.Art.Badges
 

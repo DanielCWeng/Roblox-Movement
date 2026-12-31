@@ -66,10 +66,10 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 | Move | Wind-up | Contact | Effects, sound, camera | Afterwards |
 |---|---|---|---|---|
 | **Table Slam** | A plain wooden table is suddenly in front of him. The fist goes up slowly | One fist. Everything on the table jumps | The shock runs out along the floor as squares tipping up and falling back, 26 studs; jump it. Low wood boom, then the pieces come down | The table lies there in two halves; "...sorry." |
-| **Trade** | A hand reaches out, unhurried | Rests on their shoulder; with the other he lifts something out of their chest: a small carved piece in their colour, on a gold thread that snaps | No impact flash: a soft click, `×` badge, and the piece of that slot (knight, bishop, rook, queen) falls over beside them | He pockets it. After 5 s they have the skill back |
+| **Trade** | A hand reaches out, unhurried | Rests on their shoulder, and a square of marble rises under them; with the other he lifts something out of their chest: a small carved piece in their colour, on a gold thread that snaps | No impact flash: a soft click, `×` badge, and the piece of that slot (knight, bishop, rook, queen) falls over beside them | He pockets it. After 5 s they have the skill back |
 | **from above** | Falls feet first, bored | Lands standing on their back | Dust square, heavy thud | Steps off |
 | **King Walk** | Hands in pockets, chin up, a small gold crown over him with four points | Walks at them through four hits; each hit takes one point off the crown | Every step lays one marble square; the steps count a waltz. Bump: chest to chest, they fly, and an arrow says where to | Doesn't look back |
-| **Squeeze** | One finger draws a line towards them | Four tiny pushes, each one square further | Every push is a pair of small ivory arrows, each pair a little longer, the last one gold; pitch goes down | He can go straight on with M1 |
+| **Squeeze** | One finger draws a line towards them | Four tiny pushes, each one square further | Every push is a pair of small ivory arrows, a frame around them and a marble square that rises under it, each a little further and bigger, the last one gold; pitch goes down | He can go straight on with M1 |
 | **Matter of Principle** | Plants both feet, arms crossed, chin down | Hits land and nothing happens | Each hit rings like a fingertip on glass; every beat draws a larger gold square around him, and a thin one stays at his height for each beat he has in hand | The next skill is visibly bigger |
 
 **Awakened, Sits Up Straight**

@@ -361,6 +361,26 @@ return {
 		},
 		Short = {},
 	},
+	Defeat = {
+		Shots = {
+			{
+				Name = "I don't even care",
+				Seconds = 2.7,
+				From = { Pos = { 1.6, 3.9, -7 }, Look = { 0, 3.9, 0 }, Fov = 40 },
+				Keys = {
+					{ At = 1.2, Pos = { 1.4, 4, -6.6 }, Look = { 0, 4, 0 }, Fov = 39, Ease = "Linear" },
+					{ At = 1.8, Pos = { 1, 4.2, -5.4 }, Look = { 0, 4.2, 0 }, Fov = 36, Ease = "InOut" }, -- for the look he takes
+					{ At = 2.7, Pos = { 0.9, 4.2, -5.2 }, Look = { 0, 4.2, 0 }, Fov = 35, Ease = "Linear" },
+				},
+				Stand = { { At = { 0, 0, 0 } } },
+				Out = "Cut",
+				Caption = "I don't even care.",
+				CaptionAt = 0.35,
+			},
+			HAND_BACK,
+		},
+		Short = {},
+	},
 	Victory = {
 		Shots = {
 			{

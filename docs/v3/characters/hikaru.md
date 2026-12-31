@@ -99,7 +99,9 @@ their head. The big dial always shows the lower one. For the length of the domai
 ## Win, emotes, first words
 
 - **Win pose:** already looking at the other screen; says something to it; notices the camera; two fingers to the brow.
-- **Emotes:** Just One Arrow (it ends as fifteen), Sip, Two Screens (two small boards float up and he plays both), King Flip.
+- **The Ceiling** (emote, and by himself after 7 s of standing around): looks up, his lips move, arrows appear up there and vanish, then he
+  nods. "Takes, takes, takes. And I'm just winning." Said aloud only in the emote.
+- **Emotes:** The Ceiling, Just One Arrow (it ends as fifteen), Sip, Two Screens (two small boards float up and he plays both), King Flip.
 
 ## Playing him, playing against him
 

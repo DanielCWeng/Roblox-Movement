@@ -7,7 +7,6 @@
 local Bench = require("@game/ReplicatedStorage/Shared/MapKit/Bench")
 local Carpentry = require("@game/ReplicatedStorage/Shared/MapKit/Carpentry")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
-local Standing = require("../Standing")
 local Signs = require("@game/ReplicatedStorage/Shared/MapKit/Signs")
 local Stationery = require("@game/ReplicatedStorage/Shared/MapKit/Stationery")
 
@@ -135,7 +134,7 @@ local function tree(bench: Bench, high: number, turn: number)
 	bench:ball(1.4, CFrame.new(0, high * 1.02, 0), "Brass", { Drawn = true })
 end
 
-local function stoneTable(bench: Bench, width: number, id: string?)
+local function stoneTable(bench: Bench, width: number, id: string?, position: string?)
 	local own = if id then bench:breakable({ Id = id, Strength = 1, Look = "Stone" }) else bench
 	local high = if id then 3 else 3.8
 	own:disc(width, 0.7, CFrame.new(0, high - 0.35, 0), STONE)
@@ -144,15 +143,12 @@ local function stoneTable(bench: Bench, width: number, id: string?)
 	own:disc(width * 0.46, 0.4, CFrame.new(0, 0.2, 0), STONE, DRAWN)
 	local board = own:stand(width * 0.5, 0.08, width * 0.5, 0, high, 0, "Ivory", DRAWN)
 	Carpentry.checks(board, 8, "Ebony+")
+	Carpentry.inPlay(board, position)
 	for i = 0, 3 do
 		local at = CFrame.Angles(0, math.rad(45 + i * 90), 0) * CFrame.new(0, 0, -width / 2 - 2)
 		own:disc(2, 1.7, at * CFrame.new(0, 0.85, 0), "Ivory-", { Shadow = false })
 	end
 end
-
--- What is left on the largest board: kind, height, x, z.
-local ENDGAME: { { any } } =
-	{ { "King", 1.6, -1.2, 0.4 }, { "Rook", 1.2, 1.2, -0.4 }, { "King", 1.6, 2, 2 }, { "Pawn", 0.9, -0.4, -2 } }
 
 local function tables(bench: Bench)
 	stoneTable(bench:at(-20, 0, -31), 5.6, "StoneTable1")
@@ -162,18 +158,7 @@ local function tables(bench: Bench)
 
 	-- The largest one stays: there is something under it.
 	local big = bench:at(-43, 0, 13)
-	stoneTable(big, 13)
-	for _, piece in ENDGAME do
-		local dark = piece[3] > 1.5
-		Standing.piece(
-			big,
-			piece[1],
-			piece[2],
-			CFrame.new(piece[3], 3.9, piece[4]),
-			if dark then "Ebony" else "Ivory",
-			{ Detail = 0.3, Solid = false }
-		)
-	end
+	stoneTable(big, 13, nil, "Worry")
 	local card = Signs.board(
 		big,
 		4.4,

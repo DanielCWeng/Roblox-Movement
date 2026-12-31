@@ -239,6 +239,20 @@ Place.Throwables = {
 	},
 }
 
+-- Somebody hits a table so hard that everybody's pieces notice. Reach: studs from the blow; Near: from where the pieces on
+-- boards are there at all, for they are small. Afterwards somebody has to put them up again, one after the other.
+Place.Shaken = {
+	Near = 45,
+	Reach = 60, -- TableShook may say another one
+	WakesCat = 80, -- a reach from which the cat of the study hears it, however far away it is
+	WaveSpeed = 150, -- studs per second: what is further away jumps later
+	Rise = { 0.7, 1.7 }, -- studs, from the edge of the reach to the blow itself
+	Slide = 0.5, -- studs a piece may lie from its square
+	KingRolls = 2.4, -- seconds the one king rolls on
+	LiesSeconds = 5,
+	NextSeconds = 0.35, -- from one piece that is put up again to the next
+}
+
 -- A launched fighter hits something: once per launch.
 Place.WallHit = { Damage = 3, ExtraDownFrames = 12, ThroughDamage = 4 }
 Place.PunchThrough = { Reach = 3, Radius = 2 } -- studs in front of the body where a fist breaks what is flimsy

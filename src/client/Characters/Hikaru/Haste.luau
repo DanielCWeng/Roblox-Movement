@@ -44,12 +44,8 @@ end
 
 -- A move that carries him has its own picture.
 local function isCasting(model: Model): boolean
-	for _, body in Bodies.all() do
-		if body.Model == model then
-			return Casts.of(body) ~= nil
-		end
-	end
-	return false
+	local body = Bodies.of(model)
+	return body ~= nil and Casts.of(body) ~= nil
 end
 
 local function ghostAhead(model: Model, shift: Vector3, color: Color3)

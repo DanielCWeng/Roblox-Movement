@@ -55,6 +55,8 @@ local MapSounds = {
 		Sketch = { Id = 9116493294, Volume = 0.35, Pitch = 1, Range = 40 },
 		Page = { Id = 9118835414, Volume = 0.8, Pitch = 0.8, Range = 50 },
 		Shimmer = { Id = 9119447936, Volume = 0.45, Pitch = 1, Range = 60 },
+		PieceFalls = { Id = 9126267420, Volume = 0.5, Pitch = 1.35, Range = 90 },
+		PiecePut = { Id = 9126267420, Volume = 0.3, Pitch = 1.05, Range = 60 },
 		Wings = { Id = 9113444620, Volume = 0.4, Pitch = 1.2, Range = 60 },
 	} :: { [string]: { Id: number, Volume: number, Pitch: number, Range: number } },
 }

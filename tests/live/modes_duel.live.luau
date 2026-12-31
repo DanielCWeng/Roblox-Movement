@@ -36,9 +36,9 @@ return function(T)
 		end)
 	end
 
-	-- The winner's own picture comes before the result.
+	-- The winner's own picture comes before the result, and after that a bad loser's.
 	local function toResult(crowd: any, guest: any): boolean
-		return crowd:waitFor(5, function()
+		return crowd:waitFor(10, function()
 			return stage(guest) == "Result"
 		end)
 	end
@@ -343,6 +343,41 @@ return function(T)
 			-- Whoever has lost is there again and shows what they think of it.
 			local loser = b:fighter()
 			T.truthy(loser and string.find(loser.Model:GetAttribute("Emote") or "", "^Lose/"), "the loser's pose")
+			a:ask("DuelRematch", false)
+			crowd:wait(0.6)
+			isHome(crowd, a)
+			isHome(crowd, b)
+			clean(crowd)
+		end)
+		T.it("a bad loser has the last word, and has a body for it that can do nothing", function()
+			local crowd, guests = town(2)
+			local a, b = guests[1], guests[2]
+			b:ask("OpenChoosing")
+			crowd:wait(0.2)
+			b:ask("Play", "Magnus")
+			crowd:wait(0.5)
+			local scenes = crowd:get("Fight.Scenes")
+			local shown: { string } = {}
+			local play = scenes.play
+			scenes.play = function(owner, name, ...)
+				local scene = play(owner, name, ...)
+				if scene then
+					table.insert(shown, name)
+				end
+				return scene
+			end
+			agree(crowd, a, b)
+			T.truthy(toFight(crowd, a))
+			a:knockOut(b)
+			crowd:wait(1)
+			T.truthy(toFight(crowd, a))
+			a:knockOut(b)
+			T.truthy(crowd:waitFor(8, function()
+				return shown[#shown] == "Defeat"
+			end))
+			T.falsy(crowd:get("Core.FighterState").canAct(b:fighter().State, crowd.fighters.time(b:fighter())))
+			T.truthy(toResult(crowd, a))
+			T.eq(table.concat(shown, ", "), "Entrance, Victory, Defeat")
 			a:ask("DuelRematch", false)
 			crowd:wait(0.6)
 			isHome(crowd, a)

@@ -1,6 +1,7 @@
 --!strict
 -- What several of his shots use: easing, his own close-up hands, the chair, shadows that are longer than what throws them.
 
+local Air = require("../../../Scenes/Air")
 local Build = require("../../../Model/Build")
 local Chair = require("../Chair")
 local ClientTypes = require("../../../ClientTypes")
@@ -12,6 +13,7 @@ type Stage = ClientTypes.Stage
 type Body = ClientTypes.Body
 
 local SLEEVE, SKIN = Color3.fromRGB(38, 40, 48), Color3.fromRGB(236, 198, 170)
+local IVORY = Color3.fromRGB(238, 230, 212)
 local SHADE = Color3.fromRGB(44, 41, 39)
 
 local Props = {}
@@ -86,6 +88,17 @@ function Props.hand(stage: Stage, scale: number, left: boolean?): HeroHand.Hand
 	hand.Model.Parent = stage.Folder
 	stage.Maid:Add(hand.Model)
 	return hand
+end
+
+-- How his cuts look: colours almost gone, dust that hardly moves.
+function Props.dim(stage: Stage, middle: Vector3)
+	stage:Grade({ Saturation = -0.6, Contrast = 0.22, Brightness = -0.06 })
+	Air.motes(
+		stage,
+		middle,
+		Vector3.new(12, 8, 12),
+		{ Wind = Vector3.new(0.3, 0.2, 0.1), Count = 34, Color = IVORY, Size = 0.09 }
+	)
 end
 
 -- The one chair of a scene. It is simply there, and later it is not.

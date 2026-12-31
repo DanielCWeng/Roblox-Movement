@@ -147,7 +147,7 @@ local function board(studio: Studio, folder: Instance, side: number)
 			({ CREAM, Chat.Lilac, Color3.new(1, 1, 1) })[i % 3 + 1]
 		)
 		line.TextXAlignment = Enum.TextXAlignment.Left
-		line.Text = Chat.line()
+		line.Text = Chat.guess()
 		table.insert(lines, line)
 	end
 	local rule = label(UDim2.fromScale(0.05, 0.1), UDim2.fromScale(0.9, 0.8), CREAM)
@@ -389,7 +389,7 @@ function Studio.talk(studio: Studio)
 	for i = 1, #lines - 1 do
 		lines[i].Text = lines[i + 1].Text
 	end
-	lines[#lines].Text = Chat.line()
+	lines[#lines].Text = Chat.guess()
 end
 
 -- seconds: how long ago it began to fall.

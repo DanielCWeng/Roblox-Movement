@@ -24,7 +24,12 @@ end
 
 local function owns(data: Profiles.Data, id: string): boolean
 	local good = byId[id]
-	return good ~= nil and (good.Price == 0 or table.find(data.Owned, id) ~= nil)
+	if not good then
+		return false
+	elseif good.Earned then
+		return Titles.isEarned(data, good.Earned)
+	end
+	return good.Price == 0 or table.find(data.Owned, id) ~= nil
 end
 
 -- One of a character's own, and whether it is unlocked.
@@ -55,6 +60,8 @@ function Goods.buy(player: Player, id: string)
 		Publish.refuse(player, "Your profile is still loading. Try again in a moment.")
 	elseif owns(data, id) then
 		Publish.refuse(player, "You have that already.")
+	elseif good.Earned then
+		Publish.refuse(player, "That one is earned, not bought.")
 	elseif not Profiles.pay(player, good.Price) then
 		Publish.refuse(player, `{good.Price - data.Pawns} Pawns short.`)
 	else

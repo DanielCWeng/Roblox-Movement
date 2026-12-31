@@ -195,7 +195,28 @@ local function noLook(stage: Stage)
 	end)
 end
 
+------------------------------------------------------------------------------------------------
+-- Defeat: he doesn't care. Look how he doesn't care.
+------------------------------------------------------------------------------------------------
+
+local TAPS_FROM, TAPS_TO, TAP = 84 / 60, 156 / 60, 10 / 60 -- the foot, as in the pose
+local PEEKS_AT = 114 / 60
+
+local function dontCare(stage: Stage)
+	stage:Pose(1, "Shrug", { Fade = 0 })
+	stage:Rim(1, AMBER, { Side = -1 })
+	stage:Grade(Props.Dusk)
+	stage:Focus(6, 3, 0.45)
+	stage:Sound("SceneRoom")
+	for at = TAPS_FROM, TAPS_TO, TAP do
+		stage:Sound("SceneStep", at)
+	end
+	stage:Sound("SceneTurns", PEEKS_AT)
+	Props.plainAll(stage)
+end
+
 return {
+	Defeat = { ["I don't even care"] = dontCare },
 	Strike = { ["It lands"] = itLands },
 	Answer = { ["Not looking"] = notLooking },
 	LastHit = { ["The last second"] = theLastSecond },

@@ -17,10 +17,9 @@ local Events = require("../Events")
 local Flights = require("./Flights")
 local HitboxView = require("./HitboxView")
 local Knockouts = require("./Knockouts")
-local Names = require("@game/ReplicatedStorage/Shared/Names")
 local Net = require("@game/ReplicatedStorage/Shared/Net")
 local Predict = require("../Control/Predict")
-local Sounds = require("../Sound/Sounds")
+local Speech = require("./Speech")
 
 type Body = ClientTypes.Body
 
@@ -58,13 +57,14 @@ local function show(body: Body, message: any)
 end
 
 local function say(body: Body, message: any)
-	local character = body.Character
 	local other = string.match(message.Line, "^Meets/(.+)$")
-	local text: any = if other then character.Meets and character.Meets[other] else character.Lines[message.Line]
-	if text then
-		local words = Names.text(text)
-		Sounds.voice(body, words)
-		Events.Said:Fire(body, words)
+	local meets = body.Character.Meets
+	if other then
+		if meets and meets[other] then
+			Speech.say(body, meets[other])
+		end
+	else
+		Speech.line(body, message.Line)
 	end
 end
 

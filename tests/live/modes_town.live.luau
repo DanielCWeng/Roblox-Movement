@@ -125,13 +125,18 @@ return function(T)
 		end)
 
 		T.it("bring them back by themselves after three seconds", function()
-			local crowd, a, b = three()
+			local crowd, a, b, third = three()
 			a:knockOut(b)
 			crowd:wait(Game.Spawn.RespawnSeconds - 0.3)
 			T.eq(b.state.Phase, "KnockedOut")
 			crowd:wait(0.7)
 			T.eq(b.state.Phase, "Playing")
 			T.truthy(not b:fighter().State.dead)
+			-- Near the next fight, not at the other end of the town.
+			local at = b:fighter().Root.Position
+			local away =
+				math.min((at - a:fighter().Root.Position).Magnitude, (at - third:fighter().Root.Position).Magnitude)
+			T.truthy(away > Game.Spawn.MinEnemyDistance - 4 and away < Game.Spawn.MinEnemyDistance + 60, `{away} studs`)
 		end)
 
 		T.it("five in a row are a crown, and ending it pays", function()

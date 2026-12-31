@@ -52,6 +52,12 @@ local function weightOf(message: any): string
 	return if message.Damage >= HARD then "Heavy" elseif message.Damage >= 6 then "Medium" else "Light"
 end
 
+-- The punches of a string climb: you hear how far you are.
+local function pitchOf(moveId: string): number
+	local punch = tonumber(string.match(moveId, "^M1_(%d)")) or 1
+	return 1 + (punch - 1) * Config.Feel.HitFlash.PunchPitch
+end
+
 local function mainOf(body: Body?): Color3
 	return Build.rgb(if body then body.Character.Colors.Main else Config.Art.Colors.Brass)
 end
@@ -84,7 +90,10 @@ local function landed(message: any, attacker: Body?, victim: Body, at: CFrame, i
 		if own and Sounds.exists(name, own) then
 			Sounds.play(name, at.Position, { Character = own })
 		else
-			Sounds.play("Hit" .. weight, at.Position)
+			Sounds.play("Hit" .. weight, at.Position, { Pitch = pitchOf(message.Move) })
+		end
+		if isMine then
+			Fx.struck(victim)
 		end
 	end
 	Fx.impact(at, weight, mainOf(attacker))
@@ -162,12 +171,13 @@ function onOutcome.Dodged(message, _attacker, victim, _at, isMine)
 end
 
 -- The own swing touches somebody on this screen, before the server has said anything.
-function Blows.expected(castId: number, _moveId: string, victim: Body, at: Vector3)
+function Blows.expected(castId: number, moveId: string, victim: Body, at: Vector3)
 	local playing = Casts.get(castId)
 	local move = playing and playing.Move
 	local weight = if move and move.Hit and move.Hit.Shake then move.Hit.Shake else "Light"
 	Fx.star(at, if weight == "Tiny" then 1.6 else 2.6)
-	Sounds.play("Hit" .. weight, at)
+	Sounds.play("Hit" .. weight, at, { Pitch = pitchOf(moveId) })
+	Fx.struck(victim)
 	shown[key(castId, victim.Id)] = os.clock()
 	Animator.flinch(victim, victim.Root.Position - (Bodies.mine() or victim).Root.Position, 0.3)
 end

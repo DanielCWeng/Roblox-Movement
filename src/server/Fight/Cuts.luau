@@ -175,4 +175,11 @@ function Cuts.defeat(loser: Fighter, others: { Player }?): Scenes.Scene?
 		else nil
 end
 
+-- And whoever lost, if they have something to say about it. The caller has given them a body to say it with.
+function Cuts.defeat(loser: Fighter, others: { Player }?): Scenes.Scene?
+	return if loser.Character.Scenes.Defeat and not loser.State.dead
+		then start(loser.Character.Id, "Defeat", { loser }, { Show = true, Audience = others })
+		else nil
+end
+
 return Cuts

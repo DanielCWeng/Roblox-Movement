@@ -5,6 +5,7 @@ local Awakenings = require("../Fight/Awakenings")
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local DiscoveredAttack = require("@self/DiscoveredAttack")
 local EnPassant = require("@self/EnPassant")
+local Events = require("../Events")
 local FightTypes = require("../Fight/FightTypes")
 local GuessTheRating = require("@self/GuessTheRating")
 local Rooks = require("@self/Rooks")
@@ -57,6 +58,9 @@ local Kit: FightTypes.Kit = {
 	AfterHit = function(fighter: Fighter, blow: Blow)
 		if fighter == blow.Victim then
 			SeenItBefore.remember(fighter, blow)
+			if blow.Outcome == "Countered" then
+				Events.Deed:Fire(fighter, "OtherCoach", 1)
+			end
 		end
 	end,
 	Domain = GuessTheRating,

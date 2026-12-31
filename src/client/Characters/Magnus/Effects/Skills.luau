@@ -5,14 +5,17 @@ local Animator = require("../../../Anim/Animator")
 local Characters = require("../../../Characters")
 local ClientTypes = require("../../../ClientTypes")
 local Doubles = require("../../../Scenes/Doubles")
+local Events = require("../../../Events")
 local Fx = require("../../../Fx/Fx")
 local Hands = require("../../../Moves/Hands")
 local Ink = require("../../../Fx/Ink")
 local Marble = require("../Marble")
 local Marks = require("./Marks")
 local Pool = require("../../../Fx/Pool")
+local Shout = require("../../../Fx/Shout")
 local Sounds = require("../../../Sound/Sounds")
 local Timeline = require("../../../Fx/Timeline")
+local Words = require("../../../Screens/Words")
 
 type Cue = ClientTypes.Cue
 type Body = ClientTypes.Body
@@ -113,6 +116,7 @@ local function tableSlam(cue: Cue)
 	Fx.dust(stands.Position, 7)
 	Marble.wave(at, radius, shape.Degrees or 360, params, cue.Detail)
 	Sounds.play("TableBreaks", stands.Position, OWN)
+	Events.TableShook:Fire(stands.Position)
 end
 
 -- Somebody was in the air when the front went under them.
@@ -271,6 +275,8 @@ local function kingWalk(cue: Cue)
 	end))
 end
 
+local shrugged = 0
+
 -- Anything he shrugs off, in any move: a tap of a finger on glass, and the armour's own sign loses a point.
 local function unmoved(cue: Cue)
 	local body = cue.Body
@@ -288,6 +294,9 @@ local function unmoved(cue: Cue)
 		Ink.release(ring)
 	end)
 	Sounds.play("Glass", body.Root, OWN)
+	-- What he thinks of it.
+	shrugged = shrugged % #Words.Shouts.Unmoved + 1
+	Shout.word(Shout.beside(from, 3, 2.4), Words.Shouts.Unmoved[shrugged], { Color = GOLD, Height = 1.2 })
 end
 
 local function kingBump(cue: Cue)

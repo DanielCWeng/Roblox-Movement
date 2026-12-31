@@ -42,7 +42,7 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 ### The Playing Hall · north-west, 80 × 60, roof 22 · *the big fight indoors*
 - A tournament hall out of a cigar box: open front with six columns to the south, two side doors. Inside one hall of 72 × 48, 18 high, with a gallery at 8 along three sides (8 wide, stairs in the corners).
 - Two rows of 5 tables with boards, clocks, two chairs. Everything breaks. A stage at the north end with the demonstration board, 16 × 16, on which the current top three of the server are written as a pairing.
-- **SILENCE** in big letters over the door. If anybody hits anybody inside, a small paper arbiter (a sign on a spring) shoots up from the floor and holds up "SHH". That's the joke; it does nothing.
+- **SILENCE** in big letters over the door. If anybody hits anybody inside, a small paper arbiter (a sign on a spring) shoots up from the floor and holds up "SHH", or one of the other sentences an arbiter has to say all day (`Words.Arbiter`). That's the joke; it does nothing.
 - *Come back:* the leaderboards of all time hang here (K.O.s, streak, duel rating).
 
 ### Studio Row · north-east, 104 × 44, roofs 13, 21 and 29 · *up and down*
@@ -72,6 +72,7 @@ Order: middle, then clockwise from the north. Every one has: one landmark, one t
 - Felt as grass, paths of dominoes, 6 trees made of bottle-brush cones on wooden discs, 5 round stone tables with benches, a pond that is a saucer (ankle-deep, splashes).
 - A hill at the southern edge (9 high, ramps all round) with a bandstand 24 wide: the natural 1v1 place for people who don't want a real duel. Festoon lights around it.
 - Two pigeons made from folded paper sit on a table. They fly away when you come and return. *Breaks:* benches, tables (two halves), hedges of cork. *Joke:* one table has a position with a sign "White to move and worry".
+- **Pieces on the boards** of tables and of the hall are drawn by each client (`World/BoardPieces`), and only within 45 studs. When a table is slammed nearby (`Events.TableShook`, numbers in `Place.Shaken`) they jump, fall, one king rolls on, and after five seconds somebody puts them up again one by one. A table that breaks drops them. A board asks for pieces with `Carpentry.inPlay`.
 
 ### The Practice Bays · south-east, 108 × 84, flat · *learning*
 - Four bays of 44 × 34 divided by low walls (4 high, you can jump over). Floor with a ruled grid of 5 studs and distances painted on it, so ranges can be seen.
@@ -95,7 +96,7 @@ A tram shaped like a rook on its side, 12 wide, 14 high, 30 long, on a dead stra
 - **Rim** 6 high, 8 wide: you can walk on it. Behind it the invisible wall, 160 high. Nobody falls off by walking; launched fighters bounce off the wall (that counts as a wall hit).
 - Whoever still gets off the map (3 studs behind the rim, or below y = -10 and in none of the rooms under the table) is knocked out and comes back like after any K.O.; dummies and partners are put back. Outside the rim that takes half a second (`Place.Rescue.GoneSeconds`): whoever comes home from a domain is in town before their own client knows it. Under the table there are rooms (section 10, the drawer): whoever slips through a wall of one comes back into it after half a second, without a K.O.
 - **The study around it**, only on clients, about 600 parts (most of them books on shelves), no collision, no shadows: a table edge and a carpet far below, a bookshelf wall 700 studs away, a window in the west with the low sun (this is the "sky": dusty light), a table lamp of 180 studs in the north-east,
-  a mug in the south-east with steam, two notebooks and a pencil as hills in the south, four pieces of the real size in the north, a cat's tail that hangs into the picture from above once in ten minutes and then goes away again.
+  a mug in the south-east with steam, two notebooks and a pencil as hills in the south, four pieces of the real size in the north, and the cat, asleep on the notebooks. Once in ten minutes it walks past above and only its tail hangs into the picture. When somebody hits a table with all his heart (The Slam) it goes straight up and then stares at the town until it is bored (`World/Cat`).
 - Fill between districts: pencils, dominoes, paper clips, buttons, spools as benches and fences. No empty area larger than 40 × 40 outside the Board.
 
 ## 5. Things that break and things to throw

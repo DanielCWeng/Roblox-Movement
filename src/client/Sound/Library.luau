@@ -74,6 +74,16 @@ local Library: { [string]: Sound } = {
 			{ Ids = { 9113804436 }, Volume = 0.4, Delay = 0.12 },
 		},
 	},
+	-- For whoever did it, on top: three notes that go up.
+	Triumph = {
+		Group = "Interface",
+		PitchSpread = 0,
+		Layers = {
+			{ Ids = { 9113804436 }, Volume = 0.35, Pitch = 1, Delay = 0.1 },
+			{ Ids = { 9113804436 }, Volume = 0.4, Pitch = 1.26, Delay = 0.2 },
+			{ Ids = { 9113804436 }, Volume = 0.5, Pitch = 1.5, Delay = 0.3 },
+		},
+	},
 	Awaken = {
 		Group = "Fight",
 		Range = 250,

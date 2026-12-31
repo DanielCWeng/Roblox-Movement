@@ -116,6 +116,11 @@ return function(T)
 				for name, line in character.Meets or {} do
 					text(`Meets.{name}`, line)
 				end
+				for outfit, lines in character.Outfits or {} do
+					for _, line in lines do
+						look(`Outfits.{outfit}`, line)
+					end
+				end
 				for _, list in { character.Emotes, character.Titles } do
 					for _, entry in list :: any do
 						look(entry.Id, entry.Name)

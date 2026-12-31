@@ -62,7 +62,6 @@ return Types.character({
 		Hint = "Every hit scores: a big one a point, a small one a half. At 12½, land 1, 3 or R and it is over for them.",
 		Slots = { "ThirteenRounds", "EveryWall", "WholeStreet", "WebOfThreats" },
 		Special = "CrownsOff",
-		Opens = "Awakening",
 		Params = {
 			Goal = 12.5,
 			BigFrom = 8, -- damage of a blow that counts a whole point
@@ -299,10 +298,10 @@ return Types.character({
 			Startup = 15,
 			Active = 54,
 			Recovery = 16,
-			Cooldown = 14,
+			Cooldown = 12,
 			Every = 9,
 			Hit = {
-				Damage = 2,
+				Damage = 2.5,
 				Stun = 30,
 				Stop = 2,
 				Guard = 10,
@@ -366,7 +365,7 @@ return Types.character({
 			Startup = 14,
 			Active = 20,
 			Recovery = 16,
-			Cooldown = 13,
+			Cooldown = 11,
 			Hold = "HookSwing",
 			Family = "Area",
 			Hits = {

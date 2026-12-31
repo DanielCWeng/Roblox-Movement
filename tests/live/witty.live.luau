@@ -440,7 +440,7 @@ return function(T)
 			local a, b = giant(4)
 			arena:cast(a, "BigStomp", b)
 			arena:frames(60)
-			T.near(a.State.hp, a.State.maxHp - 6, 0.1)
+			T.near(a.State.hp, a.State.maxHp - a.Character.Awakening.Params.SummonerDamage, 0.1)
 		end)
 
 		T.it("Sweep! hits whoever stands, not whoever jumps", function()
@@ -451,7 +451,7 @@ return function(T)
 			T.near(b.State.hp, full - a.Character.Moves.BigSweep.Hit.Damage, 0.1)
 			a, b = giant(16)
 			arena:cast(a, "BigSweep", b)
-			arena:frames(28)
+			arena:frames(a.Character.Moves.BigSweep.Startup - 2)
 			for _ = 1, 14 do
 				arena:run(function()
 					b.Root.CFrame = CFrame.new(0, b.Humanoid.HipHeight + 1 + 6, -16)
@@ -536,7 +536,7 @@ return function(T)
 			for _, moveId in { "Catch", "Castling" } do
 				local ok, why = arena:cast(a, moveId, b)
 				T.eq(ok, false, moveId)
-				T.eq(why, "NotNow", moveId)
+				T.eq(why, "KingTooFar", moveId)
 			end
 		end)
 

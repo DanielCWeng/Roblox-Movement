@@ -177,21 +177,25 @@ local function ourGuest(stage: Stage)
 	stage:Rim(shown, PAPER, { Side = 1, Width = 0.12, At = CAUGHT })
 	stage:Shake(CAUGHT, Vector3.new(0, 0.1, 0), 0.16)
 	if stage.Close then
-		local cone = Props.put(
-			stage,
-			Build.model("Beam", {
-				Build.part("Cylinder", Vector3.new(LAMP, 5, 5), Build.turn(0, 0, 90), PAPER, {
+		-- Light has no edge: four thin beams, one in the other.
+		local parts: { Instance } = {
+			Build.disc(6.4, 0.06, CFrame.new(0, -LAMP / 2 + 0.05, 0), Look.Brass, {
+				Material = Enum.Material.Neon,
+				Transparency = 0.45,
+				Shadow = false,
+			}),
+		}
+		for wide = 3, 6, 1 do
+			table.insert(
+				parts,
+				Build.part("Cylinder", Vector3.new(LAMP, wide, wide), Build.turn(0, 0, 90), PAPER, {
 					Material = Enum.Material.Neon,
-					Transparency = 0.965,
+					Transparency = 0.988,
 					Shadow = false,
-				}),
-				Build.disc(6.4, 0.06, CFrame.new(0, -LAMP / 2 + 0.05, 0), Look.Brass, {
-					Material = Enum.Material.Neon,
-					Transparency = 0.45,
-					Shadow = false,
-				}),
-			})
-		)
+				})
+			)
+		end
+		local cone = Props.put(stage, Build.model("Beam", parts :: any))
 		stage:Each(function(t)
 			cone(if t < CAUGHT then Props.AWAY else CFrame.new(0, LAMP / 2, -10))
 		end)

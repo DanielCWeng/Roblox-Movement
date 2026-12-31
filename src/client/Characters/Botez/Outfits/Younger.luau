@@ -102,7 +102,8 @@ function Younger.Dress(add: Add, colors: ClientTypes.CostumeColors): { [string]:
 	add("Head", Vector3.new(1.34, 1.24, 0.92), at(0, 0, 0.36), HAIR, { Shape = "Ball" })
 	for side = -1, 1, 2 do
 		add("Head", Vector3.new(0.62, 0.24, 0.3), at(0.3 * side, 0.5, -0.45) * turn(12, 0, -28 * side), HAIR)
-		add("Head", Vector3.new(0.2, 0.92, 0.6), at(0.57 * side, 0, 0.14), HAIR)
+		add("Head", Vector3.new(0.6, 0.22, 0.66), at(0.27 * side, 0.6, -0.1) * turn(4, 0, -16 * side), HAIR)
+		add("Head", Vector3.new(0.24, 1.08, 0.74), at(0.56 * side, 0.07, 0.07), HAIR)
 		add("Head", Vector3.new(0.17, 0.62, 0.19), at(0.52 * side, 0.12, -0.42) * turn(4, 0, 12 * side), STRAND)
 		add("Head", Vector3.new(0.13, 0.42, 0.15), at(0.6 * side, -0.34, -0.4) * turn(0, 0, -3 * side), STRAND)
 	end

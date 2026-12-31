@@ -80,6 +80,9 @@ return {
 			profile.Characters = {}
 			visit:set("Profile", profile)
 			visit:vitals()
+			visit:run(function(game)
+				game.Events.Said:Fire(game.Bodies.mine(), "THE ROOOOK!", 4)
+			end)
 		end,
 	},
 	{

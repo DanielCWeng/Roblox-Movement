@@ -6,6 +6,7 @@
 
 local ClientTypes = require("../ClientTypes")
 local Column = require("./Shared/Column")
+local ComboCoach = require("./Shared/ComboCoach")
 local Events = require("../Events")
 local Input = require("../Control/Input")
 local KeyCap = require("./Kit/KeyCap")
@@ -61,7 +62,7 @@ local function place(shape: Shape.Shape): UDim2
 	elseif now.Phase == "KnockedOut" then
 		return UDim2.new(0.5, 0, 0, 200)
 	elseif shape.Compact and not shape.Portrait then
-		return UDim2.new(0.44, 0, 1, -150) -- left of the skills
+		return UDim2.new(0.44, 0, 1, if ComboCoach.teaches() then -190 else -150) -- left of the skills, over the Coach
 	end
 	return UDim2.new(0.5, 0, 1, if shape.Portrait then -410 else -250)
 end

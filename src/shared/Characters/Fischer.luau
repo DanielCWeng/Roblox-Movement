@@ -470,6 +470,7 @@ return Types.character({
 		Polgar = "Fine. No odds this time.",
 		Gukesh = "You sit properly. Good. Now move.",
 		Botez = "One chair. One player. Decide.",
+		Pigeon = "I asked for no noise. Who let the bird in?",
 	},
 	Emotes = {
 		{ Id = "Blackboard", Name = "Under the Blackboard", Hint = "He sits down under it and has had enough." },

@@ -523,6 +523,7 @@ return Types.character({
 		Polgar = "Then one of us has to defend.",
 		Gukesh = "Think as long as you like. I'm already here.",
 		Botez = "I have two sisters. I know how this ends.",
+		Pigeon = "No plan at all. I have never been so careful.",
 	},
 	Emotes = {
 		{ Id = "ScarfThrow", Name = "Scarf", Hint = "Over the shoulder. The game may begin." },

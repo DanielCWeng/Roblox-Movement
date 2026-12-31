@@ -18,6 +18,7 @@ Roster.All = {
 	Polgar = require("../src/shared/Characters/Polgar"),
 	Gukesh = require("../src/shared/Characters/Gukesh"),
 	Botez = require("../src/shared/Characters/Botez"),
+	Pigeon = require("../src/shared/Characters/Pigeon"),
 }
 
 -- Their ids in the order of the character select. A test that is meant for everybody goes through these.
@@ -39,6 +40,7 @@ Roster.Scenes = {
 	Polgar = require("../src/client/Characters/Polgar/Scenes"),
 	Gukesh = require("../src/client/Characters/Gukesh/Scenes"),
 	Botez = require("../src/client/Characters/Botez/Scenes"),
+	Pigeon = require("../src/client/Characters/Pigeon/Scenes"),
 }
 
 -- Everything a character says, in the words of the public version: lines, greetings and captions.

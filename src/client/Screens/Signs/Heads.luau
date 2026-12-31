@@ -122,4 +122,17 @@ oo.......xxx
 .o.......xx.
 .oo......x..
 ............]],
+	Pigeon = [[
+...x.x.x....
+...xxxxx....
+...ooooo....
+..ooooooo...
+.oooxxxoo...
+.ooox.xooxx.
+.oooxxxooxxx
+.ooooooooo..
+..oooooooo..
+.xxxxxxxxx..
+ooooooooooo.
+oooooooooooo]],
 }

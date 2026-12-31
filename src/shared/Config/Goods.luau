@@ -147,6 +147,14 @@ local Goods: { Good } = {
 		{ 246, 176, 66 },
 		{ 26, 32, 58 }
 	),
+	costume(
+		"Pigeon",
+		"The Dove",
+		"Same bird. Better reputation.",
+		{ 236, 238, 244 },
+		{ 240, 170, 120 },
+		{ 92, 98, 116 }
+	),
 }
 
 return Goods

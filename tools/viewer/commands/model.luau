@@ -156,8 +156,9 @@ return function(args: any)
 	elseif recipe then
 		item = build(stage, machine, recipe.call, recipe.args)
 	else
-		item = find(stage, name)
-			or mannequin(stage, name)
+		-- A character comes first: there are pigeons on the map as well.
+		item = mannequin(stage, name)
+			or find(stage, name)
 			or error(`no model called {name} in Workspace, scenes/models.luau or the characters`, 0)
 	end
 	if args.options.faces then

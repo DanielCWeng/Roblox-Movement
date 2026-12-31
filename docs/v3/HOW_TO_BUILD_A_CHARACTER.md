@@ -88,6 +88,14 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 | `Beside = "X"` in the data | On the shelf of the character select a second figure stands next to the first, in the style X, and shows the skills only X has |
 | Cue `"Owner/Effect"` | An effect that belongs to another character: whoever throws the sisters' queen back plays theirs |
 
+**What the Pigeon brought with it** (free for everybody):
+
+| Where | What it does |
+|---|---|
+| `Face.Own` | A head that isn't a head: put a function in there under your id and set the attribute `FaceOf` on the head; every expression of the eight goes to it instead of to brows, eyes and mouth |
+| `Poses/Steady` (Pigeon) | A head that stays where it is in the air while the body moves under it, worked out from the pose itself |
+| `Flock` (Pigeon) | Many small animals from few parts, one call for each picture. Lent from the pool, so a domain full of them costs nothing on the server |
+
 ## 4. A move on the server
 
 A behaviour is a function that runs from top to bottom. When the fighter is hit, it simply never comes back from the wait it is in.

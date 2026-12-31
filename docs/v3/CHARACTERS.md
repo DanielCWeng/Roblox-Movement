@@ -1,7 +1,7 @@
 # Characters: the rules all of them share
 
 One page per character, with its look, its moves shot by shot and its numbers:
-[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md) · [Polgar](characters/polgar.md) · [Gukesh](characters/gukesh.md) · [Botez](characters/botez.md)
+[Gotham](characters/gotham.md) · [Witty](characters/witty.md) · [Magnus](characters/magnus.md) · [Hikaru](characters/hikaru.md) · [Fischer](characters/fischer.md) · [Niemann](characters/niemann.md) · [Polgar](characters/polgar.md) · [Gukesh](characters/gukesh.md) · [Botez](characters/botez.md) · [Pigeon](characters/pigeon.md)
 
 The numbers live in `src/shared/Characters/<Id>.luau`. The tables on the pages are written from them by
 `lune run scripts/kit_tables`; never edit a table by hand. Rules shared by everybody are in `Config/Fight.luau` and
@@ -20,6 +20,7 @@ public version, all of them within 12 % of the middle on paper.
 | Polgar | **Crown Taker** | Judit Polgár | Attacker | The one on cables: never on the ground, never waiting | 4 |
 | Gukesh | **Quiet Prodigy** | Gukesh Dommaraju | Calculator | The one who sits still, has seen your next blow, and is still there when it was lost | 4 |
 | Botez | **Queen Sisters** | Alexandra and Andrea Botez | Tag team | Two sisters, one player: who is out, and when do you clap | 4 |
+| Pigeon | **The Pigeon** | the one from the old saying about arguing | Nuisance | It knocks over the pieces, makes a mess of the board and struts around as if it had won | 2 |
 | Hikaru | **Quick Draw** | Hikaru Nakamura | Speed | The untouchable one | 5 |
 
 - **Names.** `Names.Mode` in `shared/Names.luau` is `"Parody"`. Nothing shown to a player may contain an id or a real name
@@ -117,6 +118,7 @@ Staging is in [CUTSCENES.md](CUTSCENES.md); these are the rules.
 | The Hall of Kings | Polgar | 14 s at most | Seven giant kings with threads from crown to crown: she swings, the others stay on the floor. Each hit of hers fells a king and makes the floor smaller (48 to 22 studs); the last one falls into the middle for 9 and ends it | Parry: one king stands up again. Block the last one. Fight on the ground: she has to come down to hit |
 | The First Board | Gukesh | 16 s | The old game and its four arms take turns, always foot, horse, elephant, chariot. The floor shows everybody where the next one strikes; he alone sees the next three | Read the floor and walk. Dash out from under the elephant. Parry him and the arm stays where it is |
 | We Are Live | Botez | 24 s | A stream. Every 6 s the chat votes between two rules, one for the sisters, one for the guests; the rule holds until the next vote is counted. Every hit is 30 votes | Hit them: the vote is yours. Read the wall: stand still when the music stops, stay out of the light |
+| The Park | Pigeon | 18 s | Everybody is as small as a pigeon. One bread for every two opponents, over their heads; the flock runs after whoever has it and pecks for 2. The floor gets smaller (46 to 34 studs) | Hit somebody and it is theirs, the owner too. Sprint: the flock is slower. Drop back in line behind them |
 | (none) | Fischer | | He walks into other people's | |
 
 **Two Boards, the clash.** Two owners finish a cast within 1.25 s and 40 studs of each other. 15 s, fists only, no

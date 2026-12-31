@@ -574,6 +574,7 @@ return Types.character({
 		Polgar = "She never lost hers on purpose.",
 		Gukesh = "He hasn't blinked. Clap again.",
 		Botez = "There can't be four of us.",
+		Pigeon = "At least it doesn't blame its sister.",
 	},
 	Emotes = {
 		{ Id = "WhoseFault", Name = "Your Fault", Hint = "It was her. It was her." },

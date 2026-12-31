@@ -341,6 +341,7 @@ return Types.character({
 		Polgar = "You'll attack. I'll sit here.",
 		Gukesh = "Sorry in advance. About the table.",
 		Botez = "Take your time. Both of you.",
+		Pigeon = "Not one legal move so far. It looks very sure of itself.",
 	},
 	Emotes = {
 		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },

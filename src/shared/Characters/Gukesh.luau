@@ -544,6 +544,8 @@ return Types.character({
 		Niemann = "Go on. I can think while you talk.",
 		Polgar = "You only attack. I only wait. Let's see.",
 		Gukesh = "Then this will take a while.",
+		Botez = "One at a time, please. I can wait for both.",
+		Pigeon = "It hasn't thought about it at all. I envy that.",
 	},
 	Emotes = {
 		{

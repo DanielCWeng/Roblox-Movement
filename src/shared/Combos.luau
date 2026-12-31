@@ -149,6 +149,23 @@ local Combos: { [string]: { Route } } = {
 			Note = "Every hit by the other one of the two lights a lamp.",
 		},
 	},
+	Pigeon = {
+		{
+			Name = "First one to learn",
+			Steps = { "P1", "P2", "P3", "Peck", "P4" },
+			Note = "The pecks keep your count. Hold jump on the last one and it goes up with them.",
+		},
+		{
+			Name = "Off the board",
+			Steps = { "Peck", "P1", "P2", "P3", "KnockThemOver" },
+			Note = "They are down, so it celebrates: the next one hits harder.",
+		},
+		{
+			Name = "Awakened",
+			Steps = { "P1", "P2", "P3", "EverybodyEats" },
+			Note = "Point first, then count the courses.",
+		},
+	},
 }
 
 return Combos

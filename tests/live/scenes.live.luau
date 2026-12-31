@@ -146,6 +146,9 @@ return function(T)
 				{ Owner = "Botez", Name = "InTurns" },
 				{ Owner = "Botez", Name = "Awakening", Alone = true },
 				{ Owner = "Botez", Name = "Domain" },
+				{ Owner = "Pigeon", Name = "Finisher" },
+				{ Owner = "Pigeon", Name = "Awakening", Alone = true },
+				{ Owner = "Pigeon", Name = "Domain" },
 			} :: { any }
 		do
 			if ONLY and scene.Owner ~= ONLY then

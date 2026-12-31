@@ -84,7 +84,7 @@ Gamepad: while the card is visible, D-pad left accepts instead of opening the me
 - Leaving: loss, nobody waits. Disconnect in the countdown: no result. If the server closes: no result.
 - **Watching:** from the player list or the big board in the Playing Hall: the camera circles around either one; the stick turns it.
 - **Rating** starts at 1000, floor 100, K 32 (16 after 30 games), normal Elo formula, at most 3 rated duels against the same player per day. In the interface it's called "Duel rating". Not rated: private servers with changed rules, sparring partners.
-- After it: back to where you were, 4 s safe.
+- After it: back to where you were, 4 s safe. Whoever lost does the defeat pose of their character (the emote `Lose`), if it has one; the first step ends it.
 - A duel with a sparring partner: `DuelPartner` in a Bay, three strengths, same rules, no rating. It plays whom the Bay's partner is set to.
 - **Music:** `client/Modes/DuelMusicSystem`: the duel's own, double time in the last 15 s of a round and in sudden death, a fanfare for whoever won.
 

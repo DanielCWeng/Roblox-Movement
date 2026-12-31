@@ -389,6 +389,7 @@ return Types.character({
 		Polgar = "Someone who likes an entrance.",
 		Gukesh = "Say something. Anything. Please.",
 		Botez = "Nice crowd. They came for me.",
+		Pigeon = "Look at that walk. That's my walk.",
 	},
 	Emotes = {
 		{ Id = "MicTap", Name = "Is This On", Hint = "Tap, tap. Then he says nothing." },

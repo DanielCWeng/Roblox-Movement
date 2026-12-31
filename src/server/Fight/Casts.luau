@@ -113,6 +113,10 @@ local function finish(run: Run, reason: string)
 	end
 	if reason ~= "Done" then
 		FighterState.clearIFrames(fighter.State, "Move")
+		local motion = cast.Move.Motion and cast.Move.Motion[run.NextMotion]
+		if motion then
+			Push.excuse(fighter, motion)
+		end
 	end
 	cast.Maid:Clean()
 	Tell.near(fighter, { Kind = "End", Fighter = fighter.Id, Cast = cast.Id, Reason = reason })

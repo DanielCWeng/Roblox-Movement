@@ -408,6 +408,7 @@ return Types.character({
 		Polgar = "Okay, she's actually fast.",
 		Gukesh = "You move in a minute. I'm done in one.",
 		Botez = "Two against one? That's a normal Tuesday.",
+		Pigeon = "Chat, that's a pigeon. Chat. That's just a pigeon.",
 	},
 	Emotes = {
 		{ Id = "Ceiling", Name = "The Ceiling", Hint = "There is a board up there. Only he can see it." },

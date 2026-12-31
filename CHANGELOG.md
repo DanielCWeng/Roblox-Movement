@@ -19,6 +19,12 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Their domain is a live stream in which the chat votes on the rules.
 - The move list shows the skills of every way of fighting now, those of the Cold Warrior's Rook too.
 
+**The Pigeon**
+- It knocks over the pieces, makes a mess of the board, and struts around as if it had won. Its head stays still while the rest of it walks. It says "Coo.", and the subtitle takes it from there.
+- Peck (1) keeps your punch count. Whoever sprints or dashes over the crumbs (3) sits down; walking is safe. Take Off (4) and come down where you look. Strut (R): if nobody stops it, the meter fills.
+- After each knockdown it celebrates and hits harder, until somebody hits it.
+- Its domain is a park in which everybody is as small as a pigeon. Whoever has the bread is followed by the flock: hit somebody, and it is theirs.
+
 ## Draft 7, 31 December 2026
 
 **Crown Taker, the seventh character**

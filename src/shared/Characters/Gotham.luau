@@ -386,6 +386,7 @@ return Types.character({
 		Polgar = "Tell me that rook is safe. It isn't, is it?",
 		Gukesh = "Eyes closed? That's either genius or a nap.",
 		Botez = "Two of you? That's not in my course!",
+		Pigeon = "There's a pigeon on the board. THERE'S A PIGEON ON THE BOARD!",
 	},
 	-- The coach in the black jacket says the opposite. By the words he would say otherwise.
 	Outfits = {

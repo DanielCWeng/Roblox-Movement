@@ -75,6 +75,9 @@ local EXPRESSIONS: { [string]: Expression } = {
 
 local Face = {}
 
+-- Characters whose head is no toy head draw their own faces: by the attribute FaceOf of the head. Their Costume puts it here.
+Face.Own = {} :: { [string]: (model: Model, name: string) -> () }
+
 Face.Names = {} :: { string }
 for name in EXPRESSIONS do
 	table.insert(Face.Names, name)
@@ -152,6 +155,12 @@ end
 function Face.show(model: Model, name: string)
 	local head = model:FindFirstChild("Head")
 	if not head or head:GetAttribute("Face") == name then
+		return
+	end
+	local own = Face.Own[head:GetAttribute("FaceOf") :: any]
+	if own then
+		own(model, name)
+		head:SetAttribute("Face", name)
 		return
 	end
 	for partName, place in layout(head, name) do

@@ -40,7 +40,7 @@ the way of somebody who isn't listening, and he never does anything that isn't c
 ## Numbers
 
 <!-- numbers -->
-**95 health, walks 18, sprints 28, difficulty 4 of 5.** Frames at 60 per second.
+**90 health, walks 18, sprints 28, difficulty 4 of 5.** Frames at 60 per second.
 
 M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12, 4 · 15/4/24, 4
 
@@ -58,7 +58,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | awake 3 | **Windmill** `Windmill` | 20 / 56 / 18 | 7 × 2.4 + 4 | down 54, 16 away, 6 up, Shuffled | block, guard 77 | 17 s | finisher |
 | awake 4 | **No Cameras** `NoCameras` | 14 / 1 / 6 | - | - | - | 16 s | - |
 | awake G | **The Empty Chair** `EmptyChair` | 75 / 1 / 0 | 24 | down 60, 12 away, 4 up | can't block | - | - |
-| follow-up | **The Queen (again)** `AfterTheQueen` | 8 / 5 / 16 | 6 | down 44, 10 away, 5 up | block, guard 20 | - | i-frames 4 to 8; finisher |
+| follow-up | **The Queen (again)** `AfterTheQueen` | 8 / 5 / 16 | 4 | down 44, 10 away, 5 up | block, guard 20 | - | i-frames 4 to 8; finisher |
 | follow-up | **Best, Best, Best (second)** `BestAgain` | 9 / 11 / 13 | 6 | stun 44 | block, guard 22 | - | moves 22; finisher |
 | follow-up | **Best, Best, Best (third)** `BestLast` | 10 / 11 / 15 | 6 | down 50, 14 away, 4 up | block, guard 22 | - | moves 22; finisher |
 

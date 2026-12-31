@@ -10,7 +10,7 @@ return Types.character({
 	Tagline = "I don't play on your board.",
 	Plays = "Two weapons. Swap to go on hitting.",
 	Difficulty = 4,
-	Health = 95,
+	Health = 90,
 	Walk = 18,
 	Sprint = 28,
 	Colors = { Main = { 178, 190, 202 }, Accent = { 122, 82, 52 }, Ink = { 34, 38, 46 } },
@@ -227,7 +227,7 @@ return Types.character({
 			Active = 5,
 			Recovery = 16,
 			Hit = {
-				Damage = 6,
+				Damage = 4,
 				Down = 44,
 				Stop = 8,
 				Guard = 20,

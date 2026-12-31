@@ -33,7 +33,8 @@ button, and to the button where one looks for it.
 - **Quiet Prodigy.** The counter is on 3, the king who walks ahead on 4.
 - **Fewer rules in small print.** Rookie Coach takes 30 % less from the same skill twice in a row (it was the fourth time in twelve seconds). Quiet Prodigy's
   lamps only help him parry. Cold Warrior no longer hits harder for each enemy around him,
-  and a swap after a hit is quick and nothing else: it doesn't shorten the other cooldowns any more.
+  and a swap after a hit is quick and nothing else: it doesn't shorten the other cooldowns any more. He has 90 health instead of 95,
+  and following the queen does 4 instead of 6: partner against partner he won too much.
 - **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
 - **Night Magician.** An empty row costs him nothing any more.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.

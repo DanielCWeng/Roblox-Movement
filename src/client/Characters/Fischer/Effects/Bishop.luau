@@ -10,6 +10,7 @@ local Hands = require("../../../Moves/Hands")
 local Look = require("../Look")
 local Own = require("../../../Control/Own")
 local Sounds = require("../../../Sound/Sounds")
+local Swings = require("../../../Moves/Swings")
 
 type Cue = ClientTypes.Cue
 
@@ -120,6 +121,18 @@ local function longDiagonal(cue: Cue)
 		local from = floor * Vector3.new(-WIDE * 0.55 * side, 0, -NEAR)
 		local to = floor * Vector3.new(WIDE * side, 0, -FAR)
 		Cut.floor(from, to, 0.1, 2.6, 0.36)
+		-- The swing itself, high on one side and low on the other: two of them make the cross he sees.
+		Swings.cut(cue, Body.Blade, {
+			{
+				Up = 0.8,
+				Roll = -38 * side,
+				From = 115 * side,
+				To = -100 * side,
+				Radius = 7,
+				Width = 1.3,
+				Seconds = 0.22,
+			},
+		})
 		local up = Vector3.new(0, 2.6, 0)
 		Cut.open(from + up * 0.5, to + up * 1.2, 0.42, 0.24)
 		Fx.streaks(CFrame.lookAt(from + up, to + up), 3, 9, Look.White)

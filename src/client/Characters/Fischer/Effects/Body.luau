@@ -50,6 +50,7 @@ end
 
 -- The blade cuts thin and white, the hammer pushes a broad grey piece of air along.
 local BLADE: Swings.Style = { Color = Look.White, Radius = 5.6, Width = 0.75, Seconds = 0.16 }
+Body.Blade = BLADE
 local HAMMER: Swings.Style = { Color = Look.Grey, Core = Look.White, Radius = 4.8, Width = 1.8, Seconds = 0.22 }
 
 local function edge(cue: Cue)

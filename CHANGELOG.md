@@ -27,6 +27,10 @@ button, and to the button where one looks for it.
   half a stud less far, and 1 and 4 hit a little softer.
 - **Knight Visitor.** R while he aims Alien Gambit, and he rides it.
 - **Night Magician.** An empty row costs him nothing any more.
+- Partners fought each other 198 times on the new kits. Knight Visitor won 88 % and Cold Warrior 70 %, Cow and Company 21 % and Quiet Prodigy 33 %. So: Knight
+  Visitor 94 health instead of 102 and softer knights, Cold Warrior's and Quick Draw's skills a little softer, Quiet Prodigy 106 health and harder skills, Cow and Company
+  110 health, harder bell and a harder cow; as a partner she uses her knights and her saddle more.
+- Beside the pawns in the character select it now says how hard somebody is, not "Hard to play" for everybody.
 - The character select says in one short line how each of them plays, and in a few words what every button is for.
 
 **You see the fight, not the fireworks**
@@ -62,7 +66,9 @@ button, and to the button where one looks for it.
 - Characters are read in little by little after joining, instead of all at once when somebody new walks up.
 - The worlds of Rookie Coach's domain and Crown Taker's awakening are put together while your bar is full, a few pieces per frame, instead of all at once when
   you press G.
-- With your back to a wall the camera comes forward, in front of the wall. It used to look through it from inside the house.
+- With your back to a wall or to one of the big chess statues the camera comes forward, in front of it, and walks back out gently. It used to look out of the
+  house, or see nothing but the statue.
+- Blows drawn as a still picture (the ink frames in scenes) and the light round a body in a scene are prepared a few parts per frame, for every character.
 - With a gamepad one gets from one costume colour of a character to the next.
 
 **The first two minutes: one combo instead of hammering**

@@ -105,6 +105,22 @@ return function(T: any)
 				end
 				T.truthy(tops[2] > tops[1] + 1.5, `jumped {tops[2]}, let go {tops[1]}`)
 			end)
+
+			T.it(`{ms}: the jump off the cord is the first one, and the second is still there`, function()
+				local duel = town(ping)
+				duel.a:script(`{PRESS} 3:1.2, {PRESS + 0.7} Space, {PRESS + 1} Space, {PRESS + 1.2} Space`)
+				duel:run(2.2)
+				local heard = {}
+				for _, entry in duel.b.messages do
+					if entry.m.Kind == "AirJump" and entry.m.Fighter == duel.a.fighter.Id then
+						table.insert(heard, entry.t)
+					end
+				end
+				T.eq(#heard, 1, "second jumps heard")
+				T.truthy(heard[1] >= PRESS + 1, `already at {heard[1]}`)
+				T.eq(corrections(duel.a), 0, "corrections")
+				T.eq(duel:problems(), "")
+			end)
 		end
 
 		T.it("a dash out of a swing is faster than one from standing", function()

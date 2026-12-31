@@ -401,6 +401,8 @@ return Types.character({
 		Ceiling = "Takes, takes, takes. And I'm just winning.",
 	},
 	Meets = {
+		Gotham = "Ten minutes for one move? You explain, I'll play.",
+		Witty = "You gave up a rook. On purpose. Okay. Sure.",
 		Magnus = "Traffic.",
 		Fischer = "Shuffled pieces? I like shuffled pieces.",
 		Niemann = "Okay, that entrance was good.",

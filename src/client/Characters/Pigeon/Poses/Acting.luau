@@ -233,7 +233,6 @@ return {
 	ChestOut = ChestOut,
 	Entrance = Entrance,
 	Win = Win,
-	Lose = Win, -- there is no difference that it knows of
 	Defeat = Defeat,
 	Wide = clip(1, { { 0, WIDE } }, { Face = "Grin" }),
 }

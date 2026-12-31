@@ -1,6 +1,6 @@
 --!strict
 --[[
-	All In: the whole deck. How much of it she has in her hands says how hard it is going to be, so whoever stands before her
+	Every Card: all of them at once. How much of it she has in her hands says how hard it is going to be, so whoever stands before her
 	can count: a thin fan, or a wheel of cards taller than she is.
 ]]
 
@@ -80,4 +80,4 @@ local function lands(cue: Cue)
 	end
 end
 
-return { AllInCharge = charge, AllInHit = lands }
+return { EveryCardCharge = charge, EveryCardHit = lands }

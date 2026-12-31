@@ -44,7 +44,7 @@ local LINES = {
 	"which one is which",
 	"pink team",
 	"teal team",
-	"I called the bluff",
+	"I saw that coming",
 	"that was the horse",
 	"block it!",
 	"step in!",

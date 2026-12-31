@@ -462,6 +462,7 @@ return Types.character({
 		Knockout = "The lights. It was the lights.",
 	},
 	Meets = {
+		Niemann = "Too many lamps. I counted forty.",
 		Gotham = "That's a very good question. Is this my chair?",
 		Magnus = "So you're what came after.",
 		Witty = "Whatever you are, sit still.",

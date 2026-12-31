@@ -379,6 +379,8 @@ return Types.character({
 		Knockout = "Took my soul in one move.",
 	},
 	Meets = {
+		Fischer = "Sir, I teach your games. Please don't grade me.",
+		Niemann = "What an entrance. Do we clap now or later?",
 		Magnus = "Okay. Nobody panic. I'm panicking.",
 		Hikaru = "Chat, is he even looking at me?",
 		Witty = "Please don't sacrifice that. It's a horse!",

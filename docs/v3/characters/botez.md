@@ -61,7 +61,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | R | **Clap** `Clap` | 4 / 9 / 3 | - | - | - | 5 s | - |
 | awake 1 | **From Both Sides** `BothSides` | 22 / 26 / 16 | 4 + 4 + 9 | down 52, 8 away, 12 up | block, guard 60 | 13 s | moves 24; finisher |
 | awake 2 | **Catch Her!** `CatchHer` | 22 / 10 / 14 | 11 | stun 50 | block, guard 35, no parry | 12 s | finisher |
-| awake 3 | **Remix** `Remix` | 26 / 30 / 14 | 4 | stun 20 | can't block | 17 s | - |
+| awake 3 | **Remix** `Remix` | 26 / 30 / 14 | 5 | stun 20 | can't block | 17 s | - |
 | awake 4 | **Double Gambit** `DoubleGambit` | 34 / 26 / 22 | 15 + 15 | down 60, 24 away, 9 up | block, guard 100, no parry | 19 s | finisher |
 | awake R | **Your Turn** `YourTurn` | 4 / 9 / 3 | - | - | - | 2.4 s | - |
 | follow-up | **The Bluff (the other one)** `BluffOther` | 40 / 8 / 20 | - | - | - | - | - |
@@ -123,7 +123,7 @@ they land within 5 frames of it. A clap starts the beat anew: whoever claps well
 
 - **The other one fights along.** One plain blow every 2.6 s with a wind-up of 28 frames, a kick from near, a card from afar. Nothing she
   does alone ends a string or knocks anybody down.
-- **Two bars.** Over each of them is a small bar of 32. A blow on the one you steer costs their health as always, a blow on the other one half of it. At nothing she sits down for 6 s, a
+- **Two bars.** Over each of them is a small bar of 32. A blow on the one you steer costs their health three quarters of it, a blow on the other one half. At nothing she sits down for 6 s, a
   countdown over her, and the other one gets her up with 60 %. If the one you steer goes down, you are the other one from now on. **If both are down, the awakening is over.**
 - **Perfect turns.** Eight lamps. Each blow that comes from the *other* sister than the last one lights a lamp. With all eight lit, the next
   big hit is **Perfect Turns**: one throws them up, the other is already there, and the last one is for both. 34 damage. Both players see the lamps.

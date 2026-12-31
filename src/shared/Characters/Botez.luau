@@ -62,8 +62,10 @@ return Types.character({
 		Special = "YourTurn",
 		Opens = "Awakening",
 		Params = {
-			-- Each has a small bar of her own. A blow on the one who is steered costs their health as always, a blow on the other this much of it.
+			-- Each has a small bar of her own. A blow costs her bar all of it and their health this much, for the one who is steered
+			-- and for the other one. With 1 for the steered one they won 3 of 14 awakened fights on the bench, with 0.5 12 of 14.
 			SisterHealth = 32,
+			SteeredPart = 0.75,
 			SharedPart = 0.5,
 			UpAgainSeconds = 6, -- the other one gets her up, unless she falls as well
 			UpAgainShare = 0.6,
@@ -439,7 +441,7 @@ return Types.character({
 			Recovery = 14,
 			Cooldown = 17,
 			Hit = {
-				Damage = 4,
+				Damage = 5,
 				Stun = 20,
 				Stop = 4,
 				Blockable = false,

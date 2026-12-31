@@ -30,7 +30,7 @@ end
 -- somebody rises along with the fighter they have punched into the air.
 function Push.launch(victim: Fighter, direction: Vector3, launch: Types.Launch, downFrames: number)
 	local path = Paths.throw(launch, workspace.Gravity)
-	MoveBudget.allow(victim, path.Reach + Config.Feel.Ragdoll.LandingSteerStuds)
+	MoveBudget.allow(victim, path.Reach + Config.Feel.Ragdoll.LandingSteerStuds, path.Lift)
 	Puppets.play(victim, path, direction)
 	WallHits.expect(victim, path, direction)
 	if launch.Height < 0 then
@@ -55,7 +55,7 @@ end
 function Push.motion(fighter: Fighter, motion: Types.Motion, direction: Vector3)
 	local path = Paths.of(motion)
 	if path then
-		MoveBudget.allow(fighter, path.Reach)
+		MoveBudget.allow(fighter, path.Reach, path.Lift)
 		Puppets.play(fighter, path, direction)
 	end
 end

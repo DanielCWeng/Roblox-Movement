@@ -2,7 +2,15 @@
 -- Gotham's animations, by the name of the move or of the shared pose they replace. How they are written: Anim/Clip.
 
 local poses = {}
-for _, part in { require("@self/Stance"), require("@self/Skills"), require("@self/Awake"), require("@self/Acting") } do
+for _, part in
+	{
+		require("@self/Stance"),
+		require("@self/Skills"),
+		require("@self/Awake"),
+		require("@self/Acting"),
+		require("@self/AirJump"),
+	}
+do
 	for name, anim in part do
 		poses[name] = anim
 	end

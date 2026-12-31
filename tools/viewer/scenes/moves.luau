@@ -15,6 +15,7 @@ return {
 	M1 = { script = "0 M1:1.6", distance = 4, length = 2, frames = 16 },
 	M1_Uppercut = { script = "0 M1:2, 1 Space:0.6", distance = 4, length = 2.4, frames = 16 },
 	M1_Downslam = { script = "0 M1:0.98, 1.36 Space, 1.76 M1:0.2", distance = 4, length = 2.6, frames = 16 },
+	AirJump = { script = "0 Space, 0.27 Space", distance = 14, length = 0.9 },
 	DashSide = { script = "0 Q+D", distance = 10, length = 0.6 },
 	DashBack = { script = "0 Q+S", distance = 8, length = 0.6 },
 	DashFront = { script = "0 Q+W", distance = 16, length = 0.8 },

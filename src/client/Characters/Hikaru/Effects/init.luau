@@ -10,6 +10,7 @@ for _, part in
 		require("@self/Awake") :: any,
 		require("@self/Hyperbullet") :: any,
 		require("@self/Aura") :: any,
+		require("@self/AirJump") :: any,
 	}
 do
 	for name, effect in part do

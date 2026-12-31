@@ -12,6 +12,7 @@ for _, part in
 		require("@self/Loyal"),
 		require("@self/King"),
 		require("@self/Orders"),
+		require("@self/AirJump"),
 	} :: { { [string]: any } }
 do
 	for name, effect in part do

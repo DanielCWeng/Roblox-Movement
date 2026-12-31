@@ -93,7 +93,7 @@ local function follow(state: State, body: ClientTypes.Body, dt: number): (number
 
 	local air = inAir(body, velocity.Y)
 	if air then
-		state.Fall = math.max(state.Fall, -velocity.Y)
+		state.Fall = if velocity.Y > AIR_SPEED then 0 else math.max(state.Fall, -velocity.Y) -- a second jump ends a fall
 		state.AirFor += dt
 	elseif state.AirFor > 0.12 then
 		state.Dip = math.clamp(state.Fall / 60, 0.25, 1)

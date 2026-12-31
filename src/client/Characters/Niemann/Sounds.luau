@@ -60,6 +60,11 @@ return {
 		},
 	},
 
+	AirJump = fight({
+		{ Ids = click, Pitch = 1.9, Volume = 0.6 },
+		{ Ids = whoosh, Pitch = 1.3, Volume = 0.55, Delay = 0.02 },
+		{ Ids = bell, Pitch = 1.5, Volume = 0.35, Delay = 0.28 },
+	}, 90),
 	FlickedPawn = fight({
 		{ Ids = click, Pitch = 1.3, Volume = 0.5 },
 		{ Ids = whoosh, Pitch = 1.7, Volume = 0.5, Delay = 0.23 },

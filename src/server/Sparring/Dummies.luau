@@ -18,7 +18,7 @@ export type Dummy = {
 	Mode: string,
 	Home: CFrame,
 	Next: number, -- os.clock: when it does its thing again
-	Side: number,
+	Side: number, -- 1 or -1: which way it dashes next, whether its jump has a second one
 	HitAt: number, -- when it was last touched
 	AwaySince: number?,
 }
@@ -99,8 +99,14 @@ local does: { [string]: (Dummy, Fighter?, now: number) -> () } = {
 		end
 	end,
 	Jump = function(dummy, _, now)
-		if now >= dummy.Next then
+		if now < dummy.Next then
+			return
+		elseif dummy.Side < 0 and Driver.jumpAgain(dummy.Fighter) then
+			dummy.Side = 1
 			dummy.Next = now + RULES.Jump.IntervalSeconds
+		else
+			dummy.Side = -dummy.Side
+			dummy.Next = now + (if dummy.Side < 0 then RULES.Jump.AgainAfterSeconds else RULES.Jump.IntervalSeconds)
 			Driver.jump(dummy.Fighter)
 		end
 	end,

@@ -4,6 +4,7 @@
 	What the speed should be is Core/Gait; here it meets the stick, the slowdowns and the ground.
 ]]
 
+local AirJump = require("@game/ReplicatedStorage/Shared/Core/AirJump")
 local Camera = require("../View/Camera")
 local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
@@ -18,6 +19,7 @@ local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local Settings = require("../Modes/Settings")
 local ShiftLock = require("./ShiftLock")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
+local Surroundings = require("./Surroundings")
 local Vault = require("./Vault")
 
 type Body = ClientTypes.Body
@@ -31,6 +33,7 @@ local STUCK_SHARE = 0.4 -- slower than this share of what the feet want: somethi
 local Movement = {
 	Landed = Signal.new() :: Signal.Signal<number, boolean>, -- studs fallen; true: rolled
 	Jumped = Signal.new() :: Signal.Signal<>,
+	JumpedAgain = Signal.new() :: Signal.Signal<Vector3>, -- in the air; the stick, flat in the world
 	Halted = false, -- menus: the stick does nothing. Written by Input
 	Device = "Mouse", -- written by Input
 }
@@ -41,6 +44,7 @@ local carried = false -- in the last frame
 local lastGround = -math.huge
 local jumpAsked = -math.huge
 local jumpHeld = false
+local jumpPressed = false -- asked for by a press; holding the button from one floor to the next is none
 local jumping = false -- since the last take-off by our own jump
 local highest = 0 -- of the feet, since they left the ground
 local airborne = false
@@ -185,7 +189,7 @@ end
 function Movement.jump(down: boolean)
 	jumpHeld = down
 	if down then
-		jumpAsked = os.clock()
+		jumpAsked, jumpPressed = os.clock(), true
 	end
 end
 
@@ -206,24 +210,53 @@ local function mayJump(): boolean
 	return not Motion.isCarried() and Own.rate() > 0
 end
 
-local function takeOff(body: Body)
+local function feetOf(body: Body): number
+	return body.Root.Position.Y - body.Humanoid.HipHeight - body.Root.Size.Y / 2
+end
+
+local function leap(body: Body, power: number, flat: Vector3?)
 	jumpAsked = -math.huge
 	jumping = true
 	local humanoid = body.Humanoid
 	-- The state is switched off otherwise, so that Roblox's own jump (and its touch button) stays out of the way.
 	humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, true)
 	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-	Motion.jump(Feel.Jump.Power)
+	Motion.jump(power, flat)
 	task.delay(0.1, function()
 		humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping, false)
 	end)
+end
+
+local function takeOff(body: Body)
+	leap(body, Feel.Jump.Power)
 	Movement.Jumped:Fire()
+end
+
+-- The second jump: nothing else may be going on. Out of the recovery of a move only if its data says so.
+local function mayJumpAgain(): boolean
+	if not airborne or Own.AirJumps >= Feel.Jump.Air.PerJump or not Own.canAct() or Own.rate() <= 0 then
+		return false
+	elseif Own.Blocking or Own.Dash or Motion.isCarried() then
+		return false
+	end
+	local cast = Own.Cast
+	return not cast or (cast.Move.AirJump == true and MovePhase.at(cast.Move, Own.castFrame()) == "Recovery")
+end
+
+local function jumpAgain(body: Body, wish: Vector3)
+	Own.AirJumps += 1
+	local x, z = AirJump.turned(gait.X, gait.Z, wish.X, wish.Z, body.Character.Walk or Feel.Walk.Speed)
+	Gait.take(gait, x, z, gait.Sprinting)
+	walking = Vector3.new(x, 0, z)
+	highest = feetOf(body) -- the fall is over; the next one begins at the top of this jump
+	leap(body, Feel.Jump.Air.Power, walking * Own.rate())
+	Movement.JumpedAgain:Fire(wish)
 end
 
 local function land(fallen: number)
 	jumping = false
 	if jumpHeld then
-		jumpAsked = os.clock() -- holding the button hops on
+		jumpAsked, jumpPressed = os.clock(), false -- holding the button hops on
 	end
 	if fallen < Feel.Jump.HardLandingStuds or not Own.canAct() then
 		Movement.Landed:Fire(fallen, false)
@@ -237,10 +270,9 @@ local function land(fallen: number)
 end
 
 local function touchGround(body: Body)
-	local root, humanoid = body.Root, body.Humanoid
-	local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2
-	local rising = root.AssemblyLinearVelocity.Y > 1
-	local onFloor = humanoid.FloorMaterial ~= Enum.Material.Air or Motion.isGrounded()
+	local feet = feetOf(body)
+	local rising = body.Root.AssemblyLinearVelocity.Y > 1
+	local onFloor = body.Humanoid.FloorMaterial ~= Enum.Material.Air or Motion.isGrounded()
 	local onGround = onFloor and not (jumping and rising)
 	if onGround then
 		lastGround = os.clock()
@@ -250,6 +282,9 @@ local function touchGround(body: Body)
 		end
 		highest = feet
 		jumping = false
+		if not Own.Dash then
+			Own.AirDashes, Own.AirJumps = 0, 0
+		end
 	else
 		airborne = true
 		highest = math.max(highest, feet)
@@ -284,17 +319,22 @@ function Movement.become(body: Body?)
 	end
 end
 
-function Movement.step(dt: number)
-	local body = Own.Body
-	if not body or not body.Root.Parent then
+local function jumpIfAsked(body: Body, wish: Vector3)
+	local left = Feel.Jump.BufferFrames / FPS - (os.clock() - jumpAsked)
+	if left < 0 then
 		return
-	end
-	touchGround(body)
-	local wish = Movement.wish()
-	walk(body, wish, dt * Own.rate())
-	if os.clock() - jumpAsked <= Feel.Jump.BufferFrames / FPS and mayJump() then
+	elseif mayJump() then
 		takeOff(body)
+	elseif
+		jumpPressed
+		and mayJumpAgain()
+		and not AirJump.waitsForGround(Surroundings.landsIn(body, Feel.Jump.Air.LandingFrames / FPS), left)
+	then
+		jumpAgain(body, wish)
 	end
+end
+
+local function vault(body: Body, wish: Vector3)
 	if gait.Sprinting and not airborne and not Own.Cast and not Motion.isMoving() and Settings.get("AutoVault") then
 		local path, way = Vault.find(body, wish, walking.Magnitude)
 		if path then
@@ -308,6 +348,18 @@ function Movement.step(dt: number)
 			})
 		end
 	end
+end
+
+function Movement.step(dt: number)
+	local body = Own.Body
+	if not body or not body.Root.Parent then
+		return
+	end
+	touchGround(body)
+	local wish = Movement.wish()
+	walk(body, wish, dt * Own.rate())
+	jumpIfAsked(body, wish)
+	vault(body, wish)
 	-- Whoever is hit, held or in a scene is where somebody else wants them.
 	Release.step(body, dt, airborne, Own.canAct() and not Motion.isCarried() and Own.rate() == 1)
 end

@@ -168,17 +168,28 @@ return function(T: any)
 	end)
 
 	T.it("nor do broken walls catch anybody", function()
-		local at = {}
+		local at, whole = {}, {}
+		local function solid(hole: any): number
+			return #walker.space:GetPartBoundsInBox(CFrame.new(hole), Vector3.one * 8, walker.boxes)
+		end
+		runner:everywhere()
 		local smash = runner.stage:module("server", "World.Place").breakAt
 		for _, district in { "TournamentHall", "StudioRow", "ColdHall" } do
 			local plan = Place.Districts[district]
 			for side = -1, 1, 2 do
 				local hole = Vector3.new(plan.At[1] + side * (plan.Size[1] / 2 - 1), 3, plan.At[2] + 12)
+				whole[hole] = solid(hole)
 				runner.stage.server.scheduler:spawn(smash, hole, 5, 2, nil)
 				table.insert(at, hole)
 			end
 		end
 		runner:advance(0.5)
+		local broken = 0
+		for _, hole in at do
+			broken += if solid(hole) ~= whole[hole] then 1 else 0
+		end
+		print(`  {broken} of {#at} walls broken`)
+		T.truthy(broken >= #at / 2, "the walls stand")
 		runs(BROKEN, function()
 			local hole = at[random:NextInteger(1, #at)]
 			for _ = 1, 50 do

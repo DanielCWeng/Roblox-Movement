@@ -227,6 +227,7 @@ Game.LonelyServer = {
 	FewerThan = 3,
 	AfterSeconds = 3, -- nobody should stand on an empty board and wonder what this is
 	LeaveAt = 4,
+	-- How strong they are depends on whom they fight: Modes/Ladder.
 	Partners = {
 		{ Name = "Clockwork Bishop", Character = "Gotham", At = { -30, 0 } },
 		{ Name = "Clockwork Rook", Character = "Magnus", At = { 30, 0 } },
@@ -241,7 +242,6 @@ Game.Tutorial = {
 	PauseSeconds = 1, -- between two steps
 	FarewellSeconds = 3,
 	KingStuds = 9, -- in front of the learner
-	-- How strong they are depends on whom they fight: Modes/Ladder.
 	LeaveStuds = 70, -- from the spot: whoever walks off has had enough
 	HealBelow = 0.5, -- share of health at which the learner is patched up
 	Character = "Gotham",

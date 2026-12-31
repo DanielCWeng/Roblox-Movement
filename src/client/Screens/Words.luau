@@ -30,7 +30,7 @@ Words.LoadingTips = {
 	"Down on the floor? A dash spends clock and gets you up.",
 	"Hold jump on the last punch and they fly.",
 	"A dash goes through one hit. Pick which.",
-	"When the bar says M1, the board is yours. Awaken.",
+	"When the tall bar is full, awaken. You hit harder and get new moves.",
 	"Skills marked CAN'T BLOCK can still be jumped, dodged or interrupted.",
 	"Healing starts when nobody has hit you for a while.",
 	"Ending a long streak pays by the K.O.",

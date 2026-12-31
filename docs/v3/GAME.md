@@ -114,12 +114,12 @@ Offered once, playable again from the menu any time. **60 s**, at the lone king,
 Then: "That's all you need. Go and find somebody to fight." 150 Pawns, badge. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
 Every learner gets a king of their own on one of six spots of the Board. You play the lesson as Rookie Coach and get your own character back afterwards. A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
 
-- **First steps** (`Config.Game.FirstSteps`, `server/Modes/FirstStepsSystem`): knock somebody out 50 Pawns, awaken 50, open your inside or play your ultimate 100, win as somebody else 50, beat a partner on the last step of the ladder 150. Each once, in any order; not in the lesson, a bay or a private server with changed rules. The strip at the top (`Screens/NextStep`) shows the first one that is open and points to the nearest partner. Today's tasks stay out of sight until four are done.
 ## 9. What stays
 
+- **First steps** (`Config.Game.FirstSteps`, `server/Modes/FirstStepsSystem`): knock somebody out 50 Pawns, awaken 50, open your inside or play your ultimate 100, win as somebody else 50, beat a partner on the last step of the ladder 150. Each once, in any order; not in the lesson, a bay or a private server with changed rules. The strip at the top (`Screens/NextStep`) shows the first one that is open and points to the nearest partner. Today's tasks stay out of sight until four are done.
 - **Rank** from K.O.s: Pawn 0, Knight 50, Bishop 200, Rook 500, Queen 1000, King 2500, Grandmaster 10 000. Shown as a piece next to the name.
 - **Level** from XP; each one 100 Pawns. Level n → n + 1 costs 200 + 40 n: level 10 after about an evening. XP per K.O. 50, assist 20, duel 120 / 40, task 150. The same victim counts fully 5 times in 10 minutes, then a tenth.
-- **Three tasks a day**, the same for all, new at 00:00 UTC. 50 Pawns and 150 XP each, counted by the server, paid at once. K.O.s on sparring partners count, those in the Bays don't. No streak for coming back daily, no punishment for being away.
+- **Three tasks a day**, the same for all, new at 00:00 UTC. 50 Pawns and 150 XP each, counted by the server, paid at once. K.O.s on the partners in town count, those in the Bays don't. No streak for coming back daily, no punishment for being away.
 - **Titles:** four per character in their data files, plus the ranks and the four of `Config.Game.Titles`. One is worn over the name, in its colour.
   A character's plug-in reports with `Events.Deed`; those with `Duel = true` are counted by `server/Modes/Titles`.
 - **Boards in the Playing Hall and in the menu:** K.O.s, longest streak, duel rating, top 50 of all time, refreshed every 90 s; plus "this server".
@@ -151,10 +151,10 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Touch | device Touch | Buttons, and the editor for moving them |
 | Reticle | lock, gamepad | Reticle, sign over the lock-on target |
 | WorldTags | always | Name plates, health, badges, damage numbers, edge arrow to the crown |
-| NextStep | Playing, until the first steps are done | One line: get even, or the next of the first steps; a sign on the edge of the screen shows the way |
-| KnockoutStamp | you knock somebody out in town | "K.O." or "Even", for 1.5 s; other big words wait |
 | Nearby | somebody one could ask or join | The key E over them: tap joins the emote, hold asks for a duel. On touch two tiles. With a gamepad one asks in the list of players |
 | Subtitles | always | Lines, scene titles, letterbox bars |
+| NextStep | Playing, until the first steps are done | One line: get even, or the next of the first steps; a sign on the edge of the screen shows the way |
+| KnockoutStamp | you knock somebody out in town | "K.O." or "Even", for 1.5 s; other big words wait |
 | Announce | events | Streaks, district names (first time only), Express warning, ends of domains |
 | Toasts | events, not over the title | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
@@ -200,7 +200,7 @@ Nothing may need a mouse: with a gamepad alone every screen can be opened, used 
 | Chess clock, escape | evasive |
 | Pawns | cash, coins |
 | Lesson | tutorial |
-| Again | respawn |
+| Again, Get even | respawn |
 | Shake hands | accept |
 
 Buttons are verbs in sentence case. Numbers as digits. No exclamation mark except where a character speaks or a badge does. Errors say what you can do. All text in English for now, collected in data files and `Screens/Words.luau` so that it can be translated.

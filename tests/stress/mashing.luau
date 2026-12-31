@@ -27,6 +27,7 @@ local SEED = tonumber(process.args[4]) or 1
 local DIFFICULTY = process.args[5] or "First"
 
 local AT_ONCE, APART, FLOOR = 6, 70, 200
+local THICK = 40 -- a downslam at 30 steps a second falls through a thin one in the stand-in for Roblox
 local MOST_SECONDS = 150 -- a fight longer than this is a draw
 local PAUSE = 1 -- seconds without a blow: the next one is a new opening
 local PARTNER = "Fischer" -- who comes first in town
@@ -84,8 +85,8 @@ local game = {
 run(function()
 	local floor = server.globals.Instance.new("Part")
 	floor.Anchored = true
-	floor.Size = Vector3.new(900, 4, 900)
-	floor.Position = Vector3.new(0, FLOOR - 2, 0)
+	floor.Size = Vector3.new(900, THICK, 900)
+	floor.Position = Vector3.new(0, FLOOR - THICK / 2, 0)
 	floor.Parent = server.globals.workspace
 	for _, fighter in table.clone(fighters.all()) do
 		sparring.removePartner(fighter)

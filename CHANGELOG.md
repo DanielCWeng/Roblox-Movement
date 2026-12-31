@@ -2,6 +2,21 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Since draft 8
+
+**The first two minutes: one combo instead of hammering**
+- Every character has a first combo: three punches, a skill, three punches, a skill. It lies over your health bar, and the button to press next lights up at the moment it would land. After it has landed three times it goes away. A setting switches it off.
+- Land it and you see it: a big "Combo", how much it did, and what four punches would have done.
+- The lesson is that combo in pieces, with the character you chose. Half a minute instead of a minute and a half, and one press skips it.
+- The first partner gets out of breath after its string: it bends over, and "Your turn" hangs over it. Whoever only hammers gets blocked more and more often.
+- Until your first K.O. only what you need is on the screen. The clock, the tall bar, the dash and the rest come when they first matter.
+
+**What changed in the rules**
+- After a skill the string always starts again at the first punch. Before, it did so for some skills and not for others.
+- After the fourth punch the next string comes after two seconds, not one.
+- A skill that hits nobody, or is blocked, leaves you open up to twice as long.
+- "Try it" beside a combo in a practice bay works now: it never counted your blows before.
+
 ## Draft 8, 31 December 2026
 
 **Quiet Prodigy, a new character**

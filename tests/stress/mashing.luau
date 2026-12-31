@@ -48,6 +48,7 @@ end
 
 local fighters, partners, events = get("Fight.Fighters"), get("Sparring.Partner"), get("Server.Events")
 local sparring, state, cooldowns = get("Sparring.Sparring"), get("Core.FighterState"), get("Core.Cooldowns")
+local moveClass = get("Core.MoveClass")
 local random = Types.Random.new(SEED)
 for _ = 1, SEED * 7 do
 	server.random:NextNumber()
@@ -90,6 +91,8 @@ run(function()
 	end
 end)
 
+-- What their attacks were worth: "M1" and "Skill" apart.
+type Tally = { [string]: { Thrown: number, Landed: number, Damage: number } }
 type Side = {
 	Kind: string, -- one of KINDS, or "Partner"
 	Character: string,
@@ -100,6 +103,7 @@ type Side = {
 	Lost: number, -- health
 	Won: number,
 	Finished: number, -- combos, by hands that have been put away
+	By: Tally,
 	FirstAt: number?, -- the first K.O., in seconds
 	FallenAt: number?,
 }
@@ -160,8 +164,24 @@ events.Hurt:Connect(function(victim, amount, _source, by)
 		end
 	end
 end)
+events.MoveStarted:Connect(function(cast)
+	local side = sideOf(cast.Fighter)
+	if side then
+		side.By[moveClass.of(cast.MoveId)].Thrown += 1
+	end
+end)
+local counted: { [any]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 events.HitLanded:Connect(function(blow)
 	local side = sideOf(blow.Attacker)
+	if side and blow.Outcome == "Hit" then
+		local by = side.By[moveClass.of(blow.MoveId)]
+		by.Damage += blow.Damage or 0
+		local cast = blow.Cast
+		if cast and not counted[cast] then
+			counted[cast] = true
+			by.Landed += 1
+		end
+	end
 	if side and side.Hands then
 		side.Hands.Landed(blow.MoveId, blow.Outcome)
 	end
@@ -175,8 +195,24 @@ events.KnockedOut:Connect(function(victim)
 	end
 end)
 
+local function tally(): Tally
+	return {
+		M1 = { Thrown = 0, Landed = 0, Damage = 0 },
+		Skill = { Thrown = 0, Landed = 0, Damage = 0 },
+	}
+end
+
 local function side(kind: string, character: string): Side
-	return { Kind = kind, Character = character, Fighter = nil, Dealt = 0, Lost = 0, Won = 0, Finished = 0 }
+	return {
+		Kind = kind,
+		Character = character,
+		Fighter = nil,
+		Dealt = 0,
+		Lost = 0,
+		Won = 0,
+		Finished = 0,
+		By = tally(),
+	}
 end
 
 local function plan(name: string, a: Side, b: Side, seconds: number, untilOneFalls: boolean)
@@ -280,13 +316,14 @@ type Sum = {
 	Seconds: number,
 	First: { number },
 	Finished: number,
+	By: { [string]: Tally }, -- kind of hands
 }
 local sums: { [string]: Sum } = {}
 local names: { string } = {}
 local function add(name: string, match: Match)
 	local sum = sums[name]
 	if not sum then
-		sum = { Matches = 0, Won = 0, Lost = 0, Dealt = 0, Taken = 0, Seconds = 0, First = {}, Finished = 0 }
+		sum = { Matches = 0, Won = 0, Lost = 0, Dealt = 0, Taken = 0, Seconds = 0, First = {}, Finished = 0, By = {} }
 		sums[name] = sum
 		table.insert(names, name)
 	end
@@ -302,6 +339,15 @@ local function add(name: string, match: Match)
 	sum.Taken += b.Dealt
 	sum.Seconds += until_
 	sum.Finished += a.Finished
+	for _, one in match.Sides do
+		local whole = sum.By[one.Kind] or tally()
+		sum.By[one.Kind] = whole
+		for class, by in one.By do
+			whole[class].Thrown += by.Thrown
+			whole[class].Landed += by.Landed
+			whole[class].Damage += by.Damage
+		end
+	end
 	if a.FirstAt then
 		table.insert(sum.First, a.FirstAt)
 	end
@@ -346,6 +392,23 @@ for _, name in names do
 			sum.Finished
 		)
 	)
+	if string.sub(name, 1, 1) ~= " " then
+		for kind, by in sum.By do
+			for class, one in by do
+				print(
+					string.format(
+						"      %-16s %-5s thrown %5d, landed %3.0f%%, %4.0f damage a minute, %4.1f for each",
+						kind,
+						class,
+						one.Thrown,
+						one.Landed / math.max(1, one.Thrown) * 100,
+						one.Damage / sum.Seconds * 60,
+						one.Damage / math.max(1, one.Thrown)
+					)
+				)
+			end
+		end
+	end
 end
 for _, entry in server.logs do
 	if entry.level == "error" then

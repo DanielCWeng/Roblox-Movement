@@ -53,19 +53,24 @@ This is what you called janky, and it was changed the most. Take your time here.
      shake and a thud. The fourth one throws them.
    - *Tell us if:* the punches feel weak, the arcs are too much, or the stop feels like lag.
 
-## C. The first evening (2 minutes)
+## C. The first evening (3 minutes)
 
-13. **Menu, Lesson.** Do what it says.
-   - *You should see:* seven short steps. A brass arrow bobs over the king you are meant to hit; if you walk away, a sign points back to him.
-   - *Tell us if:* there was a moment in which you didn't know what to do or whom to hit.
-14. **Lose once on purpose and press "Get even".**
+13. **Menu, Lesson.** Do what it says: three or four short steps, half a minute.
+   - *You should see:* over your health bar lies one combo as four squares. The button you should press next turns white and jumps, and when all of
+     it has landed a big "Combo" comes. A brass arrow bobs over the king you are meant to hit.
+   - *Tell us if:* the button lights up too early or too late for your fingers, or you looked at the squares so much that you didn't see the fight.
+14. **Fight the first partner twice.** Once hammer on everything. Once do only what lights up.
+   - *You should see:* after its string it stands bent over, and "Your turn" hangs over it. Hammering gets blocked more and more; the combo goes
+     through and does three times as much as four punches.
+   - *Tell us if:* hammering still feels just as good.
+15. **Lose once on purpose and press "Get even".**
    - *You should see:* who it was, how much health they had left, one tip. You come back close by and a sign leads you there.
 
 ## D. A last look (1 minute)
 
-15. **Press C and look at all twelve** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
+16. **Press C and look at all twelve** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
    useful line in the whole note.
-16. **The Trophy Rotunda** (the round hall in the east): the new characters stand on small pillars between the old ones. Press E at one.
+17. **The Trophy Rotunda** (the round hall in the east): the new characters stand on small pillars between the old ones. Press E at one.
 
 ## If you have a phone or a second person
 

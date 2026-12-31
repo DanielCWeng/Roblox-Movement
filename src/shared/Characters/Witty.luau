@@ -399,6 +399,8 @@ return Types.character({
 		Knockout = "Take it. It's a gift!",
 	},
 	Meets = {
+		Hikaru = "Too fast! Even my spaceship has a speed limit!",
+		Niemann = "You have lights. I have lights. Friends?",
 		Magnus = { Parody = "You look like my big friend. Smaller.", Real = "The big one! In person!" },
 		Fischer = "I know what's coming. Wait. No, I don't.",
 		Gotham = "You gave up a ROOK? Respect.",

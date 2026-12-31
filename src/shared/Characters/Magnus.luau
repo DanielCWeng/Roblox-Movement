@@ -334,6 +334,7 @@ return Types.character({
 		Knockout = "Hm. Interesting.",
 	},
 	Meets = {
+		Fischer = "Nice chair. Mind if I slouch in it?",
 		Hikaru = "You're late.",
 		Witty = "What is that. No. Don't tell me.",
 		Gotham = "Do you want the lesson or the short version?",

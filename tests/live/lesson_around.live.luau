@@ -10,9 +10,14 @@ local roblox = require("@lune/roblox")
 
 local Game = Config.Game
 local Vector3 = roblox.Vector3
-local STEPS = 10
+local STEPS = 11
 local OFTEN = 0.35 -- seconds between two presses of "Skip"
-local QUICK = { "Game.Tutorial.ShowAfterSeconds=1", "Game.Tutorial.MaxSecondsPerStep=2", "Game.Tutorial.ShowSeconds=1" }
+local QUICK = {
+	"Game.Tutorial.WalkSeconds=2",
+	"Game.Tutorial.ShowAfterSeconds=1",
+	"Game.Tutorial.MaxSecondsPerStep=2",
+	"Game.Tutorial.ShowSeconds=1",
+}
 
 return function(T)
 	local function town(count: number, more: { [string]: any }?): (any, { any })
@@ -134,7 +139,8 @@ return function(T)
 			end))
 			for index = 1, STEPS + 1 do
 				T.truthy(seen[index], `step {index}`)
-				T.truthy(shown[index] or index >= 9, `step {index} was shown`)
+				-- nobody has to be shown how to walk, and the last ones come by themselves
+				T.truthy(shown[index] or index == 1 or index >= 10, `step {index} was shown`)
 			end
 			crowd:wait(0.3)
 			isHome(crowd, guest)

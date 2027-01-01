@@ -1,8 +1,8 @@
 --[[
 	The lesson as somebody has it who has read nothing: a real client at 100 ms, every character, and a pupil (Pupil.luau) who
-	does what the strip says and nothing else. Nobody may have to be shown a step, and it must not take long. The first one
+	does what the prompt says and nothing else. Nobody may have to be shown a step, and it must not take long. The first one
 	comes through the title and the first choice, the others through "Learn <name>" on the page of the character.
-	PICTURES=folder draws every step; DEVICE=phone plays it with a finger; PING=200 for a bad line; ONLY=id, STEP=n (from there on),
+	PICTURES=folder draws every step, and every "now!"; DEVICE=phone plays it with a finger; PING=200 for a bad line; ONLY=id, STEP=n (from there on),
 	TELL=1, TRACE=1 while one works on it.
 ]]
 
@@ -145,7 +145,7 @@ return function(T)
 				T.eq(state.Tutorial.Character, id)
 				local skipped = 0
 				local began, sentence, since = crowd.stage:now(), "", crowd.stage:now()
-				local shown, slow = {}, {}
+				local shown, slow, urgent = {}, {}, {}
 				while state.Tutorial and crowd.stage:now() - began < GIVE_UP do
 					local told = state.Tutorial
 					if STEP and told.Index < STEP and skipped ~= told.Index then
@@ -160,6 +160,13 @@ return function(T)
 					if told.Watch and not shown[told.Index] then
 						shown[told.Index] = true
 						table.insert(slow, `{told.Index} {told.Step}`)
+					end
+					local read = PICTURES and pupil:read()
+					local isUrgent = read and string.find(read.Sentence, "now!") ~= nil
+					if isUrgent and not urgent[told.Index] then
+						urgent[told.Index] = true
+						local path = `{PICTURES}/{DEVICE}-{id}-{told.Index}-{told.Step}-now.png`
+						crowd.stage:still(path, seat:shot({ core = true, samples = 1, quick = true }))
 					end
 					local label = `{told.Index} {told.Step}{if told.Watch then " shown" else ""}`
 					if label ~= sentence then

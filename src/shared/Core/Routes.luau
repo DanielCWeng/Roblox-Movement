@@ -8,8 +8,9 @@ local Combos = require("../Combos")
 local FirstCombo = require("./FirstCombo")
 local Types = require("../Types")
 
-local LONG = "Three punches, a skill that holds them, three more, and the skill that ends it."
-local SHORT = "Three punches, then the skill that ends it."
+local LONG =
+	"Start with three punches. The next skill stuns your opponent, so you can land three more and finish with the last skill."
+local SHORT = "Land three punches, and then finish the combo with the skill."
 
 local Routes = {}
 

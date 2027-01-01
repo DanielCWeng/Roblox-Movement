@@ -68,7 +68,7 @@ M1 string (startup/active/recovery, damage): 10/3/10, 3 · 10/3/10, 3 · 11/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > No Quiet Moves > M1 > M1 > M1 > Off with the Crown | 37 | 12 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > No Quiet Moves > M1 > M1 > M1 > Off with the Crown | 37 | 12 | Start with three punches. The next skill stuns your opponent, so you can land three more and finish with the last skill. |
 | No quiet moves | No Quiet Moves > M1 > M1 > M1 > Off with the Crown | 28 | 12 | Walk around your opponent while you punch. Off with the Crown does 7 more damage if you hit them from behind. |
 | From far away | Hook (to them) > M1 > M1 > M1 > M1 | 21 | 12 | Tap 3 to pull yourself to your opponent. Hold jump on the last punch to send them into the air, and then swing after them. |
 | Awakened | M1 > M1 > M1 > Thirteen Rounds | 29 | 12 | All nine hits count, so this gives you about 5 of the 12½ points you need for your last blow. |

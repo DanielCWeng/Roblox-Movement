@@ -51,7 +51,7 @@ one wants a second press, which one swaps. That comes before any order that woul
 
 - **One idea per button.** What needs a paragraph goes, or waits for the awakening.
 - **One large picture per move** that shows what it did: a rook on a chain, a king that explodes, two people who have changed places.
-- **Each button says what it is for in at most thirty letters** (`Does` in the data), each character in forty (`Plays`). The character select, the
+- **Each button says what it is for in at most 33 letters** (`Does` in the data), each character in 46 (`Plays`). The character select, the
   move list and the table below show the same words.
 
 <!-- numbers -->

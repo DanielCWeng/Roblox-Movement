@@ -285,7 +285,7 @@ return Types.character({
 		ChatStorm = {
 			Name = "Chat Storm",
 			Does = "A long storm of messages",
-			Hint = "Send a storm of chat messages forward that hits everyone up to 34 studs away. It fills up a block quickly, so use it against opponents who block. The last hit knocks them down.",
+			Hint = "Send a storm of chat messages forward that hits everyone up to 34 studs away. It wears a block down quickly, so use it against opponents who block a lot. The last hit knocks them down.",
 			Kind = "Barrage",
 			Startup = 16,
 			Active = 48,

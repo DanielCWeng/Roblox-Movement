@@ -377,7 +377,7 @@ Words.Fight = "Fight"
 Words.Play = "Play this character"
 Words.Playing = "You are playing this character"
 function Words.waitForFight(seconds: number): string
-	return `You can change in {seconds} s`
+	return `Wait {seconds} s`
 end
 Words.Difficulty = { "Very easy", "Easy to play", "Takes practice", "Hard to play", "Very hard" }
 Words.ChangeCharacter = "Change character"

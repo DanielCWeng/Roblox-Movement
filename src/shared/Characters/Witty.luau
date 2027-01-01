@@ -178,7 +178,7 @@ return Types.character({
 		TractorBeam = {
 			Name = "Tractor Beam",
 			Does = "Pull an opponent to you",
-			Hint = "Look at an opponent up to 60 studs away and pull them towards you. They can block the beam or dodge it. If they do, press 2 to use Martian Gambit.",
+			Hint = "Look at an opponent up to 60 studs away and pull them towards you. They can block the beam or dodge it. Press 2 while you use it to add Martian Gambit, which breaks blocks.",
 			Kind = "TractorBeam",
 			Startup = 18,
 			Active = 24,

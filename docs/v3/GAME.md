@@ -47,7 +47,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - **Up to 20 players**, everybody against everybody. Friends can hurt each other. Safe only: right after spawning, in menus that cover the picture (max. 30 s, not within 5 s after a hit), in scenes.
 - **K.O.:** goes to whoever did the most damage in the last 15 s; 20 damage or more is an assist. Leaving or resetting within 10 s of a hit is a K.O. for them.
 - **What the winner gets:** the word "K.O." slammed onto the picture with the name below ("Even" if they had taken you last), a push of the camera, three rising notes (`Screens/KnockoutStamp`, `Config.Feel.KnockoutMoment`), the `#` badge, +1, Pawns and XP small at the edge, 25 health. No forced pause. A finisher scene only if the K.O. move is one.
-- **What the loser gets:** 3 s. The K.O. card: by whom, how much health they had left (35 or less: "So close"), how much damage each move did (three lines), one useful sentence (section 5). *Get even* (big; *Again* if nobody did it), *Change*, *Watch*. Back in town the strip at the top and a sign on the edge of the screen lead to whoever it was, for 90 s (`Screens/Shared/Avenge`). After 3 s it's *Again* by itself; the setting isn't needed because "Change" and "Watch" stop the clock.
+- **What the loser gets:** 3 s. The K.O. card: by whom, how much health they had left (35 or less: "That was close!"), how much damage each move did (three lines), one useful sentence (section 5). *Get revenge* (big; *Fight again* if nobody did it), *Change character*, *Watch*. Back in town the strip at the top and a sign on the edge of the screen lead to whoever it was, for 90 s (`Screens/Shared/Avenge`). After 3 s it's *Fight again* by itself; the setting isn't needed because the other two stop the clock.
 - **Spawn:** of twelve points the one nearest to the next fighter that is still 70 studs away from everybody; on a full server the farthest.
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
@@ -57,8 +57,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 
 ## 5. After a K.O.: one useful sentence
 
-Picked by the server from what happened, first match wins: guard broken → "You blocked for four seconds. Blocks break. Dash out sideways." · hit from behind while blocking → "Blocks only cover the front." · hit by CAN'T BLOCK → "{Move} goes through blocks. Jump or dash." · escape not used with ≥ 6 s → "You had {n} s on your clock.
-Dash while you're down." · awakening ready and unused → "Your meter was full. G." · big move whiffed right before → "They waited for {Move} to miss." · two attackers → "Two of them? Dash even while stunned: that's the burst." · otherwise nothing. Never the same twice in a row; none after 50 K.O.s against you with this character.
+Picked by the server from what happened, first match wins: guard broken → "Your block broke because it was hit too often. Dash to the side before that happens." · hit from behind while blocking → "You were hit from behind. A block only protects your front, so turn around." · hit by CAN'T BLOCK → "You can't block {Move}. Dash away from it instead." · escape not used with ≥ 6 s → "You still had {n} s on your clock. Dash while you are knocked down to get up at once." · awakening ready and unused → "Your awakening bar was full. Press G to awaken next time." · big move whiffed right before → "Your {Move} missed, and your opponent used that moment to hit you." · two attackers → "Two opponents hit you at once. In that case you can dash even while you are stunned." · otherwise nothing. Never the same twice in a row; none after 50 K.O.s against you with this character.
 The words are in `Config.Game.KnockoutCard.Tips`; `{Awaken}` and the like become the key of the reader's own device on the client. The card counts every loss of health (`Events.Hurt`), so the Rook Express, the pendulum, a wall and Zugzwang have a line and a name too.
 **Last words** stand on the card under the name of whoever took you: one of `Words.LastWords`, never the same twice in a row, or three times in ten the character's own `Lines.Knockout`.
 Roblox's own *Reset* button gives up: a K.O. for whoever did the most damage in the last 15 s, otherwise nobody's. In a duel it does nothing; there one shakes hands on it.
@@ -67,7 +66,7 @@ Roblox's own *Reset* button gives up: a K.O. for whoever did the most damage in 
 
 One against one, on a board of your own, in the same server.
 
-**Asking.** Hold E for 0.4 s next to somebody (12 studs; at 25 the hint would be on the screen all the time; not in a fight, not where a card of the map wants the same key), or the player list → *Duel*. The other gets a card at the edge with your name, character, rating: **Shake hands** / **Not now**, 15 s. It never covers the middle and never takes the mouse. Ask again after 8 s. If the other one is asking you, asking is a yes. A setting decides who may ask. Whoever is in a fight sees the card only once the fight is over.
+**Asking.** Hold E for 0.4 s next to somebody (12 studs; at 25 the hint would be on the screen all the time; not in a fight, not where a card of the map wants the same key), or the player list → *Duel*. The other gets a card at the edge with your name, character, rating: **Accept** / **Not now**, 15 s. It never covers the middle and never takes the mouse. Ask again after 8 s. If the other one is asking you, asking is a yes. A setting decides who may ask. Whoever is in a fight sees the card only once the fight is over.
 Gamepad: while the card is visible, D-pad left accepts instead of opening the menu; on touch the card is a button.
 
 | Stage | Seconds | What happens |
@@ -184,11 +183,11 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Toasts | events, not over the title | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
-| Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
+| Menu | M / D-pad left | Tiles: Keep fighting, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
 | Moves | menu, Bays | Every move of everybody with its numbers, straight from the character files; combos as rows of signs; labels explained; statuses |
 | ComboTry | "Try it" beside a combo, in a bay | The combo as a strip: what comes next has a brass frame, what landed is green, and it says at which step it broke |
 | Players | Tab, menu | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
-| DuelCard | request | Shake hands / Not now |
+| DuelCard | request | Accept / Not now |
 | DuelHud | duel | Two health bars at the top, score as squares, big clock, countdown |
 | DuelResult | end | Section 6 |
 | Watch | Watching | Name, vitals small, next/previous, Back in |
@@ -217,20 +216,30 @@ Nothing may need a mouse: with a gamepad alone every screen can be opened, used 
 
 ## 12. Words
 
+**We write the way the tutorials of other games speak:** whole, connected sentences that a twelve-year-old understands the first time. First what something does, then when to use it or how to get out of it. "Dash forward and hit your opponent seven times. You can keep punching afterwards." No rows of clipped fragments ("Hits twice. Press on the flash."), no riddles, and no story in place of an explanation. Jokes have their own places: emotes, the names of titles, what a character calls out, the chat in a domain, posters.
+
+Who reads is "you", the other one is "your opponent", or "they"; "he", "she" and "it" are only the king, the cow and the queen one sends. The same thing has the same word everywhere:
+
 | We say | not |
 |---|---|
-| K.O., "got you" | kill, killed, dead |
-| Eval, the tall bar; full = MAX (M1 is a punch to everybody but a chess player) | ultimate, energy |
-| Awaken | transform |
-| "Set the board." | any call from an anime |
-| Domain only in code and docs; in the game "the inside", or its name | domain expansion |
-| Chess clock, escape | evasive |
+| K.O., "knocked out" | kill, killed, dead |
+| your opponent | them, him, somebody, whoever |
+| Press 3 again, hold R, let go of R (Kit/KeyCap puts in the button of the device) | press again, when the button is known |
+| your awakening bar | Eval, the tall bar, meter, ultimate |
+| Awaken | transform; any call from an anime |
+| Domain | domain expansion; the inside |
+| stunned; "so you can keep punching afterwards" | held, kept |
+| can be blocked, can't be blocked, breaks blocks | goes through, no block helps |
+| lying on the floor, knocked down | down |
+| combo, "four punches in a row" | string, M1 string |
+| your clock; "dash to get up" | evasive |
+| practice partner | sparring partner, clockwork |
 | Pawns | cash, coins |
-| Lesson | tutorial |
-| Again, Get even | respawn |
-| Shake hands | accept |
+| Tutorial | lesson |
+| Fight again, Get revenge | respawn |
+| Accept | shake hands (that is an emote) |
 
-Buttons are verbs in sentence case. Numbers as digits. No exclamation mark except where a character speaks or a badge does. Errors say what you can do. All text in English for now, collected in data files and `Screens/Words.luau` so that it can be translated.
+Buttons are verbs in sentence case. Numbers as digits. Exclamation marks are rare. Errors say what you can do. All text in English for now, collected in data files and `Screens/Words.luau` so that it can be translated.
 
 ## 13. Between client and server
 

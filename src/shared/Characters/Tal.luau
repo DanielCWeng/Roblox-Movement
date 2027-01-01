@@ -50,7 +50,7 @@ return Types.character({
 	Domain = {
 		Id = "DarkForest",
 		Name = "The Deep Dark Forest",
-		Hint = "Everyone hits 25% harder in here, and the numbers you see are wrong. After a few seconds a path lights up. Whoever stands in it alone for a second gets out of the forest and heals.",
+		Hint = "Everyone hits 25% harder in here, and the numbers you see are wrong. After a few seconds a path lights up, and whoever stands in it alone for a second gets out. If that is you, everyone you leave behind takes 14 damage.",
 		Seconds = 18,
 		Params = {
 			OpenDamage = 5,

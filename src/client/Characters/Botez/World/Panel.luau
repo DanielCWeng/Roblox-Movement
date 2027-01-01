@@ -20,11 +20,11 @@ export type Panel = {
 -- What a rule is called, and what to do about it. Left is the sisters', Right the guests'.
 local RULES: { [string]: { string } } = {
 	Encore = { "ENCORE", "The sisters' punches hit harder" },
-	GuestStar = { "GUEST STAR", "The guests hit harder" },
+	GuestStar = { "GUEST STAR", "The opponents hit harder" },
 	FreezeDance = { "FREEZE DANCE", "Stand still when the music stops" },
-	FastForward = { "FAST FORWARD", "The guests run faster" },
-	SpotOn = { "SPOT ON", "Stay out of the light" },
-	TeaBreak = { "TEA BREAK", "The guests get health back" },
+	FastForward = { "FAST FORWARD", "The opponents run faster" },
+	SpotOn = { "SPOT ON", "Stay out of the light or you take more damage" },
+	TeaBreak = { "TEA BREAK", "The opponents slowly heal" },
 }
 local EBONY = Build.rgb(Config.Art.Colors.Ebony)
 local COLORS = { Left = Look.Pink, Right = Look.Brass }
@@ -68,7 +68,7 @@ function Panel.new(face: BasePart): Panel
 		Rule = function(id, side)
 			local rule = if id then RULES[id] else nil
 			now.Text = if rule then rule[1] else "GOOD EVENING, CHAT"
-			asks.Text = if rule then rule[2] else "Every hit is a vote for your side"
+			asks.Text = if rule then rule[2] else "Every hit brings votes for your side"
 			local color = if rule and side then (COLORS :: any)[side] else Look.Teal
 			plate.BackgroundColor3 = color
 			now.TextColor3 = if side == "Right" then EBONY else Look.Paper

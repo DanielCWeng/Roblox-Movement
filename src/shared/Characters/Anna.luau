@@ -268,7 +268,7 @@ return Types.character({
 		HopOn = {
 			Name = "Hop On",
 			Does = "Ride the cow",
-			Hint = "Ride the cow to run faster, take less damage and not fall over from small hits. You can't block while you ride, and a big hit throws you off. Press R again to get off.",
+			Hint = "On the cow you run faster, take less damage and don't fall over from small hits. You can't block while you ride, and a big hit throws you off. Press R again to get off.",
 			Kind = "HopOn",
 			Startup = 16,
 			Active = 2,

@@ -79,7 +79,7 @@ local function watch(session: Session, userId: number)
 	local other = Players:GetPlayerByUserId(userId)
 	local fighter = other and other ~= player and Fighters.ofPlayer(other)
 	if not fighter then
-		Publish.refuse(player, "There is nothing to see there right now.")
+		Publish.refuse(player, "Nobody is fighting there right now.")
 	elseif session.Phase == "Watching" then
 		show(session, fighter)
 	elseif session.Phase == "KnockedOut" then
@@ -89,7 +89,7 @@ local function watch(session: Session, userId: number)
 		if own and Town.isFree(own) then
 			start(session, fighter)
 		else
-			Publish.refuse(player, "Not in the middle of a fight.")
+			Publish.refuse(player, "You can't watch others during a fight.")
 		end
 	end
 end

@@ -8,6 +8,7 @@ local roblox = require("@lune/roblox")
 
 local Art = require("../../src/shared/Config/Art")
 local Deeds = require("./Deeds")
+local Feel = require("../../src/shared/Config/Feel")
 local Onlookers = require("./Onlookers")
 local Roster = require("../Roster")
 
@@ -99,7 +100,7 @@ return function(T: any)
 				end
 			end
 			fight.me:press("M1", 1.7) -- until it is known who fights whom
-			fight:wait(1.9)
+			fight:wait(1.9 + Feel.M1.StringEndLockFrames / Feel.FPS) -- after the fourth punch the fists rest
 			fight:again(5)
 			fight.striking = true
 			fight.me:press("M1", 1.2)

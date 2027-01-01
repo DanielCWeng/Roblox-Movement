@@ -57,12 +57,6 @@ for _ = 1, SEED * 7 do
 end
 
 local driver = get("Sparring.Driver")
--- The habits of a character are for bodies with a brain: these here have hands of their own.
-local opponentOf = driver.opponent
-function driver.opponent(fighter: any): any?
-	return if fighter.Memory.HasHands then nil else opponentOf(fighter)
-end
-
 local game = {
 	Driver = driver,
 	Random = random,
@@ -138,7 +132,9 @@ local function enter(match: Match, index: number)
 	if side.Hands then
 		side.Finished += side.Hands.Finished
 	end
-	fighter.Memory.HasHands = side.Kind ~= "Partner"
+	if side.Kind ~= "Partner" then
+		driver.lead(fighter) -- the habits of a character are for bodies with a brain
+	end
 	if side.Kind == "Partner" then
 		side.Partner = partners.new(fighter, DIFFICULTY, at)
 	elseif side.Kind == "Masher" then

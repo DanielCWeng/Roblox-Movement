@@ -21,6 +21,7 @@ local TURN_PER_SECOND = 7 -- how quickly it turns to whoever it watches while it
 
 local Driver = {}
 
+local led: { [Fighter]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 local learnt: { [Fighter]: { Order: { number }, From: number } } = setmetatable({}, { __mode = "k" }) :: any
 
 function Driver.flat(vector: Vector3): Vector3
@@ -64,11 +65,16 @@ function Driver.press(fighter: Fighter, button: string)
 	InputIntake.press(fighter, button, false)
 end
 
--- For the habits of a character (Characters/<Id>/Habits): whom a partner is fighting. nil for players, and for a dummy that
--- never touches a button.
+-- Somebody else decides every button of this one: it has no habits of its own.
+function Driver.lead(fighter: Fighter)
+	led[fighter] = true
+end
+
+-- For the habits of a character (Characters/<Id>/Habits): whom a partner is fighting. nil for players, for a dummy that
+-- never touches a button, and for whoever is led.
 function Driver.opponent(fighter: Fighter): Fighter?
 	local target = fighter.Aim.Target
-	if fighter.Player or next(fighter.Held) == nil or not target or not Fighters.canHurt(fighter, target) then
+	if fighter.Player or led[fighter] or next(fighter.Held) == nil or not target or not Fighters.canHurt(fighter, target) then
 		return nil
 	end
 	return target

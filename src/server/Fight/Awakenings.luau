@@ -131,6 +131,13 @@ local function awaken(fighter: Fighter): boolean
 	return true
 end
 
+-- Practice and the lesson set the bar as they need it. Fischer has points instead.
+function Awakenings.setMeter(fighter: Fighter, eval: number, score: number?)
+	fighter.Eval.value, fighter.Score = eval, score or 0
+	fighter.Model:SetAttribute("Eval", eval)
+	Tell.vitals(fighter, { Kind = "Meter", Eval = eval, Score = fighter.Score })
+end
+
 local function meterFull(fighter: Fighter): boolean
 	if fighter.Training.FullMeter then
 		return true

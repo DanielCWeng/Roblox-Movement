@@ -1,0 +1,67 @@
+--!strict
+--[[
+	LessonCue: what to do with which button now, in a step of the lesson that is about one move: press it, hold it, let go,
+	press again. The learner's screen lights the button up by it, and the clockwork double that shows the step follows the same
+	one. Pure module.
+]]
+
+local LessonPlan = require("./LessonPlan")
+
+export type Cue = {
+	Step: LessonPlan.Step,
+	FirstAt: number?, -- when the button that comes before it was pressed last, in seconds
+	At: number?, -- when the move itself began last
+	Twice: boolean, -- it has been pressed a second time since
+}
+
+local PATIENCE = 2.5 -- seconds: after that the other button is asked for again
+local REST = 1.3 -- a move that has just begun isn't asked for again
+
+local LessonCue = {}
+
+function LessonCue.new(step: LessonPlan.Step): Cue
+	return { Step = step, FirstAt = nil, At = nil, Twice = false }
+end
+
+-- Whoever it is about has begun a move, or theirs has turned into another one.
+function LessonCue.began(cue: Cue, moveId: string, now: number)
+	local step, at = cue.Step, cue.At
+	if step.First and moveId == step.First.Move then
+		cue.FirstAt, cue.At = now, nil
+	elseif at and step.Again and now - at <= step.Again.To + REST then
+		cue.Twice = true
+	elseif moveId == step.Move then
+		cue.At, cue.Twice = now, false
+	end
+end
+
+-- The button, and what to do with it: "Press", "Hold", "Release". nil: nothing for the moment.
+function LessonCue.now(cue: Cue, now: number): (string?, string?)
+	local step, at = cue.Step, cue.At
+	local since = if at then now - at else math.huge
+	if step.Hold and since <= step.Hold + PATIENCE then
+		if since < step.Hold then
+			return step.Button, "Hold"
+		end
+		return nil, "Release"
+	elseif step.Again and not cue.Twice and since <= step.Again.To then
+		if since >= step.Again.From then
+			return step.Button, "Press"
+		end
+		return nil, nil
+	elseif since < REST then
+		return nil, nil
+	end
+	local first = step.First
+	if first then
+		local passed = if cue.FirstAt then now - cue.FirstAt else math.huge
+		if passed > first.Seconds + PATIENCE then
+			return first.Button, "Press"
+		elseif passed < first.Seconds then
+			return nil, nil
+		end
+	end
+	return step.Button, if step.Hold then "Hold" else "Press"
+end
+
+return LessonCue

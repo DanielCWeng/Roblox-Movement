@@ -77,6 +77,17 @@ return Types.character({
 			OpenDamage = 6,
 		},
 	},
+	Lesson = {
+		Awakened = "EverybodyEats",
+		Moves = {
+			Peck = { Say = "Peck, peck, peck. It holds them, so go on punching." },
+			KnockThemOver = { Say = "One wing all around you. Good when they are close." },
+			Mess = { Say = "Bread on the floor. Whoever runs over it falls.", King = "Run", Studs = 18, Counts = "Hit" },
+			TakeOff = { Say = "Fly up and come down on their head." },
+			Strut = { Say = "They hit you? Walk through it. Nothing can touch you.", King = "Strike" },
+			EverybodyEats = { Say = "Look at them, and all your friends come to eat." },
+		},
+	},
 	Moves = {
 		Peck = {
 			Name = "Peck",

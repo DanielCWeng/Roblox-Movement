@@ -70,6 +70,17 @@ return Types.character({
 			FinisherFollows = 1, -- and runs after them so long
 		},
 	},
+	Lesson = {
+		Awakened = "BigStomp",
+		Moves = {
+			PawnStorm = { Say = "Six little pawns run after them, even far away." },
+			AlienGambit = { Say = "Look at them. Your knight jumps there and blows up." },
+			TractorBeam = { Say = "They are far away? Pull them to you." },
+			LoyalKnight = { Say = "Call your knight. Press again, and it kicks them.", Again = 1 },
+			Bonjour = { Say = "Sink into the floor and come up behind them.", Hold = 0.9 },
+			BigStomp = { Say = "A giant king jumps to where you look." },
+		},
+	},
 	Moves = {
 		PawnStorm = {
 			Name = "Pawn Storm",

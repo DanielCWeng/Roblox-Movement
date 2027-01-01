@@ -65,6 +65,17 @@ return Types.character({
 		Params = { SwapAlwaysQuick = true },
 	},
 	Ultimate = "EmptyChair",
+	Lesson = {
+		Awakened = "FortressBreaker",
+		Moves = {
+			BestByTest = { Say = "Fast and straight. Good from a few steps away." },
+			LongDiagonal = { Say = "Two big cuts. The second one knocks them down." },
+			TheQueen = { Say = "Throw your queen. Press again, and you are there too.", Again = 0.6 },
+			BackRoom = { Say = "Go through a door and come out behind them." },
+			SwapPiece = { Say = "Two weapons, different skills. Change, and change back.", Times = 2 },
+			FortressBreaker = { Say = "Smash through any block. Even through walls." },
+		},
+	},
 	Moves = {
 		SwapPiece = {
 			Name = "Swap Piece",

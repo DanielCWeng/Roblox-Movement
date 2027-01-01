@@ -60,6 +60,17 @@ return Types.character({
 			StopsToWin = 2,
 		},
 	},
+	Lesson = {
+		Awakened = "Rollercoaster",
+		Moves = {
+			FlickedPawn = { Say = "Hits them from far away. It bounces off walls." },
+			FoldingBoards = { Say = "Look at them, and two boards clap shut on them." },
+			SpeaksForItself = { Say = "Tap them and walk away. The hit comes later." },
+			GrandEntrance = { Say = "Far away? Fly over there with a kick." },
+			NoComment = { Say = "Press it just before they hit you. They hit themselves." },
+			Rollercoaster = { Say = "Ride a roller coaster right over them." },
+		},
+	},
 	Moves = {
 		FlickedPawn = {
 			Name = "Flicked Pawn",

@@ -4,6 +4,7 @@
 local Blows = require("./Blows")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local DuelBoards = require("./DuelBoards")
+local FarBoard = require("./FarBoard")
 local FreeSpot = require("./FreeSpot")
 local Regions = require("@game/ReplicatedStorage/Shared/Core/Regions")
 local Underground = require("@game/ReplicatedStorage/Shared/Core/Underground")
@@ -39,7 +40,7 @@ end
 
 -- The two starting places on a duel board, 1 to Config.Game.Duel.Boards.
 function Place.duelStarts(board: number): (CFrame, CFrame)
-	local middle = DuelBoards.middle(board)
+	local middle = FarBoard.middle(board)
 	local half = Vector3.new(0, 0, Config.Place.DuelBoards.StartApart / 2)
 	return CFrame.lookAt(middle + half, middle), CFrame.lookAt(middle - half, middle)
 end

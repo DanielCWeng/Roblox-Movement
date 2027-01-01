@@ -14,7 +14,6 @@ local Fighters = require("../Fight/Fighters")
 local Publish = require("./Publish")
 local Sessions = require("./Sessions")
 local Sparring = require("../Sparring/Sparring")
-local Tell = require("../Fight/Tell")
 
 type Fighter = FightTypes.Fighter
 type Session = Sessions.Session
@@ -122,19 +121,12 @@ local function sparringCharacter(session: Session, id: string)
 	end
 end
 
-local function setMeter(fighter: Fighter, eval: number)
-	fighter.Eval.value = eval
-	fighter.Model:SetAttribute("Eval", eval)
-	Tell.vitals(fighter, { Kind = "Meter", Eval = eval, Score = fighter.Score })
-end
-
 -- Whoever walks out leaves everything there: no awakening for free in the streets.
 local function endHelp(fighter: Fighter)
 	if next(fighter.Training) ~= nil then
 		table.clear(fighter.Training)
 		Awakenings.stop(fighter)
-		fighter.Score = 0
-		setMeter(fighter, 0)
+		Awakenings.setMeter(fighter, 0)
 	end
 end
 
@@ -147,8 +139,7 @@ local function refill()
 				then fighter.Score < points
 				else fighter.Eval.value < Config.Fight.Eval.Max
 			if isShort then
-				fighter.Score = points or 0
-				setMeter(fighter, Config.Fight.Eval.Max)
+				Awakenings.setMeter(fighter, Config.Fight.Eval.Max, points)
 			end
 		end
 	end
@@ -159,8 +150,7 @@ local function option(session: Session, name: string)
 	if fighter and Bays.of(fighter) and Bays.isPractice(fighter) and table.find(RULES.Options, name) then
 		fighter.Training[name] = if fighter.Training[name] then nil :: any else true
 		if name == "FullMeter" and not fighter.Training.FullMeter and not Awakenings.isAwake(fighter) then
-			fighter.Score = 0
-			setMeter(fighter, 0)
+			Awakenings.setMeter(fighter, 0)
 		end
 		show(fighter)
 	end

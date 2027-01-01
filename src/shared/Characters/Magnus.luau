@@ -60,6 +60,17 @@ return Types.character({
 			EmptyHandDamage = 1.2,
 		},
 	},
+	Lesson = {
+		Awakened = "TableQuake",
+		Moves = {
+			TableSlam = { Say = "Hits everybody in a line in front of you." },
+			Trade = { Say = "They block all the time? Grab them anyway." },
+			KingWalk = { Say = "Far away? Just walk right through them." },
+			Squeeze = { Say = "Holds them. Then go on punching." },
+			MatterOfPrinciple = { Say = "Hold it. Your next skill gets bigger and bigger.", Hold = 1.2 },
+			TableQuake = { Say = "Hit the floor so hard that everybody near you flies." },
+		},
+	},
 	Moves = {
 		TableSlam = {
 			Name = "Table Slam",

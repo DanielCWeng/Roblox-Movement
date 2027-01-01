@@ -59,6 +59,17 @@ return Types.character({
 			OwnerStartup = 0.6,
 		},
 	},
+	Lesson = {
+		Awakened = "ArrowStorm",
+		Moves = {
+			Takes = { Say = "Far away? Pull them to you and kick them up." },
+			KingToss = { Say = "Throw a king. It blows up where it lands." },
+			BulletBrawl = { Say = "Get close and hit them as fast as you can." },
+			Increment = { Say = "Two quick kicks. Then go on punching." },
+			Premove = { Say = "Look at them, and you are next to them." },
+			ArrowStorm = { Say = "One huge beam of arrows. Look at them and press." },
+		},
+	},
 	Moves = {
 		Takes = {
 			Name = "Takes",

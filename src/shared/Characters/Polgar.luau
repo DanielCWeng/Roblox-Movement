@@ -91,6 +91,17 @@ return Types.character({
 			SwingCooldown = 0.35,
 		},
 	},
+	Lesson = {
+		Awakened = "ThirteenRounds",
+		Moves = {
+			NoQuietMoves = { Say = "Swing in and cut. Then go on punching." },
+			WallBreaker = { Say = "They block? Fly right through it." },
+			Hook = { Say = "Far away? Your cord pulls you to them." },
+			MindGame = { Say = "They block? You only pretend, and come from behind.", King = "Block" },
+			CrownOff = { Say = "From behind this hurts twice as much.", King = "Away" },
+			ThirteenRounds = { Say = "Six cuts from six sides, faster than they can look." },
+		},
+	},
 	Moves = {
 		NoQuietMoves = {
 			Name = "No Quiet Moves",

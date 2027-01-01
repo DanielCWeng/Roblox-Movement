@@ -68,6 +68,20 @@ return Types.character({
 			},
 		},
 	},
+	Lesson = {
+		Awakened = "HippoFamily",
+		Moves = {
+			SmallPresent = { Say = "Throw a piece at them. It stays there, and you need it." },
+			Hippo = { Say = "A hippo comes out of the floor under them." },
+			Vanish = { Say = "Look at your piece on the floor and swap places with it." },
+			Stare = { Say = "Whoever looks at you now can't move." },
+			ComeBack = {
+				Say = "All your pieces fly back to you, right through them.",
+				First = { Move = "SmallPresent", Seconds = 1 },
+			},
+			HippoFamily = { Say = "One hippo? No. The whole family." },
+		},
+	},
 	Moves = {
 		SmallPresent = {
 			Name = "A Small Present",

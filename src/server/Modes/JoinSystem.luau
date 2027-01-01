@@ -13,6 +13,7 @@ local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Daily = require("./Daily")
 local Fighters = require("../Fight/Fighters")
 local Figures = require("./Figures")
+local Lesson = require("./Lesson")
 local Profiles = require("./Profiles")
 local Publish = require("./Publish")
 local Sessions = require("./Sessions")
@@ -22,23 +23,16 @@ local Town = require("./Town")
 type Session = Sessions.Session
 
 local Game = Config.Game
-local FOREVER = 3600 -- safe until the picture is there; begin() cuts it to the usual time
+local FOREVER = 3600 -- safe until they play; play() cuts it to the usual time
 
 local function isPlayable(id: string): boolean
 	return Characters.has(id) and Characters.get(id).Order ~= nil
 end
 
-local function firstSpot(): CFrame
-	local at = Config.Place.FirstSpawn
-	return CFrame.new(at[1], 0, at[2]) -- looks along -z: the king, the board, the tower
-end
-
 local function stand(session: Session, at: CFrame?)
 	Figures.give(session, {
-		At = at or if session.First then firstSpot() else Town.spawnPoint(session.Player),
-		SafeSeconds = if session.Phase == "Loading" or session.Phase == "Title"
-			then FOREVER
-			else Game.Spawn.SafeSeconds,
+		At = at or if session.First then Town.firstSpot() else Town.spawnPoint(session.Player),
+		SafeSeconds = if session.Phase == "Playing" then Game.Spawn.SafeSeconds else FOREVER,
 	})
 end
 
@@ -48,19 +42,17 @@ local function play(session: Session)
 	if fighter and fighter.Safe then
 		Fighters.protect(fighter, Game.Spawn.SafeSeconds)
 	end
-	if session.First then
-		session.OfferedUntil = os.clock() + Game.Tutorial.OfferSeconds
-		Publish.toast(session.Player, "Offer", {})
-	end
 end
 
-local function skipTitle(session: Session)
+-- After the title: who do you want to play first? The answer is TutorialSystem's. Their board goes ahead meanwhile.
+local function introduce(session: Session)
 	if session.Phase == "Title" then
-		play(session)
+		Sessions.setPhase(session, "Introduction")
+		Lesson.prepare(session.Player)
 	end
 end
 
--- The client can see now. The first visit starts with the title, every other one in the middle of it.
+-- The client can see now. The first visit starts with the title and a choice, every other one in the middle of it.
 local function begin(session: Session)
 	if session.Phase ~= "Loading" then
 		return
@@ -68,7 +60,7 @@ local function begin(session: Session)
 	if session.First then
 		Sessions.setPhase(session, "Title")
 		task.delay(Game.Join.TitleSeconds, function()
-			skipTitle(session)
+			introduce(session)
 		end)
 	else
 		play(session)
@@ -145,7 +137,7 @@ return {
 				end
 			end
 		end)
-		Asks.on("Begin", "None", skipTitle)
+		Asks.on("Begin", "None", introduce)
 	end,
 	start = function()
 		Players.PlayerAdded:Connect(join)

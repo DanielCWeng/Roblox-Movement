@@ -62,6 +62,32 @@ function Town.spawnPoint(player: Player?): CFrame
 	return Place.spawnPoint(others)
 end
 
+-- The very first place: looks along -z at the king, the board, the tower.
+function Town.firstSpot(): CFrame
+	local at = Config.Place.FirstSpawn
+	return CFrame.new(at[1], 0, at[2])
+end
+
+-- In front of the partner who is nearest to that, far enough to be seen coming. Without one it is the first place itself.
+function Town.besidePartner(): CFrame
+	local first = Town.firstSpot()
+	local nearest: Vector3?, least = nil, math.huge
+	for _, fighter in Fighters.all() do
+		if fighter.Model:GetAttribute("Roams") and fighter.Arena == "Town" and not fighter.State.dead then
+			local at = Fighters.feet(fighter).Position
+			local away = (at - first.Position).Magnitude
+			if away < least then
+				nearest, least = at, away
+			end
+		end
+	end
+	if not nearest or least < SPAWN.PartnerStuds then
+		return first
+	end
+	local back = (first.Position - nearest) * Vector3.new(1, 0, 1)
+	return Place.freeSpot(CFrame.lookAt(nearest + back.Unit * SPAWN.PartnerStuds, nearest))
+end
+
 function Town.enter(session: Session, at: CFrame?): Fighter?
 	Sessions.setPhase(session, "Playing")
 	Publish.set(session.Player, "Knockout", nil)

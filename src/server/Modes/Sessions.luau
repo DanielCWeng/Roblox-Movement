@@ -15,7 +15,6 @@ export type Session = {
 	Phase: string, -- as in client/Modes/ClientState
 	Ready: boolean, -- the client has drawn its first picture
 	First: boolean, -- has never been here before
-	OfferedUntil: number, -- os.clock: the lesson is on offer, and clockwork leaves them alone
 	Character: string, -- played now, or next
 	Knockouts: number, -- on this server
 	Falls: number,
@@ -41,7 +40,6 @@ function Sessions.open(player: Player): Session
 		Phase = "Loading",
 		Ready = false,
 		First = false,
-		OfferedUntil = 0,
 		Character = Config.Game.Spawn.FirstCharacter,
 		Knockouts = 0,
 		Falls = 0,

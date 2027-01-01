@@ -127,6 +127,20 @@ export type SceneTiming = {
 	ShortMarks: { [string]: number },
 }
 
+-- How the lesson teaches one move (Core/LessonPlan). Everything but Say is only for moves whose numbers don't tell it.
+export type LessonMove = {
+	Say: string, -- what it is good for, in words a child knows
+	King: string?, -- what he does meanwhile: "Stand", "Block", "Strike", "Away", "Run", "Busy"
+	Studs: number?, -- how far away he stands
+	Counts: string?, -- "Hit" or "Use", see Core/LessonPlan
+	Times: number?, -- how often: twice for what is there and back
+	Again: number?, -- press again so many seconds later; where the move has a window of its own (Again), that one counts
+	Needs: string?, -- the follow-up that has to land, for a second press with the right timing
+	First: { Move: string, Seconds: number }?, -- another skill before it, and how long before
+	Hold: number?, -- seconds
+	Hurt: boolean?, -- it heals: the learner begins with less health
+}
+
 export type Character = {
 	Id: string,
 	Order: number?, -- place in the character select; nil: nobody can choose it
@@ -156,6 +170,7 @@ export type Character = {
 		Seconds: number?,
 		Params: { [string]: any }?,
 	},
+	Lesson: { Awakened: string, Moves: { [string]: LessonMove } }?, -- Awakened: the one skill of the second kit it shows
 	Domain: { Id: string, Name: string, Hint: string, Seconds: number, Params: { [string]: any } }?,
 	Ultimate: string?, -- a move that replaces the domain (Fischer)
 	Moves: { [string]: Move },

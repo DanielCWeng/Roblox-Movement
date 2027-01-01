@@ -52,6 +52,20 @@ return Types.character({
 			FinisherDamage = 25,
 		},
 	},
+	Lesson = {
+		Awakened = "DoubleRook",
+		Moves = {
+			KnightFork = { Say = "Runs in and hits fast. Good from a few steps away." },
+			TheRook = { Say = "Blocking doesn't help against this. Get close and grab." },
+			EnPassant = { Say = "Hits twice. Press again when your fist flashes.", Again = 0.4, Needs = "Stunner" },
+			CounterGambit = { Say = "Press it just before they hit you. Then you kick them." },
+			Takeback = {
+				Say = "Changed your mind? This stops your own move.",
+				First = { Move = "EnPassant", Seconds = 0.05 },
+			},
+			DoubleRook = { Say = "A rook as big as a house. And then another one." },
+		},
+	},
 	Moves = {
 		KnightFork = {
 			Name = "Knight Fork",

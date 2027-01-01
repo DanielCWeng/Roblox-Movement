@@ -106,6 +106,17 @@ return Types.character({
 			TeaBreak = { PerSecond = 2 }, -- for the guests
 		},
 	},
+	Lesson = {
+		Awakened = "BothSides",
+		Moves = {
+			RoundOne = { Say = "Three quick punches, and they are down." },
+			TheDrop = { Say = "Slow, but no block stops it. Be close." },
+			SoundCheck = { Say = "Loud music hits them, even far away." },
+			Gambit = { Say = "Slow, but nothing hits harder. Aim well." },
+			Clap = { Say = "Swap places with them. Your sister has other skills.", Times = 2 },
+			BothSides = { Say = "Both sisters at once, from two sides." },
+		},
+	},
 	Moves = {
 		----------------------------------------------------------------------------------------
 		-- The little sister: decks, bass, gloves

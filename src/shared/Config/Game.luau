@@ -28,7 +28,8 @@ Game.Spawn = {
 	RespawnSeconds = 3, -- while the K.O. card is shown; "Again" skips to it after MinSeconds
 	MinSeconds = 1.2,
 	MinEnemyDistance = 70, -- the nearest spawn point that is this far from everybody else
-	FirstCharacter = "Gotham",
+	FirstCharacter = "Gotham", -- the body that waits while somebody new makes their choice
+	PartnerStuds = 24, -- from the first partner: where somebody comes out of their first lesson
 	ChangeOutOfCombatSeconds = 5, -- changing character without a K.O. needs this long without a hit
 }
 
@@ -239,24 +240,43 @@ Game.LonelyServer = {
 	},
 }
 
--- The lesson (GAME.md, section 8). Every learner has a king of their own on one of the Spots, and nobody else can interfere.
+-- The lesson (GAME.md, section 8). What happens in it: Core/LessonPlan. Everybody who learns has a board of their own.
 Game.Tutorial = {
-	OfferSeconds = 12,
-	HelpAfterSeconds = 6,
-	MaxSecondsPerStep = 14, -- so that the whole of it can't last longer than a minute
-	PauseSeconds = 1, -- between two steps
-	KingStuds = 6, -- in front of the learner
-	LeaveStuds = 70, -- from the spot: whoever walks off has had enough
+	Punches = 3, -- to begin with
+	PauseSeconds = 0.9, -- between two steps
+	OverSeconds = 2.4, -- "That's ..." before the town
+	HelpAfterSeconds = 5, -- without success: the button jumps, the strip says more
+	Tries = 2, -- that come to nothing; then a clockwork double shows it once
+	ShowAfterSeconds = 11, -- for whoever doesn't try at all
+	MaxSecondsPerStep = 12, -- after it has been shown; then it goes on all the same
+	TrySeconds = 2.2, -- a move that has done nothing by then has missed
+	ShowSeconds = 5, -- at most
+	ShowComboSeconds = 10,
+	PayShare = 0.5, -- of the steps somebody has done themselves; skipping through it is worth nothing
+	OfferSeconds = 12, -- the one line about a character who is new to you
+	WaitForBoardSeconds = 3, -- for a slow line; then it begins all the same
+
+	-- Where the king stands, in studs. A move that reaches further than CloseReach gets him at a share of its reach.
+	CloseReach = 9,
+	CloseStuds = 4.5,
+	ReachShare = 0.5,
+	FarStuds = 18,
+	AgainSeconds = 1.5, -- so long a second press is asked for
+	HurtShare = 0.5, -- health at the beginning of a step about healing
 	HealBelow = 0.5, -- share of health at which learner and king are patched up
-	-- Straight behind the last one stands the town's own king: two of them in one line look like a mistake.
-	Spots = { { -36, 22 }, { 36, 22 }, { -36, -14 }, { 36, -14 }, { 0, 30 }, { 0, -14 } },
-	-- Goal: how often. The king does what Dummy says. The first combo in pieces, then the one key that keeps them alive.
-	Steps = {
-		{ Id = "Hit", Goal = 3, Dummy = "Stand" },
-		{ Id = "Chain", Goal = 1, Dummy = "Stand" },
-		{ Id = "Combo", Goal = 1, Dummy = "Stand" },
-		{ Id = "Block", Goal = 1, Dummy = "Hit back" },
-	} :: { { Id: string, Goal: number, Dummy: string } },
+	LeastEval = 30, -- what R costs is always there
+	MostEval = 60, -- and the awakening waits for its step
+	King = {
+		HopHeight = 5,
+		OffStuds = 2.5, -- so far from where he belongs he hops back
+		OffDegrees = 40, -- or so far out of the learner's picture
+		AfterSeconds = 1, -- but not at once: they may be on their way
+		StrikeEverySeconds = 2.6,
+		StrikeStuds = 7,
+		BusyEverySeconds = 0.5,
+		RunSeconds = 1.6,
+	},
+	DoubleStuds = 4, -- beside the learner
 }
 
 --[[
@@ -319,7 +339,8 @@ Game.NewProfile = {
 	Secrets = {} :: { string },
 	Receipts = {} :: { string }, -- purchases that have been paid out; never sent to the client
 	Settings = {} :: { [string]: any },
-	TutorialDone = false,
+	TutorialDone = false, -- any lesson; it is paid once
+	Lessons = {} :: { [string]: string }, -- by character: "Offered" or "Done"
 }
 
 Game.PrivateServer = {

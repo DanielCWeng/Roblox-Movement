@@ -101,6 +101,17 @@ return Types.character({
 			LiftCooldown = 1.5, -- seconds off everything that is still cooling down
 		},
 	},
+	Lesson = {
+		Awakened = "Stampede",
+		Moves = {
+			TheCow = { Say = "Your cow runs over everybody in front of you." },
+			Moo = { Say = "They are too close? This pushes them all away." },
+			TwoKnights = { Say = "Two knights jump at whoever is next to you." },
+			MilkBreak = { Say = "You are hurt? Milk helps. Stay near the bucket.", Hurt = true },
+			HopOn = { Say = "Ride your cow: fast and hard to stop. Again: get off.", Times = 2 },
+			Stampede = { Say = "Seven cows, and you ride in the middle." },
+		},
+	},
 	Moves = {
 		----------------------------------------------------------------------------------------
 		-- On foot

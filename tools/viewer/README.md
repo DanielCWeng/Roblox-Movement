@@ -26,7 +26,7 @@ you make**: the commands only fail when a script fails, never because something 
 | `fight` | Two clients fighting over a network, with a trace | `viewer fight trade --ping 120` |
 | `scene` | Every shot of a cutscene, first, middle and last picture, or all of it as a film strip | `viewer scene Gotham.Finisher` |
 | `run` | Your own scene script | `viewer run my_scene.luau` |
-| `smoke` | Players mashing every key; lists every script error | `viewer smoke --seconds 60 --ping 200 --loss 5` |
+| `smoke` | Players mashing every key; lists every script error | `viewer smoke --seconds 60 --ping 200 --loss 5 --bay` |
 | `list` | Every name the other commands accept | `viewer list` |
 
 A still takes 2 to 5 seconds, a 16-frame strip 10 to 20, `--quick` strips a third of that.

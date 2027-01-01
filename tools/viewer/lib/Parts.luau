@@ -26,6 +26,7 @@ local ZERO = Vector3.zero
 local CELL = 16
 local MAX_CELLS = 64
 local SETTLE_SECONDS = 1
+local CORNER = 1.74 -- how far a box grown by 1 on every side reaches at its corners
 
 ------------------------------------------------------------------------------------------------
 -- Per-machine state
@@ -136,12 +137,13 @@ local function touchGeometry(part: any)
 	end
 end
 
--- Puts parts that have stopped moving back in the grid.
+-- Puts parts that have stopped moving back in the grid: anchored ones at once, as most are placed once and stay (a town that
+-- has just been built would otherwise be tested part by part for a second), the others once they have come to rest.
 function Parts.settle(machine: any)
 	local space = machine.space
 	local now = machine.clock()
 	for part, at in space.moving do
-		if now - at > SETTLE_SECONDS then
+		if now - at > (if part[PROPS].Anchored then 0 else SETTLE_SECONDS) then
 			index(space, part)
 		end
 	end
@@ -1034,20 +1036,27 @@ function Parts.cast(
 	for part in space.big do
 		test(part)
 	end
-	-- Walk the grid cells along the ray in steps of half a cell.
+	-- Walk along the ray half a cell at a time, through the cells each stretch of it touches.
 	local length = direction.Magnitude
 	local steps = math.max(1, math.ceil(length / (CELL / 2)))
-	local reach = math.ceil(radius / CELL)
-	local lastKey = nil
-	for i = 0, steps do
-		local f = i / steps
-		local gx, gy, gz = (ox + dx * f) // CELL, (oy + dy * f) // CELL, (oz + dz * f) // CELL
-		local k = key(gx, gy, gz)
-		if k ~= lastKey then
-			lastKey = k
-			for x = gx - 1, gx + 1 do
-				for y = gy - 1 - reach, gy + 1 + reach do
-					for z = gz - 1, gz + 1 do
+	local reach = radius * CORNER
+	local lastFrom, lastTo = nil, nil
+	for i = 0, steps - 1 do
+		local f, g = i / steps, (i + 1) / steps
+		if best and bestT < f then
+			break
+		end
+		local ax, ay, az = ox + dx * f, oy + dy * f, oz + dz * f
+		local bx, by, bz = ox + dx * g, oy + dy * g, oz + dz * g
+		local x0, x1 = (math.min(ax, bx) - reach) // CELL, (math.max(ax, bx) + reach) // CELL
+		local y0, y1 = (math.min(ay, by) - reach) // CELL, (math.max(ay, by) + reach) // CELL
+		local z0, z1 = (math.min(az, bz) - reach) // CELL, (math.max(az, bz) + reach) // CELL
+		local from, to = key(x0, y0, z0), key(x1, y1, z1)
+		if from ~= lastFrom or to ~= lastTo then
+			lastFrom, lastTo = from, to
+			for x = x0, x1 do
+				for y = y0, y1 do
+					for z = z0, z1 do
 						local cell = space.grid[key(x, y, z)]
 						if cell then
 							for part in cell do
@@ -1057,9 +1066,6 @@ function Parts.cast(
 					end
 				end
 			end
-		end
-		if best and bestT < f - CELL / math.max(length, 1) then
-			break
 		end
 	end
 	if not best then

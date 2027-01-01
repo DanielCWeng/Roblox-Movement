@@ -60,7 +60,7 @@ return function(T: any)
 			end
 			local camera = space.CurrentCamera
 			local people, hidden = {}, {}
-			for _, item in space:FindFirstChild(`{character}Awakening`):GetDescendants() do
+			for _, item in space.Scenes:FindFirstChild(`{character}Awakening`):GetDescendants() do
 				if item.Name == "HumanoidRootPart" then
 					table.insert(people, item.Position)
 				end

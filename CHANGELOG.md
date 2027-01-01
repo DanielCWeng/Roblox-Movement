@@ -4,10 +4,12 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 
 ## Draft 12, 1 January 2027
 
+The same game as draft 11: the new texts were finished in time to be in both. They are told here in full, and the Studio checklist has steps for reading them.
+
 **Everything you can read says what it means**
 
 - The texts of all twelve characters, the menus, tips, tasks, results, titles and signs are whole sentences now: what something does, when to use it, and how
-  your opponent gets out of it. Most of them were already in draft 11; this draft has the last of them.
+  your opponent gets out of it.
 - If a skill has a second press, its text names the key: "Press 3 again". On a phone or a gamepad it names that button.
 - One thing has one word everywhere: domain, awakening bar, practice partner, tutorial.
 - The opened text of a move has room: it wraps, every word in capitals is explained under it, and the second press has its own heading.

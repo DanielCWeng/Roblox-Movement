@@ -2,6 +2,14 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 13b, 1 January 2027
+
+Draft 13 with one repair in the rules of the fight. No character, number or animation was touched.
+
+- **Teleports on a slow line.** If you jump away with a skill (a door, a swap, a dive into the floor), you can't be hit any more at the place you have just left. With a
+  delay of 100 ms and more you still could. Whoever stands where you come out can hit you at once.
+- Somebody who walks on right after a teleport strikes from where they are. For a third of a second the game could still take them for standing where they came out.
+
 ## Draft 13, 1 January 2027
 
 **Nothing sticks out**

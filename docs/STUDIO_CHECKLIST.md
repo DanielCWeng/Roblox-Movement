@@ -6,9 +6,17 @@ the new things come first, and steps 4 to 8 matter most. Five minutes are for th
 
 **Before you start**
 
-1. Open `ChessShenanigans_Draft13.rbxl` in Roblox Studio and put headphones on.
+1. Open `ChessShenanigans_Draft13b.rbxl` in Roblox Studio and put headphones on.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
+
+## New in draft 13b (3 minutes, with two players)
+
+It needs a friend on another computer, in the published game: Studio on its own has no delay. If you are alone, leave it out.
+
+- **Let them punch at you without a pause, and jump away in the middle of it:** Back Room (4, Cold Warrior), Bonjour (R, Knight Visitor), Clap (R, Queen Sisters).
+  - *You should see:* no blow reaches you after you are gone. Whoever turns round and hits you where you came out does hit.
+  - *Tell us if:* you lose health although you have already left, or your own blow right after the jump goes into nothing.
 
 ## New in draft 13 (5 minutes)
 

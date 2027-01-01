@@ -196,12 +196,14 @@ function Predict.press(button: string, down: boolean)
 		Stick = stick,
 		Point = point,
 	}
+	local look, target = Tries.aimOf(button)
+	Report.button(button, true, seq, look, target and target.Id, meant, point)
 	if no and TRICKS[no.Why] then
+		-- It doesn't wait: once the server has used the trick up, the same press would begin here after all.
+		waiting = nil
 		toldSeq = seq
 		Events.Refused:Fire(button, no.Why)
 	end
-	local look, target = Tries.aimOf(button)
-	Report.button(button, true, seq, look, target and target.Id, meant, point)
 	try()
 end
 

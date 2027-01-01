@@ -73,12 +73,15 @@ return Types.character({
 	Lesson = {
 		Awakened = "BigStomp",
 		Moves = {
-			PawnStorm = { Say = "Six little pawns run after them, even far away." },
-			AlienGambit = { Say = "Look at them. Your knight jumps there and blows up." },
-			TractorBeam = { Say = "They are far away? Pull them to you." },
-			LoyalKnight = { Say = "Call your knight. Press again, and it kicks them.", Again = 1 },
-			Bonjour = { Say = "Sink into the floor and come up behind them.", Hold = 0.9 },
-			BigStomp = { Say = "A giant king jumps to where you look." },
+			PawnStorm = { Say = "Six little pawns will run after your opponent, even from far away." },
+			AlienGambit = { Say = "Your knight will jump to where you are looking and blow up there." },
+			TractorBeam = { Say = "You'll pull the opponent you are looking at towards you." },
+			LoyalKnight = {
+				Say = "Your knight will join you. {Press} {key} again to send it at your opponent.",
+				Again = 1,
+			},
+			Bonjour = { Say = "You'll sink into the floor and come up behind your opponent.", Hold = 0.9 },
+			BigStomp = { Say = "A giant king will jump to where you are looking and stomp on the floor." },
 		},
 	},
 	Moves = {

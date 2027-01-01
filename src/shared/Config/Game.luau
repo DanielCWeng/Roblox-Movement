@@ -254,18 +254,21 @@ Game.LonelyServer = {
 -- The lesson (GAME.md, section 8). What happens in it: Core/LessonPlan. Everybody who learns has a board of their own.
 Game.Tutorial = {
 	Punches = 3, -- to begin with
-	PauseSeconds = 0.9, -- between two steps
-	OverSeconds = 2.4, -- "That's ..." before the town
-	HelpAfterSeconds = 5, -- without success: the button jumps, the strip says more
+	PauseSeconds = 1, -- between two steps: the praise
+	OverSeconds = 2.4, -- the last line, before the town
 	Tries = 2, -- that come to nothing; then a clockwork double shows it once
-	ShowAfterSeconds = 11, -- for whoever doesn't try at all
-	MaxSecondsPerStep = 12, -- after it has been shown; then it goes on all the same
+	ShowAfterSeconds = 14, -- for whoever doesn't try at all
+	MaxSecondsPerStep = 14, -- after it has been shown; then it goes on all the same
 	EarlySeconds = 0.22, -- a second press is asked for so long before its time: one has to see it first
 	TrySeconds = 2.2, -- a move that has done nothing by then has missed
 	ShowSeconds = 5, -- at most
 	ShowComboSeconds = 10,
 	PayShare = 0.5, -- of the steps somebody has done themselves; skipping through it is worth nothing
 	OfferSeconds = 12, -- the one line about a character who is new to you
+	WalkFromStuds = 24, -- the first step: from so far away one walks to the king
+	WalkPastDegrees = 20, -- and looks so far past him at first
+	WalkToStuds = 6,
+	WalkSeconds = 30, -- whoever hasn't come by then is let through
 	WaitForBoardSeconds = 3, -- for a slow line; then it begins all the same
 
 	-- Where the king stands, in studs. A move that reaches further than CloseReach gets him at a share of its reach.
@@ -289,6 +292,8 @@ Game.Tutorial = {
 		RunSeconds = 1.6,
 	},
 	DoubleStuds = 4, -- beside the learner
+	LowerEyeStuds = 2.5, -- the camera looks from further down: the fighters stand higher and the prompt has room below them
+	AsideDegrees = 50, -- a try that missed while one looked further away from the king than this: "face the king"
 }
 
 --[[

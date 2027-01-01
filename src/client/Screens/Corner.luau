@@ -39,6 +39,7 @@ local BUTTONS: { { Button: string, Page: string, Sign: string, Text: string?, La
 }
 local TEXT_WIDTH = 176 -- of the button that says what it is for
 local WORDS_FROM = 1200 -- on a narrower screen (a tablet) its words would lie under the strip at the top
+local LESSON_SIZE, LESSON_SHOWS = 36, 0.35 -- in a lesson: how large, and how much one still sees of them
 local TODAY_SECONDS = 6
 local PAWNS_SECONDS = 3
 local AWAY = 340 -- where folded things wait, outside the screen
@@ -86,9 +87,9 @@ function Corner.start()
 	end)
 end
 
--- isLesson: its strip is wide and wants the room: two signs without words will do.
+-- isLesson: nobody needs them now. Two small signs without words, as pale as one can still find them.
 local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean, isLesson: boolean): number
-	local size = if shape.Touch then 50 else 46
+	local size = if shape.Touch then 50 elseif isLesson then LESSON_SIZE else 46
 	local wordless = isLesson or shape.Compact or shape.Portrait or shape.Width < WORDS_FROM
 	local x = 0
 	for i = #BUTTONS, 1, -1 do
@@ -107,7 +108,7 @@ local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean, isLesson
 			Sign = one.Sign,
 			Text = text,
 			TextSize = if text then Look.Small else nil,
-			Color = if one.Text then "Brass" else nil,
+			Color = if one.Text and not isLesson then "Brass" else nil,
 			AnchorPoint = Vector2.new(1, 0),
 			Position = UDim2.new(1, -Look.Margin / 2 - Look.Shadow - x, 0, if shape.Compact then 6 else 12),
 			Size = UDim2.fromOffset(width, size),
@@ -116,11 +117,22 @@ local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean, isLesson
 			end,
 		})
 		tile.Button.Selectable = shape.Gamepad and tile.Button.Selectable
-		KeyCap.new(key, {
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0.5, 0, 1, 9),
-			Parent = tile.Face,
-		})
+		if isLesson then
+			Make("Frame", {
+				Name = "Veil",
+				Size = UDim2.fromScale(1, 1),
+				BackgroundColor3 = "Ebony",
+				BackgroundTransparency = LESSON_SHOWS,
+				ZIndex = 10,
+				Parent = tile.Block,
+			})
+		else
+			KeyCap.new(key, {
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				Position = UDim2.new(0.5, 0, 1, 9),
+				Parent = tile.Face,
+			})
+		end
 		x += width + Look.Gap + 2
 	end
 	return x
@@ -199,13 +211,13 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			row:ClearAllChildren()
 			wide = buttons(row, shape, isNew, isLesson)
 		end
-		local wants = now < todayUntil and TopPlace.Taken == 0
+		local wants = now < todayUntil and TopPlace.Taken == 0 and not isLesson
 		if wants ~= isOpen then
 			isOpen = wants
 			Motion.to(sheet, { Position = if wants then home else away })
 			LeftEdge.Taken = if wants and fromLeft then sheet.Size.Y.Offset + 8 else 0
 		end
-		purseWhole.Visible = now < pawnsUntil and not shape.Compact and not isNew -- there a slip at the top says it
+		purseWhole.Visible = now < pawnsUntil and not shape.Compact and not isNew and not isLesson -- there a slip at the top says it
 		if purseWhole.Visible then
 			-- Beside our buttons, or below them while the strip at the top is in use: it reaches as far as here.
 			purseWhole.Position = if TopPlace.Taken > 0

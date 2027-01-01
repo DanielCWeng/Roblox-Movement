@@ -10,10 +10,17 @@ local Look = require("./Look")
 local spr = require("@game/ReplicatedStorage/Shared/Vendor/Spr")
 local Timeline = require("../../Fx/Timeline")
 
+local BREATHS_PER_SECOND = 1.1
+
 local Motion = {}
 
 function Motion.isReduced(): boolean
 	return GuiService.ReducedMotionEnabled
+end
+
+-- From 0 to 1 and back, a little slower than once a second: what waits to be pressed grows and shrinks by it, all together.
+function Motion.breath(): number
+	return if Motion.isReduced() then 0.5 else 0.5 - 0.5 * math.cos(os.clock() * BREATHS_PER_SECOND * 2 * math.pi)
 end
 
 -- Springs properties to where they belong.

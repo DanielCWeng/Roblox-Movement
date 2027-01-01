@@ -55,10 +55,10 @@ end
 -- The first choice
 Words.Introduction = {
 	Title = "Who do you want to play first?",
-	Later = "You learn them in a minute, and you can change whenever you like.",
-	Good = "Good to start with",
-	Begin = "Begin",
-	JustPlay = "Play without a lesson",
+	Later = "The tutorial takes about a minute. You can switch characters later.",
+	Good = "Good for beginners",
+	Begin = "Start",
+	JustPlay = "Skip the tutorial",
 	Easy = "Easy",
 	Medium = "Medium",
 	Hard = "Hard",
@@ -197,7 +197,7 @@ Words.Reasons = {
 
 -- The strip that says what to do now. {Button}: its key, or its name on touch. Now: once the bar is there.
 Words.FirstSteps = {
-	Combo = "Land one combo: press what lights up",
+	Combo = "Press the buttons that turn red to land a combo on an opponent",
 	Knockout = "Knock out an opponent",
 	Awaken = "Fight to fill your awakening bar",
 	Inside = "Awaken, then press {Awaken} again near an opponent",
@@ -218,20 +218,24 @@ function Words.getEven(name: string): string
 end
 
 -- The first combo: Screens/Coach over the health bar, and the word when one has landed
-function Words.coachLine(nth: number, of: number): string
-	return if nth <= 1 then "Your first combo" elseif nth >= of then "Once more" else `Again, {nth} of {of}`
+function Words.coachLine(nth: number, of: number, touch: boolean): string
+	local goal = if nth <= 1
+		then "to land your first combo"
+		elseif nth >= of then "to land the combo one last time"
+		else `to land the combo again ({nth} of {of})`
+	return if touch then `Tap the red buttons in order {goal}` else `Press these buttons in order {goal}`
 end
 function Words.coachWaits(seconds: number): string
-	return `Combo back in {seconds}`
+	return `You can try the combo again in {seconds} s`
 end
 Words.ComboStamp = "Combo"
 function Words.comboDamage(damage: string): string
 	return `{damage} damage`
 end
 function Words.comboBeats(string: number): string
-	return `Four punches do {string}`
+	return `Four punches only do {string} damage`
 end
-Words.ComboLearnt = "You know it now"
+Words.ComboLearnt = "You've learned this combo"
 
 -- When you knock somebody out
 Words.KnockoutStamp = "K.O.!"
@@ -460,80 +464,121 @@ Words.Previous = "Previous"
 Words.BackIn = "Stop watching"
 
 -- Training
-Words.DummyDoes = "The dummy will"
-Words.Partner = "Spar with a partner"
-Words.StopPartner = "Send away"
-Words.PartnerPlays = "Partner plays"
-Words.ForMe = "For me"
-Words.Show = "Show me"
-Words.TrainingOptions = { NoCooldowns = "No cooldowns", FullMeter = "Full bar", EndlessAwakening = "Stay awakened" }
-Words.TrainingShows = { Frames = "Frame bar", Hitboxes = "Hit areas", Numbers = "Numbers" }
-Words.Together = "Practise together"
-Words.TogetherNote = "Your hits don't count, theirs neither."
+Words.DummyDoes = "What the dummy does"
+Words.Partner = "Fight a practice partner"
+Words.StopPartner = "Stop"
+Words.PartnerPlays = "Your partner plays"
+Words.ForMe = "Training options"
+Words.Show = "Show on screen"
+Words.TrainingOptions = {
+	NoCooldowns = "My skills have no cooldowns",
+	FullMeter = "My awakening bar is always full",
+	EndlessAwakening = "My awakening never ends",
+}
+Words.TrainingShows = {
+	Frames = "The timing of my last two moves",
+	Hitboxes = "The area each move hits",
+	Numbers = "Damage numbers",
+}
+Words.Together = "Practise with another player"
+Words.TogetherNote = "You can't knock each other out."
 Words.LastTwo = { "you", "before" }
 Words.FrameWords = { Startup = "wind-up", Active = "hits", Recovery = "recovery" }
 function Words.frameGain(frames: number): string
-	return if frames >= 0 then `Hit: free {frames} frames before them` else `Hit: free {-frames} frames after them`
+	return if frames >= 0
+		then `If this hits, you can move {frames} frames before your opponent`
+		else `If this hits, your opponent can move {-frames} frames before you`
 end
-Words.FramesEmpty = "Hit the dummy: your last two moves show up here."
-Words.FramesNoHit = "It didn't hit anything."
-Words.Lessons = "Learn it"
-Words.TryIt = "Try it"
+Words.FramesEmpty = "Hit the dummy to see the timing of your last two moves here."
+Words.FramesNoHit = "This move didn't hit anything."
+Words.Lessons = "Tutorials"
+Words.TryIt = "Practise it"
 Words.Stop = "Stop"
-Words.ComboDone = "That's the whole thing."
+Words.ComboDone = "Well done! You landed the whole combo."
 function Words.brokeAt(step: number, of: number): string
-	return `Broke at {step} of {of}`
+	return `The combo ended at step {step} of {of}. Start again.`
 end
-Words.NotYourBay = "Somebody was here first. They say what the dummy does; the rest is yours."
-Words.DuelPartner = "Duel this partner"
-Words.TogetherAsk = "Ask who else is in here"
-Words.TogetherAsked = "Asked. Waiting for them."
-Words.TogetherYes = "You practise together"
+Words.NotYourBay = "Another player was here first, so only they can choose what the dummy does."
+Words.DuelPartner = "Start a duel with this partner"
+Words.TogetherAsk = "Ask the other player to practise with you"
+Words.TogetherAsked = "Waiting for the other player to accept"
+Words.TogetherYes = "You are practising together"
 
--- Lesson
+-- The lesson. Every step: what to press, as "Press X to ...", and under it one line that says what it does or when to use it.
+-- The line about a move is in the character's data. {press} and {key}: see Shared/LessonText
 Words.Learn = "Learn"
 function Words.learn(name: string): string
-	return `Learn {name}`
+	return `Learn to play {name}`
 end
 function Words.newTo(name: string): string
-	return `{name} is new to you. Learn them in a minute?`
+	return `You haven't played {name} before. Do you want to learn how in about a minute?`
 end
-Words.ShowMe = "Show me"
-Words.Skip = "Skip"
-Words.SkipAll = "Skip all"
+Words.ShowMe = "Yes, teach me"
+Words.NotNowLesson = "No thanks"
+Words.Skip = "Skip this step"
+Words.SkipAll = "End the tutorial"
 Words.YourTurn = "Your turn" -- over a partner who is out of breath
-Words.StepDone = "That's it."
-Words.StepGaveUp = "That comes with time."
-Words.EndLesson = "End lesson"
-Words.LessonFirst = "End the lesson first"
-function Words.thatIs(name: string): string
-	return `That's {name}.`
-end
-Words.LessonOver = "Now do it to somebody who hits back."
--- The steps about a move have their sentence in the character's data.
-Words.LessonSteps = {
-	Punch = "Punch the king three times.",
-	Combo = "Stay close, and press what lights up.",
-	Guard = "He hits back. Hold block, or dash away.",
-	Awaken = "Your bar is full. Awaken.",
-} :: { [string]: string }
-Words.LessonHelp = {
-	Punch = "Walk right up to him first.",
-	Skill = "Look at the king and press what lights up.",
-	Combo = "Keep walking at him, and don't wait between two blows.",
-	Guard = "Look at him. A block doesn't cover your back.",
-	Awaken = "It makes you stronger for a while.",
-	Awakened = "Look at the king and press what lights up.",
-} :: { [string]: string }
-Words.LessonWatch = "Watch. Then it's your turn."
-Words.LessonHow = {
-	Hold = "Hold it down",
-	Release = "Now let go",
-	Again = "Press again",
-	Two = "Two buttons, one right after the other",
+Words.EndLesson = "End the tutorial"
+Words.LessonFirst = "End the tutorial first"
+Words.Lesson = {
+	Use = "{Press} {key} to use {move}",
+	UseAgain = "{Press} {key} once more to use {move} again",
+	Hold = "Hold {key} to use {move}",
+	Release = "Let go of {key} now!",
+	Again = "{Press} {key} again now!",
+	After = "{Press} {first}, then {press} {key} to use {move}",
+	AfterQuickly = "{Press} {first}, then quickly {press} {key} to use {move}",
+	ComboTouch = "Tap the red buttons to land a combo",
+	AfterTouch = "Tap the red buttons to use {move}",
+	Watch = "Watch how it's done, then try it yourself.",
+	GaveUp = "No problem, you can practise this later.",
+	Over = "You've finished the tutorial!",
+	Steps = {
+		Combo = "Press these buttons in order to land a combo",
+		Guard = "Hold {key} to block the king's punch",
+		Awaken = "{Press} {key} to awaken",
+	},
+	Notes = {
+		Punch = "Walk right up to him and hit him three times.",
+		Combo = "Stay close to the king and don't pause between the buttons.",
+		Guard = "Keep facing the king, because a block only protects your front.",
+		Awaken = "Your awakening bar is full. You'll be stronger and have new moves for a while.",
+	},
+	Walk = {
+		Mouse = {
+			Say = "Use W A S D to walk to the king",
+			Note = "Hold the right mouse button and move the mouse to look around.",
+		},
+		Gamepad = { Say = "Use the left stick to walk to the king", Note = "Use the right stick to look around." },
+		Touch = {
+			Say = "Drag the red stick to walk to the king",
+			Note = "Drag anywhere on the right side of the screen to look around.",
+		},
+	},
+	Punch = {
+		Mouse = "Left click to punch the king",
+		Gamepad = "Press {key} to punch the king",
+		Touch = "Tap {key} to punch the king",
+	},
+	Praise = { "Nice!", "Great!", "Well done!", "Perfect!", "Good job!" },
+	-- Why the last try came to nothing (server/Modes/LessonTry), and what to do about it
+	Why = {
+		Far = "You were too far away. Walk closer and {press} {key} again.",
+		Aside = "You weren't facing the king. Look at him and {press} {key} again.",
+		Missed = "You missed the king. Stay close to him and {press} {key} again.",
+		Again = "You have to {press} {key} a second time when the prompt tells you to.",
+		Early = "The king didn't hit you in time. {Press} {key} again just before he punches.",
+		Back = "The king hit you from behind. Turn to face him and hold {key} again.",
+		LetGo = "You let go too early. Hold {key} until the bar around it is full.",
+		Late = "You waited too long between two buttons. Start the combo again.",
+		Order = "You pressed the wrong button. Start the combo again.",
+	},
 }
-function Words.firstThen(first: string, second: string): string
-	return `First {first}, then {second}`
+function Words.lessonOver(name: string): string
+	return `You know how to play {name} now. Good luck in your first real fight!`
+end
+function Words.studsAway(studs: number): string
+	return `{studs} studs`
 end
 
 -- Tasks, titles, shop, boards

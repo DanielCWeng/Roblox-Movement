@@ -70,7 +70,12 @@ function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 			button.Button.Position = UDim2.fromOffset(spot.X, spot.Y)
 			buttons[name] = button
 			if SKILLS[name] or name == "Special" then
-				tiles[name] = SkillTile.new({ Name = "Skill", Parent = button.Block }, size, { Button = name })
+				tiles[name] = SkillTile.new({
+					Name = "Skill",
+					AnchorPoint = Vector2.new(0.5, 0.5),
+					Position = UDim2.fromScale(0.5, 0.5),
+					Parent = button.Block,
+				}, size, { Button = name })
 			end
 			button.Button.Parent = root
 			own:Add(button.Button)
@@ -108,8 +113,12 @@ function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 		for _, name in { "M1", "Block", "Awaken" } do
 			buttons[name]:cue(ComboCoach.Lit == name)
 		end
+		for name, button in buttons do
+			button:dim(ComboCoach.isQuiet(name))
+			button.Button.ZIndex = if ComboCoach.Lit == name then 5 else 1
+		end
 		buttons.Awaken.Button.Visible = vitals.Awaken.Ready or vitals.Awaken.DomainReady
-		buttons.Lock.Button.Visible = not Newcomer.isNew()
+		buttons.Lock.Button.Visible = Newcomer.shows("Lock")
 		buttons.Special.Button.Visible = Newcomer.shows("Special")
 		buttons.Lock:light(ShiftLock.isOn())
 		local own = Bodies.mine()

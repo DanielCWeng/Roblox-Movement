@@ -6,10 +6,10 @@
 
 local UserInputService = game:GetService("UserInputService")
 
+local Beacon = require("./Beacon")
 local ClientTypes = require("../../ClientTypes")
 local Look = require("../Kit/Look")
 local Make = require("../Kit/Make")
-local Motion = require("../Kit/Motion")
 local Sign = require("../Kit/Sign")
 local Signs = require("../Signs")
 local Theme = require("../Kit/Theme")
@@ -19,7 +19,8 @@ export type TouchButton = {
 	Button: TextButton,
 	Block: Frame,
 	light: (TouchButton, on: boolean) -> (),
-	cue: (TouchButton, on: boolean) -> (), -- press it now: Shared/ComboCoach
+	cue: (TouchButton, on: boolean) -> (), -- every frame. Press it now: Shared/ComboCoach
+	dim: (TouchButton, on: boolean) -> (), -- it isn't its turn
 	say: (TouchButton, word: string?) -> (), -- for as long as it does something else; nil: its own word
 }
 
@@ -28,7 +29,8 @@ local COLORS: { [string]: string } =
 local SIGNS: { [string]: string } =
 	{ M1 = "Punch", Dash = "Dash", Jump = "Jump", Block = "Block", Lock = "Unlocked", Awaken = "Awaken" }
 
-local CUE_POP = 1.22
+local CUE_SIZE = 1.14
+local DIMMED = 0.3 -- how much one still sees of it
 
 local TouchButton = {}
 TouchButton.__index = TouchButton
@@ -135,13 +137,32 @@ end
 function TouchButton.cue(self: any, on: boolean)
 	if self.Cued ~= on then
 		self.Cued = on
-		self.Color = if on then "Ivory" else COLORS[self.Name]
+		self.Color = if on then "Flag" else COLORS[self.Name]
 		self.Face.BackgroundColor3 = Theme.color(self.Color)
 		self:_sign(SIGNS[self.Name])
-		if on then
-			self.Scale = self.Scale or Make("UIScale", { Parent = self.Block })
-			Motion.pop(self.Scale, CUE_POP)
+		self.Scale = self.Scale or Make("UIScale", { Parent = self.Button })
+		self.Scale.Scale = if on then CUE_SIZE else 1
+		if self.Beacon then
+			self.Beacon:remove()
 		end
+		self.Beacon = if on then Beacon.new(self.Block) else nil
+	elseif self.Beacon then
+		self.Beacon:step()
+	end
+end
+
+function TouchButton.dim(self: any, on: boolean)
+	if on and not self.Veil then
+		self.Veil = Make("Frame", {
+			Name = "Veil",
+			Size = UDim2.fromScale(1, 1),
+			BackgroundColor3 = "Ebony",
+			BackgroundTransparency = DIMMED,
+			ZIndex = 10,
+			Parent = self.Block,
+		})
+	elseif self.Veil then
+		self.Veil.Visible = on
 	end
 end
 

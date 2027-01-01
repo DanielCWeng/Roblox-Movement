@@ -104,12 +104,12 @@ return Types.character({
 	Lesson = {
 		Awakened = "Stampede",
 		Moves = {
-			TheCow = { Say = "Your cow runs over everybody in front of you." },
-			Moo = { Say = "They are too close? This pushes them all away." },
-			TwoKnights = { Say = "Two knights jump at whoever is next to you." },
-			MilkBreak = { Say = "You are hurt? Milk helps. Stay near the bucket.", Hurt = true },
-			HopOn = { Say = "Ride your cow: fast and hard to stop. Again: get off.", Times = 2 },
-			Stampede = { Say = "Seven cows, and you ride in the middle." },
+			TheCow = { Say = "Your cow will run over everyone in front of you." },
+			Moo = { Say = "You'll push away everyone who is standing close to you." },
+			TwoKnights = { Say = "Two knights will jump at opponents on both sides of you." },
+			MilkBreak = { Say = "Stay close to the milk bucket, and it will slowly heal you.", Hurt = true },
+			HopOn = { Say = "You'll ride your cow, which is faster. {Press} {key} again to get off.", Times = 2 },
+			Stampede = { Say = "Seven cows will charge forward, and you'll ride in the middle." },
 		},
 	},
 	Moves = {

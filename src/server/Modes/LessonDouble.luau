@@ -32,7 +32,7 @@ local GUARD = "Block"
 
 local LessonDouble = {}
 
-function LessonDouble.new(learner: Fighter, step: LessonPlan.Step): Double
+function LessonDouble.new(learner: Fighter, king: Fighter, step: LessonPlan.Step): Double
 	local fighter = Fighters.spawn({
 		Character = learner.Character.Id,
 		At = Fighters.feet(learner) * CFrame.new(RULES.DoubleStuds, 0, 0),
@@ -48,7 +48,7 @@ function LessonDouble.new(learner: Fighter, step: LessonPlan.Step): Double
 	local now = os.clock()
 	return {
 		Fighter = fighter,
-		Try = LessonTry.new(step, fighter),
+		Try = LessonTry.new(step, fighter, king),
 		Until = now + (if step.Id == "Combo" then RULES.ShowComboSeconds else RULES.ShowSeconds + (step.Hold or 0)),
 		NextPress = now,
 		LeavesAt = nil,

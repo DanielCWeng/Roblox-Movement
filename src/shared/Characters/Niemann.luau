@@ -63,12 +63,12 @@ return Types.character({
 	Lesson = {
 		Awakened = "Rollercoaster",
 		Moves = {
-			FlickedPawn = { Say = "Hits them from far away. It bounces off walls." },
-			FoldingBoards = { Say = "Look at them, and two boards clap shut on them." },
-			SpeaksForItself = { Say = "Tap them and walk away. The hit comes later." },
-			GrandEntrance = { Say = "Far away? Fly over there with a kick." },
-			NoComment = { Say = "Press it just before they hit you. They hit themselves." },
-			Rollercoaster = { Say = "Ride a roller coaster right over them." },
+			FlickedPawn = { Say = "You'll flick a pawn that hits from far away and bounces off walls." },
+			FoldingBoards = { Say = "Two boards will clap shut on the opponent you are looking at." },
+			SpeaksForItself = { Say = "You'll tap your opponent, and the real hit follows a moment later." },
+			GrandEntrance = { Say = "You'll fly across the board and kick your opponent." },
+			NoComment = { Say = "If your opponent hits you while you hold up the board, they get hit instead." },
+			Rollercoaster = { Say = "You'll ride a roller coaster straight over your opponent." },
 		},
 	},
 	Moves = {

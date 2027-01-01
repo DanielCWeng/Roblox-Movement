@@ -94,12 +94,16 @@ return Types.character({
 	Lesson = {
 		Awakened = "KingWalksOn",
 		Moves = {
-			LongLine = { Say = "Three blasts in a line in front of you." },
-			FiveDeep = { Say = "Hold it and count. Let go, and you hit that often.", Hold = 1.4 },
-			EyesClosed = { Say = "Press it just before they hit you. You hit first." },
-			KingGoes = { Say = "A king walks to them. Press again, and you are there.", Again = 0.9 },
-			ThreeAhead = { Say = "Mark them. Three moves later the floor blows up.", King = "Busy", Wait = 3 },
-			KingWalksOn = { Say = "A giant king of light walks right over them." },
+			LongLine = { Say = "Three blasts will go off in a line in front of you." },
+			FiveDeep = { Say = "The longer you hold it, the more often you hit when you let go.", Hold = 1.4 },
+			EyesClosed = { Say = "If your opponent hits you while your eyes are closed, you'll hit them first." },
+			KingGoes = { Say = "A king will walk to your opponent. {Press} {key} again to jump to him.", Again = 0.9 },
+			ThreeAhead = {
+				Say = "Once your opponent has made three moves, the floor under them blows up.",
+				King = "Busy",
+				Wait = 3,
+			},
+			KingWalksOn = { Say = "A giant king will walk forward and run over everyone in front of you." },
 		},
 	},
 	Moves = {

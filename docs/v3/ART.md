@@ -195,13 +195,13 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 | 9 | K.O. list | Four lines (two on phones), 6 s each: who, with what, whom. Bottom left with a keyboard or gamepad, top left on touch, where the thumb is below |
 | 10 | Announcements | One at a time, 1.6 s, never while you are being hit |
 | 11 | Name plate, badge, damage | Health of others only in fights within 60 studs. Damage numbers on your hits only, added up per combo |
-| 2b | Coach | Over the health bar, in the first fights with a character: the first combo as squares. Landed: Mint. Next: a brass frame. Press now: the frame Ivory and thick, its key Brass, and the button itself Ivory; both jump once. White means "now" and is used for nothing else down there. Nothing lies on it: statuses stand to its right, a refusal and what somebody says above it |
+| 2b | Coach | Over the health bar, in the first fights with a character: the first combo as squares. Landed: Mint. Next: a brass frame. Press now: the picture of the button and the button itself are Flag red and breathe (`Kit/BigKey`, `Shared/Beacon`); the button also gets a frame and an arrow. This red means "press this" and is used for nothing else down there. It grows and shrinks, it doesn't flash. Nothing lies on it: statuses stand to its right, a refusal and what somebody says above it |
 | 12 | Reticle | Small open square, only with the lock on or on gamepad; closes when a punch would reach |
 
 The top left corner belongs to Roblox (menu button, chat): nothing of ours goes there.
 
 **Who may be where.** One place for each kind of thing, so that nothing ever lies on something else:
-- *Top middle* (`Shared/TopPlace`): one strip at a time: the duel's score, the frame bar, a combo being tried, the lesson (meanwhile the buttons beside it are signs without words), on phones a duel request. On an upright phone it lies under the three buttons. Toasts and today's tasks give way to it.
+- *Top middle* (`Shared/TopPlace`): one strip at a time: the duel's score, the frame bar, a combo being tried, on phones a duel request. On an upright phone it lies under the three buttons. Toasts and today's tasks give way to it.
 - *Right edge*: today's tasks, toasts. *Left edge*: a duel request (computer), K.O. list.
 - *A menu* takes the right 60 % (two thirds on a phone held sideways, all of an upright one) and the HUD moves to what is left, smaller. On phones the HUD goes, and the column that is left at the side carries toasts and subtitles.
 - *A card in the middle* (K.O., result of a duel, trouble) has the picture to itself: HUD, touch buttons and tiles go, the mouse is free.

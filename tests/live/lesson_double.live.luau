@@ -29,7 +29,7 @@ return function(T)
 				stage:advance(0.5)
 				local late = {}
 				for index, step in LessonPlan.of(Roster.All[id]) do
-					if step.Id == "Awaken" or (STEP and STEP ~= index) then
+					if step.Id == "Awaken" or step.Id == "Walk" or (STEP and STEP ~= index) then
 						continue
 					end
 					local learner = arena:fighter(id, -4, 16)
@@ -39,7 +39,7 @@ return function(T)
 						arena.fighters.setArena(learner, "Lesson")
 						learner.Team = "Learner"
 						king = King.new("Lesson", Vector3.zero, CFrame.new(0, 0, 0), learner, own)
-						double = Double.new(learner, own)
+						double = Double.new(learner, king.Fighter, own)
 						King.order(king, double.Fighter, own)
 					end)
 					local connection = arena:run(function()

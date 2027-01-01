@@ -80,12 +80,17 @@ return Types.character({
 	Lesson = {
 		Awakened = "EverybodyEats",
 		Moves = {
-			Peck = { Say = "Peck, peck, peck. It holds them, so go on punching." },
-			KnockThemOver = { Say = "One wing all around you. Good when they are close." },
-			Mess = { Say = "Bread on the floor. Whoever runs over it falls.", King = "Run", Studs = 18, Counts = "Hit" },
-			TakeOff = { Say = "Fly up and come down on their head." },
-			Strut = { Say = "They hit you? Walk through it. Nothing can touch you.", King = "Strike" },
-			EverybodyEats = { Say = "Look at them, and all your friends come to eat." },
+			Peck = { Say = "You'll peck your opponent five times, and you can keep punching afterwards." },
+			KnockThemOver = { Say = "You'll swing your wing and hit everyone who is standing around you." },
+			Mess = {
+				Say = "You'll drop bread on the floor. Opponents who run over it will fall down.",
+				King = "Run",
+				Studs = 18,
+				Counts = "Hit",
+			},
+			TakeOff = { Say = "You'll fly up and come down on your opponent's head." },
+			Strut = { Say = "For a moment, nothing your opponent does can hurt you.", King = "Strike" },
+			EverybodyEats = { Say = "Your whole flock will attack the opponent you are looking at." },
 		},
 	},
 	Moves = {

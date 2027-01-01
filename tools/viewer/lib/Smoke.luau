@@ -58,21 +58,28 @@ local function referee(
 	local awakenings, domains, bays = find("Fight.Awakenings"), find("Fight.Domains"), find("Modes.Bays")
 	local home = find("Shared.Config").Place.Training.Bays[1].At
 	local CFrame = roblox.CFrame
-	find("Events").KnockedOut:Connect(function()
+	local function say(text: string)
+		print(string.format("  %5.1f s  %s", world.time, text))
+	end
+	find("Events").KnockedOut:Connect(function(victim)
 		seen.Knockouts += 1
+		say(`{victim.Character.Id} is knocked out`)
 	end)
 	local known: { [any]: boolean } = {} -- domains that have been counted
-	local returning: { [any]: number? } = {} -- owners of one that was opened in a bay, by their seconds outside it
+	local returning: { [any]: boolean? } = {} -- owners of one that was opened in the bay
 
 	local function look(fighter: any)
 		local domain = domains.of(fighter)
 		if domain and domain.Owner == fighter and not known[domain] then
 			known[domain] = true
 			seen.Domains += 1
+			local where = ""
 			if fighter.Training.FullMeter then
 				seen.BayDomains += 1
-				returning[fighter] = 0
+				returning[fighter] = true
+				where = ", in the bay"
 			end
+			say(`{fighter.Character.Id} opens a domain on {#domain.Inside}{where}`)
 		elseif not domain and returning[fighter] and fighter.Arena == "Town" then
 			returning[fighter] = nil
 			if bays.of(fighter) == 1 and awakenings.isAwake(fighter) then

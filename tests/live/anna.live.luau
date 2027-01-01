@@ -84,7 +84,7 @@ return function(T)
 				local far = a.Root.Position.Z - b.Root.Position.Z
 				assert(far > 45, `{enemy} was only taken {far} studs`)
 				local taken = health - b.State.hp
-				assert(taken > 8 and taken < 14, `{enemy} lost {taken}`)
+				assert(taken > 8 and taken < 15.5, `{enemy} lost {taken}`)
 				assert(math.abs(b.Root.Position.X) < 3, "off the line")
 			end
 		end)

@@ -1,10 +1,10 @@
 --[[
-	Which writing got smaller than it was meant to be, or doesn't fit at all: the page of every character, both kits, every
-	row opened, and the book of moves. Kit/Write shrinks a line that is too long, so a picture alone hides it.
+	Which writing got smaller than it was meant to be, or doesn't fit at all: the page of every character, both kits, the
+	longest text open. Kit/Write shrinks a line that is too long, so a picture alone hides it.
 
 		tools/viewer/viewer run tests/screens/fits.luau --device 1280x720,phone
 
-	--only   ids of characters
+	--only   ids of characters. Three at a time: later on somebody in the street joins in, and in a fight the page closes.
 	--out    a folder for one picture of every kit, with its longest text open
 ]]
 
@@ -61,6 +61,12 @@ local function longest(character: any, awakened: boolean): string
 	return name
 end
 
+-- Pushes the list until this row is its first.
+local function toTop(gui: any, name: string)
+	local row = gui:FindFirstChild(name, true)
+	row.Parent.CanvasPosition += row.AbsolutePosition - row.Parent.AbsolutePosition
+end
+
 return function(Stage, args)
 	local only = args:list("only", Roster.Ids)
 	local folder = args:text("out", "")
@@ -72,20 +78,24 @@ return function(Stage, args)
 		stage:advance(8) -- the greetings at the edge are gone
 		for _, id in only do
 			for _, awakened in { false, true } do
+				visit:reset()
+				stage:advance(0.3)
 				visit:run(function(game)
-					game.Pages.close()
 					game.Pages.open("Characters", id)
 				end)
-				stage:advance(0.8)
+				stage:advance(0.6)
+				local open = `Move{longest(Roster.All[id], awakened)}`
+				local gui = visit.Player.client:service("Players").LocalPlayer.PlayerGui
 				if awakened then
 					visit:click("KitAwakened")
-					stage:advance(0.2)
+					stage:advance(0.3)
 				end
-				local open = `Move{longest(Roster.All[id], awakened)}`
+				toTop(gui, open)
+				stage:advance(0.1)
 				visit:click(open)
-				stage:advance(0.3)
+				stage:advance(0.1)
 				local seen: { [string]: boolean } = {}
-				check(visit.Player.client:service("Players").LocalPlayer.PlayerGui, function(problem)
+				check(gui, function(problem)
 					if not seen[problem] then
 						seen[problem] = true
 						total += 1
@@ -93,10 +103,7 @@ return function(Stage, args)
 					end
 				end)
 				if folder ~= "" then
-					-- The open row at the top of the list
-					local gui = visit.Player.client:service("Players").LocalPlayer.PlayerGui
-					local row = gui:FindFirstChild(open, true)
-					row.Parent.CanvasPosition += row.AbsolutePosition - row.Parent.AbsolutePosition
+					toTop(gui, open)
 					stage:advance(0.1)
 					local kit = if awakened then "Awakened" else "Normal"
 					stage:still(

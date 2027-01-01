@@ -21,7 +21,7 @@ return Types.character({
 	},
 	Passive = {
 		Name = "One Against All",
-		Hint = "You have a score instead of a bar: 1 point for knocking an opponent down and 2 points for a K.O. With 6 points you can awaken. Domains also do nothing to you for the first 12 seconds.",
+		Hint = "You have a score instead of an awakening bar: 1 point for knocking an opponent down and 2 points for a K.O. With 6 points you can awaken. Domains also do nothing to you for the first 12 seconds.",
 		Params = {
 			PointsToAwaken = 6,
 			KnockdownPoints = 1,

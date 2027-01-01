@@ -142,6 +142,7 @@ function NextStep.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 	local text = Write.fit(face, "", 12, {
 		Name = "Goal",
 		TextSize = if shape.Compact then Look.Small else Look.Big,
+		TextWrapped = true, -- a long one takes two lines before it gets small
 		Position = UDim2.fromOffset(HIGH + 2, 0),
 		Size = UDim2.new(1, -HIGH - 50, 1, 0),
 	})

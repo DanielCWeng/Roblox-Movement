@@ -161,7 +161,7 @@ Game.Tasks = {
 	{ Id = "Characters", Text = "Get a K.O. with 3 different characters", Goal = 3 },
 	{ Id = "Strings", Text = "Land all 4 punches in a row 20 times", Goal = 20 },
 	{ Id = "Awakenings", Text = "Awaken 4 times", Goal = 4 },
-	{ Id = "Express", Text = "Knock an opponent in front of the Rook Express", Goal = 1 },
+	{ Id = "Express", Text = "Make the Rook Express hit an opponent", Goal = 1 },
 	{ Id = "Streak", Text = "Get 4 K.O.s without being knocked out", Goal = 4 },
 }
 Game.TasksPerDay = 3

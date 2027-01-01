@@ -9,6 +9,7 @@ Draft 10 with what the long tests found.
 **Repaired**
 
 - Crown Taker's cord holds on the four lamps over the Board. They were hung there for her, and she could never catch one.
+- If the other one gets away while you are opening a domain, you are back in the street at once. For two seconds it used to be lit as if you were inside.
 
 ## Draft 10, 1 January 2027
 

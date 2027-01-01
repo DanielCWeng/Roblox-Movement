@@ -23,6 +23,7 @@ type Room = {
 	Folder: Folder,
 	Maid: ClientTypes.Maid,
 	Entered: boolean,
+	Stands: boolean, -- the server has said so. A scene goes in by the clock, and may be there before it hears that nothing opens
 	Shell: { Maid: ClientTypes.Maid, Struck: ((number) -> ())?, Two: TwoShells.Shells? }?,
 	Sides: { (number) -> () }?, -- a clash: both halves want to know where the seam is
 	Two: TwoShells.Shells?, -- a clash: the roof and the seam
@@ -107,6 +108,7 @@ local function roomOf(slot: number): Room
 			Folder = folder,
 			Maid = Trove.new() :: any,
 			Entered = false,
+			Stands = false,
 			Shell = nil,
 			Sides = nil,
 			Closing = false,
@@ -181,10 +183,11 @@ function Interior.enter(slot: number)
 	end
 end
 
--- The world inside isn't for us: the gesture came to nothing, or it took only others along. A cover stays.
+-- The world inside isn't for us: the gesture came to nothing, even if we have gone in already, or it took only others along.
+-- A cover stays.
 function Interior.drop(slot: number)
 	local room = rooms[slot]
-	if not room or room.Entered then
+	if not room or (room.Entered and room.Stands) then
 		return
 	elseif room.Shell then
 		room.Maid:Clean()
@@ -222,6 +225,7 @@ end
 function Interior.opened(message: any)
 	if isIn(message) then
 		Interior.prepare(message.Slot, message.Character)
+		roomOf(message.Slot).Stands = true
 	else
 		Interior.cover(message.Slot, message.Character, message.Shell)
 	end
@@ -290,6 +294,7 @@ end
 -- Two worlds in one room, each behind its owner. seam: studs from the middle towards the second owner.
 function Interior.clash(slot: number, characters: { string }, seam: number, endsAt: number)
 	local room = roomOf(slot)
+	room.Stands = true
 	if not room.Sides then
 		room.Maid:Clean()
 		room.Folder:ClearAllChildren()

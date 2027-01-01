@@ -1,5 +1,8 @@
 -- Domains, the clash, the Double King Walk and Fischer's way in, on the real server code.
+local roblox = require("@lune/roblox")
+
 local Arena = require("./Arena")
+local Cast = require("../../tools/viewer/lib/Cast")
 
 return function(T)
 	local arena = Arena.new()
@@ -254,6 +257,33 @@ return function(T)
 			arena:frames(20)
 			T.eq(fischer.Arena, "Domain1")
 			T.eq(domains.of(fischer):Affects(fischer), 0)
+		end)
+
+		T.it("the other one gets away: whoever opened it is back in the light of the street at once", function()
+			clear()
+			local watcher = arena.stage:player()
+			local lighting = watcher.client:service("Lighting")
+			local screen, rooms = arena.stage:module(watcher, "ScenePlayer"), arena.stage:module(watcher, "Interior")
+			for _, id in { "Gotham", "Magnus", "Hikaru" } do -- by day and by night
+				local owner = Cast.find(arena.stage):become(watcher, id, roblox.CFrame.new(0, 0, 0))
+				local other = arena:fighter("Witty", 0, -8, owner.Root.Position)
+				arena:frames(60)
+				local before = lighting.ClockTime
+				awake(owner)
+				arena:frames(10)
+				T.eq(arena:cast(owner, "Domain", other), true, id)
+				untilTrue(`{id}'s gesture`, 2, screen.isPlaying)
+				arena:run(function()
+					arena.fighters.remove(other)
+				end)
+				untilTrue(`the end of {id}'s gesture`, 4, function()
+					return not screen.isPlaying()
+				end)
+				arena:frames(6)
+				T.eq(lighting.ClockTime, before, `{id}: the time of day`)
+				T.eq(#rooms.standing(), 0, `{id}: rooms on the screen`)
+			end
+			clear()
 		end)
 
 		T.it("nothing went wrong on the way", function()

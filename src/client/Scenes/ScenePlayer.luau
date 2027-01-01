@@ -347,8 +347,8 @@ end
 function ScenePlayer.stop(id: number)
 	local scene = playing[id]
 	if scene then
-		if scene.Slot and not scene.Entered then
-			Interior.drop(scene.Slot)
+		if scene.Slot then
+			Interior.drop(scene.Slot) -- unless it stands: then this is only the end of its scene
 		end
 		finish(scene)
 	end

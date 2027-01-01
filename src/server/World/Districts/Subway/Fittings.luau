@@ -81,7 +81,8 @@ local makers: { [string]: (Bench, Thing, string) -> () } = {
 	Luggage = function(wall, _, id)
 		local own = wall:at(0, 0, -1.8):breakable({ Id = id, Strength = 1, Flimsy = true, Look = "Wood" })
 		Stationery.matchbox(own, 5, 3, 3.4, "Felt-", "AWAY")
-		own:at(-0.4, 3, 0, -18):stand(3.6, 2, 2.6, 0, 0, 0, "Flag--", { Material = Enum.Material.SmoothPlastic })
+		own:at(-0.4, 3, 0, -18)
+			:stand(3.6, 2, 2.6, 0, 0, 0, "Flag--", { Material = Enum.Material.SmoothPlastic, Drawn = true })
 	end,
 }
 

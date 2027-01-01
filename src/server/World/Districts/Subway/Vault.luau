@@ -90,11 +90,13 @@ end
 local function column(bench: Bench)
 	local wide = COLUMN.Width
 	bench:stand(wide + 2, 1.4, wide + 2, 0, 0, 0, "Walnut-", { Shadow = false })
-	bench:stand(wide - 1, COLUMN.Height - 1.4, wide - 1, 0, 1.4, 0, "Ivory-", TILED)
+	bench:stand(wide - 1, TILES, wide - 1, 0, 1.4, 0, "Ivory-", TILED) -- behind the tiles
+	-- As wide as the tiles under it: no lip for feet.
+	bench:stand(wide, COLUMN.Height - 1.4 - TILES, wide, 0, 1.4 + TILES, 0, "Ivory-", TILED)
 	local face = bench:brittle({ Look = "Stone", Backed = true })
 	face:stand(wide, TILES, wide, 0, 1.4, 0, "Felt", TILED)
 	bench:stand(wide + 0.6, 0.8, wide + 0.6, 0, 1.4 + TILES, 0, "Brass", DRAWN)
-	bench:stand(wide - 0.4, 1.2, wide - 0.4, 0, 24, 0, "Lamp", GLOW)
+	bench:stand(wide + 0.4, 1.2, wide + 0.4, 0, 24, 0, "Lamp", GLOW)
 	bench:stand(wide + 1.6, 3, wide + 1.6, 0, COLUMN.Height - 3, 0, "Walnut-", DRAWN)
 	-- What makes a row of posts an arcade: a beam as heavy as the post, under the one that runs through.
 	bench:stand(SADDLE, 3.4, wide - 1, 0, COLUMN.Height, 0, "Walnut-", DRAWN)

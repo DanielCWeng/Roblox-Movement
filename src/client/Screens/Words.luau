@@ -264,7 +264,6 @@ Words.LastWords = {
 }
 Words.Again = "Fight again"
 Words.GetEven = "Get revenge"
-Words.Change = "Change character"
 Words.Watch = "Watch"
 
 -- Signs and bubbles in the world

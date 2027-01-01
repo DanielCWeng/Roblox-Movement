@@ -120,7 +120,7 @@ function Fake.knockout(now: number)
 			{ Name = "Punches", Damage = 24 },
 			{ Name = "Counter-Gambit", Damage = 22 },
 		},
-		Tip = "You had 8 s on your clock. Dash while you're down.",
+		Tip = "You still had 8 s on your clock. Dash while you are knocked down to get up at once.",
 	}
 end
 

@@ -48,22 +48,8 @@ function Cast:feet(fighter: any): any
 	return root * CFrame.new(0, -height, 0)
 end
 
--- Past the title and "Who do you want to play first?": nobody is there to answer it.
-local function play(self: any, player: any)
-	local sessions = self.stage:module("server", "Modes.Sessions")
-	if sessions then
-		self:onServer(function()
-			local session = sessions.of(player.client.serverPlayer)
-			if session and session.Phase ~= "Playing" then
-				sessions.setPhase(session, "Playing")
-			end
-		end)
-	end
-end
-
 -- The player's fighter, as this character. Without one it stays who it is.
 function Cast:become(player: any, character: string?, at: any?): any
-	play(self, player)
 	local current = self:of(player)
 	if current and not at and (character == nil or current.Character.Id == character) then
 		return current

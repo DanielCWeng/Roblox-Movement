@@ -166,7 +166,6 @@ function Smoke.run(options: any): { string }
 		clientFps = options.fps,
 		studio = options.studio == true,
 		echo = options.echo,
-		title = not options.empty,
 		set = if options.empty then { "Place.Empty=true" } else nil,
 	}).world
 	local clients = {}

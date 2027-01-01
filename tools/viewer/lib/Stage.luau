@@ -126,6 +126,7 @@ function Stage.new(options: { [string]: any }?): any
 	local set = table.clone(o.set or {})
 	if not o.title then
 		table.insert(set, "Game.Join.TitleSeconds=0")
+		table.insert(set, "Game.Introduction.IsOn=false")
 	end
 	local unused = tune(world, set)
 	if o.idle then

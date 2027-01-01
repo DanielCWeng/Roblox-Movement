@@ -24,6 +24,7 @@ Game.Join = {
 }
 
 Game.Introduction = {
+	IsOn = true, -- off: after the title straight into the town, as whoever they would have been
 	-- Marked in the first choice. By how clear their buttons are and by how a beginner does with them on the bench
 	-- (tests/stress/mashing); why these: docs/v3/GAME.md, section 3.
 	GoodToStart = { "Gotham", "Magnus", "Anna" },

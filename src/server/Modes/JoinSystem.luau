@@ -46,7 +46,11 @@ end
 
 -- After the title: who do you want to play first? The answer is TutorialSystem's. Their board goes ahead meanwhile.
 local function introduce(session: Session)
-	if session.Phase == "Title" then
+	if session.Phase ~= "Title" then
+		return
+	elseif not Game.Introduction.IsOn then
+		play(session)
+	else
 		Sessions.setPhase(session, "Introduction")
 		Lesson.prepare(session.Player)
 	end

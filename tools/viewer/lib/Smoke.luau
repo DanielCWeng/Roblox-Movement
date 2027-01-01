@@ -39,7 +39,7 @@ local DIRECTIONS = { "W", "A", "S", "D" }
 
 local REFEREE_EVERY = 1.2 -- seconds
 local APART = 24 -- studs: farther than this and they are put in front of each other
-local CHANGES, FILLS, WEAKENS, CALLS = 0.06, 0.35, 0.2, 0.5 -- how likely each time
+local CHANGES, FILLS, WEAKENS, CALLS = 0.06, 0.35, 0.4, 0.5 -- how likely each time
 local LITTLE = 15 -- health
 
 -- Returns what happens at each whistle. `press` is called with a player's name and a key they should press.
@@ -147,7 +147,7 @@ local function referee(
 end
 
 --[[
-	options: project, seconds, seed, ping, jitter, loss, players (how many), studio (developer tools on), characters (ids the
+	options: project, seconds, seed, ping, jitter, loss, players (how many), fps, studio (developer tools on), characters (ids the
 	referee hands out), bay (the first player practises). Returns the errors as text, the world, and what the referee has
 	seen: knockouts, domains, how many of those were opened in the bay and ended there with the awakening still on, and how
 	often it found somebody in a scene.
@@ -165,7 +165,7 @@ function Smoke.run(options: any): { string }
 	world:start()
 	local clients = {}
 	for i = 1, options.players or 2 do
-		clients[i] = world:join({ name = "Player" .. i })
+		clients[i] = world:join({ name = "Player" .. i, fps = options.fps })
 	end
 	world:advance(1)
 	local seen = { Knockouts = 0, Scenes = 0, Domains = 0, BayDomains = 0, BayReturns = 0 }

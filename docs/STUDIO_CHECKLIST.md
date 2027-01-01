@@ -6,7 +6,7 @@ the new things come first, and steps 4 to 8 matter most. Ten minutes are for the
 
 **Before you start**
 
-1. Open `ChessShenanigans_Draft10.rbxl` in Roblox Studio and put headphones on.
+1. Open `ChessShenanigans_Draft10b.rbxl` in Roblox Studio and put headphones on.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
 
@@ -77,6 +77,8 @@ Say nothing while they play. Nothing is saved in Studio, so every time you press
 
 - **A scene and a world.** Fight until the bar says MAX, press G, then G again next to somebody. Does the game stop for a moment when the scene begins? Did you
   understand the rule of that world without being told?
+- **New in 10b:** as Crown Taker swing (the long one) over the Board: the cord now holds on to the four lamps. Then open a domain and let the partner run away
+  before it closes: you should be back in the street at once, in its normal light. With two players, or the partner set to move.
 - **The Rook Express:** wait at the rails (a sign over the stops counts), jump on its roof and ride. Then knock over the House of Cards.
 - **Night Magician:** press 4 while the partner looks at you. Is one second held too long?
 - **Cow and Company:** ride (R), get off in front of the partner (R) and punch. Does riding feel like a cow or like ice?

@@ -5,7 +5,8 @@
 local clips = {}
 for _, module in script:GetChildren() do
 	if module:IsA("ModuleScript") then
-		clips[module.Name] = (require)(module)
+		local clip = (require)(module)
+		clips[clip.Name] = clip
 	end
 end
 return clips

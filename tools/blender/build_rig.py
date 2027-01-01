@@ -78,6 +78,13 @@ def shape(kind, size):
             rims = [e for e in form.edges if sum(len(f.verts) > 4 for f in e.link_faces) == 1]
             bmesh.ops.bevel(form, geom=rims, offset=ROUND, segments=3, profile=0.5, affect="EDGES")
         round_faces = [f for f in form.faces if len(f.verts) == 4]
+    elif kind == "Wedge":
+        # High at the back, down to nothing at the front.
+        sides = [[form.verts.new((s * x / 2, h * y / 2, d * z / 2)) for h, d in ((-1, -1), (-1, 1), (1, 1))] for s in (-1, 1)]
+        bmesh.ops.contextual_create(form, geom=sides[0])
+        bmesh.ops.contextual_create(form, geom=sides[1])
+        bmesh.ops.bridge_loops(form, edges=form.edges[:])
+        bmesh.ops.recalc_face_normals(form, faces=form.faces)
     else:
         bmesh.ops.create_cube(form, size=1)
         bmesh.ops.scale(form, vec=(x, y, z), verts=form.verts)
@@ -169,7 +176,6 @@ def build_armature(joints):
         bone.lock_rotation = (False, hinge, hinge)
     armature.display_type = "STICK"
     body.show_in_front = True
-    body["Character"] = "Polgar"
     return body
 
 
@@ -295,9 +301,9 @@ def bake(body, rest, poses):
                 path, values = "rotation_euler", e
             for i, value in enumerate(values):
                 curves.setdefault((name, path, i), []).append((frame_number, value))
-            if name == "Root":
-                for i, value in enumerate(basis.translation):
-                    curves.setdefault((name, "location", i), []).append((frame_number, value))
+            # Also where it is 0: a channel without a key keeps what the action before it left there.
+            for i, value in enumerate(basis.translation):
+                curves.setdefault((name, "location", i), []).append((frame_number, value))
     action = body.animation_data.action
     for (name, path, i), points in curves.items():
         if all(abs(v - points[0][1]) < 1e-6 for _, v in points):
@@ -314,9 +320,12 @@ def pose_bone_basis(bone, moved, holds):
     """What has to be written into the channels of a bone so that it ends up `moved` from its rest."""
     wanted = moved @ bone.matrix_local
     parent = holds @ bone.matrix_local
+    basis = parent.inverted() @ wanted
     if not bone.use_inherit_rotation:
-        parent = Matrix.Translation(parent.translation) @ bone.matrix_local.to_quaternion().to_matrix().to_4x4()
-    return parent.inverted() @ wanted
+        # It turns on its own, but its offset still goes in the directions of its parent.
+        turn = bone.matrix_local.to_3x3().inverted() @ wanted.to_3x3()
+        basis = Matrix.Translation(basis.translation) @ turn.to_4x4()
+    return basis
 
 
 # ----------------------------------------------------------------------------------------------------------------- scene
@@ -390,7 +399,8 @@ def main():
     build_opponent(data, limbs)
     add_goals(body)
     add_actions(data, body)
-    gamerig.assign(body, bpy.data.actions["M1_1" + gamerig.OLD])
+    first = "M1_1" if "M1_1" in data["Animations"] else min(data["Animations"])
+    gamerig.assign(body, bpy.data.actions[first + gamerig.OLD])
     bpy.context.scene.frame_set(0)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(target), compress=True)
     print("wrote", target, len(bpy.data.actions), "actions")

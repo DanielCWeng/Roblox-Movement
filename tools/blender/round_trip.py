@@ -19,6 +19,7 @@ import gamerig  # noqa: E402
 
 DEGREES, STUDS = 0.15, 0.002  # as far apart as two readings of the same pose may be: near 90 degrees Blender counts coarsely
 GOAL_DEGREES, GOAL_STUDS = 1, 0.002  # and the same pose with its feet on goals
+KNEES = ("LeftKnee", "RightKnee")
 
 
 def turn(joint):
@@ -37,6 +38,11 @@ def apart(a, b):
     return min(degrees, 360 - degrees), studs
 
 
+def wrong_way(pose):
+    """How far a knee is bent forwards. On goals it can't be: it comes back bent as far the right way, twice that apart."""
+    return max(0, *(pose[knee][0] for knee in KNEES))
+
+
 def main():
     arguments = gamerig.script_arguments()
     with open(arguments[0]) as file:
@@ -51,9 +57,10 @@ def main():
 
         copy = gamerig.start_from(body, old, "Trial", range(gamerig.frames_of(old) + 1))
         off = [apart(p, q) for p, q in zip(gamerig.sample(body, copy), poses)]
+        knees = max(wrong_way(p) for p in poses)
         bpy.data.actions.remove(copy)
         goal_degrees, goal_studs = max(g[0] for g in off), max(g[1] for g in off)
-        followed = goal_degrees < GOAL_DEGREES and goal_studs < GOAL_STUDS
+        followed = goal_degrees < GOAL_DEGREES + 2 * knees and goal_studs < GOAL_STUDS
         good = good and fine and followed
         print(
             "%-16s %3d frames  out and back: %s %.3f deg %.4f studs   feet on goals: %s %.2f deg %.4f studs"

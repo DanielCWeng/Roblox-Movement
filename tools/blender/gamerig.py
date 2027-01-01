@@ -174,8 +174,7 @@ def goals_on(body, share, frame):
 def key(body, name, frame):
     """A key on everything a control can do."""
     bone = body.pose.bones[name]
-    if name in TRUNK[:1] or name.endswith("Goal"):
-        bone.keyframe_insert("location", frame=frame)
+    bone.keyframe_insert("location", frame=frame)
     quaternion = bone.rotation_mode == "QUATERNION"
     bone.keyframe_insert("rotation_quaternion" if quaternion else "rotation_euler", frame=frame)
 

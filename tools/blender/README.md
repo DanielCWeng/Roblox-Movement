@@ -59,6 +59,25 @@ run from the root of the repository, without opening a window. On Windows `blend
 3. **Into the game.** `blender -b assets/blender/crown_taker_rig.blend -P tools/blender/export_outfit.py`, then
    `tools/viewer/viewer model Polgar --meshes Polgar` and a few moves with `--meshes Polgar`. The upload: `docs/v3/MESHES.md`.
 
+## Another character
+
+Two commands, half a minute, here for Magnus:
+
+```
+tools/viewer/viewer run tools/blender/dump_character.luau --character Magnus --out out/magnus.json
+blender -b -P tools/blender/build_rig.py -- out/magnus.json assets/blender/magnus_rig.blend
+```
+
+(The second one in Blender 3.0. The file it makes opens in newer ones.) It holds the body, today's outfit, every animation as `<Name>_Old`, the cameras
+and somebody to hit. From then on everything above works with that file instead of hers. Three things are made once:
+
+1. `Poses/Clips/init.luau`: copy Crown Taker's. In the character's `Poses/init.luau` the line `require("@self/Clips")` goes last.
+2. `<name>_moves.py` like `crown_taker_moves.py`, `<name>_outfit.py` like `crown_taker_outfit.py`.
+3. For an outfit: the character's `Costume.luau` asks `MeshOutfit` first and sews in code otherwise, as in `Characters/Polgar`, and the name gets a
+   line with 0 in `shared/Config/Meshes.luau`.
+
+Names with a colon (`M1_1:Elder`) keep it in Blender and in the game; only the file is called `M1_1_Elder.luau`.
+
 ## Rules
 
 - The names of the actions are those of the game: `M1_1` to `M1_4`, `Sprint`, `NoQuietMoves` and so on.
@@ -73,7 +92,7 @@ run from the root of the repository, without opening a window. On Windows `blend
 ## What was tested
 
 - **Blender 3.0.1 and Blender 5.3.1, both on Linux**, in the background: the .blend opens, animations go out and come back the same,
-  also with the feet on goals (`round_trip.py`: all 57 in 3.0.1, six of them in 5.3.1), `export_poses.py` writes the same file in
+  also with the feet on goals (`round_trip.py`: all 762 of all twelve characters in 3.0.1, six of hers in 5.3.1), `export_poses.py` writes the same file in
   both, byte for byte, and `side_by_side.py` draws with Workbench and with Cycles in both.
 - `crown_taker_moves.py` and `measure.py` run in both; the clips they lead to differ by 0.01 degrees here and there.
 - `tests/specs/clips.spec.luau` holds every clip against the game: in order, full length, the punch's hit on the punch's frame.

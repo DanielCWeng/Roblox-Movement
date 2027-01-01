@@ -7,6 +7,7 @@ Writes actions as poses the game plays: one file for each, in src/client/Charact
 
 Every frame is read as Blender shows it, whatever makes the bones move: keys, goals, constraints. Frames that lie on a straight
 line between their neighbours are left out again. The scene of the .blend file is not changed.
+A name like M1_1:Elder becomes the file M1_1_Elder, because Windows allows no colon; the clip inside keeps its name.
 """
 
 import argparse
@@ -105,7 +106,7 @@ def main():
         name = given.name or wanted
         poses = gamerig.sample(body, action)
         text, count = luau(action, name, poses, os.path.basename(bpy.data.filepath))
-        path = os.path.join(folder, name + ".luau")
+        path = os.path.join(folder, name.replace(":", "_") + ".luau")
         with open(path, "w", encoding="utf-8", newline="\n") as file:
             file.write(text)
         contact = gamerig.contact_of(action)

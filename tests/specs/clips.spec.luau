@@ -36,7 +36,7 @@ return function(T)
 				local clip = require("../../" .. folderOf(id) .. "/" .. name)
 
 				T.it(name .. " runs from its first frame to its last", function()
-					T.eq(clip.Name, name)
+					T.eq(clip.Name:gsub(":", "_"), name)
 					T.near(clip.Keyframes[1].T, 0)
 					T.near(clip.Keyframes[#clip.Keyframes].T, clip.Length)
 					for i = 2, #clip.Keyframes do

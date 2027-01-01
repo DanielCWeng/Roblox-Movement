@@ -13,7 +13,8 @@ local roblox = require("@lune/roblox")
 local CFrame, Vector3 = roblox.CFrame, roblox.Vector3
 
 local MOST_SECONDS = 11
-local ONLY = process.env.ONLY -- a character, while one works on it
+-- While one works on it: a character, the number of a step, TELL=1 how each one went, TRACE=1 every move.
+local ONLY, STEP = process.env.ONLY, tonumber(process.env.STEP)
 
 return function(T)
 	T.describe("The double shows every step", function()
@@ -28,7 +29,7 @@ return function(T)
 				stage:advance(0.5)
 				local late = {}
 				for index, step in LessonPlan.of(Roster.All[id]) do
-					if step.Id == "Awaken" or (process.env.STEP and tonumber(process.env.STEP) ~= index) then
+					if step.Id == "Awaken" or (STEP and STEP ~= index) then
 						continue
 					end
 					local learner = arena:fighter(id, -4, 16)
@@ -62,16 +63,8 @@ return function(T)
 						local now = if cast then cast.MoveId else "-"
 						if process.env.TRACE and now ~= last then
 							last = now
-							print(
-								string.format(
-									"   %.2f %s at=%s king %.1f %s",
-									stage:now() - began,
-									now,
-									tostring(double.Try.Cue.At),
-									(king.Fighter.Root.Position - double.Fighter.Root.Position).Magnitude,
-									tostring(king.Fighter.Guard.blocking) .. tostring(king.Fighter.Held.Block)
-								)
-							)
+							local way = king.Fighter.Root.Position - double.Fighter.Root.Position
+							print(string.format("   %.2f %s, king at %.1f", stage:now() - began, now, way.Magnitude))
 						end
 					end
 					local what = `{index} {step.Move or step.Id}`

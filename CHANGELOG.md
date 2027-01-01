@@ -2,6 +2,25 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 10, 1 January 2027
+
+**Who do you want to play first?**
+
+- The first visit now begins with one question. All twelve stand there in person and move, each with a name, one line on how they play, and easy, medium or
+  hard. Three are marked "Good to start with": Rookie Coach, Bored King, and Cow and Company. One press chooses, one more begins. Whoever wants no lesson
+  presses "Play without a lesson".
+
+**Every character has a lesson of its own**
+
+- About a minute, by doing: three punches, every skill once, R, the first combo, a block, and at the end the full bar as a gift: awaken, and use one of the big
+  skills. The sentence at the top says what a move is good for, not what it is called, and the button to press lights up.
+- The king of the lesson helps: he stands close for a grab and far away for a pull, strikes when you learn a counter and blocks when you learn what goes
+  through a block.
+- If something fails twice, a clockwork double of your character shows it once. Nobody is kept: every step and the whole lesson can be skipped.
+- Everybody learns on a board of their own, far outside the town. Nobody can disturb you there, and ten people can learn at the same time.
+- "Learn" stands on the page of every character and in the practice bays. The first time you play somebody new, one line offers their lesson.
+- The old lesson at the king on the Board, the same for everybody, is gone.
+
 ## Draft 9, 31 December 2026
 
 **Characters you recognise by the hand**

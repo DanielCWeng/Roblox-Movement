@@ -86,9 +86,10 @@ function Corner.start()
 	end)
 end
 
-local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean): number
+-- isLesson: its strip is wide, and nobody changes character in the middle of it: signs without words will do.
+local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean, isLesson: boolean): number
 	local size = if shape.Touch then 50 else 46
-	local wordless = shape.Compact or shape.Portrait or shape.Width < WORDS_FROM
+	local wordless = isLesson or shape.Compact or shape.Portrait or shape.Width < WORDS_FROM
 	local x = 0
 	for i = #BUTTONS, 1, -1 do
 		local one = BUTTONS[i]
@@ -155,9 +156,9 @@ local function today(root: Frame, side: number, at: UDim2, shape: Shape.Shape): 
 end
 
 function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (number) -> ()
-	local isNew = Newcomer.isNew()
+	local isNew, isLesson = Newcomer.isNew(), ClientState.State.Tutorial ~= nil
 	local row = Make("Frame", { Name = "Buttons", Size = UDim2.fromScale(1, 1), Parent = root })
-	local wide = buttons(row, shape, isNew)
+	local wide = buttons(row, shape, isNew, isLesson)
 	-- On a phone held sideways the right side belongs to the thumb: the tasks come in from the left.
 	local fromLeft = shape.Compact and not shape.Portrait
 	local top = if fromLeft then shape.Top + 4 elseif shape.Portrait then 72 else 92
@@ -193,10 +194,10 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 
 	return function()
 		local now = os.clock()
-		if isNew ~= Newcomer.isNew() then
-			isNew = not isNew
+		if isNew ~= Newcomer.isNew() or isLesson ~= (ClientState.State.Tutorial ~= nil) then
+			isNew, isLesson = Newcomer.isNew(), ClientState.State.Tutorial ~= nil
 			row:ClearAllChildren()
-			wide = buttons(row, shape, isNew)
+			wide = buttons(row, shape, isNew, isLesson)
 		end
 		local wants = now < todayUntil and TopPlace.Taken == 0
 		if wants ~= isOpen then

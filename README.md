@@ -25,14 +25,14 @@ tells something the person is really known for.
 1. On GitHub, open the branch `v3/main`, click `ChessShenanigans.rbxl`, then "Download raw file".
 2. Double-click the file, or in Studio: File, Open from File.
 3. Press **Play** (F5). The title appears; any key or click goes on.
-4. The first time, a short lesson shows you how to move, hit and block. You can skip it.
+4. The first time you choose who you want to play. One press chooses, one more begins, and a lesson of about a minute shows you that character by doing. You can skip it, step by step or as a whole.
 
 You then stand in a town on a chess table. A lone king on the Board lets you hit it, more dummies stand in the training bays, and if you are alone two sparring partners come out who hit back, gently at first and harder the more often you win.
 **With several players:** in Studio, tab Test, choose "Local Server" and 2 players, then Start. Each window is one player.
 **Progress is only saved in a published game** with "Enable Studio Access to API Services" switched on. Without it everything works, but starts from zero each time.
 
 **What is new** since the last draft: [CHANGELOG.md](CHANGELOG.md).
-**What to try and to judge** in eighteen minutes: [docs/STUDIO_CHECKLIST.md](docs/STUDIO_CHECKLIST.md).
+**What to try and to judge** in twenty-five minutes: [docs/STUDIO_CHECKLIST.md](docs/STUDIO_CHECKLIST.md).
 
 ## Controls
 

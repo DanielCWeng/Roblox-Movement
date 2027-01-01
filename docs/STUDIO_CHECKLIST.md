@@ -1,28 +1,40 @@
-# Fifteen minutes in Studio
+# Twenty-five minutes in Studio
 
 For Daniel. Everything here is something no test and no picture can tell: whether it feels, moves and sounds right. Tick what is
 good. For everything else write one line: the number of the step, what you saw, and roughly when. You don't have to finish it in one go;
-the new things come first, and steps 4 to 8 matter most.
+the new things come first, and steps 4 to 8 matter most. Ten minutes are for the introduction, the rest for what you may not have got to in draft 9.
 
 **Before you start**
 
-1. Open `ChessShenanigans_Draft9.rbxl` in Roblox Studio and put headphones on.
+1. Open `ChessShenanigans_Draft10.rbxl` in Roblox Studio and put headphones on.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
 
-## A. The first two minutes (3 minutes)
+## A. The introduction (10 minutes, and best with a friend who has never played it)
 
-4. **Do the lesson.** It is three or four short steps with the character you chose.
-   - *You should see:* over your health bar lies one combo as small squares. The button to press next turns white and jumps, and when all of it has
-     landed a big "Combo" comes.
-   - *Tell us if:* the button lights up too early or too late for your fingers, or you looked at the squares so much that you didn't see the fight.
-5. **Fight the first partner twice.** Once hammer on everything. Once do only what lights up.
-   - *You should see:* after its string it stands bent over, and "Your turn" hangs over it. Hammering is blocked more and more.
-   - *Tell us if:* hammering still feels just as good, or the two seconds after your fourth punch feel like a stuck button.
+Say nothing while they play. Nothing is saved in Studio, so every time you press Play is a first visit.
+
+4. **Press anything at the title, then choose somebody.** Count the seconds until you have chosen.
+   - *You should see:* everybody on two shelves, moving. One press brings a figure forward into the light, and its card says "Begin". The same card again begins.
+   - *Tell us if:* anything stutters while the figures appear, you don't know whom to take, or you press once and wait for something to happen.
+5. **Do the whole lesson, as somebody who only reads the strip at the top.** Don't help. Ten small steps, about a minute.
+   - *You should see:* the king comes to where the move needs him. The key at the top and the button on the bar light up together when it's time to press.
+   - *Tell us if:* a sentence isn't clear at once (which one, word by word), a button lights up too early or too late for your fingers, the strip covers the king, or
+     you look at the strip so much that you don't see the move.
+6. **Ask your friend when it is over: "What is fun about this one, and how do you do it?"** Write down the answer. That is what the lesson is for.
+7. **Do one step wrong on purpose, twice.**
+   - *You should see:* "Watch. Then it's your turn.", and a clockwork double of you does it once.
+   - *Tell us if:* you don't understand who that is, or it is over before you have looked.
+8. **Press C, choose somebody else, "Learn ...".** Then a third one, and this time press N a few times and Y once. These lessons matter most:
+   - **Rookie Coach,** 3: press it, and again when the fist flashes. Is that too hard for a first lesson?
+   - **Queen Sisters,** R, and **Night Magician,** R: do you understand what happened?
+   - **Cow and Company:** is riding the cow the best moment, or just confusing?
+   - After Y you stand where you were before. After your very first lesson somebody made of clockwork stands near you: **fight them twice**, once hammering on
+     everything and once doing what lights up. Does hammering still feel just as good?
 
 ## B. Do they know who is who? (4 minutes, best with a friend who said it wasn't recognisable)
 
-6. Say nothing. Let them pick one, walk up to a partner in a practice bay and press everything once. **After thirty seconds ask: "Who does this one
+9. Say nothing. Let them pick one, walk up to a partner in a practice bay and press everything once. **After thirty seconds ask: "Who does this one
    play like, and what are 1, 2, 3, 4 and R for?"** Write down the answer word by word. Then the next one. These matter most:
    - **Rookie Coach.** Press 3, and 3 again exactly when his fist flashes. *Tell us if* the flash is too short or goes unseen.
    - **Quick Draw.** Press 1 and then R while they fly. Press 2 and R at once.
@@ -33,32 +45,32 @@ the new things come first, and steps 4 to 8 matter most.
 
 ## C. The new town (3 minutes)
 
-7. **From the Board run straight on in any direction until you are at the rim,** then around one block and back.
+10. **From the Board run straight on in any direction until you are at the rim,** then around one block and back.
    - *You should see:* a street with houses on both sides; the king on the Tower always tells you where the middle is.
    - *Tell us if:* something stops you that you didn't see coming, a way feels empty and long, or you ever don't know where you are.
-8. **Fight the partner in a street, in a room and on a roof.** The Radio (red, in the north) has a large room, a ramp behind it, and a ruler from its roof to
+11. **Fight the partner in a street, in a room and on a roof.** The Radio (red, in the north) has a large room, a ramp behind it, and a ruler from its roof to
    the next one. Then throw the partner through a wall.
    - *Tell us if:* you lose sight of the partner, the camera sticks in a wall or jumps, or the hole looks wrong.
-9. **Look at the colours.** Can you see every fighter at once, also far away and in the shade? Is the town too pale now, or still too loud?
+12. **Look at the colours.** Can you see every fighter at once, also far away and in the shade? Is the town too pale now, or still too loud?
 
 ## D. Can you see everything? (2 minutes)
 
-10. The partner stands close. Watch **the two people**, not the effects. **Rookie Coach:** 2. **Wild Card:** 2. Then with a full bar (practice bay, board,
+13. The partner stands close. Watch **the two people**, not the effects. **Rookie Coach:** 2. **Wild Card:** 2. Then with a full bar (practice bay, board,
     *Full bar*) press G and try **Bored King** 1 and 4, **Crown Taker** 1.
     - *You should see:* yourself and the partner the whole time. A tower or a board that comes in between turns to glass and back.
     - *Tell us if:* you lose the partner for a moment (which button?), the glass looks like a fault, or a move looks weaker than it feels.
-11. **The thin light line round your opponent** after the first blow: too strong, cheap, or good?
+14. **The thin light line round your opponent** after the first blow: too strong, cheap, or good?
 
 ## E. Moving and hitting (2 minutes)
 
-12. **Run, stop, turn round, jump, jump while running, jump a second time in the air,** once with shift lock and once without.
+15. **Run, stop, turn round, jump, jump while running, jump a second time in the air,** once with shift lock and once without.
     - *Tell us if:* you see a jerk, or anything ever pulls you back to where you just were. Note the place: that should never happen.
-13. **Hit somebody with four clicks, slowly, then again by holding the button.**
+16. **Hit somebody with four clicks, slowly, then again by holding the button.**
     - *Tell us if:* the punches feel weak, the arcs are too much, or the tiny stop feels like lag.
 
 ## F. A last look (1 minute)
 
-14. **Press C and look at all twelve** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
+17. **Press C and look at all twelve** from the front, then at some of them in a fight from behind. **Which three look weakest to you?** That is the most
     useful line in the whole note.
 
 ## If you have more time

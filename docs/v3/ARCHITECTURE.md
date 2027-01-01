@@ -87,13 +87,13 @@ A system that fails is reported and left out; the others run. Only `*System` mod
 | `PreSimulation` 3 | Moves/MovesSystem | Cues that wait for a frame, projectiles, minions |
 | `Heartbeat` | client/WarmUpSystem | After joining: reads the characters' modules, at most 3 or 2 ms per frame, whoever is present first |
 
-**Who owns what on the server:** health `Fight/Hits` · position and speed `Body/Push` and `Fighters.place` · who has jumped a second time `Body/AirJumps` · a fighter's time `Body/SlowMotion` · starting and stopping moves `Fight/Moves` · Arena and Safe `Fighters` (Modes and Domains ask) · saved data `Modes/Profiles` · how often a first combo has landed `Modes/Combos`.
+**Who owns what on the server:** health `Fight/Hits` · position and speed `Body/Push` and `Fighters.place` · who has jumped a second time `Body/AirJumps` · a fighter's time `Body/SlowMotion` · starting and stopping moves `Fight/Moves` · Arena and Safe `Fighters` (Modes and Domains ask) · saved data `Modes/Profiles` · how often a first combo has landed `Modes/Combos` · a lesson: when and for what `Modes/TutorialSystem`, the course of it `Modes/Lesson`, whether a step is done `Modes/LessonTry`, the king `Modes/LessonKing`.
 
 **What the combo help is made of:** which combo `Core/FirstCombo` · how far it is `Core/Route` (the server counts with the same one) · what to press now `Core/ComboCue` · watching the own fight for all screens `Screens/Shared/ComboCoach` · what a newcomer doesn't see yet `Screens/Shared/Newcomer`.
 
 **Time.** A fighter's own time (`Fighters.time`, `Bodies.time`) runs slower in slow motion and stops in hitstop. Moves, stuns, cooldowns, poses and effects follow it. `os.clock()` is only for things that concern nobody's body. Frames are 1/60 s.
 
-**Arenas.** A fighter is in "Town", "Duel1" to "Duel4" or "Domain1" to "Domain4". Two fighters meet only in the same one. `Fighters.canHurt` is the only place that asks.
+**Arenas.** A fighter is in "Town", "Duel1" to "Duel4", "Lesson1" and so on (one for every learner) or "Domain1" to "Domain4". Two fighters meet only in the same one. `Fighters.canHurt` is the only place that asks.
 
 ## 4. A character on the server
 
@@ -238,7 +238,7 @@ caught, reported, and closes the domain; it can't leave the room taken or people
 
 - The modes ask for them through `Sparring/Sparring`.
 - `setDummy(bay, mode)` (modes: `Config.Practice.Modes`), `setBayPartner(bay, character, difficulty)`, `addPartner({ Character, Difficulty, At, Name?, Arena?, Target?, StaysDown? })` → fighter, `removePartner(fighter)`. A partner that is knocked out comes back as a new fighter (`Events.FighterSpawned`) unless `StaysDown`.
-- Dummies and partners are normal fighters without a `Player`. They press buttons through `InputIntake.press` (`Sparring/Driver`), so nobody writes special cases. What a partner does is decided by `Core/SparringBrain` from what a player could see, late by `Config.Practice.AimLagSeconds`, and from the character's `Sparring` data; that it is out of breath stands on its model (attribute `Winded`); how far a move reaches it reads from the move (`Core/MoveReach`).
+- Dummies and partners are normal fighters without a `Player`. They press buttons through `InputIntake.press` (`Sparring/Driver`), so nobody writes special cases. `Driver.lead(fighter)` gives the buttons of one without a plan of its own to somebody else: the double of a lesson, the bench. What a partner does is decided by `Core/SparringBrain` from what a player could see, late by `Config.Practice.AimLagSeconds`, and from the character's `Sparring` data; that it is out of breath stands on its model (attribute `Winded`); how far a move reaches it reads from the move (`Core/MoveReach`).
 - The training dummy is a character too (`shared/Characters/Dummy`), without `Order`, so nobody can choose it. The one on the plaza is the Lone King: the same dummy, called `Config.Practice.KingName`. The server moves their bodies (`Push`, `Humanoid:MoveTo`), and Facing has a server version in `Body/`.
 - Minions are not fighters: a point, a radius, some health. Drawn by clients. They hit through `Hits.deal` in the name of their owner.
 

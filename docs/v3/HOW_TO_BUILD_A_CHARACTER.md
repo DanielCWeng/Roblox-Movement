@@ -65,6 +65,10 @@ Shapes are in `shared/Types.luau`. Frames are 60 a second and count from 1; offs
 - `Air`, `Again` (second press in a window), `With` (another button during the wind-up), `Chain` (what it may be cancelled into) change what a button means. Both sides read them, so the player's screen is right before the server has answered.
 - Labels: a skill that can't be blocked must say so on its button. A test checks.
 - `Plays` (10 to 40 letters) says how the character plays, `Does` (6 to 30) what a button is for. If you can't say it in thirty letters, the move has two ideas: take one out. Both stand in the character select and in the table in CHARACTERS.md, section 2.
+- `Lesson` is what the character's own lesson can't read from the numbers (GAME.md, section 8). `Awakened`: the one skill of the second kit it ends with. `Moves`: for each of the four skills, R and that one
+  a sentence, `Say`, that tells a ten-year-old what the move is good for: at most 62 letters and 12 words, no name of the move, no exclamation mark (`tests/specs/lesson.spec.luau` counts). The rest only where the plan guesses wrong:
+  `King` (what he does: Stand, Block, Strike, Away, Run, Busy), `Studs` (how far away), `Counts` ("Hit" or "Use"), `Needs` (the follow-up that has to land), `Times`, `First` (another skill before it), `Again` (press again after so many seconds; a move with a window of its own uses that), `Hold`, `Hurt` (it heals).
+  Then `ONLY=<Id> TELL=1 lune run tests/live/run lesson_double`: the double has to manage every step. And `ONLY=<Id> TELL=1 lune run tests/live/run lesson.live`: so does somebody who only follows the screen.
 - Start from a way of fighting people know ("the archetype"), and keep its buttons where they are: the pull, the counter, the second press. What is new about your character is how it looks and what it says, and one rule of its own.
 - `Params` is yours. Every number of a behaviour of your own goes there, none into the code.
 - After changing data run `lune run scripts/kit_tables`: it writes the tables in `docs/v3/characters`.

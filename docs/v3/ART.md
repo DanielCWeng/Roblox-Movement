@@ -201,7 +201,7 @@ outside a cutscene. Every effect must work without its texture: the shapes are p
 The top left corner belongs to Roblox (menu button, chat): nothing of ours goes there.
 
 **Who may be where.** One place for each kind of thing, so that nothing ever lies on something else:
-- *Top middle* (`Shared/TopPlace`): one strip at a time: the duel's score, the frame bar, a combo being tried, the lesson, on phones a duel request. On an upright phone it lies under the three buttons. Toasts and today's tasks give way to it.
+- *Top middle* (`Shared/TopPlace`): one strip at a time: the duel's score, the frame bar, a combo being tried, the lesson (meanwhile the buttons beside it are signs without words), on phones a duel request. On an upright phone it lies under the three buttons. Toasts and today's tasks give way to it.
 - *Right edge*: today's tasks, toasts. *Left edge*: a duel request (computer), K.O. list.
 - *A menu* takes the right 60 % (two thirds on a phone held sideways, all of an upright one) and the HUD moves to what is left, smaller. On phones the HUD goes, and the column that is left at the side carries toasts and subtitles.
 - *A card in the middle* (K.O., result of a duel, trouble) has the picture to itself: HUD, touch buttons and tiles go, the mouse is free.

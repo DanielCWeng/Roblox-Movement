@@ -18,6 +18,7 @@ shake hands and settle it on a board of your own. All characters are free, from 
 |---|---|---|---|
 | Loading | The logo (a chess clock ticking), a line of advice, a bar that is honest | Wait. Never longer than 8 s, then in with what is there | Body and profile are ready |
 | Title | *First visit only:* 2.5 s flight over the Table to your body, the logo, "Press anything" | Skip at once | Any button |
+| Introduction | *First visit only:* "Who do you want to play first?" Everybody in person | Choose, begin; or play without a lesson | The choice |
 | Choosing | Character select over a live picture of the stage; the world goes on | Look at characters, play | Fight or Back |
 | Playing | HUD | Everything | |
 | KnockedOut | K.O. card over a slow camera around where you fell | Again, change character, watch | 3 s, or "Again" from 1.2 s |
@@ -28,7 +29,9 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 ## 3. Joining and choosing
 
 1. The server accepts, loads the profile (at most 20 s; you play meanwhile) and puts you on the map **right away** with your last character. First time: Rookie Coach at the edge of the Board, tower ahead, the lone king 28 studs in front of you.
-2. First time: the flight and the logo, then an offer in a small panel at the edge, not in the middle: **"New here? One minute."** *Show me* / *I know how this goes*. It goes away by itself after 12 s or with the first hit.
+2. First time: the flight and the logo, then **one calm question: "Who do you want to play first?"** (`Screens/Introduction`, figures: `Shared/Cabinet`). All twelve stand on two shelves and move, each with name, the one line on how they play (`Plays`) and a plain word: easy, medium, hard (Difficulty 1 to 2, 3, 4 to 5; `Core/FirstChoice`). The first press chooses: the figure comes forward into the light. The second press on the same card, now "Begin", starts that character's lesson (section 8). "Play without a lesson" is a small button in the corner. Nothing waits there longer than the curtain of half a second, and behind it nobody can hit the body that is already standing in town.
+   *Good to start with* (`Config.Game.Introduction.GoodToStart`): Rookie Coach, Bored King, Cow and Company. They are easy by their data, each has one idea one sees at once, and on the bench (`tests/stress/mashing`, against the first partner) hands that only hammer, and hands that know one combo, both won every fight with them. The Pigeon is easy too, but took twice as much damage.
+   Whoever leaves before the choice is asked again the next time. Whoever has fought already never is.
 3. Returning: a line "Welcome back, Knight" with today's tasks for 6 s.
 4. Safe for 4 s after each spawn, a thin paper frame around the body; ends at your first attack.
 
@@ -50,7 +53,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
 - **Running away:** the chase dash. Healing starts after 6 s without a fight, 5 health a second: from 30 to 100 in 20 s.
 - **Alone on the server?** After 3 s with fewer than 3 players two sparring partners come out (names "Clockwork Bishop" and "Clockwork Rook") and look for you: they see 90 studs far, one of them at a time has a go at you, and after one of you has gone down the other waits 4 s. Hit the second and it joins in. They leave when the fourth player arrives.
-  How strong they are depends on you alone (`server/Modes/Ladder`, `Config.Practice.Sparring.Ladder`): everybody starts at First, a K.O. on one makes them a step stronger for you, a K.O. by one a step weaker. K.O.s on them count for tasks and pay 3 Pawns and 25 XP, less after five in ten minutes like everybody else; not for ranks, streaks or rating. They only go for people they may hurt: nobody in the lesson, and nobody new while the lesson is on offer (12 s, or until they answer or hit somebody). One that somebody is hitting stays until they have left it alone for 4 s.
+  How strong they are depends on you alone (`server/Modes/Ladder`, `Config.Practice.Sparring.Ladder`): everybody starts at First, a K.O. on one makes them a step stronger for you, a K.O. by one a step weaker. K.O.s on them count for tasks and pay 3 Pawns and 25 XP, less after five in ten minutes like everybody else; not for ranks, streaks or rating. They only go for people they may hurt: nobody in a lesson or still choosing. One that somebody is hitting stays until they have left it alone for 4 s.
 
 ## 5. After a K.O.: one useful sentence
 
@@ -106,18 +109,28 @@ The place is described in MAP.md. Rules here:
 **Coach** (`Screens/Coach`, `Shared/ComboCoach`, `Core/ComboCue`; numbers: `Config.Game.Coach`). Over the health bar lie the pieces of that combo with their keys. What has landed is green, what comes next has a brass frame, and **at the moment its press would land, the button itself lights up**: the tile on the skill bar turns white and jumps, on a phone the round button does. It lights 12 frames early, since a press is held that long, and never when the blow would come too late or reach nobody.
 It is there with each character until the combo has landed three times or ten fights are over, not in duels, not while awakened. The server counts (`Modes/Combos`, profile field `Combos`). "Show me my first combo" in the settings switches it off.
 
-**The lesson.** Offered once, playable again from the menu any time. **Half a minute, a minute at most**, at the lone king, in the running world, as whoever you are, with real buttons in the language of your device. Every step offers help after 6 s and ends by itself after 14 s. **One press on Skip ends all of it.** Whoever says "I know how this goes" gets the coach all the same: it is where the combo is really learned.
+**The lesson of a character.** Somebody who has read nothing should know after a minute what is fun about this one and how to do it. So every character has a lesson of its own, learnt by doing, in 45 to 60 seconds: straight after the first choice, and later as often as one likes ("Learn <name>" on the character's page, in the practice bays, and the Lesson tile of the menu).
 
-| Step | Line | Done when |
+| Step | The strip says | Done when |
 |---|---|---|
-| Hit | "Punch the king 3 times" | 3 hits in a string |
-| Chain | "3 punches, then this skill" | The skill follows them (left out where the combo is a short one) |
-| Combo | "All of it: press what lights up" | The whole combo |
-| Block | "He hits back. Hold block" | One hit blocked |
+| Punch | "Punch the king three times." | 3 punches land |
+| The four skills and R, one by one | The character's own sentence: what the move is good for, never what it is called | It did what it is for: it hit, the counter was hit and answered, somebody pressed again at the right moment |
+| Combo | "All of it in one go: press what lights up." | The whole first combo (Coach, above) |
+| Guard | "He hits back. Hold block, or dash away." | One blow blocked or dodged |
+| Awaken | "Your bar is full. Awaken." | Awake; the bar is a gift |
+| Awakened | The sentence of one skill of the second kit: what they'll want again | It was done |
 
-What somebody has already shown isn't asked again: whoever goes straight on after the third punch has done three steps at once. The second jump, the escape, the uppercut and the awakening are not in it any more: the strip of first steps, the advice of the loading screen and the K.O. card tell those when they matter.
-Then: "That's all you need. Now do it to somebody who hits back." 150 Pawns and a badge for whoever stays to the end. Players nearby can't hit you while it runs and you can't hit them; sparring partners leave you alone. No cooldowns while it lasts. A fight with a player has to be over before it starts, a fight with a partner doesn't. Whoever walks more than 70 studs away has left it and is told so.
-Every learner gets a king of their own on one of six spots of the Board; a brass arrow hangs over that one (`Screens/Shared/OverHead`), and once he is out of sight a sign on the edge of the screen says where he is (`Shared/Pointer`). A step that was tried but never managed counts as done too (`GaveUp`), with kinder words.
+Then "That's <name>.", and out into the town beside the first partner; after a repeat, back to where one was.
+
+- **It follows the data** (`Core/LessonPlan`): slots, R, first combo, reach and counter decide the steps, where the king stands and what he does. What the numbers can't say stands under `Lesson` in the character's file (HOW_TO_BUILD_A_CHARACTER.md, section 3).
+- **The king behaves** (`Modes/LessonKing`): he stands near for a grab and far for a pull, blocks against what breaks a block, strikes at a counter, runs into what lies on the floor, and hops back to his place.
+- **The light** (`Core/LessonCue`): the key in the strip, the skill on the bar and the round button on a phone are brass or white while they are to be pressed, and dull while there is nothing to do. A second press lights up 0.22 s before its time, or nobody could be quick enough.
+- **Help:** after 5 s the strip says more. After two tries that came to nothing, or 11 s, a clockwork double shows it once (`Modes/LessonDouble`). It plays by the same plan, light and judgement as the learner, so what it can do can be done. After that the move alone will do, without the second press at the right moment; and after 12 s more it goes on with "That comes with time."
+- **Skip** ends this step (N, D-pad right), **Skip all** everything (Y, D-pad left). Both always work, also in the middle of the awakening.
+- **Nobody disturbs it, and it is in nobody's way:** every learner has a board of their own, in the colours of the character, far behind the duel boards (`World/LessonBoards`), in an arena of its own. Any number learn at once. A fight with a player has to be over before one starts, a fight with clockwork doesn't. Whoever falls off, or is knocked out, stands there again at the same step; that isn't a K.O. Whoever leaves the game takes board, king and double with them.
+- No cooldowns while it lasts. Nothing in it counts for titles, ranks or first steps. The domain stays shut: it would take both of them away.
+- **150 Pawns and a badge, once**, for the first lesson in which somebody has done at least half of the steps themselves. Skipping through it pays nothing.
+- **Another character:** the first time somebody plays one, a single line offers the lesson for 12 s, once per character, and never after a K.O. with them. The first blow sends it away.
 
 **The first partner** (difficulty First, `Core/SparringBrain`). After its string it is out of breath: it stands bent over where it is for 1.6 s from the moment you are on your feet, and "Your turn" hangs over it. Somebody who throws one string after the other without a skill that lands gets blocked more and more often (8 %, up to 68 % from the eighth punch on), and the answer is a short string of two punches. A skill that lands makes it forget that. Easy does the same, less of it.
 
@@ -156,8 +169,9 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Screen | Opens with | Contains |
 |---|---|---|
 | Loading | by itself | Logo, bar, advice |
-| Title | first visit | Logo, "Press anything". Whoever presses plays at once; the server hears of it meanwhile |
-| Curtain | start and end of a duel | The picture closes square by square and opens again |
+| Title | first visit | Logo, "Press anything". Whoever presses goes on at once; the server hears of it meanwhile |
+| Introduction | after the title, first visit | Section 3. Two rows of six, on an upright phone four rows of three |
+| Curtain | start and end of a duel or a lesson, before the first choice | The picture closes square by square and opens again |
 | Hud | Playing | ART.md, section 7 |
 | Touch | device Touch | Buttons, and the editor for moving them |
 | Reticle | lock, gamepad | Reticle, sign over the lock-on target |
@@ -179,7 +193,7 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | DuelResult | end | Section 6 |
 | Watch | Watching | Name, vitals small, next/previous, Back in |
 | Training | board in the bay, menu | Section 7. FrameBar: the last two moves as strips of wind-up, hits and recovery, and who is free first |
-| Lesson | tutorial | One line, key picture, progress in squares, skip |
+| Lesson | tutorial | One sentence, the key that is wanted now, progress in squares, skip this step, skip all; the one-line offer |
 | Coach | the first fights with a character | Section 8: its first combo, and what to press now |
 | Combo | two hits and more | Hits and damage on the right; the big word for a combo that landed |
 | Tasks, Titles, Boards | menu | Lists |
@@ -234,7 +248,7 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Duel, Requests | Section 6; Duel also has OpponentName, Board, Round, Rated, SuddenDeath, Partner. Requests: incoming, oldest first, with Character and Rating |
 | Muted | User ids whose requests I don't want to hear, for this visit |
 | Training | InBay, Mine (I set this Bay), Dummy, Difficulty, Character, Options, TogetherWith and Together (practising with another player) |
-| Tutorial | Step (names of section 8), Progress, Goal, Index, Of, Help (at it for a while), Done, GaveUp; nil when not running |
+| Tutorial | Character, Step (names of `Core/LessonPlan`, "Over" for the last line), Index, Of, Progress, Goal, King (his fighter id), Help (at it for a while), Watch (it is being shown), Done, GaveUp; nil when not running |
 | Tasks | Today's three |
 | Boards | `Knockouts`, `Streak`, `Rating`: up to 50 lines each |
 | Watching | Fighter id |
@@ -243,14 +257,14 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Passes | Those that exist, bought or not |
 | Closing | Server time at which this server stops |
 
-Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?, Id, Name}, `Secret` {Id, Found, Of}, `Badge` {Id, Name}, `Streak` {Name, Count}, `Crown` {Name, On}, `Offer` {} (tutorial), `Error` {Text}. Reasons of `Rewards`: Knockout, Partner, FirstStep, Assist, Bounty, DuelWin, DuelLoss, Task, LevelUp, Secret, Tutorial, FirstDay, Bought. `Streak` and `Crown` also carry UserId.
+Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?, Id, Name}, `Secret` {Id, Found, Of}, `Badge` {Id, Name}, `Streak` {Name, Count}, `Crown` {Name, On}, `Offer` {Character} (the lesson of a character who is new to you), `Error` {Text}. Reasons of `Rewards`: Knockout, Partner, FirstStep, Assist, Bounty, DuelWin, DuelLoss, Task, LevelUp, Secret, Tutorial, FirstDay, Bought. `Streak` and `Crown` also carry UserId.
 
 **Requests with `ClientState.ask(name, value)`.** The server answers with changed fields or an `Error` toast. Unknown names and impossible wishes are ignored.
 
 | Name | Value | Allowed when |
 |---|---|---|
 | Ready | | Once, when the client has drawn its first picture |
-| Begin | | Title: any button. Goes on by itself after 12 s |
+| Begin | | Title: any button. Goes on by itself after 12 s, to the first choice |
 | Reset | | Roblox's reset button. Not in a duel or a scene |
 | Shield | true / false | A menu that covers the picture was opened or closed (section 11) |
 | OpenChoosing / CloseChoosing | | Not in a fight |
@@ -269,7 +283,9 @@ Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?
 | SparringCharacter | character id | same |
 | TrainingOption | "NoCooldowns", "FullMeter", "EndlessAwakening" (switches) | In a bay |
 | PracticeTogether | | In a bay with another player |
-| Lesson | "Start", "Stop" (also: no, thank you) | Not in a duel |
+| Learn | character id: begins their lesson, as them | First choice, K.O., or in town and out of a fight with players |
+| JustPlay | character id | The first choice only |
+| Lesson | "Next" (this step), "Stop" (all of it) | In a lesson |
 | Emote | id | Alive, owned, not in a fight move |
 | JoinEmote | fighter id | Within 8 studs |
 | WheelSet | "slot:id", e.g. "3:Think" | Owned |
@@ -300,6 +316,6 @@ Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?
 
 ## 16. How it's checked
 
-1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune. `tests/live/modes_*.live.luau`: `town`, `duel`, `around` (choosing, watching, practice, lesson, shop), `safe` (saving, purchases, outages, lying clients), `client` (three real clients, 200 ms away), `crowd` (2, 6, 12 and 20 people who do everything at once, leave and come back; after every second nobody may be stuck, doubled or left over).
+1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune. `tests/live/modes_*.live.luau`: `town`, `duel`, `around` (choosing, watching, practice, shop), `safe` (saving, purchases, outages, lying clients), `client` (three real clients, 200 ms away), `crowd` (2, 6, 12 and 20 people who do everything at once, leave and come back; after every second nobody may be stuck, doubled or left over). The lesson: `lesson` (a real client at 100 ms, every character, whose fingers follow nothing but the strip), `lesson_double` (the double can do every step of everybody), `lesson_around` (skipping at every step, several at once, falling, leaving, the reward, the offer).
 2. **Viewer:** every screen at 1280×720, 844×390, 390×844, 1024×768 and 1920×1080 with the longest names and in the setting for colour blindness; no overlap, nothing under 48 px on touch, everything reachable by gamepad focus.
 3. **By a person in Studio:** the first five minutes as a stranger; a duel with a friend; buying with test products as soon as ids exist.

@@ -217,7 +217,7 @@ function Corner.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 			Motion.to(sheet, { Position = if wants then home else away })
 			LeftEdge.Taken = if wants and fromLeft then sheet.Size.Y.Offset + 8 else 0
 		end
-		purseWhole.Visible = now < pawnsUntil and not shape.Compact and not isNew -- there a slip at the top says it
+		purseWhole.Visible = now < pawnsUntil and not shape.Compact and not isNew and not isLesson -- there a slip at the top says it
 		if purseWhole.Visible then
 			-- Beside our buttons, or below them while the strip at the top is in use: it reaches as far as here.
 			purseWhole.Position = if TopPlace.Taken > 0

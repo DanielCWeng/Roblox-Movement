@@ -120,7 +120,9 @@ end
 
 local function startOn(board: number): CFrame
 	local middle = LessonBoards.middle(board)
-	return CFrame.lookAt(middle + Vector3.new(0, 0, RULES.WalkFromStuds), middle)
+	-- The king stands a little to the left in the picture: straight ahead, one's own back would hide him.
+	local aside = CFrame.Angles(0, -math.rad(RULES.WalkPastDegrees), 0)
+	return CFrame.lookAt(middle + Vector3.new(0, 0, RULES.WalkFromStuds), middle) * aside
 end
 
 local function arenaOf(board: number): string

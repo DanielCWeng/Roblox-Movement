@@ -6,6 +6,9 @@
 ]]
 
 local Gui = require("../../tools/viewer/lib/Gui")
+local roblox = require("@lune/roblox")
+
+local Vector3 = roblox.Vector3
 
 local FRAME = 1 / 30
 local REACTION = 0.25 -- seconds from the light to the finger
@@ -85,7 +88,9 @@ end
 function Pupil:down(key: string)
 	if not self.holds[key] then
 		self.holds[key] = true
-		if self.touch and key ~= "W" then
+		if self.touch and key == "W" then
+			self.seat.client.core.stick = -Vector3.zAxis
+		elseif self.touch then
 			self.finger = self.seat:button(key)
 			self.seat.client:input("Touch", true, Gui.centerOf(self.finger))
 		else
@@ -97,7 +102,9 @@ end
 function Pupil:up(key: string)
 	if self.holds[key] then
 		self.holds[key] = nil
-		if self.touch and key ~= "W" then
+		if self.touch and key == "W" then
+			self.seat.client.core.stick = Vector3.zero
+		elseif self.touch then
 			self.seat.client:input("Touch", false, Gui.centerOf(self.finger))
 		else
 			self.seat:release(key)
@@ -174,7 +181,8 @@ function Pupil:step()
 		local isClose = string.find(told.Note, "lose to the king") ~= nil
 		local goes = isWalk or isClose or string.find(told.Note, "right up to") or string.find(told.Note, "Walk closer")
 		local far = (foe.Position - root.Position).Magnitude > (if isClose then CLOSE else ARM)
-		if far and told.Key ~= "" and now >= self.readAt and (goes or now - self.changedAt > LOST) then
+		local asks = isWalk or told.Key ~= "" -- the stick of a phone is marked on the glass, not in the prompt
+		if far and asks and now >= self.readAt and (goes or now - self.changedAt > LOST) then
 			self:down("W")
 		else
 			self:up("W")

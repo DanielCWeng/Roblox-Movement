@@ -65,7 +65,7 @@ function LessonGuide.look()
 		end
 		return
 	end
-	local id = `{told.Index}/{told.Progress}`
+	local id = `{told.Character}/{told.Index}/{told.Progress}`
 	if id ~= known or not cue then
 		known, cue = id, LessonCue.new(step)
 		cast, moveId = Own.Cast, if Own.Cast then Own.Cast.MoveId else ""

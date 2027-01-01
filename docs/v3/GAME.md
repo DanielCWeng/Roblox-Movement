@@ -106,27 +106,31 @@ The place is described in MAP.md. Rules here:
 
 **The first combo.** Each character has one combo that somebody new learns first: three punches, a skill that holds, three punches, a skill that ends it. `Core/FirstCombo` finds it in the character's numbers: the skill in the middle must leave time for the next punch, the last one knocks down hardest, and neither may need a second press, a target, a guess or patience. Without a skill that holds it is the short one: three punches and the skill that ends it. Change a kit and the combo follows; a field `FirstCombo = { "P1", ... }` in the character's data says it by hand. It stands first on the page of moves too.
 
-**Coach** (`Screens/Coach`, `Shared/ComboCoach`, `Core/ComboCue`; numbers: `Config.Game.Coach`). Over the health bar lie the pieces of that combo with their keys. What has landed is green, what comes next has a brass frame, and **at the moment its press would land, the button itself lights up**: the tile on the skill bar turns white and jumps, on a phone the round button does. It lights 12 frames early, since a press is held that long, and never when the blow would come too late or reach nobody.
+**Coach** (`Screens/Coach`, `Shared/ComboCoach`, `Core/ComboCue`; numbers: `Config.Game.Coach`). Over the health bar lie the pieces of that combo with their keys. What has landed is green with a tick, and **at the moment the next press would land, its picture and the button itself turn red**: the tile on the skill bar, on a phone the round button, with a frame and an arrow. It lights 12 frames early, since a press is held that long, and never when the blow would come too late or reach nobody.
 It is there with each character until the combo has landed three times or ten fights are over, not in duels, not while awakened. The server counts (`Modes/Combos`, profile field `Combos`). "Show me my first combo" in the settings switches it off.
 
 **The lesson of a character.** Somebody who has read nothing should know after a minute what is fun about this one and how to do it. So every character has a lesson of its own, learnt by doing, in 45 to 60 seconds: straight after the first choice, and later as often as one likes ("Learn <name>" on the character's page, in the practice bays, and the Lesson tile of the menu).
 
-| Step | The strip says | Done when |
+| Step | The prompt says | Done when |
 |---|---|---|
-| Punch | "Punch the king three times." | 3 punches land |
-| The four skills and R, one by one | The character's own sentence: what the move is good for, never what it is called | It did what it is for: it hit, the counter was hit and answered, somebody pressed again at the right moment |
-| Combo | "All of it in one go: press what lights up." | The whole first combo (Coach, above) |
-| Guard | "He hits back. Hold block, or dash away." | One blow blocked or dodged |
-| Awaken | "Your bar is full. Awaken." | Awake; the bar is a gift |
-| Awakened | The sentence of one skill of the second kit: what they'll want again | It was done |
+| Walk | "Use W A S D to walk to the king" | 6 studs from him, or after 30 s |
+| Punch | "Left click to punch the king" | 3 punches land |
+| The four skills and R, one by one | "Press 1 to use Knight Fork", and under it the character's own sentence: what the move does, or when to use it | It did what it is for: it hit, the counter was hit and answered, somebody pressed again at the right moment |
+| Combo | "Press these buttons in order to land a combo", with the buttons in a row | The whole first combo (Coach, above) |
+| Guard | "Hold F to block the king's punch" | One blow blocked or dodged |
+| Awaken | "Press G to awaken" | Awake; the bar is a gift |
+| Awakened | "Press 2 to use ...": one skill of the second kit, what they'll want again | It was done |
 
-Then "That's <name>.", and out into the town beside the first partner; after a repeat, back to where one was.
+Then "You've finished the tutorial!", and out into the town beside the first partner; after a repeat, back to where one was.
 
 - **It follows the data** (`Core/LessonPlan`): slots, R, first combo, reach and counter decide the steps, where the king stands and what he does. What the numbers can't say stands under `Lesson` in the character's file (HOW_TO_BUILD_A_CHARACTER.md, section 3).
 - **The king behaves** (`Modes/LessonKing`): he stands near for a grab and far for a pull, blocks against what breaks a block, strikes at a counter, runs into what lies on the floor, and hops back to his place.
-- **The light** (`Core/LessonCue`): the key in the strip, the skill on the bar and the round button on a phone are brass or white while they are to be pressed, and dull while there is nothing to do. A second press lights up 0.22 s before its time, or nobody could be quick enough.
-- **Help:** after 5 s the strip says more. After two tries that came to nothing, or 11 s, a clockwork double shows it once (`Modes/LessonDouble`). It plays by the same plan, light and judgement as the learner, so what it can do can be done. After that the move alone will do, without the second press at the right moment; and after 12 s more it goes on with "That comes with time."
-- **Skip** ends this step (N, D-pad right), **Skip all** everything (Y, D-pad left). Both always work, also in the middle of the awakening.
+- **One prompt** (`Screens/Lesson`, texts `Shared/LessonText` and `Words.Lesson`): below the fighters, where one looks anyway, a large red picture of the button (`Kit/BigKey`) and one sentence with what to press. Under it at most one smaller line. Draft 10 had a strip at the upper edge with what the move was good for and a small yellow key; the first person who played it didn't know that he was to press something.
+- **The same button on the bar** is red, larger, and has a frame and an arrow (`Shared/Beacon`); the others are dark, and time, purse, tasks and toasts wait. Exactly one thing asks to be pressed (`ComboCoach.Lit`). The camera sits 2.5 studs lower meanwhile, so that the prompt stands under the feet of the fighters and not over them.
+- **When** (`Core/LessonCue`): while there is nothing to press the key is pale. "Press 3 again now!" takes the whole prompt 0.22 s before its time, or nobody could be quick enough. What is held fills a frame around the key, then "Let go of 2 now!".
+- **It answers.** What worked turns the prompt green ("Nice!"). What didn't gets its reason (`Modes/LessonTry`) in the second line: "You were too far away. Walk closer and press 1 again." After two such tries, or 14 s, a clockwork double shows it once (`Modes/LessonDouble`): "Watch how it's done, then try it yourself." It plays by the same plan, light and judgement as the learner, so what it can do can be done. After that the move alone will do, without the second press at the right moment; and after 14 s more it goes on.
+- **How it talks:** like the tutorials people know. "You", the name of the button, the name of the move, whole sentences. No riddles, no jokes, nobody called "them" before it is clear who that is. `tests/specs/lesson.spec.luau` checks every sentence of every character on every device.
+- **Skip this step** (N, D-pad right), **End the tutorial** (Y, D-pad left). Both always work, also in the middle of the awakening.
 - **Nobody disturbs it, and it is in nobody's way:** every learner has a board of their own, in the colours of the character, far behind the duel boards (`World/LessonBoards`), in an arena of its own. Any number learn at once. A fight with a player has to be over before one starts, a fight with clockwork doesn't. Whoever falls off, or is knocked out, stands there again at the same step; that isn't a K.O. Whoever leaves the game takes board, king and double with them.
 - No cooldowns while it lasts. Nothing in it counts for titles, ranks or first steps. The domain stays shut: it would take both of them away.
 - **150 Pawns and a badge, once**, for the first lesson in which somebody has done at least half of the steps themselves. Skipping through it pays nothing.
@@ -193,7 +197,8 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | DuelResult | end | Section 6 |
 | Watch | Watching | Name, vitals small, next/previous, Back in |
 | Training | board in the bay, menu | Section 7. FrameBar: the last two moves as strips of wind-up, hits and recovery, and who is free first |
-| Lesson | tutorial | One sentence, the key that is wanted now, progress in squares, skip this step, skip all; the one-line offer |
+| Lesson | tutorial | The prompt: the button that is wanted now and one sentence; skip this step, end the tutorial |
+| LessonOffer | the lesson of somebody new to you | The one-line offer |
 | Coach | the first fights with a character | Section 8: its first combo, and what to press now |
 | Combo | two hits and more | Hits and damage on the right; the big word for a combo that landed |
 | Tasks, Titles, Boards | menu | Lists |
@@ -248,7 +253,7 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Duel, Requests | Section 6; Duel also has OpponentName, Board, Round, Rated, SuddenDeath, Partner. Requests: incoming, oldest first, with Character and Rating |
 | Muted | User ids whose requests I don't want to hear, for this visit |
 | Training | InBay, Mine (I set this Bay), Dummy, Difficulty, Character, Options, TogetherWith and Together (practising with another player) |
-| Tutorial | Character, Step (names of `Core/LessonPlan`, "Over" for the last line), Index, Of, Progress, Goal, King (his fighter id), Help (at it for a while), Watch (it is being shown), Done, GaveUp; nil when not running |
+| Tutorial | Character, Step (names of `Core/LessonPlan`, "Over" for the last line), Index, Of, Progress, Goal, King (his fighter id), Why (the last try came to nothing: Far, Aside, Missed, Again, Early, Back, LetGo, Late, Order), Watch (it is being shown), Done, GaveUp; nil when not running |
 | Tasks | Today's three |
 | Boards | `Knockouts`, `Streak`, `Rating`: up to 50 lines each |
 | Watching | Fighter id |
@@ -316,6 +321,6 @@ Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?
 
 ## 16. How it's checked
 
-1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune. `tests/live/modes_*.live.luau`: `town`, `duel`, `around` (choosing, watching, practice, shop), `safe` (saving, purchases, outages, lying clients), `client` (three real clients, 200 ms away), `crowd` (2, 6, 12 and 20 people who do everything at once, leave and come back; after every second nobody may be stuck, doubled or left over). The lesson: `lesson` (a real client at 100 ms, every character, whose fingers follow nothing but the strip), `lesson_double` (the double can do every step of everybody), `lesson_around` (skipping at every step, several at once, falling, leaving, the reward, the offer).
+1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune. `tests/live/modes_*.live.luau`: `town`, `duel`, `around` (choosing, watching, practice, shop), `safe` (saving, purchases, outages, lying clients), `client` (three real clients, 200 ms away), `crowd` (2, 6, 12 and 20 people who do everything at once, leave and come back; after every second nobody may be stuck, doubled or left over). The lesson: `lesson` (a real client at 100 ms, every character, whose fingers follow nothing but the prompt), `lesson_double` (the double can do every step of everybody), `lesson_around` (skipping at every step, several at once, falling, leaving, the reward, the offer).
 2. **Viewer:** every screen at 1280×720, 844×390, 390×844, 1024×768 and 1920×1080 with the longest names and in the setting for colour blindness; no overlap, nothing under 48 px on touch, everything reachable by gamepad focus.
 3. **By a person in Studio:** the first five minutes as a stranger; a duel with a friend; buying with test products as soon as ids exist.

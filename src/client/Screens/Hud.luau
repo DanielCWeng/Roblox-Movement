@@ -15,6 +15,7 @@ local Events = require("../Events")
 local HealthBar = require("./Kit/HealthBar")
 local KeyCap = require("./Kit/KeyCap")
 local Lay = require("./Kit/Lay")
+local LessonGuide = require("./Shared/LessonGuide")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Motion = require("./Kit/Motion")
@@ -425,9 +426,10 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		guard(vitals.Guard)
 		statuses(vitals.Statuses)
 		Newcomer.step()
-		health.Whole.Visible = Newcomer.shows("Health")
+		local isUnderPrompt = shape.Compact and LessonGuide.step() ~= nil -- on a phone the lesson stands where these do
+		health.Whole.Visible = Newcomer.shows("Health") and not isUnderPrompt
 		clock.Whole.Visible = Newcomer.shows("Clock")
-		eval.Whole.Visible = Newcomer.shows("Eval")
+		eval.Whole.Visible = Newcomer.shows("Eval") and not isUnderPrompt
 		if Newcomer.shows("Passive") then
 			passive(body, vitals)
 		end

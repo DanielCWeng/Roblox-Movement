@@ -58,6 +58,7 @@ local POP = 1.12
 local SKIP = { Width = 124, Height = 34 }
 local SKIP_TOUCH = { Width = 112, Height = 40 }
 local SKIPS_SHOW = 0.5 -- how much of those two one still sees
+local STICK_ENDS = 172 -- from the left, where the prompt begins beside it
 local STICK = { X = 96, Y = -96, Size = 110 } -- about where Roblox's stick comes up, from the lower left corner
 
 -- How the prompt looks: its face, its edge, its writing (LessonText.Said.Look).
@@ -103,11 +104,11 @@ local function sizesOf(shape: Shape.Shape): Sizes
 		-- Between the stick and the buttons: those begin 256 from the right (Shared/TouchPlan).
 		local wide = 440
 		local side = math.min(0, shape.Width / 2 - 262 - wide / 2)
-		return { Wide = wide, High = 76, Foot = 46, Side = side, Key = 52, RowKey = 36, Say = 20, Note = 15 }
+		return { Wide = wide, High = 88, Foot = 34, Side = side, Key = 62, RowKey = 38, Say = 26, Note = 16 }
 	elseif shape.Touch then
 		return { Wide = 560, High = 96, Foot = 60, Side = -60, Key = 66, RowKey = 46, Say = 27, Note = 18 }
 	end
-	return { Wide = 700, High = 104, Foot = 176, Side = 0, Key = 72, RowKey = 50, Say = 34, Note = 20 }
+	return { Wide = 700, High = 104, Foot = 176, Side = 0, Key = 72, RowKey = 50, Say = 40, Note = 21 }
 end
 
 -- The drawing on a button, for a device whose buttons have no letters.
@@ -211,6 +212,14 @@ local function stickMark(root: Frame): (isOn: boolean) -> ()
 		Visible = false,
 		Parent = root,
 	}, { Make("UICorner", { CornerRadius = UDim.new(0.5, 0) }), Make("UIStroke", { Color = "Ivory", Thickness = 4 }) })
+	Make("Frame", {
+		Name = "Knob",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.4),
+		Size = UDim2.fromScale(0.42, 0.42),
+		BackgroundColor3 = "Ivory",
+		Parent = mark,
+	}, { Make("UICorner", { CornerRadius = UDim.new(0.5, 0) }) })
 	local beacon: Beacon.Beacon? = nil
 	return function(isOn)
 		mark.Visible = isOn
@@ -240,8 +249,8 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 	local thisOne = OverHead.new(maid, shape.Factor)
 	local atStick = stickMark(root)
 
-	local function write(parent: Frame, left: number, said: LessonText.Said, ink: string)
-		local room = size.Wide - left - PAD - 8
+	local function write(parent: Frame, left: number, wide: number, said: LessonText.Said, ink: string)
+		local room = wide - left - PAD - 8
 		local isAlone = said.Note == ""
 		local high = size.High - 8
 		-- What to press may take two lines if it has to, and what it does as well: nobody reads what is cut off.
@@ -276,9 +285,17 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		face.BackgroundColor3, edge.BackgroundColor3 = Theme.color(look.Face), Theme.color(look.Edge)
 		local new = Make("Frame", { Name = "Inside", Size = UDim2.fromScale(1, 1), Parent = face })
 		inside, row = new, nil
+		-- While one walks with a finger the mark on the glass is the picture, and the prompt leaves it free.
+		local isAtStick = shape.Touch and items ~= nil and items[1].Button == "Move"
+		local begins = shape.Width / 2 + size.Side - size.Wide / 2
+		local cut = if isAtStick then math.max(0, STICK_ENDS - begins) else 0
+		whole.Size = UDim2.fromOffset(size.Wide - cut, size.High)
+		whole.Position = UDim2.new(0.5, size.Side + cut / 2, 1, -size.Foot)
 		local key = if items and #items > 1 then size.RowKey else size.Key
 		local width = key
-		if items then
+		if isAtStick then
+			width = -PAD
+		elseif items then
 			local made = KeyRow.new(items, key, {
 				AnchorPoint = Vector2.new(0, 0.5),
 				Position = UDim2.new(0, PAD + 2, 0.5, 0),
@@ -293,7 +310,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 				Parent = new,
 			}, { Paper = look.Ink, Main = look.Ink })
 		end
-		write(new, PAD * 2 + width + 6, said, look.Ink)
+		write(new, PAD * 2 + width + 6, size.Wide - cut, said, look.Ink)
 	end
 
 	local function sound(told: Told, said: LessonText.Said)

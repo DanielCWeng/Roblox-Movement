@@ -10,8 +10,7 @@ local Sign = require("../Kit/Sign")
 local Signs = require("../Signs")
 local Write = require("../Kit/Write")
 
-local SIZE, WIDE = 48, 130
-local LINE = 24 -- of the distance, over the arrow
+local SIZE, WIDE = 48, 240 -- of the arrow; of everything, with the distance to its right
 local HEIGHT = 0.95 -- of its own size, over the place where names stand
 local BOB = 0.14
 
@@ -21,7 +20,7 @@ local OverHead = {}
 function OverHead.new(maid: ClientTypes.Maid, factor: number): (ClientTypes.Body?, string?) -> ()
 	local board = Make("BillboardGui", {
 		Name = "ThisOne",
-		Size = UDim2.fromOffset(WIDE * factor, (SIZE + LINE) * factor),
+		Size = UDim2.fromOffset(WIDE * factor, SIZE * factor),
 		StudsOffsetWorldSpace = Vector3.new(0, 1.9, 0),
 		LightInfluence = 0,
 		AlwaysOnTop = true,
@@ -32,10 +31,16 @@ function OverHead.new(maid: ClientTypes.Maid, factor: number): (ClientTypes.Body
 		Size = UDim2.fromScale(1 / factor, 1 / factor),
 		Parent = board,
 	}, { Make("UIScale", { Scale = factor }) })
-	local far = Write.over(root, "", { Name = "Far", TextSize = Look.Body + 1, Size = UDim2.new(1, 0, 0, LINE) })
+	local far = Write.over(root, "", {
+		Name = "Far",
+		TextSize = Look.Body + 4,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Position = UDim2.new(0.5, SIZE / 2 + 6, 0, 0),
+		Size = UDim2.new(0.5, -SIZE / 2 - 6, 1, 0),
+	})
 	local function arrow(at: number, color: string)
 		Sign(Signs.button("Down"), {
-			Position = UDim2.new(0.5, -SIZE / 2 + at, 0, LINE + at),
+			Position = UDim2.new(0.5, -SIZE / 2 + at, 0, at),
 			Size = SIZE,
 			Parent = root,
 		}, { Paper = color })

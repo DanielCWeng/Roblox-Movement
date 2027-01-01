@@ -79,21 +79,32 @@ local function lettered(self: any, text: string, size: number, at: UDim2)
 end
 
 local function mouse(self: any, size: number)
-	local wide = math.floor(size * 0.72)
-	local body = Make("Frame", {
-		Name = "Mouse",
-		Position = UDim2.fromOffset((size - wide) / 2, 0),
-		Size = UDim2.fromOffset(wide, size),
+	local wide, cord = math.floor(size * 0.7), math.floor(size * 0.12)
+	local function round(): UICorner
+		return Make("UICorner", { CornerRadius = UDim.new(0, math.floor(size * 0.2)) })
+	end
+	Make("Frame", {
+		Name = "Cord",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0),
+		Size = UDim2.fromOffset(math.max(3, math.floor(size * 0.07)), cord),
 		BackgroundColor3 = "Ivory",
 		Parent = self.Whole,
-	}, { Make("UIStroke", { Color = "Ebony", Thickness = Look.Line }) })
-	local button = math.floor(size * 0.48)
+	})
+	local body = Make("Frame", {
+		Name = "Mouse",
+		Position = UDim2.fromOffset((size - wide) / 2, cord),
+		Size = UDim2.fromOffset(wide, size - cord),
+		BackgroundColor3 = "Ivory",
+		Parent = self.Whole,
+	}, { round(), Make("UIStroke", { Color = "Ebony", Thickness = Look.Line }) })
+	local button = math.floor(size * 0.46)
 	local left = Make("Frame", {
 		Name = "Left",
 		Size = UDim2.new(0.5, -1, 0, button),
 		BackgroundColor3 = "Rule",
 		Parent = body,
-	})
+	}, { round() })
 	self.Faces[left] = FACES
 	Make("Frame", { -- between the two buttons, and under them
 		Position = UDim2.new(0.5, -1, 0, 0),

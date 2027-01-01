@@ -47,7 +47,7 @@ end
 -- The first choice
 Words.Introduction = {
 	Title = "Who do you want to play first?",
-	Later = "We'll teach you how to play in about a minute. You can switch characters at any time.",
+	Later = "The tutorial takes about a minute. You can switch characters later.",
 	Good = "Good for beginners",
 	Begin = "Start",
 	JustPlay = "Skip the tutorial",
@@ -447,7 +447,7 @@ Words.Previous = "Previous"
 Words.BackIn = "Back in"
 
 -- Training
-Words.DummyDoes = "Choose what the dummy does"
+Words.DummyDoes = "What the dummy does"
 Words.Partner = "Fight a practice partner"
 Words.StopPartner = "Stop"
 Words.PartnerPlays = "Your partner plays"

@@ -21,8 +21,8 @@ export type KeyRow = {
 }
 
 local CURRENT = 1.28 -- how much larger the one to press is, in a row of several
-local BETWEEN = 0.42 -- of a key, from one to the next
-local ARROW = 12
+local BETWEEN = 0.56 -- of a key, from one to the next
+local ARROW, ARROW_LARGE, LARGE_FROM = 12, 24, 50 -- between two keys; a large one between keys from that size on
 local COUNT = 0.4 -- "x3", of a key
 
 local KeyRow = {}
@@ -79,7 +79,7 @@ function KeyRow.new(items: { Item }, size: number, props: { [string]: any }): Ke
 			Sign(Signs.button("Right"), {
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.new(0, x + gap / 2, 0.5, 0),
-				Size = ARROW,
+				Size = if size >= LARGE_FROM then ARROW_LARGE else ARROW,
 				Parent = frame,
 			}, { Paper = "Rule" })
 			x += gap

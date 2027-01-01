@@ -2,6 +2,20 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 11, 1 January 2027
+
+**The tutorial tells you what to do**
+
+- There is one prompt now, right below the fighters: a big red key with "Press 1 to use Knight Fork" beside it. For a punch it is a mouse with its left
+  button in red, and "Left click to punch the king". On a phone it says "Tap the red button", and only one button is red.
+- The same button on the bar turns red, grows, and has a frame and an arrow. Everything else goes dark until you need it: the other skills, the time, your
+  Pawns, the tasks.
+- It begins with walking: "Use W A S D to walk to the king", with an arrow over him and how far away he is.
+- If it worked, the prompt turns green and says "Nice!". If it didn't, it says why: "You were too far away. Walk closer and press 1 again."
+- A second press at the right moment is its own prompt: "Press 3 again now!". If you have to hold a button, a frame fills around it until "Let go of 2 now!".
+- Every sentence of the tutorial, the first choice, the practice bays and all twelve characters is new, and written the way other games write theirs.
+- The first combo in a real fight uses the same red button.
+
 ## Draft 10b, 1 January 2027
 
 Draft 10 with what the long tests found.

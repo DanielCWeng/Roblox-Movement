@@ -262,6 +262,7 @@ Game.Tutorial = {
 	PayShare = 0.5, -- of the steps somebody has done themselves; skipping through it is worth nothing
 	OfferSeconds = 12, -- the one line about a character who is new to you
 	WalkFromStuds = 24, -- the first step: from so far away one walks to the king
+	WalkPastDegrees = 20, -- and looks so far past him at first
 	WalkToStuds = 6,
 	WalkSeconds = 30, -- whoever hasn't come by then is let through
 	WaitForBoardSeconds = 3, -- for a slow line; then it begins all the same

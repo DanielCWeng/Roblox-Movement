@@ -60,6 +60,7 @@ local function lamp(bench: Bench.Bench)
 	})
 	bench:rod(0.35, Vector3.new(0, 3, 0), Vector3.new(0, plan.CordTo - plan.Height, 0), "Ebony", drawn)
 	shade:AddTag(Grips.Tag)
+	shade:SetAttribute("Arena", "Town") -- a cord holds only where its owner is
 end
 
 return function(folder: Instance, at: CFrame)

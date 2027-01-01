@@ -2,6 +2,14 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 10b, 1 January 2027
+
+Draft 10 with what the long tests found.
+
+**Repaired**
+
+- Crown Taker's cord holds on the four lamps over the Board. They were hung there for her, and she could never catch one.
+
 ## Draft 10, 1 January 2027
 
 **Who do you want to play first?**

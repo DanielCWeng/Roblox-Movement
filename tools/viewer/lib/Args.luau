@@ -17,6 +17,7 @@ local SWITCHES = {
 	direct = true,
 	meter = true,
 	awake = true,
+	bay = true,
 }
 
 function Args.parse(list: { string }): any

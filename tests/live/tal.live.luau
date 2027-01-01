@@ -116,7 +116,7 @@ return function(T)
 		end)
 
 		T.it("each one that is away makes him hit harder", function()
-			local a, b = pair(16)
+			local a, b = pair(16, "Magnus") -- Gotham takes less from what he has just seen
 			local last = 0
 			for i = 1, 3 do
 				local before = b.State.hp

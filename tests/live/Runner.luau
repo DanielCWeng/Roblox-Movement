@@ -99,10 +99,10 @@ end
 
 -- What else moves in town stands still from now on.
 function Runner:alone()
-	local moving = self.client.space.moving
-	for part in table.clone(moving) do
+	local space = self.client.space
+	for part in table.clone(space.moving) do
 		if part ~= self.root then
-			moving[part] = nil
+			Parts.leaveOut(space, part)
 		end
 	end
 end

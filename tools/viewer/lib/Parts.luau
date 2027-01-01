@@ -42,7 +42,8 @@ function Parts.newSpace(): any
 		jointsDirty = false,
 		grid = {},
 		big = {},
-		moving = {}, -- parts whose CFrame changed recently: tested one by one
+		moving = {}, -- parts whose CFrame changed recently, and when: not in the grid
+		flocks = {}, -- the same parts, those of one model together: { parts, stale, box around them all }
 		groups = { Default = {} }, -- collision group -> { other = false }
 		touchers = {},
 	}
@@ -83,6 +84,55 @@ local function key(x: number, y: number, z: number): number
 	return (x + 4096) * 67108864 + (y + 4096) * 8192 + (z + 4096)
 end
 
+local function joinFlock(space: any, part: any)
+	local key = part[PARENT]
+	while key and key[INFO].name ~= "Model" and key[PARENT] do
+		key = key[PARENT]
+	end
+	key = key or part
+	local flock = space.flocks[key]
+	if not flock then
+		flock = { key = key, parts = {}, stale = true, box = nil }
+		space.flocks[key] = flock
+	end
+	flock.parts[part] = true
+	flock.stale = true
+	part[DATA].flock = flock
+end
+
+local function leaveFlock(space: any, part: any)
+	local flock = part[DATA].flock
+	if flock then
+		part[DATA].flock = nil
+		flock.parts[part] = nil -- the box may be too large now, which does no harm
+		if next(flock.parts) == nil then
+			space.flocks[flock.key] = nil
+		end
+	end
+end
+
+-- Calls test for the moving parts of every model that comes near this box.
+local function eachMoving(space: any, x0, y0, z0, x1, y1, z1, test: (any) -> ())
+	for _, flock in space.flocks do
+		if flock.stale then
+			local ax, ay, az, bx, by, bz = math.huge, math.huge, math.huge, -math.huge, -math.huge, -math.huge
+			for part in flock.parts do
+				local b = part[DATA].bounds or bounds(part)
+				ax, ay, az = math.min(ax, b[1]), math.min(ay, b[2]), math.min(az, b[3])
+				bx, by, bz = math.max(bx, b[4]), math.max(by, b[5]), math.max(bz, b[6])
+			end
+			flock.box = { ax, ay, az, bx, by, bz }
+			flock.stale = false
+		end
+		local b = flock.box
+		if b[1] <= x1 and b[4] >= x0 and b[2] <= y1 and b[5] >= y0 and b[3] <= z1 and b[6] >= z0 then
+			for part in flock.parts do
+				test(part)
+			end
+		end
+	end
+end
+
 local function unindex(space: any, part: any)
 	local data = part[DATA]
 	if data.cells then
@@ -96,6 +146,7 @@ local function unindex(space: any, part: any)
 	end
 	space.big[part] = nil
 	space.moving[part] = nil
+	leaveFlock(space, part)
 end
 
 local function index(space: any, part: any)
@@ -126,16 +177,28 @@ local function index(space: any, part: any)
 	data.cells = cells
 end
 
+-- Out of the grid for as long as it moves.
+local function markMoving(space: any, part: any, now: number)
+	local flock = part[DATA].flock
+	if flock then
+		flock.stale = true
+	else
+		unindex(space, part)
+		joinFlock(space, part)
+	end
+	space.moving[part] = now
+end
+
 local function touchGeometry(part: any)
 	local data = part[DATA]
 	data.bounds = nil
 	if part[ZONE] and data.space then
-		if not data.space.moving[part] then
-			unindex(data.space, part)
-		end
-		data.space.moving[part] = part[MACHINE].clock()
+		markMoving(data.space, part, part[MACHINE].clock())
 	end
 end
+
+-- No ray and no box finds this part any more, until it moves again.
+Parts.leaveOut = unindex
 
 -- Puts parts that have stopped moving back in the grid: anchored ones at once, as most are placed once and stay (a town that
 -- has just been built would otherwise be tested part by part for a second), the others once they have come to rest.
@@ -394,12 +457,7 @@ function Parts.solve(machine: any, dt: number)
 			local cf = if step.forward then parent * offset else parent * offset:Inverse()
 			local child = step.child
 			child[PROPS].CFrame = cf
-			local cd = child[DATA]
-			cd.bounds = nil
-			if not space.moving[child] then
-				touchGeometry(child)
-			end
-			space.moving[child] = machine.clock()
+			touchGeometry(child)
 		end
 	end
 end
@@ -426,7 +484,7 @@ ClassDb.zone("BasePart", function(self, zone, old)
 		if not self[PROPS].Anchored then
 			space.loose[self] = true
 		end
-		space.moving[self] = machine.clock()
+		markMoving(space, self, machine.clock())
 	elseif not inside and data.space then
 		unindex(space, self)
 		space.parts[self] = nil
@@ -956,9 +1014,7 @@ function Parts.near(space: any, x0, y0, z0, x1, y1, z1, fn: (any) -> ())
 			fn(part)
 		end
 	end
-	for part in space.moving do
-		test(part)
-	end
+	eachMoving(space, x0, y0, z0, x1, y1, z1, test)
 	for part in space.big do
 		test(part)
 	end
@@ -1031,9 +1087,7 @@ function Parts.cast(
 			bnx, bny, bnz = nx :: number, ny :: number, nz :: number
 		end
 	end
-	for part in space.moving do
-		test(part)
-	end
+	eachMoving(space, x0, y0, z0, x1, y1, z1, test)
 	for part in space.big do
 		test(part)
 	end

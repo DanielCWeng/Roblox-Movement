@@ -106,14 +106,23 @@ local function longestWait(route: Route.Route): number
 	return longest
 end
 
--- In a lesson there is time: whatever comes next is asked for at once, and stays until it has landed.
+local function running(): ComboCue.Running?
+	local cast = Own.Cast
+	return if cast
+		then { MoveId = cast.MoveId, Move = cast.Move, Frame = Own.castFrame(), HasHit = cast.HasHit }
+		else nil
+end
+
+-- In a lesson the next button is asked for even if they stand too far away or it comes too late: the prompt says why it
+-- failed. But never twice for one blow: a fourth punch would throw the king away.
 function ComboCoach.next(): string?
 	local route = ComboCoach.Route
 	if not route or route.Finished or not ComboCoach.teaches() then
 		return nil
 	end
 	Route.wait(route, os.clock())
-	return buttonOf(route.Steps[route.Done + 1])
+	local wait = ComboCue.wait(route, running())
+	return if wait and wait <= RULES.EarlyFrames then buttonOf(route.Steps[route.Done + 1]) else nil
 end
 
 -- Every frame, by Screens/Coach.
@@ -128,12 +137,9 @@ function ComboCoach.step()
 	if route.Done == 0 and ComboCoach.ReadyIn > SOON then
 		return
 	end
-	local cast = Own.Cast
 	local step = ComboCue.step(route, {
 		HeldFrames = (heldUntil - os.clock()) * FPS,
-		Running = if cast
-			then { MoveId = cast.MoveId, Move = cast.Move, Frame = Own.castFrame(), HasHit = cast.HasHit }
-			else nil,
+		Running = running(),
 		CanAct = (Own.canAct()),
 		Reaches = function(id)
 			return someoneWithin(MoveReach.of(ComboWalk.move(route.Character, id)))

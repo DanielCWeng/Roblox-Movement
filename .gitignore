@@ -4,3 +4,6 @@ sourcemap.json
 *.rbxlx.lock
 roblox.d.luau
 /tools/viewer/.build/
+/out/b/
+__pycache__/
+*.blend1

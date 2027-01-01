@@ -1,0 +1,59 @@
+# From Blender into the game
+
+Animations made in Blender need no upload: a script turns an action into the pose format the game already plays. All commands
+run from the root of the repository, without opening a window. On Windows `blender` is
+`"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"`.
+
+| File | What it does |
+|---|---|
+| `assets/blender/crown_taker_rig.blend` | Her body with the game's joints, today's outfit as meshes, every animation of today |
+| `export_poses.py` | An action becomes `src/client/Characters/Polgar/Poses/Clips/<Name>.luau` |
+| `side_by_side.py` | Old and new as one strip, from the player's camera and from the side |
+| `gamerig.py` | What the others share; also handy for your own scripts |
+| `dump_character.luau`, `build_rig.py`, `round_trip.py` | Make and check the .blend file. Only needed for another character |
+
+## A clip, step by step
+
+1. **Start from today's pose.** Actions ending in `_Old` are the game's, with a key on every frame. Leave them alone: they are
+   what everything is compared with. This makes an action to work on, with keys at a few frames only:
+
+   ```python
+   import sys; sys.path.insert(0, "tools/blender")
+   import bpy, gamerig
+   body = gamerig.rig()
+   gamerig.start_from(body, bpy.data.actions["M1_1_Old"], "M1_1", [0, 6, 10, 13, 24])
+   bpy.ops.wm.save_mainfile()
+   ```
+   (`blender -b assets/blender/crown_taker_rig.blend -P that_script.py`)
+2. **Animate.** 60 frames a second, frame 0 is the press of the button. Move `gamerig.CONTROLS` and nothing else, and key them
+   with `gamerig.key(body, name, frame)`.
+   - `Root`, `Waist`, `Neck`: turns around x (leaning forward is negative), y (left is positive), z (tilt); `Root` also moves. These
+     are the same numbers as in the pose files. The head keeps its direction whatever the chest does.
+   - `LeftShoulder`, `LeftElbow`, `LeftWrist` and the right ones turn. Elbows only bend, around x.
+   - `LeftFootGoal`: where the foot is and how it lies. `LeftKneeGoal`: where the knee points. Feet on goals stay on the floor by
+     themselves; don't turn hips and knees by hand.
+3. **Look.**
+   `blender -b assets/blender/crown_taker_rig.blend -P tools/blender/side_by_side.py -- M1_1_Old M1_1 --out out/m1_1.png`
+   More: `--frames 0,4,8,9,10,11,13`, `--views player,side,front`, `--black` for the outline, `--size 320`. It never saves the .blend.
+4. **Into the game.** `blender -b assets/blender/crown_taker_rig.blend -P tools/blender/export_poses.py -- M1_1`
+   Whatever lies in `Clips` under the name of a pose is played instead of the coded one. Delete the file and the coded one is back.
+
+## Rules
+
+- The names of the actions are those of the game: `M1_1` to `M1_4`, `Sprint`, `NoQuietMoves` and so on.
+- **Length** is the property `Frames` of the action, **the hit** is its marker `Contact`, **faces** are markers such as `Face Fierce`
+  (Calm, Fierce, Shout, Hurt, Shock, Smug, Grin, Laugh, Shut), `Looped` and `Stride` are properties. `start_from` copies all of them.
+  Length and contact stay as they are.
+- The body stays on its spot: the game moves it forward. Each punch starts in the pose in which the one before it ends.
+- Don't rename, move, scale or reparent bones. Ahead is +y, the floor is at 0, one unit is one stud.
+- Clothes hang on bones by object parenting: collection `OutfitToday`. New clothes go into `OutfitNew`; `--outfit OutfitNew` shows them.
+- Hair and scarf blow about in the game. Here they hang still.
+
+## What was tested
+
+- Blender 3.0.1 on Linux, in the background, with Cycles and Workbench: all 57 animations go out and come back the same, also
+  with the feet on goals (`round_trip.py`). One of them was sampled by the game's own code after the export: less than 1 degree apart,
+  which is what `export_poses.py` allows itself between two keys.
+- **Not tested: Blender 5 and Windows.** The scripts only ask for finished poses (`scene.frame_set`, `pose.bones[..].matrix`), choose a
+  slot for the action where there are slots, and use no `action.fcurves`. `build_rig.py` is the exception: it only runs in 3.0.
+  If something fails, the place to look is `gamerig.assign`.

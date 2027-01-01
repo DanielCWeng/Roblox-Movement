@@ -167,6 +167,8 @@ return function(T: any)
 		local duel = Duel.new({ ping = 0.08, distance = 5 })
 		local fighters = duel.stage:module("server", "Fight.Fighters")
 		local intake = duel.stage:module("server", "Body.InputIntake")
+		-- B is new here and hasn't said yet whether they want the lesson: nobody without a player may hit them till then.
+		duel.stage:module("server", "Modes.Town").Forbids.Offer = nil
 		local third
 		duel.stage.server.scheduler:spawn(function()
 			third = fighters.spawn({

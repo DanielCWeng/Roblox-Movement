@@ -108,7 +108,11 @@ return Types.character({
 			Moo = { Say = "You'll push away everyone who is standing close to you." },
 			TwoKnights = { Say = "Two knights will jump at opponents on both sides of you." },
 			MilkBreak = { Say = "Stay close to the milk bucket, and it will slowly heal you.", Hurt = true },
-			HopOn = { Say = "You'll ride your cow, which is faster. {Press} {key} again to get off.", Times = 2 },
+			HopOn = {
+				Say = "You'll ride your cow, which is faster. {Press} {key} again to get off.",
+				Times = 2,
+				Back = "HopOff",
+			},
 			Stampede = { Say = "Seven cows will charge forward, and you'll ride in the middle." },
 		},
 	},

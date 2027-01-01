@@ -24,6 +24,9 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 
 - On a slow line Rookie Coach's En Passant missed although 3 was pressed again in time: the blow came from where he had stood before he jumped behind his
   opponent. The same goes for every other blow right after such a jump.
+- In the lesson of Cow and Company "Press R to use Hop Off" is its own prompt. Before, a second press put you back on the cow, and the combo after it could
+  not work.
+- The block step only counts a block. Whoever dashes away simply gets another try.
 
 ## Draft 10b, 1 January 2027
 

@@ -57,7 +57,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > Knight Fork > M1 > M1 > M1 > THE ROOOOK! | 44 | 9 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > Knight Fork > M1 > M1 > M1 > THE ROOOOK! | 44 | 9 | Start with three punches. The next skill stuns your opponent, so you can land three more and finish with the last skill. |
 | The donation | Knight Fork > M1 > M1 > M1 > THE ROOOOK! | 34 | 9 | Knight Fork stuns your opponent, so your three punches land. They can't block or escape the rook at the end. |
 | Awakened | The Pin > M1 > M1 > M1 > Discovered Attack | 36 | 9 | Your opponent can't dash while they are pinned, so your three punches land. Finish with Discovered Attack. |
 <!-- /numbers -->

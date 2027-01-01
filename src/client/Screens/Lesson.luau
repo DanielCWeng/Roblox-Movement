@@ -92,11 +92,11 @@ local function sizesOf(shape: Shape.Shape): Sizes
 	if shape.Touch and shape.Portrait then
 		return {
 			Wide = math.min(shape.Width - 20, 440),
-			High = 84,
+			High = 92,
 			Foot = 300,
 			Side = 0,
 			Key = 56,
-			RowKey = 34,
+			RowKey = 30,
 			Say = 20,
 			Note = 15,
 		}
@@ -144,7 +144,10 @@ local function linesOf(told: Told, step: LessonPlan.Step): LessonText.Lines
 		Device = Input.device(),
 		Key = KeyCap.text(step.Button),
 		First = if step.First then KeyCap.text(step.First.Button) else "",
-		Move = MoveNames.name(Characters.get(told.Character), step.Move),
+		Move = MoveNames.name(
+			Characters.get(told.Character),
+			if told.Progress > 0 then step.Back or step.Move else step.Move
+		),
 	}
 end
 
@@ -170,7 +173,7 @@ local function skips(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape)
 		ClientState.ask("Lesson", "Next")
 	end
 	local allKey, oneKey = Answer.keys()
-	local top = if shape.Portrait then shape.Top + 6 else 8
+	local top = if shape.Portrait then shape.Top + 62 else 8 -- there under the three buttons of the corner
 	local function tile(name: string, text: string, key: string, side: number, press: () -> ())
 		local made = Tile.new({
 			Parent = root,
@@ -286,7 +289,7 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		local new = Make("Frame", { Name = "Inside", Size = UDim2.fromScale(1, 1), Parent = face })
 		inside, row = new, nil
 		-- While one walks with a finger the mark on the glass is the picture, and the prompt leaves it free.
-		local isAtStick = shape.Touch and items ~= nil and items[1].Button == "Move"
+		local isAtStick = shape.Touch and not shape.Portrait and items ~= nil and items[1].Button == "Move"
 		local begins = shape.Width / 2 + size.Side - size.Wide / 2
 		local cut = if isAtStick then math.max(0, STICK_ENDS - begins) else 0
 		whole.Size = UDim2.fromOffset(size.Wide - cut, size.High)

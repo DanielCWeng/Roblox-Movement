@@ -32,7 +32,12 @@ export type Told = {
 }
 
 -- Of a step (Core/LessonPlan) only this counts here.
-export type Step = { Say: string?, Hold: number?, First: { Button: string, Move: string, Seconds: number }? }
+export type Step = {
+	Back: string?,
+	Say: string?,
+	Hold: number?,
+	First: { Button: string, Move: string, Seconds: number }?,
+}
 
 local TEXT = Words.Lesson
 local THE_BUTTON = "the red button" -- those of a phone have no names
@@ -74,7 +79,7 @@ local function command(told: Told, step: Step, lines: Lines): string
 	elseif step.Hold then
 		return TEXT.Hold
 	end
-	return if told.Progress > 0 then TEXT.UseAgain else TEXT.Use
+	return if told.Progress > 0 and not step.Back then TEXT.UseAgain else TEXT.Use
 end
 
 local function note(told: Told, step: Step, lines: Lines): string

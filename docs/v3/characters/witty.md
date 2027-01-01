@@ -58,7 +58,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > Tractor Beam > M1 > M1 > M1 > M1 | 27 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > Tractor Beam > M1 > M1 > M1 > M1 | 27 | 7 | Start with three punches. The next skill stuns your opponent, so you can land three more and finish with the last skill. |
 | Come here | Tractor Beam > M1 > M1 > M1 > M1 | 17 | 7 | Use this when your opponent is far away. Tractor Beam pulls them close enough for all four punches. |
 | Come back | M1 > M1 > M1 > Tractor Beam > M1 > M1 > M1 > M1 | 27 | 7 | Punch three times, pull your opponent back with Tractor Beam and punch four more times. You do more damage when you are low on health, but every combo ends at 50 damage. |
 <!-- /numbers -->

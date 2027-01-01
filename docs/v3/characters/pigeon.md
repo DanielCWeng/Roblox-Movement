@@ -64,7 +64,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 10/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > Peck > M1 > M1 > M1 > Knock Them Over | 39 | 8 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > Peck > M1 > M1 > M1 > Knock Them Over | 39 | 8 | Start with three punches. The next skill stuns your opponent, so you can land three more and finish with the last skill. |
 | Off the board | Peck > M1 > M1 > M1 > Knock Them Over | 30 | 8 | Knock Them Over knocks your opponent down, so you celebrate and do 15% more damage for 5 seconds. |
 | Awakened | M1 > M1 > M1 > Everybody Eats | 28 | 9 | Your three punches stun your opponent long enough for the flock to arrive. It pecks them seven times. |
 <!-- /numbers -->

@@ -247,7 +247,7 @@ function Words.takenBy(name: string): string
 	return `{name} knocked you out`
 end
 function Words.leftWith(health: number, isClose: boolean): string
-	return if isClose then `That was close! They only had {health} health left.` else `They had {health} health left.`
+	return if isClose then `So close! They only had {health} health left.` else `They had {health} health left.`
 end
 Words.Alone = "You were knocked out"
 Words.WhatHurt = "What hit you hardest"
@@ -511,7 +511,7 @@ function Words.learn(name: string): string
 	return `Learn to play {name}`
 end
 function Words.newTo(name: string): string
-	return `You haven't played {name} before. Do you want to learn how in about a minute?`
+	return `You haven't played {name} before. Do you want a short tutorial?`
 end
 Words.ShowMe = "Yes, teach me"
 Words.NotNowLesson = "No thanks"
@@ -528,8 +528,8 @@ Words.Lesson = {
 	Again = "{Press} {key} again now!",
 	After = "{Press} {first}, then {press} {key} to use {move}",
 	AfterQuickly = "{Press} {first}, then quickly {press} {key} to use {move}",
-	ComboTouch = "Tap each button when it turns red to land a combo",
-	AfterTouch = "Tap each button when it turns red to use {move}",
+	ComboTouch = "Tap the red buttons to land a combo",
+	AfterTouch = "Tap the red buttons to use {move}",
 	Watch = "Watch how it's done, then try it yourself.",
 	GaveUp = "No problem, you can practise this later.",
 	Over = "You've finished the tutorial!",

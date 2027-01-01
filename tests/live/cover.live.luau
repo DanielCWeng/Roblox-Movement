@@ -15,6 +15,8 @@ local CFrame, Vector3 = roblox.CFrame, roblox.Vector3
 
 local MOST_HIDDEN = 1 / 3
 local LONGEST = 0.1 -- seconds
+-- Crown Taker's cuts keep three quarters of their opacity on purpose (FEEL.md, section 8b), so they may cross a body a little longer.
+local LONGEST_OF: { [string]: number } = { Polgar = 0.14 }
 local FRAME = 1 / 30 -- the onlookers' frame rate: what lasts 0.1 s can be seen in one picture more
 local FLASH, FLASH_SECONDS = 0.5, 0.2 -- the brightest a whole picture may get, and for how long it may be brighter than a tenth
 local WHOM = {
@@ -25,12 +27,12 @@ local WHOM = {
 
 return function(T: any)
 	-- What a watched deed did that it may not do.
-	local function faults(name: string, moments: any): { string }
+	local function faults(id: string, name: string, moments: any): { string }
 		local found = {}
 		for view, whom in WHOM do
 			for of, who in whom do
 				local sum = Onlookers.sum(moments[view], of, MOST_HIDDEN)
-				if sum.Longest > LONGEST + FRAME * 1.1 then
+				if sum.Longest > (LONGEST_OF[id] or LONGEST) + FRAME * 1.1 then
 					local share, longest = math.round(sum.Peak * 100), string.format("%.2f", sum.Longest)
 					table.insert(found, `{name}: {view} doesn't see {who} for {longest} s, {share} % at {sum.At} s`)
 				end
@@ -143,7 +145,9 @@ return function(T: any)
 				for _, kind in { "normal", "awake", "scenes" } do
 					for _, deed in Deeds.of(id, kind) do
 						local moments = Deeds.watch(fight, id, kind, deed)
-						for _, fault in faults(`{kind} {deed.Name} ({table.concat(fight.deed.Started, ", ")})`, moments) do
+						for _, fault in
+							faults(id, `{kind} {deed.Name} ({table.concat(fight.deed.Started, ", ")})`, moments)
+						do
 							table.insert(found, fault)
 						end
 					end
@@ -157,7 +161,7 @@ return function(T: any)
 			local fight = Onlookers.new({ ping = 0.05 })
 			local found = {}
 			for _, deed in Deeds.of("Gotham", "shared") do
-				for _, fault in faults(deed.Name, Deeds.watch(fight, "Gotham", "shared", deed)) do
+				for _, fault in faults("Gotham", deed.Name, Deeds.watch(fight, "Gotham", "shared", deed)) do
 					table.insert(found, fault)
 				end
 			end

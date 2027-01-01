@@ -65,6 +65,10 @@ return function(T)
 		end)
 	end
 
+	local moves = arena:get("Shared.Characters").get("Hikaru").Moves
+	local TOSS, BEHIND = moves.KingToss.Hit.Damage, moves.TossBehind.Hit.Damage
+	local INCREMENT = moves.Increment.Hits[1].Damage + moves.Increment.Hits[2].Damage
+
 	T.describe("live Hikaru: normal moves", function()
 		T.it("Takes drags them to his feet from 40 studs and kicks them up", function()
 			for _, distance in { 6, 20, 39 } do
@@ -98,8 +102,8 @@ return function(T)
 				arena:cast(a, "KingToss", b)
 				arena:finish(a, 120)
 				arena:frames(20)
-				T.near(b.State.hp, full - 13, 0.6, `from {distance} studs`)
-				T.near(c.State.hp, other - 13, 0.6, "whoever stands beside them")
+				T.near(b.State.hp, full - TOSS, 0.6, `from {distance} studs`)
+				T.near(c.State.hp, other - TOSS, 0.6, "whoever stands beside them")
 				arena:frames(30)
 				assert(flat(a, b) > distance + 12, `thrown {flat(a, b) - distance} studs`)
 			end
@@ -126,7 +130,7 @@ return function(T)
 			arena:frames(9)
 			assert(a.Root.Position.Z < b.Root.Position.Z, "he is behind them")
 			arena:finish(a, 120)
-			T.near(b.State.hp, full - 13, 0.6)
+			T.near(b.State.hp, full - BEHIND, 0.6)
 			T.eq(select(2, arena:cast(a, "Premove", b)), "Cooldown")
 		end)
 
@@ -144,7 +148,7 @@ return function(T)
 			local full = b.State.hp
 			arena:cast(a, "Increment", b)
 			arena:frames(56)
-			T.near(b.State.hp, full - 10, 0.6)
+			T.near(b.State.hp, full - INCREMENT, 0.6)
 			T.eq((arena:cast(a, "M1_1", b)), true)
 		end)
 
@@ -155,7 +159,7 @@ return function(T)
 				lift(a, 6)
 				arena:cast(a, "Increment", b)
 				arena:finish(a, 120)
-				T.near(b.State.hp, full - 10, 0.6, `from {distance}`)
+				T.near(b.State.hp, full - INCREMENT, 0.6, `from {distance}`)
 			end
 		end)
 

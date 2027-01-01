@@ -9,6 +9,10 @@ return function(T)
 	local hits, minions = arena:get("Fight.Hits"), arena:get("Fight.Minions")
 	local awakenings, domains = arena:get("Fight.Awakenings"), arena:get("Fight.Domains")
 
+	local moves = arena:get("Shared.Characters").get("Witty").Moves
+	local GAMBIT, KICK, BUTT =
+		moves.AlienGambit.Hit.Damage, moves.LoyalKnight.Hits[1].Damage, moves.LoyalKnight.Hits[2].Damage
+
 	local function clear()
 		for _, fighter in table.clone(arena.fighters.all()) do
 			arena:run(function()
@@ -130,7 +134,7 @@ return function(T)
 				arena:frames(20 + 28 + 13)
 				T.eq(b.State.hp, full, "not before the fuse is out")
 				arena:frames(4)
-				T.near(b.State.hp, full - 11, 0.1, `{distance} studs`)
+				T.near(b.State.hp, full - GAMBIT, 0.1, `{distance} studs`)
 			end
 		end)
 
@@ -156,7 +160,7 @@ return function(T)
 				arena.fighters.place(b, CFrame.lookAt(Vector3.new(0, 0, -15), Vector3.zero))
 			end)
 			arena:frames(50)
-			T.near(b.State.hp, full - 16, 0.1)
+			T.near(b.State.hp, full - GAMBIT - 5, 0.1)
 		end)
 
 		T.it("it goes off although he was knocked down meanwhile", function()
@@ -166,7 +170,7 @@ return function(T)
 			arena:frames(24)
 			deal(b, a, { Damage = 5, Down = 60 }, "M1_4")
 			arena:frames(50)
-			T.near(b.State.hp, full - 11 * 1.02, 0.3)
+			T.near(b.State.hp, full - GAMBIT * 1.02, 0.3)
 		end)
 
 		T.it("Ride the Knight: he is there before it goes off, and hops clear", function()
@@ -181,7 +185,7 @@ return function(T)
 				assert(flat(a.Root.Position, b.Root.Position) < 8, "he has arrived")
 				T.eq(b.State.hp, full, "not yet")
 				arena:frames(40)
-				T.near(b.State.hp, full - 11, 0.1)
+				T.near(b.State.hp, full - GAMBIT, 0.1)
 				T.eq(a.State.hp, a.State.maxHp, "his own knight doesn't hurt him")
 			end
 		end)
@@ -276,14 +280,14 @@ return function(T)
 			arena:cast(a, "LoyalKnight", b)
 			arena:frames(40)
 			T.eq(#helpers(a, "LoyalKnight"), 1)
-			for order, expected in { 4, 8 } do
+			for order, expected in { KICK, KICK + BUTT } do
 				T.eq((arena:cast(a, "LoyalKnight", b)), true, `order {order}`)
 				arena:frames(50)
 				T.near(b.State.hp, full - expected, 0.1, `order {order}`)
 			end
 			arena:cast(a, "LoyalKnight", b)
 			arena:frames(110)
-			T.near(b.State.hp, full - 16, 0.1, "the third")
+			T.near(b.State.hp, full - KICK - BUTT - moves.LoyalKnight.Hits[3].Damage, 0.1, "the third")
 			T.eq(#helpers(a, "LoyalKnight"), 0)
 			T.eq(a.Model:GetAttribute("Legacy"), 1, "a wreath")
 			local ok, why = arena:cast(a, "LoyalKnight", b)

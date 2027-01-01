@@ -6,6 +6,7 @@
 
 local Config = require("../../src/shared/Config")
 local Crowd = require("./Crowd")
+local FighterState = require("../../src/shared/Core/FighterState")
 local roblox = require("@lune/roblox")
 
 local Game = Config.Game
@@ -264,6 +265,51 @@ return function(T)
 			end
 			clean(crowd)
 		end)
+
+		T.it(
+			"the block: whoever dashes away is told nothing, the king strikes again, and only a block counts",
+			function()
+				local crowd, guests = town(1, { set = { "Game.Tutorial.ShowAfterSeconds=999" } })
+				local guest = guests[1]
+				learn(crowd, guest)
+				while guest.state.Tutorial.Step ~= "Guard" do
+					guest:ask("Lesson", "Next")
+					crowd:wait(OFTEN)
+				end
+				local learner, king = guest:fighter(), nil
+				local outcomes = {}
+				crowd:get("Events").HitLanded:Connect(function(blow)
+					if blow.Victim == learner then
+						king = blow.Attacker
+						table.insert(outcomes, blow.Outcome)
+					end
+				end)
+				local now = crowd.fighters.time(learner)
+				FighterState.addIFrames(learner.State, now, now + 20, "Side", true)
+				T.truthy(
+					crowd:waitFor(15, function()
+						return #outcomes >= 3
+					end),
+					`he struck {#outcomes} times`
+				)
+				T.eq(table.concat(outcomes, " ", 1, 3), "Dodged Dodged Dodged")
+				local after = guest.state.Tutorial
+				T.eq(after.Step, "Guard")
+				T.eq(after.Done, false)
+				T.eq(after.Why, nil)
+				FighterState.clearIFrames(learner.State, "Side")
+				crowd:wait(0.2)
+				guest:press("Block", king)
+				T.truthy(
+					crowd:waitFor(6, function()
+						local lesson = guest.state.Tutorial
+						return lesson ~= nil and (lesson.Step ~= "Guard" or lesson.Done)
+					end),
+					"a block ends the step"
+				)
+				clean(crowd)
+			end
+		)
 
 		T.it("begins out of a fight with clockwork, but not out of one with a player", function()
 			local crowd, guests = town(2, { lonely = true, map = true, set = { "Game.LonelyServer.AfterSeconds=0" } })

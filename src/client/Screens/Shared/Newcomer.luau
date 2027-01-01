@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Newcomer: what is on the screen of somebody new on the screen before their first K.O.: health, skills, the combo they learn. Everything
+	Newcomer: what somebody new sees on the screen before their first K.O.: health, skills, the combo they learn. Everything
 	else comes when it first matters, in the lesson or in a fight: the clock with the first fall, the dash with the first dash,
 	the bar when it is worth a look. After the first K.O. all of it is there for good. In a lesson everybody only has what
 	the step is about: everything else would be one more thing to look at.
@@ -50,7 +50,7 @@ function Newcomer.step()
 	end
 	local lesson = LessonGuide.step()
 	met.Clock = met.Clock or Own.isDown()
-	met.Dash = met.Dash or Own.Dash ~= nil or (lesson ~= nil and lesson.Id == "Guard")
+	met.Dash = met.Dash or Own.Dash ~= nil
 	met.Eval = met.Eval or vitals.Eval >= EVAL_FROM or vitals.Score > 0 or vitals.Awaken.Ready
 	met.Special = met.Special
 		or (lesson ~= nil and lesson.Button == "Special")

@@ -535,7 +535,7 @@ Words.Lesson = {
 	Over = "You've finished the tutorial!",
 	Steps = {
 		Combo = "Press these buttons in order to land a combo",
-		Guard = "Hold {key} to block the king's punch",
+		Guard = "Hold {key} to block the king's attack",
 		Awaken = "{Press} {key} to awaken",
 	},
 	Notes = {

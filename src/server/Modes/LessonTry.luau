@@ -36,7 +36,7 @@ export type Try = {
 }
 
 local RULES = Config.Game.Tutorial
-local DEFENDED = { Blocked = true, Parried = true, Dodged = true }
+local BLOCKED = { Blocked = true, Parried = true }
 local PUNCH_REACH = 8 -- studs between two bodies: from further away no punch gets there
 local HELD_SHARE = 0.6 -- of the time a button should be held: nobody counts seconds
 
@@ -138,11 +138,11 @@ function LessonTry.blow(try: Try, blow: FightTypes.Blow, now: number)
 	local step = try.Step
 	if blow.Victim == try.Who then
 		if step.Counts == "Guard" then
-			if DEFENDED[blow.Outcome] then
+			if BLOCKED[blow.Outcome] then
 				success(try)
 			elseif try.Who.Guard.blocking then
-				fail(try, "Back") -- whoever is still reading hasn't tried yet
-			end
+				fail(try, "Back")
+			end -- who is still reading or gets out of the way hasn't tried yet: the king simply strikes again
 		end
 		return
 	end

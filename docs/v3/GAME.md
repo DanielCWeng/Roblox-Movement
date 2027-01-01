@@ -116,7 +116,7 @@ It is there with each character until the combo has landed three times or ten fi
 | Punch | "Left click to punch the king" | 3 punches land |
 | The four skills and R, one by one | "Press 1 to use Knight Fork", and under it the character's own sentence: what the move does, or when to use it | It did what it is for: it hit, the counter was hit and answered, somebody pressed again at the right moment |
 | Combo | "Press these buttons in order to land a combo", with the buttons in a row | The whole first combo (Coach, above) |
-| Guard | "Hold F to block the king's punch" | One blow blocked or dodged |
+| Guard | "Hold F to block the king's attack" | One blow blocked. This step teaches one thing: whoever dashes away is neither praised nor told off, the sentence stays and the king strikes again |
 | Awaken | "Press G to awaken" | Awake; the bar is a gift |
 | Awakened | "Press 2 to use ...": one skill of the second kit, what they'll want again | It was done |
 

@@ -41,9 +41,14 @@ function Now.phase(told: string, hasBody: boolean, age: number): string
 	if told == "Loading" and (hasBody or age > LOADING_SECONDS) then
 		return "Playing"
 	elseif told == "Title" and Now.TitleSeen then
-		return "Playing"
+		return "Introduction"
 	end
 	return told
+end
+
+-- In the world, and not still at the door.
+function Now.hasArrived(now: Now): boolean
+	return now.Phase ~= "Loading" and now.Phase ~= "Title" and now.Phase ~= "Introduction"
 end
 
 function Now.inDuel(duel: any): boolean

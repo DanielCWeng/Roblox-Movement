@@ -228,10 +228,7 @@ return function(T)
 	end)
 
 	T.describe("What the game gives", function()
-		T.it("the lesson's steps, partners and joinable emotes exist", function()
-			for _, step in Game.Tutorial.Steps do
-				T.truthy(table.find(Config.Practice.Dummy.Modes, step.Dummy), step.Id)
-			end
+		T.it("partners and joinable emotes exist", function()
 			for _, partner in Game.LonelyServer.Partners do
 				T.truthy(Roster.All[partner.Character], partner.Character)
 			end

@@ -339,7 +339,7 @@ function Lesson.step(lesson: Lesson, dt: number): boolean
 	if double then
 		if not LessonDouble.step(double, lesson.King, dt) then
 			endShow(lesson)
-			lesson.Try = LessonTry.new(step, lesson.Learner)
+			lesson.Try = LessonTry.new(step, lesson.Learner, true)
 			lesson.Since = now
 			show(lesson)
 		end

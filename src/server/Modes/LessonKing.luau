@@ -194,7 +194,12 @@ function LessonKing.step(king: King, dt: number)
 	end
 	if not isReady(king, now) then
 		return
-	elseif now >= king.RunUntil and isOff(king) and not cast and king.For.Humanoid.FloorMaterial ~= Enum.Material.Air then
+	elseif
+		now >= king.RunUntil
+		and isOff(king)
+		and not cast
+		and king.For.Humanoid.FloorMaterial ~= Enum.Material.Air
+	then
 		king.OffSince = king.OffSince or now
 		if now - (king.OffSince :: number) >= RULES.AfterSeconds then
 			hop(king, goalOf(king), now)

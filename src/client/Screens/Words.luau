@@ -44,6 +44,18 @@ function Words.welcomeBack(rank: string): string
 	return `Welcome back, {rank}`
 end
 
+-- The first choice
+Words.Introduction = {
+	Title = "Who do you want to play first?",
+	Later = "You learn them in a minute, and you can change whenever you like.",
+	Good = "Good to start with",
+	Begin = "Begin",
+	JustPlay = "Play without a lesson",
+	Easy = "Easy",
+	Medium = "Medium",
+	Hard = "Hard",
+} :: { [string]: string }
+
 -- HUD
 Words.Today = "Today"
 Words.DashUp = "up again"
@@ -448,7 +460,7 @@ function Words.frameGain(frames: number): string
 end
 Words.FramesEmpty = "Hit the dummy: your last two moves show up here."
 Words.FramesNoHit = "It didn't hit anything."
-Words.Lessons = "Combos to try"
+Words.Lessons = "Learn it"
 Words.TryIt = "Try it"
 Words.Stop = "Stop"
 Words.ComboDone = "That's the whole thing."
@@ -462,28 +474,45 @@ Words.TogetherAsked = "Asked. Waiting for them."
 Words.TogetherYes = "You practise together"
 
 -- Lesson
-Words.LessonOffer = "New here? Learn to fight"
+Words.Learn = "Learn"
+function Words.learn(name: string): string
+	return `Learn {name}`
+end
+function Words.newTo(name: string): string
+	return `{name} is new to you. Learn them in a minute?`
+end
 Words.ShowMe = "Show me"
-Words.KnowHow = "I know how this goes"
 Words.Skip = "Skip"
+Words.SkipAll = "Skip all"
 Words.YourTurn = "Your turn" -- over a partner who is out of breath
 Words.StepDone = "That's it."
 Words.StepGaveUp = "That comes with time."
 Words.EndLesson = "End lesson"
 Words.LessonFirst = "End the lesson first"
-Words.LessonDone = "That's all you need. Now do it to somebody who hits back."
+function Words.thatIs(name: string): string
+	return `That's {name}.`
+end
+Words.LessonOver = "Now do it to somebody who hits back."
+-- The steps about a move have their sentence in the character's data.
 Words.LessonSteps = {
-	Hit = { Line = "Punch the king 3 times", Button = "M1" },
-	Chain = { Line = "3 punches, then this skill" },
-	Combo = { Line = "All of it: press what lights up" },
-	Block = { Line = "He hits back. Hold block", Button = "Block" },
-} :: { [string]: { Line: string, Button: string? } }
-Words.LessonHelp = {
-	Hit = "Walk right up to the king first.",
-	Chain = "Not a fourth punch: that one throws him away.",
-	Combo = "Don't wait between two blows.",
-	Block = "Look at him. Block doesn't cover your back.",
+	Punch = "Punch the king three times.",
+	Combo = "All of it in one go: press what lights up.",
+	Guard = "He hits back. Hold block, or dash away.",
+	Awaken = "Your bar is full. Awaken.",
 } :: { [string]: string }
+Words.LessonHelp = {
+	Punch = "Walk right up to him first.",
+	Skill = "Look at the king and press what lights up.",
+	Combo = "Don't wait between two blows.",
+	Guard = "Look at him. A block doesn't cover your back.",
+	Awaken = "It makes you stronger for a while.",
+	Awakened = "Look at the king and press what lights up.",
+} :: { [string]: string }
+Words.LessonWatch = "Watch. Then it's your turn."
+Words.LessonHow = { Hold = "Hold it down", Release = "Now let go", Again = "Press again" }
+function Words.firstThen(first: string, second: string): string
+	return `First {first}, then {second}`
+end
 
 -- Tasks, titles, shop, boards
 Words.TasksNote = "New ones every day, the same for everybody."

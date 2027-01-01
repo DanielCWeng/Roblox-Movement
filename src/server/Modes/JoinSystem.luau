@@ -73,7 +73,8 @@ local function loaded(player: Player, data: Profiles.Data)
 		return
 	end
 	local today = Tasks.day(DateTime.now().UnixTimestamp)
-	session.First = data.Visits == 0
+	-- Whoever left at the title or in front of the figures gets to choose the next time.
+	session.First = data.Visits == 0 or (next(data.Lessons) == nil and next(data.Characters) == nil)
 	data.Visits += 1
 	if data.LastDay ~= today then
 		data.LastDay = today

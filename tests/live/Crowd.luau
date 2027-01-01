@@ -158,6 +158,12 @@ function Guest:ask(name: string, value: any)
 	})
 end
 
+-- Past the title and the first choice, straight into the town.
+function Guest:enter(character: string?)
+	self:ask("Begin")
+	self:ask("JustPlay", character or "Gotham")
+end
+
 function Guest:session(): any
 	return self.crowd.sessions.of(self.player)
 end

@@ -74,7 +74,13 @@ end
 -- never touches a button, and for whoever is led.
 function Driver.opponent(fighter: Fighter): Fighter?
 	local target = fighter.Aim.Target
-	if fighter.Player or led[fighter] or next(fighter.Held) == nil or not target or not Fighters.canHurt(fighter, target) then
+	if
+		fighter.Player
+		or led[fighter]
+		or next(fighter.Held) == nil
+		or not target
+		or not Fighters.canHurt(fighter, target)
+	then
 		return nil
 	end
 	return target

@@ -16,6 +16,7 @@ export type Cue = {
 
 local PATIENCE = 2.5 -- seconds: after that the other button is asked for again
 local REST = 1.3 -- a move that has just begun isn't asked for again
+local LATE = 0.4 -- so long after the time for the second press a press may still have been meant as one
 
 local LessonCue = {}
 
@@ -28,15 +29,16 @@ function LessonCue.began(cue: Cue, moveId: string, now: number)
 	local step, at = cue.Step, cue.At
 	if step.First and moveId == step.First.Move then
 		cue.FirstAt, cue.At = now, nil
-	elseif at and step.Again and now - at <= step.Again.To + REST then
+	elseif at and step.Again and now - at <= step.Again.To + LATE then
 		cue.Twice = true
 	elseif moveId == step.Move then
 		cue.At, cue.Twice = now, false
 	end
 end
 
--- The button, and what to do with it: "Press", "Hold", "Release". nil: nothing for the moment.
-function LessonCue.now(cue: Cue, now: number): (string?, string?)
+-- The button, and what to do with it: "Press", "Again", "Hold", "Release". nil: nothing for the moment.
+-- early: seconds before its time that the second press is asked for, for somebody who has to see it first.
+function LessonCue.now(cue: Cue, now: number, early: number?): (string?, string?)
 	local step, at = cue.Step, cue.At
 	local since = if at then now - at else math.huge
 	if step.Hold and since <= step.Hold + PATIENCE then
@@ -45,8 +47,8 @@ function LessonCue.now(cue: Cue, now: number): (string?, string?)
 		end
 		return nil, "Release"
 	elseif step.Again and not cue.Twice and since <= step.Again.To then
-		if since >= step.Again.From then
-			return step.Button, "Press"
+		if since >= step.Again.From - (early or 0) then
+			return step.Button, "Again"
 		end
 		return nil, nil
 	elseif since < REST then

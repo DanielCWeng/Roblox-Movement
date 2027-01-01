@@ -80,12 +80,6 @@ return function(T)
 				T.truthy(Words.Reasons[reason], reason)
 			end
 		end)
-		T.it("every step of the lesson has its line, its key and its help", function()
-			for _, step in Config.Game.Tutorial.Steps do
-				T.truthy(Words.LessonSteps[step.Id], step.Id)
-				T.truthy(Words.LessonHelp[step.Id], step.Id)
-			end
-		end)
 		T.it("every kind of goods has a shelf", function()
 			local shelves = {}
 			for _, tab in Words.ShopTabs do

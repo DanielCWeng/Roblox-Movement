@@ -38,7 +38,7 @@ local waiting: { Toast } = {}
 local reward: Reward? = nil
 
 function Toasts.Shows(now: Now.Now): boolean
-	return now.Phase ~= "Loading" and now.Phase ~= "Title" and not now.InScene and os.clock() > KnockoutStamp.Until
+	return Now.hasArrived(now) and not now.InScene and os.clock() > KnockoutStamp.Until
 end
 
 local READ: { [string]: (data: any) -> Toast } = {

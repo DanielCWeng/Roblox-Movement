@@ -1,7 +1,8 @@
 --!strict
 --[[
-	Curtain: between town and a duel's board a chessboard closes over the picture and opens again on the other side, so that
-	nobody sees themselves being moved.
+	Curtain: between town and a board of one's own (a duel, a lesson) a chessboard lies over the picture and opens again on
+	the other side, so that nobody sees themselves being moved. Before a duel it closes first; a lesson begins at a press, so
+	there it is shut at once.
 ]]
 
 local ClientState = require("../Modes/ClientState")
@@ -24,9 +25,31 @@ function Curtain.Shows(_now: Now.Now): boolean
 	return os.clock() - began < WHOLE
 end
 
+-- Without closing first.
+local function shut()
+	began = os.clock() - CLOSE_SECONDS
+end
+
 function Curtain.start()
+	local phase, learning = Now.State.Phase, nil :: string?
+	Now.Changed:Connect(function()
+		if Now.State.Phase ~= phase then
+			phase = Now.State.Phase
+			if phase == "Introduction" then
+				shut() -- the figures take their places behind it
+			end
+		end
+	end)
 	ClientState.Changed:Connect(function(field)
-		if field ~= "Duel" then
+		if field == "Tutorial" then
+			local told = ClientState.State.Tutorial
+			local character = if told then told.Character else nil
+			if character ~= learning then
+				learning = character
+				shut()
+			end
+			return
+		elseif field ~= "Duel" then
 			return
 		end
 		local duel = ClientState.State.Duel

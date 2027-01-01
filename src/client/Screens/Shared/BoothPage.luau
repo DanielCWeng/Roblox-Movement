@@ -25,6 +25,11 @@ local SAYS_ABOVE = 14 -- the emblems have an edge and a shadow
 local BoothPage = {}
 
 BoothPage.Foot = Look.MainHeight + 18
+-- The foot, from left to right: the way back, room for something in between, the brass button.
+function BoothPage.backWidth(shape: Shape.Shape): number
+	return if shape.Compact then 84 else 130
+end
+BoothPage.FootEdge = 10
 BoothPage.ShelfHeight = 0 -- of what stands at the lower edge of the free part now; set by the page
 
 function BoothPage.places(shape: Shape.Shape): Places
@@ -103,8 +108,8 @@ function BoothPage.panel(page: Pages.Page, at: Places): Frame
 		Parent = face,
 		Text = Words.Back,
 		AnchorPoint = Vector2.new(0, 1),
-		Position = UDim2.new(0, 10, 1, -10),
-		Size = UDim2.fromOffset(if shape.Compact then 104 else 130, Look.TileHeight),
+		Position = UDim2.new(0, BoothPage.FootEdge, 1, -BoothPage.FootEdge),
+		Size = UDim2.fromOffset(BoothPage.backWidth(shape), Look.TileHeight),
 		OnPress = function()
 			page:back()
 		end,
@@ -120,7 +125,7 @@ function BoothPage.main(face: Frame, shape: Shape.Shape, props: Tile.Props): Til
 	props.TextSize = props.TextSize or Look.Title
 	props.AnchorPoint = Vector2.one
 	props.Position = UDim2.new(1, -12, 1, -9)
-	props.Size = UDim2.fromOffset(if shape.Compact then 180 else 230, Look.MainHeight)
+	props.Size = props.Size or UDim2.fromOffset(if shape.Compact then 180 else 230, Look.MainHeight)
 	return Tile.new(props)
 end
 

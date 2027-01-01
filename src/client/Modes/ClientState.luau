@@ -43,7 +43,7 @@ export type Duel = {
 }
 
 export type State = {
-	Phase: "Loading" | "Title" | "Choosing" | "Playing" | "KnockedOut" | "Watching",
+	Phase: "Loading" | "Title" | "Introduction" | "Choosing" | "Playing" | "KnockedOut" | "Watching",
 	-- The parts of Config.Game.NewProfile this player may see, with Level, LevelXp, LevelCost and RankName
 	Profile: { [string]: any },
 	ProfileSafe: boolean, -- false: could not be loaded, nothing will be saved; say so
@@ -77,13 +77,15 @@ export type State = {
 		Together: boolean?, -- and they with me
 	},
 	Tutorial: {
-		Step: string,
-		Progress: number,
-		Goal: number,
+		Character: string, -- whose lesson
+		Step: string, -- of Core/LessonPlan, or "Over": the last line stands there
 		Index: number,
 		Of: number,
+		Progress: number,
+		Goal: number,
 		King: number, -- fighter id
 		Help: boolean, -- at it for a while: say more
+		Watch: boolean, -- a double is showing it
 		Done: boolean, -- the next one is about to come
 		GaveUp: boolean, -- done without having done it
 	}?,

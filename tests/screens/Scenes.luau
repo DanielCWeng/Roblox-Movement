@@ -21,6 +21,37 @@ local function page(name: string, args: any?, more: ((any) -> ())?, called: stri
 	}
 end
 
+-- The strip of a lesson. index: which step of Core/LessonPlan. In a real lesson: tests/live/lesson.live.luau.
+local function lesson(name: string, index: number, more: { [string]: any }?)
+	return {
+		Name = name,
+		Do = function(visit)
+			visit:run(function(game)
+				local told = {
+					Character = "Gotham",
+					Index = index,
+					Of = 10,
+					Progress = 0,
+					Goal = 1,
+					King = 0,
+					Help = false,
+					Watch = false,
+					Done = false,
+					GaveUp = false,
+				} :: any
+				for field, value in more or {} do
+					told[field] = value
+				end
+				local step = game.LessonPlan.of(game.Characters.get(told.Character))[index]
+				told.Step = told.Step or step.Id
+				game.ClientState.State.Tutorial = told
+				game.ClientState.Changed:Fire("Tutorial")
+			end)
+		end,
+		Wait = 1.2, -- until the curtain is open
+	}
+end
+
 return {
 	{
 		Name = "Hud",
@@ -284,6 +315,22 @@ return {
 		Wait = 2.8,
 	},
 	{
+		Name = "Introduction",
+		Do = function(visit)
+			visit:set("Phase", "Introduction")
+		end,
+		Wait = 2,
+	},
+	{
+		Name = "IntroductionChosen",
+		Do = function(visit)
+			visit:set("Phase", "Introduction")
+			visit.Stage:advance(1.5)
+			visit:click("PickMagnus")
+		end,
+		Wait = 0.8,
+	},
+	{
 		Name = "DuelCard",
 		Do = function(visit)
 			visit:set("Requests", {
@@ -368,29 +415,17 @@ return {
 		Name = "LessonOffer",
 		Do = function(visit)
 			visit:run(function(game)
-				game.ClientState.Toast:Fire("Offer", {})
+				game.ClientState.Toast:Fire("Offer", { Character = "Tal" })
 			end)
 		end,
 	},
-	{
-		Name = "LessonStep",
-		Do = function(visit)
-			visit:set("Tutorial", { Step = "Hit", Progress = 2, Goal = 3, Index = 1, Of = 4 })
-		end,
-	},
-	{
-		Name = "LessonHelp",
-		Do = function(visit)
-			visit:set("Tutorial", { Step = "Chain", Progress = 0, Goal = 1, Index = 2, Of = 4 })
-		end,
-		Wait = 10.5,
-	},
-	{
-		Name = "LessonDone",
-		Do = function(visit)
-			visit:set("Tutorial", { Step = "Chain", Progress = 1, Goal = 1, Index = 2, Of = 4, Done = true })
-		end,
-	},
+	lesson("LessonStep", 1, { Progress = 2, Goal = 3 }),
+	lesson("LessonSkill", 3, { Character = "Tal" }),
+	lesson("LessonCombo", 7),
+	lesson("LessonGuard", 8, { Help = true }),
+	lesson("LessonWatch", 4, { Watch = true }),
+	lesson("LessonDone", 2, { Progress = 1, Done = true }),
+	lesson("LessonOver", 11, { Step = "Over", Character = "Tal" }),
 	{
 		Name = "ProblemProfile",
 		Do = function(visit)

@@ -23,7 +23,8 @@ export type TouchButton = {
 	say: (TouchButton, word: string?) -> (), -- for as long as it does something else; nil: its own word
 }
 
-local COLORS: { [string]: string } = { M1 = "Brass", Dash = "Sky", Jump = "Ivory", Lock = "Felt", Awaken = "Brass" }
+local COLORS: { [string]: string } =
+	{ M1 = "Brass", Dash = "Sky", Jump = "Ivory", Block = "Maple", Lock = "Felt", Awaken = "Brass" }
 local SIGNS: { [string]: string } =
 	{ M1 = "Punch", Dash = "Dash", Jump = "Jump", Block = "Block", Lock = "Unlocked", Awaken = "Awaken" }
 
@@ -55,10 +56,9 @@ function TouchButton.new(
 	})
 	local block = Make("Frame", { Name = "Block", Size = UDim2.fromScale(1, 1), Parent = button })
 	local self: any = setmetatable({ Button = button, Block = block, Name = name }, TouchButton)
-	local color = COLORS[name]
 	if SIGNS[name] then
 		block.BackgroundColor3, block.BackgroundTransparency = Theme.color("Ebony"), 0
-		self.Color = color or "Maple"
+		self.Color = COLORS[name]
 		self.Face = Make("Frame", {
 			Name = "Face",
 			Position = Look.Line,

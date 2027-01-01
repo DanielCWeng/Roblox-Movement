@@ -343,14 +343,35 @@ local function draw(page: Pages.Page)
 		end,
 	})
 	record(scroll, page, character)
+	local fightWide = if compact then 140 else 230
 	local fight = BoothPage.main(face, shape, {
 		Name = "Fight",
 		Text = Words.Fight,
+		Size = UDim2.fromOffset(fightWide, Look.MainHeight),
 		OnPress = function()
 			if chosen ~= ClientState.State.Character or ClientState.State.Phase == "KnockedOut" then
 				leaving = true -- "Play" ends the choosing by itself
 				Ask("Play", chosen, { "Character", "Phase" })
 			end
+			page:close()
+		end,
+	})
+	-- Between the way back and "Fight", for whoever wants to be shown how this one works.
+	local name = Names.text(character.Name)
+	local left = BoothPage.FootEdge + BoothPage.backWidth(shape) + 10
+	Tile.new({
+		Parent = face,
+		Name = "Learn",
+		Text = if compact then Words.Learn else Words.learn(name),
+		Note = if compact then name else nil,
+		TextSize = Look.Small,
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.new(0, left, 1, -BoothPage.FootEdge),
+		Size = UDim2.new(1, -left - fightWide - 24, 0, Look.TileHeight),
+		Reason = if ClientState.State.Tutorial then "" else nil,
+		OnPress = function()
+			leaving = true -- the lesson ends the choosing by itself
+			Ask("Learn", chosen, { "Tutorial" })
 			page:close()
 		end,
 	})

@@ -61,6 +61,7 @@ function Fake.profile()
 		Wheel = { "Wave", "Bow", "Clap", "Handshake", "Think" },
 		Settings = {},
 		TutorialDone = true,
+		Lessons = { Gotham = "Done" },
 		Combos = { Gotham = 3 },
 		FirstSteps = { "Combo", "Knockout", "Awaken", "Inside", "Another", "Strongest" },
 		FirstWith = "Gotham",

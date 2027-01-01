@@ -28,6 +28,8 @@ function Visit.new(stage: any, player: any)
 			Notice = find("Shared.Notice"),
 			Practice = find("Shared.Practice"),
 			Routes = find("Core.Routes"),
+			LessonPlan = find("Core.LessonPlan"),
+			Characters = find("Shared.Characters"),
 			Workspace = player.client:service("Workspace"),
 			Players = player.client:service("Players"),
 		},

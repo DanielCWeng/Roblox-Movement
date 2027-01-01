@@ -23,6 +23,12 @@ Game.Join = {
 	TitleSeconds = 12, -- the first visit's title goes on by itself
 }
 
+Game.Introduction = {
+	-- Marked in the first choice. By how clear their buttons are and by how a beginner does with them on the bench
+	-- (tests/stress/mashing); why these: docs/v3/GAME.md, section 3.
+	GoodToStart = { "Gotham", "Magnus", "Anna" },
+}
+
 Game.Spawn = {
 	SafeSeconds = 4, -- ends early when you attack
 	RespawnSeconds = 3, -- while the K.O. card is shown; "Again" skips to it after MinSeconds
@@ -249,6 +255,7 @@ Game.Tutorial = {
 	Tries = 2, -- that come to nothing; then a clockwork double shows it once
 	ShowAfterSeconds = 11, -- for whoever doesn't try at all
 	MaxSecondsPerStep = 12, -- after it has been shown; then it goes on all the same
+	EarlySeconds = 0.22, -- a second press is asked for so long before its time: one has to see it first
 	TrySeconds = 2.2, -- a move that has done nothing by then has missed
 	ShowSeconds = 5, -- at most
 	ShowComboSeconds = 10,

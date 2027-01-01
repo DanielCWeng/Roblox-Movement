@@ -16,6 +16,7 @@ type Fighter = FightTypes.Fighter
 
 export type Try = {
 	Step: LessonPlan.Step,
+	Easy: boolean, -- it has been shown once: now the move alone will do, without the second press at the right moment
 	Who: Fighter,
 	Cue: LessonCue.Cue,
 	Route: Route.Route?, -- of the combo
@@ -33,9 +34,10 @@ local HELD_SHARE = 0.6 -- of the time a button should be held: nobody counts sec
 
 local LessonTry = {}
 
-function LessonTry.new(step: LessonPlan.Step, who: Fighter): Try
+function LessonTry.new(step: LessonPlan.Step, who: Fighter, easy: boolean?): Try
 	return {
 		Step = step,
+		Easy = easy == true,
 		Who = who,
 		Cue = LessonCue.new(step),
 		Route = if step.Id == "Combo" then Route.new(who.Character, FirstCombo.of(who.Character)) else nil,
@@ -96,7 +98,7 @@ function LessonTry.blow(try: Try, blow: FightTypes.Blow, now: number)
 			success(try)
 		end
 	elseif step.Counts == "Hit" and through and not isPunch and try.Cue.At then
-		if not step.Needs or blow.MoveId == step.Needs then
+		if not step.Needs or try.Easy or blow.MoveId == step.Needs then
 			try.Hit = true
 		end
 	end
@@ -115,7 +117,12 @@ local function watch(try: Try, now: number)
 		try.EndedAt = try.EndedAt or now
 	end
 	if cast then
+		local before = try.Cue.At
 		LessonCue.began(try.Cue, MoveClass.cooldownKey(try.Who.Character, cast.MoveId), now)
+		if before and try.Cue.At == now and not try.Hit then
+			try.Missed += 1 -- once more from the start: the one before has come to nothing
+			try.EndedAt = nil
+		end
 	end
 end
 
@@ -127,7 +134,7 @@ function LessonTry.step(try: Try, now: number): boolean
 	if not at then
 		return false
 	end
-	local asked = not step.Again or cue.Twice
+	local asked = not step.Again or cue.Twice or try.Easy
 	local since, isOver = now - at, try.Cast == nil
 	if try.Hit and asked then
 		success(try)

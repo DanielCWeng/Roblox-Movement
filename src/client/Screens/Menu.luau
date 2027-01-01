@@ -131,7 +131,11 @@ return {
 						page:open(place.Page)
 					else
 						page:close()
-						Ask("Lesson", if isRunning then "Stop" else "Start", { "Tutorial" })
+						if isRunning then
+							Ask("Lesson", "Stop", { "Tutorial" })
+						else
+							Ask("Learn", ClientState.State.Character, { "Tutorial" })
+						end
 					end
 				end,
 			})

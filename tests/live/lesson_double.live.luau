@@ -62,13 +62,28 @@ return function(T)
 						local now = if cast then cast.MoveId else "-"
 						if process.env.TRACE and now ~= last then
 							last = now
-							print(string.format("   %.2f %s at=%s king %.1f %s", stage:now() - began, now, tostring(double.Try.Cue.At), (king.Fighter.Root.Position - double.Fighter.Root.Position).Magnitude, tostring(king.Fighter.Guard.blocking) .. tostring(king.Fighter.Held.Block)))
+							print(
+								string.format(
+									"   %.2f %s at=%s king %.1f %s",
+									stage:now() - began,
+									now,
+									tostring(double.Try.Cue.At),
+									(king.Fighter.Root.Position - double.Fighter.Root.Position).Magnitude,
+									tostring(king.Fighter.Guard.blocking) .. tostring(king.Fighter.Held.Block)
+								)
+							)
 						end
 					end
 					local what = `{index} {step.Move or step.Id}`
 					local took = math.floor((stage:now() - began) * 10) / 10
 					if process.env.TELL then
-						print(id, what, if double.LeavesAt then "done" else "NOT DONE", took, `missed {double.Try.Missed}`)
+						print(
+							id,
+							what,
+							if double.LeavesAt then "done" else "NOT DONE",
+							took,
+							`missed {double.Try.Missed}`
+						)
 					end
 					if not double.LeavesAt then
 						table.insert(late, what)

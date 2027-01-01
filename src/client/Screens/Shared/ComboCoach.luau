@@ -31,7 +31,7 @@ local SOON = 1.5 -- seconds: the three punches before a skill take about this lo
 
 local ComboCoach = {
 	Route = nil :: Route.Route?,
-	Lit = nil :: string?, -- the button to press now
+	Lit = nil :: string?, -- the button to press now; in the other steps of a lesson Screens/Lesson says which
 	ReadyIn = 0, -- seconds until all its skills are there again
 	Top = 0, -- how high over the lower edge Screens/Coach reaches, in design pixels
 	Landed = Signal.new() :: Signal.Signal<Route.Route, number>, -- done; and how often by now
@@ -66,7 +66,7 @@ function ComboCoach.teaches(): boolean
 		end
 	end
 	if ClientState.State.Tutorial then
-		return ClientState.State.Tutorial.Step ~= "Block"
+		return ClientState.State.Tutorial.Step == "Combo" and not ClientState.State.Tutorial.Watch
 	end
 	local id = route.Character.Id
 	local with = Mine.with(id)

@@ -34,12 +34,7 @@ local lines: { Line } = {}
 local added = 0
 
 function KnockoutList.Shows(now: Now.Now): boolean
-	return now.Phase ~= "Loading"
-		and now.Phase ~= "Title"
-		and now.Phase ~= "KnockedOut"
-		and not now.InDuel
-		and not now.InScene
-		and now.Page == nil
+	return Now.hasArrived(now) and now.Phase ~= "KnockedOut" and not now.InDuel and not now.InScene and now.Page == nil
 end
 
 function KnockoutList.start()

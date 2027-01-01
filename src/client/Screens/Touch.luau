@@ -105,7 +105,9 @@ function Touch.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (
 		for name, tile in tiles do
 			tile:cue(ComboCoach.Lit == name)
 		end
-		buttons.M1:cue(ComboCoach.Lit == "M1")
+		for _, name in { "M1", "Block", "Awaken" } do
+			buttons[name]:cue(ComboCoach.Lit == name)
+		end
 		buttons.Awaken.Button.Visible = vitals.Awaken.Ready or vitals.Awaken.DomainReady
 		buttons.Lock.Button.Visible = not Newcomer.isNew()
 		buttons.Special.Button.Visible = Newcomer.shows("Special")

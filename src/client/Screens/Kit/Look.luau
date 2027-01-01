@@ -56,6 +56,10 @@ return {
 	-- The shelf with the figures, in studs
 	Booth = { Between = 5.5, Forward = 4, Fov = 32, Above = 0.08, OtherPortraitShare = 0.34 },
 
+	-- The case with everybody in it, for the first choice. High and Wide: studs every figure needs, with what they wear;
+	-- Nearer: share of the way to the eye that the chosen one comes forward; Beside: of two sisters, from the middle
+	Cabinet = { Fov = 20, High = 6.5, Wide = 5.2, Nearer = 0.17, Beside = 1.5, Lamp = 4 },
+
 	-- Answers of the server
 	AnswerSeconds = 3,
 

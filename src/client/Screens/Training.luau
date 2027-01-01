@@ -203,7 +203,20 @@ return {
 			Practice.set(id, on, Now.State.InBay)
 		end)
 
+		local own = ClientState.State.Character
 		heading(Words.Lessons)
+		Tile.new({
+			Parent = scroll,
+			Name = "Learn",
+			Text = Words.learn(Names.text(CharacterData.get(own).Name)),
+			Sign = "Lesson",
+			LayoutOrder = nextOrder(),
+			Size = UDim2.fromOffset(280, Look.TileHeight),
+			OnPress = function()
+				page:close()
+				Ask("Learn", own, { "Tutorial" })
+			end,
+		})
 		Tile.new({
 			Parent = scroll,
 			Text = Words.MovesTabs[2],

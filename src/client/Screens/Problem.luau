@@ -37,7 +37,7 @@ local function which(): string?
 end
 
 function Problem.Shows(now: Now.Now): boolean
-	return now.Phase ~= "Loading" and now.Phase ~= "Title" and not now.InScene and which() ~= nil
+	return Now.hasArrived(now) and not now.InScene and which() ~= nil
 end
 
 function Problem.start()

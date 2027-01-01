@@ -214,7 +214,7 @@ return Types.character({
 		Strut = {
 			Name = "Strut",
 			Does = "Walk through attacks",
-			Hint = "Walk past your opponent with your chest out. Nothing can hit you for a short moment. If nobody hits you until the end and an opponent is near, your bar fills up a bit.",
+			Hint = "Walk past your opponent with your chest out. Nothing can hit you for a short moment. If nobody hits you until the end and an opponent is near, your awakening bar fills up a bit.",
 			Kind = "Strut",
 			Startup = 5,
 			Active = 45,

@@ -201,7 +201,7 @@ Words.FirstSteps = {
 	Knockout = "Knock out an opponent",
 	Awaken = "Fight to fill your awakening bar",
 	Inside = "Awaken, then press {Awaken} again near an opponent",
-	Another = "Get a K.O. with a new character: {Characters}",
+	Another = "Press {Characters} and win a fight with a new character",
 } :: { [string]: string }
 Words.FirstStepsNow = {
 	Awaken = "Your awakening bar is full. Press {Awaken} to awaken",
@@ -268,7 +268,6 @@ Words.LastWords = {
 }
 Words.Again = "Fight again"
 Words.GetEven = "Get revenge"
-Words.Change = "Change character"
 Words.Watch = "Watch"
 
 -- Signs and bubbles in the world
@@ -652,6 +651,7 @@ Words.SettingHints = {
 	HeadFollow = "How much the camera moves when your character's head moves.",
 	Flashes = "Turn this off to make all bright flashes weaker.",
 	Effects = "Choose Low if the game is slow on your device.",
+	Shuffles = "If this is off, your skills are locked for a moment instead.",
 	Scenes = "Short scenes take less than 3 seconds. If you turn them off, the camera stays with you.",
 	ColorBlind = "Uses orange and blue instead of red and green.",
 	Streamer = "Shows other players as numbers instead of their names.",

@@ -76,9 +76,9 @@ function Fake.newcomer()
 end
 
 Fake.Tasks = {
-	{ Id = "Knockouts", Text = "Score 10 K.O.s", Progress = 6, Goal = 10, Paid = false },
-	{ Id = "Characters", Text = "Score a K.O. with 3 characters", Progress = 3, Goal = 3, Paid = true },
-	{ Id = "Express", Text = "Send somebody into the Rook Express", Progress = 0, Goal = 1, Paid = false },
+	{ Id = "Knockouts", Text = "Get 10 K.O.s", Progress = 6, Goal = 10, Paid = false },
+	{ Id = "Characters", Text = "Get a K.O. with 3 different characters", Progress = 3, Goal = 3, Paid = true },
+	{ Id = "Express", Text = "Make the Rook Express hit an opponent", Progress = 0, Goal = 1, Paid = false },
 }
 
 function Fake.boards()
@@ -120,7 +120,7 @@ function Fake.knockout(now: number)
 			{ Name = "Punches", Damage = 24 },
 			{ Name = "Counter-Gambit", Damage = 22 },
 		},
-		Tip = "You had 8 s on your clock. Dash while you're down.",
+		Tip = "You still had 8 s on your clock. Dash while you are knocked down to get up at once.",
 	}
 end
 

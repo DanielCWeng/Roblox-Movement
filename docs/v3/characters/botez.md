@@ -20,7 +20,7 @@ there. Loud, quick, bickering the whole time, never sorry. When something goes w
 
 ## Look
 
-| | Little Sis | Big Sis |
+| | Little Sister | Big Sister |
 |---|---|---|
 | Clothes | Pink hoodie, light grey joggers, white trainers with pink soles | Teal jacket over a white shirt, dark blue jeans, white trainers |
 | Hair | Two brown braids with teal bands, fair strands in front | Long, nearly black, one heavy wave over the shoulder and one down the back, a dark band |
@@ -35,8 +35,8 @@ teal,** is both, and always means that somebody is about to stand somewhere else
 
 ## Body language
 
-- **Little Sis:** two bounces to a beat, fists at her chin, every eighth one she nods. Runs all elbows. Dashes low.
-- **Big Sis:** hardly moves, looks at her card, looks at you, as if somebody were still explaining the rules to her. Long steps.
+- **Little Sister:** two bounces to a beat, fists at her chin, every eighth one she nods. Runs all elbows. Dashes low.
+- **Big Sister:** hardly moves, looks at her card, looks at you, as if somebody were still explaining the rules to her. Long steps.
 - **Second jump, Leg Up:** the other one is suddenly underneath, two hands under her foot, throws her up and falls away.
 - **M1:** the little one boxes: jab, cross, hook, uppercut. The big one kicks: low, side, heel, and one from above. A step farther out, and slower.
 - **Block:** both gloves up; or one arm with the cards fanned. Parry: slaps the fist away; or waves it off.
@@ -55,9 +55,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | 2 | **The Drop** `TheDrop` | 36 / 6 / 26 | 13 | down 58, 5 away, 14 up | can't block | 18 s | finisher |
 | 3 | **Sound Check** `SoundCheck` | 16 / 34 / 12 | 3 + 3 + 5 | stun 34, pushed 6 | block, guard 35, no parry | 11 s | - |
 | 4 | **The Gambit** `Gambit` | 34 / 2 / 28 | 21 | down 64, 26 away, 9 up | block, guard 70, no parry | 22 s | finisher |
-| Big Sis 1 | **Everything** `EveryCard` | 24 / 8 / 26 | 14 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
-| Big Sis 2 | **The Bluff** `TheBluff` | 40 / 8 / 20 | 13 | down 52, 16 away, 6 up | block, guard 30, no parry | 15 s | moves 10; finisher |
-| Big Sis 3 | **Card Trick** `CardTrick` | 13 / 6 / 13 | 1 (12 in all) | stun 14 | block, guard 3, no parry | 11 s | - |
+| Big Sister 1 | **Everything** `EveryCard` | 24 / 8 / 26 | 14 | down 54, 18 away, 6 up | block, guard 35 | 16 s | moves 11; finisher |
+| Big Sister 2 | **The Bluff** `TheBluff` | 40 / 8 / 20 | 13 | down 52, 16 away, 6 up | block, guard 30, no parry | 15 s | moves 10; finisher |
+| Big Sister 3 | **Card Trick** `CardTrick` | 13 / 6 / 13 | 1 (12 in all) | stun 14 | block, guard 3, no parry | 11 s | - |
 | R | **Clap** `Clap` | 4 / 6 / 3 | - | - | - | 6 s | - |
 | awake 1 | **From Both Sides** `BothSides` | 22 / 26 / 16 | 4 + 4 + 7 | down 52, 8 away, 12 up | block, guard 60 | 13 s | moves 24; finisher |
 | awake 2 | **Catch Her!** `CatchHer` | 22 / 10 / 14 | 11 | stun 50 | block, guard 35, no parry | 12 s | finisher |
@@ -74,7 +74,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 36 | 5 | Every hit by the other one of the two lights a lamp. |
 <!-- /numbers -->
 
-M1s of Little Sis: one frame less wind-up, reach 7.5, guard 9. Of Big Sis: reach 9.1, guard 12.
+M1s of Little Sister: one frame less wind-up, reach 7.5, guard 9. Of Big Sister: reach 9.1, guard 12.
 
 ## The clap
 
@@ -153,7 +153,7 @@ Staging in [scenes/botez.md](../scenes/botez.md).
 
 ## Playing them, playing against them
 
-- **With them:** Little Sis to get in, Big Sis to keep them out. Three punches, clap, and the big one goes on from the other side of them: Everything ends it.
+- **With them:** Little Sister to get in, Big Sister to keep them out. Three punches, clap, and the big one goes on from the other side of them: Everything ends it.
   Clap also when something big is on its way to you: then they stand in it. Never throw the queen at somebody who is looking at you, unless you want her back.
 - **Against them:** count the claps: 6 s. See the ring at your feet, dash as it shuts. Walk up to the horse, block the tower, and if she has lied to you twice watch her
   mouth. The big one hates it when you stand close; the little one when you don't. Awakened: always the same sister, until she sits.

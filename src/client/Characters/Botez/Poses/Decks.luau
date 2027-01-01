@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	Little Sis's skills: at the decks, the drop, and the ring. The decks stand in front of her at the height of her hips; both
+	Little Sister's skills: at the decks, the drop, and the ring. The decks stand in front of her at the height of her hips; both
 	hands belong on them. Contact frames are the startups in shared/Characters/Botez.
 ]]
 

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Little Sis at the decks: they stand in front of her for as long as she plays. Sound Check sends upright rows of bars across
+	Little Sister at the decks: they stand in front of her for as long as she plays. Sound Check sends upright rows of bars across
 	the floor, one a beat; Remix sends rings of them, which one jumps like a rope. And Round One, which needs no decks.
 ]]
 

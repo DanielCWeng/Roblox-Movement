@@ -12,6 +12,8 @@ local Paths = require("@game/ReplicatedStorage/Shared/Core/Paths")
 local HALF_BODY = 0.9 -- a little less than half a body: whoever stands at a wall may go along it
 local MIDDLES = { 2, 4.4 } -- of the hips and the head, above the feet; what is lower than the hips is stepped over
 local NARROW = Config.Feel.Walk.StepUp -- hips that rest so much higher than the floor below them are caught between two things
+local LANES = { -1.02, -0.5, 0, 0.5, 1.02 } -- across a body that looks that way, from shoulder to shoulder
+local HEIGHTS = { 2.1, 3.4, 4.8 } -- over the feet: hips, chest, head
 local LEAST = 0.1 -- under a low ceiling the feet pass at least so far above an edge
 local UP = Vector3.yAxis
 local SIDES = { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis }
@@ -42,6 +44,19 @@ function Clearance.open(feet: Vector3, way: Vector3, rays: RaycastParams): boole
 	for _, middle in MIDDLES do
 		if workspace:Raycast(feet + UP * middle, way, rays) then
 			return false
+		end
+	end
+	return true
+end
+
+-- Can a body go that way with both shoulders? For one that touches what it asks about: a sweep wouldn't see that.
+function Clearance.past(feet: Vector3, way: Vector3, rays: RaycastParams): boolean
+	local across = Vector3.new(-way.Z, 0, way.X).Unit
+	for _, height in HEIGHTS do
+		for _, lane in LANES do
+			if workspace:Raycast(feet + UP * height + across * lane, way, rays) then
+				return false
+			end
 		end
 	end
 	return true

@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Little Sis: a pink hoodie a size too big, grey sweatpants, chunky trainers, brown hair parted in the middle with two light
+	Little Sister: a pink hoodie a size too big, grey sweatpants, chunky trainers, brown hair parted in the middle with two light
 	strands in front and a braid on either side, and the headset of somebody who has just come from the decks.
 ]]
 

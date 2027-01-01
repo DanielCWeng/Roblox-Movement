@@ -70,11 +70,12 @@ local function lamps(bench: Bench)
 	for i, at in { { -15, -13 }, { 15, -13 }, { -15, 13 }, { 15, 13 } } do
 		local own = bench:breakable({ Id = `ColdLamp{i}`, Strength = 1, Look = "Glass" })
 		-- They hang low enough for somebody who jumps and hits.
-		own:stand(8, 0.5, 3, at[1], LAMP, at[2], "Ink+", { Shadow = false })
+		own:stand(8, 0.5, 3, at[1], LAMP, at[2], "Ink+", DRAWN)
 		for x = -1, 1, 2 do
 			own:stand(0.2, HIGH - 1.5 - LAMP, 0.2, at[1] + x * 3, LAMP + 0.5, at[2], "Ink+", DRAWN)
 		end
 		local tube = own:stand(7.2, 0.3, 2.2, at[1], LAMP - 0.25, at[2], "ColdLamp", {
+			Drawn = true,
 			Shadow = false,
 			Material = Enum.Material.Neon,
 		})
@@ -88,19 +89,20 @@ end
 -- One table at the northern wall: whoever plays here has the wall behind the board to look at.
 local function game(room: Bench)
 	local bench = room:at(0, 0, PLAN.Table)
-	bench:stand(5.4, 0.4, 5.4, 0, 2.7, 0, "Walnut-")
-	bench:disc(1, 2.7, CFrame.new(0, 1.35, 0), "Ebony", { Shadow = false })
+	bench:stand(5.4, 0.4, 5.4, 0, 2.7, 0, "Walnut-", { Drawn = true })
+	bench:stand(5.2, 3.08, 5.2, 0, 0, 0, "Walnut-", { Hidden = true, Name = "Table" }) -- nobody gets under it
+	bench:disc(1, 2.7, CFrame.new(0, 1.35, 0), "Ebony", DRAWN)
 	bench:disc(3.4, 0.3, CFrame.new(0, 0.15, 0), "Ebony", DRAWN)
 	local board = bench:stand(3.6, 0.14, 3.6, 0, 3.1, 0, "Ivory", DRAWN)
 	Carpentry.checks(board, 8, "Ink")
 	-- The chair that doesn't turn. The other one stands opposite and is the clients' (client/World/PropsSystem).
 	local chair = bench:at(5.6, 0, 0, 90)
-	chair:stand(2.4, 0.4, 2.4, 0, 1.6, 0, "Ink+", { Shadow = false })
-	chair:stand(2.4, 2.8, 0.4, 0, 1.8, 1, "Ink+", { Shadow = false })
+	chair:stand(2.4, 0.4, 2.4, 0, 1.6, 0, "Ink+", DRAWN)
+	chair:stand(2.4, 2.8, 0.4, 0, 1.8, 1, "Ink+", DRAWN)
 	for x = -1, 1, 2 do
 		chair:stand(0.3, 1.6, 2, x, 0, 0, "Ebony", DRAWN)
 	end
-	local seat = bench:stand(2.6, 1.8, 2.6, -5.6, 0, 0, "Ebony", { Hidden = true, Name = "SwivelChair" })
+	local seat = bench:stand(2.6, 1.8, 2.6, -5.6, 0, 0, "Ebony", { Drawn = true, Hidden = true, Name = "SwivelChair" })
 	seat:AddTag("SwivelChair")
 
 	-- Only readable in the dark. Transparency is the business of SecretSystem.

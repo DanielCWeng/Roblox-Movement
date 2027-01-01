@@ -58,7 +58,7 @@ function Plates.over(head: BasePart, style: string): Plate
 		gui,
 		UDim2.fromScale(1, 0.3),
 		UDim2.fromScale(0, 0.36),
-		if style == "Elder" then "BIG SIS" else "LITTLE SIS"
+		if style == "Elder" then "BIG SISTER" else "LITTLE SISTER"
 	)
 	local back = frame(gui, UDim2.fromScale(1, 0.2), UDim2.fromScale(0, 0.68), EBONY)
 	local full = frame(back, UDim2.fromScale(0.97, 0.6), UDim2.fromScale(0.015, 0.2), color)

@@ -50,8 +50,8 @@ button, and to the button where one looks for it.
   taken away in his Endgame and nowhere else.
 - **Cold Warrior.** His Rook hangs on a chain: 1 pulls them in and kicks them away, 2 brings the whole chain down, and the last punch goes all the way round.
   The Poisoned Pawn and the slate of chalk strokes are gone.
-- **Queen Sisters.** One clap does it all: you and they change places, and the other sister goes on. No holding, no beat to keep. Little Sis has Round One
-  on 1 and Sound Check on 3; Big Sis has Everything on 1 and her cards on 3.
+- **Queen Sisters.** One clap does it all: you and they change places, and the other sister goes on. No holding, no beat to keep. Little Sister has Round One
+  on 1 and Sound Check on 3; Big Sister has Everything on 1 and her cards on 3.
   The Bluff is one sign: a tower to block. Pressed again it turns into a horse in front of everybody, and that one goes through a block.
 - **Quiet Prodigy.** The counter is on 3, the king who walks ahead on 4.
 - **Fewer rules in small print.** Rookie Coach takes 30 % less from the same skill twice in a row (it was the fourth time in twelve seconds). Quiet Prodigy's

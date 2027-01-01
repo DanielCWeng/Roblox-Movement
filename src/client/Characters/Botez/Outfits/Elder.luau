@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Big Sis: a teal bomber jacket open over a white tee, dark jeans, white trainers, and long, very dark waves which all fall
+	Big Sister: a teal bomber jacket open over a white tee, dark jeans, white trainers, and long, very dark waves which all fall
 	over one shoulder. A card looks out of her sleeve.
 ]]
 

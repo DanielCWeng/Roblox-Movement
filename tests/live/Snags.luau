@@ -4,9 +4,9 @@
 
 	A run ends in a snag if
 	- it stands still although the way goes on beside something that sticks out less than a fighter is wide ("caught by"),
-	- it comes down on a ledge too narrow to be meant for feet ("lands on"),
+	- it comes down on a ledge too narrow to be meant for feet, with something taller beside it ("lands on"),
 	- it hangs in the air ("hangs"), or can't get away from where it ended ("stuck").
-	A flat wall, a corner of two walls and the corner of a house are none.
+	A flat wall, a corner of two walls and the corner of a house are none, nor is the top of a wall: one falls off it.
 ]]
 
 local roblox = require("@lune/roblox")
@@ -163,6 +163,16 @@ function Snags:breadth(feet: any): (number, any)
 	return best, on
 end
 
+-- Does anything rise beside the floor these feet stand on?
+function Snags:walled(feet: any): boolean
+	for i = 1, 8 do
+		if self:cast(feet + UP * 2, turned(Vector3.xAxis, i * 45) * LEDGE) then
+			return true
+		end
+	end
+	return false
+end
+
 -- A body against a wall, somewhere on this part: where its feet are, and the way to the wall. nil if there is no room.
 function Snags:against(part: any): (any, any)
 	local random, half = self.random, part.Size / 2
@@ -217,7 +227,7 @@ function Snags:run(feet: any, wall: any, act: any): Snag?
 		trail[frame] = at
 		if stands and not stood and frame > 2 then
 			local wide, on = self:breadth(at)
-			if wide < LEDGE then
+			if wide < LEDGE and self:walled(at) then
 				return snag(`lands on`, on)
 			end
 		end

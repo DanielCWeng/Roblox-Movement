@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	Big Sis's skills. Card Trick is one long line of the arm. The Bluff holds a sign up in one hand while the other one stays
+	Big Sister's skills. Card Trick is one long line of the arm. The Bluff holds a sign up in one hand while the other one stays
 	where nobody can see it. Every Card is both hands and no plan B. Contact frames are the startups in shared/Characters/Botez.
 ]]
 

@@ -25,7 +25,7 @@ local function edge(bench: Bench, from: number, to: number)
 	Cut.even(from, to, PIECE, function(x, long)
 		local middle = HALF + WIDE / 2
 		bench:stand(long - 0.12, HIGH - 0.7, WIDE - 1, x, -0.1, middle + 0.5, "Walnut", { Vary = true })
-		bench:stand(long - 0.12, 0.8, WIDE, x, HIGH - 0.8, middle, "Maple-", { Vary = true, Shadow = false })
+		bench:stand(long - 0.12, 0.8, WIDE - 1, x, HIGH - 0.8, middle + 0.5, "Maple-", { Vary = true, Shadow = false })
 	end)
 	bench:stand(to - from, 0.5, 0.35, (from + to) / 2, 0.8, HALF + 0.85, "Brass", DRAWN)
 end
@@ -49,12 +49,13 @@ local BLACK = { "Rook", "Pawn", "Pawn", "Knight", "Queen" }
 local function captured(bench: Bench, kinds: { string }, paint: string)
 	for i, kind in kinds do
 		local at = CFrame.new((i - (#kinds + 1) / 2) * 10, 0, 0) * CFrame.Angles(0, math.rad((i * 37) % 40 - 20), 0)
-		Standing.piece(bench, kind, if kind == "Pawn" then 7 else 9, at, paint, { Detail = 0.3 })
+		Standing.piece(bench, kind, if kind == "Pawn" then 7 else 9, at, paint, { Detail = 0.3, Solid = false })
 	end
 end
 
--- Every bench looks into the town (-z).
-local function shelf(bench: Bench)
+-- Every bench looks into the town (-z). One runs through what lies there: between it and the edge there is no room.
+local function shelf(rim: Bench)
+	local bench = rim:shown()
 	local v = Vector3.new
 	local middle = HALF + WIDE / 2
 	local north, south = bench:at(0, HIGH, -middle, 180), bench:at(0, HIGH, middle)
@@ -105,13 +106,13 @@ return function(folder: Instance, at: CFrame)
 			edge(own, -gate + GATE, gate - GATE)
 			edge(own, gate + GATE, HALF + WIDE)
 		else
-			edge(own, -HALF, HALF)
+			edge(own, -HALF - 1, HALF + 1) -- up to the face of the other two
 		end
 		marks(own, words, gate)
 		-- Brass corners, like on an old travelling set.
 		local corner = own:at(-HALF - WIDE / 2, HIGH, HALF + WIDE / 2)
 		corner:slab(WIDE - 1, WIDE - 1, 0, 0, 0.06, "Brass", { Shadow = false })
-		corner:disc(2.4, 0.5, CFrame.new(0, 0.3, 0), "Brass+")
+		corner:disc(2.4, 0.5, CFrame.new(0, 0.3, 0), "Brass+", DRAWN)
 
 		local thick = 8
 		own:block(

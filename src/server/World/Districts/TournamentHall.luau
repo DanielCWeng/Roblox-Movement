@@ -117,7 +117,7 @@ local POSITION: { { any } } = {
 local function stage(bench: Bench)
 	bench:stand(40, 1.2, 10, 0, 0, BACK + 5, "Maple-", { Material = Enum.Material.WoodPlanks })
 	bench:stand(40.4, 0.3, 0.6, 0, 1, BACK + 10, "Brass", DRAWN)
-	bench:stand(18, 18, 0.6, 0, 1.2, BACK + 0.5, "Walnut-")
+	bench:stand(18, 18, 0.6, 0, 1.2, BACK + 0.5, "Walnut-", DRAWN)
 	local panel = bench:stand(16, 16, 0.4, 0, 2.2, BACK + 0.9, "Ivory", { Drawn = true })
 	local gui = Signs.canvas(panel, Enum.NormalId.Back, 24, "Demonstration")
 	for row = 0, 7 do
@@ -171,12 +171,12 @@ local function lists(bench: Bench)
 	end
 end
 
--- Along the side walls: the middle is for those who don't sit.
+-- Against the side walls, without a gap: the middle is for those who don't sit.
 local function tables(bench: Bench)
 	for i = 0, 3 do
 		local side = if i < 2 then -1 else 1
 		local own = bench
-			:at(side * (INSIDE - 4.4), 0, if i % 2 == 0 then 0 else 15)
+			:at(side * (INSIDE - 3.5), 0, if i % 2 == 0 then 0 else 15)
 			:breakable({ Id = `HallTable{i + 1}`, Strength = 1, Flimsy = true, Look = "Wood" })
 		Carpentry.chessTable(own, if i % 2 == 0 then "Felt" else "Felt-")
 	end

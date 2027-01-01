@@ -58,8 +58,8 @@ local function fall(foot: Vector3, turn: CFrame): CFrame
 end
 
 local function board(bench: Bench, kind: string, pieces: { Piece }, words: string)
-	bench:stand(6, TOP - 0.6, 6, 0, 0, 0, "Walnut-")
-	bench:stand(13.4, 0.6, 13.4, 0, TOP - 0.65, 0, "Walnut")
+	bench:stand(13, TOP - 0.65, 13, 0, 0, 0, "Walnut-")
+	bench:stand(13, 0.6, 13, 0, TOP - 0.65, 0, "Walnut")
 	-- A quarter turn: a1 is dark.
 	local top = bench:at(0, 0, 0, 90):stand(8 * SQUARE, 0.1, 8 * SQUARE, 0, TOP - 0.1, 0, "Ivory", { Shadow = false })
 	Carpentry.checks(top, 8)
@@ -69,7 +69,7 @@ local function board(bench: Bench, kind: string, pieces: { Piece }, words: strin
 	end
 	local sign = bench:at(0, 0, -8.4)
 	for side = -1, 1, 2 do
-		sign:stand(0.5, 5, 0.5, side * 4.6, 0, 0, "Walnut-", { Shadow = false })
+		sign:stand(0.5, 5, 0.5, side * 4.6, 0, 0, "Walnut-", { Drawn = true, Shadow = false })
 	end
 	Signs.board(sign, 11, 3.4, CFrame.new(0, 6.6, 0), words, { Both = true, Text = { Lines = 2 } })
 end

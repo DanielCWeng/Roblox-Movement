@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Their punches. Little Sis: a short row of bars jumps out of her glove, like a meter that hits the red. Big Sis: one long
+	Their punches. Little Sister: a short row of bars jumps out of her glove, like a meter that hits the red. Big Sister: one long
 	clean ribbon behind her heel.
 ]]
 

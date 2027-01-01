@@ -1,7 +1,7 @@
 --!strict
 --[[
 	The Queen Sisters' clothes. Every body of theirs wears both outfits and shows one: the attribute Style says whose it is
-	right now, so a clap only has to change that. Little Sis: pink hoodie, two braids, a big headset. Big Sis: long dark waves
+	right now, so a clap only has to change that. Little Sister: pink hoodie, two braids, a big headset. Big Sister: long dark waves
 	over one shoulder, a teal bomber jacket, a card up her sleeve. docs/v3/characters/botez.md
 ]]
 
@@ -105,7 +105,7 @@ function Costume.show(body: ClientTypes.Body, name: string, on: boolean)
 	end
 end
 
--- Little Sis's boxing gloves. They are for joking about.
+-- Little Sister's boxing gloves. They are for joking about.
 function Costume.gloves(body: ClientTypes.Body, on: boolean)
 	for name in body.Costume do
 		if string.sub(name, 1, 5) == "Glove" then

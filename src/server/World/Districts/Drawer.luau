@@ -49,7 +49,7 @@ return function(folder: Instance, at: CFrame)
 			CFrame.new(piece[3], if lies then 1 else 0, piece[4])
 				* CFrame.Angles(0, i * 1.3, if lies then math.rad(82) else 0),
 			if i % 3 == 0 then "Ebony" else "Ivory",
-			{ Detail = 0.3, Solid = not lies }
+			{ Detail = 0.3, Solid = false } -- the room is too small for things in the way
 		)
 	end
 	Stationery.button(bench:at(-7.6, 0, 6), 4, "Sky")

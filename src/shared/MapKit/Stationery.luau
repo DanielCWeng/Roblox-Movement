@@ -23,34 +23,27 @@ export type Book = {
 	Bands: boolean?,
 }
 
--- A closed book lying flat: width along x, depth along z. The covers stand out half a stud over the pages.
+-- A closed book lying flat: width along x, depth along z. The pages are what one stands on and bumps into: one block, a
+-- hair smaller than the covers, which are only drawn. So nobody gets caught under a cover.
+local LIP = 0.15
+
 function Stationery.book(bench: Bench, width: number, height: number, depth: number, book: Book)
 	local spine = book.Spine or Enum.NormalId.Front
 	local along = spine == Enum.NormalId.Front or spine == Enum.NormalId.Back
 	local side = if spine == Enum.NormalId.Front or spine == Enum.NormalId.Left then -1 else 1
 	local board = math.clamp(height * 0.1, 0.35, 0.7)
-	bench:stand(width, board, depth, 0, height - board, 0, book.Cover)
-	bench:stand(width, board, depth, 0, 0, 0, book.Cover)
+	local cover: Bench.Options = { Drawn = true }
+	bench:stand(width, board, depth, 0, height - board, 0, book.Cover, cover)
+	bench:stand(width, board, depth, 0, 0, 0, book.Cover, cover)
 
 	local back = 0.8
-	local lip = 0.6
-	local pages = Vector3.new(
-		if along then width - lip * 2 else width - back - lip,
-		height - board * 2,
-		if along then depth - back - lip else depth - lip * 2
-	)
-	local shift = (back - lip) / 2 * -side
-	bench:block(
-		pages,
-		CFrame.new(if along then 0 else shift, height / 2, if along then shift else 0),
-		"Ivory",
-		{ Shadow = false }
-	)
+	local pages = Vector3.new(width - LIP * 2, height - 0.04, depth - LIP * 2)
+	bench:block(pages, CFrame.new(0, height / 2, 0), "Ivory", { Shadow = false })
 	-- Two dark lines make it a block of paper instead of a brick.
 	for i = -1, 1, 2 do
 		bench:block(
 			pages * Vector3.new(1, 0, 1) + Vector3.new(0.06, 0.08, 0.06),
-			CFrame.new(if along then 0 else shift, height / 2 + pages.Y * 0.2 * i, if along then shift else 0),
+			CFrame.new(0, height / 2 + (height - board * 2) * 0.2 * i, 0),
 			"Maple+",
 			DRAWN
 		)
@@ -64,7 +57,7 @@ function Stationery.book(bench: Bench, width: number, height: number, depth: num
 			0
 		)
 		else CFrame.new((width / 2 - back / 2) * side, height / 2, 0) * CFrame.Angles(0, math.rad(90) * -side, 0)
-	local shell = bench:block(Vector3.new(long, height - 0.02, back), face, Paint.darker(book.Cover))
+	local shell = bench:block(Vector3.new(long, height - 0.02, back), face, Paint.darker(book.Cover), cover)
 	if book.Bands ~= false then
 		for i = -1, 1, 2 do
 			bench:block(
@@ -87,16 +80,16 @@ function Stationery.book(bench: Bench, width: number, height: number, depth: num
 	shell.Name = "Spine"
 end
 
--- An open book lying flat, as a floor: two sheaves of paper that rise to the fold a little.
+-- An open book lying flat, as a floor: two sheaves of paper on a cover.
 function Stationery.openBook(bench: Bench, width: number, height: number, depth: number, cover: string)
-	bench:stand(width, height * 0.35, depth, 0, 0, 0, cover)
+	bench:stand(width, height * 0.35, depth, 0, 0, 0, cover, { Drawn = true })
 	for side = -1, 1, 2 do
 		local leaf = bench:stand(
-			width / 2 - 0.5,
-			height * 0.65,
-			depth - 1,
-			side * (width / 4 - 0.15),
-			height * 0.35,
+			width / 2 - LIP,
+			height - 0.02,
+			depth - LIP * 2,
+			side * (width / 2 - LIP) / 2,
+			0.02,
 			0,
 			if side < 0 then "Ivory" else "Ivory-"
 		)
@@ -113,11 +106,11 @@ function Stationery.pencil(bench: Bench, width: number, from: Vector3, to: Vecto
 		bench:rod(width * share, from + way * a, from + way * b, color, options)
 	end
 	local tip = width * 2.2
-	on(0, width * 0.7, 1, "Flag+", nil)
-	on(width * 0.7, width * 1.5, 1.06, "Brass", { Shadow = false })
-	on(width * 1.5, long - tip, 1, paint, nil)
+	on(0, long - tip, 1, paint, nil)
+	on(-0.02, width * 0.7, 1.01, "Flag+", DRAWN)
+	on(width * 0.7, width * 1.5, 1.06, "Brass", DRAWN)
 	for i = 0, 3 do
-		on(long - tip + tip * 0.2 * i, long - tip + tip * 0.2 * (i + 1), 0.92 - 0.2 * i, "Maple++", { Shadow = false })
+		on(long - tip + tip * 0.2 * i, long - tip + tip * 0.2 * (i + 1), 0.92 - 0.2 * i, "Maple++", DRAWN)
 	end
 	on(long - tip * 0.2, long, 0.16, "Ebony", DRAWN)
 end
@@ -173,9 +166,9 @@ end
 -- A spool of thread, standing: as wide as it is high.
 function Stationery.spool(bench: Bench, high: number, thread: string)
 	local rim = high * 0.14
-	bench:disc(high, rim, CFrame.new(0, rim / 2, 0), "Maple")
-	bench:disc(high, rim, CFrame.new(0, high - rim / 2, 0), "Maple")
-	bench:disc(high * 0.82, high - rim * 2, CFrame.new(0, high / 2, 0), thread, { Material = Enum.Material.Fabric })
+	bench:disc(high, rim, CFrame.new(0, rim / 2, 0), "Maple", { Drawn = true })
+	bench:disc(high, rim, CFrame.new(0, high - rim / 2, 0), "Maple", { Drawn = true })
+	bench:disc(high * 0.82, high - 0.04, CFrame.new(0, high / 2, 0), thread, { Material = Enum.Material.Fabric })
 	bench:disc(high * 0.3, 0.05, CFrame.new(0, high, 0), "Walnut--", DRAWN)
 	for i = -1, 1 do
 		bench:disc(high * 0.84, high * 0.04, CFrame.new(0, high / 2 + i * high * 0.2, 0), Paint.darker(thread), DRAWN)
@@ -196,7 +189,7 @@ end
 -- A matchbox: the crate of this town. Its tray is a little open.
 function Stationery.matchbox(bench: Bench, width: number, height: number, depth: number, paint: string, label: string?)
 	bench:stand(width, height, depth, 0, 0, 0, paint, { Vary = true, Material = Enum.Material.SmoothPlastic })
-	bench:stand(width * 0.86, height * 0.76, 0.5, 0, height * 0.1, -depth / 2 - 0.2, "Maple++", { Shadow = false })
+	bench:stand(width * 0.86, height * 0.76, 0.5, 0, height * 0.1, -depth / 2 - 0.2, "Maple++", DRAWN)
 	for side = -1, 1, 2 do
 		bench:stand(0.08, height * 0.7, depth * 0.9, side * width / 2, height * 0.15, 0, "Walnut--", DRAWN)
 	end
@@ -242,7 +235,13 @@ function Stationery.clip(bench: Bench, long: number, paint: string)
 	}
 	for i, bend in bends do
 		local lift = Vector3.new(0, if i > 3 then wire * 0.9 else 0, 0)
-		bench:rod(wire, bend[1] + lift, bend[2] + lift, paint, { Material = Enum.Material.Metal, Reflectance = 0.1 })
+		bench:rod(
+			wire,
+			bend[1] + lift,
+			bend[2] + lift,
+			paint,
+			{ Drawn = true, Material = Enum.Material.Metal, Reflectance = 0.1 }
+		)
 		bench:ball(wire, CFrame.new(bend[1] + lift), paint, { Drawn = true, Material = Enum.Material.Metal })
 	end
 end
@@ -288,7 +287,7 @@ end
 -- An eraser, half worn: white with a paper sleeve.
 function Stationery.eraser(bench: Bench, width: number, height: number, depth: number)
 	bench:stand(width, height, depth, 0, 0, 0, "Ivory+")
-	bench:stand(width + 0.12, height + 0.06, depth * 0.62, 0, 0, depth * 0.17, "Sky-", { Shadow = false })
+	bench:stand(width + 0.12, height + 0.06, depth * 0.62, 0, 0, depth * 0.17, "Sky-", DRAWN)
 	local sleeve = bench:stand(width + 0.16, height * 0.5, depth * 0.5, 0, height * 0.25, depth * 0.17, "Ivory", DRAWN)
 	Signs.write(sleeve, Enum.NormalId.Left, "Takebacks", { Fill = 0.8 })
 	Signs.write(sleeve, Enum.NormalId.Right, "Takebacks", { Fill = 0.8 })

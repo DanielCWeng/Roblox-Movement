@@ -22,6 +22,7 @@ local OUTER, INNER = 38, 28
 local RING = 24
 local IN = OUTER - 3 -- where columns and niches stand
 local SEGMENTS = 24
+local FOOT = 1.2 -- of the figures outside: no higher than a step
 
 -- Whose bust is what: a chess piece with the one thing one knows them by. Angles from +x, clockwise seen from above.
 local BUSTS = {
@@ -76,15 +77,15 @@ end
 
 -- y = 0 is what it stands on.
 local function cup(bench: Bench)
-	bench:disc(7.6, 1.4, CFrame.new(0, 0.7, 0), "Walnut-")
+	bench:disc(7.6, 1.2, CFrame.new(0, 0.6, 0), "Walnut-")
 	for side = 0, 1 do
 		local face =
-			bench:at(0, 0, 0, side * 180):block(Vector3.new(5, 1, 0.2), CFrame.new(0, 0.7, -3.76), "Brass", DRAWN)
+			bench:at(0, 0, 0, side * 180):block(Vector3.new(5, 0.9, 0.2), CFrame.new(0, 0.6, -3.76), "Brass", DRAWN)
 		Signs.write(face, Enum.NormalId.Front, "2nd place", { Fill = 0.8 })
 	end
 
 	-- Foot, stem, knob and bowl: discs and one half-sunk ball, like all our pieces.
-	local y = 1.4
+	local y = 1.2
 	local function up(width: number, high: number, paint: string?)
 		bench:disc(width, high, CFrame.new(0, y + high / 2, 0), paint or "Brass", SHINE)
 		y += high
@@ -172,10 +173,10 @@ local function niches(bench: Bench)
 	for _, plan in BUSTS do
 		local own = bench:on(around(plan.Angle)):at(0, 0, -IN, 180)
 		local wall = walls:on(around(plan.Angle)):at(0, 0, -IN, 180)
-		wall:stand(12, 14, 1, 0, 0, 1.8, "Ivory-", { Material = MARBLE })
+		wall:stand(12, RING - 2, 1, 0, 0, 1.8, "Ivory-", { Material = MARBLE }) -- up to the ring: nobody lands on it
 		wall:stand(12.6, 0.8, 1.6, 0, 14, 1.8, "Brass", DRAWN)
-		own:stand(4.6, 3, 4, 0, 0, -0.6, "Walnut")
-		own:stand(5.2, 0.5, 4.6, 0, 3, -0.6, "Maple", { Shadow = false })
+		own:stand(4.6, 3.48, 4, 0, 0, -0.6, "Walnut")
+		own:stand(5, 0.5, 4.4, 0, 3, -0.6, "Maple", DRAWN)
 		local bust = own:at(0, 3.5, -0.6)
 		Standing.piece(
 			bust,
@@ -183,7 +184,7 @@ local function niches(bench: Bench)
 			5,
 			CFrame.identity,
 			plan.Paint,
-			{ Trim = if plan.Paint == "Brass" then "Brass-" else nil }
+			{ Trim = if plan.Paint == "Brass" then "Brass-" else nil, Solid = false }
 		)
 		MARKS[plan.Id](bust)
 		local plate = own:block(Vector3.new(4.2, 1.1, 0.2), CFrame.new(0, 1.7, -2.65), "Brass", DRAWN)
@@ -192,8 +193,8 @@ local function niches(bench: Bench)
 		plate:SetAttribute("Kind", "Bust")
 		plate:SetAttribute("Character", plan.Id)
 		-- The same figure half sunk into the back of the niche, for those who come from outside.
-		own:stand(5.4, 1.6, 2.2, 0, 0, 3.1, "Walnut", { Shadow = false })
-		Standing.piece(wall, plan.Piece, 7.6, CFrame.new(0, 1.6, 2.5), plan.Paint, { Solid = false, Detail = 0.3 })
+		own:stand(5.4, FOOT, 2.2, 0, 0, 3.1, "Walnut", { Shadow = false })
+		Standing.piece(wall, plan.Piece, 7.6, CFrame.new(0, FOOT, 2.5), plan.Paint, { Solid = false, Detail = 0.3 })
 		local name = wall:block(Vector3.new(7, 1.3, 0.3), CFrame.new(0, 10.4, 2.4), "Brass", DRAWN)
 		Signs.write(name, Enum.NormalId.Back, Characters.get(plan.Id).Name :: any, { Fill = 0.76 })
 	end
@@ -210,12 +211,12 @@ local STEPS: { Step } = {
 local function podium(bench: Bench)
 	local own = bench:at(0, 0, -OUTER)
 	for _, step in STEPS do
-		local block = own:stand(step.Wide - 0.1, step.High - 0.5, step.Deep, step.X, 0, step.Z, step.Paint)
+		local block = own:stand(step.Wide, step.High - 0.5, step.Deep, step.X, 0, step.Z, step.Paint)
 		own:stand(step.Wide, 0.5, step.Deep, step.X, step.High - 0.5, step.Z, "Walnut", { Shadow = false })
 		Signs.write(block, Enum.NormalId.Front, step.Number, { Fill = 0.7 })
 	end
 	local second = STEPS[3]
-	cup(own:at(second.X, second.High, second.Z))
+	cup(own:at(second.X, second.High, second.Z + 1.2)) -- towards the ring, so that there is room before it
 end
 
 return function(folder: Instance, at: CFrame)

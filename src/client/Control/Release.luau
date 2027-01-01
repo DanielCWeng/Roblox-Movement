@@ -3,6 +3,8 @@
 	Release: nobody hangs in the air. A body without a floor under it falls; one that doesn't, or that trembles on the
 	spot, is held by things that are closer together than it is wide. After Config.Feel.Release.Seconds it is let go to the
 	nearest free side: a hop out of the gap first, and if that doesn't get it out either, it is put there.
+	The same for whoever has pressed a direction for PushedSeconds without getting away, and doesn't just run against a wall.
+	Each way is looked at from the middle of the body, and ends at the first wall: it leads out of a gap, never through one.
 ]]
 
 local Clearance = require("./Clearance")
@@ -25,6 +27,8 @@ local anchor: Vector3? = nil -- where the body has been hanging about
 local since = 0
 local stood = 0 -- seconds with a floor, without a break
 local hopped = false -- out of this place already, in vain
+local pushedFrom: Vector3? = nil -- where the body has been pressing in vain
+local pushedSince = 0
 
 local rays = RaycastParams.new()
 rays.FilterType = Enum.RaycastFilterType.Exclude
@@ -66,9 +70,17 @@ local function nearest(feet: Vector3): Vector3?
 	return best
 end
 
-local function letGo(body: Body)
+local function seeThrough(body: Body)
 	rays.FilterDescendantsInstances = { body.Model.Parent :: Instance }
 	boxes.FilterDescendantsInstances = rays.FilterDescendantsInstances
+end
+
+-- Nobody is stuck who can just turn round.
+local function atWall(body: Body, wish: Vector3): boolean
+	return Clearance.past(feetOf(body), -wish.Unit * Rules.WallBehind, rays)
+end
+
+local function letGo(body: Body)
 	local way = nearest(feetOf(body))
 	if not way then
 		return
@@ -84,11 +96,28 @@ local function letGo(body: Body)
 end
 
 function Release.become()
-	anchor, stood, hopped = nil, 0, false
+	anchor, stood, hopped, pushedFrom = nil, 0, false, nil
 end
 
--- Every frame. free: nothing but the ground and the walls has a say in where the body is.
-function Release.step(body: Body, dt: number, airborne: boolean, free: boolean)
+-- Whoever is hit, held, carried or in a scene begins to count anew afterwards.
+local function pushes(body: Body, free: boolean, wish: Vector3)
+	local at = body.Root.Position
+	if not free or wish.Magnitude < 0.1 then
+		pushedFrom = nil
+	elseif not pushedFrom or (at - pushedFrom).Magnitude > Rules.Studs then
+		pushedFrom, pushedSince = at, os.clock()
+	elseif os.clock() - pushedSince > Rules.PushedSeconds then
+		pushedFrom = nil
+		seeThrough(body)
+		if not atWall(body, wish) then
+			letGo(body)
+		end
+	end
+end
+
+-- Every frame. free: nothing but the ground and the walls has a say in where the body is. wish: the stick, in the world.
+function Release.step(body: Body, dt: number, airborne: boolean, free: boolean, wish: Vector3)
+	pushes(body, free, wish)
 	stood = if airborne then 0 else stood + dt
 	local at = body.Root.Position
 	if stood > Rules.StandsSeconds then
@@ -98,6 +127,7 @@ function Release.step(body: Body, dt: number, airborne: boolean, free: boolean)
 	elseif not anchor or (at - anchor).Magnitude > Rules.Studs then
 		anchor, since = at, os.clock()
 	elseif os.clock() - since > Rules.Seconds then
+		seeThrough(body)
 		letGo(body)
 		anchor = nil
 	end

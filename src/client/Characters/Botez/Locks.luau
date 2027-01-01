@@ -1,6 +1,6 @@
 --!strict
 --[[
-	Locks: the hair that hangs. Little Sis's two braids and Big Sis's waves, each a row of pieces that follow how fast they
+	Locks: the hair that hangs. Little Sister's two braids and Big Sister's waves, each a row of pieces that follow how fast they
 	run: every piece hears of it a little later than the one above. The same speed gives the same picture.
 	`wear` keeps them moving on a body, `lay` puts them somewhere for copies in scenes.
 ]]

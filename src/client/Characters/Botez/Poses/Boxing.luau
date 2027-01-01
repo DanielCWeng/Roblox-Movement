@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	Little Sis's string: jab, cross, body hook, and an uppercut from the floor. Everything from the hips, the other fist
+	Little Sister's string: jab, cross, body hook, and an uppercut from the floor. Everything from the hips, the other fist
 	always back at the cheek. Contact frames are the startups in shared/Characters/Botez.
 ]]
 

@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	How the two stand; their poses start and end here. Little Sis: low, both fists up, on her toes. Big Sis: tall, side on,
+	How the two stand; their poses start and end here. Little Sister: low, both fists up, on her toes. Big Sister: tall, side on,
 	one hand at her hip, a card in the other, as if somebody were still explaining the rules to her.
 ]]
 return {

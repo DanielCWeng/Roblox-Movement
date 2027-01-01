@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	Big Sis's string: she keeps one hand at her hip and uses her legs. A push, a snap to the side, one round with the heel, and
+	Big Sister's string: she keeps one hand at her hip and uses her legs. A push, a snap to the side, one round with the heel, and
 	the heel from above. She stands on the other leg as if it were easy. Contact frames are the startups in the data.
 ]]
 

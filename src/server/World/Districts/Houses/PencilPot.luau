@@ -33,6 +33,13 @@ return function(folder: Instance, at: CFrame)
 	})
 	for _, plan in PENCILS do
 		local turn = CFrame.Angles(0, math.rad(plan[1]), 0)
+		-- Between a leaning pencil and the rim nobody falls in.
+		bench:block(
+			Vector3.new(5.6, HIGH - FLOOR, 4.4),
+			CFrame.Angles(0, math.rad(plan[1]), 0) * CFrame.new(0, (HIGH + FLOOR) / 2, -23.8),
+			"Brass-",
+			{ Hidden = true, Name = "Filling" }
+		)
 		Stationery.pencil(bench, 6, turn * Vector3.new(0, FLOOR - 1, -21), turn * Vector3.new(0, plan[2], -29), plan[3])
 	end
 	House.stairs(bench:at(0, 0, -OUT - 8), 54, FLOOR + 8, 14, { "Ivory--", "Sky-" }, "Ivory-") -- erasers

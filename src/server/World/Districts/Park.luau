@@ -85,6 +85,7 @@ end
 -- A bottle brush on a wooden disc.
 local function tree(bench: Bench, high: number, turn: number)
 	bench:disc(high * 0.3, 0.8, CFrame.new(0, 0.4, 0), "Maple")
+	-- One stands under the crown and jumps and falls through it: only the trunk is in the way.
 	bench:disc(high * 0.07, high * 0.3, CFrame.new(0, high * 0.15, 0), "Walnut-")
 	local tiers = 5
 	for i = 1, tiers do
@@ -97,7 +98,7 @@ local function tree(bench: Bench, high: number, turn: number)
 				Vector3.new(width, high * 0.1, width),
 				CFrame.new(0, y + k * high * 0.028, 0) * CFrame.Angles(0, math.rad(turn + k * 30 + i * 13), 0),
 				if k == 2 then "Felt++" elseif k == 1 then "Felt+" else "Felt",
-				{ Material = FELT, Drawn = i > 2, Shadow = k == 0 }
+				{ Material = FELT, Drawn = true, Shadow = k == 0 }
 			)
 		end
 	end

@@ -1,5 +1,5 @@
 --!nonstrict
--- Little Sis standing, walking, in the air, dashing, blocking. What only she does is written here; Elder has her own of most.
+-- Little Sister standing, walking, in the air, dashing, blocking. What only she does is written here; Elder has her own of most.
 
 local Clip = require("../../../Anim/Clip")
 local Gait = require("../../../Anim/Gait")

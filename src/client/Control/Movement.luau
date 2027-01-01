@@ -18,6 +18,7 @@ local Release = require("./Release")
 local RoomAhead = require("@game/ReplicatedStorage/Shared/Core/RoomAhead")
 local Settings = require("../Modes/Settings")
 local ShiftLock = require("./ShiftLock")
+local Slip = require("./Slip")
 local Signal = require("@game/ReplicatedStorage/Shared/Vendor/Signal")
 local Stature = require("@game/ReplicatedStorage/Shared/Core/Stature")
 local Surroundings = require("./Surroundings")
@@ -41,6 +42,7 @@ local Movement = {
 
 local gait = Gait.new()
 local walking = Vector3.zero -- what the feet want now
+local steps = Vector3.zero -- the same and the step to the side, past an edge (Slip)
 local carried = false -- in the last frame
 local lastGround = -math.huge
 local jumpAsked = -math.huge
@@ -61,9 +63,9 @@ function Movement.isAirborne(): boolean
 	return airborne
 end
 
--- Studs per second along the floor that the feet want.
+-- Studs per second along the floor that the feet go.
 function Movement.walking(): Vector3
-	return walking
+	return steps
 end
 
 -- Roblox's own controls read the keys, the thumbstick and the touch stick; we only turn what they say into the world.
@@ -179,9 +181,13 @@ local function walk(body: Body, wish: Vector3, dt: number)
 		px, pz = RoomAhead.pushOut(Neighbours.around(body), Feel.Walk.BodyRadius, Feel.Walk.MakeRoomSpeed)
 	end
 	walking = Vector3.new(x + px, 0, z + pz)
+	-- Gait keeps what the feet want; the step to the side is no speed of theirs.
+	local runs = wish.Magnitude > 0.1 and not moving and not Own.Cast and not Own.Blocking and Own.rate() == 1
+	local aside = if runs and Own.canAct() then Slip.aside(body, wish, real) else Vector3.zero
+	steps = walking + aside
 	local humanoid = body.Humanoid
-	humanoid.WalkSpeed = walking.Magnitude * Own.rate()
-	humanoid:Move(if walking.Magnitude > 0.05 then walking.Unit else Vector3.zero, false)
+	humanoid.WalkSpeed = steps.Magnitude * Own.rate()
+	humanoid:Move(if steps.Magnitude > 0.05 then steps.Unit else Vector3.zero, false)
 end
 
 ------------------------------------------------------------------------------------------------
@@ -251,6 +257,7 @@ local function jumpAgain(body: Body, wish: Vector3)
 	local x, z = AirJump.turned(gait.X, gait.Z, wish.X, wish.Z, body.Character.Walk or Feel.Walk.Speed)
 	Gait.take(gait, x, z, gait.Sprinting)
 	walking = Vector3.new(x, 0, z)
+	steps = walking
 	highest = feetOf(body) -- the fall is over; the next one begins at the top of this jump
 	leap(body, Feel.Jump.Air.Power, walking * Own.rate())
 	Movement.JumpedAgain:Fire(wish)
@@ -302,7 +309,7 @@ end
 ------------------------------------------------------------------------------------------------
 
 function Movement.become(body: Body?)
-	gait, walking, carried = Gait.new(), Vector3.zero, false
+	gait, walking, steps, carried = Gait.new(), Vector3.zero, Vector3.zero, false
 	jumping, airborne, jumpHeld, crouchUntil = false, false, false, 0
 	Release.become()
 	if body then
@@ -367,7 +374,7 @@ function Movement.step(dt: number)
 	jumpIfAsked(body, wish)
 	vault(body, wish)
 	-- Whoever is hit, held or in a scene is where somebody else wants them.
-	Release.step(body, dt, airborne, Own.canAct() and not Motion.isCarried() and Own.rate() == 1)
+	Release.step(body, dt, airborne, Own.canAct() and not Motion.isCarried() and Own.rate() == 1, wish)
 end
 
 return Movement

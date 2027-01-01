@@ -73,6 +73,19 @@ Feel.Release = {
 	Reach = 5, -- how far aside a free place is looked for
 	Lift = 5, -- and how far up
 	Frames = 14,
+	-- The net under everything else: whoever has pressed a direction for so long without getting away, on a floor or not,
+	-- and doesn't simply run against a wall, is let go as well.
+	PushedSeconds = 1.5,
+	WallBehind = 2, -- studs of room to the back that somebody has who only runs against a wall
+}
+
+-- Whoever runs into an edge with one shoulder is moved past it.
+Feel.Slip = {
+	StoppedSpeed = 6, -- studs per second: whoever gets on slower than this has something in the way
+	Reach = 1.8, -- studs to the side: more than that is a wall, not an edge
+	Shoulder = 1.05, -- half a body, and a hair
+	Ahead = 1.6, -- studs there must be free
+	Speed = 16, -- studs per second to the side
 }
 
 -- Share of the walking speed you keep, when a move does not set its own.

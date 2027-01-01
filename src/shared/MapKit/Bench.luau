@@ -8,6 +8,9 @@
 		bench:disc(4, 1, CFrame.new(0, 3, 0), "Brass", { Drawn = true })
 
 	Whatever is "Drawn" is only looked at: nobody bumps into it, no shot stops at it. Everything else is solid.
+
+	What is solid catches bodies. So trims, frames, rails and whatever else sticks out less than a fighter is wide are drawn,
+	and the thing they sit on is one smooth block behind them (docs/v3/MAP.md, section 11).
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -47,9 +50,11 @@ export type Bench = {
 	Folder: Instance,
 	Origin: CFrame,
 	Random: Random,
+	Shown: boolean?, -- everything made on it is Drawn
 	at: (Bench, x: number, y: number, z: number, turn: number?) -> Bench,
 	on: (Bench, CFrame) -> Bench,
 	model: (Bench, name: string) -> Bench,
+	shown: (Bench) -> Bench,
 	breakable: (Bench, Break) -> Bench,
 	brittle: (Bench, Brittle) -> Bench,
 	block: (Bench, size: Vector3, at: CFrame, paint: string, options: Options?) -> Part,
@@ -88,8 +93,9 @@ local SLAB_THICK = 0.6
 local Bench = {}
 Bench.__index = Bench
 
-local function make(folder: Instance, origin: CFrame, random: Random): Bench
-	return (setmetatable({ Folder = folder, Origin = origin, Random = random }, Bench) :: any) :: Bench
+local function make(folder: Instance, origin: CFrame, random: Random, shown: boolean?): Bench
+	local made = { Folder = folder, Origin = origin, Random = random, Shown = shown }
+	return (setmetatable(made, Bench) :: any) :: Bench
 end
 
 function Bench.new(folder: Instance, origin: CFrame, seed: number): Bench
@@ -98,11 +104,17 @@ end
 
 -- The same bench moved to another place, turned to the left by so many degrees.
 function Bench.at(self: any, x: number, y: number, z: number, turn: number?): Bench
-	return make(self.Folder, self.Origin * CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(turn or 0), 0), self.Random)
+	local origin = self.Origin * CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(turn or 0), 0)
+	return make(self.Folder, origin, self.Random, self.Shown)
 end
 
 function Bench.on(self: any, at: CFrame): Bench
-	return make(self.Folder, self.Origin * at, self.Random)
+	return make(self.Folder, self.Origin * at, self.Random, self.Shown)
+end
+
+-- The same bench for things that are only looked at.
+function Bench.shown(self: any): Bench
+	return make(self.Folder, self.Origin, self.Random, true)
 end
 
 -- What is made on it goes into a model of its own.
@@ -111,7 +123,7 @@ function Bench.model(self: any, name: string): Bench
 	model.Name = name
 	model.WorldPivot = self.Origin
 	model.Parent = self.Folder
-	return make(model, self.Origin, self.Random)
+	return make(model, self.Origin, self.Random, self.Shown)
 end
 
 function Bench.breakable(self: any, plan: Break): Bench
@@ -153,8 +165,9 @@ local function finish(self: any, part: any, size: Vector3, at: CFrame, paint: st
 	part.Material = material
 	part.Reflectance = o.Reflectance or Paint.shine(paint, material)
 	part.Transparency = if o.Hidden then 1 else o.Transparency or 0
-	part.CanCollide = not o.Drawn
-	part.CanQuery = not o.Drawn
+	local drawn = o.Drawn == true or self.Shown == true
+	part.CanCollide = not drawn
+	part.CanQuery = not drawn
 	part.CanTouch = false
 	part.CastShadow = if o.Hidden
 		then false

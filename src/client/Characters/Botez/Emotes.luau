@@ -55,7 +55,7 @@ end
 local TAPS, SWINGS, LIFTS = { 14, 26 }, { 58, 66, 84, 92 }, 128
 local function glovesOn(cue: Cue)
 	local sister = bring(cue, "GlovesOn", AT_HER_SIDE, 200)
-	-- They are Little Sis's, whichever of them it is that one plays.
+	-- They are Little Sister's, whichever of them it is that one plays.
 	local boxer = if Sister.styleOf(cue.Body.Model) == "Younger" then cue.Body else sister
 	Costume.gloves(boxer, true)
 	cue.Maid:Add(function()

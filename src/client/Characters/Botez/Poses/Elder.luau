@@ -1,5 +1,5 @@
 --!nonstrict
--- Big Sis standing, walking, in the air, dashing, blocking: nothing in a hurry, nothing wasted.
+-- Big Sister standing, walking, in the air, dashing, blocking: nothing in a hurry, nothing wasted.
 
 local Clip = require("../../../Anim/Clip")
 local Gait = require("../../../Anim/Gait")

@@ -66,7 +66,9 @@ local function way(part: any, middle: any, axes: { any }): (any, number)
 	local offset = frame.Position - middle
 	local best, least = nil, math.huge
 	local function along(axis: any): boolean
-		local own = math.abs(axis.Y) * HALF.Y + math.abs(axis:Dot(axes[1])) * HALF.X + math.abs(axis:Dot(axes[3])) * HALF.Z
+		local own = math.abs(axis.Y) * HALF.Y
+			+ math.abs(axis:Dot(axes[1])) * HALF.X
+			+ math.abs(axis:Dot(axes[3])) * HALF.Z
 		local at, turned = offset:Dot(axis), frame:VectorToObjectSpace(axis)
 		local low, high = math.huge, -math.huge
 		for _, corner in hull.corners do

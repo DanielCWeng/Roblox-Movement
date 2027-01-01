@@ -51,7 +51,9 @@ return function(T: any)
 			for _, snag in found do
 				kinds[snag.Kind] = (kinds[snag.Kind] or 0) + 1
 				if SAY then
-					print(`    {name}: {snag.Act}, {snag.Kind} {snag.Part} at {snag.At}, from {snag.From} towards {snag.Look}`)
+					print(
+						`    {name}: {snag.Act}, {snag.Kind} {snag.Part} at {snag.At}, from {snag.From} towards {snag.Look}`
+					)
 				end
 			end
 			local list = {}
@@ -60,7 +62,10 @@ return function(T: any)
 			end
 			table.sort(list)
 			print(
-				`  {name}: {#found} of {runs} runs ({math.round(os.clock() - started)} s){if #list > 0 then ": " else ""}{table.concat(list, ", ")}`
+				`  {name}: {#found} of {runs} runs ({math.round(os.clock() - started)} s){if #list > 0 then ": " else ""}{table.concat(
+					list,
+					", "
+				)}`
 			)
 			if #found > math.max(1, runs * MOST_AT_ONE) then
 				table.insert(worst, `{name} {#found} of {runs}`)

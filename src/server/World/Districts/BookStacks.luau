@@ -170,6 +170,8 @@ end
 return function(folder: Instance, at: CFrame)
 	local bench = Bench.new(folder, at, Config.Place.Seed)
 	terraces(bench)
+	-- The way down to the subway stands a stud and a half away: nobody fits in between.
+	bench:stand(31, 7.7, 1.6, 12.5, 0, -DEEP * 1.5 - 0.6, "Flag--")
 	ramps(bench)
 	ribbon(bench)
 	lamp(bench)

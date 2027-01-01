@@ -204,7 +204,7 @@ end
 type Step = { X: number, Z: number, Wide: number, Deep: number, High: number, Number: string, Paint: string }
 local STEPS: { Step } = {
 	{ X = 0, Z = -15, Wide = 13, Deep = 10, High = 8, Number = "3", Paint = "Maple" },
-	{ X = 0, Z = -5, Wide = 13, Deep = 10, High = 16, Number = "1", Paint = "Ivory" },
+	{ X = 0, Z = -4.5, Wide = 13, Deep = 11, High = 16, Number = "1", Paint = "Ivory" },
 	{ X = -12, Z = -5, Wide = 11, Deep = 10, High = 12, Number = "2", Paint = "Maple+" },
 }
 

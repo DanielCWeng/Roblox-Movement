@@ -85,7 +85,8 @@ local function stop(bench: Bench, side: number)
 	bench:slab(9, 20, side * 13, 0, 0.05, "Lawn", { Shadow = false, Material = Enum.Material.SmoothPlastic })
 	bench:slab(0.8, 20, side * 9, 0, 0.08, "Flag", { Shadow = false })
 	for edge = -1, 1, 2 do
-		bench:stand(1.6, DECK - 0.8, 9, edge * (SPAN - 0.8), 0, 0, "Walnut-", { Shadow = true })
+		-- Into the wall of the house behind it: nobody fits between a book and a house.
+		bench:stand(3.6, DECK - 0.8, 9, edge * (SPAN + 0.2), 0, 0, "Walnut-", { Shadow = true })
 	end
 	bench:stand(SPAN * 2 + 8, 0.8, 10, 0, DECK - 0.8, 0, "Maple")
 	for face = -1, 1, 2 do

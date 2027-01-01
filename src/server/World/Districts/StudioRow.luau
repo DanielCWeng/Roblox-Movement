@@ -197,7 +197,7 @@ local function corner(bench: Bench)
 		screen:AddTag("Screen")
 	end
 	bench:stand(14, 0.5, 4, 0, 2.8, REAR + 5, "Maple", DRAWN)
-	bench:stand(13.6, 3.28, 3.6, 0, 0, REAR + 5, "Ebony")
+	bench:stand(13.6, 3.28, 5.6, 0, 0, REAR + 4, "Ebony") -- back to the wall
 	bench:stand(5, 0.3, 1.6, 0, 3.3, REAR + 5.6, "Ebony", DRAWN)
 	for i = 0, 5 do
 		bench:stand(0.6, 0.12, 0.6, -1.9 + i * 0.76, 3.6, REAR + 5.6, if i == 2 then "Flag" else "Ivory-", DRAWN)

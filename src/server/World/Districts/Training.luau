@@ -92,7 +92,7 @@ end
 -- Against the rim. The bench looks away from it.
 local function props(bench: Bench)
 	-- Where the block dummy gets its shield from.
-	local tin = bench:at(12, 0, 0)
+	local tin = bench:at(12, 0, 1.1)
 	tin:disc(6, 3.6, CFrame.new(0, 1.8, 0), "Ink+", { Material = Enum.Material.Metal })
 	tin:disc(5.4, 0.06, CFrame.new(0, 3.62, 0), "Walnut--", DRAWN)
 	for i = 0, 4 do

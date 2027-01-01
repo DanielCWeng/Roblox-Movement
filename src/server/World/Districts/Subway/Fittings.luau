@@ -51,21 +51,21 @@ local THINGS: { Thing } = {
 	{ Kind = "Poster", X = 226, Side = 1, Word = "Bishop" },
 }
 
--- The bench stands at the wall and looks away from it.
+-- The bench stands at the wall and looks away from it. Everything stands close against it: a gap would be a trap.
 local makers: { [string]: (Bench, Thing, string) -> () } = {
 	Poster = function(wall, thing)
 		Posters.hang(wall:at(0, 0, -0.1), thing.Word :: string)
 	end,
 	Seat = function(wall, _, id)
-		Carpentry.seat(wall:at(0, 0, -1.7):breakable({ Id = id, Strength = 1, Flimsy = true, Look = "Dominoes" }), 10)
+		Carpentry.seat(wall:at(0, 0, -1.2):breakable({ Id = id, Strength = 1, Flimsy = true, Look = "Dominoes" }), 10)
 	end,
 	Bin = function(wall, _, id)
-		local own = wall:at(0, 0, -2):breakable({ Id = id, Strength = 1, Flimsy = true, Look = "Wood" })
+		local own = wall:at(0, 0, -1.5):breakable({ Id = id, Strength = 1, Flimsy = true, Look = "Wood" })
 		Stationery.spool(own, 3.2, "Felt+")
 	end,
 	Sugar = function(wall, _, id)
 		-- A machine that sells one cube at a time.
-		local own = wall:at(0, 0, -1.9):breakable({ Id = id, Strength = 1, Look = "Glass" })
+		local own = wall:at(0, 0, -1.7):breakable({ Id = id, Strength = 1, Look = "Glass" })
 		own:stand(5, 8.6, 3.2, 0, 0, 0, "Flag--", { Material = Enum.Material.SmoothPlastic })
 		own:stand(4.2, 4.6, 0.2, 0, 3.2, -1.6, "Lamp+", GLOW)
 		for i = -1, 1 do
@@ -76,10 +76,10 @@ local makers: { [string]: (Bench, Thing, string) -> () } = {
 		own:stand(2.4, 0.9, 0.3, 0, 1.2, -1.6, "Ebony", DRAWN)
 	end,
 	Kiosk = function(wall, _, id)
-		Kiosk(wall:at(0, 0, -3), id)
+		Kiosk(wall:at(0, 0, -2.4), id)
 	end,
 	Luggage = function(wall, _, id)
-		local own = wall:at(0, 0, -2.6, 12):breakable({ Id = id, Strength = 1, Flimsy = true, Look = "Wood" })
+		local own = wall:at(0, 0, -1.8):breakable({ Id = id, Strength = 1, Flimsy = true, Look = "Wood" })
 		Stationery.matchbox(own, 5, 3, 3.4, "Felt-", "AWAY")
 		own:at(-0.4, 3, 0, -18):stand(3.6, 2, 2.6, 0, 0, 0, "Flag--", { Material = Enum.Material.SmoothPlastic })
 	end,

@@ -10,7 +10,7 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 
 local Rules = Config.Feel.Slip
-local STEP = 0.3 -- studs between two places that are looked at
+local STEP = 0.25 -- studs between two places that are looked at
 
 local Slip = {}
 

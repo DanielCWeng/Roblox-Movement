@@ -25,8 +25,8 @@ end
 
 return function(bench: Bench.Bench, id: string)
 	local own = bench:breakable({ Id = id, Strength = 1, Look = "Wood" })
-	own:stand(WIDE, 3.4, DEEP - 1, 0, 0, -0.3, "Felt-", { Shadow = false })
-	own:stand(WIDE + 0.6, 0.4, DEEP - 0.2, 0, 3.4, -0.5, "Maple", { Shadow = false })
+	own:stand(WIDE, 3.78, DEEP - 1, 0, 0, -0.3, "Felt-", { Shadow = false })
+	own:stand(WIDE + 0.4, 0.4, DEEP - 0.6, 0, 3.4, -0.3, "Maple", { Drawn = true, Shadow = false })
 	own:stand(WIDE, 9, 0.5, 0, 0, DEEP / 2 - 0.4, "Walnut")
 	for side = -1, 1, 2 do
 		own:stand(0.5, 9.4, 0.5, side * (WIDE / 2 - 0.3), 0, -2.2, "Walnut-", DRAWN)

@@ -63,7 +63,7 @@ Order: the middle, the inner ring clockwise from the north, the outer ring clock
 ### Flagfall Tower · north, 26 × 26, roof 56, king 104 · *the landmark*
 - A chess clock as big as a church, upright, two pairs of dials of 12.6 studs (south and north). They show the **real** time in the server's time zone on the left, and the time to the next Rook Express on the right. A red flag of 5 studs falls when the Express comes. On the bell frame stands an ivory king of 38 studs: one sees him from every street.
 - Through its foot runs an arch of 14 × 14. Inside hangs the pendulum: swings across the arch every 4 s, 8 damage and a push of 14 studs. It never swings back within the same second, and it pushes out of the arch, never from wall to wall. Around the Tower there are more than 40 studs on every side: nobody has to go through.
-- **The climb:** seven piles of two books each around the outside, every ledge 8 above the last: west 8 and 16, north 24, east 32 and 40 (the terrace), behind the clock 48 and 56, then the roof (36 × 16, rail 1 high). A ledge must have free air above its front edge, or nobody can pull themselves up on it:
+- **The climb:** seven piles of two books each around the outside, every ledge 8 above the last: west 8 and 16, north 24, east 32 and 40 (the terrace), behind the clock 48 and 56, then the roof (36 × 14; the brass along its edge is only drawn, one goes over it). Before and behind the clock the terrace is a balcony, 8 deep. A ledge must have free air above its front edge, or nobody can pull themselves up on it:
   `tests/live/map_ways` walks the whole way. Brass gears turn beside it for the eye only.
 - Up there: a telescope (interact: slow look across the map), a bell (interact: rings, everybody hears it; once per 60 s), a perfect place for photos. Falling deals no damage in this game.
 
@@ -230,17 +230,17 @@ Each gives 200 Pawns once, a card and a line in the album; all nine: the badge a
 **Cards that open a page:** `Hands.on("Bust", fn)` and `Hands.on("Bay", fn)` (`client/World/Hands`) say what the card at a bust and at a board of the Bays does; the screens Characters and Training answer them. `Overlook.at(seconds)` is a camera flight over the town for a title screen. The label `Time` on a part tagged `DuelClock` (attribute `Board`) belongs to whoever runs the round.
 
 - Server parts: anchored, `CanTouch` off, `CanQuery` only where bodies or shots should be stopped, `CastShadow` off below 2 studs. What moves is made by the client and doesn't count for the server.
-- Floors overlap by nothing and differ in height by at least 0.05: no flickering surfaces. One collision group `Place`; decoration doesn't collide.
+- Floors overlap by nothing and differ in height by at least 0.05: no flickering surfaces. One collision group `Place`; decoration doesn't collide (section 11).
 - Everything is deterministic: fixed seed 64. Same place on each server.
 - Streaming on: 192 studs at least, 960 desired: the whole town from everywhere but its corners. Tower, Express and Board are `Persistent`.
 - `Place.spawnPoint`, `freeSpot`, `breakAt`, `districtAt`, `duelStarts`, `openDuelBoard`, `closeDuelBoard` are what the fight and the modes call.
 
-**Parts, measured on the built map** (budget 6000; `map_build` prints them): Board 88, Tower 341, Hall 231, Studio Row 190, Rotunda 424, Opening Theory 87, Cold Room 195, Park 120, Bays 45, the outer houses 1049 (from Card Index 138 to House of Cards 17), corners of the blocks 244, bridges 31, Ground 320, Rim 370, Tracks 538, Drawer 129, Subway 1141, riddles 121: 5664. A duel board 311. That leaves 336 for everybody: whoever builds more takes something away first, larger pieces before fewer things. On each client 901 more (limit 1000), without the subway train, which adds 76 while it runs: the study 529, props 233 (111 of them the busts from the eighth character on, section 4), clockwork 84, Express 48. The lowest row of books on the north wall, which the table hides, is one dark block: that paid for the busts. 15 lamps on the server; the lamps of the great rooms and of the subway are drawn by each client, and only the nearest ones (`Place.Lamplight`), so that there are never more than 24. A phone may have 2500 in its picture at once; `map_view` looks from every spawn and platform and names the worst.
+**Parts, measured on the built map** (budget 6000; `map_build` prints them): PARTS. A duel board 311. That leaves LEFT for everybody: whoever builds more takes something away first, larger pieces before fewer things. On each client 901 more (limit 1000), without the subway train, which adds 76 while it runs: the study 529, props 233 (111 of them the busts from the eighth character on, section 4), clockwork 84, Express 48. The lowest row of books on the north wall, which the table hides, is one dark block: that paid for the busts. 15 lamps on the server; the lamps of the great rooms and of the subway are drawn by each client, and only the nearest ones (`Place.Lamplight`), so that there are never more than 24. A phone may have 2500 in its picture at once; `map_view` looks from every spawn and platform and names the worst.
 
 ## 9. How it is checked
 
 1. `tests/specs/place.spec.luau`: the plan (streets free from rim to rim, blocks, bridges, rails, spawns) and the clockwork. `tests/specs/paint.spec.luau`: the colours.
-2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ground`: how wide the ways are, what lies in them, how far one sees, how near the spawns are. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_stairs`: a player's own body walks all stairs down and up. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_stuck`: runs, jumps and dashes at ledges, corners and gaps. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `polgar_town`: the cord among houses. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers. `lune run tests/stress/places`: partners fight at twenty places of the town, and what the place did to them.
+2. `lune run tests/live/run map_build`: budget, lamps, palette, nothing loose. `map_ground`: how wide the ways are, what lies in them, how far one sees, how near the spawns are. `map_ways`: a walker looks for every floor a body fits on: all spawns clear, every promised height reachable, a way back to the Board from everywhere. `map_stairs`: a player's own body walks all stairs down and up. `map_dash`: front dashes from 70 random places, wherever a walker has a free lane, go their full way. `map_stuck`: runs, jumps and dashes at ledges, corners and gaps. `map_snags`: section 11. `map_view`: parts in the picture of a phone. `map_life`: things that break, throwing, Express, pendulum, secrets, duel boards, falling off. `map_subway`: the train from every spot of the track, its roof, rescue, what breaks (section 10). `map_crowd`: twenty people fighting in the hall while it comes through. `map_break`: section 5, at 200 ms as well. `polgar_town`: the cord among houses. `lune run tests/stress/breaking`: twenty fighters for two minutes, in numbers. `lune run tests/stress/places`: partners fight at twenty places of the town, and what the place did to them.
 3. Pictures: `viewer map <camera>`, cameras in `tools/viewer/scenes/cameras.luau` (streets, and every house from the street, from behind, inside and on the roof); `viewer plan` for the ground; `viewer contrast` for the colours; `viewer run tests/screens/breaking.luau --out <folder>` for everything that breaks.
 4. By a person: does the climb feel good, is the Express fair, frame rate on an old phone.
 
@@ -279,15 +279,17 @@ Fewer throws end at a wall than in the narrow lanes of draft 8. That is meant: w
 
 ## 10. The Bishop Line
 
-One hall under the middle of the table, from one side of the Back Street to the other, with a track through the middle and one train that comes through every once in a while. Not a row of stations: one platform, one look, no station names. Daniel, 30-12: "Do the entire map edge to edge. Make it much taller, much wider. But don't make a bigger train. It should be just like one massive platform." It was as long as the table of that day; when the town above grew to 680 it stayed at 400, because one looks from end to end of it as it is, and every bay more would be taken from the houses above. Numbers: `Place.Subway`; how the stairs run: `Core/WaysDown`.
+One hall under the middle of the table, from one side of the Back Street to the other, with a track through the middle and one train that comes through every once in a while. Not a row of stations: one platform, one look, no station names. Daniel, 30-12: "Do the entire map edge to edge. Make it much taller, much wider. But don't make a bigger train. It should be just like one massive platform." It was as long as the table of that day; when the town above grew to 680 it stayed at 400, and got one bay more at each end when the floor went down, because the stairs need the length.
+Daniel, 01-01: "Make the subway station higher." The ceiling can't rise, the table lies on it; so the floor went down by 25. From the floor a launch, both jumps and the camera over them end more than 30 studs under it. Numbers: `Place.Subway`; how the stairs run: `Core/WaysDown`.
 
 | | Studs |
 |---|---|
-| The hall | 400 long (x), 172 wide (z), floor at y = -60, 51.5 high over the track, 46 over the outer half of the platforms |
+| The hall | 480 long (x), 172 wide (z), floor at y = -85, 76.5 high over the track, 71 over the outer half of the platforms. Draft 10 had 400, -60, 51.5 and 46 |
 | Platforms | One on each side of the track, 77 deep, without a step from end to end |
-| Columns | A row of nine on each side, 40 apart, 44 from the middle of the track: 34 of free floor before them, 38 behind them |
+| Columns | A row of eleven on each side, 40 apart, 44 from the middle of the track: 34 of free floor before them, 38 behind them |
 | Track | 16.8 wide, 4 deep: one hops out of it anywhere |
-| Bridges | Four, 12 wide, deck at 15: at x = -60 and 60 from platform to platform, at x = -140 and 140 from the landing of a staircase |
+| Bridges | Four, 12 wide, deck at 15: at x = -140, -60, 60 and 140, from platform to platform |
+| Lamps | Hang on cords at 52 over the track and 46 over the platforms, so that the floor is as light as before |
 
 **Why like this.** People fight in a place like this for three reasons: a floor that never ends, something overhead, and a danger that comes by the clock. So nothing stands between the track and the columns; the height is enough for every uppercut and for the camera behind it; and the track lies in the middle of everything instead of at the edge.
 
@@ -295,12 +297,12 @@ One hall under the middle of the table, from one side of the Back Street to the 
 
 | | From | How |
 |---|---|---|
-| West | Between Opening Theory and the Playing Hall, (-116, -60), down to the west | Hangs free in the hall; halfway a landing with a bridge over the track |
+| West | Between Opening Theory and the Playing Hall, (-116, -60), down to the west | Hangs free in the hall, one flight |
 | East | Between the Rotunda and the Bays, (116, 62), down to the east | The same |
 | North | Beside the Tower, (56, -152), down to the south | Through the table, out of the northern wall |
 | Southwest | South of the Cold Room, (-116, 182), down to the west | Down, round a corner, down, a corridor to the southern wall |
 
-- **Stairs** rise 1.25 over 1.5: 40 degrees, a step just low enough to be walked and dashed over (`Walk.StepUp`). They and the bridges' decks never break.
+- **Stairs** rise 1.25 over 1.25: 45 degrees, the steepest the feet follow downwards (`shared/Footing`), a step just low enough to be walked and dashed over (`Walk.StepUp`). At 40 degrees they would have run out of hall. Under the last steps lies a wedge, so that nobody gets in between them and the floor. They and the bridges' decks never break.
 - **What breaks:** the tiles of all walls up to 16, the tiles of the columns up to 13, the bridges' rails (one skill, or a body thrown at them), kiosks, benches, sugar machines, luggage. Behind the tiles is the wood that carries the table: it holds. Three pawns to throw.
 - **The look:** ivory tiles over green, a chequered floor, dark wood, a chess piece as tall as a house on the wall of every bay, a clock over both tunnels. Large parts instead of many: squares, sleepers, stripes and pieces are painted on (`SurfaceGui`), a bay of the vault is three boards.
 
@@ -317,3 +319,21 @@ One hall under the middle of the table, from one side of the Back Street to the 
 - **Sound:** in the hall everything echoes (`MapSounds.Echo`).
 - **A small secret**, not on the list of section 6: behind loose boards in the southern wall (x = 20) is the lost property, and in it the other sock. Whoever takes it finds the pair together in the drawer for two minutes.
 - `Place.districtAt` and `Events.RegionEntered` say "Subway" down there. A new room under the table must be added to `Core/Underground`, or whoever is in it counts as fallen off the map.
+
+## 11. Nothing sticks out
+
+Daniel, 01-01: "Reduce the amount of sticking out edges. Because we keep on getting stuck on some like bugs or the clock tower." A body in Roblox is a box, 2 wide, 3 high and 1 deep, with a flat underside. It hangs on every lip it comes down on and stops at every edge it meets with a shoulder. So:
+
+1. **What sticks out less than a fighter is wide doesn't collide.** Trims, skirtings, frames of doors, feet and heads of columns, rails, signs, hanging lamps, chairs, covers of books, treetops: `Drawn`. Behind them stands one smooth block from the floor to the top, which is what one runs along. What one sees and what one hits are at most 0.2 apart.
+2. **A ledge is for feet or it isn't there.** Ledges of a climb are 8 deep. Everything else is flush with its wall or goes up to the next ceiling (the niches of the Rotunda).
+3. **No gap between 0.6 and 2.5 studs.** What stands at a wall stands against it; a remaining gap is filled (between Opening Theory and the subway, behind the leaning pencils) or wide enough for a fight.
+4. **What is lower than a step (1.4) may lie about:** benches, buttons, the foot of the cup. Higher things are one block: a table has a cloth down to the floor, a counter and a desk are solid.
+5. Things in nobody's way, such as what lies on the rim, are made on a bench of their own where everything is only looked at: `bench:shown()`.
+
+Books (`Stationery.book`) follow it by themselves: the pages are the block, 0.15 smaller than the covers.
+
+**Movement helps** (`Config.Feel.Slip`, `Release`; docs/v3/FEEL.md, section 2): whoever meets an edge with a shoulder is moved past it, and whoever presses a direction for 1.5 s in vain is let out.
+
+**How it is measured.** `lune run tests/live/run map_snags`: a body with the size and the underside of the real one (`tools/viewer/lib/BodyBox`) and the game's own movement runs along, runs at, dashes, jumps, falls and is thrown at the walls of every house and every thing, 40 times each, at street level, on the climbs and on the roofs. It counts who stands still beside a free way, lands on a ledge under 5.5 studs, hangs in the air or can't leave within a second. The test fails above LIMITS. `SNAGS_AT=ClockTower SNAGS_SAY=1` tells where.
+
+SNAGTABLE

@@ -27,10 +27,15 @@ return function(folder: Instance, at: CFrame)
 		own:stand(wide + 0.4, 2, 0.3, 0, 30, 0.1, "Ivory-", DRAWN)
 	end
 	House.label(walls, 20, 7, 0, 18, OUT, "PENS: 0", nil)
-	bench:disc(OUT * 2 - 1.4, FLOOR, CFrame.new(0, FLOOR / 2, 0), "Street-", {
-		Shadow = false,
-		Material = Enum.Material.SmoothPlastic,
-	})
+	-- The floor reaches into every corner: four blocks across each other are an octagon.
+	for i = 0, SIDES / 2 - 1 do
+		bench:block(
+			Vector3.new(wide, FLOOR - i * 0.01, OUT * 2 - 0.1),
+			CFrame.Angles(0, i / SIDES * math.pi * 2, 0) * CFrame.new(0, FLOOR / 2 - i * 0.005, 0),
+			"Street-",
+			{ Shadow = false, Material = Enum.Material.SmoothPlastic }
+		)
+	end
 	for _, plan in PENCILS do
 		local turn = CFrame.Angles(0, math.rad(plan[1]), 0)
 		-- Between a leaning pencil and the rim nobody falls in.
@@ -42,5 +47,5 @@ return function(folder: Instance, at: CFrame)
 		)
 		Stationery.pencil(bench, 6, turn * Vector3.new(0, FLOOR - 1, -21), turn * Vector3.new(0, plan[2], -29), plan[3])
 	end
-	House.stairs(bench:at(0, 0, -OUT - 8), 54, FLOOR + 8, 14, { "Ivory--", "Sky-" }, "Ivory-") -- erasers
+	House.stairs(bench:at(0, 0, -OUT - 7), 54, FLOOR + 8, 14, { "Ivory--", "Sky-" }, "Ivory-") -- erasers
 end

@@ -12,7 +12,6 @@ local roblox = require("@lune/roblox")
 
 local Stage = require("./Stage")
 local Types = require("./Types")
-local World = require("./World")
 
 local Smoke = {}
 
@@ -148,24 +147,27 @@ end
 
 --[[
 	options: project, seconds, seed, ping, jitter, loss, players (how many), fps, studio (developer tools on), characters (ids the
-	referee hands out), bay (the first player practises). Returns the errors as text, the world, and what the referee has
+	referee hands out), bay (the first player practises), empty (no town: many times as fast). Returns the errors as text, the world, and what the referee has
 	seen: knockouts, domains, how many of those were opened in the bay and ended there with the awakening still on, and how
 	often it found somebody in a scene.
 ]]
 function Smoke.run(options: any): { string }
 	local random = Types.Random.new(options.seed or 1)
-	local world = World.new({
+	local world = Stage.new({
+		project = options.project,
+		players = {},
 		ping = options.ping or 0.08,
 		jitter = options.jitter,
 		loss = options.loss,
+		clientFps = options.fps,
 		studio = options.studio == true,
 		echo = options.echo,
-	})
-	world:loadProject(options.project or ".")
-	world:start()
+		title = not options.empty,
+		set = if options.empty then { "Place.Empty=true" } else nil,
+	}).world
 	local clients = {}
 	for i = 1, options.players or 2 do
-		clients[i] = world:join({ name = "Player" .. i, fps = options.fps })
+		clients[i] = world:join({ name = "Player" .. i })
 	end
 	world:advance(1)
 	local seen = { Knockouts = 0, Scenes = 0, Domains = 0, BayDomains = 0, BayReturns = 0 }

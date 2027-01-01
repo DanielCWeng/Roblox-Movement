@@ -1,6 +1,6 @@
 --[[
 	viewer smoke   two players mash every key and every script error is listed. How: lib/Smoke.luau
-	--seconds 60  --players 3  --characters Gotham,Magnus  --seed 7  --ping 150  --jitter 40  --loss 5  --fps 20  --bay (the first one practises)
+	--seconds 60  --players 3  --characters Gotham,Magnus  --seed 7  --ping 150  --jitter 40  --loss 5  --fps 20  --bay (the first one practises)  --empty (without the town)
 ]]
 local process = require("@lune/process")
 
@@ -20,6 +20,7 @@ return function(args: any)
 		characters = string.split(args:text("characters") or "Gotham", ","),
 		bay = args.options.bay ~= nil,
 		fps = args:number("fps", 60),
+		empty = args.options.empty ~= nil,
 	})
 	local seen, unique = {}, 0
 	for _, e in errors do

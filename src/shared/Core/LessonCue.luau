@@ -51,7 +51,7 @@ function LessonCue.now(cue: Cue, now: number, early: number?): (string?, string?
 			return step.Button, "Again"
 		end
 		return nil, nil
-	elseif since < REST then
+	elseif since < (step.Wait or REST) then
 		return nil, nil
 	end
 	local first = step.First

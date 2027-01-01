@@ -147,7 +147,10 @@ function LessonTry.step(try: Try, now: number): boolean
 			again(try)
 		end
 		return true
-	elseif isOver and since > RULES.TrySeconds + (step.Hold or 0) + (if step.Again then step.Again.To else 0) then
+	elseif
+		isOver
+		and since > RULES.TrySeconds + (step.Hold or step.Wait or 0) + (if step.Again then step.Again.To else 0)
+	then
 		try.Missed += 1
 		again(try)
 		return true

@@ -14,7 +14,7 @@ local Signs = require("../../src/client/Screens/Signs")
 local Words = require("../../src/client/Screens/Words")
 
 local FIELDS = { Say = true, King = true, Studs = true, Counts = true, Times = true, Again = true, Needs = true }
-for _, name in { "First", "Hold", "Hurt" } do
+for _, name in { "First", "Hold", "Wait", "Hurt" } do
 	FIELDS[name] = true
 end
 local KINGS = { Stand = true, Block = true, Strike = true, Away = true, Run = true, Busy = true }
@@ -122,6 +122,13 @@ return function(T)
 			LessonCue.began(cue, "Here", 2)
 			T.eq(at(cue, 2.1), "- -")
 			T.eq(at(cue, 4), "Skill2 Press")
+		end)
+
+		T.it("what strikes later isn't asked for again before that", function()
+			local cue = LessonCue.new(step({ Wait = 3 }))
+			LessonCue.began(cue, "Here", 10)
+			T.eq(at(cue, 12.8), "- -")
+			T.eq(at(cue, 13.1), "Skill2 Press")
 		end)
 
 		T.it("twice: the second press in its time, a little earlier for somebody who has to see it", function()

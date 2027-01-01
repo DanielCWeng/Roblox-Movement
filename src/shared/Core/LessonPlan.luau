@@ -24,6 +24,7 @@ export type Step = {
 	First: { Button: string, Move: string, Seconds: number }?, -- another button before it, and how long before
 	Again: { From: number, To: number }?, -- seconds after the press: the same button once more
 	Hold: number?, -- seconds the button stays down
+	Wait: number?, -- seconds until it strikes: so long nobody is asked for it again
 	Hurt: boolean?, -- the learner begins it with less health: a move that heals
 }
 
@@ -92,6 +93,7 @@ local function moveStep(character: any, id: string, button: string, moveId: stri
 		},
 		Again = again,
 		Hold = own.Hold,
+		Wait = own.Wait,
 		Hurt = own.Hurt,
 	}
 end

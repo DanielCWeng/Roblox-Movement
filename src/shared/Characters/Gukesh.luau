@@ -98,7 +98,7 @@ return Types.character({
 			FiveDeep = { Say = "Hold it and count. Let go, and you hit that often.", Hold = 1.4 },
 			EyesClosed = { Say = "Press it just before they hit you. You hit first." },
 			KingGoes = { Say = "A king walks to them. Press again, and you are there.", Again = 0.9 },
-			ThreeAhead = { Say = "Mark them. Three moves later the floor blows up.", King = "Busy" },
+			ThreeAhead = { Say = "Mark them. Three moves later the floor blows up.", King = "Busy", Wait = 3 },
 			KingWalksOn = { Say = "A giant king of light walks right over them." },
 		},
 	},

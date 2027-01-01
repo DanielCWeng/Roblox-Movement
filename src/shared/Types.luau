@@ -138,6 +138,7 @@ export type LessonMove = {
 	Needs: string?, -- the follow-up that has to land, for a second press with the right timing
 	First: { Move: string, Seconds: number }?, -- another skill before it, and how long before
 	Hold: number?, -- seconds
+	Wait: number?, -- seconds until one sees what comes of it, for what strikes later
 	Hurt: boolean?, -- it heals: the learner begins with less health
 }
 

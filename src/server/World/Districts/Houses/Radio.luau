@@ -32,7 +32,16 @@ return function(folder: Instance, at: CFrame)
 			DRAWN
 		)
 	end
-	House.label(walls, 40, 9, 14, 24, FACE, "88 · 92 · 96 · 100 · DRAW", { Text = { Font = "Clock", Fill = 0.5 } })
+	House.label(
+		walls,
+		40,
+		9,
+		14,
+		24,
+		FACE,
+		"88 · 92 · 96 · 100\nDRAW",
+		{ Text = { Lines = 2, Font = "Clock", Fill = 0.8 } }
+	)
 	walls:stand(0.8, 8, 0.2, 20, 24.5, FACE + 0.4, "Flag", DRAWN)
 	for side = -1, 1, 2 do
 		walls:disc(7, 2, CFrame.new(26 + side * 6, 12, FACE + 1) * face, "Brass-", DRAWN)

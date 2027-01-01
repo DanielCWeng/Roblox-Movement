@@ -174,7 +174,7 @@ return function(T: any)
 			third = fighters.spawn({
 				Character = "Gotham",
 				Name = "Third",
-				At = roblox.CFrame.new(0, 0, -11) * roblox.CFrame.Angles(0, math.pi, 0),
+				At = roblox.CFrame.new(0, 0, -12.5) * roblox.CFrame.Angles(0, math.pi, 0),
 			})
 		end)
 		duel:run(0.3)

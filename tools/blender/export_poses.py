@@ -76,7 +76,7 @@ def luau(action, name, poses, file):
     if action.get("Stride"):
         lines.append("\tStride = %s," % number(action["Stride"], 2))
     if faces:
-        lines.append("\tFaces = { %s }," % ", ".join('{ %d / %d, "%s" }' % (f, fps, face) for f, face in faces))
+        lines.append("\tFaces = { %s } :: { { any } }," % ", ".join('{ %d / %d, "%s" }' % (f, fps, face) for f, face in faces))
     lines.append("\t-- stylua: ignore")
     lines.append("\tKeyframes = {")
     for frame in keep:
@@ -109,7 +109,7 @@ def main():
         with open(path, "w", encoding="utf-8", newline="\n") as file:
             file.write(text)
         contact = gamerig.contact_of(action)
-        print("wrote %s: %d frames, %d of them written, contact %s" % (path, len(poses) - 1, count, contact))
+        print("wrote %s: %d frames, %d of them written, contact %s" % (path, len(poses), count, contact))
 
 
 main()

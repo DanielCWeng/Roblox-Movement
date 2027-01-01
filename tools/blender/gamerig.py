@@ -99,6 +99,13 @@ def mark(action, name, frame):
     action.pose_markers.new(name).frame = frame
 
 
+def curves_of(action):
+    """The curves of an action, before and after Blender 5 put them into channel bags."""
+    if hasattr(action, "fcurves"):
+        return list(action.fcurves)
+    return [c for layer in action.layers for strip in layer.strips for bag in strip.channelbags for c in bag.fcurves]
+
+
 def _joint_frames(body):
     """Each joint at rest: in the armature, with the directions of the game."""
     return {n: Matrix.Translation(body.data.bones[n].head_local) @ BASIS for n in JOINTS}

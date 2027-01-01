@@ -12,6 +12,7 @@ for _, part in
 		require("@self/Awake"),
 		require("@self/Acting"),
 		require("@self/Emotes"),
+		require("@self/Clips"), -- last: what was made in Blender goes before what is written in code
 	}
 do
 	for name, anim in part do

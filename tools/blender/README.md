@@ -9,6 +9,9 @@ run from the root of the repository, without opening a window. On Windows `blend
 | `assets/blender/crown_taker_rig.blend` | Her body with the game's joints, today's outfit as meshes, every animation of today |
 | `export_poses.py` | An action becomes `src/client/Characters/Polgar/Poses/Clips/<Name>.luau` |
 | `side_by_side.py` | Old and new as one strip, from the player's camera and from the side |
+| `crown_taker_moves.py` | Her new animations, written as poses and eases: run it and the actions are in the .blend file |
+| `posing.py` | What that is written with: feet stay where they are put, each part of the body has its own timing |
+| `measure.py` | Old and new in numbers: where the blades are at the hit, feet through the floor, feet that slide, joins in the string |
 | `gamerig.py` | What the others share; also handy for your own scripts |
 | `dump_character.luau`, `build_rig.py`, `round_trip.py` | Make and check the .blend file. Only needed for another character |
 
@@ -25,6 +28,7 @@ run from the root of the repository, without opening a window. On Windows `blend
    bpy.ops.wm.save_mainfile()
    ```
    (`blender -b assets/blender/crown_taker_rig.blend -P that_script.py`)
+   Or write it as `crown_taker_moves.py` does, which is the quicker way for somebody who can't drag bones in a window.
 2. **Animate.** 60 frames a second, frame 0 is the press of the button. Move `gamerig.CONTROLS` and nothing else, and key them
    with `gamerig.key(body, name, frame)`.
    - `Root`, `Waist`, `Neck`: turns around x (leaning forward is negative), y (left is positive), z (tilt); `Root` also moves. These
@@ -35,6 +39,7 @@ run from the root of the repository, without opening a window. On Windows `blend
 3. **Look.**
    `blender -b assets/blender/crown_taker_rig.blend -P tools/blender/side_by_side.py -- M1_1_Old M1_1 --out out/m1_1.png`
    More: `--frames 0,4,8,9,10,11,13`, `--views player,side,front`, `--black` for the outline, `--size 320`. It never saves the .blend.
+   Then the numbers: `blender -b assets/blender/crown_taker_rig.blend -P tools/blender/measure.py -- M1_1`
 4. **Into the game.** `blender -b assets/blender/crown_taker_rig.blend -P tools/blender/export_poses.py -- M1_1`
    Whatever lies in `Clips` under the name of a pose is played instead of the coded one. Delete the file and the coded one is back.
 
@@ -54,6 +59,8 @@ run from the root of the repository, without opening a window. On Windows `blend
 - **Blender 3.0.1 and Blender 5.3.1, both on Linux**, in the background: the .blend opens, animations go out and come back the same,
   also with the feet on goals (`round_trip.py`: all 57 in 3.0.1, six of them in 5.3.1), `export_poses.py` writes the same file in
   both, byte for byte, and `side_by_side.py` draws with Workbench and with Cycles in both.
+- `crown_taker_moves.py` and `measure.py` run in both; the clips they lead to differ by 0.01 degrees here and there.
+- `tests/specs/clips.spec.luau` holds every clip against the game: in order, full length, the punch's hit on the punch's frame.
 - One of the exported clips was sampled by the game's own code: less than 1 degree apart, which is what `export_poses.py` allows
   itself between two keys.
 - **Not tested: Windows, and a real graphics card.** `build_rig.py` only runs in 3.0.

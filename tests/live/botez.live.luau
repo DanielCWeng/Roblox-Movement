@@ -246,7 +246,8 @@ return function(T)
 				local stuck = full - b.State.hp
 				assert(stuck >= 2 and stuck <= 4, `{enemy}: {stuck} when they stick`)
 				arena:frames(80)
-				assert(full - b.State.hp >= 10, `{enemy}: {full - b.State.hp} in all`)
+				local least = if enemy == "Gotham" then 9 else 10 -- what he has just seen hurts him less
+				assert(full - b.State.hp >= least, `{enemy}: {full - b.State.hp} in all`)
 			end
 		end)
 

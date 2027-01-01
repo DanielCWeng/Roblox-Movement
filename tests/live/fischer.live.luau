@@ -13,6 +13,16 @@ return function(T)
 	local events = arena:get("Events")
 	local statuses = arena:get("Fight.Statuses")
 
+	-- What a move of his takes off somebody, all its hits together: his data file decides.
+	local moves = arena:get("Shared.Characters").get("Fischer").Moves
+	local function damage(id: string): number
+		local sum = 0
+		for _, hit in moves[id].Hits or { moves[id].Hit } do
+			sum += hit.Damage
+		end
+		return sum
+	end
+
 	local deeds: { [string]: number } = {}
 	arena:run(function()
 		events.Deed:Connect(function(fighter, id, count)
@@ -101,7 +111,7 @@ return function(T)
 			local before = deeds.BestByTest or 0
 			arena:cast(a, "BestByTest", b)
 			arena:finish(a, 120)
-			T.near(lost(b), 11, 0.6)
+			T.near(lost(b), damage("BestByTest"), 0.6)
 			T.eq(deeds.BestByTest, before + 1)
 		end)
 
@@ -109,7 +119,7 @@ return function(T)
 			local a, b = pair(12)
 			arena:cast(a, "LongDiagonal", b)
 			arena:finish(a, 160)
-			T.near(lost(b), 14, 0.6)
+			T.near(lost(b), damage("LongDiagonal"), 0.6)
 			T.eq(a.Score, 1, "a knockdown")
 		end)
 
@@ -134,7 +144,7 @@ return function(T)
 				nearest = math.min(nearest, a.Root.Position.Z - b.Root.Position.Z)
 			end
 			assert(nearest < 6.5, `came no nearer than {nearest} studs`)
-			T.near(lost(b), 12 * 1.08, 0.1, "there are two of them")
+			T.near(lost(b), damage("BackRank"), 0.1, "both hits, and no more because there are two of them")
 			T.eq(lost(second), 0, "one at a time")
 			assert(a.Root.Position.Z - b.Root.Position.Z > 20, "and away")
 			T.eq(a.Score, 1, "one knockdown")
@@ -161,7 +171,7 @@ return function(T)
 			arena:cast(a, "CrushTheMind", b)
 			arena:finish(a, 120)
 			held(b, "Block", false)
-			T.near(lost(b), 12, 0.6)
+			T.near(lost(b), damage("CrushTheMind"), 0.6)
 		end)
 
 		T.it("the queen flies, stays, and he is behind whoever she hit", function()
@@ -174,11 +184,11 @@ return function(T)
 				end
 				arena:frames(1)
 			end
-			T.near(lost(b), 11, 0.6)
+			T.near(lost(b), damage("TheQueen"), 0.6)
 			T.eq(a.Slots[3], "AfterTheQueen", "the button now follows her")
 			T.eq((arena:cast(a, "AfterTheQueen", b)), true)
 			arena:finish(a, 90)
-			T.near(lost(b), 17, 0.8)
+			T.near(lost(b), damage("TheQueen") + damage("AfterTheQueen"), 0.8)
 			T.eq(a.Slots[3], "TheQueen")
 			assert(a.Root.Position.Z < -25, "he went to her")
 		end)
@@ -190,7 +200,7 @@ return function(T)
 			arena:finish(a, 90)
 			arena:frames(30)
 			local reached = lost(side)
-			T.near(reached, 11, 0.6)
+			T.near(reached, damage("TheQueen"), 0.6)
 			arena:frames(100)
 			T.eq(a.Slots[3], "TheQueen", "she is gone after a second and a half")
 			T.eq((arena:cast(a, "AfterTheQueen", side)), false)

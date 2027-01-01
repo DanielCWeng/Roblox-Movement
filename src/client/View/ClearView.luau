@@ -135,13 +135,16 @@ end
 
 local function watched(body: Body, eye: Vector3): Watched?
 	local places: { Vector3 } = {} -- a little nearer than the limbs are
-	local middle = body.Root.Position
+	local sum = Vector3.zero
 	for _, name in LIMBS do
 		local limb = body.Model:FindFirstChild(name) :: BasePart?
 		if limb then
 			table.insert(places, limb.Position + (eye - limb.Position).Unit * SKIN)
+			sum += limb.Position
 		end
 	end
+	-- Of the limbs, not of the root: whoever is thrown by a push is drawn up to ten studs away from their root.
+	local middle = if #places > 0 then sum / #places else body.Root.Position
 	if #places == 0 or (middle - eye).Magnitude < 1.5 then
 		return nil -- first person: there is nothing of one's own to see
 	end

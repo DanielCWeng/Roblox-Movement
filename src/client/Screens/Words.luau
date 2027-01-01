@@ -247,7 +247,7 @@ function Words.takenBy(name: string): string
 	return `{name} knocked you out`
 end
 function Words.leftWith(health: number, isClose: boolean): string
-	return if isClose then `That was close! They only had {health} health left.` else `They had {health} health left.`
+	return if isClose then `So close! They only had {health} health left.` else `They had {health} health left.`
 end
 Words.Alone = "You were knocked out"
 Words.WhatHurt = "What hit you hardest"

@@ -56,13 +56,18 @@ local function reward(victim: Fighter, winner: Fighter?, assists: { Fighter })
 	end
 end
 
+-- Duels and lessons deal with their own falls; neither is a K.O. in town.
+local function isElsewhere(victim: Fighter): boolean
+	return Duels.has(victim) or (victim.Player ~= nil and Town.Busy.Lesson(victim.Player))
+end
+
 -- Whoever leaves in the middle of a fight has lost it.
 local function left(fighter: Fighter)
 	if
 		settled[fighter]
 		or not fighter.Player
 		or fighter.State.dead
-		or Duels.has(fighter)
+		or isElsewhere(fighter)
 		or Bays.isPractice(fighter)
 	then
 		return
@@ -145,7 +150,7 @@ local function show(session: Session, victim: Fighter, what: { [string]: any })
 end
 
 local function fallen(victim: Fighter, winner: Fighter?, assists: { Fighter })
-	if Duels.has(victim) or settled[victim] then
+	if isElsewhere(victim) or settled[victim] then
 		return
 	end
 	settled[victim] = true

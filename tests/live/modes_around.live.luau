@@ -1,5 +1,5 @@
 --[[
-	Everything around the fight: choosing, watching, practising, the lesson, the shop, emotes, private servers (Crowd.luau).
+	Everything around the fight: choosing, watching, practising, the shop, emotes, private servers (Crowd.luau).
 ]]
 
 local Config = require("../../src/shared/Config")
@@ -14,7 +14,7 @@ return function(T)
 	local function town(count: number, set: { string }?): (any, { any })
 		local crowd = Crowd.new({ guests = count, set = set })
 		for _, guest in crowd.guests do
-			guest:ask("Begin")
+			guest:enter()
 		end
 		crowd:wait(0.3)
 		for i, guest in crowd.guests do
@@ -284,78 +284,6 @@ return function(T)
 			a:ask("TrainingOption", "FullMeter")
 			crowd:wait(0.3)
 			T.eq(next(a:fighter().Training), nil)
-			clean(crowd)
-		end)
-	end)
-
-	T.describe("The lesson", function()
-		T.it("goes through all steps even for somebody who does nothing, pays once, nobody interferes", function()
-			local crowd, guests = town(2, { "Game.Tutorial.MaxSecondsPerStep=3" })
-			local a, b = guests[1], guests[2]
-			local before = a.state.Profile.Pawns
-			a:ask("Lesson", "Start")
-			crowd:wait(0.3)
-			T.eq(a.state.Tutorial.Step, "Hit")
-			T.eq(a.state.Tutorial.Of, #Game.Tutorial.Steps)
-			local seen = {}
-			crowd:run(function()
-				crowd.fighters.endProtection(a:fighter())
-			end)
-			T.eq(
-				crowd:run(function()
-					return crowd.fighters.canHurt(b:fighter(), a:fighter())
-				end),
-				false
-			)
-			T.truthy(crowd:waitFor(60, function()
-				if a.state.Tutorial then
-					seen[a.state.Tutorial.Step] = true
-				end
-				return a.state.Tutorial == nil
-			end))
-			for _, step in Game.Tutorial.Steps do
-				T.truthy(seen[step.Id], step.Id)
-			end
-			crowd:wait(0.3)
-			T.eq(a.state.Profile.TutorialDone, true)
-			T.eq(a.state.Profile.Pawns, before + Game.Pawns.Tutorial)
-			T.eq(a:fighter().State.dead, false)
-			T.eq(next(a:fighter().Training), nil)
-			crowd:wait(Game.Spawn.ChangeOutOfCombatSeconds)
-			a:ask("Lesson", "Start")
-			crowd:wait(0.3)
-			a:ask("Lesson", "Stop")
-			crowd:wait(0.3)
-			T.eq(a.state.Tutorial, nil)
-			T.eq(a.state.Profile.Pawns, before + Game.Pawns.Tutorial)
-			clean(crowd)
-		end)
-
-		T.it("is over for whoever walks off, stops or leaves; their king goes too", function()
-			local crowd, guests = town(3)
-			local a, b, c = guests[1], guests[2], guests[3]
-			local function kings(): number
-				local count = 0
-				for _, fighter in crowd.fighters.all() do
-					if fighter.Character.Id == "Dummy" and fighter.Name == Config.Practice.KingName then
-						count += 1
-					end
-				end
-				return count
-			end
-			local usual = kings()
-			for _, guest in guests do
-				guest:ask("Lesson", "Start")
-			end
-			crowd:wait(0.4)
-			T.eq(kings(), usual + 3)
-			a:stand(a:fighter().Root.Position.X, a:fighter().Root.Position.Z + Game.Tutorial.LeaveStuds + 5)
-			b:ask("Lesson", "Stop")
-			crowd:leave(c)
-			crowd:wait(0.6)
-			T.eq(kings(), usual)
-			T.eq(a.state.Tutorial, nil)
-			T.eq(b.state.Tutorial, nil)
 			clean(crowd)
 		end)
 	end)

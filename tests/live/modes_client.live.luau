@@ -49,6 +49,7 @@ return function(T)
 			crowd:wait(3)
 			for _, guest in { a, b, c } do
 				ask(guest, "Begin")
+				ask(guest, "JustPlay", "Gotham")
 				T.eq(state(guest).Phase, "Playing")
 				T.truthy(client(guest, "Bodies").mine())
 				T.eq(#state(guest).Players, 3)

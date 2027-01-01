@@ -14,9 +14,8 @@ return function(T)
 		if not crowd then
 			crowd = Crowd.new({ guests = 1, lonely = true, map = true })
 			guest = crowd.guests[1]
-			guest:ask("Begin")
+			guest:enter()
 			crowd:wait(0.3)
-			guest:ask("Lesson", "Stop")
 		end
 	end
 
@@ -113,9 +112,8 @@ return function(T)
 		T.it("G awakens in the middle of a punch", function()
 			local town = Crowd.new({ guests = 1 })
 			local one = town.guests[1]
-			one:ask("Begin")
+			one:enter()
 			town:wait(0.3)
-			one:ask("Lesson", "Stop")
 			local fighter = one:fighter()
 			fighter.Eval.value = Config.Fight.Eval.Max
 			one:press("M1")

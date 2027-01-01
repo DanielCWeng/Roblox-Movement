@@ -137,8 +137,8 @@ return function(T)
 				map = true, -- partners only come where there is a town
 			})
 			local owner, friend = crowd.guests[1], crowd.guests[2]
-			owner:ask("Begin")
-			friend:ask("Begin")
+			owner:enter()
+			friend:enter()
 			crowd:wait(0.3)
 			T.eq(owner.state.PrivateServer.Mine, true)
 			T.eq(friend.state.PrivateServer.Mine, false)
@@ -178,7 +178,7 @@ return function(T)
 			local crowd = Crowd.new({ guests = 3 })
 			local a, b = crowd.guests[1], crowd.guests[2]
 			for _, guest in crowd.guests do
-				guest:ask("Begin")
+				guest:enter()
 			end
 			crowd:wait(0.3)
 			a:ask("Duel", b.id)
@@ -249,8 +249,8 @@ return function(T)
 			local before = other:data().Pawns
 			for _, phase in { "Title", "Playing", "KnockedOut" } do
 				if phase == "Playing" then
-					liar:ask("Begin")
-					other:ask("Begin")
+					liar:enter()
+					other:enter()
 				elseif phase == "KnockedOut" then
 					other:knockOut(liar)
 				end

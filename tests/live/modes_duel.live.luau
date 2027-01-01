@@ -13,7 +13,7 @@ return function(T)
 	local function town(count: number, set: { string }?): (any, { any })
 		local crowd = Crowd.new({ guests = count, set = set })
 		for _, guest in crowd.guests do
-			guest:ask("Begin")
+			guest:enter()
 		end
 		crowd:wait(0.3)
 		return crowd, crowd.guests

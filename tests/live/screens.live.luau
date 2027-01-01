@@ -22,6 +22,7 @@ local PRESSED = {
 	"Watch",
 	"LessonOffer",
 	"LessonStep",
+	"Introduction",
 	"ProblemProfile",
 	"Menu",
 	"Characters",

@@ -74,7 +74,11 @@ return function(T)
 				guest:stand(BAY[1] + roll(-5, 5), BAY[2])
 				guest:ask("Sparring", "Easy")
 			elseif what == 95 then
-				guest:ask("Lesson", ({ "Start", "Stop" })[roll(1, 2)])
+				if roll(1, 2) == 1 then
+					guest:ask("Learn", ({ "Gotham", "Tal", "Polgar" })[roll(1, 3)])
+				else
+					guest:ask("Lesson", ({ "Next", "Stop" })[roll(1, 2)])
+				end
 			elseif what == 96 then
 				guest:ask("DuelCancel")
 			elseif what == 97 then
@@ -88,7 +92,7 @@ return function(T)
 				crowd:join({ name = `N{joined}`, userId = back })
 			else
 				guest:ask("Again")
-				guest:ask("Begin")
+				guest:enter()
 			end
 		end
 
@@ -160,7 +164,7 @@ return function(T)
 			guest:ask("DuelRematch", false)
 			guest:ask("CloseChoosing")
 			guest:ask("Watch", 0)
-			guest:ask("Begin")
+			guest:enter()
 		end
 		crowd:wait(OUT_OF_REACH)
 		T.eq(next(duels.all()), nil, "no duel is left over")

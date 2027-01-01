@@ -9,7 +9,15 @@ local Crowd = require("./Crowd")
 local Game = Config.Game
 local BAY = Config.Place.Training.Bays[1].At
 local OUT_OF_REACH = 25 -- seconds without a way to act: longer than any scene, card or result
-local PHASES = { Loading = true, Title = true, Choosing = true, Playing = true, KnockedOut = true, Watching = true }
+local PHASES = {
+	Loading = true,
+	Title = true,
+	Introduction = true,
+	Choosing = true,
+	Playing = true,
+	KnockedOut = true,
+	Watching = true,
+}
 
 return function(T)
 	-- The same numbers every time.

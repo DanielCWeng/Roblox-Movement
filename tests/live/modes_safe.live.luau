@@ -247,8 +247,11 @@ return function(T)
 			}
 			local liar, other = crowd.guests[1], crowd.guests[2]
 			local before = other:data().Pawns
-			for _, phase in { "Title", "Playing", "KnockedOut" } do
-				if phase == "Playing" then
+			for _, phase in { "Title", "Introduction", "Playing", "KnockedOut" } do
+				if phase == "Introduction" then
+					liar:ask("Begin")
+					crowd:wait(0.3)
+				elseif phase == "Playing" then
 					liar:enter()
 					other:enter()
 				elseif phase == "KnockedOut" then

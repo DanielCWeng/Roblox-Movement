@@ -97,7 +97,13 @@ return Types.character({
 			NoQuietMoves = { Say = "Swing in and cut. Then go on punching." },
 			WallBreaker = { Say = "They block? Fly right through it." },
 			Hook = { Say = "Far away? Your cord pulls you to them." },
-			MindGame = { Say = "They block? You only pretend, and come from behind.", King = "Block" },
+			-- "Use": on a slow line her cut can come before the server has her behind him, and meets his block.
+			MindGame = {
+				Say = "They block? You only pretend, and come from behind.",
+				King = "Block",
+				Studs = 6,
+				Counts = "Use",
+			},
 			CrownOff = { Say = "From behind this hurts twice as much.", King = "Away" },
 			ThirteenRounds = { Say = "Six cuts from six sides, faster than they can look." },
 		},

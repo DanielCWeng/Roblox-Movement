@@ -74,6 +74,12 @@ return function(T)
 			end
 			return press(fighter, button)
 		end
+		local tries = crowd:get("Modes.LessonTry")
+		local judge = tries.blow
+		tries.blow = function(try: any, blow: any, now: number)
+			print(`      blow {blow.MoveId} on {blow.Victim.Name}: {blow.Outcome}`)
+			return judge(try, blow, now)
+		end
 		local kings = crowd:get("Modes.LessonKing")
 		local step, at = kings.step, 0
 		kings.step = function(king: any, dt: number)

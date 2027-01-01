@@ -95,7 +95,7 @@ function LessonOffer.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sha
 	end
 	local yesKey, noKey = Answer.keys()
 	tile({
-		Name = "Learn",
+		Name = "LearnNow",
 		Text = Words.ShowMe,
 		TextSize = Look.Small,
 		Color = "Brass",

@@ -104,6 +104,11 @@ function Camera.own(): CFrame
 	return own
 end
 
+-- From where one aims: Camera.lower moves the picture, and a throw at the king would end in the floor in front of him.
+function Camera.sight(): CFrame
+	return own + Vector3.new(0, if distance < 1 then 0 else lowered * open, 0)
+end
+
 function Camera.look(): Vector3
 	return look
 end

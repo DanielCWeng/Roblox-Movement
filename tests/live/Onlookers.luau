@@ -173,6 +173,12 @@ function Onlookers:note(name: string)
 	local seat, view = self.seats[name], self.views[name]
 	local camera = seat.client:service("Workspace").CurrentCamera
 	local scene = view.Camera.isTaken()
+	if name == "Ann" then
+		if self.filmed and not scene then
+			self:learn() -- an awakening dresses them: a cape is clothes, not an effect
+		end
+		self.filmed = scene
+	end
 	local moment: Moment = {
 		T = self.stage:now() - self.began,
 		Scene = scene,

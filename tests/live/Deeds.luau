@@ -131,7 +131,7 @@ local SHARED: { Deed } = {
 		Most = 2,
 		Do = function(fight)
 			fight:run(function()
-				fight:server("World.Craters").add(Vector3.new(0, 0, -7), 8)
+				fight:server("World.Craters").add(Vector3.new(0, 0, -7), 3) -- as a domain leaves it, the largest
 			end)
 		end,
 	},

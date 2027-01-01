@@ -21,6 +21,11 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - "Learn" stands on the page of every character and in the practice bays. The first time you play somebody new, one line offers their lesson.
 - The old lesson at the king on the Board, the same for everybody, is gone.
 
+**Repaired**
+
+- A skill that slips out of your hands in the storm of Bored King, and a press in zugzwang, say so at once and nothing else. Sometimes the move used to begin on your screen and was taken away again.
+- The Radio's scale and the words of the Chess Computer can be read from the street.
+
 ## Draft 9, 31 December 2026
 
 **Characters you recognise by the hand**
@@ -90,8 +95,6 @@ button, and to the button where one looks for it.
   house, or see nothing but the statue.
 - Blows drawn as a still picture (the ink frames in scenes) and the light round a body in a scene are prepared a few parts per frame, for every character.
 - With a gamepad one gets from one costume colour of a character to the next.
-- A skill that slips out of your hands in the storm of Bored King, and a press in zugzwang, say so at once and nothing else. Sometimes the move used to begin on your screen and was taken away again.
-- The Radio's scale and the words of the Chess Computer can be read from the street.
 
 **The first two minutes: one combo instead of hammering**
 - Every character has a first combo: three punches, a skill, three punches, a skill. It lies over your health bar, and the button to press next lights up at the moment it would land. After it has landed three times it goes away. A setting switches it off.

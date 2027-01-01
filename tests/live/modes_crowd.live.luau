@@ -48,6 +48,9 @@ return function(T)
 		end
 
 		local function act(guest: any)
+			if guest.state.Tutorial and roll(1, 10) == 1 then
+				guest:ask("Lesson", "Stop") -- nobody in a lesson can be fought: about five seconds of it will do here
+			end
 			local fighter = guest:fighter()
 			local other = somebody(guest)
 			local target = other and other:fighter()

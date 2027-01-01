@@ -2,6 +2,30 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 13, 1 January 2027
+
+**Nothing sticks out**
+
+- You don't get stuck on the town any more. Trims, door frames, feet of columns, railings, chairs, covers of books and everything else that stuck out less than
+  a fighter is wide is only there to be looked at; behind it stands one smooth wall from the street to the roof. Flagfall Tower, the walls round the book
+  piles, the rim of the table, the pencil pot, the drawer and the bays were the worst.
+- Gaps too narrow for a body are closed or have become wide enough to walk through. Tables have a cloth down to the floor, counters and desks are solid.
+- If you run into a post, a door frame or the corner of a house with one shoulder, you are moved past it and run on. A flat wall is still a wall.
+- If you press in a direction for a second and a half and don't get anywhere, you are set free. It doesn't work while you are stunned or held, and never through a wall.
+
+**The subway is half as high again**
+
+- The floor lies 25 studs deeper, so the ceiling over the track is 76 studs up instead of 51. Even the highest throw with both jumps after it stays far below it.
+- The lamps hang on long cords, so the floor is as bright as before. The hall is longer, and so are the stairs; they are a little steeper.
+
+**The tutorial**
+
+- The block step teaches one thing: "Hold F to block the king's attack". If you dash away instead, nothing changes: the king attacks again.
+
+**Names**
+
+- It is "Big Sister" and "Little Sister" everywhere now.
+
 ## Draft 12, 1 January 2027
 
 The same game as draft 11: the new texts were finished in time to be in both. They are told here in full, and the Studio checklist has steps for reading them.

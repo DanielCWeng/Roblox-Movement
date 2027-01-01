@@ -1,14 +1,28 @@
-# Thirty minutes in Studio
+# Thirty-five minutes in Studio
 
 For Daniel. Everything here is something no test and no picture can tell: whether it feels, moves and sounds right. Tick what is
 good. For everything else write one line: the number of the step, what you saw, and roughly when. You don't have to finish it in one go;
-the new things come first, and steps 4 to 8 matter most. Five minutes are for reading, which is new in draft 12, and ten for the tutorial, which is new in draft 11; the rest is what you may not have got to before.
+the new things come first, and steps 4 to 8 matter most. Five minutes are for the town and the subway, which are new in draft 13, five for reading, new in draft 12, and ten for the tutorial, new in draft 11; the rest is what you may not have got to before.
 
 **Before you start**
 
-1. Open `ChessShenanigans_Draft12.rbxl` in Roblox Studio and put headphones on.
+1. Open `ChessShenanigans_Draft13.rbxl` in Roblox Studio and put headphones on.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
+
+## New in draft 13 (5 minutes)
+
+Press "Skip the tutorial" and take anybody.
+
+a. **Try to get stuck.** Two minutes at a sprint, with jumps and dashes, as close to the walls as you can: once round Flagfall Tower and up it, along the
+   rim of the table, through the practice bays, the drawer and the Playing Hall.
+   - *You should see:* you run past every post and every door frame, even if you hit it with one shoulder. Chairs, railings, covers of books and treetops are only there to be looked at: you go through them.
+   - *Tell us if:* anything holds you (where: the sign on the house next to you), being moved past a post feels as if somebody else were steering, or it bothers you to run through a chair.
+b. **Press yourself into a corner** of two houses and keep W down for three seconds. You should simply stand there: nothing may push you through a wall or up onto a roof.
+c. **Down into the subway** beside the Tower. Look up from the platform, from a bridge and from the stairs, then throw a partner up as high as you can.
+   - *Tell us if:* the ceiling is high enough now, the hall is still bright enough, or the stairs (4 seconds at a sprint) are too long or too steep.
+d. **The block in the tutorial.** It says "Hold F to block the king's attack". Dash away twice instead, then block.
+   - *You should see:* while you dash the sentence stays and the king attacks again. Only the block ends the step.
 
 ## Reading (5 minutes, new in draft 12, and best with somebody of about twelve)
 

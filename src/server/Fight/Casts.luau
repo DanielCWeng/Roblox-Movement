@@ -307,7 +307,7 @@ end
 function Tools.Here(cast: Cast): CFrame
 	local root, run = cast.Fighter.Root, runs[cast]
 	local look = if run then run.Look else flat(root.CFrame.LookVector, Vector3.zAxis)
-	local from = Fighters.strikesFrom(cast.Fighter)
+	local from = Fighters.stand(cast.Fighter).Position
 	return CFrame.lookAt(from, from + look)
 end
 

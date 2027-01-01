@@ -50,15 +50,16 @@ function Hitbox.find(
 	asTheyAre: boolean?
 ): { Fighter }
 	local found, distances = {}, {}
+	local from = Fighters.stand(attacker).Position
 	for _, victim in Fighters.all() do
 		if not Fighters.canHurt(attacker, victim) then
 			continue
 		end
 		local scale = Stature.girth(victim.Character, victim.Style)
-		local now, seen = victim.Root.Position, History.seenBy(attacker, victim).Position
+		local now, seen = Fighters.stand(victim).Position, History.seenBy(attacker, victim).Position
 		if
 			(touches(shape, at, now, scale) or not asTheyAre and touches(shape, at, seen, scale))
-			and (throughWalls or Hitbox.clear(attacker.Root.Position, now))
+			and (throughWalls or Hitbox.clear(from, now))
 		then
 			table.insert(found, victim)
 			distances[victim] = (now - at.Position).Magnitude
@@ -95,7 +96,7 @@ end
 	sights a moment ago; that one wins if it is still about true.
 ]]
 function Hitbox.aimedAt(attacker: Fighter, look: Vector3, range: number, degrees: number, named: Fighter?): Fighter?
-	local from, ahead = attacker.Root.Position, level(look, attacker.Root.CFrame.LookVector)
+	local from, ahead = Fighters.stand(attacker).Position, level(look, attacker.Root.CFrame.LookVector)
 	local best, bestAngle = nil, degrees
 	for _, victim in Fighters.near(attacker.Arena, from, range + NAMED_STUDS) do
 		if not Fighters.canHurt(attacker, victim) then
@@ -110,7 +111,7 @@ function Hitbox.aimedAt(attacker: Fighter, look: Vector3, range: number, degrees
 			angle <= bestAngle
 			and way.Magnitude <= range
 			and victim.Model:GetAttribute("Hidden") ~= true
-			and Hitbox.clear(from, victim.Root.Position)
+			and Hitbox.clear(from, Fighters.stand(victim).Position)
 		then
 			best, bestAngle = victim, angle
 		end

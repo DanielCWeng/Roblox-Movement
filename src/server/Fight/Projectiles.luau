@@ -178,7 +178,7 @@ local function touchBodies(flight: Flight, to: Vector3)
 		if not flight.Touched[victim] and Fighters.canHurt(flight.Owner, victim) then
 			local scale = Stature.girth(victim.Character, victim.Style)
 			if
-				passes(flight.At, to, victim.Root.Position, radius * scale)
+				passes(flight.At, to, Fighters.stand(victim).Position, radius * scale)
 				or passes(flight.At, to, History.seenBy(flight.Owner, victim).Position, radius * scale)
 			then
 				table.insert(near, victim)

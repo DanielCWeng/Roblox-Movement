@@ -21,7 +21,7 @@ local PULL_FRAMES = 6
 
 -- Towards the distance at which the next punch lands best, but never more than a little.
 local function pull(attacker: Fighter, victim: Fighter)
-	local way = victim.Root.Position - attacker.Root.Position
+	local way = Fighters.stand(victim).Position - Fighters.stand(attacker).Position
 	way = Vector3.new(way.X, 0, way.Z)
 	local distance = way.Magnitude
 	if distance > 0.5 then

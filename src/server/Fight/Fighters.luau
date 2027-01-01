@@ -36,7 +36,7 @@ export type Spawn = {
 	SafeSeconds: number?, -- spawn protection; ends early when the fighter attacks
 }
 
-local LINE_SECONDS = Config.Feel.Network.MaxRewindSeconds -- the longest way there and back that still counts
+local Network = Config.Feel.Network
 local MAPLE = Color3.fromRGB(unpack(Config.Art.Colors.Maple))
 
 local Fighters = {}
@@ -45,7 +45,7 @@ local byId = Tell.Everybody
 local times = Tell.Times
 local protectedUntil: { [Fighter]: number } = {} -- os.clock
 local truces: { [Fighter]: { With: Fighter, EndsAt: number } } = setmetatable({}, { __mode = "k" }) :: any
-type Placed = { From: Vector3, To: Vector3, Until: number } -- Until: os.clock
+type Placed = { From: Vector3, To: CFrame, At: number, NewsBy: number } -- the root; the times are os.clock
 local placed: { [Fighter]: Placed } = setmetatable({}, { __mode = "k" }) :: any
 local lastId = 0
 
@@ -252,24 +252,44 @@ function Fighters.canHurt(attacker: Fighter, victim: Fighter): boolean
 		and (Rules.MayFight == nil or Rules.MayFight(attacker, victim))
 end
 
+-- How long the body of a player we have moved is still heard of from the old place: until their screen knows, and we know
+-- that it does.
+local function newsSeconds(fighter: Fighter): number
+	local player = fighter.Player
+	return if player
+		then math.min(player:GetNetworkPing(), Network.MaxRewindSeconds) + Network.PlacedSlackSeconds
+		else 0
+end
+
 -- Moves a fighter for good (duels, domains, getting up from a scene) and tells the movement check that it was us.
 -- at: the feet.
 function Fighters.place(fighter: Fighter, at: CFrame)
 	MoveBudget.forgive(fighter, 1)
 	local from = fighter.Root.Position
 	fighter.Root.CFrame = rootAt(fighter.Root, fighter.Humanoid, at)
-	placed[fighter] = { From = from, To = fighter.Root.Position, Until = os.clock() + LINE_SECONDS }
+	local now = os.clock()
+	placed[fighter] = { From = from, To = fighter.Root.CFrame, At = now, NewsBy = now + newsSeconds(fighter) }
 	Tell.body(fighter, { Kind = "Place", At = fighter.Root.CFrame })
 end
 
--- Where their blow comes from. The body of a player is where their own screen last said, and for the length of the line
--- that is still the old place: a blow right after a jump behind somebody would be struck from there, and hit nothing.
-function Fighters.strikesFrom(fighter: Fighter): Vector3
-	local here, last = fighter.Root.Position, placed[fighter]
-	if last and os.clock() < last.Until and (here - last.From).Magnitude < (here - last.To).Magnitude then
+-- Where their root really is, for blows by them and on them. The body of a player is where their own screen last said, and
+-- just after a teleport that is still the old place: they would strike from there, and be struck there.
+function Fighters.stand(fighter: Fighter): CFrame
+	local here, last = fighter.Root.CFrame, placed[fighter]
+	if
+		last
+		and os.clock() < last.NewsBy
+		and (here.Position - last.From).Magnitude < (here.Position - last.To.Position).Magnitude
+	then
 		return last.To
 	end
 	return here
+end
+
+-- When they were last put somewhere, by os.clock.
+function Fighters.placedAt(fighter: Fighter): number
+	local last = placed[fighter]
+	return if last then last.At else 0
 end
 
 function Fighters.setArena(fighter: Fighter, arena: string)

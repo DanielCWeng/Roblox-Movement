@@ -53,9 +53,12 @@ local function offer(cue: Cue)
 	offers[name] = it
 	Look.sound("Offer", victim.Root)
 	it.Stop = Timeline.add(MOST, function()
+		if Bodies.get(body.Id) ~= body or Bodies.get(victim.Id) ~= victim then
+			stop(name) -- one of them has left: nobody will say that the offer is over
+			return
+		end
 		local now = os.clock()
-		local covered = Doubles.isCovered(body) or Doubles.isCovered(victim) or not victim.Model.Parent
-		if covered or Bodies.get(victim.Id) ~= victim then
+		if Doubles.isCovered(body) or Doubles.isCovered(victim) or not victim.Model.Parent then
 			hand:PivotTo(Pool.Away)
 			for _, dot in dots do
 				dot.CFrame = Pool.Away

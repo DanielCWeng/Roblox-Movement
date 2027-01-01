@@ -340,34 +340,35 @@ Stuck or caught, out of 40 runs at each place, before (draft 10b) and now:
 
 | Place | Before | Now |
 |---|---|---|
-| Pencil Pot | 12 | 1 |
+| Pencil Pot | 12 | 2 |
 | Drawer | 9 | 0 |
-| Rim | 7 | 1 |
-| Playing Hall | 6 | 1 |
+| Rim | 7 | 0 |
+| Playing Hall | 6 | 0 |
 | Flagfall Tower | 5 | 0 |
 | Corners of the blocks | 4 | 1 |
-| Practice Bays | 4 | 1 |
-| Studio Row | 3 | 1 |
+| Practice Bays | 4 | 0 |
+| Studio Row | 3 | 0 |
 | Tracks | 3 | 0 |
+| Rotunda | 2 | 3 |
 | Opening Theory | 2 | 2 |
-| Subway | 2 | 2 |
-| Rotunda | 2 | 2 |
 | Cold Room | 2 | 1 |
 | Encyclopedia | 2 | 1 |
+| Riddles | 2 | 1 |
+| Subway | 2 | 1 |
 | Digital Clock | 2 | 0 |
 | Radio | 2 | 0 |
-| Riddles | 2 | 0 |
 | Biscuit Tin | 1 | 1 |
 | Card Index | 1 | 1 |
 | Park | 1 | 1 |
+| Tea Tin | 1 | 1 |
 | Camera | 1 | 0 |
 | House of Cards | 1 | 0 |
 | Printer | 1 | 0 |
 | Shoe Box | 1 | 0 |
 | Suitcase | 1 | 0 |
-| Tea Tin | 1 | 0 |
 | Chess Computer | 0 | 1 |
-| Cash Box, Globe, Ground, Spans, Tissue Box, Trophy Case, Typewriter | 0 | 0 |
+| Typewriter | 0 | 1 |
+| Cash Box, Globe, Ground, Spans, Tissue Box, Trophy Case | 0 | 0 |
 | **All 1360 runs** | **78 (5.7 %)** | **18 (1.3 %)** |
 
-One run more or less at a place is chance. What is left are dashes that end at the middle of a post, and tops of walls and counters one comes down on and walks off again.
+A few runs more or less are chance: any change to the town or to the movement deals them anew, and five full walks on the day of this page gave 18 to 26. What is left are mostly dashes and runs that end at a post or at the edge of a door, and tops of walls one comes down on and falls off again.

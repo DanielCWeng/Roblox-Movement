@@ -51,6 +51,7 @@ function Args:stage(extra: { [string]: any }?): { [string]: any }
 		echo = o.echo,
 		studio = o.studio,
 		set = self:list("set", {}),
+		meshes = self:list("meshes"),
 		joints = o.joints,
 		signals = o.signals,
 	}

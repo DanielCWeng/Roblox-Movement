@@ -36,7 +36,7 @@ function MeshOutfit.of(character: string, list: { MeshList.Entry }): Instance?
 		local places: { [string]: vector } = {}
 		for _, item in model:GetChildren() do
 			if item:IsA("BasePart") then
-				places[item.Name] = item.Position :: any
+				places[item.Name] = vector.create(item.Position.X, item.Position.Y, item.Position.Z)
 			end
 		end
 		local fault = MeshList.fault(list, places)

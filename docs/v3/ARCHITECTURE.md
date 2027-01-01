@@ -147,6 +147,7 @@ Every loss of health, also from a wall, the Express, a clause or a flag that fel
 | File | Returns | Called by |
 |---|---|---|
 | Costume | `Dress(model, maid, colors)` → named parts; `Skin`; `Piece`, what is left after a K.O.; `Awaken`, `Calm` | Model/Costumes |
+| Meshes | The pieces of an outfit from Blender, written by a script ([MESHES.md](MESHES.md)) | Model/MeshOutfit, asked by the costume |
 | Poses | Animations by name, written with `Anim/Clip` (time) and `Anim/Posture` (where hands and feet are). Standard names replace the shared ones: Idle, Walk, Sprint, M1_1 to M1_4, M1_Uppercut, M1_Downslam, DashFront, DashStrike, DashBack, DashSide, AirJump, AirJumpLand, Block, Parry, Domain, Win, Portrait | Anim/Animator |
 | Effects | Functions by name, `(cue) -> ()`: `<Move>` at the start, `<Move>Hit` at each hit, `<Move>End`, `AirJump`, `Block`, `Aura` (while awakened), `Status<Id>`, plus any name that the server gives to `cast:Show`, `shot.Look` or a minion's `Look`, and `<Look>End` | Moves/MovePlayer |
 | Sounds | Names → sound as in Sound/Library. `<Move>` and `<Move>Hit` are played by themselves | Sound/Sounds |

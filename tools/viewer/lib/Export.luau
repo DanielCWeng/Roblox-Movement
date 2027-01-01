@@ -10,6 +10,7 @@ local ExportGui = require("./ExportGui")
 local Fx = require("./Fx")
 local Gui = require("./Gui")
 local Instances = require("./Instances")
+local Meshes = require("./Meshes")
 local Navigation = require("./Navigation")
 local Numbers = require("./Numbers")
 local Parts = require("./Parts")
@@ -91,6 +92,9 @@ local function solidShape(world: any, part: any): (string, any, any)
 		elseif BODY[part.Name] then
 			return "RoundedBox", size, cf
 		end
+		if Meshes.shape(part.MeshId) then
+			return "Mesh", size, cf
+		end
 		world:unmodelled(`MeshPart {part.Name} ({part.MeshId}): drawn as a box`)
 		return "Box", size, cf
 	elseif isA(part, "UnionOperation") or class == "PartOperation" then
@@ -169,6 +173,10 @@ local function partEntry(state: any, part: any): any
 		return nil
 	end
 	local entry = solid(state.world, part)
+	if entry.s == "Mesh" then
+		entry.mesh = part.MeshId
+		state.mesh(part.MeshId)
+	end
 	entry.m, entry.c, entry.t = part.Material.Name, color(part.Color), round(math.clamp(hidden, 0, 1))
 	entry.r = if part.Reflectance > 0 then round(part.Reflectance) else nil
 	entry.cs = if part.CastShadow then nil else false
@@ -848,6 +856,14 @@ local function fill(state: any)
 	end
 end
 
+-- The renderer gets every mesh once and needs to know which.
+local function noteMeshes(out: any): (id: string) -> ()
+	return function(id)
+		out.meshes = out.meshes or {}
+		out.meshes[id] = true
+	end
+end
+
 -- A ViewportFrame: its own small scene with its own camera and light.
 local function viewportFrame(renderer: any, world: any, picture: any, self: any, w: number, h: number): number?
 	local camera = self.CurrentCamera
@@ -877,6 +893,7 @@ local function viewportFrame(renderer: any, world: any, picture: any, self: any,
 		others = {},
 		surfaces = {},
 		picture = picture,
+		mesh = noteMeshes(out),
 		viewport = function()
 			return nil
 		end,
@@ -937,6 +954,7 @@ function Export.frame(renderer: any, machine: any, options: any?): any
 		others = {},
 		surfaces = {},
 		picture = picture,
+		mesh = noteMeshes(out),
 		pixels = h / 2 / math.tan(math.rad(fov) / 2),
 		own = machine.player and machine.player.Character,
 		viewport = function(self, vw, vh)

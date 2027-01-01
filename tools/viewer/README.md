@@ -183,6 +183,7 @@ end
 |---|---|
 | `--set "Dummy.MaxHealth=14, Feel:Dash.Speed=90"` | Change numbers in `Config` (or `Module:`) for this run only |
 | `--project ../OTHER` | Use another checkout of the game; nothing is written into it |
+| `--meshes Polgar,Tal` | These characters' outfits from Blender count as uploaded (`assets/blender/export/<Id>.json`) |
 | `--joints motor6d` | The character joints from before May 2026. The default is what players get now: `AnimationConstraint`s, which are **not** `Motor6D`s |
 | `--signals deferred` | Event handlers run at the end of the step, as new places do. Default: what the place file says |
 | `--studio` | `RunService:IsStudio()` is true |
@@ -221,7 +222,7 @@ Approximations: near enough to judge shape, size, timing, layout and colour, not
 - **Light.** Sun shadows, sky, ambient, bloom, colour correction, fog, exposure, neon glow and reflections are the
   viewer's own maths. Overall brightness can differ from Studio. No SunRays.
 - **Materials** are procedural look-alikes of the common ones; MaterialVariants and SurfaceAppearance are ignored.
-- **Meshes.** MeshParts and FileMeshes draw as their bounding shape, unions as boxes. The head is a rounded cylinder.
+- **Meshes.** Outfits from Blender are drawn as they are (`--meshes`), all other MeshParts and FileMeshes as their bounding shape, unions as boxes. The head is a rounded cylinder.
   Accessories and layered clothing from the catalogue don't exist.
 - **Images** by asset id draw nothing unless `--assets` has them; default particle textures are imitated.
 - **Text** uses the same typefaces from Google Fonts (Gotham becomes Montserrat, as in Roblox). Widths can differ by a

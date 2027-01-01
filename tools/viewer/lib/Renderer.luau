@@ -7,6 +7,8 @@ local fs = require("@lune/fs")
 local process = require("@lune/process")
 local serde = require("@lune/serde")
 
+local Meshes = require("./Meshes")
+
 local Renderer = {}
 Renderer.__index = Renderer
 
@@ -81,6 +83,20 @@ local function makeFolders(path: string)
 	end
 end
 
+-- The shapes that these frames need, each once.
+local function meshesIn(frames: { any }): { any }
+	local list, known = {}, {}
+	for _, frame in frames do
+		for id in frame.meshes or {} do
+			if not known[id] then
+				known[id] = true
+				table.insert(list, Meshes.shape(id))
+			end
+		end
+	end
+	return list
+end
+
 local function render(images: { any }, frames: { any }, assets: string?)
 	for _, image in images do
 		makeFolders(image.out)
@@ -89,7 +105,7 @@ local function render(images: { any }, frames: { any }, assets: string?)
 		end
 	end
 	local file = `{BUILD}/scene-{math.floor(os.clock() * 1e6) % 100000000}.json`
-	fs.writeFile(file, serde.encode("json", { frames = frames, images = images }))
+	fs.writeFile(file, serde.encode("json", { frames = frames, images = images, meshes = meshesIn(frames) }))
 	local args = { "-n", "10", BUILD .. "/render", file, "--fonts", ROOT .. "/fonts" }
 	if assets then
 		table.insert(args, "--assets")

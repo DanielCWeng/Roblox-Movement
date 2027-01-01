@@ -8,6 +8,7 @@
 | [CUTSCENES.md](CUTSCENES.md) | Domains, awakenings, finishers; shot lists in [scenes/](scenes) |
 | [HOW_TO_BUILD_A_CHARACTER.md](HOW_TO_BUILD_A_CHARACTER.md) | How do I make one, step by step? |
 | [ART.md](ART.md) | What does it look and sound like? |
+| [MESHES.md](MESHES.md) | How do outfits and animations get from Blender into the game? |
 | [MAP.md](MAP.md) | Where does it take place? |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How is the code cut up, who calls whom? |
 | [PLAN.md](PLAN.md) | Where do I look for what, and when is something finished? |

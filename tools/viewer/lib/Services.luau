@@ -8,6 +8,7 @@ local serde = require("@lune/serde")
 
 local ClassDb = require("./ClassDb")
 local Instances = require("./Instances")
+local Meshes = require("./Meshes")
 local Parts = require("./Parts")
 local Rig = require("./Rig")
 local Signal = require("./Signal")
@@ -717,6 +718,16 @@ ClassDb.methods("StarterGui", {
 		return true
 	end,
 	RegisterSetCore = function() end,
+})
+ClassDb.methods("AssetService", {
+	LoadAssetAsync = function(self, id)
+		local character = (self[MACHINE].world.options.meshes or {})[id]
+		if not character then
+			error(`asset {id} isn't there`, 2)
+		end
+		self[MACHINE].scheduler.library.wait(0.3)
+		return Meshes.model(self[MACHINE], character)
+	end,
 })
 ClassDb.methods("ContentProvider", {
 	PreloadAsync = function(self, items, callback)

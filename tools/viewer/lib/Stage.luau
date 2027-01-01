@@ -18,6 +18,7 @@ local Export = require("./Export")
 local Gui = require("./Gui")
 local Humanoids = require("./Humanoids")
 local Instances = require("./Instances")
+local Meshes = require("./Meshes")
 local Parts = require("./Parts")
 local Renderer = require("./Renderer")
 local World = require("./World")
@@ -100,7 +101,7 @@ end
 	options: project (repo folder), players (names, or join settings { name, ping, fps, screen }), ping (seconds, both
 	ways together), jitter, loss, screen, studio (true gives the players the game's developer tools), echo (print game output),
 	streaming (seconds that a new model comes after the messages sent with it), warmup (seconds to run before anything else), set (config values to change before the game reads them; see tune),
-	joints, signals (see World.new), dataStores (another stage's world.dataStores: the same saved data, seen by a
+	meshes (characters whose outfit from Blender counts as uploaded), joints, signals (see World.new), dataStores (another stage's world.dataStores: the same saved data, seen by a
 	second server), privateOwner (user id: this is their private server), title (true: newcomers start at the title screen, as
 	in the game; otherwise they are past it, because it covers the picture and takes the first press), idle (names of systems
 	that load but never start, for tests that need only a part of the game and many hours of it)
@@ -121,12 +122,17 @@ function Stage.new(options: { [string]: any }?): any
 		streaming = o.streaming,
 		dataStores = o.dataStores,
 		privateOwner = o.privateOwner,
+		meshes = o.meshes,
 	})
 	world:loadProject(o.project or ".")
 	local set = table.clone(o.set or {})
 	if not o.title then
 		table.insert(set, "Game.Join.TitleSeconds=0")
 		table.insert(set, "Game.Introduction.IsOn=false")
+	end
+	for id, character in o.meshes or {} do
+		Meshes.read(character)
+		table.insert(set, `Meshes.{character}={id}`)
 	end
 	local unused = tune(world, set)
 	if o.idle then

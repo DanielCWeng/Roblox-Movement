@@ -3,7 +3,7 @@
 	quickest way to find out that a change broke something at run time.
 
 	A referee on the server keeps it interesting: brings the players together, fills a bar, leaves somebody with little
-	health, tells whoever could open their domain to press G, and now and then gives somebody another character, so that
+	health, tells whoever could awaken or open their domain to press G, and now and then gives somebody another character, so that
 	K.O.s, domains, clashes and changes in the middle of a move happen by themselves. With `bay`, the first player lives
 	in a practice bay with the full bar switched on.
 ]]
@@ -38,8 +38,8 @@ local DIRECTIONS = { "W", "A", "S", "D" }
 
 local REFEREE_EVERY = 1.2 -- seconds
 local APART = 24 -- studs: farther than this and they are put in front of each other
-local CHANGES, FILLS, WEAKENS, CALLS = 0.06, 0.35, 0.4, 0.5 -- how likely each time
-local LITTLE = 15 -- health
+local CHANGES, FILLS, WEAKENS, CALLS = 0.06, 0.35, 0.5, 0.6 -- how likely each time
+local LITTLE = 9 -- health
 
 -- Returns what happens at each whistle. `press` is called with a player's name and a key they should press.
 local function referee(
@@ -95,6 +95,7 @@ local function referee(
 		end
 	end
 
+	local isFirst = true
 	return function()
 		local all = {}
 		for _, fighter in fighters.all() do
@@ -110,13 +111,15 @@ local function referee(
 				else
 					table.insert(all, fighter)
 				end
-				if awakenings.isAwake(fighter) and random:NextNumber() < CALLS then
-					press(fighter.Player.Name, "G")
+				if fighter.Eval.value >= full or awakenings.isAwake(fighter) then
+					if random:NextNumber() < CALLS then
+						press(fighter.Player.Name, "G")
+					end
 				end
 			end
 		end
 		for i, fighter in all do
-			if random:NextNumber() < CHANGES then
+			if isFirst or random:NextNumber() < CHANGES then
 				fighter = fighters.spawn({
 					Player = fighter.Player,
 					Character = characters[random:NextInteger(1, #characters)],
@@ -142,14 +145,15 @@ local function referee(
 				)
 			end
 		end
+		isFirst = false
 	end
 end
 
 --[[
-	options: project, seconds, seed, ping, jitter, loss, players (how many), fps, studio (developer tools on), characters (ids the
-	referee hands out), bay (the first player practises), empty (no town: many times as fast). Returns the errors as text, the world, and what the referee has
-	seen: knockouts, domains, how many of those were opened in the bay and ended there with the awakening still on, and how
-	often it found somebody in a scene.
+	options: project, seconds, seed, ping, jitter, loss, players (how many), fps, studio (developer tools on), characters (ids
+	the referee hands out), bay (the first player practises), empty (no town: a good deal faster). Returns the errors as text,
+	the world, and what the referee has seen: knockouts, domains, how many of those were opened in the bay and ended there with
+	the awakening still on, and how often it found somebody in a scene.
 ]]
 function Smoke.run(options: any): { string }
 	local random = Types.Random.new(options.seed or 1)

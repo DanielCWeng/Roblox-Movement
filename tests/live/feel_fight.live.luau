@@ -92,7 +92,7 @@ local function defended(ping: number, action: string, early: number): any
 	local duel = Duel.new({ ping = ping, distance = 5 })
 	duel.a:script("0.3 M1")
 	duel.b:script(`{contact - early} {action}`)
-	duel:run(2)
+	duel:run(2.6) -- a parry may be shown in a cut of its own (Fight/Cuts, Answer): its message comes after that
 	return duel
 end
 

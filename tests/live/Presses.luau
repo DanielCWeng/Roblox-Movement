@@ -300,6 +300,10 @@ function Presses:fresh(kit: string, distance: number?)
 		end
 	end)
 	self.stage:advance(0.2 + 2 * self.lag)
+	self:till(function() -- a lost packet is sent again, and the new body comes that much later
+		local model = self.player:character()
+		return model ~= nil and model:FindFirstChild("HumanoidRootPart") ~= nil
+	end, 2)
 	self.player:aim(Vector3.new(0, 0, -100))
 	-- A body that has just appeared is protected on both sides until everybody knows it.
 	self:till(function()

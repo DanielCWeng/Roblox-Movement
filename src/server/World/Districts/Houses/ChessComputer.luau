@@ -28,7 +28,7 @@ return function(folder: Instance, at: CFrame)
 	Carpentry.checks(board, 8, "Walnut")
 	House.label(walls, 64, 10, 0, 18.6, FACE, "I SEE A MATE IN 9.\nTAKE YOUR TIME.", {
 		Paper = "Felt--",
-		Text = { Lines = 2, Font = "Clock", Color = "Felt++", Glow = true, Fill = 0.8 },
+		Text = { Lines = 2, Font = "Clock", Color = "Ivory", Glow = true, Fill = 0.8 },
 	})
 	for i = 0, 3 do
 		lid:slab(12, 10, 28, i * 13 - 20, PLAN.High + 0.05, if i == 3 then "Flag-" else "Ivory--", DRAWN)

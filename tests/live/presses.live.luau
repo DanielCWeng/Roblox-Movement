@@ -18,7 +18,7 @@ local MOMENTS = {
 		{ "8 frames before the own scene ends", "Normal", "Skill2", "60" },
 		{ "the camera is back", "Normal", "M1", "120" },
 		{ "somebody's scene is over", "Normal", "Block", "60" },
-		{ "its own cut", "Awake", "Skill4", "120" },
+		{ "its own cut", "Awake", "Skill3", "120" },
 	},
 	Witty = {
 		{ "nobody near", "Normal", "Dash", "0" },

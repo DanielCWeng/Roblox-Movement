@@ -10,6 +10,8 @@ local Words = require("../Words")
 
 local LEAST_PAD = 24 -- pixels; smaller, and nobody sees which arm is meant
 
+local BEFORE_A_KEY = { "[Pp]ress", "[Hh]old", "[Tt]ap", "[Ll]et go of", "USES" }
+
 local KeyCap = {}
 
 function KeyCap.text(button: string): string
@@ -22,12 +24,14 @@ function KeyCap.name(button: string): string
 	return if label == "" then Words.Touch[button] or button else label
 end
 
--- Texts of the character files name the keys of a keyboard ("press G again"): here they get the ones of this device.
+-- Texts of the character files name the keys of a keyboard ("press G again", "hold 3"): here they get the ones of this device.
 function KeyCap.spell(text: string): string
-	for key, button in Words.KeysInTexts do
-		for _, before in { "press ", "Press ", "USES " } do
-			text = string.gsub(text, `{before}{key}%f[%W]`, before .. KeyCap.name(button))
+	for _, before in BEFORE_A_KEY do
+		local function named(said: string, key: string): string
+			local button = Words.KeysInTexts[key]
+			return said .. if button then KeyCap.name(button) else key
 		end
+		text = string.gsub(text, `({before} )(%w)%f[%W]`, named :: any)
 	end
 	return text
 end

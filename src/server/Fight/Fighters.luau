@@ -36,6 +36,7 @@ export type Spawn = {
 	SafeSeconds: number?, -- spawn protection; ends early when the fighter attacks
 }
 
+local LINE_SECONDS = Config.Feel.Network.MaxRewindSeconds -- the longest way there and back that still counts
 local MAPLE = Color3.fromRGB(unpack(Config.Art.Colors.Maple))
 
 local Fighters = {}
@@ -44,6 +45,8 @@ local byId = Tell.Everybody
 local times = Tell.Times
 local protectedUntil: { [Fighter]: number } = {} -- os.clock
 local truces: { [Fighter]: { With: Fighter, EndsAt: number } } = setmetatable({}, { __mode = "k" }) :: any
+type Placed = { From: Vector3, To: Vector3, Until: number } -- Until: os.clock
+local placed: { [Fighter]: Placed } = setmetatable({}, { __mode = "k" }) :: any
 local lastId = 0
 
 local folder = Instance.new("Folder")
@@ -253,8 +256,20 @@ end
 -- at: the feet.
 function Fighters.place(fighter: Fighter, at: CFrame)
 	MoveBudget.forgive(fighter, 1)
+	local from = fighter.Root.Position
 	fighter.Root.CFrame = rootAt(fighter.Root, fighter.Humanoid, at)
+	placed[fighter] = { From = from, To = fighter.Root.Position, Until = os.clock() + LINE_SECONDS }
 	Tell.body(fighter, { Kind = "Place", At = fighter.Root.CFrame })
+end
+
+-- Where their blow comes from. The body of a player is where their own screen last said, and for the length of the line
+-- that is still the old place: a blow right after a jump behind somebody would be struck from there, and hit nothing.
+function Fighters.strikesFrom(fighter: Fighter): Vector3
+	local here, last = fighter.Root.Position, placed[fighter]
+	if last and os.clock() < last.Until and (here - last.From).Magnitude < (here - last.To).Magnitude then
+		return last.To
+	end
+	return here
 end
 
 function Fighters.setArena(fighter: Fighter, arena: string)

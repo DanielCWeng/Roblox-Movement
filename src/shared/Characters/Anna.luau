@@ -8,7 +8,7 @@ return Types.character({
 	Name = { Parody = "Cow and Company", Real = "Anna Cramling" },
 	Role = "Rider",
 	Tagline = "Good game! Mind the cow.",
-	Plays = "Has a cow. Rides it.",
+	Plays = "Ride a cow and let her fight for you.",
 	Difficulty = 1,
 	Health = 110,
 	Walk = 16,
@@ -17,11 +17,11 @@ return Types.character({
 	Meter = "Eval",
 	SecondJump = {
 		Name = "Over the Moon",
-		Hint = "Jump again in the air: there is a small moon to step on. The cow knows it from a nursery rhyme.",
+		Hint = "Press jump again in the air and you step on a small moon to get higher.",
 	},
 	Passive = {
 		Name = "Good Game",
-		Hint = "After a knockdown she offers her hand. Both stand still for a moment and both heal. Nobody has to take it.",
+		Hint = "After you knock an opponent down, you offer them your hand for 4 seconds. If you both stand still close together, you both heal. If you don't want to, just keep fighting.",
 		Params = {
 			Range = 10,
 			OfferSeconds = 4, -- from the moment they are on their feet again
@@ -33,7 +33,7 @@ return Types.character({
 		},
 	},
 	M1 = {
-		Hint = "On foot she swings the big bell. In the saddle the cow does it: slower, harder and a step farther out.",
+		Hint = "On foot you swing a big bell. While you ride, the cow hits for you: slower, but harder and a little farther.",
 		Hits = {
 			[1] = { Startup = 11, Damage = 3, Stun = 36 },
 			[2] = { Startup = 11, Damage = 4, Stun = 38 },
@@ -65,7 +65,7 @@ return Types.character({
 	Special = "HopOn",
 	Awakening = {
 		Name = "Full Herd",
-		Hint = "The rest of them come over the hill. You stay in the saddle and nothing throws you off. Every skill is a herd.",
+		Hint = "Your whole herd comes to help you. You ride the cow the whole time and nothing can throw you off. You also get four new skills.",
 		Slots = { "Stampede", "HerdMoo", "FourKnights", "MilkRound" },
 		Special = "OverTheMoon",
 		Opens = "Awakening",
@@ -73,7 +73,7 @@ return Types.character({
 	Domain = {
 		Id = "TheMeadow",
 		Name = "The Meadow",
-		Hint = "Midsummer, and the sun doesn't set. Cows run along the lanes of the board. A lane trembles first: leave it.",
+		Hint = "Cows run across a meadow in straight lanes. A lane trembles before a cow comes, so everyone has time to step off it. If you step in front of a cow yourself, you ride it and get faster and stronger.",
 		Seconds = 18,
 		Params = {
 			OpenDamage = 8, -- the first cow is already in the picture
@@ -104,12 +104,12 @@ return Types.character({
 	Lesson = {
 		Awakened = "Stampede",
 		Moves = {
-			TheCow = { Say = "Your cow runs over everybody in front of you." },
-			Moo = { Say = "They are too close? This pushes them all away." },
-			TwoKnights = { Say = "Two knights jump at whoever is next to you." },
-			MilkBreak = { Say = "You are hurt? Milk helps. Stay near the bucket.", Hurt = true },
-			HopOn = { Say = "Ride your cow: fast and hard to stop. Again: get off.", Times = 2 },
-			Stampede = { Say = "Seven cows, and you ride in the middle." },
+			TheCow = { Say = "Your cow will run over everyone in front of you." },
+			Moo = { Say = "You'll push away everyone who is standing close to you." },
+			TwoKnights = { Say = "Two knights will jump at opponents on both sides of you." },
+			MilkBreak = { Say = "Stay close to the milk bucket, and it will slowly heal you.", Hurt = true },
+			HopOn = { Say = "You'll ride your cow, which is faster. {Press} {key} again to get off.", Times = 2 },
+			Stampede = { Say = "Seven cows will charge forward, and you'll ride in the middle." },
 		},
 	},
 	Moves = {
@@ -118,8 +118,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		TheCow = {
 			Name = "The Cow",
-			Does = "The cow runs them over",
-			Hint = "She whistles, and one hit doesn't stop her. The cow comes from behind and takes everybody along. Step aside or block.",
+			Does = "The cow runs people over",
+			Hint = "Whistle, and the cow runs past you from behind and carries away everyone in front of you. A single hit doesn't stop you. Your opponent can step aside or block the cow.",
 			Kind = "TheCow",
 			Startup = 20,
 			Active = 4,
@@ -156,8 +156,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Headbutt = {
 			Name = "Headbutt",
-			Does = "Mounted: long charge",
-			Hint = "The cow lowers her head, thinks about it, and goes. Far, and hard to argue with. Sidestep it.",
+			Does = "Long charge",
+			Hint = "The cow lowers her head and charges up to 22 studs forward. A single hit doesn't stop her. Your opponent can step aside or block.",
 			Kind = "Headbutt",
 			Startup = 20,
 			Active = 12,
@@ -184,8 +184,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Moo = {
 			Name = "Moo",
-			Does = "Pushes everybody away",
-			Hint = "A ring of sound that pushes everybody back. A block that has been up for a while doesn't survive it.",
+			Does = "Push everyone away from you",
+			Hint = "The cow moos and pushes everyone around you back. A fresh block holds, but a block that has been up for more than 0.8 seconds breaks.",
 			Kind = "Moo",
 			Startup = 15,
 			Active = 10,
@@ -211,8 +211,8 @@ return Types.character({
 		},
 		TwoKnights = {
 			Name = "Two Knights",
-			Does = "Knights jump at both sides",
-			Hint = "They leap out to both sides and gallop back to her. Between them is a bad place. Jump, or stand a few steps in front of her.",
+			Does = "Knights hit on both sides",
+			Hint = "Two knights jump out to your left and right and gallop back to you. Everyone in their way is stunned, so you can keep punching. Your opponent can jump over them or block.",
 			Kind = "TwoKnights",
 			Startup = 14,
 			Active = 38,
@@ -242,8 +242,8 @@ return Types.character({
 		},
 		MilkBreak = {
 			Name = "Milk Break",
-			Does = "Heals you while it stands",
-			Hint = "Puts down a bucket and heals while it stands. Anybody can knock it over, and spilt milk is slippery.",
+			Does = "Put down milk that heals you",
+			Hint = "Put down a bucket of milk. You heal for 8 seconds while you stay near it. Opponents can knock it over, and everyone who runs over the spilled milk slips.",
 			Kind = "MilkBreak",
 			Startup = 20,
 			Active = 6,
@@ -268,7 +268,7 @@ return Types.character({
 		HopOn = {
 			Name = "Hop On",
 			Does = "Ride the cow",
-			Hint = "The cow comes by and you are up: faster, hard to trip, and blows do less. Also large, no block, and wide in the turns.",
+			Hint = "On the cow you run faster, take less damage and don't fall over from small hits. You can't block while you ride, and a big hit throws you off. Press R again to get off.",
 			Kind = "HopOn",
 			Startup = 16,
 			Active = 2,
@@ -289,7 +289,7 @@ return Types.character({
 		},
 		HopOff = {
 			Name = "Hop Off",
-			Hint = "You slide down and she keeps going, into whoever is in front. Follow her: they are open for a punch.",
+			Hint = "Slide off the cow, and she runs on into the opponents in front of you. They are stunned, so follow her and keep punching.",
 			Kind = "HopOff",
 			Startup = 9,
 			Active = 6,
@@ -314,8 +314,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Stampede = {
 			Name = "Stampede",
-			Does = "Seven cows in a row",
-			Hint = "Seven cows shoulder to shoulder, and you in the middle. A block holds one of them. Get above it or out of it.",
+			Does = "Seven cows run side by side",
+			Hint = "Seven cows run forward side by side with you in the middle, and they carry away everyone in front of you. Your opponent can jump above them or run out of the way.",
 			Kind = "Stampede",
 			Cut = true,
 			Startup = 32,
@@ -350,9 +350,9 @@ return Types.character({
 		},
 		HerdMoo = {
 			Name = "All Together Now",
-			Does = "Three rings, breaks blocks",
+			Does = "Three rings, each one wider",
 			Tag = "All Moo",
-			Hint = "One after the other, then all at once. Three rings, and the last one carries you off. No block outlasts it.",
+			Hint = "The herd moos three times, each time farther, and the last ring throws everyone away. A fresh block holds, but a block that has been up for more than half a second breaks.",
 			Kind = "HerdMoo",
 			Startup = 20,
 			Active = 46,
@@ -379,8 +379,8 @@ return Types.character({
 		},
 		FourKnights = {
 			Name = "Four Knights",
-			Does = "Knights from four sides",
-			Hint = "Now they come from all four sides, straight at her. The diagonals are free, and so is the air.",
+			Does = "Knights hit on four sides",
+			Hint = "Four knights jump out to all four sides and gallop back to you. They throw everyone in their way into the air. Your opponent can jump over them or stand between two of them.",
 			Kind = "FourKnights",
 			Startup = 16,
 			Active = 36,
@@ -414,9 +414,9 @@ return Types.character({
 		},
 		MilkRound = {
 			Name = "A Round for Everybody",
-			Does = "Wave of milk, heals you",
+			Does = "A wave of milk that heals you",
 			Tag = "Milk Round",
-			Hint = "A churn as tall as you, tipped over. The wave runs along the floor and takes your feet away. She drinks first.",
+			Hint = "Tip over a huge can of milk. The wave runs 44 studs forward and knocks everyone down, and you heal 8 health. It can't be blocked, so your opponent has to jump over it.",
 			Kind = "MilkRound",
 			Startup = 26,
 			Active = 8,
@@ -447,8 +447,8 @@ return Types.character({
 		},
 		OverTheMoon = {
 			Name = "Over the Moon",
-			Does = "The cow falls on them",
-			Hint = "The cow jumps. You see her shadow for a second. Then you see the cow. Don't stand in the shadow.",
+			Does = "The cow lands on your opponent",
+			Hint = "The cow jumps high into the air and lands on the opponent you are looking at. It also hits opponents who are lying on the floor. They can see her shadow first and run out of it.",
 			Kind = "OverTheMoon",
 			Startup = 18,
 			Active = 52,
@@ -478,7 +478,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "The Meadow",
-			Hint = "Awakened, press G again.",
+			Hint = "Press G again while you are awakened and an opponent is close to you.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -540,16 +540,26 @@ return Types.character({
 		Anna = "Two cows. Somebody has to go first.",
 	},
 	Emotes = {
-		{ Id = "Handshake", Name = "Good Game", Hint = "A hand, held out for as long as it takes." },
-		{ Id = "BellSolo", Name = "Bell Solo", Hint = "One bell, one tune. The cow has heard it before." },
-		{ Id = "GroomTheCow", Name = "Brush Her", Hint = "She only pretends not to like it." },
-		{ Id = "Picnic", Name = "Picnic", Hint = "A blanket, a bun, and somebody who wants the bun." },
+		{ Id = "Handshake", Name = "Good Game", Hint = "You hold out your hand until somebody shakes it." },
+		{ Id = "BellSolo", Name = "Bell Solo", Hint = "You play a tune on one bell. The cow has heard it before." },
+		{ Id = "GroomTheCow", Name = "Brush Her", Hint = "You brush the cow, and she only pretends not to like it." },
+		{ Id = "Picnic", Name = "Picnic", Hint = "You sit down for a picnic, and somebody else wants your bun." },
 	},
 	Titles = {
-		{ Id = "GoodGame", Name = "Good Game!", Task = "Shake hands with 25 people you knocked down", Goal = 25 },
-		{ Id = "ComingThrough", Name = "Coming Through", Task = "Take 100 people along with The Cow", Goal = 100 },
-		{ Id = "SpiltMilk", Name = "Spilt Milk", Task = "Make 30 people slip on it", Goal = 30 },
-		{ Id = "OwnOpening", Name = "Beaten by Her Own Cow", Task = "Lose to another cow", Goal = 1 },
+		{
+			Id = "GoodGame",
+			Name = "Good Game!",
+			Task = "Shake hands with 25 opponents you have knocked down",
+			Goal = 25,
+		},
+		{ Id = "ComingThrough", Name = "Coming Through", Task = "Carry away 100 opponents with The Cow", Goal = 100 },
+		{ Id = "SpiltMilk", Name = "Spilt Milk", Task = "Make 30 opponents slip on spilled milk", Goal = 30 },
+		{
+			Id = "OwnOpening",
+			Name = "Beaten by Her Own Cow",
+			Task = "Be knocked out by another Cow and Company",
+			Goal = 1,
+		},
 	},
 	Sparring = {
 		Range = 5,

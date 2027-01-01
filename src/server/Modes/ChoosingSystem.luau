@@ -62,7 +62,7 @@ local function open(session: Session)
 			raise(session, fighter)
 			Sessions.setPhase(session, "Choosing")
 		else
-			Publish.refuse(session.Player, "Not in the middle of a fight.")
+			Publish.refuse(session.Player, "You can't change your character during a fight.")
 		end
 	end
 end
@@ -93,7 +93,7 @@ local function choose(session: Session, id: string)
 	local fighter = Fighters.ofPlayer(player)
 	local alive = fighter ~= nil and not fighter.State.dead
 	if not duelling and fighter and alive and not Town.isFree(fighter) then
-		Publish.refuse(player, "Not in the middle of a fight.")
+		Publish.refuse(player, "You can't change your character during a fight.")
 		return
 	end
 	Sessions.setCharacter(session, id)

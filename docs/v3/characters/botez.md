@@ -69,9 +69,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > Sound Check > M1 > M1 > M1 > Round One | 43 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
-| Little sister alone | Sound Check > M1 > M1 > M1 > Round One | 33 | 7 | The third wave holds them until your first punch is there. |
-| Change places | M1 > M1 > M1 > Clap > Everything | 24 | 6 | Clap the moment the third punch lands. The big one goes on, from where they were standing. |
-| Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 36 | 5 | Every hit by the other one of the two lights a lamp. |
+| Little sister alone | Sound Check > M1 > M1 > M1 > Round One | 33 | 7 | The third wave stuns your opponent long enough for your first punch. Then finish with Round One. |
+| Change places | M1 > M1 > M1 > Clap > Everything | 24 | 6 | Clap as soon as your third punch lands. The big sister takes over and throws all her cards at your opponent. |
+| Both of us | Catch Her! > M1 > M1 > M1 > From Both Sides | 36 | 5 | A lamp lights up every time the sisters hit in turns. You need eight lamps for your last blow. |
 <!-- /numbers -->
 
 M1s of Little Sister: one frame less wind-up, reach 7.5, guard 9. Of Big Sister: reach 9.1, guard 12.

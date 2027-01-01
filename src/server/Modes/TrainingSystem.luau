@@ -80,7 +80,7 @@ local function mine(session: Session): (number?, Bays.Plan?)
 	if not fighter or not bay or fighter.State.dead then
 		return nil, nil
 	elseif not Bays.isFirst(fighter) then
-		Publish.refuse(session.Player, "Somebody was here first. Three more bays next door.")
+		Publish.refuse(session.Player, "Another player was here first. You can use one of the other training bays.")
 		return nil, nil
 	end
 	return bay, table.clone(Bays.Plans[bay])
@@ -165,7 +165,7 @@ local function practiseTogether(session: Session)
 	local had = Bays.wants(player)
 	local other = Bays.practiseTogether(player)
 	if not other and not had then
-		Publish.refuse(player, "Nobody else is in this bay.")
+		Publish.refuse(player, "There is no other player in this training bay.")
 	end
 	showBay(Bays.of(own) :: number)
 end

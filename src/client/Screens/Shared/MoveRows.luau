@@ -132,34 +132,22 @@ local function details(parent: Instance, line: Line, order: number)
 	end
 	local at = 1
 	for _, label in entry.Labels do
-		at += 1
-		local row = Make("Frame", {
-			Name = "Explained",
-			LayoutOrder = at,
-			Size = UDim2.new(1, 0, 0, 22),
-			AutomaticSize = Enum.AutomaticSize.Y,
-			Parent = frame,
-		}, { Lay.row(8, "Center", "Left", true) })
-		chip(row, KeyCap.spell(label), 1)
-		Write.line(row, KeyCap.spell(Labels[label] or ""), {
+		chip(frame, KeyCap.spell(label), at + 1)
+		Write.text(frame, KeyCap.spell(Labels[label] or ""), {
 			TextSize = Look.Small,
 			TextColor3 = "Quiet",
-			LayoutOrder = 2,
-			Size = UDim2.fromOffset(0, 22),
-			AutomaticSize = Enum.AutomaticSize.X,
+			LayoutOrder = at + 2,
 		})
+		at += 2
 	end
 	for _, variant in entry.Variants do
-		at += 1
 		local how = if variant.How == "Air"
 			then Words.InTheAir
-			elseif variant.How == "Again" then Words.PressAgain
-			else `{Words.WithButton} {KeyCap.name(variant.Button :: string)}`
-		Write.text(
-			frame,
-			KeyCap.spell(`{how}: {variant.Name}. {variant.Hint}`),
-			{ TextSize = Look.Small, LayoutOrder = at }
-		)
+			elseif variant.How == "Again" then Words.pressAgain(KeyCap.name(entry.Button :: string))
+			else Words.pressDuring(KeyCap.name(variant.Button :: string))
+		Write.text(frame, `{how}: {variant.Name}`, { Font = "Display", TextSize = Look.Body, LayoutOrder = at + 1 })
+		Write.text(frame, KeyCap.spell(variant.Hint), { TextSize = Look.Small, LayoutOrder = at + 2 })
+		at += 2
 	end
 end
 

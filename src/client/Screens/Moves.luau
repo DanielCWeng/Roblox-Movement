@@ -104,7 +104,7 @@ local function combos(page: Pages.Page, scroll: Instance, character: any)
 			Parent = row,
 		})
 		RouteSteps.draw(steps, character, route.Steps, UDim2.new(), page.Width - 40)
-		Write.text(row, route.Note, { TextSize = Look.Small, LayoutOrder = 3 })
+		Write.text(row, KeyCap.spell(route.Note), { TextSize = Look.Small, LayoutOrder = 3 })
 		if canTry then
 			Tile.new({
 				Parent = row,
@@ -129,10 +129,12 @@ local function labels(scroll: Instance)
 	end
 	table.sort(names)
 	for i, name in names do
-		local row = Row(
-			{ Size = UDim2.new(1, 0, 0, 56), Name = `Word{i}`, Parent = scroll },
-			{ Index = i, Walkable = true }
-		)
+		local row = Row({
+			Size = UDim2.new(1, 0, 0, 56),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			Name = `Word{i}`,
+			Parent = scroll,
+		}, { Index = i, Walkable = true })
 		Make("TextLabel", {
 			Text = KeyCap.spell(name),
 			TextSize = Look.Tiny,
@@ -143,11 +145,12 @@ local function labels(scroll: Instance)
 			AutomaticSize = Enum.AutomaticSize.X,
 			Parent = row,
 		}, { Lay.pad(6, 0) })
-		Write.fit(row, KeyCap.spell((Labels :: any)[name]), 11, {
+		local hint = Write.text(row, KeyCap.spell((Labels :: any)[name]), {
 			TextSize = Look.Small,
-			Position = UDim2.fromOffset(12, 29),
-			Size = UDim2.new(1, -20, 0, 22),
+			Position = UDim2.fromOffset(12, 30),
+			Size = UDim2.new(1, -20, 0, 0),
 		})
+		Lay.pad(0, 0, 0, 8).Parent = hint
 	end
 end
 
@@ -159,10 +162,12 @@ local function effects(scroll: Instance)
 	table.sort(ids)
 	for i, id in ids do
 		local text = Words.Status[id]
-		local row = Row(
-			{ Size = UDim2.new(1, 0, 0, 60), Name = `Effect{id}`, Parent = scroll },
-			{ Index = i, Walkable = true }
-		)
+		local row = Row({
+			Size = UDim2.new(1, 0, 0, 60),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			Name = `Effect{id}`,
+			Parent = scroll,
+		}, { Index = i, Walkable = true })
 		local inlay = Make("Frame", {
 			AnchorPoint = Vector2.new(0, 0.5),
 			Position = UDim2.new(0, 12, 0.5, 0),
@@ -189,12 +194,13 @@ local function effects(scroll: Instance)
 			Position = UDim2.fromOffset(66, 6),
 			Size = UDim2.new(1, -74, 0, 24),
 		})
-		Write.fit(row, text.Hint, 11, {
+		local hint = Write.text(row, text.Hint, {
 			TextSize = Look.Small,
 			TextColor3 = "Quiet",
 			Position = UDim2.fromOffset(66, 31),
-			Size = UDim2.new(1, -74, 0, 22),
+			Size = UDim2.new(1, -74, 0, 0),
 		})
+		Lay.pad(0, 0, 0, 8).Parent = hint
 	end
 end
 

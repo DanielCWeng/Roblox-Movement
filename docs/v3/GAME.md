@@ -47,7 +47,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 - **Up to 20 players**, everybody against everybody. Friends can hurt each other. Safe only: right after spawning, in menus that cover the picture (max. 30 s, not within 5 s after a hit), in scenes.
 - **K.O.:** goes to whoever did the most damage in the last 15 s; 20 damage or more is an assist. Leaving or resetting within 10 s of a hit is a K.O. for them.
 - **What the winner gets:** the word "K.O." slammed onto the picture with the name below ("Even" if they had taken you last), a push of the camera, three rising notes (`Screens/KnockoutStamp`, `Config.Feel.KnockoutMoment`), the `#` badge, +1, Pawns and XP small at the edge, 25 health. No forced pause. A finisher scene only if the K.O. move is one.
-- **What the loser gets:** 3 s. The K.O. card: by whom, how much health they had left (35 or less: "So close"), how much damage each move did (three lines), one useful sentence (section 5). *Get even* (big; *Again* if nobody did it), *Change*, *Watch*. Back in town the strip at the top and a sign on the edge of the screen lead to whoever it was, for 90 s (`Screens/Shared/Avenge`). After 3 s it's *Again* by itself; the setting isn't needed because "Change" and "Watch" stop the clock.
+- **What the loser gets:** 3 s. The K.O. card: by whom, how much health they had left (35 or less: "That was close!"), how much damage each move did (three lines), one useful sentence (section 5). *Get revenge* (big; *Fight again* if nobody did it), *Change character*, *Watch*. Back in town the strip at the top and a sign on the edge of the screen lead to whoever it was, for 90 s (`Screens/Shared/Avenge`). After 3 s it's *Fight again* by itself; the setting isn't needed because the other two stop the clock.
 - **Spawn:** of twelve points the one nearest to the next fighter that is still 70 studs away from everybody; on a full server the farthest.
 - **Streaks:** 3, 5, 10, 15, 25 are announced to all, once each. From **5** the Paper Crown: a crown over your head, a gold square under your feet, a sign on the edge of everyone's screen. Whoever ends it gets 5 Pawns per K.O. in it, up to 100. The crown gives **no** strength.
 - **Third parties** are answered by the Simul burst and the fifty-point rule (CHARACTERS.md, section 3), not by forbidding.
@@ -57,8 +57,7 @@ Duel, training and tutorial are not phases; they're fields next to it (`Duel`, `
 
 ## 5. After a K.O.: one useful sentence
 
-Picked by the server from what happened, first match wins: guard broken → "You blocked for four seconds. Blocks break. Dash out sideways." · hit from behind while blocking → "Blocks only cover the front." · hit by CAN'T BLOCK → "{Move} goes through blocks. Jump or dash." · escape not used with ≥ 6 s → "You had {n} s on your clock.
-Dash while you're down." · awakening ready and unused → "Your meter was full. G." · big move whiffed right before → "They waited for {Move} to miss." · two attackers → "Two of them? Dash even while stunned: that's the burst." · otherwise nothing. Never the same twice in a row; none after 50 K.O.s against you with this character.
+Picked by the server from what happened, first match wins: guard broken → "Your block broke because it was hit too often. Dash to the side before that happens." · hit from behind while blocking → "You were hit from behind. A block only protects your front, so turn around." · hit by CAN'T BLOCK → "You can't block {Move}. Dash away from it instead." · escape not used with ≥ 6 s → "You still had {n} s on your clock. Dash while you are knocked down to get up at once." · awakening ready and unused → "Your awakening bar was full. Press G to awaken next time." · big move whiffed right before → "Your {Move} missed, and your opponent used that moment to hit you." · two attackers → "Two opponents hit you at once. In that case you can dash even while you are stunned." · otherwise nothing. Never the same twice in a row; none after 50 K.O.s against you with this character.
 The words are in `Config.Game.KnockoutCard.Tips`; `{Awaken}` and the like become the key of the reader's own device on the client. The card counts every loss of health (`Events.Hurt`), so the Rook Express, the pendulum, a wall and Zugzwang have a line and a name too.
 **Last words** stand on the card under the name of whoever took you: one of `Words.LastWords`, never the same twice in a row, or three times in ten the character's own `Lines.Knockout`.
 Roblox's own *Reset* button gives up: a K.O. for whoever did the most damage in the last 15 s, otherwise nobody's. In a duel it does nothing; there one shakes hands on it.
@@ -67,7 +66,7 @@ Roblox's own *Reset* button gives up: a K.O. for whoever did the most damage in 
 
 One against one, on a board of your own, in the same server.
 
-**Asking.** Hold E for 0.4 s next to somebody (12 studs; at 25 the hint would be on the screen all the time; not in a fight, not where a card of the map wants the same key), or the player list → *Duel*. The other gets a card at the edge with your name, character, rating: **Shake hands** / **Not now**, 15 s. It never covers the middle and never takes the mouse. Ask again after 8 s. If the other one is asking you, asking is a yes. A setting decides who may ask. Whoever is in a fight sees the card only once the fight is over.
+**Asking.** Hold E for 0.4 s next to somebody (12 studs; at 25 the hint would be on the screen all the time; not in a fight, not where a card of the map wants the same key), or the player list → *Duel*. The other gets a card at the edge with your name, character, rating: **Accept** / **Not now**, 15 s. It never covers the middle and never takes the mouse. Ask again after 8 s. If the other one is asking you, asking is a yes. A setting decides who may ask. Whoever is in a fight sees the card only once the fight is over.
 Gamepad: while the card is visible, D-pad left accepts instead of opening the menu; on touch the card is a button.
 
 | Stage | Seconds | What happens |
@@ -106,27 +105,31 @@ The place is described in MAP.md. Rules here:
 
 **The first combo.** Each character has one combo that somebody new learns first: three punches, a skill that holds, three punches, a skill that ends it. `Core/FirstCombo` finds it in the character's numbers: the skill in the middle must leave time for the next punch, the last one knocks down hardest, and neither may need a second press, a target, a guess or patience. Without a skill that holds it is the short one: three punches and the skill that ends it. Change a kit and the combo follows; a field `FirstCombo = { "P1", ... }` in the character's data says it by hand. It stands first on the page of moves too.
 
-**Coach** (`Screens/Coach`, `Shared/ComboCoach`, `Core/ComboCue`; numbers: `Config.Game.Coach`). Over the health bar lie the pieces of that combo with their keys. What has landed is green, what comes next has a brass frame, and **at the moment its press would land, the button itself lights up**: the tile on the skill bar turns white and jumps, on a phone the round button does. It lights 12 frames early, since a press is held that long, and never when the blow would come too late or reach nobody.
+**Coach** (`Screens/Coach`, `Shared/ComboCoach`, `Core/ComboCue`; numbers: `Config.Game.Coach`). Over the health bar lie the pieces of that combo with their keys. What has landed is green with a tick, and **at the moment the next press would land, its picture and the button itself turn red**: the tile on the skill bar, on a phone the round button, with a frame and an arrow. It lights 12 frames early, since a press is held that long, and never when the blow would come too late or reach nobody.
 It is there with each character until the combo has landed three times or ten fights are over, not in duels, not while awakened. The server counts (`Modes/Combos`, profile field `Combos`). "Show me my first combo" in the settings switches it off.
 
 **The lesson of a character.** Somebody who has read nothing should know after a minute what is fun about this one and how to do it. So every character has a lesson of its own, learnt by doing, in 45 to 60 seconds: straight after the first choice, and later as often as one likes ("Learn <name>" on the character's page, in the practice bays, and the Lesson tile of the menu).
 
-| Step | The strip says | Done when |
+| Step | The prompt says | Done when |
 |---|---|---|
-| Punch | "Punch the king three times." | 3 punches land |
-| The four skills and R, one by one | The character's own sentence: what the move is good for, never what it is called | It did what it is for: it hit, the counter was hit and answered, somebody pressed again at the right moment |
-| Combo | "All of it in one go: press what lights up." | The whole first combo (Coach, above) |
-| Guard | "He hits back. Hold block, or dash away." | One blow blocked or dodged |
-| Awaken | "Your bar is full. Awaken." | Awake; the bar is a gift |
-| Awakened | The sentence of one skill of the second kit: what they'll want again | It was done |
+| Walk | "Use W A S D to walk to the king" | 6 studs from him, or after 30 s |
+| Punch | "Left click to punch the king" | 3 punches land |
+| The four skills and R, one by one | "Press 1 to use Knight Fork", and under it the character's own sentence: what the move does, or when to use it | It did what it is for: it hit, the counter was hit and answered, somebody pressed again at the right moment |
+| Combo | "Press these buttons in order to land a combo", with the buttons in a row | The whole first combo (Coach, above) |
+| Guard | "Hold F to block the king's punch" | One blow blocked or dodged |
+| Awaken | "Press G to awaken" | Awake; the bar is a gift |
+| Awakened | "Press 2 to use ...": one skill of the second kit, what they'll want again | It was done |
 
-Then "That's <name>.", and out into the town beside the first partner; after a repeat, back to where one was.
+Then "You've finished the tutorial!", and out into the town beside the first partner; after a repeat, back to where one was.
 
 - **It follows the data** (`Core/LessonPlan`): slots, R, first combo, reach and counter decide the steps, where the king stands and what he does. What the numbers can't say stands under `Lesson` in the character's file (HOW_TO_BUILD_A_CHARACTER.md, section 3).
 - **The king behaves** (`Modes/LessonKing`): he stands near for a grab and far for a pull, blocks against what breaks a block, strikes at a counter, runs into what lies on the floor, and hops back to his place.
-- **The light** (`Core/LessonCue`): the key in the strip, the skill on the bar and the round button on a phone are brass or white while they are to be pressed, and dull while there is nothing to do. A second press lights up 0.22 s before its time, or nobody could be quick enough.
-- **Help:** after 5 s the strip says more. After two tries that came to nothing, or 11 s, a clockwork double shows it once (`Modes/LessonDouble`). It plays by the same plan, light and judgement as the learner, so what it can do can be done. After that the move alone will do, without the second press at the right moment; and after 12 s more it goes on with "That comes with time."
-- **Skip** ends this step (N, D-pad right), **Skip all** everything (Y, D-pad left). Both always work, also in the middle of the awakening.
+- **One prompt** (`Screens/Lesson`, texts `Shared/LessonText` and `Words.Lesson`): below the fighters, where one looks anyway, a large red picture of the button (`Kit/BigKey`) and one sentence with what to press. Under it at most one smaller line. Draft 10 had a strip at the upper edge with what the move was good for and a small yellow key; the first person who played it didn't know that he was to press something.
+- **The same button on the bar** is red, larger, and has a frame and an arrow (`Shared/Beacon`); the others are dark, and time, purse, tasks and toasts wait. Exactly one thing asks to be pressed (`ComboCoach.Lit`). The camera sits 2.5 studs lower meanwhile, so that the prompt stands under the feet of the fighters and not over them.
+- **When** (`Core/LessonCue`): while there is nothing to press the key is pale. "Press 3 again now!" takes the whole prompt 0.22 s before its time, or nobody could be quick enough. What is held fills a frame around the key, then "Let go of 2 now!".
+- **It answers.** What worked turns the prompt green ("Nice!"). What didn't gets its reason (`Modes/LessonTry`) in the second line: "You were too far away. Walk closer and press 1 again." After two such tries, or 14 s, a clockwork double shows it once (`Modes/LessonDouble`): "Watch how it's done, then try it yourself." It plays by the same plan, light and judgement as the learner, so what it can do can be done. After that the move alone will do, without the second press at the right moment; and after 14 s more it goes on.
+- **How it talks:** like the tutorials people know. "You", the name of the button, the name of the move, whole sentences. No riddles, no jokes, nobody called "them" before it is clear who that is. `tests/specs/lesson.spec.luau` checks every sentence of every character on every device.
+- **Skip this step** (N, D-pad right), **End the tutorial** (Y, D-pad left). Both always work, also in the middle of the awakening.
 - **Nobody disturbs it, and it is in nobody's way:** every learner has a board of their own, in the colours of the character, far behind the duel boards (`World/LessonBoards`), in an arena of its own. Any number learn at once. A fight with a player has to be over before one starts, a fight with clockwork doesn't. Whoever falls off, or is knocked out, stands there again at the same step; that isn't a K.O. Whoever leaves the game takes board, king and double with them.
 - No cooldowns while it lasts. Nothing in it counts for titles, ranks or first steps. The domain stays shut: it would take both of them away.
 - **150 Pawns and a badge, once**, for the first lesson in which somebody has done at least half of the steps themselves. Skipping through it pays nothing.
@@ -184,16 +187,17 @@ When it starts, `ScreensSystem` switches off Roblox's player list, health bar, b
 | Toasts | events, not over the title | Pawns, XP, level, title, badge, secret. At most two at once, right edge |
 | KnockoutCard | KnockedOut | Section 4 |
 | Characters | menu, card, bust | Section 3 |
-| Menu | M / D-pad left | Tiles: Fight on, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
+| Menu | M / D-pad left | Tiles: Keep fighting, Players, Characters, Moves, Tasks, Titles, Shop, Boards, Settings, Lesson, Private server (owner only) |
 | Moves | menu, Bays | Every move of everybody with its numbers, straight from the character files; combos as rows of signs; labels explained; statuses |
 | ComboTry | "Try it" beside a combo, in a bay | The combo as a strip: what comes next has a brass frame, what landed is green, and it says at which step it broke |
 | Players | Tab, menu | Everybody: rank, name, title, character, K.O.s, streak, rating. Row: Duel, Watch, Mute duel requests |
-| DuelCard | request | Shake hands / Not now |
+| DuelCard | request | Accept / Not now |
 | DuelHud | duel | Two health bars at the top, score as squares, big clock, countdown |
 | DuelResult | end | Section 6 |
 | Watch | Watching | Name, vitals small, next/previous, Back in |
 | Training | board in the bay, menu | Section 7. FrameBar: the last two moves as strips of wind-up, hits and recovery, and who is free first |
-| Lesson | tutorial | One sentence, the key that is wanted now, progress in squares, skip this step, skip all; the one-line offer |
+| Lesson | tutorial | The prompt: the button that is wanted now and one sentence; skip this step, end the tutorial |
+| LessonOffer | the lesson of somebody new to you | The one-line offer |
 | Coach | the first fights with a character | Section 8: its first combo, and what to press now |
 | Combo | two hits and more | Hits and damage on the right; the big word for a combo that landed |
 | Tasks, Titles, Boards | menu | Lists |
@@ -217,20 +221,30 @@ Nothing may need a mouse: with a gamepad alone every screen can be opened, used 
 
 ## 12. Words
 
+**We write the way the tutorials of other games speak:** whole, connected sentences that a twelve-year-old understands the first time. First what something does, then when to use it or how to get out of it. "Dash forward and hit your opponent seven times. You can keep punching afterwards." No rows of clipped fragments ("Hits twice. Press on the flash."), no riddles, and no story in place of an explanation. Jokes have their own places: emotes, the names of titles, what a character calls out, the chat in a domain, posters.
+
+Who reads is "you", the other one is "your opponent", or "they"; "he", "she" and "it" are only the king, the cow and the queen one sends. The same thing has the same word everywhere:
+
 | We say | not |
 |---|---|
-| K.O., "got you" | kill, killed, dead |
-| Eval, the tall bar; full = MAX (M1 is a punch to everybody but a chess player) | ultimate, energy |
-| Awaken | transform |
-| "Set the board." | any call from an anime |
-| Domain only in code and docs; in the game "the inside", or its name | domain expansion |
-| Chess clock, escape | evasive |
+| K.O., "knocked out" | kill, killed, dead |
+| your opponent | them, him, somebody, whoever |
+| Press 3 again, hold R, let go of R (Kit/KeyCap puts in the button of the device) | press again, when the button is known |
+| your awakening bar | Eval, the tall bar, meter, ultimate |
+| Awaken | transform; any call from an anime |
+| Domain | domain expansion; the inside |
+| stunned; "so you can keep punching afterwards" | held, kept |
+| can be blocked, can't be blocked, breaks blocks | goes through, no block helps |
+| lying on the floor, knocked down | down |
+| combo, "four punches in a row" | string, M1 string |
+| your clock; "dash to get up" | evasive |
+| practice partner | sparring partner, clockwork |
 | Pawns | cash, coins |
-| Lesson | tutorial |
-| Again, Get even | respawn |
-| Shake hands | accept |
+| Tutorial | lesson |
+| Fight again, Get revenge | respawn |
+| Accept | shake hands (that is an emote) |
 
-Buttons are verbs in sentence case. Numbers as digits. No exclamation mark except where a character speaks or a badge does. Errors say what you can do. All text in English for now, collected in data files and `Screens/Words.luau` so that it can be translated.
+Buttons are verbs in sentence case. Numbers as digits. Exclamation marks are rare. Errors say what you can do. All text in English for now, collected in data files and `Screens/Words.luau` so that it can be translated.
 
 ## 13. Between client and server
 
@@ -248,7 +262,7 @@ Buttons are verbs in sentence case. Numbers as digits. No exclamation mark excep
 | Duel, Requests | Section 6; Duel also has OpponentName, Board, Round, Rated, SuddenDeath, Partner. Requests: incoming, oldest first, with Character and Rating |
 | Muted | User ids whose requests I don't want to hear, for this visit |
 | Training | InBay, Mine (I set this Bay), Dummy, Difficulty, Character, Options, TogetherWith and Together (practising with another player) |
-| Tutorial | Character, Step (names of `Core/LessonPlan`, "Over" for the last line), Index, Of, Progress, Goal, King (his fighter id), Help (at it for a while), Watch (it is being shown), Done, GaveUp; nil when not running |
+| Tutorial | Character, Step (names of `Core/LessonPlan`, "Over" for the last line), Index, Of, Progress, Goal, King (his fighter id), Why (the last try came to nothing: Far, Aside, Missed, Again, Early, Back, LetGo, Late, Order), Watch (it is being shown), Done, GaveUp; nil when not running |
 | Tasks | Today's three |
 | Boards | `Knockouts`, `Streak`, `Rating`: up to 50 lines each |
 | Watching | Fighter id |
@@ -316,6 +330,6 @@ Toast kinds: `Rewards` {Pawns, Xp, Reason}, `Level` {Level}, `Title` {Character?
 
 ## 16. How it's checked
 
-1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune. `tests/live/modes_*.live.luau`: `town`, `duel`, `around` (choosing, watching, practice, shop), `safe` (saving, purchases, outages, lying clients), `client` (three real clients, 200 ms away), `crowd` (2, 6, 12 and 20 people who do everything at once, leave and come back; after every second nobody may be stuck, doubled or left over). The lesson: `lesson` (a real client at 100 ms, every character, whose fingers follow nothing but the strip), `lesson_double` (the double can do every step of everybody), `lesson_around` (skipping at every step, several at once, falling, leaving, the reward, the offer).
+1. **Machine:** profile (load, lock, reconcile, erase), duel run-through with two fake players including leaving at every stage, each Ask with wrong values and at the wrong time, tasks and titles counted once, rating formula, payout limits. Pure parts in Lune. `tests/live/modes_*.live.luau`: `town`, `duel`, `around` (choosing, watching, practice, shop), `safe` (saving, purchases, outages, lying clients), `client` (three real clients, 200 ms away), `crowd` (2, 6, 12 and 20 people who do everything at once, leave and come back; after every second nobody may be stuck, doubled or left over). The lesson: `lesson` (a real client at 100 ms, every character, whose fingers follow nothing but the prompt), `lesson_double` (the double can do every step of everybody), `lesson_around` (skipping at every step, several at once, falling, leaving, the reward, the offer).
 2. **Viewer:** every screen at 1280×720, 844×390, 390×844, 1024×768 and 1920×1080 with the longest names and in the setting for colour blindness; no overlap, nothing under 48 px on touch, everything reachable by gamepad focus.
 3. **By a person in Studio:** the first five minutes as a stranger; a duel with a friend; buying with test products as soon as ids exist.

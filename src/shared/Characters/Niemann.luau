@@ -8,19 +8,19 @@ return Types.character({
 	Order = 6,
 	Name = { Parody = "Wild Card", Real = "Hans Niemann" },
 	Role = "Showman",
-	Tagline = "Lost three in a row. Still first.",
-	Plays = "Bounces things, sends hits back.",
+	Tagline = "I lost three in a row, and I'm still first.",
+	Plays = "Bounce shots off walls and send hits back.",
 	Difficulty = 3,
 	Health = 100,
 	Colors = { Main = { 255, 206, 84 }, Accent = { 190, 70, 120 }, Ink = { 24, 16, 52 } },
 	Meter = "Eval",
 	SecondJump = {
 		Name = "Somersault",
-		Hint = "Jump again in the air: over his own spotlight, arms open at the end.",
+		Hint = "Press jump again in the air and you turn a somersault over your own spotlight.",
 	},
 	Passive = {
 		Name = "Wild Card",
-		Hint = "Draws a card when he appears and after every K.O. Five different cards, and each comes up once before any comes back.",
+		Hint = "You draw a card when you appear and after every K.O. Each of the five cards helps you in a different way: speed, damage, shorter cooldowns, more health or healing when you hit.",
 		Params = {
 			Cards = {
 				{ Id = "Entrance", Name = "Big Entrance", Speed = 1.1 },
@@ -35,7 +35,7 @@ return Types.character({
 	Special = "NoComment",
 	Awakening = {
 		Name = "Still Leading",
-		Hint = "Three lost and still first. He heals until the applause runs out, and every blow puts out lamps behind him.",
+		Hint = "You heal a little all the time and get four new skills. Twelve lamps light up behind you and go out as you take damage. When the last one is out, your awakening is over.",
 		Slots = { "RapidPawns", "CurtainCall", "Louder", "Rollercoaster" },
 		Special = "Swagger",
 		Seconds = 30,
@@ -51,7 +51,7 @@ return Types.character({
 	Domain = {
 		Id = "StarsAligned",
 		Name = "All the Stars Aligned",
-		Hint = "Four rounds. Landing two different skills wins him one, and the show. Stopping two of them wins it for you. Even four lost pay him a little.",
+		Hint = "You have four rounds. Land two different skills in one round and you win the show. Your opponents win a round if they stop two of your skills by blocking, parrying or interrupting them.",
 		Seconds = 40,
 		Params = {
 			Rounds = 4,
@@ -63,19 +63,19 @@ return Types.character({
 	Lesson = {
 		Awakened = "Rollercoaster",
 		Moves = {
-			FlickedPawn = { Say = "Hits them from far away. It bounces off walls." },
-			FoldingBoards = { Say = "Look at them, and two boards clap shut on them." },
-			SpeaksForItself = { Say = "Tap them and walk away. The hit comes later." },
-			GrandEntrance = { Say = "Far away? Fly over there with a kick." },
-			NoComment = { Say = "Press it just before they hit you. They hit themselves." },
-			Rollercoaster = { Say = "Ride a roller coaster right over them." },
+			FlickedPawn = { Say = "You'll flick a pawn that hits from far away and bounces off walls." },
+			FoldingBoards = { Say = "Two boards will clap shut on the opponent you are looking at." },
+			SpeaksForItself = { Say = "You'll tap your opponent, and the real hit follows a moment later." },
+			GrandEntrance = { Say = "You'll fly across the board and kick your opponent." },
+			NoComment = { Say = "If your opponent hits you while you hold up the board, they get hit instead." },
+			Rollercoaster = { Say = "You'll ride a roller coaster straight over your opponent." },
 		},
 	},
 	Moves = {
 		FlickedPawn = {
 			Name = "Flicked Pawn",
-			Does = "Bouncing shot",
-			Hint = "A pawn off the thumb. Bounces off walls three times. Far away it stuns, up close it knocks down.",
+			Does = "A shot that bounces off walls",
+			Hint = "Flick a pawn that bounces off walls up to three times. From far away it stuns your opponent, and from close up it knocks them down. It can be blocked.",
 			Kind = "FlickedPawn",
 			Startup = 14,
 			Active = 1,
@@ -96,8 +96,8 @@ return Types.character({
 		},
 		FoldingBoards = {
 			Name = "Folding Boards",
-			Does = "Boards shut on them from afar",
-			Hint = "Two boards clap shut on someone. Miss, and they stay standing: bounce a pawn off them, or yourself.",
+			Does = "Two boards shut on an opponent",
+			Hint = "Two boards clap together around an opponent up to 25 studs away. If they miss, they stay standing, and your pawns bounce off them. They can be blocked.",
 			Kind = "FoldingBoards",
 			Startup = 20,
 			Active = 6,
@@ -126,8 +126,8 @@ return Types.character({
 		},
 		SpeaksForItself = {
 			Name = "Speaks for Itself",
-			Does = "A tap that hits later",
-			Hint = "One finger, one tap. He walks away. The hit arrives a moment later. Don't attack meanwhile and it is worse.",
+			Does = "A touch that hits later",
+			Hint = "Touch your opponent, and the real hit comes a moment later. It does 3 more damage if you don't attack until then. It can't be blocked, so they have to dodge at the right moment.",
 			Kind = "SpeaksForItself",
 			Startup = 22,
 			Active = 4,
@@ -150,7 +150,7 @@ return Types.character({
 		},
 		MicDrop = {
 			Name = "Mic Drop",
-			Hint = "In the air: feet first onto the stage. The higher, the harder.",
+			Hint = "Drop onto the floor feet first. It does more damage if you fall from high up, and it also hits opponents who are lying down.",
 			Kind = "MicDrop",
 			Startup = 12,
 			Active = 6,
@@ -171,8 +171,8 @@ return Types.character({
 		},
 		GrandEntrance = {
 			Name = "Grand Entrance",
-			Does = "Flying kick",
-			Hint = "A flying kick. Through your own Folding Boards it is a much better one.",
+			Does = "Long flying kick",
+			Hint = "Fly forward with a kick that reaches 30 studs. If you kick through your own Folding Boards, it does 7 more damage and breaks blocks.",
 			Kind = "GrandEntrance",
 			Startup = 14,
 			Active = 14,
@@ -196,8 +196,8 @@ return Types.character({
 		},
 		NoComment = {
 			Name = "No Comment",
-			Does = "Counter, sends shots back",
-			Hint = "Holds up a board for 0.6 seconds. Whatever hits it is sent back where it came from.",
+			Does = "Counter that returns shots",
+			Hint = "Hold up a board for 0.6 seconds. If an opponent hits it, you hit them back, and shots fly back to whoever fired them. It doesn't stop grabs.",
 			Kind = "Counter",
 			Startup = 4,
 			Active = 36,
@@ -210,7 +210,7 @@ return Types.character({
 		},
 		NextQuestion = {
 			Name = "Next Question",
-			Hint = "The answer, with the flat of the board.",
+			Hint = "You answer with the flat side of the board. This hit can't be blocked.",
 			Kind = "Strike",
 			Startup = 6,
 			Active = 4,
@@ -231,7 +231,7 @@ return Types.character({
 		RapidPawns = {
 			Name = "Rapid Fire",
 			Does = "Five bouncing shots",
-			Hint = "Five pawns. They all bounce. Good luck to everyone.",
+			Hint = "Flick five pawns one after the other. They all bounce off walls, so they are hard to avoid in narrow places. They can be blocked.",
 			Kind = "FlickedPawn",
 			Startup = 12,
 			Active = 25,
@@ -252,8 +252,8 @@ return Types.character({
 		},
 		CurtainCall = {
 			Name = "Curtain Call",
-			Does = "A box shuts around them",
-			Hint = "Four boards shut around them like a box, and the box takes a bow.",
+			Does = "Shut an opponent in a box",
+			Hint = "Four boards close around an opponent up to 35 studs away and then throw them into the air. It can be blocked.",
 			Kind = "CurtainCall",
 			Startup = 20,
 			Active = 30,
@@ -283,8 +283,8 @@ return Types.character({
 		},
 		Louder = {
 			Name = "Louder",
-			Does = "The tap, for everybody near",
-			Hint = "The same tap, with the speakers on. Everyone around them feels it.",
+			Does = "A touch that hits everyone near",
+			Hint = "Touch your opponent, and the real hit comes a moment later. It also hurts everyone within 14 studs of them. It can't be blocked, so they have to dodge at the right moment.",
 			Kind = "SpeaksForItself",
 			Cut = true,
 			Startup = 20,
@@ -320,8 +320,8 @@ return Types.character({
 		},
 		Rollercoaster = {
 			Name = "Rollercoaster",
-			Does = "You ride, they are run over",
-			Hint = "The car from the show, on the street. Climbs, stops, and then it doesn't.",
+			Does = "Run people over in a car",
+			Hint = "Ride up in a rollercoaster car and race down over everyone in front of you. You can steer a little, and hits don't stop you on the way down. It can be blocked.",
 			Kind = "Rollercoaster",
 			Startup = 24,
 			Active = 32,
@@ -351,8 +351,8 @@ return Types.character({
 		},
 		Swagger = {
 			Name = "Swagger",
-			Does = "Next two skills are faster",
-			Hint = "Three steps with nowhere to be. Your next two skills come out 25% faster.",
+			Does = "Make your next skills faster",
+			Hint = "Take three slow steps. If nobody stops you, your next two skills start 25% faster. Use them within 6 seconds.",
 			Kind = "Swagger",
 			Startup = 4,
 			Active = 40,
@@ -363,7 +363,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "All the Stars Aligned",
-			Hint = "Awakened, press G again. Win a round and the applause starts over.",
+			Hint = "Press G again while you are awakened and an opponent is close to you. If you win a round, you get more time and heal faster.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -416,15 +416,25 @@ return Types.character({
 		Pigeon = "Look at that walk. That's my walk.",
 	},
 	Emotes = {
-		{ Id = "MicTap", Name = "Is This On", Hint = "Tap, tap. Then he says nothing." },
-		{ Id = "Bow", Name = "Long Bow", Hint = "Longer than the applause." },
-		{ Id = "SignAutograph", Name = "Autograph", Hint = "Signs the air. Hands it to you." },
-		{ Id = "CollarFlick", Name = "Collar Flick", Hint = "Dust. Not anymore." },
+		{ Id = "MicTap", Name = "Is This On", Hint = "You tap the microphone twice and then say nothing at all." },
+		{ Id = "Bow", Name = "Long Bow", Hint = "You take a bow that lasts longer than the applause." },
+		{ Id = "SignAutograph", Name = "Autograph", Hint = "You sign the air and hand out the autograph." },
+		{ Id = "CollarFlick", Name = "Collar Flick", Hint = "You flick a bit of dust off your collar." },
 	},
 	Titles = {
-		{ Id = "WildCard", Name = "Wild Card", Task = "Win a K.O. with each of the five cards", Goal = 5 },
-		{ Id = "StillLeading", Name = "Still Leading", Task = "Lose three rounds and win the fourth", Goal = 1 },
-		{ Id = "Speaks", Name = "Speaks for Itself", Task = "Land the tap 100 times and never look back", Goal = 100 },
+		{ Id = "WildCard", Name = "Wild Card", Task = "Get a K.O. with each of the five cards", Goal = 5 },
+		{
+			Id = "StillLeading",
+			Name = "Still Leading",
+			Task = "Lose three rounds of your show and win the fourth",
+			Goal = 1,
+		},
+		{
+			Id = "Speaks",
+			Name = "Speaks for Itself",
+			Task = "Land Speaks for Itself 100 times without attacking before it hits",
+			Goal = 100,
+		},
 		{ Id = "Encore", Name = "Encore", Task = "Win your show twice in a row", Goal = 1 },
 	},
 	Sparring = {

@@ -51,39 +51,39 @@ one wants a second press, which one swaps. That comes before any order that woul
 
 - **One idea per button.** What needs a paragraph goes, or waits for the awakening.
 - **One large picture per move** that shows what it did: a rook on a chain, a king that explodes, two people who have changed places.
-- **Each button says what it is for in at most thirty letters** (`Does` in the data), each character in forty (`Plays`). The character select, the
+- **Each button says what it is for in at most 33 letters** (`Does` in the data), each character in 46 (`Plays`). The character select, the
   move list and the table below show the same words.
 
 <!-- numbers -->
 |  | How it plays | 1 | 2 | 3 | 4 | R |
 |---|---|---|---|---|---|---|
-| **Rookie Coach** | Rushes in, punches, grabs. Time the 3. | Rush, keeps your punches | Grab. Misses? He throws it | Hits twice. Press on the flash | Counter | Cancels your own move |
-| **Knight Visitor** | Summons fight for him. | Swarm runs at them | Knight jumps and blows up | Pulls them to you | Knight fights beside you | Sink away, come up behind |
-| **Bored King** | Slow and heavy. Walks through hits. | Shockwave along the ground | Quick grab, can't be blocked | Long charge, up and down | Flurry, keeps your punches | Hold: next skill gets bigger |
-| **Quick Draw** | Teleports, kicks, never stands still. | Pulls them in, kicks them up | Thrown king that blows up | Barrage, hold it on them | Two kicks, keeps your punches | Teleport beside your target |
-| **Cold Warrior** | Two weapons. Swap to go on hitting. | Straight lunge / Pulls them in, kicks them away | Two crossing cuts / Long slam, breaks blocks | Thrown spear. Press: go there | Comes out behind them | Changes your weapon |
-| **Wild Card** | Bounces things, sends hits back. | Bouncing shot | Boards shut on them from afar | A tap that hits later | Flying kick | Counter, sends shots back |
-| **Crown Taker** | Swings on cords, cuts from behind. | Charges in, keeps punches | Charge through blocks, walls | Pull yourself there, or swing | Fake dive, comes from behind | Spinning cut, best from behind |
-| **Night Magician** | Leaves pieces around, calls them back. | Throws a piece behind them | Hippo from below, pulls in | Swap places with a piece | Holds whoever looks at you | All your pieces fly home |
-| **Queen Sisters** | Two sisters. A clap swaps places. | Three quick punches / All cards at once, close | Big slow blast around her / Blow. Press again: a grab | Three waves of sound / Cards that go off later | Thrown queen, very hard | Swap places with them |
-| **Quiet Prodigy** | Sees it coming. Hits where you'll be. | Three blasts in a line | Hold to count, then hit | Counter | King walks, you follow | Marks them: three moves left |
-| **The Pigeon** | Pecks, struts, makes a mess. | Five pecks, keeps punches | Wing all round, pieces fly | Crumbs: runners fall over | Flies up, comes down on them | Walk through hits |
-| **Cow and Company** | Has a cow. Rides it. | The cow runs them over / Mounted: long charge | Pushes everybody away | Knights jump at both sides | Heals you while it stands | Ride the cow |
+| **Rookie Coach** | Charge in, punch a lot and grab blockers. | Dash in with seven quick hits | Grab and slam, or throw a rook | Two hits, or more if you time it | Counter: kick whoever hits you | Cancel your own attack |
+| **Knight Visitor** | Let knights and pawns fight for you. | Send six pawns at an opponent | A knight jumps and explodes | Pull an opponent to you | A knight fights beside you | Sink down and come up behind |
+| **Bored King** | Hit slowly but hard, and walk through hits. | Shockwave along the floor | Quick grab | Long walk that runs people over | Four quick hits in a row | Hold to charge your next skill |
+| **Quick Draw** | Teleport around and kick very fast. | Pull an opponent in and kick them | Throw a king that explodes | 52 hits in about a second | Two kicks with a short pause | Teleport next to an opponent |
+| **Cold Warrior** | Switch between a fast blade and a long chain. | Straight lunge with the blade / Pull in with the chain and kick | Two wide cuts with the blade / Slam the chain through a block | Throw a spear and follow it | Come out behind your opponent | Change your weapon |
+| **Wild Card** | Bounce shots off walls and send hits back. | A shot that bounces off walls | Two boards shut on an opponent | A touch that hits later | Long flying kick | Counter that returns shots |
+| **Crown Taker** | Swing on cords and attack from behind. | Pull yourself in and cut twice | Charge through blocks and walls | Pull yourself somewhere, or swing | Trick opponents who block | Spinning cut, best from behind |
+| **Night Magician** | Leave pieces behind and call them back. | Throw a piece behind them | A hippo throws them to you | Swap places with a piece | Stun everyone who looks at you | All your pieces fly back to you |
+| **Queen Sisters** | Play two sisters and swap between them. | Three quick punches / Throw all cards up close | Slow blast around you / Slow hit, or a grab | Three waves of sound / Cards that explode later | Throw a giant queen | Swap places and change sister |
+| **Quiet Prodigy** | Guess the next move and hit there first. | Three blasts in a line | Hold to count, let go to hit | Counter: hit back at once | Send a king ahead and follow him | Three actions, then an explosion |
+| **The Pigeon** | Peck, fly and make a mess on the floor. | Five quick pecks | Swing a wing and throw pieces | Crumbs that make people slip | Fly up and dive down | Walk through attacks |
+| **Cow and Company** | Ride a cow and let her fight for you. | The cow runs people over / Long charge | Push everyone away from you | Knights hit on both sides | Put down milk that heals you | Ride the cow |
 
 | Awakened | 1 | 2 | 3 | 4 | R |
 |---|---|---|---|---|---|
-| **Rookie Coach** | Long-range barrage | Huge throw, hits twice | Long rush, holds them | Shot through everybody | Cancels your own move |
-| **Knight Visitor** | Giant king stamps | Giant king swings | Giant king throws you | Swap places with the king | Sink away, come up behind |
-| **Bored King** | Shockwave in every direction | Five blows down a line | Crosses the board and lifts | They mustn't do anything | Hold: next skill gets bigger |
-| **Quick Draw** | Huge throw, you steer it | Hits from every side | One huge beam of arrows | Away, and the ghost blows up | Teleport beside your target |
-| **Cold Warrior** | Three lunges in a row | Breaks walls and blocks | Spinning cuts, mixes up keys | Invisible for a moment | Changes your weapon |
-| **Wild Card** | Five bouncing shots | A box shuts around them | The tap, for everybody near | You ride, they are run over | Next two skills are faster |
-| **Crown Taker** | Six cuts from six sides | Long charge, you steer it | Pull four to you, or swing | Whoever moves is caught | Spinning cuts all round |
-| **Night Magician** | Huge throw, comes back | Three hippos in a line | Gone. The cape blows up | Holds all who look | A ring of pieces flies home |
-| **Queen Sisters** | Both sisters at once | Throws her sister | Four rings, jump them | Two thrown queens | Swap places with them |
-| **Quiet Prodigy** | Blasts where they will be | Hold to count to seven | Counter that hits everybody | Huge king, you follow | Marks everybody near |
-| **The Pigeon** | The flock eats there | Both wings, breaks blocks | Thrown roll, the flock follows | The whole flock comes down | Walk over people |
-| **Cow and Company** | Seven cows in a row | Three rings, breaks blocks | Knights from four sides | Wave of milk, heals you | The cow falls on them |
+| **Rookie Coach** | A long storm of messages | Throw one rook and drop another | Long run that holds your opponent | Step aside and shoot a bishop | Cancel your own attack |
+| **Knight Visitor** | The king jumps on your opponent | The king swings his cross | The king throws you | Swap places with the king | Sink down and come up behind |
+| **Bored King** | Shockwave all around you | Five blows in a straight line | Long run that ends in a grab | Opponents pay for every action | Hold to charge your next skill |
+| **Quick Draw** | Throw a big king and steer it | Hits from every side | A huge beam of arrows | Teleport away and leave a bomb | Teleport next to an opponent |
+| **Cold Warrior** | Up to three lunges in a row | Break through walls and blocks | Spin and mix up their skills | Turn invisible for a moment | Change your weapon |
+| **Wild Card** | Five bouncing shots | Shut an opponent in a box | A touch that hits everyone near | Run people over in a car | Make your next skills faster |
+| **Crown Taker** | Six cuts from six sides | Long charge that you can steer | Pull in four people, or swing | A trap for everyone who moves | Three spinning cuts all around |
+| **Night Magician** | Throw a huge queen | Three hippos in a line | Teleport and leave a bomb | Stun all who look, on all sides | A ring of pieces flies to you |
+| **Queen Sisters** | Attack from two sides at once | Throw your sister | Four rings to jump over | Throw two giant queens | Swap places and change sister |
+| **Quiet Prodigy** | Blasts where they are going | Hold to count up to seven | Counter that hits everyone near | Send a huge king and follow him | Three lights over everyone near |
+| **The Pigeon** | The flock attacks in front of you | Break blocks with both wings | Throw bread to the flock | The whole flock dives down | Walk over your opponents |
+| **Cow and Company** | Seven cows run side by side | Three rings, each one wider | Knights hit on four sides | A wave of milk that heals you | The cow lands on your opponent |
 <!-- /numbers -->
 
 ## 3. Rules of the fight

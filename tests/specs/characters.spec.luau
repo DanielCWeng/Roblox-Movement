@@ -7,6 +7,8 @@ local MOVE = "Name Tag Does Hint Kind Startup Active Recovery Cooldown Hit Hits 
 	.. " Whole Again Hold Loose With Chain Cost Labels Finisher Counter Family Params Cut"
 local HIT = "Damage At Stun Stop Guard Launch Push Down Shape Blockable Parryable BreaksGuard Unescapable Grounded"
 	.. " NonLethal Status Shake Badge"
+-- Letters. Does has to fit beside the numbers on a phone held sideways (Screens/Shared/MoveRows).
+local LONGEST = { Plays = 46, Does = 33, Hint = 240 }
 local CHARACTER = "Id Order Name Role Tagline Plays Difficulty Health Walk Sprint Scale Colors Meter Passive SecondJump M1 Styles Beside Slots Special Awakening Outfits"
 	.. " Domain Ultimate Moves Scenes Lines Meets Emotes Titles Sparring Lesson"
 local FAMILIES = "Melee Projectile Grab Area Summon Domain"
@@ -95,7 +97,10 @@ return function(T)
 				end
 			end)
 			T.it("says in a few words how they play and what every button is for", function()
-				T.truthy(#character.Plays >= 10 and #character.Plays <= 40, `Plays is {#character.Plays} letters`)
+				T.truthy(
+					#character.Plays >= 10 and #character.Plays <= LONGEST.Plays,
+					`Plays is {#character.Plays} letters`
+				)
 				local lists =
 					{ character.Slots, character.Awakening.Slots, { character.Special, character.Awakening.Special } }
 				for _, style in character.Styles or {} do
@@ -104,7 +109,24 @@ return function(T)
 				for _, list in lists do
 					for _, name in list do
 						local does = moves[name].Does
-						T.truthy(does and #does >= 6 and #does <= 30, `{name}: Does is {does}`)
+						T.truthy(does and #does >= 6 and #does <= LONGEST.Does, `{name}: Does is {does}`)
+					end
+				end
+			end)
+			T.it("names the right key in the text of a skill", function()
+				local styles = { { Slots = character.Slots }, { Slots = character.Awakening.Slots } }
+				for _, style in character.Styles or {} do
+					table.insert(styles, style)
+				end
+				for _, style in styles do
+					for slot, name in style.Slots do
+						for _, before in { "[Pp]ress", "[Hh]old", "[Tt]ap", "[Ll]et go of" } do
+							for key in string.gmatch(moves[name].Hint, `{before} (%d)%f[%D]`) do
+								-- Another skill may be named if it is pressed during this one.
+								local during = moves[name].With and moves[name].With[`Skill{key}`]
+								T.truthy(tonumber(key) == slot or during, `{name} is on {slot}, its text says {key}`)
+							end
+						end
 					end
 				end
 			end)
@@ -112,7 +134,7 @@ return function(T)
 				for name, move in moves do
 					onlyFields(name, move, MOVE)
 					T.truthy(move.Startup >= 0 and move.Active >= 1 and move.Recovery >= 0, name)
-					T.truthy(#move.Hint > 10 and #move.Hint <= 130, `{name}: hint is {#move.Hint} letters`)
+					T.truthy(#move.Hint > 10 and #move.Hint <= LONGEST.Hint, `{name}: hint is {#move.Hint} letters`)
 					T.truthy(not (move.Hit and move.Hits), `{name} has both Hit and Hits`)
 					T.truthy(move.Family == nil or words(FAMILIES)[move.Family], `{name} family`)
 					for _, label in move.Labels or {} do

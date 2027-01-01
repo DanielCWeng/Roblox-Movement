@@ -19,7 +19,7 @@ return {
 			for player in Sessions.all() do
 				local count = Net.refusedCount(player)
 				if count - (before[player] or 0) >= RULES.KickAfterRefused then
-					player:Kick("Your game sent us thousands of messages that make no sense. Join again.")
+					player:Kick("Your game sent too many wrong messages to the server. Please join again.")
 				end
 				before[player] = count
 			end

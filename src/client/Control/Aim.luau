@@ -116,7 +116,7 @@ end
 
 -- What is in the middle of the screen. Never the own body, and nothing between the camera and it.
 function Aim.point(): Vector3
-	local camera, own = Camera.own(), Own.Body
+	local camera, own = Camera.sight(), Own.Body
 	if not own then
 		return camera.Position + camera.LookVector * SIGHT
 	end

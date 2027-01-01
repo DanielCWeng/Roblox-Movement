@@ -83,7 +83,7 @@ local function learn(session: Session, id: string)
 		return
 	elseif not mayLeave(session) then
 		if not Lesson.of(player) and not starting[player] then
-			Publish.refuse(player, "Not in the middle of a fight.")
+			Publish.refuse(player, "You can't start the tutorial during a fight.")
 		end
 		return
 	end

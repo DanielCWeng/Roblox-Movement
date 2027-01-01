@@ -307,7 +307,8 @@ end
 function Tools.Here(cast: Cast): CFrame
 	local root, run = cast.Fighter.Root, runs[cast]
 	local look = if run then run.Look else flat(root.CFrame.LookVector, Vector3.zAxis)
-	return CFrame.lookAt(root.Position, root.Position + look)
+	local from = Fighters.strikesFrom(cast.Fighter)
+	return CFrame.lookAt(from, from + look)
 end
 
 function Tools.Muzzle(cast: Cast, offset: Vector3?): CFrame

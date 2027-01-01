@@ -7,8 +7,8 @@ return Types.character({
 	Order = 4,
 	Name = { Parody = "Quick Draw", Real = "Hikaru Nakamura" },
 	Role = "Speed",
-	Tagline = "Already moved. Three times.",
-	Plays = "Teleports, kicks, never stands still.",
+	Tagline = "I've already moved three times.",
+	Plays = "Teleport around and kick very fast.",
 	Difficulty = 5,
 	Health = 92,
 	Walk = 18,
@@ -17,15 +17,15 @@ return Types.character({
 	Meter = "Eval",
 	SecondJump = {
 		Name = "Already Upstairs",
-		Hint = "Jump again in the air: what you see down there is where he was.",
+		Hint = "Press jump again in the air and you are already higher up. Your opponent only sees where you were.",
 	},
 	Passive = {
 		Name = "Time Edge",
-		Hint = "He has already moved: the first punch of an enemy's string misses him. Comes back after 15 seconds.",
+		Hint = "The first punch of an opponent's combo misses you. Then it takes 15 seconds until this works again. Skills still hit you, and so do punches while you are stunned.",
 		Params = { RechargeSeconds = 15, Against = { "M1" }, StepStuds = 3 },
 	},
 	M1 = {
-		Hint = "The fastest hands. Short reach, small damage, first to the punch.",
+		Hint = "Your punches are faster than everyone else's, but they do less damage and don't reach as far.",
 		Hits = {
 			[1] = { Startup = 10, Damage = 3, Stun = 34 },
 			[2] = { Startup = 9, Damage = 3, Stun = 36 },
@@ -38,7 +38,7 @@ return Types.character({
 	Special = "Premove",
 	Awakening = {
 		Name = "Half an Hour Late",
-		Hint = "His clock ran without him. He still has plenty of time, and he can see your moves drawn on the floor.",
+		Hint = "You become faster and get four new skills. You also see your opponents' attacks drawn on the floor before they hit.",
 		Slots = { "KingLaunch", "Hyperbullet", "ArrowStorm", "MouseSlip" },
 		Special = "Premove",
 		Params = { SpeedMultiplier = 1.1, PremoveCooldown = 5, ArrowsShowFrames = 24 },
@@ -46,7 +46,7 @@ return Types.character({
 	Domain = {
 		Id = "OnePlusZero",
 		Name = "One Plus Zero",
-		Hint = "Everyone gets one minute, and it runs fast. Move, or lose your turn.",
+		Hint = "Everyone gets one minute on a chess clock that runs six times as fast. Attacking stops your clock and starts the others. If your clock runs out, you take damage and freeze, so don't stand around.",
 		Seconds = 12,
 		Params = {
 			ClockStart = 60,
@@ -62,19 +62,19 @@ return Types.character({
 	Lesson = {
 		Awakened = "ArrowStorm",
 		Moves = {
-			Takes = { Say = "Far away? Pull them to you and kick them up." },
-			KingToss = { Say = "Throw a king. It blows up where it lands." },
-			BulletBrawl = { Say = "Get close and hit them as fast as you can." },
-			Increment = { Say = "Two quick kicks. Then go on punching." },
-			Premove = { Say = "Look at them, and you are next to them." },
-			ArrowStorm = { Say = "One huge beam of arrows. Look at them and press." },
+			Takes = { Say = "You'll pull your opponent towards you and kick them into the air." },
+			KingToss = { Say = "You'll throw a king that blows up where it lands." },
+			BulletBrawl = { Say = "Stand close to your opponent, and you'll hit them dozens of times." },
+			Increment = { Say = "You'll kick your opponent twice, and you can keep punching afterwards." },
+			Premove = { Say = "Look at your opponent, and you'll teleport right next to them." },
+			ArrowStorm = { Say = "You'll fire a huge beam of arrows in the direction you are looking." },
 		},
 	},
 	Moves = {
 		Takes = {
 			Name = "Takes",
-			Does = "Pulls them in, kicks them up",
-			Hint = "Points at a piece and it is his. Drags them in from 40 studs and kicks them up. Press R now to follow them.",
+			Does = "Pull an opponent in and kick them",
+			Hint = "Look at an opponent up to 40 studs away, pull them to you and kick them into the air. Press R right after the kick to teleport after them. They can block it.",
 			Kind = "Takes",
 			Startup = 16,
 			Active = 20,
@@ -100,8 +100,8 @@ return Types.character({
 		},
 		KingToss = {
 			Name = "King Toss",
-			Does = "Thrown king that blows up",
-			Hint = "Somebody's king, and it goes off where it lands, up to 40 studs away. Press R in the wind-up to go with it.",
+			Does = "Throw a king that explodes",
+			Hint = "Throw a king up to 40 studs far. It explodes where it lands and knocks everyone near it down. It can be blocked.",
 			Kind = "KingLaunch",
 			Startup = 18,
 			Active = 1,
@@ -131,7 +131,7 @@ return Types.character({
 		},
 		TossBehind = {
 			Name = "King Toss, from behind",
-			Hint = "He is behind them already, and so is the king. It goes off in his hand. Costs him his Premove.",
+			Hint = "You teleport behind your opponent and the king explodes in your hand. This also uses up your Premove.",
 			Kind = "TossBehind",
 			Startup = 12,
 			Active = 3,
@@ -153,8 +153,8 @@ return Types.character({
 		},
 		BulletBrawl = {
 			Name = "Bullet Brawl",
-			Does = "Barrage, hold it on them",
-			Hint = "Fifty-two hits in a bit over a second. Hold a block against it and your guard is gone.",
+			Does = "52 hits in about a second",
+			Hint = "Hit your opponent 52 times in a bit more than a second. Keep looking at them so that all the hits land. A fresh block holds, but it is almost used up afterwards.",
 			Kind = "Barrage",
 			Startup = 14,
 			Active = 78,
@@ -179,8 +179,8 @@ return Types.character({
 		},
 		Increment = {
 			Name = "Increment",
-			Does = "Two kicks, keeps your punches",
-			Hint = "A hop, a kick, a beat of nothing, and a kick. Go on punching.",
+			Does = "Two kicks with a short pause",
+			Hint = "Hop forward, kick, wait a moment and kick again. Your opponent is still stunned at the end, so you can keep punching afterwards. It can be blocked.",
 			Kind = "Strike",
 			Startup = 13,
 			Active = 26,
@@ -202,8 +202,8 @@ return Types.character({
 		},
 		Premove = {
 			Name = "Premove",
-			Does = "Teleport beside your target",
-			Hint = "Look at someone: a ghost appears beside them, then you do. Turn the camera to pick the side. Nobody? King Walk.",
+			Does = "Teleport next to an opponent",
+			Hint = "Look at an opponent up to 45 studs away and teleport next to them. Turn the camera to choose the left or the right side. If they are in the air, you kick them down.",
 			Kind = "Premove",
 			Startup = 8,
 			Active = 4,
@@ -223,7 +223,7 @@ return Types.character({
 		},
 		PremoveKick = {
 			Name = "Premove (in the air)",
-			Hint = "They were flying. Now they aren't.",
+			Hint = "Your opponent is in the air, so you appear beside them and kick them down to the floor.",
 			Kind = "Strike",
 			Startup = 6,
 			Active = 4,
@@ -241,7 +241,7 @@ return Types.character({
 		},
 		KingWalk = {
 			Name = "King Walk",
-			Hint = "Three tiny blinks forward, hands in pockets, king first.",
+			Hint = "If you aren't looking at anybody, you teleport forward in three short steps instead.",
 			Kind = "HikaruKingWalk",
 			Startup = 6,
 			Active = 30,
@@ -252,8 +252,8 @@ return Types.character({
 		},
 		ArrowStorm = {
 			Name = "Fifteen Arrows",
-			Does = "One huge beam of arrows",
-			Hint = "He said he wouldn't think much. Fifteen arrows, all in one direction, half a map long. Get off the line.",
+			Does = "A huge beam of arrows",
+			Hint = "Shoot fifteen arrows straight ahead, up to 95 studs far. The line lights up first, so your opponent can step off it or block.",
 			Kind = "ArrowStorm",
 			Startup = 18,
 			Active = 42,
@@ -281,8 +281,8 @@ return Types.character({
 		},
 		KingLaunch = {
 			Name = "King, Launched",
-			Does = "Huge throw, you steer it",
-			Hint = "The big throw. Steer it with the camera. It goes off where it lands.",
+			Does = "Throw a big king and steer it",
+			Hint = "Throw a king that explodes where it lands. Steer it with the camera while it flies, so you can follow an opponent who dashes away. It can be blocked.",
 			Kind = "KingLaunch",
 			Cut = true,
 			Startup = 22,
@@ -314,7 +314,7 @@ return Types.character({
 		Hyperbullet = {
 			Name = "Hyperbullet",
 			Does = "Hits from every side",
-			Hint = "Half a minute for the whole game. He hits from every side at once and ends it with a kick.",
+			Hint = "Disappear and hit your opponent from every side at once. The last kick breaks blocks. Your opponent can dash away early to avoid most of the hits.",
 			Kind = "Hyperbullet",
 			Startup = 16,
 			Active = 72,
@@ -341,8 +341,8 @@ return Types.character({
 		},
 		MouseSlip = {
 			Name = "Mouse Slip",
-			Does = "Away, and the ghost blows up",
-			Hint = "Oops. He is 20 studs over there, and the ghost he left goes off.",
+			Does = "Teleport away and leave a bomb",
+			Hint = "Teleport 20 studs away and leave a ghost behind that explodes. Use it when an opponent is right next to you. They can block the explosion.",
 			Kind = "MouseSlip",
 			Startup = 6,
 			Active = 20,
@@ -364,7 +364,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "One Plus Zero",
-			Hint = "Awakened, press G again.",
+			Hint = "Press G again while you are awakened and an opponent is close to you.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -418,11 +418,19 @@ return Types.character({
 		Pigeon = "Chat, that's a pigeon. Chat. That's just a pigeon.",
 	},
 	Emotes = {
-		{ Id = "Ceiling", Name = "The Ceiling", Hint = "There is a board up there. Only he can see it." },
-		{ Id = "ArrowDoodle", Name = "Just One Arrow", Hint = "It is never just one." },
-		{ Id = "SipTempo", Name = "Sip", Hint = "A can of TEMPO. Lemon." },
-		{ Id = "TwoScreens", Name = "Two Screens", Hint = "He is also winning over there." },
-		{ Id = "KingFlip", Name = "King Flip", Hint = "Flips a king and catches it. Mostly." },
+		{
+			Id = "Ceiling",
+			Name = "The Ceiling",
+			Hint = "You look at a chess board on the ceiling that only you can see.",
+		},
+		{
+			Id = "ArrowDoodle",
+			Name = "Just One Arrow",
+			Hint = "You want to draw just one arrow, but it is never just one.",
+		},
+		{ Id = "SipTempo", Name = "Sip", Hint = "You drink a can of lemon TEMPO." },
+		{ Id = "TwoScreens", Name = "Two Screens", Hint = "You are also winning another game on your second screen." },
+		{ Id = "KingFlip", Name = "King Flip", Hint = "You flip a king and catch it again. Most of the time." },
 	},
 	Titles = {
 		{

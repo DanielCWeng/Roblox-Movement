@@ -4,6 +4,7 @@
 	hangs over it and rises; when it is gone the tile shines once and clicks. Used by the HUD and by the touch buttons.
 ]]
 
+local Beacon = require("./Beacon")
 local Box = require("../Kit/Box")
 local KeyCap = require("../Kit/KeyCap")
 local Lay = require("../Kit/Lay")
@@ -21,7 +22,8 @@ local Words = require("../Words")
 export type SkillTile = {
 	Whole: Frame,
 	show: (SkillTile, character: any, slot: Vitals.Slot?, withLabels: boolean) -> (),
-	cue: (SkillTile, on: boolean) -> (), -- press it now: Shared/ComboCoach
+	cue: (SkillTile, on: boolean) -> (), -- every frame. Press it now: Shared/ComboCoach
+	dim: (SkillTile, on: boolean) -> (), -- it isn't its turn: in a lesson only one button asks for anything
 	mark: (SkillTile, on: boolean) -> (), -- not the skill that usually lies here
 	slideFrom: (SkillTile, way: Vector2, delay: number) -> (), -- its sign comes from another button, that many pixels away
 }
@@ -29,7 +31,8 @@ export type SkillTile = {
 local NAME_HEIGHT = 18
 local SHINE_SECONDS = 0.28
 local SLIDE_SECONDS, HOP = 0.4, 26 -- a sign that changes buttons, and how high it goes over the others
-local CUE_POP = 1.22 -- how far it jumps when it lights up
+local CUE_SIZE = 1.2 -- how much larger it is while it is asked for
+local DIMMED = 0.3 -- how much one still sees of it
 local QUIET_UNDER = 0.4 -- a cooldown shorter than this comes and goes without a shine
 
 local SkillTile = {}
@@ -113,14 +116,23 @@ function SkillTile.new(
 			Parent = face,
 		}, { Make("UITextSizeConstraint", { MinTextSize = 9, MaxTextSize = Look.Tiny + 1 }) })
 		else nil
-	if options.Keyed ~= false then
-		KeyCap.of(options.Button, {
+	local key = if options.Keyed ~= false
+		then KeyCap.of(options.Button, {
 			AnchorPoint = Vector2.new(0.5, 0.5),
 			Position = UDim2.fromOffset(4, 2),
 			ZIndex = 8,
 			Parent = face,
 		})
-	end
+		else nil
+	local veil = Make("Frame", {
+		Name = "Veil",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = "Ebony",
+		BackgroundTransparency = DIMMED,
+		Visible = false,
+		ZIndex = 10,
+		Parent = whole,
+	})
 	local labels = Make("Frame", {
 		Name = "Labels",
 		AnchorPoint = Vector2.new(0.5, 1),
@@ -139,6 +151,9 @@ function SkillTile.new(
 		Seconds = seconds,
 		Shine = shine,
 		LitFrame = lit,
+		Key = key,
+		Veil = veil,
+		Beacon = nil,
 		Cued = false,
 		Marked = false,
 		Scale = Make("UIScale", { Parent = whole }),
@@ -199,17 +214,33 @@ local function shineOnce(self: any)
 end
 
 local function paint(self: any)
-	self.Face.BackgroundColor3 = Theme.color(if self.Cued then "Ivory" elseif self.Marked then "Sky" else "Maple")
+	self.Face.BackgroundColor3 = Theme.color(if self.Cued then "Flag" elseif self.Marked then "Sky" else "Maple")
 end
 
--- The wood turns white and it jumps.
+-- The wood turns red, it grows, and a frame and an arrow say "this one".
 function SkillTile.cue(self: any, on: boolean)
 	if self.Cued ~= on then
 		self.Cued = on
 		paint(self)
 		self.Whole.ZIndex = if on then 5 else 1
-		if on then
-			Motion.pop(self.Scale, CUE_POP)
+		self.Scale.Scale = if on then CUE_SIZE else 1
+		if self.NameLabel then
+			self.NameLabel.TextColor3 = Theme.color(if on then "Ivory" else "Ebony")
+		end
+		if self.Beacon then
+			self.Beacon:remove()
+		end
+		self.Beacon = if on then Beacon.new(self.Whole) else nil
+	elseif self.Beacon then
+		self.Beacon:step()
+	end
+end
+
+function SkillTile.dim(self: any, on: boolean)
+	if self.Veil.Visible ~= on then
+		self.Veil.Visible = on
+		if self.Key then
+			self.Key.Visible = not on
 		end
 	end
 end
@@ -260,7 +291,7 @@ function SkillTile.show(self: any, character: any, slot: Vitals.Slot?, withLabel
 		self.Longest = 0
 	end
 	self.LastReadyIn = left
-	local lit = slot.Lit or self.Cued
+	local lit = slot.Lit and not self.Cued
 	if self.LitFrame.Visible ~= lit then
 		self.LitFrame.Visible = lit
 	end

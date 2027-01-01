@@ -216,7 +216,7 @@ function Profiles.load(player: Player)
 		-- Another server has taken it over. Playing on would mean that everything from now on is lost.
 		if entries[player] == entry and not (ProfileStore :: any).IsClosing then
 			entries[player] = nil
-			player:Kick("Your game goes on in another server. Join again if it doesn't.")
+			player:Kick("You are playing on another server now. If you aren't, please join again.")
 		end
 	end)
 	begin(player, entry, saved.Data)

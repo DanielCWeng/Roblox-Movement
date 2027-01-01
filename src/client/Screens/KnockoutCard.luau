@@ -235,7 +235,8 @@ function KnockoutCard.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 		})
 		Tile.new({
 			Parent = face,
-			Text = Words.Change,
+			Text = Words.ChangeCharacter,
+			Lines = 2,
 			AnchorPoint = Vector2.new(0, 1),
 			Position = bottom + UDim2.fromOffset(quarter + Look.Gap, 0),
 			Size = UDim2.fromOffset(quarter, Look.MainHeight),

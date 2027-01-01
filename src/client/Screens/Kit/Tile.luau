@@ -36,6 +36,7 @@ export type Props = {
 	Stacked: boolean?, -- the sign above the text
 	Align: string?, -- "Left", "Center"
 	TextSize: number?,
+	Lines: number?, -- how many the text may take; one if nothing is said
 	Font: string?,
 	Chosen: boolean?,
 	Reason: string?, -- why not
@@ -47,6 +48,7 @@ export type Props = {
 export type Tile = {
 	Button: TextButton,
 	Face: Frame, -- put more on it if you like
+	Block: Frame, -- all of it but the shadow
 	Label: TextLabel?,
 	Note: TextLabel?,
 	set: (Tile, change: { Text: string?, Note: string?, Chosen: boolean?, Reason: string? }) -> (),
@@ -143,6 +145,7 @@ local function fill(self: any, props: Props)
 		if align == "Center" and not (drawing and not props.Stacked) then
 			left = 4
 		end
+		local high = sized * 1.3 * (props.Lines or 1)
 		self.Label = Make("TextLabel", {
 			Name = "Text",
 			Text = props.Text,
@@ -150,10 +153,11 @@ local function fill(self: any, props: Props)
 			TextSize = sized,
 			TextXAlignment = (Enum.TextXAlignment :: any)[align],
 			TextTruncate = Enum.TextTruncate.AtEnd,
+			TextWrapped = props.Lines ~= nil,
 			Position = if under
 				then UDim2.new(0, 4, 1, -30)
-				else UDim2.new(0, left, if noted then 0.38 else 0.5, -sized * 0.65),
-			Size = if under then UDim2.new(1, -8, 0, 24) else UDim2.new(1, -left - 4, 0, sized * 1.3),
+				else UDim2.new(0, left, if noted then 0.38 else 0.5, -high / 2),
+			Size = if under then UDim2.new(1, -8, 0, 24) else UDim2.new(1, -left - 4, 0, high),
 			Parent = face,
 		})
 		if not under then

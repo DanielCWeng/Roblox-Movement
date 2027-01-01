@@ -31,9 +31,9 @@ local SOON = 1.5 -- seconds: the three punches before a skill take about this lo
 
 local ComboCoach = {
 	Route = nil :: Route.Route?,
-	Lit = nil :: string?, -- the button to press now; in the other steps of a lesson Screens/Lesson says which
+	Lit = nil :: string?, -- the button to press now; in a lesson Screens/Lesson says which
 	ReadyIn = 0, -- seconds until all its skills are there again
-	Top = 0, -- how high over the lower edge Screens/Coach reaches, in design pixels
+	Top = 0, -- how high over the lower edge Screens/Coach or the prompt of Screens/Lesson reaches, in design pixels
 	Landed = Signal.new() :: Signal.Signal<Route.Route, number>, -- done; and how often by now
 }
 
@@ -56,8 +56,8 @@ end
 
 -- Is there anything to teach?
 function ComboCoach.teaches(): boolean
-	local route = ComboCoach.Route
-	if not route or not Settings.get("ComboHelp") or Vitals.read().Awaken.Awake then
+	local route, told = ComboCoach.Route, ClientState.State.Tutorial
+	if not route or Vitals.read().Awaken.Awake or not (told or Settings.get("ComboHelp")) then
 		return false
 	end
 	for _, step in route.Steps do
@@ -65,17 +65,23 @@ function ComboCoach.teaches(): boolean
 			return false
 		end
 	end
-	if ClientState.State.Tutorial then
-		return ClientState.State.Tutorial.Step == "Combo" and not ClientState.State.Tutorial.Watch
+	if told then
+		return told.Step == "Combo" and not told.Watch
 	end
 	local id = route.Character.Id
 	local with = Mine.with(id)
 	return times(id) < RULES.Times and with.Knockouts + with.Falls < RULES.Fights and not Now.State.InDuel
 end
 
+-- In a lesson every button but the one that is asked for steps back.
+function ComboCoach.isQuiet(button: string): boolean
+	local told = ClientState.State.Tutorial
+	return told ~= nil and told.Step ~= "Over" and ComboCoach.Lit ~= button
+end
+
 -- What else stands over the health bar stays above this.
 function ComboCoach.reach(): number
-	return if ComboCoach.teaches() then ComboCoach.Top else 0
+	return if ClientState.State.Tutorial or ComboCoach.teaches() then ComboCoach.Top else 0
 end
 
 local function someoneWithin(studs: number): boolean
@@ -100,6 +106,25 @@ local function longestWait(route: Route.Route): number
 	return longest
 end
 
+local function running(): ComboCue.Running?
+	local cast = Own.Cast
+	return if cast
+		then { MoveId = cast.MoveId, Move = cast.Move, Frame = Own.castFrame(), HasHit = cast.HasHit }
+		else nil
+end
+
+-- In a lesson the next button is asked for even if they stand too far away or it comes too late: the prompt says why it
+-- failed. But never twice for one blow: a fourth punch would throw the king away.
+function ComboCoach.next(): string?
+	local route = ComboCoach.Route
+	if not route or route.Finished or not ComboCoach.teaches() then
+		return nil
+	end
+	Route.wait(route, os.clock())
+	local wait = ComboCue.wait(route, running())
+	return if wait and wait <= RULES.EarlyFrames then buttonOf(route.Steps[route.Done + 1]) else nil
+end
+
 -- Every frame, by Screens/Coach.
 function ComboCoach.step()
 	ComboCoach.Lit = nil
@@ -112,12 +137,9 @@ function ComboCoach.step()
 	if route.Done == 0 and ComboCoach.ReadyIn > SOON then
 		return
 	end
-	local cast = Own.Cast
 	local step = ComboCue.step(route, {
 		HeldFrames = (heldUntil - os.clock()) * FPS,
-		Running = if cast
-			then { MoveId = cast.MoveId, Move = cast.Move, Frame = Own.castFrame(), HasHit = cast.HasHit }
-			else nil,
+		Running = running(),
 		CanAct = (Own.canAct()),
 		Reaches = function(id)
 			return someoneWithin(MoveReach.of(ComboWalk.move(route.Character, id)))

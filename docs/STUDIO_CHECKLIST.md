@@ -2,35 +2,36 @@
 
 For Daniel. Everything here is something no test and no picture can tell: whether it feels, moves and sounds right. Tick what is
 good. For everything else write one line: the number of the step, what you saw, and roughly when. You don't have to finish it in one go;
-the new things come first, and steps 4 to 8 matter most. Ten minutes are for the introduction, the rest for what you may not have got to in draft 9.
+the new things come first, and steps 4 to 8 matter most. Ten minutes are for the tutorial, which is new in draft 11; the rest is what you may not have got to before.
 
 **Before you start**
 
-1. Open `ChessShenanigans_Draft10b.rbxl` in Roblox Studio and put headphones on.
+1. Open `ChessShenanigans_Draft11.rbxl` in Roblox Studio and put headphones on.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
 
-## A. The introduction (10 minutes, and best with a friend who has never played it)
+## A. The tutorial (10 minutes, and best with a friend who has never played it)
 
 Say nothing while they play. Nothing is saved in Studio, so every time you press Play is a first visit.
 
 4. **Press anything at the title, then choose somebody.** Count the seconds until you have chosen.
    - *You should see:* everybody on two shelves, moving. One press brings a figure forward into the light, and its card says "Begin". The same card again begins.
    - *Tell us if:* anything stutters while the figures appear, you don't know whom to take, or you press once and wait for something to happen.
-5. **Do the whole lesson, as somebody who only reads the strip at the top.** Don't help. Ten small steps, about a minute.
-   - *You should see:* the king comes to where the move needs him. The key at the top and the button on the bar light up together when it's time to press.
-   - *Tell us if:* a sentence isn't clear at once (which one, word by word), a button lights up too early or too late for your fingers, the strip covers the king, or
-     you look at the strip so much that you don't see the move.
+5. **Do the whole tutorial, and only do what the prompt below your character says.** Don't help your friend. Eleven small steps, about a minute.
+   - *You should see:* first "Use W A S D to walk to the king". Then one big red button with a sentence beside it, and the same button red on the bar. Green and "Nice!" when it worked.
+   - *Tell us if:* you ever don't know what to press, a sentence isn't clear at once (which one, word by word), the prompt covers something you want to see,
+     or a button turns red too early or too late for your fingers.
 6. **Ask your friend when it is over: "What is fun about this one, and how do you do it?"** Write down the answer. That is what the lesson is for.
-7. **Do one step wrong on purpose, twice.**
-   - *You should see:* "Watch. Then it's your turn.", and a clockwork double of you does it once.
-   - *Tell us if:* you don't understand who that is, or it is over before you have looked.
+7. **Do one step wrong on purpose, twice:** walk far away from the king and press the button.
+   - *You should see:* "You were too far away. Walk closer and press 1 again." After the second time: "Watch how it's done, then try it yourself.", and a
+     clockwork double of you does it once.
+   - *Tell us if:* the reason is wrong, or you don't understand who the double is.
 8. **Press C, choose somebody else, "Learn ...".** Then a third one, and this time press N a few times and Y once. These lessons matter most:
-   - **Rookie Coach,** 3: press it, and again when the fist flashes. Is that too hard for a first lesson?
+   - **Rookie Coach,** 3: press it, and once more when the prompt says "Press 3 again now!". Can you make it in time?
    - **Queen Sisters,** R, and **Night Magician,** R: do you understand what happened?
    - **Cow and Company:** is riding the cow the best moment, or just confusing?
    - After Y you stand where you were before. After your very first lesson somebody made of clockwork stands near you: **fight them twice**, once hammering on
-     everything and once doing what lights up. Does hammering still feel just as good?
+     everything and once pressing what turns red. Does hammering still feel just as good?
 
 ## B. Do they know who is who? (4 minutes, best with a friend who said it wasn't recognisable)
 

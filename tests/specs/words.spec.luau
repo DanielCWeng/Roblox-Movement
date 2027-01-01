@@ -3,6 +3,7 @@
 	or the people behind the characters would mind, nothing from somebody else's series.
 ]]
 
+local Combos = require("../../src/shared/Combos")
 local Config = require("../../src/shared/Config")
 local Labels = require("../../src/shared/Core/Labels")
 local Roster = require("../Roster")
@@ -171,8 +172,10 @@ return function(T)
 		T.it("a key named in a move's text is one the interface can translate", function()
 			-- Phones and gamepads have no G. Kit/KeyCap puts in what this device has.
 			local function keys(where: string, said: string)
-				for key in string.gmatch(said, "[Pp]ress (%u)%f[%W]") do
-					T.truthy(Words.KeysInTexts[key], `{where} names the key {key}`)
+				for _, before in { "[Pp]ress", "[Hh]old", "[Tt]ap", "[Ll]et go of" } do
+					for key in string.gmatch(said, `{before} ([%u%d])%f[%W]`) do
+						T.truthy(Words.KeysInTexts[key], `{where} names the key {key}`)
+					end
 				end
 			end
 			for id, character in Roster.All do
@@ -185,8 +188,13 @@ return function(T)
 			for name, hint in Labels :: any do
 				keys(name, hint)
 			end
+			for id, routes in Combos :: any do
+				for _, route in routes do
+					keys(`{id}: {route.Name}`, route.Note)
+				end
+			end
 			for _, tip in Words.LoadingTips do
-				T.falsy(string.find(tip, "[Pp]ress %u%f[%W]"), `"{tip}" names a key`)
+				T.falsy(string.find(tip, "[Pp]ress [%u%d]%f[%W]"), `"{tip}" names a key`)
 			end
 		end)
 		T.it(

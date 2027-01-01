@@ -35,11 +35,11 @@ export type Lesson = {
 	Steps: { LessonPlan.Step },
 	Index: number, -- one more than there are: it is over, and the last line stands there
 	Try: LessonTry.Try,
-	Shown: number, -- of Try.Done and Try.Missed, what the screen knows
+	ShownDone: number, -- of Try.Done and Try.Told, what the screen knows
+	ShownTold: number,
 	Since: number, -- os.clock: when this step began, or was shown
 	Double: LessonDouble.Double?, -- showing it now
 	WasShown: boolean,
-	Helped: boolean,
 	DoneAt: number?, -- this step is finished; the next one comes after a breath
 	Own: number, -- steps they have done themselves
 	Home: CFrame?, -- where they were before; nil: they have never been anywhere
@@ -49,7 +49,6 @@ export type Lesson = {
 local RULES = Config.Game.Tutorial
 local AWAKENING = Config.Fight.Awakening
 local BELOW = 15 -- studs under the board: whoever gets there is put back
-local BETWEEN = 6 -- studs from the middle of the board to where the learner starts
 
 local Lesson = {}
 
@@ -121,7 +120,9 @@ end
 
 local function startOn(board: number): CFrame
 	local middle = LessonBoards.middle(board)
-	return CFrame.lookAt(middle + Vector3.new(0, 0, BETWEEN), middle)
+	-- The king stands a little to the left in the picture: straight ahead, one's own back would hide him.
+	local aside = CFrame.Angles(0, -math.rad(RULES.WalkPastDegrees), 0)
+	return CFrame.lookAt(middle + Vector3.new(0, 0, RULES.WalkFromStuds), middle) * aside
 end
 
 local function arenaOf(board: number): string
@@ -143,7 +144,7 @@ end
 
 local function show(lesson: Lesson)
 	local step, try = lesson.Steps[lesson.Index], lesson.Try
-	lesson.Shown = try.Done * 100 + try.Missed
+	lesson.ShownDone, lesson.ShownTold = try.Done, try.Told
 	Publish.set(lesson.Session.Player, "Tutorial", {
 		Character = lesson.Character,
 		Step = if step then step.Id else "Over",
@@ -152,10 +153,10 @@ local function show(lesson: Lesson)
 		Progress = try.Done,
 		Goal = if step then step.Goal else 0,
 		King = lesson.King.Fighter.Id,
-		Help = lesson.Helped, -- they have been at it for a while: say more
+		Why = try.Why, -- the last try came to nothing: see LessonTry
 		Watch = lesson.Double ~= nil, -- it is being shown
 		Done = lesson.DoneAt ~= nil,
-		GaveUp = lesson.DoneAt ~= nil and not LessonTry.isDone(try), -- "That comes with time."
+		GaveUp = lesson.DoneAt ~= nil and not LessonTry.isDone(try),
 	})
 end
 
@@ -191,11 +192,11 @@ end
 local function enter(lesson: Lesson, index: number)
 	local step = lesson.Steps[index]
 	lesson.Index, lesson.Since = index, os.clock()
-	lesson.Helped, lesson.WasShown, lesson.DoneAt = false, false, nil
+	lesson.WasShown, lesson.DoneAt = false, nil
 	if step.Id ~= "Awakened" and isChanged(lesson.Learner) then
 		lesson.Learner = giveBody(lesson.Session, lesson.Board, Fighters.feet(lesson.Learner)) or lesson.Learner
 	end
-	lesson.Try = LessonTry.new(step, lesson.Learner)
+	lesson.Try = LessonTry.new(step, lesson.Learner, lesson.King.Fighter)
 	meter(lesson.Learner, step)
 	health(lesson.Learner, step)
 	LessonKing.order(lesson.King, lesson.Learner, step)
@@ -269,11 +270,11 @@ end
 -- Whoever can't do it sees it once, and is then let through. An awakening is simply given.
 local function help(lesson: Lesson, step: LessonPlan.Step, now: number)
 	local passed = now - lesson.Since
-	if passed >= RULES.HelpAfterSeconds and not lesson.Helped then
-		lesson.Helped = true
-		show(lesson)
-	end
-	if lesson.WasShown then
+	if step.Id == "Walk" then
+		if passed >= RULES.WalkSeconds then
+			done(lesson) -- nothing to show: from now on he comes to them
+		end
+	elseif lesson.WasShown then
 		if passed >= RULES.MaxSecondsPerStep or lesson.Try.Missed >= RULES.Tries * 2 then
 			done(lesson)
 		end
@@ -284,7 +285,7 @@ local function help(lesson: Lesson, step: LessonPlan.Step, now: number)
 	elseif passed >= RULES.ShowAfterSeconds or lesson.Try.Missed >= RULES.Tries then
 		if lesson.Learner.Cast == nil then
 			lesson.WasShown = true
-			lesson.Double = LessonDouble.new(lesson.Learner, step)
+			lesson.Double = LessonDouble.new(lesson.Learner, lesson.King.Fighter, step)
 			LessonKing.order(lesson.King, (lesson.Double :: LessonDouble.Double).Fighter, step)
 			show(lesson)
 		end
@@ -311,6 +312,7 @@ local function mend(lesson: Lesson)
 		local at, step = Fighters.feet(lesson.Learner) * CFrame.new(0, 0, -RULES.CloseStuds), king.Step
 		Fighters.remove(king.Fighter)
 		lesson.King = LessonKing.new(arenaOf(lesson.Board), king.Middle, at, lesson.Learner, step)
+		lesson.Try.Foe = lesson.King.Fighter
 		show(lesson)
 	elseif lesson.Learner.State.hp < lesson.Learner.State.maxHp * RULES.HealBelow * RULES.HurtShare then
 		Health.heal(lesson.Learner, lesson.Learner.State.maxHp)
@@ -339,7 +341,7 @@ function Lesson.step(lesson: Lesson, dt: number): boolean
 	if double then
 		if not LessonDouble.step(double, lesson.King, dt) then
 			endShow(lesson)
-			lesson.Try = LessonTry.new(step, lesson.Learner, true)
+			lesson.Try = LessonTry.new(step, lesson.Learner, lesson.King.Fighter, true)
 			lesson.Since = now
 			show(lesson)
 		end
@@ -350,8 +352,8 @@ function Lesson.step(lesson: Lesson, dt: number): boolean
 		lesson.Own += 1
 		done(lesson)
 		return false
-	elseif try.Done * 100 + try.Missed ~= lesson.Shown then
-		if try.Done * 100 > lesson.Shown then
+	elseif try.Done ~= lesson.ShownDone or try.Told ~= lesson.ShownTold then
+		if try.Done > lesson.ShownDone then
 			lesson.Since = now -- they are getting on
 		end
 		show(lesson)
@@ -381,20 +383,21 @@ function Lesson.start(session: Session, home: CFrame?): boolean
 	local steps = LessonPlan.of(Characters.get(session.Character))
 	local middle = LessonBoards.middle(board)
 	local at = CFrame.lookAt(middle, middle + Vector3.zAxis)
+	local king = LessonKing.new(arenaOf(board), middle, at, learner, steps[1])
 	local lesson: Lesson = {
 		Session = session,
 		Character = session.Character,
 		Board = board,
 		Learner = learner,
-		King = LessonKing.new(arenaOf(board), middle, at, learner, steps[1]),
+		King = king,
 		Steps = steps,
 		Index = 1,
-		Try = LessonTry.new(steps[1], learner),
-		Shown = 0,
+		Try = LessonTry.new(steps[1], learner, king.Fighter),
+		ShownDone = 0,
+		ShownTold = 0,
 		Since = 0,
 		Double = nil,
 		WasShown = false,
-		Helped = false,
 		DoneAt = nil,
 		Own = 0,
 		Home = home,

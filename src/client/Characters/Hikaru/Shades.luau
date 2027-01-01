@@ -127,6 +127,11 @@ function Shades.take(body: Body, color: Color3, transparency: number?): Shade
 			table.insert(blocks, { Part = part, Limb = head, Offset = phone.At })
 		end
 	end
+	local parts: { BasePart } = {}
+	for i, block in blocks do
+		parts[i] = block.Part
+	end
+	Pool.join(parts) -- by itself every hand and ear would stay solid that no line of sight of ClearView happens to meet
 	local given = false
 	return {
 		Show = function(root, pose, seconds)

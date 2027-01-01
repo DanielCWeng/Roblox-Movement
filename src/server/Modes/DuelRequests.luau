@@ -123,17 +123,17 @@ local function ask(session: Session, userId: number)
 	if not other or other == session then
 		return
 	elseif Duels.of(player) or from(session) then
-		Publish.refuse(player, "One duel at a time.")
+		Publish.refuse(player, "You can only play one duel at a time.")
 		return
 	elseif Town.isBusy(player) or session.Phase == "Loading" or session.Phase == "Title" then
 		return
 	elseif Duels.of(other.Player) or Town.isBusy(other.Player) or not other.Ready then
-		Publish.refuse(player, `{other.Player.DisplayName} is busy. Ask again later.`)
+		Publish.refuse(player, `{other.Player.DisplayName} is busy right now. Ask again later.`)
 		return
 	end
 	local times = mayAskAt[player]
 	if times and os.clock() < (times[userId] or 0) then
-		Publish.refuse(player, "You have just asked. Give them a moment.")
+		Publish.refuse(player, "You have just asked this player. Wait a moment before you ask again.")
 		return
 	end
 	-- They ask each other: that's a yes.

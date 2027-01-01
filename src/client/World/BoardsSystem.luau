@@ -94,7 +94,7 @@ local function list(part: BasePart)
 			table.insert(lines, { Left = `{i}. {row.Name}`, Right = `{row.Value}` })
 		end
 	end
-	write(part, TITLES[which] or which, lines, "This line is still free.")
+	write(part, TITLES[which] or which, lines, "Nobody is on this list yet.")
 end
 
 ------------------------------------------------------------------------------------------------
@@ -123,7 +123,7 @@ local function moveList(part: BasePart)
 		Signs.label(gui, Names.text(move.Name :: any), UDim2.fromScale(0.56, y - 0.02), UDim2.fromScale(0.78, 0.06), {
 			Align = Enum.TextXAlignment.Left,
 		})
-		Signs.label(gui, Names.text(move.Hint :: any), UDim2.fromScale(0.56, y + 0.05), UDim2.fromScale(0.78, 0.07), {
+		Signs.label(gui, move.Does or "", UDim2.fromScale(0.56, y + 0.05), UDim2.fromScale(0.78, 0.07), {
 			Font = "Text",
 			Lines = 2,
 			Color = "Walnut",

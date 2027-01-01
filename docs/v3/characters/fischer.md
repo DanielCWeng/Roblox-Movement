@@ -65,8 +65,8 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > Best by Test > M1 > M1 > M1 > Long Diagonal | 40 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
-| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 30 | 7 | Bishop all the way. |
-| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 28 | 12 | The swap takes two frames right after a hit. The slam needs every one that is left. |
+| Correct | Best by Test > M1 > M1 > M1 > Long Diagonal | 30 | 7 | This combo only uses the Bishop, so you don't have to change your weapon. |
+| Change of piece | Best by Test > M1 > M1 > M1 > Swap Piece > Crush the Mind | 28 | 12 | Swap Piece takes almost no time right after a punch. Use Crush the Mind at once, because your opponent is only stunned for a moment. |
 <!-- /numbers -->
 
 M1s with the Rook: +2 frames wind-up, reach 10.5 instead of 9.5, guard 12 instead of 8, and the last one hits everybody within 8.5 studs around him.

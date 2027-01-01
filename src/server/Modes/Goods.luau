@@ -57,11 +57,11 @@ function Goods.buy(player: Player, id: string)
 	if not good then
 		return
 	elseif not data then
-		Publish.refuse(player, "Your profile is still loading. Try again in a moment.")
+		Publish.refuse(player, "Your progress is still loading. Try again in a moment.")
 	elseif owns(data, id) then
-		Publish.refuse(player, "You have that already.")
+		Publish.refuse(player, "You already own this.")
 	elseif good.Earned then
-		Publish.refuse(player, "That one is earned, not bought.")
+		Publish.refuse(player, "You can't buy this. You have to earn it.")
 	elseif not Profiles.pay(player, good.Price) then
 		Publish.refuse(player, `{good.Price - data.Pawns} Pawns short.`)
 	else
@@ -88,7 +88,7 @@ function Goods.wear(player: Player, text: string)
 		if not good or good.Kind == "Emote" or good.Kind ~= (kind or slot) or good.Character ~= character then
 			return
 		elseif not owns(data, id) then
-			Publish.refuse(player, "That one isn't yours yet.")
+			Publish.refuse(player, "You don't own this yet.")
 			return
 		end
 		data.Worn[slot] = id
@@ -110,7 +110,7 @@ function Goods.setWheel(player: Player, text: string)
 		allowed = allowed or ownEmote(data, character.Id, id)
 	end
 	if not allowed then
-		Publish.refuse(player, "That one isn't yours yet.")
+		Publish.refuse(player, "You don't own this yet.")
 		return
 	end
 	for i = 1, Game.Emotes.WheelSlots do -- no holes: a list with holes can't be saved

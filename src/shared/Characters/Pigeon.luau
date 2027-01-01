@@ -18,7 +18,7 @@ return Types.character({
 	Name = { Parody = "The Pigeon", Real = "The Pigeon" },
 	Role = "Nuisance",
 	Tagline = "It has already won.",
-	Plays = "Pecks, struts, makes a mess.",
+	Plays = "Peck, fly and make a mess on the floor.",
 	Difficulty = 2,
 	Health = 108, -- there is more of it than of the others
 	Walk = 17,
@@ -27,11 +27,11 @@ return Types.character({
 	Meter = "Eval",
 	SecondJump = {
 		Name = "Flap",
-		Hint = "Jump again in the air: five quick beats of two small wings. It looks like work, and it is.",
+		Hint = "Press jump again in the air and you flap your small wings five times to get higher. It is hard work.",
 	},
 	Passive = {
 		Name = "It Has Won",
-		Hint = "After every knockdown it celebrates for five seconds and hits 15 % harder. One hit on it and the party is over.",
+		Hint = "When you knock an opponent down, you celebrate for 5 seconds and do 15% more damage. The party is over as soon as somebody hits you.",
 		Params = {
 			Seconds = 5,
 			Share = 0.15, -- more damage while it celebrates
@@ -39,7 +39,7 @@ return Types.character({
 		},
 	},
 	M1 = {
-		Hint = "Wing, wing, beak, both feet. The beak is quicker than it looks.",
+		Hint = "You hit with one wing, the other wing, your beak and then both feet.",
 		Hits = {
 			[1] = { Startup = 11, Damage = 3, Stun = 36 },
 			[2] = { Startup = 11, Damage = 3, Stun = 38 },
@@ -51,7 +51,7 @@ return Types.character({
 	Special = "Strut",
 	Awakening = {
 		Name = "The Flock",
-		Hint = "One coo, and everybody comes. Four new skills with two hundred friends in them.",
+		Hint = "You call the whole flock. You get four new skills, and two hundred pigeons help you with them.",
 		Slots = { "EverybodyEats", "EveryLastPiece", "Bread", "TheSky" },
 		Special = "VictoryLap",
 		Params = {},
@@ -59,7 +59,7 @@ return Types.character({
 	Domain = {
 		Id = "ThePark",
 		Name = "The Park",
-		Hint = "Everybody is as small as a pigeon. Whoever has the bread is followed. Hit somebody and it is theirs.",
+		Hint = "Everyone is as small as a pigeon. One of you carries a piece of bread, and the flock runs after them and pecks. Hit an opponent or parry them, and they get the bread.",
 		Seconds = 18,
 		Params = {
 			FloorFrom = 46,
@@ -96,8 +96,8 @@ return Types.character({
 	Moves = {
 		Peck = {
 			Name = "Peck",
-			Does = "Five pecks, keeps punches",
-			Hint = "Five pecks in a row, and your punches go on where they were. It leans forward first.",
+			Does = "Five quick pecks",
+			Hint = "Run forward and peck your opponent five times. They are still stunned at the end, so you can keep punching afterwards. It can be blocked.",
 			Kind = "Barrage",
 			Startup = 13,
 			Active = 30,
@@ -122,9 +122,9 @@ return Types.character({
 		},
 		KnockThemOver = {
 			Name = "Knock Them Over",
-			Does = "Wing all round, pieces fly",
+			Does = "Swing a wing and throw pieces",
 			Tag = "Knock Over",
-			Hint = "One wing all the way round. Three pieces fly on from it, five if there is a board next to you.",
+			Hint = "Hit everyone in front of you with your wing. Three chess pieces fly on and hit opponents who are farther away, or five if you are near a chess board. It can be blocked.",
 			Kind = "KnockThemOver",
 			Startup = 19,
 			Active = 5,
@@ -153,9 +153,9 @@ return Types.character({
 		},
 		Mess = {
 			Name = "A Mess on the Board",
-			Does = "Crumbs: runners fall over",
+			Does = "Crumbs that make people slip",
 			Tag = "A Mess",
-			Hint = "Crumbs all over the floor. Whoever sprints or dashes over them sits down. Walk or jump. It is only bread.",
+			Hint = "Throw crumbs on the floor in front of you. For 7 seconds, every opponent who sprints or dashes over them slips and falls. They are safe if they walk or jump.",
 			Kind = "Mess",
 			Startup = 16,
 			Active = 4,
@@ -175,8 +175,8 @@ return Types.character({
 		},
 		TakeOff = {
 			Name = "Take Off",
-			Does = "Flies up, comes down on them",
-			Hint = "Straight up, and down on whoever you look at. Press again to come down sooner. It lands badly.",
+			Does = "Fly up and dive down",
+			Hint = "Fly straight up and dive down on the opponent you are looking at. Press 4 again to come down sooner. If you miss, you are open for a moment after you land.",
 			Kind = "TakeOff",
 			Startup = 9,
 			Active = 45,
@@ -191,7 +191,7 @@ return Types.character({
 		},
 		Swoop = {
 			Name = "Take Off (down again)",
-			Hint = "Beak first along the line you look. It may land behind you: block that way, or step aside and it stands there.",
+			Hint = "Dive beak first in the direction you are looking. It can be blocked, but you often land behind your opponent, where a block doesn't help. It also hits opponents who are lying on the floor.",
 			Kind = "Swoop",
 			Startup = 7,
 			Active = 45,
@@ -213,8 +213,8 @@ return Types.character({
 		},
 		Strut = {
 			Name = "Strut",
-			Does = "Walk through hits",
-			Hint = "Chest out, past them. Nothing touches it for a blink. If nobody hits it by the end, it has won that argument.",
+			Does = "Walk through attacks",
+			Hint = "Walk past your opponent with your chest out. Nothing can hit you for a short moment. If nobody hits you until the end and an opponent is near, your bar fills up a bit.",
 			Kind = "Strut",
 			Startup = 5,
 			Active = 45,
@@ -231,8 +231,8 @@ return Types.character({
 		},
 		EverybodyEats = {
 			Name = "Everybody Eats",
-			Does = "The flock eats there",
-			Hint = "It points. The whole flock goes there, and stays for seven courses.",
+			Does = "The flock attacks in front of you",
+			Hint = "Point forward, and the whole flock pecks everyone up to 21 studs in front of you, seven times. The last hit knocks them down. It can be blocked.",
 			Kind = "Barrage",
 			Startup = 18,
 			Active = 48,
@@ -257,9 +257,9 @@ return Types.character({
 		},
 		EveryLastPiece = {
 			Name = "Every Last Piece",
-			Does = "Both wings, breaks blocks",
+			Does = "Break blocks with both wings",
 			Tag = "Every Piece",
-			Hint = "Both wings. A whole set goes, kings too, and the block of whoever stands in front of it with them.",
+			Hint = "Swing both wings and hit everyone in front of you. It breaks blocks, and a whole set of chess pieces flies on and hits opponents who are farther away. It can be parried.",
 			Kind = "KnockThemOver",
 			Cut = true,
 			Startup = 26,
@@ -291,8 +291,8 @@ return Types.character({
 		},
 		Bread = {
 			Name = "Bread",
-			Does = "Thrown roll, the flock follows",
-			Hint = "A whole roll. Whoever it hits is covered in crumbs, and the flock eats off them. A dash shakes it off.",
+			Does = "Throw bread to the flock",
+			Hint = "Throw a bread roll at your opponent. If it hits, the flock pecks them for 4 seconds. They can block the roll, or dash to shake the birds off.",
 			Kind = "Bread",
 			Startup = 17,
 			Active = 3,
@@ -311,9 +311,9 @@ return Types.character({
 		},
 		TheSky = {
 			Name = "The Sky Is Ours",
-			Does = "The whole flock comes down",
+			Does = "The whole flock dives down",
 			Tag = "The Sky",
-			Hint = "The flock carries it up. It comes down with all of them, wherever you look. Press again for sooner.",
+			Hint = "The flock carries you up, and you all dive down where you are looking. Press 4 again to come down sooner. It hits a wide area, but it can be blocked.",
 			Kind = "TakeOff",
 			Startup = 10,
 			Active = 47,
@@ -328,7 +328,7 @@ return Types.character({
 		},
 		TheSkyFalls = {
 			Name = "The Sky Is Ours (down again)",
-			Hint = "Two hundred of them behind one beak. It is wide, and it can still be blocked.",
+			Hint = "Two hundred pigeons dive down behind you and hit everyone within 12 studs. It also hits opponents who are lying on the floor. It can be blocked.",
 			Kind = "Swoop",
 			Startup = 8,
 			Active = 48,
@@ -350,8 +350,8 @@ return Types.character({
 		},
 		VictoryLap = {
 			Name = "Victory Lap",
-			Does = "Walk over people",
-			Hint = "The same walk with the whole flock behind it, and longer out of reach. Whoever stands in the way is walked over.",
+			Does = "Walk over your opponents",
+			Hint = "Walk forward with the whole flock behind you and push away everyone in front of you. Nothing can hit you during the first half of the walk. It can be blocked.",
 			Kind = "Strut",
 			Startup = 5,
 			Active = 60,
@@ -374,7 +374,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "The Park",
-			Hint = "Awakened, press G again.",
+			Hint = "Press G again while you are awakened and an opponent is close to you.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -433,38 +433,38 @@ return Types.character({
 		{
 			Id = "SteadyHead",
 			Name = "Steady",
-			Hint = "The head stays exactly where it is. The rest of it goes for a walk.",
+			Hint = "Your head stays where it is while the rest of you goes for a walk.",
 		},
 		{
 			Id = "Brood",
 			Name = "On the Egg",
-			Hint = "Sits down on a king and keeps it warm. It will hatch any day now.",
+			Hint = "You sit on a king and keep it warm. It will hatch any day now.",
 		},
 		{
 			Id = "PaperTrail",
 			Name = "The Contract",
-			Hint = "Takes the paper off its foot, reads every word of it, and eats it.",
+			Hint = "You read every word of the contract on your foot and then eat it.",
 		},
-		{ Id = "BigCoo", Name = "Speech", Hint = "Turns round and round, chest out, and explains everything." },
+		{ Id = "BigCoo", Name = "Speech", Hint = "You walk in circles with your chest out and explain everything." },
 	},
 	Titles = {
-		{ Id = "OnlyBread", Name = "It Was Only Bread", Task = "Have 50 people sit down on your crumbs", Goal = 50 },
+		{ Id = "OnlyBread", Name = "It Was Only Bread", Task = "Make 50 people slip on your crumbs", Goal = 50 },
 		{
 			Id = "WonTheArgument",
 			Name = "Won the Argument",
-			Task = "Finish 50 Struts next to somebody who didn't hit you",
+			Task = "Finish 50 Struts near an opponent without being hit",
 			Goal = 50,
 		},
 		{
 			Id = "TenNothing",
 			Name = "Ten to Nothing",
-			Task = "Bring the score over your head to 10–0 in one life",
+			Task = "Get the score over your head to 10–0 without being knocked out",
 			Goal = 1,
 		},
 		{
 			Id = "ByAccident",
 			Name = "Mate by Accident",
-			Task = "Finish 10 people with the only move it knows",
+			Task = "Knock out 10 opponents with a finishing move",
 			Goal = 10,
 		},
 	},

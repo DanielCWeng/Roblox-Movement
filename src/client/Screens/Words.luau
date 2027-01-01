@@ -11,13 +11,21 @@ Words.Back = "Back"
 Words.Close = "Close"
 Words.Somebody = "Somebody"
 Words.You = "you"
-Words.NoAnswer = "No answer from the server. Try again."
+Words.NoAnswer = "The server didn't answer. Please try again."
 Words.Keys = { Backspace = "Bksp", M1 = "M1" }
-Words.KeysInTexts = { G = "Awaken", R = "Special" } :: { [string]: string } -- what the character files call them
+-- What the character files call the buttons
+Words.KeysInTexts = {
+	["1"] = "Skill1",
+	["2"] = "Skill2",
+	["3"] = "Skill3",
+	["4"] = "Skill4",
+	G = "Awaken",
+	R = "Special",
+} :: { [string]: string }
 Words.Pawns = "Pawns"
 Words.Level = "Level"
 Words.Seconds = "s"
-Words.None = "Nothing here yet."
+Words.None = "There is nothing here yet."
 function Words.hiddenName(number: number): string
 	return `Player {number}`
 end
@@ -25,23 +33,23 @@ end
 -- Loading and title
 Words.Logo = { "Chess", "Shenanigans" }
 Words.LoadingTips = {
-	"Blocks only cover the front.",
-	"A parry is a block pressed at the last moment.",
-	"Down on the floor? A dash spends clock and gets you up.",
-	"Hold jump on the last punch and they fly.",
-	"A dash goes through one hit. Pick which.",
-	"There is a second jump in the air. It can go another way than the first.",
-	"When the tall bar is full, awaken. You hit harder and get new moves.",
-	"Skills marked CAN'T BLOCK can still be jumped, dodged or interrupted.",
-	"Healing starts when nobody has hit you for a while.",
-	"Ending a long streak pays by the K.O.",
-	"The Rook Express is a train. It does not stop for you.",
+	"A block only protects your front, so turn towards the opponent who is hitting you.",
+	"Start to block just before a punch hits you. That is a parry, and it stuns your opponent.",
+	"If you are knocked down, press dash to get up at once. This uses up 6 seconds of your clock.",
+	"Hold jump during your fourth punch to send your opponent up into the air.",
+	"Dash to the side just before an attack hits you, and it will miss.",
+	"You can jump a second time in the air. Use it to change direction or to get away.",
+	"When your awakening bar is full, you can awaken. You hit harder and get new skills for a while.",
+	"You can't block a skill that says CAN'T BLOCK, but you can dodge it or hit your opponent first.",
+	"If nobody has hit you for 6 seconds, you slowly heal. Run away when you are low on health.",
+	"You get extra Pawns for knocking out a player who is on a streak.",
+	"Stay off the tracks when you hear the Rook Express. The train doesn't stop for anybody.",
 }
 Words.Setting = "Setting up the board"
-Words.PressAnything = "Press anything"
-Words.TapAnywhere = "Tap anywhere"
+Words.PressAnything = "Press any key to start"
+Words.TapAnywhere = "Tap anywhere to start"
 function Words.welcomeBack(rank: string): string
-	return `Welcome back, {rank}`
+	return `Welcome back, {rank}!`
 end
 
 -- The first choice
@@ -58,55 +66,62 @@ Words.Introduction = {
 
 -- HUD
 Words.Today = "Today"
-Words.DashUp = "up again"
-Words.DashUpTouch = "Dash: up again"
+Words.DashUp = "get up"
+Words.DashUpTouch = "Dash to get up"
 Words.Burst = "break out"
-Words.Awaken = "Set the board"
-Words.Inside = "Pull them in"
 Words.Hits = "hits"
 Words.HoldToSkip = "Hold to skip"
 Words.Tap = "tap"
 Words.Refused = {
-	Cooldown = "Not ready yet",
-	Busy = "One thing at a time",
-	Stunned = "You are stunned",
-	Airborne = "Only on the ground",
-	Meter = "The bar isn't full",
-	NoTarget = "Nobody in your sights",
-	Nothing = "Nothing to use it on",
-	NotNow = "Not now",
-	Locked = "Not here",
-	Pinned = "Pinned: you can't dash",
-	Zugzwang = "Zugzwang: any move costs you",
-	Misfire = "Wrong button. That's the storm.",
-	DomainUsed = "Once per board",
-	DomainsFull = "Every board is taken",
-	NobodyNear = "Nobody near",
-	GotAway = "They got away",
-	JustCameBack = "They have only just come out of one",
-	FistsOnly = "Only fists in here",
-	NoDomain = "This one has no inside",
-	Missing = "Not on the board",
-	Traded = "Traded off",
-	Shuffled = "Resting",
+	Cooldown = "This skill isn't ready yet",
+	Busy = "Finish your current move first",
+	Stunned = "You can't do this while you are stunned",
+	Airborne = "You have to stand on the ground",
+	Meter = "Your awakening bar isn't full enough",
+	NoTarget = "Look at an opponent first",
+	Nothing = "There is nothing to use this on",
+	NotNow = "You can't do this right now",
+	Locked = "You can't use this here",
+	Pinned = "You are pinned and can't dash",
+	Zugzwang = "Zugzwang: this cost you health",
+	Misfire = "Your skill failed",
+	DomainUsed = "You can only open one domain per awakening",
+	DomainsFull = "There are too many domains open right now",
+	NobodyNear = "There is no opponent close to you",
+	GotAway = "Your opponent got away",
+	JustCameBack = "They have only just left another domain",
+	FistsOnly = "You can only punch in here",
+	NoDomain = "This character has no domain",
+	Missing = "This isn't here right now",
+	Traded = "Traded",
+	Shuffled = "Locked",
 	KingTooFar = "Your king is too far away",
 	SisterDown = "Your sister has to get up first",
-	InSaddle = "No block in the saddle",
-	NotDown = "You are standing",
+	InSaddle = "You can't block while you ride",
+	NotDown = "You can only do this when you are knocked down",
 	Dead = "",
 	Menu = "Close the menu first",
-	Block = "Let go of the block first",
-	NoTime = "Not enough on your clock",
-	TooEarly = "Not yet",
-	Unescapable = "No way out of this one",
+	Block = "Stop blocking first",
+	NoTime = "You don't have enough time on your clock",
+	TooEarly = "You have to wait a moment",
+	Unescapable = "You can't escape from this move",
 } :: { [string]: string }
 Words.Status = {
-	Zugzwang = { Name = "Zugzwang", Hint = "Any move costs you. Stand still, or pay." },
-	Pinned = { Name = "Pinned", Hint = "You can't dash." },
-	Slowed = { Name = "Slowed", Hint = "Your feet are heavy." },
-	Misfire = { Name = "Misfire", Hint = "Your next skill slips out of your hands." },
-	Traded = { Name = "Traded", Hint = "One of your skills is off the board." },
-	Shuffled = { Name = "Shuffled", Hint = "Your skills lie on each other's buttons. Look before you press." },
+	Zugzwang = {
+		Name = "Zugzwang",
+		Hint = "You lose 10 health if you attack, dash or block now. Just walk until it is over.",
+	},
+	Pinned = { Name = "Pinned", Hint = "You can't dash, and you only walk at half speed." },
+	Slowed = { Name = "Slowed", Hint = "You move 30% slower." },
+	Misfire = {
+		Name = "Misfire",
+		Hint = "Your next skill will fail and go on a short cooldown. Use one you don't need.",
+	},
+	Traded = { Name = "Traded", Hint = "You can't use one of your skills for a few seconds." },
+	Shuffled = {
+		Name = "Shuffled",
+		Hint = "Your four skills have changed places. Look at the buttons before you press one.",
+	},
 } :: { [string]: { Name: string, Hint: string } }
 
 -- Touch
@@ -124,33 +139,33 @@ Words.Touch = {
 	Awaken = "Awaken",
 } :: { [string]: string }
 Words.ThrowIt = "Throw it"
-Words.MoveButtons = "Drag a button to where your thumb is."
-Words.ButtonsBack = "All back"
+Words.MoveButtons = "Drag the buttons to where you want them."
+Words.ButtonsBack = "Reset all"
 Words.Done = "Done"
 
 -- Announcements
 function Words.streak(count: number): string
-	return `Streak {count}`
+	return `{count} K.O. streak`
 end
 function Words.streakOf(name: string): string
-	return `{name} won't sit down`
+	return `{name} can't be stopped`
 end
-Words.StreakMine = "Nobody has an answer"
+Words.StreakMine = "Nobody can stop you"
 function Words.crownOn(name: string): string
-	return `{name} wears the crown`
+	return `{name} is wearing the crown`
 end
-Words.CrownMine = "The crown is yours"
-Words.CrownFalls = "The crown is on the floor"
-Words.CrownHint = "Take it off them for extra Pawns"
+Words.CrownMine = "You are wearing the crown"
+Words.CrownFalls = "The crown has fallen"
+Words.CrownHint = "Knock them out to get extra Pawns"
 Words.Crown = "Crown"
 Words.Takes = "takes"
-Words.FinalScore = "fell on their own"
+Words.FinalScore = "knocked themselves out"
 
 -- Toasts
 Words.LevelUp = "Level"
 Words.NewTitle = "New title"
-Words.NewBadge = "Badge"
-Words.Secret = "Secret"
+Words.NewBadge = "New badge"
+Words.Secret = "Secret found"
 function Words.secretOf(found: number, of: number): string
 	return `{found} of {of} found`
 end
@@ -167,41 +182,39 @@ Words.Secrets = {
 } :: { [string]: string }
 Words.Reasons = {
 	Knockout = "K.O.",
-	Partner = "Clockwork beaten",
+	Partner = "Practice partner beaten",
 	Assist = "Assist",
 	DuelWin = "Duel won",
 	DuelLoss = "Duel played",
 	Task = "Task done",
 	LevelUp = "Level up",
-	FirstDay = "First game today",
+	FirstDay = "First game of the day",
 	Secret = "Secret found",
-	Tutorial = "Lesson finished",
+	Tutorial = "Tutorial finished",
 	Bounty = "Streak ended",
-	FirstStep = "First steps",
+	FirstStep = "First goal reached",
 } :: { [string]: string }
 
 -- The strip that says what to do now. {Button}: its key, or its name on touch. Now: once the bar is there.
 Words.FirstSteps = {
 	Combo = "Press the buttons that turn red to land a combo on an opponent",
-	Knockout = "Knock somebody out",
-	Awaken = "Hit and get hit: fill the tall bar",
-	Inside = "Awaken again and press {Awaken} twice",
-	Another = "Win a fight as somebody else: {Characters}",
+	Knockout = "Knock out an opponent",
+	Awaken = "Fight to fill your awakening bar",
+	Inside = "Awaken, then press {Awaken} again near an opponent",
+	Another = "Get a K.O. with a new character: {Characters}",
 } :: { [string]: string }
 Words.FirstStepsNow = {
-	Awaken = "Your bar is full: press {Awaken}",
-	Inside = "Stand close to somebody and press {Awaken}",
+	Awaken = "Your awakening bar is full. Press {Awaken} to awaken",
+	Inside = "Get close to an opponent and press {Awaken} again",
 }
 function Words.strongest(rung: number, of: number): string
-	return if rung < of
-		then `Beat clockwork {rung} of {of}. It gets stronger`
-		else `Beat clockwork {of} of {of}, the strongest`
+	return if rung < of then `Beat practice partner {rung} of {of}` else `Beat the strongest practice partner`
 end
 function Words.stepDone(pawns: number): string
-	return `Done. +{pawns} Pawns`
+	return `Well done! You got {pawns} Pawns`
 end
 function Words.getEven(name: string): string
-	return `Get even with {name}`
+	return `Get revenge on {name}`
 end
 
 -- The first combo: Screens/Coach over the health bar, and the word when one has landed
@@ -231,13 +244,13 @@ Words.EvenStamp = "Even!"
 -- K.O. card
 Words.KnockedOut = "K.O."
 function Words.takenBy(name: string): string
-	return `{name} got you`
+	return `{name} knocked you out`
 end
 function Words.leftWith(health: number, isClose: boolean): string
-	return if isClose then `So close. They had {health} health left.` else `They had {health} health left.`
+	return if isClose then `That was close! They only had {health} health left.` else `They had {health} health left.`
 end
-Words.Alone = "The board wins"
-Words.WhatHurt = "What hurt"
+Words.Alone = "You were knocked out"
+Words.WhatHurt = "What hit you hardest"
 Words.QueenGone = "The queen. I didn't need her."
 -- What you say to that. Now and then it is your character's own line instead (Lines.Knockout).
 Words.LastWords = {
@@ -253,9 +266,9 @@ Words.LastWords = {
 	"I offer a draw. Hello?",
 	"I'll find the right move tonight at three.",
 }
-Words.Again = "Again"
-Words.GetEven = "Get even"
-Words.Change = "Change"
+Words.Again = "Fight again"
+Words.GetEven = "Get revenge"
+Words.Change = "Change character"
 Words.Watch = "Watch"
 
 -- Signs and bubbles in the world
@@ -334,7 +347,7 @@ Words.RookViewers = { "ROOOOK", "THE ROOK", "!!", "ROOK", "HE DID IT", "ROOOOOK"
 
 -- Menu
 Words.Menu = {
-	Fight = "Fight on",
+	Fight = "Keep fighting",
 	Players = "Players",
 	Characters = "Characters",
 	Moves = "Moves",
@@ -343,7 +356,7 @@ Words.Menu = {
 	Shop = "Shop",
 	Boards = "Boards",
 	Settings = "Settings",
-	Lesson = "Lesson",
+	Lesson = "Tutorial",
 	PrivateServer = "My server",
 	Emotes = "Emotes",
 	Training = "Training",
@@ -365,10 +378,10 @@ Words.Pages = {
 
 -- Characters and moves
 Words.Fight = "Fight"
-Words.Play = "Play this one"
-Words.Playing = "You are playing this one"
+Words.Play = "Play this character"
+Words.Playing = "You are playing this character"
 function Words.waitForFight(seconds: number): string
-	return `In a fight. {seconds} s`
+	return `Wait {seconds} s`
 end
 Words.Difficulty = { "Very easy", "Easy to play", "Takes practice", "Hard to play", "Very hard" }
 Words.ChangeCharacter = "Change character"
@@ -376,20 +389,20 @@ Words.PressToAwaken = "Awaken!"
 Words.PressForDomain = "Domain!"
 Words.PressForUltimate = "Finish!" -- for who has a last blow instead of a domain
 Words.Stats = { Health = "Health", Speed = "Speed", Punches = "4 punches", Skills = "4 skills" }
-Words.ChooseHint = "Changes at once. Your things stay yours."
-Words.Domain = "Inside"
-Words.FirstAwakening = "Set the board"
+Words.ChooseHint = "You change at once and keep everything you own."
+Words.Domain = "Domain"
 Words.Kits = { "Normal", "Awakened" }
-Words.Passive = "Always on"
+Words.Passive = "Works all the time"
 Words.PunchesName = "Punches"
-Words.PunchesHint = "Four in a row. Hold jump on the last one to launch, or land it from the air to slam."
+Words.PunchesHint =
+	"Punch up to four times in a row. Hold jump on the last punch to send your opponent into the air, or hit while you are falling to slam them to the floor and break their block."
 Words.SecondJump = {
 	Name = "Second jump",
-	Hint = "Jump again in the air, once each time you leave the floor. It ends a fall, and you can turn with it.",
+	Hint = "Press jump again in the air to jump a second time. You can do this once before you land, and you can change direction.",
 }
 Words.Look = "Look"
 Words.OwnColors = "Own colours"
-Words.PointAtMove = "Pick a move to see it."
+Words.PointAtMove = "Choose a move to see what it does."
 Words.MovesTabs = { "Moves", "Combos", "Words", "Effects" }
 Words.Combo = "Combo"
 function Words.record(knockouts: string, falls: string): string
@@ -402,49 +415,54 @@ function Words.cooldown(seconds: number): string
 	return `{seconds} s`
 end
 Words.InTheAir = "In the air"
-Words.PressAgain = "Press again"
-Words.WithButton = "With"
-Words.LastPunch = { Uppercut = "Hold jump", Downslam = "From the air" }
+function Words.pressAgain(key: string): string
+	return `Press {key} again`
+end
+function Words.pressDuring(key: string): string
+	return `Press {key} during the move`
+end
+Words.LastPunch = { Uppercut = "Hold jump", Downslam = "While falling" }
 
 -- Players and duels
 Words.Columns = { Rank = "Rank", Name = "Name", Knockouts = "K.O.s", Streak = "Streak", Rating = "Rating" }
 Words.Duel = "Duel"
-Words.MuteRequests = "Mute requests"
-Words.Unmute = "Hear requests"
+Words.MuteRequests = "Block duel requests"
+Words.Unmute = "Allow duel requests"
 Words.DuelAsked = "Asked"
-Words.WantsDuel = "wants a duel"
-Words.ShakeHands = "Shake hands"
+Words.WantsDuel = "wants to duel you"
+Words.ShakeHands = "Accept"
 Words.NotNow = "Not now"
 function Words.waitingFor(name: string): string
 	return `Waiting for {name}`
 end
-Words.WaitForAnswer = "They have fifteen seconds."
-Words.TakeBack = "Never mind"
-Words.WaitForBoard = "Every board is taken. You're next."
-Words.StartClocks = "Start the clocks."
+Words.WaitForAnswer = "They have 15 seconds to answer."
+Words.TakeBack = "Cancel"
+Words.WaitForBoard = "All boards are in use. Yours is the next one."
+Words.StartClocks = "Start the clocks!"
 function Words.round(number: number): string
 	return `Round {number}`
 end
-Words.RoundWon = "Your round"
-Words.RoundLost = "Their round"
-Words.RoundDrawn = "Nobody's round"
+Words.RoundWon = "You won the round"
+Words.RoundLost = "You lost the round"
+Words.RoundDrawn = "The round is a draw"
 Words.RoundsScore = "Rounds"
-Words.SuddenDeath = "Flags are falling"
+Words.SuddenDeath = "Time is up! You both lose health"
 Words.Scores = { Won = "1-0", Lost = "0-1", Drawn = "½-½" } :: { [string]: string }
-Words.Results = { Won = "You won", Lost = "They won", Drawn = "Half a point each" } :: { [string]: string }
+Words.Results =
+	{ Won = "You won the duel", Lost = "You lost the duel", Drawn = "The duel is a draw" } :: { [string]: string }
 Words.DuelRating = "Duel rating"
 Words.NotRated = "Not rated"
 Words.Rematch = "Rematch"
-Words.RematchAsked = "They want another one"
-Words.RematchWaiting = "Asked. Waiting for them."
+Words.RematchAsked = "Your opponent wants a rematch"
+Words.RematchWaiting = "Waiting for your opponent's answer"
 Words.BackToTown = "Back to town"
-Words.OnlyYou = "Only you here so far. Sparring partners are in the training bays."
+Words.OnlyYou = "You are the only player here right now. You can fight practice partners in the training bays."
 
 -- Watching
 Words.Watching = "Watching"
 Words.Next = "Next"
 Words.Previous = "Previous"
-Words.BackIn = "Back in"
+Words.BackIn = "Stop watching"
 
 -- Training
 Words.DummyDoes = "What the dummy does"
@@ -565,15 +583,15 @@ function Words.studsAway(studs: number): string
 end
 
 -- Tasks, titles, shop, boards
-Words.TasksNote = "New ones every day, the same for everybody."
-Words.TaskPaid = "Paid"
+Words.TasksNote = "Everybody gets the same new tasks every day."
+Words.TaskPaid = "Done"
 function Words.taskPays(pawns: number, xp: number): string
 	return `{pawns} Pawns, {xp} XP`
 end
 Words.TitleNone = "No title"
-Words.TitleWorn = "On your name plate"
+Words.TitleWorn = "You are wearing this title"
 Words.TitleWear = "Wear"
-Words.TitleGroups = { Ranks = "Ranks", Deeds = "Deeds" }
+Words.TitleGroups = { Ranks = "Ranks", Deeds = "Challenges" }
 function Words.atKnockouts(count: string): string
 	return `{count} K.O.s`
 end
@@ -589,37 +607,37 @@ Words.Buy = "Buy"
 Words.Wear = "Wear"
 Words.Task = "Task"
 function Words.earnedBy(task: string): string
-	return `Free. {task}`
+	return `{task} to get this for free`
 end
 Words.TakeOff = "Take off"
 Words.Owned = "Yours"
-Words.WornNow = "On"
-Words.PutOnWheel = "Put on the wheel"
+Words.WornNow = "Wearing"
+Words.PutOnWheel = "Put on emote wheel"
 function Words.tooExpensive(missing: string): string
-	return `{missing} more Pawns`
+	return `You need {missing} more Pawns`
 end
 Words.Passes =
-	{ Supporter = "Supporter: brass name plate", PrivateOptions = "All rules of my server" } :: { [string]: string }
-Words.ShopNote = "Only looks. Nothing here hits harder."
+	{ Supporter = "Supporter: get a brass name plate", PrivateOptions = "Change all rules of your server" } :: { [string]: string }
+Words.ShopNote = "Everything here only changes how you look. It doesn't make you stronger."
 Words.BoardTabs = { Knockouts = "K.O.s", Streak = "Best streak", Rating = "Duel rating" }
 Words.BoardOrder = { "Knockouts", "Streak", "Rating" }
-Words.BoardEmpty = "The board is still being chalked."
+Words.BoardEmpty = "The list is still loading. Please come back in a moment."
 
 -- Emotes
-Words.WheelHint = "Pick one"
-Words.WheelEdit = "Change the wheel"
-Words.WheelEditing = "Pick a square, then what goes on it."
+Words.WheelHint = "Choose an emote"
+Words.WheelEdit = "Change your emotes"
+Words.WheelEditing = "Choose a square, and then choose the emote you want to put there."
 Words.WheelEmpty = "Empty"
 function Words.wheelPlace(name: string): string
-	return `Pick a square for {name}.`
+	return `Choose a square for {name}.`
 end
 function Words.emoteNeeds(knockouts: number, character: string): string
-	return if knockouts == 1 then `1 more K.O. with {character}` else `{knockouts} more K.O.s with {character}`
+	return if knockouts == 1 then `Get 1 more K.O. with {character}` else `Get {knockouts} more K.O.s with {character}`
 end
 
 -- Somebody close by
 Words.JoinIn = "Join in"
-Words.HoldForDuel = "Hold: ask for a duel"
+Words.HoldForDuel = "Hold to ask for a duel"
 
 -- Settings
 Words.SettingsPages = {
@@ -629,21 +647,21 @@ Words.SettingsPages = {
 	{ Id = "Others", Name = "Others" },
 }
 Words.SettingHints = {
-	ShiftLock = "You walk sideways and look where the camera looks.",
-	LockOnStun = "Off: a hit lets go of the lock.",
-	HeadFollow = "How much the picture moves with your head.",
-	Flashes = "Off keeps every flash dim.",
-	Effects = "Less is faster on old phones.",
-	Scenes = "Short: under 3 seconds. Off: your own view.",
-	ColorBlind = "Orange and blue instead of red and green.",
-	Streamer = "Everybody else becomes a number.",
-	AimHelp = "Turns a punch a little towards who you look at.",
-	AutoVault = "Low walls don't stop you.",
-	OwnFace = "Your own hair and face on every character.",
+	ShiftLock = "Your character always faces the same way as the camera.",
+	LockOnStun = "If this is off, shift lock turns off when you are hit.",
+	HeadFollow = "How much the camera moves when your character's head moves.",
+	Flashes = "Turn this off to make all bright flashes weaker.",
+	Effects = "Choose Low if the game is slow on your device.",
+	Scenes = "Short scenes take less than 3 seconds. If you turn them off, the camera stays with you.",
+	ColorBlind = "Uses orange and blue instead of red and green.",
+	Streamer = "Shows other players as numbers instead of their names.",
+	AimHelp = "Turns your punches a little towards the opponent you are looking at.",
+	AutoVault = "You climb over low walls when you run into them.",
+	OwnFace = "Every character has the hair and face of your own avatar.",
 } :: { [string]: string }
-Words.Normal = "Back to normal"
-Words.Edit = "Move them"
-Words.PrivateNote = "With changed rules nobody earns anything here."
+Words.Normal = "Reset to normal"
+Words.Edit = "Move the buttons"
+Words.PrivateNote = "If you change a rule, nobody earns XP, Pawns or rating on this server."
 Words.On = "On"
 Words.Off = "Off"
 Words.None0 = "None"
@@ -651,18 +669,18 @@ Words.None0 = "None"
 -- Trouble
 Words.Problems = {
 	Profile = {
-		Title = "Your things didn't load",
-		Text = "You can play, but nothing will be saved this time. Leaving and joining again usually helps.",
+		Title = "Your progress didn't load",
+		Text = "You can play, but nothing you earn now will be saved. Leave the game and join again to fix this.",
 		Button = "Play anyway",
 	},
 	Closing = {
-		Title = "This table is closing",
-		Text = "The server stops in a moment. Your things are saved. Join again and you are back in.",
-		Button = "All right",
+		Title = "This server is closing",
+		Text = "Your progress is saved. Join the game again to play on another server.",
+		Button = "OK",
 	},
 	Lost = {
-		Title = "The line went quiet",
-		Text = "Nothing has come from the server for a while. If it doesn't come back, leave and join again.",
+		Title = "Connection lost",
+		Text = "The server hasn't answered for a while. If it doesn't come back, leave the game and join again.",
 		Button = "Wait",
 	},
 } :: { [string]: { Title: string, Text: string, Button: string } }

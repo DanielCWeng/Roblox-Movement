@@ -14,20 +14,20 @@ export type Setting = {
 
 local Settings: { Setting } = {
 	-- Controls
-	{ Id = "ShiftLock", Page = "Controls", Name = "Shift lock when I join", Default = false },
+	{ Id = "ShiftLock", Page = "Controls", Name = "Turn on shift lock when I join", Default = false },
 	{
 		Id = "LockKey",
 		Page = "Controls",
-		Name = "Lock key",
+		Name = "Shift lock key",
 		Default = "Left Shift",
 		Choices = { "Left Shift", "Left Ctrl", "Both" },
 		Only = "Mouse",
 	},
-	{ Id = "LockOnStun", Page = "Controls", Name = "Keep the lock when I am hit", Default = true },
+	{ Id = "LockOnStun", Page = "Controls", Name = "Keep shift lock when I am hit", Default = true },
 	{ Id = "Sensitivity", Page = "Controls", Name = "Camera speed", Default = 1, Range = { 0.2, 3, 0.05 } },
-	{ Id = "AutoSprint", Page = "Controls", Name = "Sprint by itself", Default = true },
-	{ Id = "AutoVault", Page = "Controls", Name = "Climb over things by itself", Default = true },
-	{ Id = "HoldM1", Page = "Controls", Name = "Hold to keep punching", Default = true },
+	{ Id = "AutoSprint", Page = "Controls", Name = "Sprint automatically", Default = true },
+	{ Id = "AutoVault", Page = "Controls", Name = "Climb over things automatically", Default = true },
+	{ Id = "HoldM1", Page = "Controls", Name = "Hold the button to keep punching", Default = true },
 	{
 		Id = "AimHelp",
 		Page = "Controls",
@@ -35,8 +35,8 @@ local Settings: { Setting } = {
 		Default = "Normal",
 		Choices = { "Off", "Light", "Normal" },
 	},
-	{ Id = "ComboHelp", Page = "Controls", Name = "Show me my first combo", Default = true },
-	{ Id = "Shuffles", Page = "Controls", Name = "Skills may change buttons (off: they rest)", Default = true },
+	{ Id = "ComboHelp", Page = "Controls", Name = "Teach me my first combo", Default = true },
+	{ Id = "Shuffles", Page = "Controls", Name = "Opponents can mix up my skill buttons", Default = true },
 	{ Id = "Vibration", Page = "Controls", Name = "Vibration", Default = true },
 	{
 		Id = "ButtonSize",
@@ -69,9 +69,9 @@ local Settings: { Setting } = {
 	{ Id = "Subtitles", Page = "Picture", Name = "Subtitles", Default = true },
 	{ Id = "Badges", Page = "Picture", Name = "Move badges", Default = "All", Choices = { "All", "Mine", "Off" } },
 	{ Id = "ColorBlind", Page = "Picture", Name = "Colours for colour blindness", Default = false },
-	{ Id = "OwnFace", Page = "Picture", Name = "Wear my own hair and face", Default = false },
+	{ Id = "OwnFace", Page = "Picture", Name = "Use my own hair and face", Default = false },
 	-- Sound
-	{ Id = "Volume", Page = "Sound", Name = "Everything", Default = 0.8, Range = { 0, 1, 0.05 } },
+	{ Id = "Volume", Page = "Sound", Name = "Overall volume", Default = 0.8, Range = { 0, 1, 0.05 } },
 	{ Id = "Music", Page = "Sound", Name = "Music", Default = 0.6, Range = { 0, 1, 0.05 } },
 	{
 		Id = "OthersMusic",
@@ -85,7 +85,7 @@ local Settings: { Setting } = {
 	{
 		Id = "DuelRequests",
 		Page = "Others",
-		Name = "Who may ask me for a duel",
+		Name = "Who can ask me for a duel",
 		Default = "Everyone",
 		Choices = { "Everyone", "Friends", "Nobody" },
 	},

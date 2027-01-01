@@ -24,8 +24,8 @@ return Types.character({
 	Order = 7,
 	Name = { Parody = "Crown Taker", Real = "Judit Polgár" },
 	Role = "Attacker",
-	Tagline = "No quiet moves.",
-	Plays = "Swings on cords, cuts from behind.",
+	Tagline = "I don't play quiet moves.",
+	Plays = "Swing on cords and attack from behind.",
 	Difficulty = 4,
 	Health = 95,
 	Walk = 17.5,
@@ -34,11 +34,11 @@ return Types.character({
 	Meter = "Eval",
 	SecondJump = {
 		Name = "Cord Hop",
-		Hint = "Jump again in the air: a short cord straight up, one pull, and she lets it go.",
+		Hint = "Press jump again in the air and a short cord pulls you higher.",
 	},
 	Passive = {
 		Name = "Giant Slayer",
-		Hint = "Whoever has more health than she has takes more from her: up to a fifth. The sign over them says how much.",
+		Hint = "Opponents who have more health than you take up to 20% more damage from you. The sign over their head shows how much it is.",
 		Params = {
 			PerHealth = 0.004, -- more damage for every point they are ahead of her
 			Most = 0.2,
@@ -47,7 +47,7 @@ return Types.character({
 		},
 	},
 	M1 = {
-		Hint = "Two slim blades, always a step forward. A little longer than fists.",
+		Hint = "You step forward with every cut, and your two blades reach a little farther than fists.",
 		Hits = {
 			[1] = { Startup = 10, Damage = 3, Stun = 35 },
 			[2] = { Startup = 10, Damage = 3, Stun = 37 },
@@ -60,7 +60,7 @@ return Types.character({
 	Special = "CrownOff",
 	Awakening = {
 		Name = "Twelve and a Half",
-		Hint = "Every hit scores: a big one a point, a small one a half. At 12½, land 1, 3 or R and it is over for them.",
+		Hint = "Every hit gives you points: 1 for a big one and ½ for a small one. When you have 12½ points, hit with skill 1, skill 3 or All the Crowns for a last blow that does 38 damage.",
 		Slots = { "ThirteenRounds", "EveryWall", "WholeStreet", "WebOfThreats" },
 		Special = "CrownsOff",
 		Params = {
@@ -74,7 +74,7 @@ return Types.character({
 	Domain = {
 		Id = "HallOfKings",
 		Name = "The Hall of Kings",
-		Hint = "Seven giant kings, threads from crown to crown. She swings, you don't. Every hit of hers fells a king.",
+		Hint = "Seven giant kings stand around the floor, and only you can swing between them. Each of your hits makes a king fall, and the floor gets smaller. If an opponent parries you, a king stands up again.",
 		Seconds = 14,
 		Params = {
 			Kings = 7,
@@ -111,8 +111,8 @@ return Types.character({
 	Moves = {
 		NoQuietMoves = {
 			Name = "No Quiet Moves",
-			Does = "Charges in, keeps punches",
-			Hint = "In on a cord, two cuts on the way, and your punches go on where they were.",
+			Does = "Pull yourself in and cut twice",
+			Hint = "Pull yourself forward on a cord and cut your opponent twice. They are still stunned at the end, so you can keep punching afterwards. It can be blocked.",
 			Kind = "NoQuietMoves",
 			Startup = 13,
 			Active = 22,
@@ -135,8 +135,8 @@ return Types.character({
 		},
 		WallBreaker = {
 			Name = "Wall Breaker",
-			Does = "Charge through blocks, walls",
-			Hint = "Both cords, full speed, straight through blocks and walls. Step aside or parry.",
+			Does = "Charge through blocks and walls",
+			Hint = "Charge 46 studs forward, straight through blocks and walls. Use it when your opponent is blocking or hiding. They can step aside or parry you.",
 			Kind = "WallBreaker",
 			Startup = 26,
 			Active = 26,
@@ -165,8 +165,8 @@ return Types.character({
 		},
 		Hook = {
 			Name = "Hook",
-			Does = "Pull yourself there, or swing",
-			Hint = "Tap: the cord pulls you to them. Hold: it takes a wall or a roof, and you swing. Jump to fly off.",
+			Does = "Pull yourself somewhere, or swing",
+			Hint = "Tap 3 to pull yourself to the opponent or the wall you are looking at. Hold 3 to swing on the cord instead, and press jump to fly off.",
 			Kind = "Hook",
 			Startup = 9,
 			Active = 4,
@@ -189,7 +189,7 @@ return Types.character({
 		},
 		HookZip = {
 			Name = "Hook (to them)",
-			Hint = "The cord has them. They see it: a block or a dash still saves them.",
+			Hint = "The cord pulls you to your opponent and you hit them. They can see it coming, so they can still block or dash.",
 			Kind = "HookZip",
 			Startup = 7,
 			Active = 26,
@@ -209,7 +209,7 @@ return Types.character({
 		},
 		HookPull = {
 			Name = "Hook (to a wall)",
-			Hint = "Nobody there: the cord takes the wall and you go to it. Jump on from there.",
+			Hint = "If you look at a wall, the cord pulls you to the wall. You can jump on from there.",
 			Kind = "HookPull",
 			Startup = 4,
 			Active = 22,
@@ -221,7 +221,7 @@ return Types.character({
 		},
 		HookSwing = {
 			Name = "Hook (swing)",
-			Hint = "The stick pushes, the cord carries. Let go whenever you like: you keep the speed.",
+			Hint = "Move in the direction you want to swing. You can let go at any time, and you keep your speed.",
 			Kind = "HookSwing",
 			Startup = 1,
 			Active = 150,
@@ -233,8 +233,8 @@ return Types.character({
 		},
 		MindGame = {
 			Name = "Mind Game",
-			Does = "Fake dive, comes from behind",
-			Hint = "Looks like a dive and isn't. Whoever blocks or dashes has her behind them. Whoever stands still, hasn't.",
+			Does = "Trick opponents who block",
+			Hint = "Dive at your opponent. If they block or dash, you appear behind them and cut them. If they stand still, you stop in front of them and they can hit you.",
 			Kind = "MindGame",
 			Startup = 24,
 			Active = 10,
@@ -267,7 +267,7 @@ return Types.character({
 			Name = "Off with the Crown",
 			Does = "Spinning cut, best from behind",
 			Tag = "The Crown",
-			Hint = "The spinning cut. From behind it takes nearly twice as much.",
+			Hint = "Spin forward and cut everyone around you twice. If you hit an opponent from behind, it does 7 more damage. It can be blocked from the front.",
 			Kind = "CrownOff",
 			Startup = 14,
 			Active = 16,
@@ -293,7 +293,7 @@ return Types.character({
 		},
 		CrownFall = {
 			Name = "Off with the Crown (from above)",
-			Hint = "Out of the air: she spins down along the line you look. Best straight out of a swing.",
+			Hint = "Spin down in the direction you are looking. It does 7 more damage from behind, and it also hits opponents who are lying on the floor.",
 			Kind = "CrownFall",
 			Startup = 8,
 			Active = 40,
@@ -316,7 +316,7 @@ return Types.character({
 		ThirteenRounds = {
 			Name = "Thirteen Rounds",
 			Does = "Six cuts from six sides",
-			Hint = "Six cuts from six sides, all in one breath. The last one throws.",
+			Hint = "Fly to your opponent and cut them six times from six sides. Nothing can hit you while you are cutting. The last cut throws them away.",
 			Kind = "ThirteenRounds",
 			Startup = 15,
 			Active = 54,
@@ -345,8 +345,8 @@ return Types.character({
 		},
 		EveryWall = {
 			Name = "No Wall Holds",
-			Does = "Long charge, you steer it",
-			Hint = "The long way through everything. It turns with the camera and ends in a blow all around.",
+			Does = "Long charge that you can steer",
+			Hint = "Charge up to 72 studs, straight through blocks and walls, and steer with the camera. At the end you hit everyone around you. Your opponent has to dodge or parry it.",
 			Kind = "WallBreaker",
 			Cut = true,
 			Startup = 24,
@@ -384,8 +384,8 @@ return Types.character({
 		},
 		WholeStreet = {
 			Name = "The Whole Street",
-			Does = "Pull four to you, or swing",
-			Hint = "Tap: a cord for each of up to four, and they come to you. Hold: swing, four times in one jump.",
+			Does = "Pull in four people, or swing",
+			Hint = "Tap 3 to throw cords at up to four opponents, pull them to you and hit them. Hold 3 to swing instead, up to four times before you land. The cords can be blocked.",
 			Kind = "Hook",
 			Startup = 14,
 			Active = 20,
@@ -422,9 +422,9 @@ return Types.character({
 		},
 		WebOfThreats = {
 			Name = "Everything Is a Threat",
-			Does = "Whoever moves is caught",
+			Does = "A trap for everyone who moves",
 			Tag = "A Threat",
-			Hint = "Threads all over the floor, and then they snap shut on everybody who moves, blocks or dashes. Stand still.",
+			Hint = "Threads cover the floor within 22 studs of you and then snap shut. Everyone who moves, dashes or blocks at that moment is hit. It can't be blocked, so they have to stand still.",
 			Kind = "WebOfThreats",
 			Startup = 20,
 			Active = 46,
@@ -451,8 +451,8 @@ return Types.character({
 		},
 		CrownsOff = {
 			Name = "All the Crowns",
-			Does = "Spinning cuts all round",
-			Hint = "Three turns of both blades, all the way round. From behind still nearly twice as much.",
+			Does = "Three spinning cuts all around",
+			Hint = "Spin forward and cut everyone around you three times. If you hit an opponent from behind, it does 7 more damage. It can be blocked from the front.",
 			Kind = "CrownOff",
 			Startup = 14,
 			Active = 28,
@@ -479,7 +479,7 @@ return Types.character({
 		},
 		CrownsFall = {
 			Name = "All the Crowns (from above)",
-			Hint = "The same way down, twice as wide where it lands.",
+			Hint = "Spin down in the direction you are looking and hit everyone within 11 studs. It does 7 more damage from behind, and it also hits opponents who are lying on the floor.",
 			Kind = "CrownFall",
 			Startup = 8,
 			Active = 40,
@@ -501,7 +501,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "The Hall of Kings",
-			Hint = "Awakened, press G again.",
+			Hint = "Press G again while you are awakened and an opponent is close to you.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -555,20 +555,37 @@ return Types.character({
 		Pigeon = "No plan at all. I have never been so careful.",
 	},
 	Emotes = {
-		{ Id = "ScarfThrow", Name = "Scarf", Hint = "Over the shoulder. The game may begin." },
-		{ Id = "BlindFold", Name = "Without Looking", Hint = "Plays a game with the scarf over her eyes. Wins it." },
-		{ Id = "CrownSpin", Name = "One Crown More", Hint = "Spins it on a finger. It isn't hers." },
-		{ Id = "KitchenBoard", Name = "Kitchen Table", Hint = "Sits down to a board and saves you a chair." },
+		{
+			Id = "ScarfThrow",
+			Name = "Scarf",
+			Hint = "You throw your scarf over your shoulder, and the game can start.",
+		},
+		{
+			Id = "BlindFold",
+			Name = "Without Looking",
+			Hint = "You play a game with your scarf over your eyes and win it.",
+		},
+		{ Id = "CrownSpin", Name = "One Crown More", Hint = "You spin a crown on your finger that isn't yours." },
+		{
+			Id = "KitchenBoard",
+			Name = "Kitchen Table",
+			Hint = "You sit down at a board and keep a chair free for somebody.",
+		},
 	},
 	Titles = {
-		{ Id = "NoQuiet", Name = "No Quiet Moves", Task = "Land 100 full strings after No Quiet Moves", Goal = 100 },
+		{
+			Id = "NoQuiet",
+			Name = "No Quiet Moves",
+			Task = "Land your last punch right after No Quiet Moves 100 times",
+			Goal = 100,
+		},
 		{
 			Id = "WallCame",
 			Name = "The Wall Came Down",
-			Task = "Go through a wall with Wall Breaker, 50 times",
+			Task = "Break a wall with Wall Breaker 50 times",
 			Goal = 50,
 		},
-		{ Id = "GoldByHalf", Name = "By Half a Point", Task = "Reach 12½ and land the last one", Goal = 1 },
+		{ Id = "GoldByHalf", Name = "By Half a Point", Task = "Reach 12½ points and land the last blow", Goal = 1 },
 		{
 			Id = "OutOfReach",
 			Name = "The Bigger They Are",

@@ -60,9 +60,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > Grand Entrance | 21 | 12 | Three punches, then the skill that ends it. |
-| Through the boards | Folding Boards > Grand Entrance | 20 | 4 | Boards at 20 studs, then kick through them: 27 in all with the bonus. |
-| Long distance | Flicked Pawn > Grand Entrance | 20 | 5 | Only when the pawn hits from more than 12 studs. |
-| Say it | M1 > M1 > M1 > Speaks for Itself | 21 | 5 | Then walk away. The bonus is for not attacking. |
+| Through the boards | Folding Boards > Grand Entrance | 20 | 4 | Stand about 20 studs away, hit your opponent with Folding Boards and kick through them with Grand Entrance. Together they do 27 damage. |
+| Long distance | Flicked Pawn > Grand Entrance | 20 | 5 | Flick the pawn from more than 12 studs away so that it stuns your opponent. Then follow it with Grand Entrance. |
+| Say it | M1 > M1 > M1 > Speaks for Itself | 21 | 5 | After the touch, don't attack until the hit comes. This gives you 3 more damage. |
 <!-- /numbers -->
 
 ## The moves

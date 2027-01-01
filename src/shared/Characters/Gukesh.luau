@@ -7,8 +7,8 @@ return Types.character({
 	Order = 10,
 	Name = { Parody = "Quiet Prodigy", Real = "Gukesh Dommaraju" },
 	Role = "Calculator",
-	Tagline = "One more move. Then one more.",
-	Plays = "Sees it coming. Hits where you'll be.",
+	Tagline = "Just one more move, and then one more.",
+	Plays = "Guess the next move and hit there first.",
 	Difficulty = 4,
 	Health = 103,
 	Walk = 16.5,
@@ -17,11 +17,11 @@ return Types.character({
 	Meter = "Eval",
 	SecondJump = {
 		Name = "One Square Higher",
-		Hint = "Jump again in the air: he has already seen himself up there. He doesn't move a finger.",
+		Hint = "Press jump again in the air and you rise one square higher without moving a finger.",
 	},
 	Passive = {
 		Name = "Fights On",
-		Hint = "The further behind you are, the more of your three lamps burn. Each one makes your parry easier.",
+		Hint = "When you have less health than your opponent, up to three lamps light up: at 15, 30 and 45 health behind. Each lamp gives you a little more time to parry.",
 		Params = {
 			LampsAt = { 15, 30, 45 }, -- health behind whoever you fight
 			ParryFrames = 1, -- longer for each lamp
@@ -29,7 +29,7 @@ return Types.character({
 		},
 	},
 	M1 = {
-		Hint = "An open hand, like setting down a piece. No swing you could see twice.",
+		Hint = "You hit with an open hand, as if you were putting down a piece. All four hits are short and quick.",
 		Hits = {
 			[1] = { Startup = 11, Damage = 3, Stun = 37 },
 			[2] = { Startup = 11, Damage = 3, Stun = 39 },
@@ -41,7 +41,7 @@ return Types.character({
 	Special = "ThreeAhead",
 	Awakening = {
 		Name = "I'll Bring It Back",
-		Hint = "All three lamps burn, whatever the score is. The lines are longer, the count goes to seven.",
+		Hint = "All three lamps burn, even if you are ahead, so it is easier to parry. You get four stronger skills.",
 		Slots = { "EveryLine", "ToTheEnd", "AlreadySeen", "KingWalksOn" },
 		Special = "EverybodysThree",
 		Opens = "Awakening",
@@ -49,7 +49,7 @@ return Types.character({
 	Domain = {
 		Id = "FirstBoard",
 		Name = "The First Board",
-		Hint = "The old game and its four arms: foot, horse, elephant, chariot, always in this order. The floor says where.",
+		Hint = "A foot soldier, a horse, an elephant and a chariot attack in this order, again and again. The floor shows where the next one will hit. Only you can see what comes after that, so lead your opponents into it.",
 		Seconds = 16,
 		Params = {
 			Squares = 8,
@@ -111,7 +111,7 @@ return Types.character({
 			Name = "The Long Line",
 			Does = "Three blasts in a line",
 			Tag = "Long Line",
-			Hint = "A line of light, and three squares on it go off one after the other. Your count goes on.",
+			Hint = "Three squares in front of you explode one after the other, up to 23 studs away. Your opponent is still stunned at the end, so you can keep punching afterwards. It can be blocked.",
 			Kind = "LongLine",
 			Startup = 16,
 			Active = 13,
@@ -137,9 +137,9 @@ return Types.character({
 		},
 		FiveDeep = {
 			Name = "Five Moves Deep",
-			Does = "Hold to count, then hit",
+			Does = "Hold to count, let go to hit",
 			Tag = "Five Deep",
-			Hint = "Hold: he sits and counts, up to five. Let go: that many blows. One hit while he sits and it's gone.",
+			Hint = "Hold 2 to count up to five. Let go of 2 to hit your opponent as many times as you have counted. The last hit also gets harder with every count. If you are hit while you count, you lose it.",
 			Kind = "Deep",
 			Startup = 14,
 			Active = 84,
@@ -159,7 +159,7 @@ return Types.character({
 		},
 		FiveBlows = {
 			Name = "Five Moves Deep (the blows)",
-			Hint = "As many as were counted, all at whoever is in your sights. The last one throws.",
+			Hint = "You rush to the opponent you are looking at and hit them as often as you have counted. The last hit throws them away. It can be blocked.",
 			Kind = "Played",
 			Startup = 9,
 			Active = 34,
@@ -186,9 +186,9 @@ return Types.character({
 		},
 		KingGoes = {
 			Name = "The King Goes First",
-			Does = "King walks, you follow",
+			Does = "Send a king ahead and follow him",
 			Tag = "King First",
-			Hint = "A king of light walks ahead and stops whoever he meets. Press again, and you stand where he stands.",
+			Hint = "A king made of light walks forward and stuns the first opponent he meets. Press 4 again to teleport to him and attack from there. He can be blocked.",
 			Kind = "KingGoes",
 			Startup = 18,
 			Active = 170,
@@ -217,7 +217,7 @@ return Types.character({
 		},
 		KingHere = {
 			Name = "The King Goes First (go to him)",
-			Hint = "He is where his king was, and pushes everybody away from there.",
+			Hint = "You teleport to where your king is and hit everyone near him.",
 			Kind = "KingHere",
 			Startup = 7,
 			Active = 4,
@@ -236,8 +236,8 @@ return Types.character({
 		},
 		EyesClosed = {
 			Name = "Eyes Closed",
-			Does = "Counter",
-			Hint = "He shuts his eyes and sees your next blow. Hit him and he has answered it. Grab him, or do nothing.",
+			Does = "Counter: hit back at once",
+			Hint = "Close your eyes for 0.7 seconds. If an opponent hits you during that time, you take no damage and hit them back. A grab still works on you, and so does waiting until you are done.",
 			Kind = "Counter",
 			Startup = 9,
 			Active = 42,
@@ -254,7 +254,7 @@ return Types.character({
 		},
 		TheAnswer = {
 			Name = "Eyes Closed (the answer)",
-			Hint = "One step past the blow he has already seen, and his own.",
+			Hint = "You step past the attack and hit your opponent. This hit can't be blocked.",
 			Kind = "Strike",
 			Startup = 9,
 			Active = 8, -- 3 longer than the way: on the server a player's body arrives late
@@ -275,9 +275,9 @@ return Types.character({
 		},
 		ThreeAhead = {
 			Name = "Three Moves Ahead",
-			Does = "Marks them: three moves left",
+			Does = "Three actions, then an explosion",
 			Tag = "Three Ahead",
-			Hint = "Three lights over them. Each thing they do puts one out, and the third one closes the square they stand on.",
+			Hint = "Look at an opponent to put three lights over them. Every attack, dash or block puts one out, and after the third one the floor under them explodes. They are safe if they wait for 7 seconds.",
 			Kind = "ThreeAhead",
 			Startup = 14,
 			Active = 2,
@@ -309,8 +309,8 @@ return Types.character({
 		},
 		EveryLine = {
 			Name = "Every Line",
-			Does = "Blasts where they will be",
-			Hint = "Five squares, each one where they will be if they go on like this. Change your mind and it misses.",
+			Does = "Blasts where they are going",
+			Hint = "Five squares explode where your opponent is going to be if they keep moving the same way. Use it against opponents who run. They can turn around or block.",
 			Kind = "EveryLine",
 			Startup = 15,
 			Active = 62,
@@ -339,9 +339,9 @@ return Types.character({
 		},
 		ToTheEnd = {
 			Name = "To the Very End",
-			Does = "Hold to count to seven",
+			Does = "Hold to count up to seven",
 			Tag = "To the End",
-			Hint = "Hold: he counts to seven, and small hits don't stop him. The last blow of a full count breaks a block.",
+			Hint = "Hold 2 to count up to seven. Let go of 2 to hit your opponent as many times as you have counted. Two hits can't stop you while you count. If you reach seven, the last hit breaks blocks.",
 			Kind = "Deep",
 			Startup = 14,
 			Active = 92,
@@ -362,7 +362,7 @@ return Types.character({
 		},
 		SevenBlows = {
 			Name = "To the Very End (the blows)",
-			Hint = "Up to seven, and there is no move after the last one.",
+			Hint = "You rush to the opponent you are looking at and hit them as often as you have counted. After a full count, the last hit breaks blocks.",
 			Kind = "Played",
 			Cut = true,
 			Startup = 8,
@@ -391,9 +391,9 @@ return Types.character({
 		},
 		KingWalksOn = {
 			Name = "The King Walks On",
-			Does = "Huge king, you follow",
+			Does = "Send a huge king and follow him",
 			Tag = "King Walks",
-			Hint = "Twice as tall, and he doesn't stop for anybody. Press again, and you stand where he stands.",
+			Hint = "A king twice as tall walks forward and knocks down everyone in his way. Press 4 again to teleport to him and attack from there. He can be blocked.",
 			Kind = "KingGoes",
 			Startup = 16,
 			Active = 170,
@@ -424,7 +424,7 @@ return Types.character({
 		},
 		KingThere = {
 			Name = "The King Walks On (go to him)",
-			Hint = "He is where his king was, and nobody else is.",
+			Hint = "You teleport to where your king is and knock down everyone near him.",
 			Kind = "KingHere",
 			Startup = 6,
 			Active = 4,
@@ -444,8 +444,8 @@ return Types.character({
 		},
 		AlreadySeen = {
 			Name = "Already Seen",
-			Does = "Counter that hits everybody",
-			Hint = "Eyes closed for longer. Whoever hits him, everybody around him gets the answer. A grab still works.",
+			Does = "Counter that hits everyone near",
+			Hint = "Close your eyes for a second. If an opponent hits you, you take no damage and hit everyone around you. A grab still works on you, and so does waiting until you are done.",
 			Kind = "Counter",
 			Startup = 7,
 			Active = 60,
@@ -462,7 +462,7 @@ return Types.character({
 		},
 		AllAnswers = {
 			Name = "Already Seen (the answers)",
-			Hint = "One answer for each of them, in the same breath.",
+			Hint = "You answer everyone around you at once. This hit can't be blocked.",
 			Kind = "Strike",
 			Startup = 10,
 			Active = 8,
@@ -483,9 +483,9 @@ return Types.character({
 		},
 		EverybodysThree = {
 			Name = "Everybody's Next Three",
-			Does = "Marks everybody near",
+			Does = "Three lights over everyone near",
 			Tag = "Next Three",
-			Hint = "The three lights over up to four at once. The square that closes is bigger, and it closes sooner.",
+			Hint = "Put three lights over up to four opponents at once. Every attack, dash or block puts one out, and after the third one the floor under them explodes. They are safe if they wait for 9 seconds.",
 			Kind = "ThreeAhead",
 			Startup = 14,
 			Active = 2,
@@ -517,7 +517,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "The First Board",
-			Hint = "Awakened, press G again.",
+			Hint = "Press G again while you are awakened and an opponent is close to you.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -575,29 +575,34 @@ return Types.character({
 		{
 			Id = "SitsAndThinks",
 			Name = "Long Think",
-			Hint = "Sits down, folds his hands, closes his eyes. The clock can wait.",
+			Hint = "You sit down, close your eyes and let the clock wait.",
 		},
 		{
 			Id = "SetsItUp",
 			Name = "Back on Its Square",
-			Hint = "Sets the pieces up again. The last knight looks the right way.",
+			Hint = "You put the pieces back and turn the last knight the right way.",
 		},
 		{
 			Id = "CantBelieveIt",
 			Name = "Can't Believe It",
-			Hint = "Stands up, hand over the mouth, walks off three steps.",
+			Hint = "You stand up, put a hand over your mouth and walk away.",
 		},
-		{ Id = "OneBreath", Name = "One Breath", Hint = "In. Out. Now it's quiet." },
+		{ Id = "OneBreath", Name = "One Breath", Hint = "You breathe in and out once, and everything gets quiet." },
 	},
 	Titles = {
 		{
 			Id = "ToTheFifth",
 			Name = "Five Moves Deep",
-			Task = "Count to five and land the last blow, 30 times",
+			Task = "Count all the way up with Five Moves Deep and land the last hit 30 times",
 			Goal = 30,
 		},
-		{ Id = "ThirdLight", Name = "Three Moves Ahead", Task = "Close a square on somebody 50 times", Goal = 50 },
-		{ Id = "MindTheTable", Name = "Mind the Table", Task = "Parry or answer a Table Slam", Goal = 1 },
+		{
+			Id = "ThirdLight",
+			Name = "Three Moves Ahead",
+			Task = "Hit an opponent with Three Moves Ahead 50 times",
+			Goal = 50,
+		},
+		{ Id = "MindTheTable", Name = "Mind the Table", Task = "Parry or counter a Table Slam", Goal = 1 },
 		{
 			Id = "StillThere",
 			Name = "It Was Lost",

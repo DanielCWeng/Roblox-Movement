@@ -57,22 +57,22 @@ Game.KnockoutCard = {
 		Pendulum = "The pendulum",
 		Wall = "A wall",
 		Zugzwang = "Zugzwang",
-		Flagfall = "Flag fell",
+		Flagfall = "Running out of time",
 		DoubleKingWalk = "Double King Walk",
-		Reset = "Resigned",
+		Reset = "Resetting your character",
 		Subway = "The Bishop Line",
-		OffTheMap = "Fell off the table",
-		Left = "Left the board",
-		Other = "The table itself",
+		OffTheMap = "Falling off the map",
+		Left = "Leaving the game",
+		Other = "Something on the map",
 	} :: { [string]: string },
 	Tips = {
-		GuardBroken = "Blocks break after a while. Dash out sideways before they do.",
-		FromBehind = "Blocks only cover the front.",
-		CantBlock = "{Move} goes through blocks. Jump or dash.",
-		Escape = "You had {Seconds} s on your clock. Dash while you're down.",
-		Awakening = "Your meter was full. {Awaken}.",
-		Whiff = "They waited for {Move} to miss.",
-		TwoAttackers = "Two of them? Dash even while stunned: that's the burst.",
+		GuardBroken = "Your block broke because it was hit too often. Dash to the side before that happens.",
+		FromBehind = "You were hit from behind. A block only protects your front, so turn around.",
+		CantBlock = "You can't block {Move}. Dash away from it instead.",
+		Escape = "You still had {Seconds} s on your clock. Dash while you are knocked down to get up at once.",
+		Awakening = "Your awakening bar was full. Press {Awaken} to awaken next time.",
+		Whiff = "Your {Move} missed, and your opponent used that moment to hit you.",
+		TwoAttackers = "Two opponents hit you at once. In that case you can dash even while you are stunned.",
 	},
 }
 
@@ -153,16 +153,16 @@ Game.Pawns = {
 
 -- Three a day, picked by the date, the same for everybody. Counted by the server.
 Game.Tasks = {
-	{ Id = "Knockouts", Text = "Score 10 K.O.s", Goal = 10 },
+	{ Id = "Knockouts", Text = "Get 10 K.O.s", Goal = 10 },
 	{ Id = "Parries", Text = "Parry 8 attacks", Goal = 8 },
-	{ Id = "Dodges", Text = "Perfect-dodge 5 attacks", Goal = 5 },
+	{ Id = "Dodges", Text = "Dodge 5 attacks at the last moment", Goal = 5 },
 	{ Id = "Duels", Text = "Finish 3 duels", Goal = 3 },
 	{ Id = "Assists", Text = "Get 6 assists", Goal = 6 },
-	{ Id = "Characters", Text = "Score a K.O. with 3 characters", Goal = 3 },
-	{ Id = "Strings", Text = "Land 20 full M1 strings", Goal = 20 },
+	{ Id = "Characters", Text = "Get a K.O. with 3 different characters", Goal = 3 },
+	{ Id = "Strings", Text = "Land all 4 punches in a row 20 times", Goal = 20 },
 	{ Id = "Awakenings", Text = "Awaken 4 times", Goal = 4 },
-	{ Id = "Express", Text = "Send somebody into the Rook Express", Goal = 1 },
-	{ Id = "Streak", Text = "Reach a streak of 4", Goal = 4 },
+	{ Id = "Express", Text = "Knock an opponent in front of the Rook Express", Goal = 1 },
+	{ Id = "Streak", Text = "Get 4 K.O.s without being knocked out", Goal = 4 },
 }
 Game.TasksPerDay = 3
 
@@ -196,12 +196,16 @@ Game.Passes = {
 -- Roblox badges. Without an id the game still shows its own card and simply skips the Roblox one.
 Game.Badges = {
 	Welcome = { Id = nil :: number?, Name = "First Move", Task = "Join the game" },
-	Tutorial = { Id = nil :: number?, Name = "Learned the Rules", Task = "Finish the lesson" },
-	FirstKnockout = { Id = nil :: number?, Name = "Took a Piece", Task = "Score your first K.O." },
+	Tutorial = { Id = nil :: number?, Name = "Learned the Rules", Task = "Finish the tutorial" },
+	FirstKnockout = { Id = nil :: number?, Name = "Took a Piece", Task = "Get your first K.O." },
 	FirstDuel = { Id = nil :: number?, Name = "Shook Hands", Task = "Win a duel" },
-	Crown = { Id = nil :: number?, Name = "Paper Crown", Task = "Reach a streak of 5" },
-	DoubleKingWalk = { Id = nil :: number?, Name = "Half a Point Each", Task = "Be part of a Double King Walk" },
-	FullBoard = { Id = nil :: number?, Name = "Everybody Once", Task = "Score a K.O. with every character" },
+	Crown = { Id = nil :: number?, Name = "Paper Crown", Task = "Get 5 K.O.s without being knocked out" },
+	DoubleKingWalk = {
+		Id = nil :: number?,
+		Name = "Half a Point Each",
+		Task = "Run into another Bored King while you both use King Walk",
+	},
+	FullBoard = { Id = nil :: number?, Name = "Everybody Once", Task = "Get a K.O. with every character" },
 	Secrets = { Id = nil :: number?, Name = "Looked Under the Table", Task = "Find all nine secrets" },
 }
 
@@ -225,9 +229,9 @@ Game.Emotes = {
 
 -- Titles that belong to no character. Ranks are titles too, under their own names.
 Game.Titles = {
-	{ Id = "PaperCrown", Name = "Paper Crown", Task = "Reach a streak of 5" },
+	{ Id = "PaperCrown", Name = "Paper Crown", Task = "Get 5 K.O.s without being knocked out" },
 	{ Id = "Handshake", Name = "Handshake", Task = "Win a duel" },
-	{ Id = "HalfPoint", Name = "Half a Point Each", Task = "Be part of a Double King Walk" },
+	{ Id = "HalfPoint", Name = "Half a Point Each", Task = "Run into another Bored King while you both use King Walk" },
 	{ Id = "UnderTable", Name = "Looked Under the Table", Task = "Find all nine secrets" },
 }
 
@@ -354,10 +358,10 @@ Game.NewProfile = {
 Game.PrivateServer = {
 	Options = {
 		{ Id = "CooldownRate", Name = "Skill cooldowns", Choices = { 1, 1.5, 3 } :: { any } },
-		{ Id = "EvalRate", Name = "Eval gain", Choices = { 1, 2, 5 } },
+		{ Id = "EvalRate", Name = "How fast the awakening bar fills", Choices = { 1, 2, 5 } },
 		{ Id = "Health", Name = "Health", Choices = { 1, 1.5, 2 } },
-		{ Id = "Bots", Name = "Sparring partners", Choices = { 0, 2, 4, 6 } },
-		{ Id = "Breakables", Name = "Things break", Choices = { true, false } :: { any } },
+		{ Id = "Bots", Name = "Practice partners", Choices = { 0, 2, 4, 6 } },
+		{ Id = "Breakables", Name = "Walls and objects can break", Choices = { true, false } :: { any } },
 	},
 	NoRewards = true, -- no XP, Pawns or rating in a private server with changed options
 }

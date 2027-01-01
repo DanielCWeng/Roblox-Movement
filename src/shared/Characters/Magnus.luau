@@ -7,8 +7,8 @@ return Types.character({
 	Order = 3,
 	Name = { Parody = "Bored King", Real = "Magnus Carlsen" },
 	Role = "Boss",
-	Tagline = "Is it my move? Fine.",
-	Plays = "Slow and heavy. Walks through hits.",
+	Tagline = "Is it my move already? Fine.",
+	Plays = "Hit slowly but hard, and walk through hits.",
 	Difficulty = 2,
 	Health = 110,
 	Walk = 16,
@@ -18,15 +18,15 @@ return Types.character({
 	Meter = "Eval",
 	SecondJump = {
 		Name = "Stairs",
-		Hint = "Jump again in the air: two steps up on squares nobody else can find. The hands stay in the pockets.",
+		Hint = "Press jump again in the air and you walk up two steps that nobody else can see. Your hands stay in your pockets.",
 	},
 	Passive = {
 		Name = "Ten Threats",
-		Hint = "Hit the same person ten times and their next skill fails. A parry clears it.",
+		Hint = "When you have hit the same opponent ten times, their next skill fails. They can set the count back to zero by parrying you, and it goes down if you don't hit them for 8 seconds.",
 		Params = { HitsToFill = 10, DecayAfterSeconds = 8, DecayPerSecond = 2 },
 	},
 	M1 = {
-		Hint = "One hand, no hurry. Slower and longer than everyone else's.",
+		Hint = "Your punches are slower than everyone else's, but they reach farther and hit harder.",
 		Hits = {
 			[1] = { Startup = 14, Damage = 3, Stun = 40 },
 			[2] = { Startup = 14, Damage = 4, Stun = 42 },
@@ -39,7 +39,7 @@ return Types.character({
 	Special = "MatterOfPrinciple",
 	Awakening = {
 		Name = "Sits Up Straight",
-		Hint = "He is paying attention now. That is the whole transformation.",
+		Hint = "You start to pay attention. You get four stronger skills, and a single hit can't stop them. Every hit you land also counts twice towards Ten Threats.",
 		Slots = { "TableQuake", "Simplify", "QueenTrade", "Zugzwang" },
 		Special = "MatterOfPrinciple",
 		Params = { ArmourOnSkills = 1, ArmourDamage = 1, ThreatsPerHit = 2 },
@@ -47,7 +47,7 @@ return Types.character({
 	Domain = {
 		Id = "Endgame",
 		Name = "The Endgame",
-		Hint = "Every four seconds one of your skills is traded off. Hit him to win one back.",
+		Hint = "Every 4 seconds your opponents lose one of their skills, and the floor gets smaller. They can win a skill back by hitting you with the last punch or a skill, or by parrying you.",
 		Seconds = 20,
 		Params = {
 			TradeEvery = 4,
@@ -74,8 +74,8 @@ return Types.character({
 	Moves = {
 		TableSlam = {
 			Name = "Table Slam",
-			Does = "Shockwave along the ground",
-			Hint = "One fist, one table. The shock runs along the ground in front of you.",
+			Does = "Shockwave along the floor",
+			Hint = "Hit the floor and send a shockwave 26 studs forward that knocks everyone down. Your opponent can jump over it or block it.",
 			Kind = "Shockwave",
 			Startup = 24,
 			Active = 10,
@@ -98,8 +98,8 @@ return Types.character({
 		},
 		Trade = {
 			Name = "Trade",
-			Does = "Quick grab, can't be blocked",
-			Hint = "A step, a calm hand on the shoulder, and a piece of theirs is his. From the air he puts them on the floor.",
+			Does = "Quick grab",
+			Hint = "Step forward and grab your opponent. A grab can't be blocked, so use it against opponents who block a lot.",
 			Kind = "Grab",
 			Startup = 16,
 			Active = 4,
@@ -122,7 +122,7 @@ return Types.character({
 		},
 		DivingTrade = {
 			Name = "Trade (from above)",
-			Hint = "Comes down on someone and puts them on the floor.",
+			Hint = "Dive down, grab an opponent below you and put them on the floor. It can't be blocked, and it also hits opponents who are already lying down.",
 			Kind = "Grab",
 			Startup = 14,
 			Active = 8,
@@ -143,8 +143,8 @@ return Types.character({
 		},
 		KingWalk = {
 			Name = "King Walk",
-			Does = "Long charge, up and down",
-			Hint = "Hands in pockets, half the map in one go. Whoever is in the way goes up, and comes down again.",
+			Does = "Long walk that runs people over",
+			Hint = "Walk 46 studs straight ahead and throw the first opponent you meet into the air. It can't be blocked, and the first two hits you take don't stop you. Your opponent has to get out of your way.",
 			Kind = "KingWalk",
 			Startup = 20,
 			Active = 24,
@@ -158,7 +158,7 @@ return Types.character({
 		},
 		KingBump = {
 			Name = "King Bump",
-			Hint = "Excuse me. A shoulder, a square in the air, and a king on top.",
+			Hint = "You push your opponent away, throw them into the air and hit them back to the floor.",
 			Kind = "Strike",
 			Startup = 3,
 			Active = 46,
@@ -199,8 +199,8 @@ return Types.character({
 		},
 		Squeeze = {
 			Name = "Squeeze",
-			Does = "Flurry, keeps your punches",
-			Hint = "He steps up and takes one square after the other. They are held: go on punching.",
+			Does = "Four quick hits in a row",
+			Hint = "Step forward and hit your opponent four times. They are still stunned at the end, so you can keep punching afterwards. It can be blocked.",
 			Kind = "Barrage",
 			Startup = 18,
 			Active = 41,
@@ -221,8 +221,8 @@ return Types.character({
 		},
 		MatterOfPrinciple = {
 			Name = "Matter of Principle",
-			Does = "Hold: next skill gets bigger",
-			Hint = "Hold to refuse. Stuns don't work on you, and your next skill grows with every beat.",
+			Does = "Hold to charge your next skill",
+			Hint = "Hold R for up to 2 seconds to make your next skill bigger and stronger. Three hits can't stop you while you hold it. Let go of R and use a skill within 5 seconds.",
 			Kind = "Principle",
 			Startup = 6,
 			Active = 120,
@@ -243,8 +243,8 @@ return Types.character({
 		},
 		TableQuake = {
 			Name = "Every Table",
-			Does = "Shockwave in every direction",
-			Hint = "Now all the tables. The shock goes in every direction.",
+			Does = "Shockwave all around you",
+			Hint = "Hit the floor and send a shockwave 20 studs in every direction. Use it when opponents stand on more than one side of you. They can jump over it or block it.",
 			Kind = "Shockwave",
 			Startup = 24,
 			Active = 12,
@@ -268,8 +268,8 @@ return Types.character({
 		},
 		Simplify = {
 			Name = "Simplify",
-			Does = "Five blows down a line",
-			Hint = "Five trades, one behind the other, in a straight line. Whoever stands on it flies.",
+			Does = "Five blows in a straight line",
+			Hint = "Five blows hit the floor one after the other in a straight line, up to 40 studs away. Your opponent can step off the line or block.",
 			Kind = "Simplify",
 			Startup = 22,
 			Active = 20,
@@ -290,8 +290,8 @@ return Types.character({
 		},
 		QueenTrade = {
 			Name = "Queen Trade",
-			Does = "Crosses the board and lifts",
-			Hint = "The big one. He crosses the board, lifts them and sets them down.",
+			Does = "Long run that ends in a grab",
+			Hint = "Run up to 42 studs, grab your opponent, lift them up and put them down hard. You can steer a little while you run. It can't be blocked, so your opponent has to dodge it.",
 			Kind = "Grab",
 			Startup = 20,
 			Active = 20,
@@ -316,8 +316,8 @@ return Types.character({
 		},
 		Zugzwang = {
 			Name = "Zugzwang",
-			Does = "They mustn't do anything",
-			Hint = "Everyone near you: whatever you do next is wrong. Attacking, dashing or blocking hurts. Waiting doesn't.",
+			Does = "Opponents pay for every action",
+			Hint = "For 2.5 seconds, everyone within 20 studs loses 10 health if they attack, dash or block. They are safe if they only walk, so go and attack them.",
 			Kind = "Strike",
 			Startup = 26,
 			Active = 4,
@@ -336,7 +336,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "The Endgame",
-			Hint = "Awakened, press G again.",
+			Hint = "Press G again while you are awakened and an opponent is close to you.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -385,17 +385,27 @@ return Types.character({
 		Pigeon = "Not one legal move so far. It looks very sure of itself.",
 	},
 	Emotes = {
-		{ Id = "Slam", Name = "The Slam", Hint = "Every piece jumps. He is sorry." },
-		{ Id = "Yawn", Name = "Yawn", Hint = "It is contagious." },
-		{ Id = "BoardFlip", Name = "Board Game Night", Hint = "He is fine at chess. This is a different game." },
-		{ Id = "Shush", Name = "Quiet, Please", Hint = "Finger to the lips. The crowd listens." },
-		{ Id = "KingShuffle", Name = "King Shuffle", Hint = "Two people. One step forward, one step back." },
+		{ Id = "Slam", Name = "The Slam", Hint = "You hit the table so hard that every piece jumps." },
+		{ Id = "Yawn", Name = "Yawn", Hint = "You yawn, and it makes everybody else tired too." },
+		{ Id = "BoardFlip", Name = "Board Game Night", Hint = "You are good at chess, but this is a different game." },
+		{ Id = "Shush", Name = "Quiet, Please", Hint = "You put a finger to your lips and the crowd gets quiet." },
+		{ Id = "KingShuffle", Name = "King Shuffle", Hint = "Two kings dance one step forward and one step back." },
 	},
 	Titles = {
-		{ Id = "Principle", Name = "Matter of Principle", Task = "Shrug off 100 hits with armour", Goal = 100 },
-		{ Id = "TenThreats", Name = "Ten Threats", Task = "Make 50 skills slip", Goal = 50 },
+		{
+			Id = "Principle",
+			Name = "Matter of Principle",
+			Task = "Keep going through 100 hits with armour",
+			Goal = 100,
+		},
+		{ Id = "TenThreats", Name = "Ten Threats", Task = "Make 50 skills fail with Ten Threats", Goal = 50 },
 		{ Id = "Denim", Name = "Denim", Task = "Win ten duels", Goal = 10, Duel = true },
-		{ Id = "BareBoard", Name = "Bare Board", Task = "Trade off all four skills in one Endgame", Goal = 1 },
+		{
+			Id = "BareBoard",
+			Name = "Bare Board",
+			Task = "Take all four skills from one opponent in The Endgame",
+			Goal = 1,
+		},
 	},
 	Sparring = {
 		Range = 7,

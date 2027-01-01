@@ -81,9 +81,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 34 | 13 | Three punches, a skill that holds them, three more, and the skill that ends it. |
-| All in one line | The Long Line > M1 > M1 > M1 > M1 | 24 | 13 | Walk in while the squares go off. |
-| One more move | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 34 | 13 | Hold jump on the last punch: it goes up instead of away. |
-| The king first | The King Goes First (go to him) > M1 > M1 > M1 > The Long Line | 25 | 13 | Press 3 again the moment he meets somebody. |
+| All in one line | The Long Line > M1 > M1 > M1 > M1 | 24 | 13 | Walk up to your opponent while the squares explode, so that you are close enough to punch. |
+| One more move | M1 > M1 > M1 > The Long Line > M1 > M1 > M1 > M1 | 34 | 13 | Hold jump on the last punch to send your opponent up into the air instead of away from you. |
+| The king first | The King Goes First (go to him) > M1 > M1 > M1 > The Long Line | 25 | 13 | Press 4 again as soon as your king has stunned your opponent, and you appear right next to them. |
 <!-- /numbers -->
 
 ## The moves

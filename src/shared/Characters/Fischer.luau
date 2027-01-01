@@ -8,7 +8,7 @@ return Types.character({
 	Name = { Parody = "Cold Warrior", Real = "Bobby Fischer" },
 	Role = "Assassin",
 	Tagline = "I don't play on your board.",
-	Plays = "Two weapons. Swap to go on hitting.",
+	Plays = "Switch between a fast blade and a long chain.",
 	Difficulty = 4,
 	Health = 90,
 	Walk = 18,
@@ -17,11 +17,11 @@ return Types.character({
 	Meter = "Score",
 	SecondJump = {
 		Name = "Reserved Square",
-		Hint = "Jump again in the air: one square, lit for as long as he needs it.",
+		Hint = "Press jump again in the air and a square lights up under your feet to push you higher.",
 	},
 	Passive = {
 		Name = "One Against All",
-		Hint = "No bar, just a score: a knockdown is one point, a K.O. two, and six awaken him. Domains can't see him for 12 seconds.",
+		Hint = "You have a score instead of a bar: 1 point for knocking an opponent down and 2 points for a K.O. With 6 points you can awaken. Domains also do nothing to you for the first 12 seconds.",
 		Params = {
 			PointsToAwaken = 6,
 			KnockdownPoints = 1,
@@ -32,7 +32,7 @@ return Types.character({
 		},
 	},
 	M1 = {
-		Hint = "The Bishop is a fast blade. The Rook flies on a chain: slower, farther, and the last hit goes all the way round.",
+		Hint = "With the Bishop you hit fast with a blade. With the Rook you swing a chain that is slower but reaches farther, and the last hit goes all the way around you.",
 		Hits = {
 			[1] = { Damage = 3 },
 			[2] = { Damage = 3 },
@@ -59,7 +59,7 @@ return Types.character({
 	Special = "SwapPiece",
 	Awakening = {
 		Name = "Six-Nil",
-		Hint = "The cameras are gone, the jacket is off, and both pieces are out.",
+		Hint = "You fight with the Bishop and the Rook at the same time and get four new skills. Press G again while you look at an opponent to use The Empty Chair, a last attack that can't be blocked.",
 		Slots = { "BestAndBest", "FortressBreaker", "Windmill", "NoCameras" },
 		Special = "SwapPiece",
 		Params = { SwapAlwaysQuick = true },
@@ -79,8 +79,8 @@ return Types.character({
 	Moves = {
 		SwapPiece = {
 			Name = "Swap Piece",
-			Does = "Changes your weapon",
-			Hint = "Bishop or Rook. Swap right after a hit and it is instant: go on hitting with the other one.",
+			Does = "Change your weapon",
+			Hint = "Change between the Bishop and the Rook. Your punches and the skills 1 and 2 change too. If you do it right after a hit, it takes no time, so you can go on with the other weapon.",
 			Kind = "SwapPiece",
 			Startup = 14,
 			Active = 1,
@@ -96,8 +96,8 @@ return Types.character({
 		},
 		BestByTest = {
 			Name = "Best by Test",
-			Does = "Straight lunge",
-			Hint = "BISHOP. A straight lunge. The simplest move there is, and it always works.",
+			Does = "Straight lunge with the blade",
+			Hint = "Bishop: lunge up to 26 studs forward and hit your opponent. They are still stunned afterwards, so you can keep punching. It can be blocked.",
 			Kind = "Strike",
 			Startup = 13,
 			Active = 9,
@@ -119,8 +119,8 @@ return Types.character({
 		},
 		LongDiagonal = {
 			Name = "Long Diagonal",
-			Does = "Two crossing cuts",
-			Hint = "BISHOP. Two crossing cuts across half a board. The second one knocks them down.",
+			Does = "Two wide cuts with the blade",
+			Hint = "Bishop: cut twice across everything up to 20 studs in front of you. The second cut knocks your opponent down. It can be blocked.",
 			Kind = "Strike",
 			Startup = 20,
 			Active = 14,
@@ -148,8 +148,8 @@ return Types.character({
 		},
 		BackRank = {
 			Name = "Back Rank",
-			Does = "Pulls them in, kicks them away",
-			Hint = "ROOK. Throws the chain 30 studs. Whoever it catches is pulled in and kicked away.",
+			Does = "Pull in with the chain and kick",
+			Hint = "Rook: throw the chain up to 30 studs. The opponent it catches is pulled to you and kicked away. It can't be blocked, so they have to dodge it.",
 			Kind = "BackRank",
 			Startup = 20,
 			Active = 22,
@@ -185,8 +185,8 @@ return Types.character({
 		},
 		CrushTheMind = {
 			Name = "Crush the Mind",
-			Does = "Long slam, breaks blocks",
-			Hint = "ROOK. The whole chain comes down in front of him, 22 studs of it, and breaks every guard.",
+			Does = "Slam the chain through a block",
+			Hint = "Rook: slam the chain down on a line of 22 studs in front of you. It breaks blocks, but it is slow. Your opponent can step aside or parry it.",
 			Kind = "Strike",
 			Startup = 26,
 			Active = 5,
@@ -207,8 +207,8 @@ return Types.character({
 		},
 		TheQueen = {
 			Name = "The Queen",
-			Does = "Thrown spear. Press: go there",
-			Hint = "Throws his queen like a spear. Press again to be where she landed.",
+			Does = "Throw a spear and follow it",
+			Hint = "Throw your queen like a spear, up to 75 studs far. Press 3 again within 1.5 seconds to teleport to where she landed. The spear can be blocked.",
 			Kind = "TheQueen",
 			Startup = 18,
 			Active = 1,
@@ -231,7 +231,7 @@ return Types.character({
 		},
 		AfterTheQueen = {
 			Name = "The Queen (again)",
-			Hint = "He was always going to follow her.",
+			Hint = "You teleport to your queen and hit everyone near her. If she hit an opponent, you appear behind them.",
 			Kind = "AfterTheQueen",
 			Startup = 8,
 			Active = 5,
@@ -252,8 +252,8 @@ return Types.character({
 		},
 		BackRoom = {
 			Name = "The Back Room",
-			Does = "Comes out behind them",
-			Hint = "Opens a door, steps through, closes it. Comes out behind whoever you were looking at.",
+			Does = "Come out behind your opponent",
+			Hint = "Walk through a door and come out behind the opponent you are looking at. Your next hit does 4 more damage if you are quick. They hear a knock before you come out, so they can turn around.",
 			Kind = "BackRoom",
 			Startup = 10,
 			Active = 34,
@@ -276,8 +276,8 @@ return Types.character({
 		},
 		BestAndBest = {
 			Name = "Best, Best, Best",
-			Does = "Three lunges in a row",
-			Hint = "The same lunge. Press again, up to three times, and turn between them.",
+			Does = "Up to three lunges in a row",
+			Hint = "Lunge 22 studs forward. Press 1 again for a second lunge and once more for a third. You can turn before each one, so you can follow an opponent who moves away.",
 			Kind = "BestAndBest",
 			Startup = 10,
 			Active = 11, -- 3 longer than the way: on the server a player's body arrives late
@@ -297,7 +297,7 @@ return Types.character({
 		},
 		BestAgain = {
 			Name = "Best, Best, Best (second)",
-			Hint = "And the same again.",
+			Hint = "The second lunge works like the first one. You can turn before it.",
 			Kind = "BestAndBest",
 			Startup = 9,
 			Active = 11,
@@ -315,7 +315,7 @@ return Types.character({
 		},
 		BestLast = {
 			Name = "Best, Best, Best (third)",
-			Hint = "The line closes.",
+			Hint = "The third lunge knocks your opponent down.",
 			Kind = "BestAndBest",
 			Startup = 10,
 			Active = 11,
@@ -334,8 +334,8 @@ return Types.character({
 		},
 		FortressBreaker = {
 			Name = "Fortress Breaker",
-			Does = "Breaks walls and blocks",
-			Hint = "The Rook through whatever they were hiding behind. Walls count.",
+			Does = "Break through walls and blocks",
+			Hint = "Charge forward with the Rook and smash through blocks and walls. The first two hits you take don't stop you. Your opponent has to dodge or parry it.",
 			Kind = "Strike",
 			Startup = 24,
 			Active = 8,
@@ -359,8 +359,8 @@ return Types.character({
 		},
 		Windmill = {
 			Name = "Windmill",
-			Does = "Spinning cuts, mixes up keys",
-			Hint = "Throws away the queen, then check, check, check. The last one shuffles their four skills: same moves, other buttons.",
+			Does = "Spin and mix up their skills",
+			Hint = "Spin and cut everyone around you again and again. The last cut knocks them down and puts their four skills on different buttons for a few seconds. It can be blocked.",
 			Kind = "Barrage",
 			Startup = 20,
 			Active = 56,
@@ -384,8 +384,8 @@ return Types.character({
 		},
 		NoCameras = {
 			Name = "No Cameras",
-			Does = "Invisible for a moment",
-			Hint = "The lamps go out and he is gone for two and a half seconds. They can still hear his shoes.",
+			Does = "Turn invisible for a moment",
+			Hint = "Become invisible and a little faster for 2.5 seconds. Your next hit does 6 more damage. Opponents can still hear your shoes, and any hit makes you visible again.",
 			Kind = "NoCameras",
 			Startup = 14,
 			Active = 1,
@@ -400,7 +400,7 @@ return Types.character({
 		},
 		EmptyChair = {
 			Name = "The Empty Chair",
-			Hint = "Awakened, press G again and look at someone. The clock runs. The chair turns. Nobody comes. Then he does.",
+			Hint = "Press G again while you are awakened and look at an opponent. A moment later you appear beside them with an attack that can't be blocked. It never takes their last point of health.",
 			Kind = "EmptyChair",
 			Startup = 75,
 			Active = 1,
@@ -464,22 +464,39 @@ return Types.character({
 		Pigeon = "I asked for no noise. Who let the bird in?",
 	},
 	Emotes = {
-		{ Id = "Blackboard", Name = "Under the Blackboard", Hint = "He sits down under it and has had enough." },
-		{ Id = "ChairSpin", Name = "The Good Chair", Hint = "He had it flown in." },
-		{ Id = "MoveCameras", Name = "Move the Cameras", Hint = "Back. Further. Further." },
-		{ Id = "OrangeJuice", Name = "Three Glasses", Hint = "Orange juice. Large." },
-		{ Id = "CheckLights", Name = "Too Bright", Hint = "Looks at every lamp. Is not happy with any." },
+		{
+			Id = "Blackboard",
+			Name = "Under the Blackboard",
+			Hint = "You sit down under the blackboard and have had enough.",
+		},
+		{
+			Id = "ChairSpin",
+			Name = "The Good Chair",
+			Hint = "You spin in a chair that you had flown in just for this.",
+		},
+		{
+			Id = "MoveCameras",
+			Name = "Move the Cameras",
+			Hint = "You send the cameras back, and then back a bit more.",
+		},
+		{ Id = "OrangeJuice", Name = "Three Glasses", Hint = "You drink three large glasses of orange juice." },
+		{ Id = "CheckLights", Name = "Too Bright", Hint = "You look at every lamp and don't like a single one." },
 	},
 	Titles = {
 		{ Id = "BestByTest", Name = "Best by Test", Task = "Land Best by Test 500 times", Goal = 500 },
-		{ Id = "SixNil", Name = "Six-Nil", Task = "Take six points without a K.O. against you", Goal = 1 },
+		{ Id = "SixNil", Name = "Six-Nil", Task = "Score six points without being knocked out", Goal = 1 },
 		{
 			Id = "OpenFile",
 			Name = "The Open File",
-			Task = "Pull 100 opponents in with Back Rank",
+			Task = "Pull in 100 opponents with Back Rank",
 			Goal = 100,
 		},
-		{ Id = "BackRoomTitle", Name = "Back Room", Task = "Walk into 20 domains that weren't yours", Goal = 20 },
+		{
+			Id = "BackRoomTitle",
+			Name = "Back Room",
+			Task = "Walk into 20 domains that other players have opened",
+			Goal = 20,
+		},
 		{
 			Id = "Ovation",
 			Name = "Standing Ovation",

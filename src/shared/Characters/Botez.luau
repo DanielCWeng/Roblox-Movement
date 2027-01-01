@@ -7,8 +7,8 @@ return Types.character({
 	Order = 9,
 	Name = { Parody = "Queen Sisters", Real = "Botez Sisters" },
 	Role = "Tag team",
-	Tagline = "Oh no. My queen.",
-	Plays = "Two sisters. A clap swaps places.",
+	Tagline = "Oh no, my queen!",
+	Plays = "Play two sisters and swap between them.",
 	Difficulty = 4,
 	Health = 100,
 	Walk = 17,
@@ -17,11 +17,11 @@ return Types.character({
 	Meter = "Eval",
 	SecondJump = {
 		Name = "Leg Up",
-		Hint = "Jump again in the air: the other one is already under her foot. Ask her how.",
+		Hint = "Press jump again in the air and you step on your sister's hands. Nobody knows how she got there.",
 	},
 	Passive = {
 		Name = "Tag Team",
-		Hint = "Each sister has her own skills. The clap brings the other one in, and the punches go on where they were.",
+		Hint = "You play two sisters, and each of them has her own skills. Press R to clap, and the other sister comes in. If you were punching, she goes on with the next punch.",
 		Params = {
 			-- Where the one who rests waits: shared/Core/Across.
 			Sister = {
@@ -34,7 +34,9 @@ return Types.character({
 			},
 		},
 	},
-	M1 = { Hint = "The little one boxes, close and quick. The big one kicks, a step farther out." },
+	M1 = {
+		Hint = "The little sister boxes, fast and close. The big sister kicks, and her kicks reach a little farther.",
+	},
 	Styles = { -- who is out; the clap changes it
 		Younger = {
 			Name = "Little Sis",
@@ -52,7 +54,7 @@ return Types.character({
 	Special = "Clap",
 	Awakening = {
 		Name = "Both of Us",
-		Hint = "Both are out: you steer one, the other fights along. Take turns hitting: the eighth lamp is a finish of its own.",
+		Hint = "Both sisters fight at once: you control one and the other helps you. Every time they hit in turns, a lamp lights up. When all eight are lit, hit with skill 1 or 2 for a last blow together.",
 		Slots = { "BothSides", "CatchHer", "Remix", "DoubleGambit" },
 		Special = "YourTurn",
 		Opens = "Awakening",
@@ -85,7 +87,7 @@ return Types.character({
 	Domain = {
 		Id = "WeAreLive",
 		Name = "We Are Live",
-		Hint = "A stream, with you in it. The chat votes between two rules, for everybody. Every hit is a vote for your side.",
+		Hint = "You are all in a live stream. Every 6 seconds the chat picks one of two new rules. One of them helps you and the other helps your opponents. Every hit brings votes for your side, so keep attacking.",
 		Seconds = 24,
 		Params = {
 			OpenDamage = 8, -- the first wave of messages
@@ -124,7 +126,7 @@ return Types.character({
 		SoundCheck = {
 			Name = "Sound Check",
 			Does = "Three waves of sound",
-			Hint = "Three waves out of the decks, one after the other. The last one pushes.",
+			Hint = "Send three waves of sound forward, one after the other, up to 34 studs far. The last one pushes your opponent away. They can be blocked.",
 			Kind = "SoundCheck",
 			Startup = 16,
 			Active = 34,
@@ -149,8 +151,8 @@ return Types.character({
 		},
 		TheDrop = {
 			Name = "The Drop",
-			Does = "Big slow blast around her",
-			Hint = "Everything goes quiet. Then the bass lifts everybody near her off the floor. Be in the air already.",
+			Does = "Slow blast around you",
+			Hint = "After a short silence the bass throws everyone within 13 studs into the air. It is slow and can't be blocked. Your opponent can jump just before it or run away.",
 			Kind = "TheDrop",
 			Startup = 36,
 			Active = 6,
@@ -175,7 +177,7 @@ return Types.character({
 		RoundOne = {
 			Name = "Round One",
 			Does = "Three quick punches",
-			Hint = "Slips under a punch, then left, right, hook. She has really been in that ring.",
+			Hint = "Slip under a punch and hit your opponent left, right and with a hook that knocks them down. It can be blocked.",
 			Kind = "Strike",
 			Startup = 14,
 			Active = 24,
@@ -215,8 +217,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		CardTrick = {
 			Name = "Card Trick",
-			Does = "Cards that go off later",
-			Hint = "Three cards that stick to whatever they hit, and go off together a second later. Block then.",
+			Does = "Cards that explode later",
+			Hint = "Throw three cards that stick to what they hit and explode together a second later. Your opponent has to block at that moment. You can keep punching after a hit.",
 			Kind = "CardTrick",
 			Startup = 13,
 			Active = 6,
@@ -243,8 +245,8 @@ return Types.character({
 		},
 		TheBluff = {
 			Name = "The Bluff",
-			Does = "Blow. Press again: a grab",
-			Hint = "A tower on her sign: block it. Press again and the sign turns into a horse, which takes hold of whoever blocks.",
+			Does = "Slow hit, or a grab",
+			Hint = "While your sign shows a tower, your opponent can block the blow. Press 2 again early to turn it into a horse, which grabs opponents who block. If they step up to you, the grab misses.",
 			Kind = "TheBluff",
 			Startup = 40,
 			Active = 8,
@@ -286,7 +288,7 @@ return Types.character({
 		},
 		BluffOther = {
 			Name = "The Bluff, turned",
-			Hint = "The sign turns into a horse. Whoever still blocks is taken hold of; step in and she stands open.",
+			Hint = "The tower turns into a horse, and the blow becomes a grab that can't be blocked. Use it when your opponent is already blocking. If they step in close, it misses and you are open.",
 			Kind = "TheBluff",
 			Startup = 40,
 			Active = 8,
@@ -294,8 +296,8 @@ return Types.character({
 		},
 		EveryCard = {
 			Name = "Everything",
-			Does = "All cards at once, close",
-			Hint = "Both hands full of cards, all thrown at once, right in their face.",
+			Does = "Throw all cards up close",
+			Hint = "Step forward and throw two hands full of cards at the opponent right in front of you. They fly away from you and fall down. It can be blocked.",
 			Kind = "Strike",
 			Startup = 24,
 			Active = 8,
@@ -323,8 +325,8 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		Gambit = {
 			Name = "The Gambit",
-			Does = "Thrown queen, very hard",
-			Hint = "They throw the queen, bigger than they are. Nothing hits harder. Miss, and anybody can throw her back.",
+			Does = "Throw a giant queen",
+			Hint = "Throw a queen that is bigger than you are. It is your hardest hit, but it is slow and can be blocked. If you miss, anybody can pick her up and throw her.",
 			Kind = "Gambit",
 			Startup = 34,
 			Active = 2,
@@ -365,8 +367,8 @@ return Types.character({
 		},
 		Clap = {
 			Name = "Clap",
-			Does = "Swap places with them",
-			Hint = "One clap: you and they change places, and the other sister goes on. Nobody in sight: only the sisters change.",
+			Does = "Swap places and change sister",
+			Hint = "Look at an opponent and clap to swap places with them. Your other sister comes in at the same time. If nobody is in sight, only the sisters change.",
 			Kind = "Clap",
 			Startup = 4,
 			Active = 6,
@@ -391,9 +393,9 @@ return Types.character({
 		----------------------------------------------------------------------------------------
 		BothSides = {
 			Name = "From Both Sides",
-			Does = "Both sisters at once",
+			Does = "Attack from two sides at once",
 			Tag = "Both Sides",
-			Hint = "One from the front, one from behind, and both arrive at once. A block only helps on one side: get out.",
+			Hint = "One sister attacks your opponent from the front and the other from behind. A block only covers one side, so your opponent has to get out of the middle.",
 			Kind = "BothSides",
 			Cut = true,
 			Startup = 22,
@@ -420,8 +422,8 @@ return Types.character({
 		},
 		CatchHer = {
 			Name = "Catch Her!",
-			Does = "Throws her sister",
-			Hint = "Throws her sister at them. She lands on her feet, and right beside them. Block it, or step aside.",
+			Does = "Throw your sister",
+			Hint = "Throw your sister at your opponent. She lands right next to them, so both of you can keep punching. Your opponent can block her or step aside.",
 			Kind = "CatchHer",
 			Startup = 22,
 			Active = 10,
@@ -436,8 +438,8 @@ return Types.character({
 		},
 		Remix = {
 			Name = "Remix",
-			Does = "Four rings, jump them",
-			Hint = "Four beats, four rings of sound over the floor, with cards riding on them. Jump every one.",
+			Does = "Four rings to jump over",
+			Hint = "Send four rings of sound over the floor, one every half second. They can't be blocked, so your opponent has to jump over each of them.",
 			Kind = "Remix",
 			Startup = 26,
 			Active = 30,
@@ -466,8 +468,8 @@ return Types.character({
 		},
 		DoubleGambit = {
 			Name = "Double Gambit",
-			Does = "Two thrown queens",
-			Hint = "A queen each, one after the other and from two places. If both miss, both can come back.",
+			Does = "Throw two giant queens",
+			Hint = "Both of you throw a giant queen, one after the other and from two places. They can be blocked. If a queen misses, anybody can pick her up and throw her.",
 			Kind = "DoubleGambit",
 			Startup = 34,
 			Active = 26,
@@ -502,8 +504,8 @@ return Types.character({
 		},
 		YourTurn = {
 			Name = "Your Turn",
-			Does = "Swap places with them",
-			Hint = "The same clap: you are the other one now, and you stand where they stood.",
+			Does = "Swap places and change sister",
+			Hint = "Look at an opponent and clap. You now control the other sister, and she stands where your opponent was. If nobody is in sight, you only change sisters.",
 			Kind = "Clap",
 			Startup = 4,
 			Active = 6,
@@ -525,7 +527,7 @@ return Types.character({
 		},
 		Domain = {
 			Name = "We Are Live",
-			Hint = "Awakened, press G again.",
+			Hint = "Press G again while you are awakened and an opponent is close to you.",
 			Kind = "Domain",
 			Startup = 75,
 			Active = 1,
@@ -584,26 +586,39 @@ return Types.character({
 		Pigeon = "At least it doesn't blame its sister.",
 	},
 	Emotes = {
-		{ Id = "WhoseFault", Name = "Your Fault", Hint = "It was her. It was her." },
-		{ Id = "GlovesOn", Name = "Gloves On", Hint = "Round two. The bell has already gone." },
-		{ Id = "HighFive", Name = "High Five", Hint = "On the third try." },
-		{ Id = "SearchParty", Name = "Lost Queen", Hint = "She must be here somewhere. She was huge." },
+		{ Id = "WhoseFault", Name = "Your Fault", Hint = "Each sister points at the other one and says it was her." },
+		{
+			Id = "GlovesOn",
+			Name = "Gloves On",
+			Hint = "You put on your gloves, because round two has already started.",
+		},
+		{ Id = "HighFive", Name = "High Five", Hint = "The sisters need three tries to hit each other's hand." },
+		{
+			Id = "SearchParty",
+			Name = "Lost Queen",
+			Hint = "You look for your queen. She was huge, so she must be here.",
+		},
 	},
 	Titles = {
 		{ Id = "OhNoMyQueen", Name = "Oh No. My Queen.", Task = "Miss with The Gambit 50 times", Goal = 50 },
 		{
 			Id = "TradingPlaces",
 			Name = "Trading Places",
-			Task = "Change places with an opponent 100 times",
+			Task = "Swap places with an opponent 100 times",
 			Goal = 100,
 		},
 		{
 			Id = "NobodySaw",
 			Name = "Nobody Saw It Coming",
-			Task = "Land 30 bluffs that the sign didn't show",
+			Task = "Turn The Bluff into a horse and land it 30 times",
 			Goal = 30,
 		},
-		{ Id = "PerfectTurns", Name = "Perfect Turns", Task = "Light all eight lamps and land the last one", Goal = 1 },
+		{
+			Id = "PerfectTurns",
+			Name = "Perfect Turns",
+			Task = "Light all eight lamps and land the last blow",
+			Goal = 1,
+		},
 	},
 	Sparring = {
 		Range = 5,

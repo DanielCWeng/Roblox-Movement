@@ -69,9 +69,9 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 3 · 12/3/12
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
 | First one to learn | M1 > M1 > M1 > A Small Present > M1 > M1 > M1 > M1 | 30 | 12 | Three punches, a skill that holds them, three more, and the skill that ends it. |
-| There and back | M1 > M1 > M1 > A Small Present > They All Come Back | 22 | 12 | The present lands behind them. Home is through them. |
-| Nobody here | M1 > M1 > M1 > Vanishing Trick > M1 > M1 > M1 > M1 | 30 | 12 | Look at a piece behind them. They still guard the side you were on. |
-| Look me in the eye | The Stare > M1 > M1 > M1 > A Small Present > M1 > M1 > M1 > M1 | 34 | 12 | Only if they looked. Walk in while they are held. |
+| There and back | M1 > M1 > M1 > A Small Present > They All Come Back | 22 | 12 | A Small Present lands behind your opponent. When you call your pieces back, they hit your opponent on the way. |
+| Nobody here | M1 > M1 > M1 > Vanishing Trick > M1 > M1 > M1 > M1 | 30 | 12 | Look at a piece behind your opponent when you use Vanishing Trick. You appear behind them, where they can't block. |
+| Look me in the eye | The Stare > M1 > M1 > M1 > A Small Present > M1 > M1 > M1 > M1 | 34 | 12 | This only works if your opponent is looking at you. Walk up to them while they are stunned. |
 <!-- /numbers -->
 
 ## The row

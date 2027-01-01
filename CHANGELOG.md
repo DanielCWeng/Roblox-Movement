@@ -37,6 +37,7 @@ button, and to the button where one looks for it.
 
 - Whatever comes between you and a fighter turns to glass for that moment and comes back: towers, boards, tables, dust, domes, rubble. That holds for every
   move of everybody, also for characters that don't exist yet.
+  It holds for somebody who is thrown through the picture as well.
 - Lights are a little calmer, stars and rings thinner, the picture shakes less wildly when several blows come together.
 - Other people's fights are drawn paler than your own, and what they do never flashes or colours your whole screen.
 - A thin light line round the one you are fighting, once blows were traded.
@@ -62,7 +63,7 @@ button, and to the button where one looks for it.
 - With a lot going on you still hear your own hits, the warning of a blow and the K.O.; noise from further away gives way.
 - Menus: the spoken line no longer lies over the names, hints in Settings can be read to the end, the characters on Moves are as large as on Combos, long names on R take two lines.
 - Cold Warrior is no longer hidden by his own chalk board.
-- The two staircases into the subway that turn a corner are lit like the others.
+- The staircase into the subway that turns a corner is lit like the others.
 - Characters are read in little by little after joining, instead of all at once when somebody new walks up.
 - The worlds of Rookie Coach's domain and Crown Taker's awakening are put together while your bar is full, a few pieces per frame, instead of all at once when
   you press G.

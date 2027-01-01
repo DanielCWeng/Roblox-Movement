@@ -6,8 +6,10 @@
 
 local Config = require("../../src/shared/Config")
 local Crowd = require("./Crowd")
+local roblox = require("@lune/roblox")
 
 local Game = Config.Game
+local Vector3 = roblox.Vector3
 local STEPS = 10
 local OFTEN = 0.35 -- seconds between two presses of "Skip"
 local QUICK = { "Game.Tutorial.ShowAfterSeconds=1", "Game.Tutorial.MaxSecondsPerStep=2", "Game.Tutorial.ShowSeconds=1" }
@@ -219,6 +221,41 @@ return function(T)
 			T.truthy(guest:fighter() ~= learner and not guest:fighter().State.dead)
 			T.eq(guest:fighter().Arena, arena)
 			T.eq(guest:session().Falls, 0)
+			clean(crowd)
+		end)
+
+		T.it("wherever one stands on the board, and wherever one looks, the king comes within reach", function()
+			local crowd, guests = town(1, { set = { "Game.Tutorial.ShowAfterSeconds=999" } })
+			local guest = guests[1]
+			learn(crowd, guest)
+			while guest.state.Tutorial.Step ~= "Guard" do
+				guest:ask("Lesson", "Next")
+				crowd:wait(OFTEN)
+			end
+			local learner = guest:fighter()
+			local king
+			for _, fighter in crowd.fighters.all() do
+				if not fighter.Player and fighter.Arena == learner.Arena then
+					king = fighter
+				end
+			end
+			local middle = crowd:get("World.LessonBoards").middle(1)
+			local rim = Config.Place.DuelBoards.Size / 2 - 1.5
+			for _, at in { { 0, 1 }, { 1, 0 }, { 1, 1 }, { -1, -1 }, { 0, 0 } } do
+				for _, looks in { { 0, -1 }, { 0, 1 }, { 1, 0 } } do
+					local here = middle + Vector3.new(at[1], 0, at[2]) * rim
+					learner.Aim.Look = Vector3.new(looks[1], 0, looks[2])
+					guest:stand(here.X, here.Z, here + learner.Aim.Look)
+					T.truthy(
+						crowd:waitFor(6, function()
+							local far = king.Root.Position - learner.Root.Position
+							return (learner.Root.Position - here).Magnitude < 5
+								and far.Magnitude <= Game.Tutorial.King.StrikeStuds
+						end),
+						`at {at[1]} {at[2]}, looking {looks[1]} {looks[2]}`
+					)
+				end
+			end
 			clean(crowd)
 		end)
 

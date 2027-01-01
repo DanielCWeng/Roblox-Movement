@@ -496,14 +496,14 @@ Words.LessonOver = "Now do it to somebody who hits back."
 -- The steps about a move have their sentence in the character's data.
 Words.LessonSteps = {
 	Punch = "Punch the king three times.",
-	Combo = "All of it in one go: press what lights up.",
+	Combo = "Stay close, and press what lights up.",
 	Guard = "He hits back. Hold block, or dash away.",
 	Awaken = "Your bar is full. Awaken.",
 } :: { [string]: string }
 Words.LessonHelp = {
 	Punch = "Walk right up to him first.",
 	Skill = "Look at the king and press what lights up.",
-	Combo = "Don't wait between two blows.",
+	Combo = "Keep walking at him, and don't wait between two blows.",
 	Guard = "Look at him. A block doesn't cover your back.",
 	Awaken = "It makes you stronger for a while.",
 	Awakened = "Look at the king and press what lights up.",

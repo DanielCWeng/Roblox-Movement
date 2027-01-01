@@ -38,6 +38,7 @@ local Write = require("./Kit/Write")
 local WIDE = 640
 local HIGH, HIGH_NARROW = 92, 146 -- narrow: the two tiles stand under the sentence
 local NARROW = 440
+local CORNER = 2 -- squares that stay in the corner during a lesson (Screens/Corner)
 local OFFER_WIDE, OFFER_HIGH = 520, 66
 local PICTURE = 60 -- the key, or how it went
 local PAD = 12
@@ -230,14 +231,14 @@ function Lesson.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): 
 		knownButton = ""
 	end
 	maid:Add(clear)
-	local _, width = TopPlace.of(shape, WIDE)
+	local _, width = TopPlace.of(shape, WIDE, CORNER)
 	Lesson.Top = (if width < NARROW then HIGH_NARROW else HIGH) + 6
 	local point = Pointer.new(root, "Lesson", "Brass", NEAR_STUDS)
 	local thisOne = OverHead.new(maid, shape.Factor)
 
 	-- Returns how wide the inside is, and whether the tiles have to stand under the sentence.
 	local function sheet(wide: number, high: number, highNarrow: number?): (number, boolean)
-		local props, width = TopPlace.of(shape, wide)
+		local props, width = TopPlace.of(shape, wide, if ClientState.State.Tutorial then CORNER else nil)
 		local narrow = highNarrow ~= nil and width < NARROW
 		props.Name = "Lesson"
 		props.Size = UDim2.fromOffset(width, if narrow then highNarrow :: number else high)

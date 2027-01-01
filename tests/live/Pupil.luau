@@ -1,7 +1,7 @@
 --[[
 	Pupil: somebody in a lesson who knows nothing and does what the screen says. Reads the strip (Screens/Lesson) as it is
 	drawn: the sentence at the speed of a reader, the key in the picture once it lights up, the small line that says hold, let
-	go or press again. Aims at the king and walks to him when told to punch, or when a try came to nothing. What the server or
+	go or press again. Aims at the king and walks to him when told to punch or to stay close, or when a try came to nothing. What the server or
 	the scripts know is never asked. With a finger the pupil presses the button that lights up instead of a key.
 ]]
 
@@ -12,6 +12,7 @@ local REACTION = 0.25 -- seconds from the light to the finger
 local EXPECTED = 0.2 -- and to what one has been told of before: "First 3, then R", "Press again"
 local WORDS_PER_SECOND = 4
 local ARM = 4.5 -- studs: near enough to punch
+local CLOSE = 3 -- "Stay close": as near as two bodies get
 local BETWEEN = 0.2 -- seconds between two presses
 local FAR = 200
 local LOST = 3.5 -- seconds without anything new: then one goes nearer
@@ -167,8 +168,9 @@ function Pupil:step()
 	local foe = root and king(self, root)
 	if foe then
 		self.seat:aim(foe.Position)
-		local punches = string.find(told.Sentence, "[Pp]unch") or string.find(told.Sentence, "one go")
-		local far = (foe.Position - root.Position).Magnitude > ARM
+		local isClose = string.find(told.Sentence, "Stay close") ~= nil
+		local punches = isClose or string.find(told.Sentence, "[Pp]unch")
+		local far = (foe.Position - root.Position).Magnitude > (if isClose then CLOSE else ARM)
 		if far and told.Key ~= "" and (punches or now - math.max(self.changedAt, self.readAt) > LOST) then
 			self:down("W")
 		else

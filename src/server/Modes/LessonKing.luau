@@ -59,9 +59,10 @@ function LessonKing.new(arena: string, middle: Vector3, at: CFrame, who: Fighter
 	}
 end
 
-local function isInside(king: King, at: Vector3): boolean
+-- The nearest place to it where he may stand.
+local function onBoard(king: King, at: Vector3): Vector3
 	local away = at - king.Middle
-	return math.abs(away.X) <= ROOM and math.abs(away.Z) <= ROOM
+	return king.Middle + Vector3.new(math.clamp(away.X, -ROOM, ROOM), away.Y, math.clamp(away.Z, -ROOM, ROOM))
 end
 
 -- Where somebody looks along the floor.
@@ -74,8 +75,9 @@ end
 local function goalOf(king: King): Vector3
 	local feet, look = Fighters.feet(king.For).Position, lookOf(king.For)
 	for _, degrees in TURNS do
-		local at = feet + CFrame.Angles(0, math.rad(degrees), 0) * look * king.Step.Studs
-		if isInside(king, at) then
+		local wanted = feet + CFrame.Angles(0, math.rad(degrees), 0) * look * king.Step.Studs
+		local at = onBoard(king, wanted)
+		if (at - wanted).Magnitude <= RULES.OffStuds then
 			return at
 		end
 	end

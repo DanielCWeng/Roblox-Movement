@@ -2,7 +2,8 @@
 	The lesson as somebody has it who has read nothing: a real client at 100 ms, every character, and a pupil (Pupil.luau) who
 	does what the strip says and nothing else. Nobody may have to be shown a step, and it must not take long. The first one
 	comes through the title and the first choice, the others through "Learn <name>" on the page of the character.
-	PICTURES=folder draws every step; DEVICE=phone plays it with a finger; ONLY=id, STEP=n, TELL=1, TRACE=1 while one works on it.
+	PICTURES=folder draws every step; DEVICE=phone plays it with a finger; PING=200 for a bad line; ONLY=id, STEP=n (from there on),
+	TELL=1, TRACE=1 while one works on it.
 ]]
 
 local process = require("@lune/process")
@@ -18,13 +19,14 @@ local Vector2 = roblox.Vector2
 
 local PICTURES, ONLY = process.env.PICTURES, process.env.ONLY
 local DEVICE = process.env.DEVICE or "1280x720"
+local PING = (tonumber(process.env.PING) or 100) / 1000
 local STEP = tonumber(process.env.STEP)
 local MOST_SECONDS = 75
 local GIVE_UP = 150
 
 return function(T)
 	local crowd = Crowd.new({
-		ping = 0.1,
+		ping = PING,
 		guests = { { name = "Ann", scripts = true, fps = 30, screen = deviceNamed(DEVICE) } },
 	})
 	local me = crowd.guests[1]
@@ -72,6 +74,29 @@ return function(T)
 			end
 			return press(fighter, button)
 		end
+		local kings = crowd:get("Modes.LessonKing")
+		local step, at = kings.step, 0
+		kings.step = function(king: any, dt: number)
+			local now = crowd.stage:now()
+			if now - at > 0.3 then
+				at = now
+				local where, own = king.Fighter.Root.Position - king.Middle, king.For.Root.Position - king.Middle
+				print(
+					string.format(
+						"      king %.2f at %.0f %.0f %.0f, learner at %.0f %.0f %.0f, there: %s",
+						now,
+						where.X,
+						where.Y,
+						where.Z,
+						own.X,
+						own.Y,
+						own.Z,
+						tostring(kings.isThere(king))
+					)
+				)
+			end
+			return step(king, dt)
+		end
 	end
 	local last = ""
 	local function trace(told: any)
@@ -96,7 +121,7 @@ return function(T)
 		click("Learn", 0.1)
 	end
 
-	T.describe(`The lesson, following the screen ({DEVICE})`, function()
+	T.describe(`The lesson, following the screen ({DEVICE}, {PING * 1000} ms)`, function()
 		for _, id in Roster.Ids do
 			if ONLY and not table.find(string.split(ONLY, ","), id) then
 				continue
@@ -116,9 +141,9 @@ return function(T)
 				local shown, slow = {}, {}
 				while state.Tutorial and crowd.stage:now() - began < GIVE_UP do
 					local told = state.Tutorial
-					if STEP and told.Index ~= STEP and not told.Done and skipped ~= told.Index then
+					if STEP and told.Index < STEP and skipped ~= told.Index then
 						skipped = told.Index
-						me:ask("Lesson", if told.Index < STEP then "Next" else "Stop")
+						me:ask("Lesson", "Next")
 					end
 					pupil:step()
 					if process.env.TRACE then

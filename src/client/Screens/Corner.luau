@@ -30,7 +30,7 @@ local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
--- Later: not before the first K.O. of somebody new.
+-- Later: not before the first K.O. of somebody new, and not in a lesson.
 local BUTTONS: { { Button: string, Page: string, Sign: string, Text: string?, Later: boolean? } } = {
 	{ Button = "Characters", Page = "Characters", Sign = "Characters", Text = Words.ChangeCharacter },
 	{ Button = "Players", Page = "Players", Sign = "Players", Later = true },
@@ -86,7 +86,7 @@ function Corner.start()
 	end)
 end
 
--- isLesson: its strip is wide, and nobody changes character in the middle of it: signs without words will do.
+-- isLesson: its strip is wide and wants the room: two signs without words will do.
 local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean, isLesson: boolean): number
 	local size = if shape.Touch then 50 else 46
 	local wordless = isLesson or shape.Compact or shape.Portrait or shape.Width < WORDS_FROM
@@ -96,7 +96,7 @@ local function buttons(root: Frame, shape: Shape.Shape, isNew: boolean, isLesson
 		local key = KeyCap.text(one.Button)
 		if key == "" and not shape.Touch then
 			continue -- no button for it on this device; it is in the menu
-		elseif one.Later and isNew then
+		elseif one.Later and (isNew or isLesson) then
 			continue
 		end
 		local text = if wordless then nil else one.Text

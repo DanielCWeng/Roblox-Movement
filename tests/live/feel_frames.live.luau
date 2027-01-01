@@ -72,7 +72,9 @@ return function(T: any)
 					return one.t > thrown + 0.45 and one.at.Y < 3.1
 				end)
 				T.truthy(landed, "never landed")
-				T.near(b:covered("seen", landed + 0.25, duel:now()), 0, 0.05, "slid on afterwards")
+				-- A last wrong guess of up to half a stud is worn off on the floor; on a slow screen that takes two pictures more.
+				local settled = landed + (if rates[1] < 60 then 0.35 else 0.25)
+				T.near(b:covered("seen", settled, duel:now()), 0, 0.05, "slid on afterwards")
 				quiet(duel)
 			end)
 		end)

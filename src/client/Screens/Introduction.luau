@@ -68,7 +68,7 @@ function Introduction.start()
 	Now.Changed:Connect(function()
 		if cabinet and Now.State.Phase ~= PHASE then
 			cabinet:close()
-			cabinet = nil
+			cabinet, chosen, sent = nil, nil, false
 		end
 	end)
 end
@@ -241,7 +241,9 @@ function Introduction.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 	local wide = math.floor((shape.Width - 2 * margin - (size.Columns - 1) * size.Gap) / size.Columns)
 	local high = math.floor((shape.Height - size.Head - size.Foot - (rows - 1) * size.Gap) / rows)
 
+	local drawn: string? = nil
 	local function show()
+		drawn = chosen
 		for id, one in cards do
 			local isChosen = id == chosen
 			one.Tile:set({ Chosen = isChosen })
@@ -264,7 +266,6 @@ function Introduction.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 				answer("Learn", id)
 			else
 				chosen = id
-				show()
 			end
 		end)
 	end
@@ -274,6 +275,9 @@ function Introduction.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Sh
 	local corner = Layer.new("IntroductionCorner", 0, shape, true)
 	maid:Add(corner.Gui)
 	return function()
+		if drawn ~= chosen then
+			show()
+		end
 		local case = opened()
 		local origin = corner.Root.AbsolutePosition
 		local cells = {}

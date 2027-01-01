@@ -204,7 +204,9 @@ local function small(told: Told, step: LessonPlan.Step): string
 	elseif how == "Hold" and step.Move then
 		return Words.LessonHow.Hold
 	elseif step.First then
-		return Words.firstThen(KeyCap.name(step.First.Button), KeyCap.name(step.Button))
+		local first, second = KeyCap.text(step.First.Button), KeyCap.text(step.Button)
+		-- The buttons of a phone have no names: they light up one after the other.
+		return if first == "" then Words.LessonHow.Two else Words.firstThen(first, second)
 	elseif told.Help then
 		return Words.LessonHelp[told.Step] or ""
 	end

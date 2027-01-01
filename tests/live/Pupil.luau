@@ -187,7 +187,9 @@ function Pupil:step()
 	elseif self.litKey ~= key or not self.litSince then
 		self.litKey, self.litSince = key, now
 	elseif now >= math.max(self.readAt, self.nextPress) then
-		local isExpected = string.find(told.How, "again") or string.find(told.How, "then")
+		local isExpected = string.find(told.How, "again")
+			or string.find(told.How, "then")
+			or string.find(told.How, "after")
 		if now - self.litSince >= (if isExpected then EXPECTED else REACTION) then
 			if string.find(told.How, "Hold") or string.find(told.Sentence, "Hold block") then
 				self:down(key)

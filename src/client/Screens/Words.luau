@@ -509,7 +509,12 @@ Words.LessonHelp = {
 	Awakened = "Look at the king and press what lights up.",
 } :: { [string]: string }
 Words.LessonWatch = "Watch. Then it's your turn."
-Words.LessonHow = { Hold = "Hold it down", Release = "Now let go", Again = "Press again" }
+Words.LessonHow = {
+	Hold = "Hold it down",
+	Release = "Now let go",
+	Again = "Press again",
+	Two = "Two buttons, one right after the other",
+}
 function Words.firstThen(first: string, second: string): string
 	return `First {first}, then {second}`
 end

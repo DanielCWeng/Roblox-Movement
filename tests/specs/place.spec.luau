@@ -114,7 +114,7 @@ return function(T)
 			"is one hall under the middle of the town, high and wide, with room to fight on both sides of the track",
 			function()
 				T.truthy(hall[3] - hall[1] >= 400, "it is short")
-				T.truthy(plan.Vault.Crown >= 45 and plan.Vault.Aisle >= 45 and plan.Vault.Crown < high)
+				T.truthy(plan.Vault.Crown >= 75 and plan.Vault.Aisle >= 70 and plan.Vault.Crown < high)
 				for _, wall in { -hall[2], hall[4] } do
 					local deep = wall - math.abs(plan.Line.Z) - plan.Line.HalfWidth
 					T.truthy(deep >= 60, `a platform is only {deep} deep`)

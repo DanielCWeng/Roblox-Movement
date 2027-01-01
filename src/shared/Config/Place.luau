@@ -6,6 +6,8 @@
 
 local Place = {}
 
+local PLATFORM = -85 -- the floor of the subway
+
 Place.Empty = false -- for tests of the fight: true builds nothing but the table and the Board
 Place.Seed = 64 -- everything that looks thrown together is thrown the same way on every server
 
@@ -178,15 +180,18 @@ export type Entrance = {
 }
 Place.Subway = {
 	Name = "The Bishop Line",
-	Floor = -60, -- of the platforms
+	Floor = PLATFORM,
 	Ceiling = -6.5, -- the underside of the table
-	Hall = { -200, -86, 200, 86 },
+	Hall = { -240, -86, 240, 86 },
 	Bay = 40, -- from column to column; walls, vault and floor are cut the same way
-	Columns = { Z = 44, Width = 7, Height = 37 }, -- one row on each side of the track, Z from its middle
+	Columns = { Z = 44, Width = 7, Height = 62 }, -- one row on each side of the track, Z from its middle
 	-- Of the vault, over the platforms: flat over the track (Crown, from -CrownHalf to CrownHalf), then down to the columns
 	-- (Spring); flat again between the columns and the walls (Aisle).
-	Vault = { Crown = 51.5, CrownHalf = 18, Spring = 43, Aisle = 46 },
-	Line = { Z = 0, HalfWidth = 8.4, Bed = -64 },
+	-- So high that nobody meets it in a fight: a launch, two jumps and the camera over them stay below.
+	Vault = { Crown = 76.5, CrownHalf = 18, Spring = 68, Aisle = 71 },
+	-- Undersides of the lamps, which hang down from it so far that their light reaches the floor.
+	Lamps = { Nave = 52, Aisle = 46 },
+	Line = { Z = 0, HalfWidth = 8.4, Bed = PLATFORM - 4 },
 	-- The hole in both end walls that the train comes out of. Deep: how far it goes on; Open: how far somebody gets into it.
 	Tunnel = { Deep = 58, Open = 5, Height = 15 },
 	-- Down from a street, Way: { x, z }. Walled: the stairs come through the wall of the hall. Turn: the second half goes that
@@ -204,7 +209,7 @@ Place.Subway = {
 		Apron = 3,
 		Wall = 1,
 		Rise = 1.25,
-		Tread = 1.5,
+		Tread = 1.25,
 		Open = 27,
 		Covered = 45,
 		Headroom = 16,
@@ -340,9 +345,9 @@ Place.Throwables = {
 		{ 300, -300 },
 		{ -240, 240 },
 		{ -300, 240 },
-		{ -100, -26, -60 },
-		{ 20, 27, -60 },
-		{ 120, -26, -60 },
+		{ -100, -26, PLATFORM },
+		{ 20, 27, PLATFORM },
+		{ 120, -26, PLATFORM },
 	},
 }
 

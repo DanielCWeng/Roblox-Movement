@@ -75,8 +75,8 @@ return function(T: any)
 		-- Both ways, along the whole track and across it, in the mouths of the tunnels, with 60 and 200 ms.
 		T.it("hits whoever is on the track, once, and throws them onto a platform", function()
 			local spots = {
-				{ -202, 0 },
-				{ -190, 7 },
+				{ HALL[1] - 2, 0 },
+				{ HALL[1] + 10, 7 },
 				{ -140, 0 },
 				{ -60, 5 },
 				{ -20, -7.3 },
@@ -85,8 +85,8 @@ return function(T: any)
 				{ 60, -3 },
 				{ 110, 2 },
 				{ 168, 0 },
-				{ 190, -7 },
-				{ 202, 3 },
+				{ HALL[3] - 10, -7 },
+				{ HALL[3] + 2, 3 },
 			}
 			for i = 1, #spots, 2 do
 				for _, direction in { 1, -1 } do

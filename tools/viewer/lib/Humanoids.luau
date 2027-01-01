@@ -9,6 +9,7 @@
 
 local roblox = require("@lune/roblox")
 
+local BodyBox = require("./BodyBox")
 local ClassDb = require("./ClassDb")
 local Instances = require("./Instances")
 local Parts = require("./Parts")
@@ -401,13 +402,14 @@ local function groundParams(self: any): (any) -> boolean
 end
 
 -- Height of the floor under a character, or nil. Looks under the centre and four points around it.
-local function findFloor(machine: any, root: any, reach: number): (number?, any)
+local function findFloor(machine: any, root: any, reach: number, isBox: boolean?): (number?, any)
 	local accept = groundParams(root)
 	local p = root[PROPS].CFrame.Position
+	local turned = if isBox then root[PROPS].CFrame.Rotation else CFrame.identity
 	local best, material = nil, nil
 	for _, o in { { 0, 0 }, { 0.6, 0 }, { -0.6, 0 }, { 0, 0.4 }, { 0, -0.4 } } do
-		local part, t, normal =
-			Parts.cast(machine.space, p + Vector3.new(o[1], 0, o[2]), Vector3.new(0, -reach, 0), 0, accept)
+		local from = p + turned:VectorToWorldSpace(Vector3.new(o[1], 0, o[2]))
+		local part, t, normal = Parts.cast(machine.space, from, Vector3.new(0, -reach, 0), 0, accept)
 		if part and normal.Y > 0.3 then
 			local y = p.Y - reach * t
 			if not best or y > best then
@@ -548,6 +550,15 @@ local function stepUpright(
 	local position = cf.Position
 	for _ = 1, steps do
 		position += travel / steps
+		if data.box then
+			local pushed, normals = BodyBox.pushOut(machine, root, position, grounded)
+			position = pushed
+			for _, normal in normals do
+				velocity -= normal * math.min(0, velocity:Dot(normal))
+				travel = velocity * dt
+			end
+			continue
+		end
 		for _, height in { 1.5, 0, -0.95 } do
 			local offset = Vector3.new(0, height, 0)
 			local centre, normal = pushOut(machine, root, position + offset, BODY_RADIUS, true)
@@ -566,14 +577,14 @@ local function stepUpright(
 	local before = cf.Position
 	if grounded and velocity.Y < 0 then
 		root[PROPS].CFrame = cf.Rotation + Vector3.new(position.X, before.Y, position.Z)
-		local below = findFloor(machine, root, stand + math.max(0, before.Y - position.Y) + 0.05)
+		local below = findFloor(machine, root, stand + math.max(0, before.Y - position.Y) + 0.05, data.box)
 		if below then
 			position = Vector3.new(position.X, math.max(position.Y, below + stand), position.Z)
 		end
 	end
 	root[PROPS].CFrame = cf.Rotation + position
 	local reach = stand + (if grounded then STEP_UP else math.max(0, before.Y - position.Y) + 0.05)
-	local floor, material = findFloor(machine, root, reach)
+	local floor, material = findFloor(machine, root, reach, data.box)
 	root[PROPS].CFrame = cf
 	if floor and velocity.Y <= 0.5 and position.Y - stand <= floor + (if grounded then STEP_UP else 0.05) then
 		local target = floor + stand

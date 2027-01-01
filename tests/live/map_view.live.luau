@@ -23,12 +23,12 @@ local SPOTS = {
 	{ 0, 0 },
 	{ -108, -60 },
 	-- In the hall under the table: both ends, the middle, a bridge, and on the stairs, where one sees something of both sides.
-	{ -190, 40, Place.Subway.Floor },
-	{ 190, -30, Place.Subway.Floor },
+	{ -230, 40, Place.Subway.Floor },
+	{ 230, -30, Place.Subway.Floor },
 	{ 0, 60, Place.Subway.Floor },
 	{ 60, 0, Place.Subway.Floor + Place.Subway.Bridges.Height },
-	{ -130, -60, -9 },
-	{ -126.5, 182, -6.2 },
+	{ -130, -60, -11 },
+	{ -126.5, 182, -7.5 },
 }
 local LOOKS = 16 -- directions
 local DOWN = 0.12

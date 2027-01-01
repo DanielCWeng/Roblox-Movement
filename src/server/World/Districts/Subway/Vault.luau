@@ -30,9 +30,9 @@ local THICK = 1.2
 local TILES = 12 -- how high a column is tiled
 local CHEEK = 10 -- studs of run from there on in which the walls of a stairwell are still over the vault
 local SADDLE = 19 -- how long the wood on top of a column is
-local HIDES = 7.3 -- studs of run after which the stairs come down through the vault: under the table, over its lowest point
+local HIDES = 6.1 * STAIRS.Tread / STAIRS.Rise -- studs of run after which the stairs come down through the vault: just under the table
 -- One row over the track, as long as the hall, and one over each platform.
-local LAMPS = { Long = 24, Aisle = 65, Under = 1.4 }
+local LAMPS = { Long = 24, Aisle = 65 }
 local PIECE = PLAN.Bay * 2 -- the longest part of a ceiling
 
 type Well = { Box: Cut.Box, Way: { number } }
@@ -205,13 +205,21 @@ local function edges(bench: Bench)
 	end
 end
 
+-- A lamp on two cords from the vault.
+local function lamp(bench: Bench, low: number, high: number)
+	Tiles.lamp(bench, LAMPS.Long, low)
+	for side = -1, 1, 2 do
+		bench:stand(0.4, high - low - 1, 0.4, side * LAMPS.Long * 0.36, low + 1, 0, "Brass-", DRAWN)
+	end
+end
+
 local function lamps(bench: Bench)
 	Cut.even(HALL[1], HALL[3], PLAN.Bay, function(x)
-		Tiles.lamp(bench:at(x, 0, PLAN.Line.Z), LAMPS.Long, VAULT.Crown - LAMPS.Under)
+		lamp(bench:at(x, 0, PLAN.Line.Z), PLAN.Lamps.Nave, VAULT.Crown)
 		for side = -1, 1, 2 do
 			local z = side * LAMPS.Aisle
 			if not inStairs(x, z, LAMPS.Long / 2) then
-				Tiles.lamp(bench:at(x, 0, z), LAMPS.Long, VAULT.Aisle - LAMPS.Under)
+				lamp(bench:at(x, 0, z), PLAN.Lamps.Aisle, VAULT.Aisle)
 			end
 		end
 	end)

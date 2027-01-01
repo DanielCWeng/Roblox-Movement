@@ -82,6 +82,9 @@ local function free(town: Bench, way: WaysDown.WayDown)
 		-- The last ones end inside the posts at their foot.
 		local to = if isLast then flight.Run - 1.4 else flight.Run
 		Stairs.balustrades(bench, if flight == first then STAIRS.Covered else 0, to)
+		if isLast then
+			Stairs.toe(bench, flight.Run)
+		end
 	end
 	-- One pier, where the last of the ceiling is left behind.
 	local y = first.Y - STAIRS.Covered / first.Run * first.Drop - Stairs.Under
@@ -106,6 +109,7 @@ local function walled(town: Bench, way: WaysDown.WayDown)
 	Stairs.trim(bench, 2, inside)
 	Stairs.dark(bench, DARK_AT, -DARK_AT, PLAN.Ceiling)
 	Stairs.balustrades(bench, inside, flight.Run)
+	Stairs.toe(bench, flight.Run)
 	local high = flight.Y - inside / flight.Run * flight.Drop + STAIRS.Headroom
 	wayUp(bench:at(0, high, -inside), 1.6, way.Plan.Leads)
 	Tiles.lamp(bench:at(0, high - 1.4, -inside + 1.4), 12, 0)

@@ -21,7 +21,7 @@ local NEAR = 70 -- studs around the start of a run in which there are walls at a
 local Runner = {}
 Runner.__index = Runner
 
--- options: what Stage takes, for one player called Ann.
+-- options: what Stage takes, for one player called Ann. box: with the corners of a real body (tools/viewer/lib/BodyBox).
 function Runner.new(options: { [string]: any }): any
 	options.players = { { name = "Ann", ping = options.ping } }
 	local stage = Stage.new(options)
@@ -54,6 +54,7 @@ function Runner.new(options: { [string]: any }): any
 	self:strip()
 	self:alone()
 	self.humanoid = ann:humanoid()
+	self.humanoid[DATA].box = options.box
 	return self
 end
 

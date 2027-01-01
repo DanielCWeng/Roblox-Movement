@@ -18,6 +18,7 @@ local PLAIN: Bench.Options = { Shadow = false, Material = Enum.Material.SmoothPl
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local UNDER = 2.6 -- from the line of the steps down to the boards that carry them
 local BOARDS = 1.6
+local HEADROOM = 6.5 -- what is lower is no place to go
 
 local Stairs = { Under = UNDER + BOARDS }
 
@@ -62,6 +63,18 @@ function Stairs.steps(bench: Bench, count: number, onFloor: boolean)
 	Stairs.sloped(bench, 0, run - Stairs.Under / FALL, 0, PLAN.Width, -Stairs.Under, -UNDER, "Walnut", {
 		Shadow = true,
 	})
+end
+
+-- Under the last steps of a flight that hangs free in the hall: solid up to where somebody fits in, so that nobody gets caught there.
+function Stairs.toe(bench: Bench, run: number)
+	local inside = UNDER + BOARDS / 2 -- its slope lies in the boards
+	local deep, high = (HEADROOM + Stairs.Under - inside) / FALL, HEADROOM + Stairs.Under - inside
+	bench:wedge(
+		Vector3.new(PLAN.Width + PLAN.Wall * 2, high, deep),
+		CFrame.new(0, high / 2 - Stairs.fall(run), deep / 2 + inside / FALL - run),
+		"Walnut",
+		PLAIN
+	)
 end
 
 -- On both sides something to lean on, and to slide down.

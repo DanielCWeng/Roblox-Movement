@@ -20,6 +20,8 @@ local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Mate
 -- X along the line; Side: which wall.
 type Thing = { Kind: string, X: number, Side: number, Word: string? }
 local THINGS: { Thing } = {
+	{ Kind = "Seat", X = -222, Side = -1 },
+	{ Kind = "Poster", X = -210, Side = -1, Word = "Queen" },
 	{ Kind = "Poster", X = -184, Side = -1, Word = "Pawns" },
 	{ Kind = "Seat", X = -172, Side = -1 },
 	{ Kind = "Poster", X = -140, Side = -1, Word = "Gap" },
@@ -33,7 +35,9 @@ local THINGS: { Thing } = {
 	{ Kind = "Poster", X = 48, Side = -1, Word = "Move" },
 	{ Kind = "Luggage", X = 60, Side = -1 },
 	{ Kind = "Poster", X = 184, Side = -1, Word = "Pieces" },
-	{ Kind = "Luggage", X = -184, Side = 1 },
+	{ Kind = "Seat", X = 216, Side = -1 },
+	{ Kind = "Luggage", X = -192, Side = 1 },
+	{ Kind = "Poster", X = -212, Side = 1, Word = "Move" },
 	{ Kind = "Poster", X = -108, Side = 1, Word = "Draw" },
 	{ Kind = "Seat", X = -92, Side = 1 },
 	{ Kind = "Sugar", X = -66, Side = 1 },
@@ -43,7 +47,8 @@ local THINGS: { Thing } = {
 	{ Kind = "Kiosk", X = 62, Side = 1 },
 	{ Kind = "Seat", X = 94, Side = 1 },
 	{ Kind = "Poster", X = 108, Side = 1, Word = "Passing" },
-	{ Kind = "Luggage", X = 170, Side = 1 },
+	{ Kind = "Luggage", X = 212, Side = 1 },
+	{ Kind = "Poster", X = 226, Side = 1, Word = "Bishop" },
 }
 
 -- The bench stands at the wall and looks away from it.

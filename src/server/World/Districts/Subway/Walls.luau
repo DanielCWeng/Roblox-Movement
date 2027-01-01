@@ -20,6 +20,7 @@ local HIGH = PLAN.Ceiling - PLAN.Floor
 local PLAIN: Bench.Options = { Shadow = true, Material = Enum.Material.SmoothPlastic }
 local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local MURALS = { "Pawn", "Rook", "Bishop", "Queen", "Bishop", "Rook" }
+local MURAL = { Foot = 5, High = 40 } -- studs over the tiles, studs high
 local POST = 2.6 -- studs: the wood between two bays
 local FRAME = 0.7 -- studs: the wood around an opening
 local UNDER = 3 -- studs from the steps down to where a wall under them begins
@@ -92,7 +93,7 @@ local function longWall(hall: Bench, side: number)
 			)
 			if #upper == 1 then
 				local shape = MURALS[(number + (if side < 0 then 2 else 0)) % #MURALS + 1]
-				Posters.mural(wall, Enum.NormalId.Front, shape, 3, 23, "Felt", "Ivory-")
+				Posters.mural(wall, Enum.NormalId.Front, shape, MURAL.Foot, MURAL.High, "Felt", "Ivory-")
 			end
 		end
 		if number > 1 and not cutsInto(x - long / 2, holes) then

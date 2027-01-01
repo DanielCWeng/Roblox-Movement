@@ -224,6 +224,7 @@ return function(T)
 						start(name, one, two)
 						arena.stage:advance(when)
 						arena:run(function()
+							health.take(falls, math.huge, "Reset", true) -- as the game does it: nobody falls who is still alive
 							health.fall(falls, nil, "Reset")
 						end)
 						arena:frames(30)

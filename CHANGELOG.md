@@ -2,6 +2,18 @@
 
 Newest first. Each draft is a place file one can play; its branch has the same name.
 
+## Draft 12, 1 January 2027
+
+**Everything you can read says what it means**
+
+- The texts of all twelve characters, the menus, tips, tasks, results, titles and signs are whole sentences now: what something does, when to use it, and how
+  your opponent gets out of it. Most of them were already in draft 11; this draft has the last of them.
+- If a skill has a second press, its text names the key: "Press 3 again". On a phone or a gamepad it names that button.
+- One thing has one word everywhere: domain, awakening bar, practice partner, tutorial.
+- The opened text of a move has room: it wraps, every word in capitals is explained under it, and the second press has its own heading.
+- A dozen sentences said something the game doesn't do. They say now what really happens: a fresh block holds against Herd Moo and Bullet Brawl, for example.
+- On an upright phone the knock-out card says how close it was without being cut off.
+
 ## Draft 11, 1 January 2027
 
 **The tutorial tells you what to do**

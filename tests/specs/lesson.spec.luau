@@ -150,7 +150,10 @@ return function(T)
 
 		T.it("a mouse doesn't press Click", function()
 			local lines = { Device = "Mouse", Key = "Click", First = "", Move = "" }
-			T.eq(LessonText.spell(Words.Lesson.Why.Far, lines), "You were too far away. Walk closer and left click again.")
+			T.eq(
+				LessonText.spell(Words.Lesson.Why.Far, lines),
+				"You were too far away. Walk closer and left click again."
+			)
 		end)
 
 		T.it("has its pictures", function()

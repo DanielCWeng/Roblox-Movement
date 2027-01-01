@@ -15,6 +15,7 @@ export type Step = {
 	Id: string, -- "Walk", "Punch", "Skill", "Combo", "Guard", "Awaken", "Awakened"
 	Button: string, -- the one it is about: "Move", "M1", "Skill1" to "Skill4", "Special", "Block", "Awaken"
 	Move: string?, -- behind that button
+	Back: string?, -- and the second time, if that is another move
 	Say: string?, -- what the move does, or when to use it. The other steps have their sentences in Screens/Words
 	Goal: number, -- how often it has to be done
 	Counts: string, -- "Hit": it got through to the king. "Use": it was done. "Counter": it was hit, and answered.
@@ -81,6 +82,7 @@ local function moveStep(character: any, id: string, button: string, moveId: stri
 		Id = id,
 		Button = button,
 		Move = moveId,
+		Back = own.Back,
 		Say = own.Say or move.Does,
 		Goal = own.Times or 1,
 		Counts = own.Counts or countsFor(move),

@@ -511,7 +511,7 @@ function Words.learn(name: string): string
 	return `Learn to play {name}`
 end
 function Words.newTo(name: string): string
-	return `You haven't played {name} before. Do you want to learn how in about a minute?`
+	return `You haven't played {name} before. Do you want a short tutorial?`
 end
 Words.ShowMe = "Yes, teach me"
 Words.NotNowLesson = "No thanks"

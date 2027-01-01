@@ -31,7 +31,7 @@ function LessonCue.began(cue: Cue, moveId: string, now: number)
 		cue.FirstAt, cue.At = now, nil
 	elseif at and step.Again and now - at <= step.Again.To + LATE then
 		cue.Twice = true
-	elseif moveId == step.Move then
+	elseif moveId == step.Move or moveId == step.Back then
 		cue.At, cue.Twice = now, false
 	end
 end

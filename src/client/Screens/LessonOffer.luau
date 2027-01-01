@@ -24,10 +24,10 @@ local TopPlace = require("./Shared/TopPlace")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
-local WIDE, HIGH = 660, 72
+local WIDE, HIGH = 540, 72
 local NARROW = 440
 local PAD = 12
-local YES, NO, NO_NARROW = 138, 116, 48 -- wide
+local YES, NO, NO_NARROW = 112, 96, 48 -- wide
 local APART = 14
 
 local LessonOffer = { Order = Look.Layers.Strips, Top = HIGH + 6 }

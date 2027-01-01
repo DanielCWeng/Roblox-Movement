@@ -82,8 +82,8 @@ end
 -- A table for one game: board, clock, two chairs. Everything belongs to one thing that breaks. Its cloth hangs down to the
 -- floor and is the one block a body meets; the chairs are only looked at.
 function Carpentry.chessTable(bench: Bench, cloth: string)
-	bench:stand(7, 2.98, 4.6, 0, 0, 0, cloth)
-	bench:stand(7.3, 0.3, 4.9, 0, 2.7, 0, "Walnut", DRAWN)
+	bench:stand(7, 2.98, 5.6, 0, 0, 0, cloth)
+	bench:stand(7.3, 0.3, 5.9, 0, 2.7, 0, "Walnut", DRAWN)
 	local board = bench:stand(3.2, 0.12, 3.2, -0.4, 3, 0, "Ivory", DRAWN)
 	Carpentry.checks(board, 8)
 	Carpentry.inPlay(board)
@@ -94,7 +94,7 @@ function Carpentry.chessTable(bench: Bench, cloth: string)
 		bench:stand(0.3, if side < 0 then 0.1 else 0.22, 0.3, 2.5, 3.8, side * 0.4, "Brass", DRAWN)
 	end
 	for side = -1, 1, 2 do
-		local chair = bench:at(-0.4, 0, side * 4.1, if side < 0 then 180 else 0)
+		local chair = bench:at(-0.4, 0, side * 4.6, if side < 0 then 180 else 0)
 		chair:stand(2.4, 0.4, 2.2, 0, 1.6, 0, "Maple-", DRAWN)
 		chair:stand(2.4, 2.4, 0.35, 0, 1.9, 1, "Maple-", { Vary = true, Drawn = true })
 		for x = -1, 1, 2 do

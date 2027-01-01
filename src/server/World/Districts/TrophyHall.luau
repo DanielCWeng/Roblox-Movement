@@ -22,6 +22,7 @@ local OUTER, INNER = 38, 28
 local RING = 24
 local IN = OUTER - 3 -- where columns and niches stand
 local SEGMENTS = 24
+local BESIDE = 12.5 -- degrees from the middle of a way in to its columns
 local FOOT = 1.2 -- of the figures outside: no higher than a step
 
 -- Whose bust is what: a chess piece with the one thing one knows them by. Angles from +x, clockwise seen from above.
@@ -61,8 +62,10 @@ local STONE: Bench.Brittle = { Look = "Stone" }
 
 local function ring(hall: Bench)
 	local bench = hall:brittle(STONE)
-	for i = 0, 11 do
-		local own = bench:on(around(15 + i * 30))
+	-- Two beside each way in, so far from the niches that one gets through behind them as well.
+	for i = 0, 9 do
+		local way = 60 * (1 + i // 2)
+		local own = bench:on(around(way + (i % 2 * 2 - 1) * BESIDE))
 		Carpentry.column(own:at(0, 0, -IN), 2.4, RING - 2, "Ivory", "Brass")
 	end
 	local long = OUTER * 2 * math.tan(math.pi / SEGMENTS) + 0.06

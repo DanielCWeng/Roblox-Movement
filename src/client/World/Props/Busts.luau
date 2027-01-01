@@ -20,8 +20,10 @@ local DRAWN: Bench.Options = { Drawn = true, Shadow = false }
 local GLOW: Bench.Options = { Drawn = true, Shadow = false, Material = Enum.Material.Neon }
 local HALL = Config.Place.Districts.TrophyHall.At
 local NICHES = 7
-local OUT = 31 -- studs from the middle: a step before the columns
-local ANGLES = { 15, 345, 105, 255, 165, 45, 315 } -- of the columns, in the order in which they are filled
+-- Close before the columns: nobody gets caught between the two.
+local OUT = 32.7 -- studs from the middle
+-- In the order in which they are filled: two between the niches, where no column is, then at the columns.
+local ANGLES = { 15, 345, 107.5, 252.5, 167.5, 47.5, 312.5 }
 local PILLAR = 3.2
 local HIGH = 3.6 -- the piece on it
 local MEET = 7 -- studs
@@ -128,7 +130,7 @@ return {
 				continue
 			end
 			shown += 1
-			-- Its back to the column, its face to the cup.
+			-- Its back to the column, its face to the middle.
 			local own = hall:on(CFrame.Angles(0, math.rad(-angle - 90), 0)):at(0, 0, -OUT, 180)
 			-- Solid for whoever sees it: walking is decided on the own machine.
 			local pillar = own:disc(2.3, PILLAR, CFrame.new(0, PILLAR / 2, 0), "Walnut")

@@ -52,7 +52,7 @@ return function(T: any)
 	end)
 
 	T.it("through a doorway beside its middle", function()
-		for _, x in { -3.6, 3.4, 4.1 } do -- a door 6 wide
+		for _, x in { -3.6, 3.4, 4.6 } do -- a door 6 wide
 			runner:clear()
 			stand(Vector3.new(20, 14, 2), 13 - x, -12)
 			stand(Vector3.new(20, 14, 2), -13 - x, -12)

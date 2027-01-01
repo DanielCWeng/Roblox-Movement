@@ -81,8 +81,8 @@ end
 function Stairs.balustrades(bench: Bench, from: number, to: number)
 	for side = -1, 1, 2 do
 		local x = side * (HALF + PLAN.Wall / 2)
-		Stairs.sloped(bench, from, to, x, PLAN.Wall, -Stairs.Under, 3, "Ivory", PLAIN)
-		Stairs.sloped(bench, from, to, x, PLAN.Wall + 0.5, 3, 3.5, "Walnut", PLAIN)
+		Stairs.sloped(bench, from, to, x, PLAN.Wall, -Stairs.Under, 3.48, "Ivory", PLAIN)
+		Stairs.sloped(bench, from, to, x, PLAN.Wall + 0.5, 3, 3.5, "Walnut", DRAWN)
 	end
 end
 

@@ -70,7 +70,7 @@ turns out to be blocked is given up after 1.2 studs and that edge is left alone 
 nor got a stud away after 0.4 s, hops out to the nearest free side (`Control/Release`); if that fails too, they are put there. Roblox's own climbing state is off:
 it takes stacked boxes and thin edges for ladders. So a gap in the map should be at least 2.5 studs wide or closed.
 
-**One shoulder at an edge.** Whoever runs into a post, a door frame or the corner of a house and has room beside it within 2.25 studs is moved over at 16 studs/s and runs on (`Control/Slip`,
+**One shoulder at an edge.** Whoever runs into a post, a door frame or the corner of a house and has room beside it within 2.75 studs is moved over at 16 studs/s and runs on (`Control/Slip`,
 `Feel.Slip`). It only adds steps to the side, which walls stop like any others; not in a move, not while blocking or stunned. A flat wall stays a wall.
 
 **The net under everything.** Whoever has pressed a direction for 1.5 s without getting a stud away, and has things around them instead of a mere wall in front, is let out to the nearest free

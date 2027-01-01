@@ -280,7 +280,7 @@ Fewer throws end at a wall than in the narrow lanes of draft 8. That is meant: w
 ## 10. The Bishop Line
 
 One hall under the middle of the table, from one side of the Back Street to the other, with a track through the middle and one train that comes through every once in a while. Not a row of stations: one platform, one look, no station names. Daniel, 30-12: "Do the entire map edge to edge. Make it much taller, much wider. But don't make a bigger train. It should be just like one massive platform." It was as long as the table of that day; when the town above grew to 680 it stayed at 400, and got one bay more at each end when the floor went down, because the stairs need the length.
-Daniel, 01-01: "Make the subway station higher." The ceiling can't rise, the table lies on it; so the floor went down by 25. From the floor a launch, both jumps and the camera over them end more than 30 studs under it. Numbers: `Place.Subway`; how the stairs run: `Core/WaysDown`.
+Daniel, 01-01: "Make the subway station higher." The ceiling can't rise, the table lies on it; so the floor went down by 25. From the floor a launch, both jumps and the camera over them end more than 25 studs under it; in draft 10 the highest throw left 2. Numbers: `Place.Subway`; how the stairs run: `Core/WaysDown`.
 
 | | Studs |
 |---|---|

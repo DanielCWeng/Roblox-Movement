@@ -1,21 +1,30 @@
-# Twenty-five minutes in Studio
+# Thirty minutes in Studio
 
 For Daniel. Everything here is something no test and no picture can tell: whether it feels, moves and sounds right. Tick what is
 good. For everything else write one line: the number of the step, what you saw, and roughly when. You don't have to finish it in one go;
-the new things come first, and steps 4 to 8 matter most. Ten minutes are for the tutorial, which is new in draft 11; the rest is what you may not have got to before.
+the new things come first, and steps 4 to 8 matter most. Five minutes are for reading, which is new in draft 12, and ten for the tutorial, which is new in draft 11; the rest is what you may not have got to before.
 
 **Before you start**
 
-1. Open `ChessShenanigans_Draft11.rbxl` in Roblox Studio and put headphones on.
+1. Open `ChessShenanigans_Draft12.rbxl` in Roblox Studio and put headphones on.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
+
+## Reading (5 minutes, new in draft 12, and best with somebody of about twelve)
+
+- **Press C, take any character and press three of the moves.** Let your friend read each text aloud once, then close the page and ask: "What does it do, and
+  when would you use it?"
+  - *Tell us if:* they have to read a sentence twice, or answer wrongly (which move, and what they said, word by word).
+- **Use one of the three in a practice bay.** Does it do what the text said? *Tell us* every difference.
+- **Get knocked out once.** Can you read the card before you press "Get revenge"? Does the tip help you?
+- **Press M and open Tasks, Titles and Settings.** *Tell us* every line you don't understand or that sounds like a robot wrote it.
 
 ## A. The tutorial (10 minutes, and best with a friend who has never played it)
 
 Say nothing while they play. Nothing is saved in Studio, so every time you press Play is a first visit.
 
 4. **Press anything at the title, then choose somebody.** Count the seconds until you have chosen.
-   - *You should see:* everybody on two shelves, moving. One press brings a figure forward into the light, and its card says "Begin". The same card again begins.
+   - *You should see:* everybody on two shelves, moving. One press brings a figure forward into the light, and its card says "Start". The same card again begins.
    - *Tell us if:* anything stutters while the figures appear, you don't know whom to take, or you press once and wait for something to happen.
 5. **Do the whole tutorial, and only do what the prompt below your character says.** Don't help your friend. Eleven small steps, about a minute.
    - *You should see:* first "Use W A S D to walk to the king". Then one big red button with a sentence beside it, and the same button red on the bar. Green and "Nice!" when it worked.

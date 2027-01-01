@@ -20,6 +20,15 @@ local NO_SHADOW_UNDER = 0.4
 
 local CLASSES: { [string]: string } = { Wedge = "WedgePart", CornerWedge = "CornerWedgePart" }
 
+-- Nothing bumps into it, weighs it or finds it, and what is small throws no shadow.
+function Build.drawnOnly(part: BasePart)
+	part.CanCollide = false
+	part.CanQuery = false
+	part.CanTouch = false
+	part.Massless = true
+	part.CastShadow = math.max(part.Size.X, part.Size.Y, part.Size.Z) >= NO_SHADOW_UNDER
+end
+
 -- A drawn part: no collision, no mass, no queries.
 function Build.part(shape: Shape, size: Vector3, at: CFrame, color: Color3, options: Options?): BasePart
 	local o: Options = options or {}
@@ -44,11 +53,10 @@ function Build.part(shape: Shape, size: Vector3, at: CFrame, color: Color3, opti
 	part.Transparency = o.Transparency or 0
 	part.Reflectance = o.Reflectance or 0
 	part.Anchored = o.Anchored == true
-	part.CanCollide = false
-	part.CanQuery = false
-	part.CanTouch = false
-	part.Massless = true
-	part.CastShadow = if o.Shadow ~= nil then o.Shadow else math.max(size.X, size.Y, size.Z) >= NO_SHADOW_UNDER
+	Build.drawnOnly(part)
+	if o.Shadow ~= nil then
+		part.CastShadow = o.Shadow
+	end
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
 	return part

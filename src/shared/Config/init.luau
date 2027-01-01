@@ -12,5 +12,6 @@ return {
 	Goods = require("@self/Goods"), -- what the Pawn Shop sells
 	Place = require("@self/Place"), -- where things are on the map
 	Art = require("@self/Art"), -- colours, fonts, badges
+	Meshes = require("@self/Meshes"), -- outfits from Blender: their asset ids
 	Settings = require("@self/Settings"), -- what a player can change
 }

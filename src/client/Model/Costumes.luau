@@ -24,7 +24,7 @@ local EBONY = Build.rgb(Config.Art.Colors.Ebony)
 local Costumes = {}
 
 -- Costume parts of each body from the largest to the smallest, and whether it shows all of them now.
-type Dressed = { Parts: { BasePart }, Near: boolean }
+type Dressed = { Parts: { BasePart }, Near: boolean, Again: () -> () } -- Again: everything off and on again
 local dressed: { [Body]: Dressed } = {}
 
 -- The pieces of each mannequin, which has no body of its own until somebody asks for one.
@@ -90,6 +90,15 @@ function Costumes.dress(body: Body)
 	local before = bare(model)
 	local maid: any = Trove.new()
 	body.Maid:Add(maid)
+	-- Costumes make limbs slimmer. Whoever dresses again starts from the body everybody has.
+	for item in before do
+		if item:IsA("BasePart") then
+			local size = item.Size
+			maid:Add(function()
+				item.Size = size
+			end)
+		end
+	end
 	local pieces = put(model, body.Character.Id, maid)
 	table.clear(body.Costume)
 	for name, piece in pieces do
@@ -107,7 +116,12 @@ function Costumes.dress(body: Body)
 	table.sort(parts, function(a, b)
 		return a.Size.X * a.Size.Y * a.Size.Z > b.Size.X * b.Size.Y * b.Size.Z
 	end)
-	dressed[body] = { Parts = parts, Near = true }
+	local function again()
+		maid:Clean()
+		undress(body)
+		Costumes.dress(body)
+	end
+	dressed[body] = { Parts = parts, Near = true, Again = again }
 	body.Maid:Add(function()
 		dressed[body] = nil
 	end)
@@ -130,13 +144,18 @@ function Costumes.dress(body: Body)
 		end
 	end
 	maid:Connect(model:GetAttributeChangedSignal("Awake"), awake)
-	maid:Connect(model:GetAttributeChangedSignal("CostumeColors"), function()
-		maid:Clean()
-		undress(body)
-		Costumes.dress(body)
-	end)
+	maid:Connect(model:GetAttributeChangedSignal("CostumeColors"), again)
 	if model:GetAttribute("Awake") then
 		awake()
+	end
+end
+
+-- Everybody who plays this character changes: there is something new to wear.
+function Costumes.change(character: string)
+	for body, state in table.clone(dressed) do
+		if body.Character.Id == character then
+			state.Again()
+		end
 	end
 end
 

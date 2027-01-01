@@ -71,15 +71,15 @@ return Types.character({
 	Lesson = {
 		Awakened = "HippoFamily",
 		Moves = {
-			SmallPresent = { Say = "Throw a piece at them. It stays there, and you need it." },
-			Hippo = { Say = "A hippo comes out of the floor under them." },
-			Vanish = { Say = "Look at your piece on the floor and swap places with it." },
-			Stare = { Say = "Whoever looks at you now can't move." },
+			SmallPresent = { Say = "You'll throw a piece at your opponent. It stays on the floor for later." },
+			Hippo = { Say = "A hippo will come out of the floor under your opponent, even if they block." },
+			Vanish = { Say = "Look at your piece on the floor, and you'll swap places with it." },
+			Stare = { Say = "An opponent who is looking at you won't be able to move." },
 			ComeBack = {
-				Say = "All your pieces fly back to you, right through them.",
+				Say = "All your pieces will fly back to you and hit everyone on the way.",
 				First = { Move = "SmallPresent", Seconds = 1 },
 			},
-			HippoFamily = { Say = "One hippo? No. The whole family." },
+			HippoFamily = { Say = "Three hippos will come out of the floor, one after the other." },
 		},
 	},
 	Moves = {

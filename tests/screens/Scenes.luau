@@ -21,7 +21,7 @@ local function page(name: string, args: any?, more: ((any) -> ())?, called: stri
 	}
 end
 
--- The strip of a lesson. index: which step of Core/LessonPlan. In a real lesson: tests/live/lesson.live.luau.
+-- The prompt of a lesson. index: which step of Core/LessonPlan. In a real lesson: tests/live/lesson.live.luau.
 local function lesson(name: string, index: number, more: { [string]: any }?)
 	return {
 		Name = name,
@@ -30,11 +30,10 @@ local function lesson(name: string, index: number, more: { [string]: any }?)
 				local told = {
 					Character = "Gotham",
 					Index = index,
-					Of = 10,
+					Of = 11,
 					Progress = 0,
 					Goal = 1,
 					King = 0,
-					Help = false,
 					Watch = false,
 					Done = false,
 					GaveUp = false,
@@ -419,13 +418,17 @@ return {
 			end)
 		end,
 	},
-	lesson("LessonStep", 1, { Progress = 2, Goal = 3 }),
-	lesson("LessonSkill", 3, { Character = "Tal" }),
-	lesson("LessonCombo", 7),
-	lesson("LessonGuard", 8, { Help = true }),
-	lesson("LessonWatch", 4, { Watch = true }),
-	lesson("LessonDone", 2, { Progress = 1, Done = true }),
-	lesson("LessonOver", 11, { Step = "Over", Character = "Tal" }),
+	lesson("LessonWalk", 1),
+	lesson("LessonPunch", 2, { Progress = 1, Goal = 3 }),
+	lesson("LessonSkill", 4, { Character = "Tal" }),
+	lesson("LessonFirst", 7, { Character = "Tal" }),
+	lesson("LessonMissed", 3, { Why = "Far" }),
+	lesson("LessonHold", 7, { Character = "Magnus" }),
+	lesson("LessonCombo", 8),
+	lesson("LessonGuard", 9),
+	lesson("LessonWatch", 5, { Watch = true }),
+	lesson("LessonDone", 3, { Progress = 1, Done = true }),
+	lesson("LessonOver", 12, { Step = "Over", Character = "Tal" }),
 	{
 		Name = "ProblemProfile",
 		Do = function(visit)

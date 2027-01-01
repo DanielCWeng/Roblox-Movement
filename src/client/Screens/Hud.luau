@@ -99,15 +99,15 @@ local function skills(cluster: Frame): { [string]: SkillTile.SkillTile }
 	for i, button in BUTTONS do
 		tiles[button] = SkillTile.new({
 			Name = button,
-			AnchorPoint = Vector2.new(0, 1),
-			Position = UDim2.new(0.5, -ROW / 2 + (i - 1) * (TILE + GAP), 1, -16),
+			AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.new(0.5, -ROW / 2 + (i - 1) * (TILE + GAP) + TILE / 2, 1, -16),
 			Parent = cluster,
 		}, TILE, { Named = true, Button = button, Lift = LABELS_LIFT })
 	end
 	tiles.Special = SkillTile.new({
 		Name = "Special",
-		AnchorPoint = Vector2.new(0, 1),
-		Position = UDim2.new(0.5, ROW / 2 + 20, 1, -16),
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, ROW / 2 + 20 + SPECIAL / 2, 1, -16),
 		Parent = cluster,
 	}, SPECIAL, { Named = true, Button = "Special", NameHeight = NAMED + TILE - SPECIAL }) -- as high as its neighbours, for long names
 	return tiles
@@ -425,9 +425,10 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 		guard(vitals.Guard)
 		statuses(vitals.Statuses)
 		Newcomer.step()
+		health.Whole.Visible = Newcomer.shows("Health")
 		clock.Whole.Visible = Newcomer.shows("Clock")
 		eval.Whole.Visible = Newcomer.shows("Eval")
-		if not Newcomer.isNew() then
+		if Newcomer.shows("Passive") then
 			passive(body, vitals)
 		end
 		refused()
@@ -445,6 +446,7 @@ function Hud.build(root: Frame, maid: ClientTypes.Maid, shape: Shape.Shape): (nu
 			(dashWhole :: Frame).Visible = Newcomer.shows("Dash")
 			for button, tile in tiles do
 				tile:cue(ComboCoach.Lit == button)
+				tile:dim(ComboCoach.isQuiet(button))
 			end
 		end
 	end

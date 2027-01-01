@@ -63,12 +63,12 @@ return Types.character({
 	Lesson = {
 		Awakened = "TableQuake",
 		Moves = {
-			TableSlam = { Say = "Hits everybody in a line in front of you." },
-			Trade = { Say = "They block all the time? Grab them anyway." },
-			KingWalk = { Say = "Far away? Just walk right through them." },
-			Squeeze = { Say = "Holds them. Then go on punching." },
-			MatterOfPrinciple = { Say = "Hold it. Your next skill gets bigger and bigger.", Hold = 1.2 },
-			TableQuake = { Say = "Hit the floor so hard that everybody near you flies." },
+			TableSlam = { Say = "You'll send a shockwave along the floor that hits everyone in front of you." },
+			Trade = { Say = "You'll grab your opponent, even while they are blocking." },
+			KingWalk = { Say = "You'll charge a long way and knock over everyone in your path." },
+			Squeeze = { Say = "You'll hold your opponent in place, so you can keep punching afterwards." },
+			MatterOfPrinciple = { Say = "The longer you hold it, the stronger your next skill becomes.", Hold = 1.2 },
+			TableQuake = { Say = "You'll hit the floor so hard that everyone around you goes flying." },
 		},
 	},
 	Moves = {

@@ -68,12 +68,15 @@ return Types.character({
 	Lesson = {
 		Awakened = "FortressBreaker",
 		Moves = {
-			BestByTest = { Say = "Fast and straight. Good from a few steps away." },
-			LongDiagonal = { Say = "Two big cuts. The second one knocks them down." },
-			TheQueen = { Say = "Throw your queen. Press again, and you are there too.", Again = 0.6 },
-			BackRoom = { Say = "Go through a door and come out behind them." },
-			SwapPiece = { Say = "Two weapons, different skills. Change, and change back.", Times = 2 },
-			FortressBreaker = { Say = "Smash through any block. Even through walls." },
+			BestByTest = { Say = "You'll lunge straight forward and hit an opponent a few steps away." },
+			LongDiagonal = { Say = "You'll cut twice, and the second cut knocks your opponent down." },
+			TheQueen = {
+				Say = "You'll throw your queen. {Press} {key} again to jump to where she landed.",
+				Again = 0.6,
+			},
+			BackRoom = { Say = "You'll step through a door and come out behind your opponent." },
+			SwapPiece = { Say = "You'll switch to your other weapon, which has its own skills.", Times = 2 },
+			FortressBreaker = { Say = "You'll smash straight through your opponent's block, and even through walls." },
 		},
 	},
 	Moves = {

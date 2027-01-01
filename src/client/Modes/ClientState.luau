@@ -84,7 +84,7 @@ export type State = {
 		Progress: number,
 		Goal: number,
 		King: number, -- fighter id
-		Help: boolean, -- at it for a while: say more
+		Why: string?, -- why the last try missed (server/Modes/LessonTry)
 		Watch: boolean, -- a double is showing it
 		Done: boolean, -- the next one is about to come
 		GaveUp: boolean, -- done without having done it

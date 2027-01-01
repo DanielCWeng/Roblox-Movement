@@ -62,12 +62,12 @@ return Types.character({
 	Lesson = {
 		Awakened = "ArrowStorm",
 		Moves = {
-			Takes = { Say = "Far away? Pull them to you and kick them up." },
-			KingToss = { Say = "Throw a king. It blows up where it lands." },
-			BulletBrawl = { Say = "Get close and hit them as fast as you can." },
-			Increment = { Say = "Two quick kicks. Then go on punching." },
-			Premove = { Say = "Look at them, and you are next to them." },
-			ArrowStorm = { Say = "One huge beam of arrows. Look at them and press." },
+			Takes = { Say = "You'll pull your opponent towards you and kick them into the air." },
+			KingToss = { Say = "You'll throw a king that blows up where it lands." },
+			BulletBrawl = { Say = "Stand close to your opponent, and you'll hit them dozens of times." },
+			Increment = { Say = "You'll kick your opponent twice, and you can keep punching afterwards." },
+			Premove = { Say = "Look at your opponent, and you'll teleport right next to them." },
+			ArrowStorm = { Say = "You'll fire a huge beam of arrows in the direction you are looking." },
 		},
 	},
 	Moves = {

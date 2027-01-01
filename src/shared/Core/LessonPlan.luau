@@ -1,6 +1,6 @@
 --!nonstrict
 --[[
-	LessonPlan: what somebody does in the lesson of a character, step by step: the punches, every skill once, R, the first
+	LessonPlan: what somebody does in the lesson of a character, step by step: the way to the king, the punches, every skill once, R, the first
 	combo (Core/FirstCombo), a block, the awakening and one skill of it. Worked out from the character's data, so a changed kit
 	changes its lesson. What the numbers can't say stands under Lesson in the data file: the sentence, and where a move needs it,
 	what the king does and how the button is used (Types.LessonMove). Rules: docs/v3/GAME.md, section 8. Pure module.
@@ -12,12 +12,13 @@ local MoveReach = require("./MoveReach")
 local Types = require("../Types")
 
 export type Step = {
-	Id: string, -- "Punch", "Skill", "Combo", "Guard", "Awaken", "Awakened"
-	Button: string, -- the one it is about: "M1", "Skill1" to "Skill4", "Special", "Block", "Awaken"
+	Id: string, -- "Walk", "Punch", "Skill", "Combo", "Guard", "Awaken", "Awakened"
+	Button: string, -- the one it is about: "Move", "M1", "Skill1" to "Skill4", "Special", "Block", "Awaken"
 	Move: string?, -- behind that button
-	Say: string?, -- what the move is good for. The other steps have their sentences in Screens/Words
+	Say: string?, -- what the move does, or when to use it. The other steps have their sentences in Screens/Words
 	Goal: number, -- how often it has to be done
-	Counts: string, -- "Hit": it got through to the king. "Use": it was done. "Counter": it was hit, and answered
+	Counts: string, -- "Hit": it got through to the king. "Use": it was done. "Counter": it was hit, and answered.
+	-- "Near": the learner has come close to the king
 	Needs: string?, -- only a blow by this follow-up counts
 	King: string, -- what he does: see server/Modes/LessonKing
 	Studs: number, -- how far in front of the learner he stands
@@ -103,7 +104,10 @@ local function plain(id: string, button: string, goal: number, counts: string, k
 end
 
 local function build(character: any): { Step }
-	local steps = { plain("Punch", "M1", RULES.Punches, "Hit", "Stand") }
+	local steps = {
+		plain("Walk", "Move", 1, "Near", "Wait"),
+		plain("Punch", "M1", RULES.Punches, "Hit", "Stand"),
+	}
 	for i, moveId in character.Slots do
 		table.insert(steps, moveStep(character, "Skill", `Skill{i}`, moveId))
 	end

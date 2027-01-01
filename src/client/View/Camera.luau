@@ -26,6 +26,7 @@ local turned: Vector3? = nil -- somebody wants the camera to look there from now
 local kicks: { Kick } = {}
 local sprint = 0
 local lastOffset = Vector3.zero -- how far the shoulder had moved the view
+local lowered, lowerTo = 0, 0 -- studs the eye is further down: see Camera.lower
 local open = 1 -- share of the way from the head to the eye that nothing solid stands in
 local blend = { From = CFrame.identity, Fov = Rules.FieldOfView, At = 0, Seconds = 0 }
 
@@ -86,6 +87,12 @@ function Camera.give(owner: string, blendSeconds: number?, direction: Vector3?)
 		camera.FieldOfView = Settings.get("FieldOfView")
 	end
 	camera.CameraType = Enum.CameraType.Custom
+end
+
+-- Looks from so many studs further down, until told otherwise: the fighters stand higher in the picture, and there is room
+-- for writing below them. 0: as always.
+function Camera.lower(studs: number)
+	lowerTo = studs
 end
 
 function Camera.isTaken(): boolean
@@ -196,6 +203,8 @@ end
 -- offset: how far the shoulder and the head have moved the view, in the world.
 function Camera.write(offset: Vector3, sprinting: boolean, dt: number)
 	local camera = workspace.CurrentCamera
+	lowered += (lowerTo - lowered) * ease(dt)
+	offset -= Vector3.new(0, if distance < 1 then 0 else lowered, 0)
 	if not taker then
 		lastOffset = offset
 	end

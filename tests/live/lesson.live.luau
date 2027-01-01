@@ -107,8 +107,8 @@ return function(T)
 	local last = ""
 	local function trace(told: any)
 		local own, read = me:fighter(), pupil:read()
-		local line = `{told.Index} {told.Progress} cast {own and own.Cast and own.Cast.MoveId} key {read and read.Key} `
-			.. `{read and read.IsLit} {read and read.How}`
+		local line = `{told.Index} {told.Progress} cast {own and own.Cast and own.Cast.MoveId} key {read and read.Key} {read and read.Sentence}`
+
 		if line ~= last then
 			last = line
 			local king = pupil.king

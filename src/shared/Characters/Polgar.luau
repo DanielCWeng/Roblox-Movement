@@ -94,18 +94,18 @@ return Types.character({
 	Lesson = {
 		Awakened = "ThirteenRounds",
 		Moves = {
-			NoQuietMoves = { Say = "Swing in and cut. Then go on punching." },
-			WallBreaker = { Say = "They block? Fly right through it." },
-			Hook = { Say = "Far away? Your cord pulls you to them." },
+			NoQuietMoves = { Say = "You'll swing in and cut your opponent, and you can keep punching afterwards." },
+			WallBreaker = { Say = "You'll fly straight through your opponent's block, and even through walls." },
+			Hook = { Say = "Your cord will pull you to an opponent who is far away." },
 			-- "Use": on a slow line her cut can come before the server has her behind him, and meets his block.
 			MindGame = {
-				Say = "They block? You only pretend, and come from behind.",
+				Say = "You'll pretend to attack, and then strike your opponent from behind.",
 				King = "Block",
 				Studs = 6,
 				Counts = "Use",
 			},
-			CrownOff = { Say = "From behind this hurts twice as much.", King = "Away" },
-			ThirteenRounds = { Say = "Six cuts from six sides, faster than they can look." },
+			CrownOff = { Say = "This spinning cut does much more damage when you hit from behind.", King = "Away" },
+			ThirteenRounds = { Say = "You'll cut your opponent six times from six different sides." },
 		},
 	},
 	Moves = {

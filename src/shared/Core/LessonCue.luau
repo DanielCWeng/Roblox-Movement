@@ -66,4 +66,13 @@ function LessonCue.now(cue: Cue, now: number, early: number?): (string?, string?
 	return step.Button, if step.Hold then "Hold" else "Press"
 end
 
+-- How much of the time it should be held has passed, from 0 to 1. nil: it isn't being held.
+function LessonCue.held(cue: Cue, now: number): number?
+	local hold, at = cue.Step.Hold, cue.At
+	if not hold or not at or now - at > hold + PATIENCE then
+		return nil
+	end
+	return math.min((now - at) / hold, 1)
+end
+
 return LessonCue

@@ -12,6 +12,7 @@ local ClientTypes = require("../ClientTypes")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local KeyCap = require("./Kit/KeyCap")
 local Lesson = require("./Lesson")
+local LessonOffer = require("./LessonOffer")
 local Look = require("./Kit/Look")
 local Make = require("./Kit/Make")
 local Mine = require("./Shared/Mine")
@@ -110,7 +111,7 @@ function NextStep.Shows(now: Now.Now): boolean
 		and now.HasBody
 		and not (now.Card or now.InScene or now.InDuel or now.InBay)
 		and now.Page == nil
-		and not Lesson.Shows(now)
+		and not (Lesson.Shows(now) or LessonOffer.Shows(now))
 		and #ClientState.State.Requests == 0
 		and (os.clock() < doneUntil or lineOf() ~= nil)
 end

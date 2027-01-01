@@ -129,7 +129,7 @@ export type SceneTiming = {
 
 -- How the lesson teaches one move (Core/LessonPlan). Everything but Say is only for moves whose numbers don't tell it.
 export type LessonMove = {
-	Say: string, -- what it is good for, in words a child knows
+	Say: string, -- what it does, or when to use it, in whole sentences. {press} and {key}: see Screens/Shared/LessonText
 	King: string?, -- what he does meanwhile: "Stand", "Block", "Strike", "Away", "Run", "Busy"
 	Studs: number?, -- how far away he stands
 	Counts: string?, -- "Hit" or "Use", see Core/LessonPlan

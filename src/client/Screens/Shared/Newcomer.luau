@@ -1,8 +1,9 @@
 --!strict
 --[[
-	Newcomer: what somebody new sees on the screen before their first K.O.: health, skills, the combo they learn. Everything
+	Newcomer: what is on the screen of somebody new on the screen before their first K.O.: health, skills, the combo they learn. Everything
 	else comes when it first matters, in the lesson or in a fight: the clock with the first fall, the dash with the first dash,
-	the bar when it is worth a look. After the first K.O. all of it is there for good.
+	the bar when it is worth a look. After the first K.O. all of it is there for good. In a lesson everybody only has what
+	the step is about: everything else would be one more thing to look at.
 ]]
 
 local LessonGuide = require("./LessonGuide")
@@ -10,11 +11,17 @@ local Mine = require("./Mine")
 local Own = require("../../Control/Own")
 local Vitals = require("../../Vitals")
 
-export type Part = "Clock" | "Dash" | "Eval" | "Special"
+export type Part = "Health" | "Clock" | "Dash" | "Eval" | "Special" | "Passive" | "Lock"
 
 local EVAL_FROM = 35 -- of 100
 
 local Newcomer = {}
+
+-- Of these steps (Core/LessonPlan) one sees more than the skills.
+local STEP_SHOWS: { [string]: { string } } = {
+	Guard = { "Health" },
+	Awaken = { "Eval" },
+}
 
 local met: { [string]: boolean } = {}
 
@@ -23,7 +30,16 @@ function Newcomer.isNew(): boolean
 end
 
 function Newcomer.shows(part: Part): boolean
-	return met[part] == true or not Newcomer.isNew()
+	local step = LessonGuide.step()
+	if step then
+		if part == "Special" then
+			return met.Special == true
+		elseif part == "Health" and step.Hurt then
+			return true
+		end
+		return table.find(STEP_SHOWS[step.Id] or {}, part) ~= nil
+	end
+	return part == "Health" or met[part] == true or not Newcomer.isNew()
 end
 
 -- Every frame, by the Hud.

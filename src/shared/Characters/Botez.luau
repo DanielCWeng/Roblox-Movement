@@ -109,12 +109,12 @@ return Types.character({
 	Lesson = {
 		Awakened = "BothSides",
 		Moves = {
-			RoundOne = { Say = "Three quick punches, and they are down." },
-			TheDrop = { Say = "Slow, but no block stops it. Be close." },
-			SoundCheck = { Say = "Loud music hits them, even far away." },
-			Gambit = { Say = "Slow, but nothing hits harder. Aim well." },
-			Clap = { Say = "Swap places with them. Your sister has other skills.", Times = 2 },
-			BothSides = { Say = "Both sisters at once, from two sides." },
+			RoundOne = { Say = "You'll throw three quick punches and knock your opponent down." },
+			TheDrop = { Say = "Stand close to your opponent. This slow blast goes through their block." },
+			SoundCheck = { Say = "Three waves of sound will hit your opponent, even from far away." },
+			Gambit = { Say = "You'll throw a queen. It is slow, but it is your hardest hit, so aim well." },
+			Clap = { Say = "You'll swap places with your opponent, and your sister takes over.", Times = 2 },
+			BothSides = { Say = "Both sisters will attack your opponent at once, one from each side." },
 		},
 	},
 	Moves = {

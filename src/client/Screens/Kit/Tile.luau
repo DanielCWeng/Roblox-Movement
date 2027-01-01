@@ -47,6 +47,7 @@ export type Props = {
 export type Tile = {
 	Button: TextButton,
 	Face: Frame, -- put more on it if you like
+	Block: Frame, -- all of it but the shadow
 	Label: TextLabel?,
 	Note: TextLabel?,
 	set: (Tile, change: { Text: string?, Note: string?, Chosen: boolean?, Reason: string? }) -> (),

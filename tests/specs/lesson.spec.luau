@@ -9,6 +9,7 @@ local FirstChoice = require("../../src/shared/Core/FirstChoice")
 local FirstCombo = require("../../src/shared/Core/FirstCombo")
 local LessonCue = require("../../src/shared/Core/LessonCue")
 local LessonPlan = require("../../src/shared/Core/LessonPlan")
+local LessonText = require("../../src/client/Screens/Shared/LessonText")
 local Roster = require("../Roster")
 local Signs = require("../../src/client/Screens/Signs")
 local Words = require("../../src/client/Screens/Words")
@@ -17,21 +18,32 @@ local FIELDS = { Say = true, King = true, Studs = true, Counts = true, Times = t
 for _, name in { "First", "Hold", "Wait", "Hurt" } do
 	FIELDS[name] = true
 end
-local KINGS = { Stand = true, Block = true, Strike = true, Away = true, Run = true, Busy = true }
-local STEPS = { "Punch", "Skill", "Skill", "Skill", "Skill", "Skill", "Combo", "Guard", "Awaken", "Awakened" }
-local LETTERS, WORDS = 62, 12 -- a sentence of the strip at most: two lines on a phone
+local KINGS = { Stand = true, Block = true, Strike = true, Away = true, Run = true, Busy = true, Wait = true }
+local STEPS = { "Walk", "Punch", "Skill", "Skill", "Skill", "Skill", "Skill", "Combo", "Guard", "Awaken", "Awakened" }
+local LETTERS = 82 -- a sentence of the prompt at most: two lines on a phone
+local LEAST_WORDS = 7 -- fewer, and it is a catchword and no sentence
 local LONGEST_WORD = 10
+local DEVICES = { "Mouse", "Gamepad", "Touch" }
+-- Riddles, catchwords, and what says nothing (Daniel, 01-01).
+local NEVER = { "lights up", "maybe", "with time", "somebody", "?" }
 
 return function(T)
-	local function sentence(text: string?, where: string)
-		T.truthy(text and #text >= 10 and #text <= LETTERS, `{where}: "{text}" is {text and #text} letters`)
+	local function sentence(text: string, where: string)
+		T.truthy(#text <= LETTERS, `{where}: "{text}" is {#text} letters`)
+		T.truthy(string.find(text, "^[%u{]") and string.find(text, "[%.!]$"), `{where}: "{text}" isn't a sentence`)
 		local count = 0
-		for word in string.gmatch(text or "", "[%a']+") do
+		for word in string.gmatch(text, "[%a'{}]+") do
 			count += 1
 			T.truthy(#word <= LONGEST_WORD, `{where}: "{word}" is a long word`)
 		end
-		T.truthy(count <= WORDS, `{where}: {count} words`)
-		T.falsy(string.find(text or "", "!", 1, true), `{where} shouts`)
+		T.truthy(count >= LEAST_WORDS, `{where}: "{text}" is clipped`)
+		for _, never in NEVER do
+			T.falsy(string.find(string.lower(text), never, 1, true), `{where}: "{never}"`)
+		end
+		-- "Them" is nobody as long as nobody has been named.
+		local who = string.find(text, "%f[%a][Tt]he[myi]r?%f[%A]")
+		local named = string.find(text, "pponent")
+		T.truthy(not who or (named and named < who), `{where}: "{text}" doesn't say who`)
 	end
 
 	T.describe("The lesson of every character", function()
@@ -52,7 +64,7 @@ return function(T)
 				)
 				for moveId, lesson in own.Moves do
 					T.truthy(table.find(buttons, moveId), `{moveId} isn't part of the lesson`)
-					sentence(lesson.Say, moveId)
+					sentence(lesson.Say, `{id} {moveId}`)
 					for field in lesson do
 						T.truthy(FIELDS[field], `{moveId} has an unknown field {field}`)
 					end
@@ -73,9 +85,9 @@ return function(T)
 					)
 					T.truthy(step.Goal >= 1, step.Id)
 				end
-				T.eq(plan[7].Goal, #FirstCombo.of(character))
-				if moves[plan[6].Move].Counter then
-					T.eq(plan[6].King, "Strike")
+				T.eq(plan[8].Goal, #FirstCombo.of(character))
+				if moves[plan[7].Move].Counter then
+					T.eq(plan[7].King, "Strike")
 				end
 			end)
 		end
@@ -83,20 +95,67 @@ return function(T)
 		T.it("a changed kit changes it", function()
 			local character = table.clone(Roster.All.Gotham)
 			character.Slots = { "TheRook", "KnightFork", "EnPassant", "CounterGambit" }
-			T.eq(LessonPlan.of(character)[2].Move, "TheRook")
-			T.eq(LessonPlan.of(character)[2].Button, "Skill1")
-			T.eq(LessonPlan.of(Roster.All.Gotham)[2].Move, "KnightFork")
+			T.eq(LessonPlan.of(character)[3].Move, "TheRook")
+			T.eq(LessonPlan.of(character)[3].Button, "Skill1")
+			T.eq(LessonPlan.of(Roster.All.Gotham)[3].Move, "KnightFork")
 		end)
 
-		T.it("the strip has its words and its pictures", function()
-			for _, id in { "Punch", "Combo", "Guard", "Awaken" } do
-				sentence(Words.LessonSteps[id], id)
+		T.it("every step says what to press, on every device, and one thing more", function()
+			for _, id in Roster.Ids do
+				for index, step in LessonPlan.of(Roster.All[id]) do
+					for _, device in DEVICES do
+						local key = if device == "Touch" then "" elseif step.Button == "M1" then "Click" else "3"
+						local lines = { Device = device, Key = key, First = "1", Move = "Some Move" }
+						local told: any = { Step = step.Id, Index = index, Progress = 0 }
+						local said = LessonText.of(told, step, "Press", lines)
+						local where = `{id} {index} {device}: "{said.Say}"`
+						T.truthy(
+							string.find(said.Say, "^Press ")
+								or string.find(said.Say, "^Hold ")
+								or string.find(said.Say, "^Tap ")
+								or string.find(said.Say, "^Left click ")
+								or string.find(said.Say, "^Use ")
+								or string.find(said.Say, "^Drag "),
+							where
+						)
+						T.truthy(not step.Move or string.find(said.Say, "to use Some Move", 1, true), where)
+						T.falsy(string.find(said.Say .. said.Note, "[{}]"), where)
+						sentence(said.Note, where)
+						for why in Words.Lesson.Why do
+							told.Why = why
+							sentence(LessonText.of(told, step, "Press", lines).Note, `{where} {why}`)
+						end
+					end
+				end
 			end
-			for _, id in STEPS do
-				T.truthy(Words.LessonHelp[id], id)
+		end)
+
+		T.it("the second press, the letting go and the praise take the whole prompt", function()
+			local step = LessonPlan.of(Roster.All.Gotham)[5]
+			local lines = { Device = "Mouse", Key = "3", First = "", Move = "En Passant" }
+			local told: any = { Step = "Skill", Index = 5, Progress = 0 }
+			local function say(how: string?): string
+				local said = LessonText.of(told, step, how, lines)
+				return `{said.Look}: {said.Say} {said.Note}`
 			end
-			for _, sign in { "Punch", "Block", "Awaken", "Tick", "Lesson" } do
-				T.truthy(Signs.button(sign), sign)
+			T.eq(
+				say("Press"),
+				"Ask: Press 3 to use En Passant When your fist flashes, press 3 again for a stronger second hit."
+			)
+			T.eq(say("Again"), "Now: Press 3 again now! ")
+			T.eq(say("Release"), "Now: Let go of 3 now! ")
+			told.Done = true
+			T.eq(say(nil), "Done: Good job! ")
+		end)
+
+		T.it("a mouse doesn't press Click", function()
+			local lines = { Device = "Mouse", Key = "Click", First = "", Move = "" }
+			T.eq(LessonText.spell(Words.Lesson.Why.Far, lines), "You were too far away. Walk closer and left click again.")
+		end)
+
+		T.it("has its pictures", function()
+			for _, sign in { "Punch", "Block", "Awaken", "Tick", "Lesson", "Eye", "Down", "Right" } do
+				T.truthy(Signs.button(sign) ~= Signs.button("Question"), sign)
 			end
 		end)
 	end)
@@ -156,7 +215,9 @@ return function(T)
 			T.eq(at(cue, 0), "Skill2 Hold")
 			LessonCue.began(cue, "Here", 1)
 			T.eq(at(cue, 1.5), "Skill2 Hold")
+			T.eq(LessonCue.held(cue, 1.5), 0.5)
 			T.eq(at(cue, 2.1), "- Release")
+			T.eq(LessonCue.held(cue, 2.1), 1)
 			cue = LessonCue.new(step({ First = { Button = "Skill1", Move = "Before", Seconds = 1 } }))
 			T.eq(at(cue, 0), "Skill1 Press")
 			LessonCue.began(cue, "Before", 1)

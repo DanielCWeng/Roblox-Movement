@@ -156,6 +156,7 @@ local does: { [string]: (King, now: number) -> () } = {
 		end
 	end,
 	Away = function() end, -- it is only about where he looks
+	Wait = function() end, -- he stays where he is, and somebody walks up to him
 	Run = function(king, now)
 		if king.SeenAt and now - king.SeenAt > SEEN_SECONDS and not king.For.Cast then
 			king.SeenAt, king.RunUntil = nil, now + RULES.RunSeconds
@@ -197,7 +198,8 @@ function LessonKing.step(king: King, dt: number)
 	if not isReady(king, now) then
 		return
 	elseif
-		now >= king.RunUntil
+		king.Step.King ~= "Wait"
+		and now >= king.RunUntil
 		and isOff(king)
 		and not cast
 		and king.For.Humanoid.FloorMaterial ~= Enum.Material.Air

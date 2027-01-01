@@ -2,11 +2,12 @@
 --[[
 	LessonGuide: which step of the lesson one is at, and which button it wants now. The server only says the number of the step;
 	what is in it both sides read from the same plan (Core/LessonPlan), and the button comes from the own fight (Core/LessonCue).
-	Screens/Lesson writes it down; the skill bar and the touch buttons light up by it through ComboCoach.Lit.
+	Screens/Lesson writes it down; the skill bar and the touch buttons turn red by it through ComboCoach.Lit.
 ]]
 
 local Characters = require("@game/ReplicatedStorage/Shared/Characters")
 local ClientState = require("../../Modes/ClientState")
+local ComboCoach = require("./ComboCoach")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local LessonCue = require("@game/ReplicatedStorage/Shared/Core/LessonCue")
 local LessonPlan = require("@game/ReplicatedStorage/Shared/Core/LessonPlan")
@@ -16,10 +17,12 @@ local Own = require("../../Control/Own")
 local LessonGuide = {
 	Button = nil :: string?, -- to press now; nil: wait, watch, or do what the combo says
 	How = nil :: string?, -- "Press", "Again", "Hold", "Release"
+	Held = nil :: number?, -- how far a button that has to be held has come, from 0 to 1
+	IsSecond = false, -- of a step with another button before it: that one has been pressed
 }
 
 -- Steps without a move behind them always want the same.
-local ALWAYS: { [string]: string } = { Punch = "Press", Guard = "Hold", Awaken = "Press" }
+local ALWAYS: { [string]: string } = { Walk = "Press", Punch = "Press", Guard = "Hold", Awaken = "Press" }
 
 local EARLY = Config.Game.Tutorial.EarlySeconds
 
@@ -49,9 +52,12 @@ end
 -- Every frame, by Screens/Lesson.
 function LessonGuide.look()
 	local told, step = ClientState.State.Tutorial, LessonGuide.step()
-	LessonGuide.Button, LessonGuide.How = nil, nil
+	LessonGuide.Button, LessonGuide.How, LessonGuide.Held, LessonGuide.IsSecond = nil, nil, nil, false
 	if not told or not step or told.Done or told.Watch then
 		known = ""
+		return
+	elseif step.Id == "Combo" then
+		LessonGuide.Button, LessonGuide.How = ComboCoach.next(), "Press"
 		return
 	elseif not step.Move then
 		if ALWAYS[step.Id] then
@@ -67,6 +73,9 @@ function LessonGuide.look()
 	local own, now = cue :: LessonCue.Cue, os.clock()
 	watch(own, now)
 	LessonGuide.Button, LessonGuide.How = LessonCue.now(own, now, EARLY)
+	LessonGuide.Held = LessonCue.held(own, now)
+	-- Until the first one is asked for again.
+	LessonGuide.IsSecond = own.FirstAt ~= nil and step.First ~= nil and LessonGuide.Button ~= step.First.Button
 end
 
 return LessonGuide

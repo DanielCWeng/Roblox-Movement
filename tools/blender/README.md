@@ -51,9 +51,9 @@ run from the root of the repository, without opening a window. On Windows `blend
 
 ## What was tested
 
-- Blender 3.0.1 on Linux, in the background, with Cycles and Workbench: all 57 animations go out and come back the same, also
-  with the feet on goals (`round_trip.py`). One of them was sampled by the game's own code after the export: less than 1 degree apart,
-  which is what `export_poses.py` allows itself between two keys.
-- **Not tested: Blender 5 and Windows.** The scripts only ask for finished poses (`scene.frame_set`, `pose.bones[..].matrix`), choose a
-  slot for the action where there are slots, and use no `action.fcurves`. `build_rig.py` is the exception: it only runs in 3.0.
-  If something fails, the place to look is `gamerig.assign`.
+- **Blender 3.0.1 and Blender 5.3.1, both on Linux**, in the background: the .blend opens, animations go out and come back the same,
+  also with the feet on goals (`round_trip.py`: all 57 in 3.0.1, six of them in 5.3.1), `export_poses.py` writes the same file in
+  both, byte for byte, and `side_by_side.py` draws with Workbench and with Cycles in both.
+- One of the exported clips was sampled by the game's own code: less than 1 degree apart, which is what `export_poses.py` allows
+  itself between two keys.
+- **Not tested: Windows, and a real graphics card.** `build_rig.py` only runs in 3.0.

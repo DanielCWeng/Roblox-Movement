@@ -23,7 +23,7 @@ local Theme = require("./Kit/Theme")
 local Words = require("./Words")
 local Write = require("./Kit/Write")
 
-type News = { Big: string, Small: string?, Sign: string?, Color: string? }
+type News = { Big: string, Small: string?, Sign: string?, Color: string?, District: string? }
 
 local SECONDS, FADE = 1.6, 0.18
 local HIT_SECONDS = 0.8 -- after a blow against you nothing big appears for so long
@@ -44,6 +44,19 @@ local function say(news: News)
 	if #waiting < MOST_WAITING then
 		table.insert(waiting, news)
 	end
+end
+
+-- The next of those who wait. A district heard of behind the first choice is no news on a lesson's board: it is told when
+-- somebody really comes there.
+local function nextNews(): News?
+	local news = table.remove(waiting, 1)
+	while news and news.District and (ClientState.State.Tutorial or visited[news.District]) do
+		news = table.remove(waiting, 1)
+	end
+	if news and news.District then
+		visited[news.District] = true
+	end
+	return news
 end
 
 function Announce.start()
@@ -77,9 +90,8 @@ function Announce.start()
 	end)
 	Events.RegionEntered:Connect(function(region)
 		local district = if region == "Subway" then Config.Place.Subway else Config.Place.Districts[region]
-		if district and not visited[region] and not ClientState.State.Tutorial then
-			visited[region] = true
-			say({ Big = district.Name })
+		if district and not visited[region] then
+			say({ Big = district.Name, District = region })
 		end
 	end)
 	Events.HitSeen:Connect(function(hit)
@@ -127,7 +139,8 @@ function Announce.build(root: Frame, _maid: ClientTypes.Maid, shape: Shape.Shape
 			showing = nil
 		end
 		if not showing and waiting[1] and now - lastHit > HIT_SECONDS and now > KnockoutStamp.Until then
-			showing = { News = table.remove(waiting, 1) :: News, At = now }
+			local news = nextNews()
+			showing = if news then { News = news, At = now } else nil
 		end
 		local current = showing
 		if not current then

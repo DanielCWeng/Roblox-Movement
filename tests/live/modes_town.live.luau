@@ -6,6 +6,7 @@ local Config = require("../../src/shared/Config")
 local Crowd = require("./Crowd")
 
 local Game = Config.Game
+local FIRST_KNOCKOUT = Game.FirstSteps[2].Pawns -- the first one ever is a first step as well
 
 return function(T)
 	T.describe("Coming in", function()
@@ -123,7 +124,8 @@ return function(T)
 			T.eq(a:session().Knockouts, 1)
 			T.eq(a:session().Streak, 1)
 			T.eq(b:session().Falls, 1)
-			T.eq(a.state.Profile.Pawns, start + Game.Pawns.Knockout)
+			T.truthy(table.find(a:data().FirstSteps, "Knockout"))
+			T.eq(a.state.Profile.Pawns, start + Game.Pawns.Knockout + FIRST_KNOCKOUT)
 			T.eq(a.state.Profile.Knockouts, 1)
 			T.eq(c.state.Profile.Assists, 1)
 			T.eq(b.state.Phase, "KnockedOut")
@@ -174,7 +176,7 @@ return function(T)
 			local before = b.state.Profile.Pawns
 			b:knockOut(a)
 			crowd:wait(0.3)
-			T.eq(b.state.Profile.Pawns, before + Game.Pawns.Knockout + Game.Streaks.BountyPer * 5)
+			T.eq(b.state.Profile.Pawns, before + Game.Pawns.Knockout + FIRST_KNOCKOUT + Game.Streaks.BountyPer * 5)
 			T.eq(c:toast("Crown").On, false)
 			T.eq(a:session().Streak, 0)
 			T.eq(#crowd:errors(), 0, table.concat(crowd:errors(), "\n"))

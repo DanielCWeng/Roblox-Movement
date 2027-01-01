@@ -81,8 +81,8 @@ function LessonTry.blow(try: Try, blow: FightTypes.Blow, now: number)
 		if step.Counts == "Guard" then
 			if DEFENDED[blow.Outcome] then
 				success(try)
-			else
-				try.Missed += 1
+			elseif try.Who.Guard.blocking then
+				try.Missed += 1 -- from behind; whoever is still reading hasn't tried yet
 			end
 		end
 		return

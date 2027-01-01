@@ -144,7 +144,10 @@ local function linesOf(told: Told, step: LessonPlan.Step): LessonText.Lines
 		Device = Input.device(),
 		Key = KeyCap.text(step.Button),
 		First = if step.First then KeyCap.text(step.First.Button) else "",
-		Move = MoveNames.name(Characters.get(told.Character), step.Move),
+		Move = MoveNames.name(
+			Characters.get(told.Character),
+			if told.Progress > 0 then step.Back or step.Move else step.Move
+		),
 	}
 end
 

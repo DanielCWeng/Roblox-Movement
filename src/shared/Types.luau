@@ -134,6 +134,7 @@ export type LessonMove = {
 	Studs: number?, -- how far away he stands
 	Counts: string?, -- "Hit" or "Use", see Core/LessonPlan
 	Times: number?, -- how often: twice for what is there and back
+	Back: string?, -- the move this button has meanwhile, if the way back is one of its own
 	Again: number?, -- press again so many seconds later; where the move has a window of its own (Again), that one counts
 	Needs: string?, -- the follow-up that has to land, for a second press with the right timing
 	First: { Move: string, Seconds: number }?, -- another skill before it, and how long before

@@ -14,7 +14,8 @@ local Roster = require("../Roster")
 local Signs = require("../../src/client/Screens/Signs")
 local Words = require("../../src/client/Screens/Words")
 
-local FIELDS = { Say = true, King = true, Studs = true, Counts = true, Times = true, Again = true, Needs = true }
+local FIELDS =
+	{ Say = true, King = true, Studs = true, Counts = true, Times = true, Back = true, Again = true, Needs = true }
 for _, name in { "First", "Hold", "Wait", "Hurt" } do
 	FIELDS[name] = true
 end
@@ -70,6 +71,7 @@ return function(T)
 					end
 					T.truthy(lesson.King == nil or KINGS[lesson.King], `{moveId}: king`)
 					T.truthy(lesson.Needs == nil or moves[lesson.Needs], `{moveId} needs {lesson.Needs}`)
+					T.truthy(lesson.Back == nil or moves[lesson.Back], `{moveId} back by {lesson.Back}`)
 					local first = lesson.First and lesson.First.Move
 					T.truthy(not first or table.find(character.Slots, first), `{moveId}: {first} first`)
 				end

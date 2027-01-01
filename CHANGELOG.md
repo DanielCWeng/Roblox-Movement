@@ -16,6 +16,15 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 - Every sentence of the tutorial, the first choice, the practice bays and all twelve characters is new, and written the way other games write theirs.
 - The first combo in a real fight uses the same red button.
 
+**Every other text**
+
+- The descriptions of all moves, the menus, the tasks, the shop and the results say in whole sentences what something does and when to use it.
+
+**Repaired**
+
+- On a slow line Rookie Coach's En Passant missed although 3 was pressed again in time: the blow came from where he had stood before he jumped behind his
+  opponent. The same goes for every other blow right after such a jump.
+
 ## Draft 10b, 1 January 2027
 
 Draft 10 with what the long tests found.

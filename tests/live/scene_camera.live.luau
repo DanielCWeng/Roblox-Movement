@@ -107,7 +107,10 @@ return function(T: any)
 					for i, look in wide do
 						for k, at in look.people do
 							local other = narrow[i]
-							if other and other.people[k] and isIn(look, at, HALF_BODY + 0.3) then
+							-- Somebody who has just come has a moment: the picture opens for them (SceneCamera, WIDENS).
+							local before = wide[i - 1]
+							local wasThere = before and before.people[k] and isIn(before, before.people[k], 0)
+							if wasThere and other and other.people[k] and isIn(look, at, HALF_BODY + 0.3) then
 								seen += 1
 								T.truthy(isIn(other, other.people[k], HALF_BODY - 0.2), `cut off after {look.t} s`)
 							end

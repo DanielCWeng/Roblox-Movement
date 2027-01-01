@@ -302,7 +302,7 @@ Daniel, 01-01: "Make the subway station higher." The ceiling can't rise, the tab
 | North | Beside the Tower, (56, -152), down to the south | Through the table, out of the northern wall |
 | Southwest | South of the Cold Room, (-116, 182), down to the west | Down, round a corner, down, a corridor to the southern wall |
 
-- **Stairs** rise 1.25 over 1.25: 45 degrees, the steepest the feet follow downwards (`shared/Footing`), a step just low enough to be walked and dashed over (`Walk.StepUp`). At 40 degrees they would have run out of hall. Under the last steps lies a wedge, so that nobody gets in between them and the floor. They and the bridges' decks never break.
+- **Stairs** rise 1.25 over 1.25: 45 degrees, the steepest the feet follow downwards (`shared/Footing`), a step just low enough to be walked and dashed over (`Walk.StepUp`). At 40 degrees they would have run out of hall. A sprint takes 3.7 s down and 3.9 to 4.1 s up (Cold Room 4.1 and 4.5); in draft 10, 25 studs less deep, 3.2 (3.6) both ways. Under the last steps lies a wedge, so that nobody gets in between them and the floor. They and the bridges' decks never break.
 - **What breaks:** the tiles of all walls up to 16, the tiles of the columns up to 13, the bridges' rails (one skill, or a body thrown at them), kiosks, benches, sugar machines, luggage. Behind the tiles is the wood that carries the table: it holds. Three pawns to throw.
 - **The look:** ivory tiles over green, a chequered floor, dark wood, a chess piece as tall as a house on the wall of every bay, a clock over both tunnels. Large parts instead of many: squares, sleepers, stripes and pieces are painted on (`SurfaceGui`), a bay of the vault is three boards.
 
@@ -334,6 +334,40 @@ Books (`Stationery.book`) follow it by themselves: the pages are the block, 0.15
 
 **Movement helps** (`Config.Feel.Slip`, `Release`; docs/v3/FEEL.md, section 2): whoever meets an edge with a shoulder is moved past it, and whoever presses a direction for 1.5 s in vain is let out.
 
-**How it is measured.** `lune run tests/live/run map_snags`: a body with the size and the underside of the real one (`tools/viewer/lib/BodyBox`) and the game's own movement runs along, runs at, dashes, jumps, falls and is thrown at the walls of every house and every thing, 40 times each, at street level, on the climbs and on the roofs. It counts who stands still beside a free way, lands on a ledge under 5.5 studs, hangs in the air or can't leave within a second. The test fails above LIMITS. `SNAGS_AT=ClockTower SNAGS_SAY=1` tells where.
+**How it is measured.** `lune run tests/live/run map_snags`: a body with the size and the underside of the real one (`tools/viewer/lib/BodyBox`) and the game's own movement runs along, runs at, dashes, jumps, falls and is thrown at the walls of every house and every thing, 40 times each, at street level, on the climbs and on the roofs. It counts who stands still beside a free way, lands on a ledge under 5.5 studs, hangs in the air or can't leave within a second. The test fails above 2 % of all runs, or 4 of the 40 at one place. `SNAGS_AT=ClockTower SNAGS_SAY=1` tells where.
 
-SNAGTABLE
+Stuck or caught, out of 40 runs at each place, before (draft 10b) and now:
+
+| Place | Before | Now |
+|---|---|---|
+| Pencil Pot | 12 | 1 |
+| Drawer | 9 | 0 |
+| Rim | 7 | 1 |
+| Playing Hall | 6 | 1 |
+| Flagfall Tower | 5 | 0 |
+| Corners of the blocks | 4 | 1 |
+| Practice Bays | 4 | 1 |
+| Studio Row | 3 | 1 |
+| Tracks | 3 | 0 |
+| Opening Theory | 2 | 2 |
+| Subway | 2 | 2 |
+| Rotunda | 2 | 2 |
+| Cold Room | 2 | 1 |
+| Encyclopedia | 2 | 1 |
+| Digital Clock | 2 | 0 |
+| Radio | 2 | 0 |
+| Riddles | 2 | 0 |
+| Biscuit Tin | 1 | 1 |
+| Card Index | 1 | 1 |
+| Park | 1 | 1 |
+| Camera | 1 | 0 |
+| House of Cards | 1 | 0 |
+| Printer | 1 | 0 |
+| Shoe Box | 1 | 0 |
+| Suitcase | 1 | 0 |
+| Tea Tin | 1 | 0 |
+| Chess Computer | 0 | 1 |
+| Cash Box, Globe, Ground, Spans, Tissue Box, Trophy Case, Typewriter | 0 | 0 |
+| **All 1360 runs** | **78 (5.7 %)** | **18 (1.3 %)** |
+
+One run more or less at a place is chance. What is left are dashes that end at the middle of a post, and tops of walls and counters one comes down on and walks off again.

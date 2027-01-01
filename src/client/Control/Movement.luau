@@ -31,6 +31,7 @@ local FPS = Feel.FPS
 local DOUBLE_TAP_SECONDS = 0.3
 local FULL_STICK = 0.97
 local STUCK_SHARE = 0.4 -- slower than this share of what the feet want: something is in the way
+local STUCK_SECONDS = 0.04 -- for so long: on steep stairs a step stops the body for one frame now and then
 
 local Movement = {
 	Landed = Signal.new() :: Signal.Signal<number, boolean>, -- studs fallen; true: rolled
@@ -51,6 +52,7 @@ local jumpPressed = false -- asked for by a press; holding the button from one f
 local jumping = false -- since the last take-off by our own jump
 local highest = 0 -- of the feet, since they left the ground
 local airborne = false
+local stoppedFor = 0 -- seconds of running against something
 local crouchUntil = 0
 local tapAt, tapped, wasForward = -math.huge, false, false
 local controls: any
@@ -151,7 +153,8 @@ local function walk(body: Body, wish: Vector3, dt: number)
 	elseif not moving and walking.Magnitude > 4 then
 		-- Running against a wall: don't save up speed for the moment it ends.
 		local got = real:Dot(walking.Unit)
-		if got < walking.Magnitude * STUCK_SHARE and Own.rate() == 1 then
+		stoppedFor = if got < walking.Magnitude * STUCK_SHARE and Own.rate() == 1 then stoppedFor + dt else 0
+		if stoppedFor > STUCK_SECONDS then
 			Gait.take(gait, gait.X * 0.8, gait.Z * 0.8, false)
 		end
 	end

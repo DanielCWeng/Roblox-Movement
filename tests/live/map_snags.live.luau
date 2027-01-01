@@ -73,7 +73,7 @@ return function(T: any)
 		end
 		print(`  {caught} of {all} runs ended in a snag`)
 		T.eq(table.concat(worst, ", "), "", "buildings that catch too many")
-		T.truthy(caught <= all * MOST, `{caught} of {all} runs ended in a snag`)
+		T.truthy(AT or caught <= all * MOST, `{caught} of {all} runs ended in a snag`)
 	end)
 
 	T.eq(runner.client.errors, 0, "script errors")

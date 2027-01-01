@@ -13,6 +13,7 @@ local Vector3 = roblox.Vector3
 
 local FLAT = Vector3.new(1, 0, 1)
 local THERE = 3 -- studs from a point that count as having reached it
+local OFF = 4.5 -- and how far off it in height one may be then: the stairs are at 45 degrees
 local STANDS = 4 -- studs per second: slower is a stop
 local LONGEST_STOP = 12 -- frames
 local MOST = 16 -- seconds for one way
@@ -45,8 +46,8 @@ return function(T: any)
 		set = { "Place.Express.EverySeconds=100000", "Place.Subway.EverySeconds=100000" },
 	})
 
-	-- Keeps W pressed and looks at one point after the other. Returns the longest stop in frames.
-	local function walk(points: { any }): number
+	-- Keeps W pressed and looks at one point after the other. Returns the longest stop, and the whole way, in frames.
+	local function walk(points: { any }): (number, number)
 		runner:start(points[1], (points[2] - points[1]) * FLAT)
 		runner:script(`0 W:{MOST}`)
 		local frames, stop, longest, last = 0, 0, 0, runner:feet()
@@ -65,16 +66,17 @@ return function(T: any)
 				longest, last = math.max(longest, stop), feet
 				assert(frames < MOST * 60, `at {feet} on the way to {points[i]}`)
 			end
-			T.near(runner:feet().Y, points[i].Y, 3, `the height at {points[i]}`)
+			T.near(runner:feet().Y, points[i].Y, OFF, `the height at {points[i]}`)
 		end
-		return longest
+		return longest, frames
 	end
 
 	for i, way in runner.stage:module(runner.player, "WaysDown").all() do
 		T.it(`the stairs from {way.Plan.Leads} ({i}), down and up`, function()
 			local path = pathOf(way)
-			for _, points in { path, backwards(path) } do
-				local stop = walk(points)
+			for name, points in { down = path, up = backwards(path) } do
+				local stop, frames = walk(points)
+				print(string.format("  %s: %s in %.1f s", way.Plan.Leads, name, frames / 60))
 				T.truthy(stop <= LONGEST_STOP, `stands still for {stop} frames`)
 			end
 		end)

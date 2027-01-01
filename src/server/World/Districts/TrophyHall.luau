@@ -178,9 +178,9 @@ local function niches(bench: Bench)
 		local wall = walls:on(around(plan.Angle)):at(0, 0, -IN, 180)
 		wall:stand(12, RING - 2, 1, 0, 0, 1.8, "Ivory-", { Material = MARBLE }) -- up to the ring: nobody lands on it
 		wall:stand(12.6, 0.8, 1.6, 0, 14, 1.8, "Brass", DRAWN)
-		own:stand(4.6, 3.48, 4, 0, 0, -0.6, "Walnut")
-		own:stand(5, 0.5, 4.4, 0, 3, -0.6, "Maple", DRAWN)
-		local bust = own:at(0, 3.5, -0.6)
+		own:stand(6, 3.48, 5.7, 0, 0, -1.45, "Walnut") -- whoever comes down on it has room for both feet
+		own:stand(6.4, 0.5, 6.1, 0, 3, -1.45, "Maple", DRAWN)
+		local bust = own:at(0, 3.5, -1.2)
 		Standing.piece(
 			bust,
 			plan.Piece,
@@ -190,7 +190,7 @@ local function niches(bench: Bench)
 			{ Trim = if plan.Paint == "Brass" then "Brass-" else nil, Solid = false }
 		)
 		MARKS[plan.Id](bust)
-		local plate = own:block(Vector3.new(4.2, 1.1, 0.2), CFrame.new(0, 1.7, -2.65), "Brass", DRAWN)
+		local plate = own:block(Vector3.new(4.2, 1.1, 0.2), CFrame.new(0, 1.7, -4.35), "Brass", DRAWN)
 		Signs.write(plate, Enum.NormalId.Front, Characters.get(plan.Id).Name :: any, { Fill = 0.76 })
 		plate:AddTag("Interest")
 		plate:SetAttribute("Kind", "Bust")

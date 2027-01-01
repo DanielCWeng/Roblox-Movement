@@ -1001,14 +1001,15 @@ function Parts.cast(
 	local ox, oy, oz = origin.X, origin.Y, origin.Z
 	local dx, dy, dz = direction.X, direction.Y, direction.Z
 	local best, bestT, bnx, bny, bnz = nil, 1, 0, 0, 0
-	local seen = {}
+	-- The box around the whole ray: most parts are outside it.
+	local x0, x1 = math.min(ox, ox + dx) - radius, math.max(ox, ox + dx) + radius
+	local y0, y1 = math.min(oy, oy + dy) - radius, math.max(oy, oy + dy) + radius
+	local z0, z1 = math.min(oz, oz + dz) - radius, math.max(oz, oz + dz) + radius
 	local function test(part: any)
-		if seen[part] then
+		local b = part[DATA].bounds or bounds(part)
+		if b[1] > x1 or b[4] < x0 or b[2] > y1 or b[5] < y0 or b[3] > z1 or b[6] < z0 then
 			return
 		end
-		seen[part] = true
-		local b = bounds(part)
-		-- Cheap reject on the world bounds first.
 		local cx, cy, cz = (b[1] + b[4]) / 2, (b[2] + b[5]) / 2, (b[3] + b[6]) / 2
 		local ex, ey, ez = (b[4] - b[1]) / 2 + radius, (b[5] - b[2]) / 2 + radius, (b[6] - b[3]) / 2 + radius
 		local rx, ry, rz = ox - cx, oy - cy, oz - cz
@@ -1041,6 +1042,7 @@ function Parts.cast(
 	local steps = math.max(1, math.ceil(length / (CELL / 2)))
 	local reach = radius * CORNER
 	local lastFrom, lastTo = nil, nil
+	local seen = {} -- a part may lie in several cells
 	for i = 0, steps - 1 do
 		local f, g = i / steps, (i + 1) / steps
 		if best and bestT < f then
@@ -1048,19 +1050,22 @@ function Parts.cast(
 		end
 		local ax, ay, az = ox + dx * f, oy + dy * f, oz + dz * f
 		local bx, by, bz = ox + dx * g, oy + dy * g, oz + dz * g
-		local x0, x1 = (math.min(ax, bx) - reach) // CELL, (math.max(ax, bx) + reach) // CELL
-		local y0, y1 = (math.min(ay, by) - reach) // CELL, (math.max(ay, by) + reach) // CELL
-		local z0, z1 = (math.min(az, bz) - reach) // CELL, (math.max(az, bz) + reach) // CELL
-		local from, to = key(x0, y0, z0), key(x1, y1, z1)
+		local cx0, cx1 = (math.min(ax, bx) - reach) // CELL, (math.max(ax, bx) + reach) // CELL
+		local cy0, cy1 = (math.min(ay, by) - reach) // CELL, (math.max(ay, by) + reach) // CELL
+		local cz0, cz1 = (math.min(az, bz) - reach) // CELL, (math.max(az, bz) + reach) // CELL
+		local from, to = key(cx0, cy0, cz0), key(cx1, cy1, cz1)
 		if from ~= lastFrom or to ~= lastTo then
 			lastFrom, lastTo = from, to
-			for x = x0, x1 do
-				for y = y0, y1 do
-					for z = z0, z1 do
+			for x = cx0, cx1 do
+				for y = cy0, cy1 do
+					for z = cz0, cz1 do
 						local cell = space.grid[key(x, y, z)]
 						if cell then
 							for part in cell do
-								test(part)
+								if not seen[part] then
+									seen[part] = true
+									test(part)
+								end
 							end
 						end
 					end

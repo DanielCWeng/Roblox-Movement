@@ -458,7 +458,7 @@ T.describe("screen check", function()
 		add("Frame", "Edge", 780, 200, 100, 50)
 		add("Frame", "Over", 360, 140, 30, 60)
 		local long = add("TextLabel", "Two lines are too many here", 500, 200, 100, 16)
-		long.TextWrapped, long.TextTruncate = true, client.Enum.TextTruncate.AtEnd
+		long.TextWrapped, long.TextTruncate = true, Enum.TextTruncate.AtEnd
 		add("TextLabel", "Pale", 500, 100, 80, 40).TextColor3 = Color3.new(0.9, 0.9, 0.9)
 		local found = table.concat(ScreenCheck.run(client), "; ")
 		for _, expected in

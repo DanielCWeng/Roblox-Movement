@@ -75,7 +75,7 @@ M1 string (startup/active/recovery, damage): 11/3/10, 3 · 11/3/10, 4 · 12/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > The Cow | 26 | 7 | Three punches, then the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > The Cow | 26 | 7 | Land three punches, and then finish the combo with the skill. |
 | You go ahead | Hop Off > M1 > M1 > M1 > M1 | 21 | 12 | Get off right in front of your opponent. The cow runs into them and stuns them, so your punches land. |
 | Awakened | M1 > M1 > M1 > All Together Now | 27 | 7 | The herd moos three times after your punches, and the last ring throws your opponent away. |
 <!-- /numbers -->

@@ -57,7 +57,7 @@ M1 string (startup/active/recovery, damage): 14/3/10, 3 · 14/3/10, 4 · 15/3/12
 
 | Combo | Steps | Damage | Spare frames | Note |
 |---|---|---|---|---|
-| First one to learn | M1 > M1 > M1 > Squeeze > M1 > M1 > M1 > Table Slam | 46 | 7 | Three punches, a skill that holds them, three more, and the skill that ends it. |
+| First one to learn | M1 > M1 > M1 > Squeeze > M1 > M1 > M1 > Table Slam | 46 | 7 | Start with three punches. The next skill stuns your opponent, so you can land three more and finish with the last skill. |
 | Small advantages | Squeeze > M1 > M1 > M1 > Table Slam | 35 | 7 | This combo gives you eight of the ten hits for Ten Threats. Hit your opponent twice more and their next skill fails. |
 | Off the board | M1 > M1 > M1 > Trade | 21 | 13 | Trade is fast enough to hit right after your third punch, and it can't be blocked. |
 <!-- /numbers -->

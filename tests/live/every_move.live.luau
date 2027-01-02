@@ -20,6 +20,7 @@ local HARMLESS: { [string]: string } = {
 	ThreeAhead = "whoever does nothing has answered it",
 	EverybodysThree = "whoever does nothing has answered it",
 	LoyalKnight = "the first press only calls it; it is sent with the next",
+	Vanish = "he goes to the piece that an earlier button has given away, wherever it lies",
 }
 local print = print
 

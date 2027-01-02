@@ -92,7 +92,7 @@ end
 -- Degrees between where the victim looks and where the blow comes from.
 local function angleTo(victim: Fighter, from: Vector3): number
 	local look = if victim.Player then victim.Aim.Look else victim.Root.CFrame.LookVector
-	local to = from - victim.Root.Position
+	local to = from - Fighters.stand(victim).Position
 	local a, b = Vector3.new(look.X, 0, look.Z), Vector3.new(to.X, 0, to.Z)
 	return if a.Magnitude < 0.01 or b.Magnitude < 0.01 then 0 else math.deg(a:Angle(b))
 end
@@ -157,7 +157,7 @@ end
 
 -- Away from the blow; punches throw where the attacker looks, so that one can aim them.
 local function directionOf(blow: Blow, from: Vector3): Vector3
-	local offset = blow.Victim.Root.Position - from
+	local offset = Fighters.stand(blow.Victim).Position - from
 	offset = Vector3.new(offset.X, 0, offset.Z)
 	local cast = blow.Cast
 	if cast and blow.Family ~= "Area" and blow.Family ~= "Summon" and blow.Family ~= "Projectile" then
@@ -270,7 +270,8 @@ end
 
 local function tell(blow: Blow, direction: Vector3, stop: number, stunned: number, from: Vector3, perfect: boolean)
 	local victim = blow.Victim
-	local toward = from - victim.Root.Position
+	local at = Fighters.stand(victim).Position
+	local toward = from - at
 	toward = if toward.Magnitude > 0.1 then toward.Unit else -direction
 	Tell.near(victim, {
 		Kind = "Hit",
@@ -280,7 +281,7 @@ local function tell(blow: Blow, direction: Vector3, stop: number, stunned: numbe
 		Move = blow.MoveId,
 		Outcome = blow.Outcome,
 		Damage = blow.Damage,
-		At = victim.Root.Position + toward * 0.9 + Vector3.new(0, 0.4, 0),
+		At = at + toward * 0.9 + Vector3.new(0, 0.4, 0),
 		Direction = direction,
 		Stop = stop,
 		Stun = stunned,
@@ -380,7 +381,7 @@ local function finishWithScene(blow: Blow, from: Vector3): boolean
 		end
 		local taken = Health.take(victim, victim.State.hp, blow.MoveId, true, attacker)
 		blow.Damage, blow.Killed = taken, true
-		tell(blow, origin.LookVector, 0, 0, attacker.Root.Position, false)
+		tell(blow, origin.LookVector, 0, 0, Fighters.stand(attacker).Position, false)
 		run(attacker.Kit.AfterHit, attacker, blow)
 		run(victim.Kit.AfterHit, victim, blow)
 		Events.HitLanded:Fire(blow)
@@ -435,7 +436,7 @@ function Hits.deal(attacker: Fighter, victim: Fighter, hit: any, options: Option
 	local cast = options.Cast
 	local move = if cast then cast.Move else nil
 	local family = options.Family or (move and move.Family) or "Melee"
-	local from = options.From or attacker.Root.Position
+	local from = options.From or Fighters.stand(attacker).Position
 	local numbers: Types.Hit = table.clone(hit)
 	local angle = angleTo(victim, from)
 	local damage = numbers.Damage
@@ -479,6 +480,7 @@ function Hits.deal(attacker: Fighter, victim: Fighter, hit: any, options: Option
 		MoveId = options.MoveId,
 		Family = family,
 		Hit = numbers,
+		From = from,
 		Damage = verdict.damage,
 		Outcome = verdict.outcome,
 		FromBehind = angle > 100,

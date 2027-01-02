@@ -63,8 +63,8 @@ function LateDefence.pingOf(fighter: Fighter): number
 	return if player then math.min(player:GetNetworkPing(), Network.MaxLateDefenceSeconds) else 0
 end
 
--- The blow this press was meant for, and how long before its contact (on the defender's screen) the press was made.
-local function meantFor(fighter: Fighter): (Blow?, number)
+-- What this press was meant for, and how long before its contact (on the defender's screen) the press was made.
+local function meantFor(fighter: Fighter): (Suffered?, number)
 	local one = last[fighter]
 	if not one or fighter.State.dead or not Fighters.get(one.Blow.Attacker.Id) then
 		return nil, 0
@@ -73,7 +73,7 @@ local function meantFor(fighter: Fighter): (Blow?, number)
 	if lead < -Network.LateDefenceSlackFrames / FPS then
 		return nil, 0
 	end
-	return one.Blow, math.max(0, lead)
+	return one, math.max(0, lead)
 end
 
 local function protects(fighter: Fighter, button: string, blow: Blow): boolean
@@ -105,8 +105,8 @@ end
 
 -- act does what the button does. Tries it as if the blow had not landed, if the press was in time for it.
 function LateDefence.press(fighter: Fighter, button: string, act: () -> ())
-	local blow, lead = meantFor(fighter)
-	if not blow or not protects(fighter, button, blow) then
+	local one, lead = meantFor(fighter)
+	if not one or not protects(fighter, button, one.Blow) then
 		local dashing = Dashes.isDashing(fighter)
 		act()
 		if button == "Dash" and not dashing and Dashes.isDashing(fighter) then
@@ -128,9 +128,16 @@ function LateDefence.press(fighter: Fighter, button: string, act: () -> ())
 			window.From = math.min(window.From, Fighters.time(fighter))
 		end
 	end
+	local blow = one.Blow
 	Health.heal(fighter, blow.Damage)
 	Tell.body(fighter, { Kind = "Stun", Frames = 0, Reason = "Hit" })
-	Hits.deal(blow.Attacker, fighter, blow.Hit, { Cast = blow.Cast, MoveId = blow.MoveId, Family = blow.Family })
+	Hits.deal(blow.Attacker, fighter, blow.Hit, {
+		Cast = blow.Cast,
+		MoveId = blow.MoveId,
+		Family = blow.Family,
+		-- Whoever has teleported behind the block since then still struck from where they stood.
+		From = if Fighters.placedAt(blow.Attacker) > one.At then blow.From else nil,
+	})
 end
 
 -- Called once, by MeleeSystem.

@@ -129,6 +129,7 @@ export type Blow = {
 	MoveId: string,
 	Family: string, -- "Melee", "Projectile", "Grab", "Area", "Summon", "Domain"
 	Hit: Types.Hit,
+	From: Vector3, -- where it came from
 	Damage: number,
 	Outcome: string, -- "Hit", "Blocked", "Parried", "GuardBreak", "Dodged", "Countered", "Armoured", "Clashed"
 	FromBehind: boolean,

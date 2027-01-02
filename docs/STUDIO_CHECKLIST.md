@@ -6,14 +6,18 @@ the new things come first, and steps 4 to 8 matter most. Five minutes are for th
 
 **Before you start**
 
-1. Open `ChessShenanigans_Draft13b.rbxl` in Roblox Studio and put headphones on.
+1. Open `ChessShenanigans_Draft13c.rbxl` in Roblox Studio and put headphones on.
 2. Menu *View*, then *Output*. If red lines appear there while you play, copy them into your note.
 3. Press **Play** (F5).
 
-## New in draft 13b (3 minutes, with two players)
+## New in drafts 13b and 13c (5 minutes, with two players)
 
 It needs a friend on another computer, in the published game: Studio on its own has no delay. If you are alone, leave it out.
 
+- **Your friend holds F and looks at you. Jump behind them and strike:** En Passant (3, Rookie Coach; press 3 again when the fist flashes), The Queen (3, Cold Warrior; press 3 again
+  when the spear has landed), Mind Game (4, Crown Taker). Then swap, so that you are the one who blocks.
+  - *You should see:* the blow from behind goes through the block, every time. Ordinary punches from the front are blocked as before.
+  - *Tell us if:* a block holds against a blow from behind, a blow from the front goes through, or it feels unfair to be the one who blocks.
 - **Let them punch at you without a pause, and jump away in the middle of it:** Back Room (4, Cold Warrior), Bonjour (R, Knight Visitor), Clap (R, Queen Sisters).
   - *You should see:* no blow reaches you after you are gone. Whoever turns round and hits you where you came out does hit.
   - *Tell us if:* you lose health although you have already left, or your own blow right after the jump goes into nothing.

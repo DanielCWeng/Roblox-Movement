@@ -207,6 +207,9 @@ catch in `Core/HookChoice` and `shared/Cords`. Numbers: `Params.Rope` of her Hoo
 ## 6. Block and parry
 
 - The guard is up on the frame it arrives and covers the front half, seen from where your **camera** looks.
+- **Whoever teleports behind a block goes through it,** with lag as without (Daniel, 2 January 2027). What counts is where both really stand when the
+  blow lands (`Fighters.stand`, section 10), not where a slow line last had them. So En Passant!!, the second press of The Queen and Mind Game beat a
+  block at any ping, and whoever comes out in front of it is blocked at any ping. Turning round in time is the answer. Live test without a kit: `feel_teleports`.
 - **Parry:** the blow lands within 9f of the press, **as you see it on your own screen**. Your ping neither shortens nor stretches it (section 10,
   late defence). Attacker 42f stunned, 8f hitstop, `!` badge. Letting go and pressing
   again within 24f gives a block without a parry. Projectiles can be blocked, not parried.
@@ -370,11 +373,11 @@ Your body belongs to your client; hits, health and stuns belong to the server. W
 - **Late defence.** The server decides a blow half a ping before the defender sees it, and their button takes the other half to come back. So a press
   that was in time on their screen comes too late here. Then the blow is taken back (health, stun) and dealt again against the block or
   the dash, and the usual rules say what it is: `Body/LateDefence`. Up to 0.25 s of ping, 3f of slack, only for plain hits on somebody who was
-  free to act; a throw or a knockdown stays. The defender's client doesn't let the hit interrupt the block or dash until it has the answer.
+  free to act; a throw or a knockdown stays. If the attacker has teleported in between, the blow still comes from where it was struck. The defender's client doesn't let the hit interrupt the block or dash until it has the answer.
   Dash i-frames count from arrival as well, so a dash is never worse at a high ping.
 - **Teleports** (Blinks, scenes) start the server's record of a body afresh: nobody is hit where they stood before, or on a way nobody walked.
   The body of a player is still heard of from the old place until the news has gone there and back (the ping and 0.08 s). For so long
-  `Fighters.stand` says the new place, for their blows and for blows on them. Afterwards only where their own screen has them counts.
+  `Fighters.stand` says the new place, for their blows, for blows on them and for the side a block covers. Afterwards only where their own screen has them counts.
 - **Rising or falling** decides hit 4 in the air. A body reaches the server 1 to 3 frames after its button, so the server counts it as 0.03 s further on.
 - **Refused:** the pose fades out in 6f, motion stops, speed comes back. Position is not pulled back unless it is more than 8 studs wrong;
   smaller errors are eased away over 0.12 s. What the client can know it doesn't start: with Zugzwang or a misfire on them the player

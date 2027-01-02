@@ -7,8 +7,8 @@ Newest first. Each draft is a place file one can play; its branch has the same n
 Draft 13b with one more repair in the rules of the fight. No character, number or animation was touched.
 
 - **A block doesn't help against somebody who teleports behind you,** however slow the line is. Rookie Coach's En Passant with the second press, Cold Warrior's
-  The Queen with the second press and Crown Taker's Mind Game go through a block at any delay now; with 100 to 200 ms the block used to hold. Whoever
-  comes out in front of you is still blocked.
+  The Queen with the second press, Crown Taker's Mind Game and Quick Draw's King Toss with R go through a block at any delay now; with 100 to 200 ms the block used
+  to hold. Whoever comes out in front of you is still blocked.
 - If you block a punch from the front in time, it stays blocked, even if the other one has teleported behind you a moment later.
 
 ## Draft 13b, 1 January 2027

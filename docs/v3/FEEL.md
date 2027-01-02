@@ -208,8 +208,8 @@ catch in `Core/HookChoice` and `shared/Cords`. Numbers: `Params.Rope` of her Hoo
 
 - The guard is up on the frame it arrives and covers the front half, seen from where your **camera** looks.
 - **Whoever teleports behind a block goes through it,** with lag as without (Daniel, 2 January 2027). What counts is where both really stand when the
-  blow lands (`Fighters.stand`, section 10), not where a slow line last had them. So En Passant!!, the second press of The Queen and Mind Game beat a
-  block at any ping, and whoever comes out in front of it is blocked at any ping. Turning round in time is the answer. Live test without a kit: `feel_teleports`.
+  blow lands (`Fighters.stand`, section 10), not where a slow line last had them. So En Passant!!, the second press of The Queen, Mind Game and King Toss
+  from behind beat a block at any ping, and whoever comes out in front of it is blocked at any ping. Turning round in time is the answer. Live test without a kit: `feel_teleports`.
 - **Parry:** the blow lands within 9f of the press, **as you see it on your own screen**. Your ping neither shortens nor stretches it (section 10,
   late defence). Attacker 42f stunned, 8f hitstop, `!` badge. Letting go and pressing
   again within 24f gives a block without a parry. Projectiles can be blocked, not parried.
